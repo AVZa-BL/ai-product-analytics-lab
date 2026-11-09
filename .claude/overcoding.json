@@ -1,0 +1,55 @@
+{
+  "_comment": "Repo override for ~/.claude/hooks/verify_gate.py (monorepo). Merged over ~/.claude/overcoding.json section by section. Each command runs in its own package dir with that package's .venv; `if_changed_under` keeps the gate cheap: only packages you touched are verified. Mirrors .github/workflows/ci.yml.",
+  "verify_gate": {
+    "max_blocks_per_prompt": 3,
+    "only_if_changed_globs": ["*.py", "*.sql", "*.yml", "*.yaml", "*.toml", "*.cfg", "*.ini", "*.sh"],
+    "commands": [
+      {
+        "name": "analytics-lab ruff",
+        "cwd": "analytics-lab",
+        "cmd": ["{venv}/ruff", "check", "src", "scripts", "tests"],
+        "if_changed_under": ["analytics-lab/"],
+        "optional": true
+      },
+      {
+        "name": "analytics-lab pytest",
+        "cwd": "analytics-lab",
+        "cmd": ["{venv}/python", "-m", "pytest", "-q", "-x", "--no-header"],
+        "if_changed_under": ["analytics-lab/"]
+      },
+      {
+        "name": "game_analytics dbt (shared selector, as in run_shared_checks.sh)",
+        "cwd": "analytics-lab/game_analytics",
+        "cmd": ["bash", "-c", "../.venv/bin/dbt deps --profiles-dir . && ../.venv/bin/dbt build --selector shared --indirect-selection cautious --profiles-dir ."],
+        "if_changed_under": ["analytics-lab/game_analytics/"],
+        "if_exists": ["analytics-lab/.venv/bin/dbt"]
+      },
+      {
+        "name": "referee ruff",
+        "cwd": "referee",
+        "cmd": ["{venv}/ruff", "check", "src", "tests"],
+        "if_changed_under": ["referee/"],
+        "optional": true
+      },
+      {
+        "name": "referee pytest",
+        "cwd": "referee",
+        "cmd": ["{venv}/python", "-m", "pytest", "-q", "-x", "--no-header"],
+        "if_changed_under": ["referee/"]
+      },
+      {
+        "name": "tracewright ruff",
+        "cwd": "tracewright",
+        "cmd": ["{venv}/ruff", "check", "src", "tests"],
+        "if_changed_under": ["tracewright/"],
+        "optional": true
+      },
+      {
+        "name": "tracewright pytest",
+        "cwd": "tracewright",
+        "cmd": ["{venv}/python", "-m", "pytest", "-q", "-x", "--no-header"],
+        "if_changed_under": ["tracewright/"]
+      }
+    ]
+  }
+}

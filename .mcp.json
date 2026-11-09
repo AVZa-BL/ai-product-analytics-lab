@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "duckdb": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-motherduck",
+        "--db-path",
+        "/Users/th1s/Projects/ai-product-analytics-lab/analytics-lab/game_analytics/dev.duckdb",
+        "--ephemeral-connections",
+        "--query-timeout",
+        "60"
+      ],
+      "env": {}
+    },
+    "dbt": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "dbt-mcp"
+      ],
+      "env": {
+        "DBT_PROJECT_DIR": "/Users/th1s/Projects/ai-product-analytics-lab/analytics-lab/game_analytics",
+        "DBT_PATH": "/Users/th1s/Projects/ai-product-analytics-lab/analytics-lab/.venv/bin/dbt",
+        "DBT_PROFILES_DIR": "/Users/th1s/Projects/ai-product-analytics-lab/analytics-lab/game_analytics"
+      }
+    }
+  }
+}
