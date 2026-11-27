@@ -21,3 +21,6 @@ __pycache__/
 
 # Session-memory hook output
 .anchor/
+
+# Machine-specific MCP server config (absolute paths to one person's checkout)
+.mcp.json
