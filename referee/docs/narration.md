@@ -215,3 +215,28 @@ the list again. Of a report the size of the committed one, (5,242,880 - 80,422) 
 player were measured by adding 1,000 ids to the committed report and to one fixture, not to every
 report, and a report with more arms or findings starts larger. A larger report is refused with `the
 report is longer than 5,242,880 bytes`.
+
+## A release report
+
+`python -m referee narrate REPORT` also reads the JSON of `review-release --format json` (a report
+with `kind: release`), and prints a page by code alone, with the same guarantee: every word is a
+REL catalogue sentence whole and unchanged, a string written by code, a value of the report beside
+a label code wrote, or a sentence of the memo's Decision section. It answers a summary, the next
+steps, one REL rule explained (name its ID in the question) and what was checked, and gives the
+decision to keep, ship or roll back, a causal question and a question about a part of the players
+a page of their own (the blocking and watch rules by ID and title; the fixed sentence that a
+before/after comparison cannot separate the release from time, with REL-010's finding; REL-013 and
+the fact that the report holds no other breakdown). Any other question gets one fixed line.
+
+- **There is no `--llm-command` for a release report.** Nothing on the page is selected, so no
+  model can be asked to select: the option and `--show-request` are refused (status 2).
+- **The check** (`narration/release.py`, `check_release_report`) refuses a report whose kind,
+  versions, findings (compared with the catalogue), counts, blocking rules, states or verdict the
+  engine would not have written.
+- The effect estimates and their intervals are printed beside a verdict other than `invalid`, and
+  left out beside `invalid`. This branch is not covered by a test (no fixture is `invalid` with an effect in its evidence).
+- **Not measured.** The router was frozen and scored on results-report questions only. Release
+  questions go through the same router, so how it routes a question about a release (and whether
+  a refusal word in one is missed) has no held-out measurement; there is no evaluation set for
+  release questions, no freeze and no score. A question that names a REL rule is read by a pattern
+  of the release page, before the router. Treat the routing as a smoke-tested convenience.
