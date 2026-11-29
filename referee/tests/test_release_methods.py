@@ -321,3 +321,58 @@ def test_the_mix_threshold_is_two_percent_of_the_pre_rate_whatever_the_within_co
         pre_rate=pre_rate, post_rate=0.0, standardised=0.0, mix=mix, within=within, covered=1.0
     )
     assert mix_flags(reading) is expected
+
+
+@pytest.mark.parametrize(
+    ("series", "cell"),
+    [
+        ((8, 28, 0.18, 0.14, 0.15), (8, 28, 25, 0, 15)),
+        ((8, 28, 0.05, 0.45, 0.15), (8, 28, 0, 6, 15)),
+        ((8, 28, 0.0, 0.2, 0.08), (8, 28, 0, 3, 5)),
+        ((8, 28, 0.2, 0.0, 0.25), (8, 28, 25, 0, 40)),
+        ((12, 14, 0.12, 0.5, 0.3), (12, 14, 10, 6, 40)),
+        ((4, 28, 0.2, 0.1, 0.09), (4, 28, 25, 0, 15)),
+        ((8, 14, 0.17, 0.05, 0.5), (8, 14, 10, 0, 40)),
+        ((8, 28, 0.15, 0.4, 0.1), (8, 28, 10, 3, 15)),
+    ],
+)
+def test_the_nearest_cell_is_the_nearest_on_each_axis_of_the_grid(
+    series: tuple, cell: tuple
+) -> None:
+    """Pinned choices between neighbouring cells of the studies' grid. The grid is a full
+    product, so
+    the nearest cell is the nearest on each axis and the weights of the three distances (0.25, 0.3,
+    the log scale) cannot change the choice: mutants of those weights are equivalent (searched over
+    2,000 random series for one that differs: none)."""
+    from referee.release_methods import nearest_cell
+
+    got = nearest_cell(*series)
+    assert (
+        got["weeks"],
+        got["horizon"],
+        got["seasonality_pct"],
+        got["ar_tenths"],
+        got["noise_pct"],
+    ) == cell
+
+
+@pytest.mark.parametrize(
+    ("direction", "estimate", "low", "high", "expected"),
+    [
+        ("none", 0.05, 0.0, 0.2, (None, True)),  # the point is on the tolerance: not beyond
+        ("none", -0.05, -0.2, 0.0, (None, True)),
+        ("none", 0.1, 0.05, 0.2, ("possible", False)),  # the low end on it: not the whole interval
+        ("none", -0.1, -0.2, -0.05, ("possible", False)),
+        ("increase", -0.1, -0.2, -0.05, ("possible", False)),  # the high end on it
+        ("decrease", 0.1, 0.05, 0.2, ("possible", False)),
+    ],
+)
+def test_a_tolerance_equal_to_an_end_of_the_interval_is_not_beyond(
+    direction, estimate, low, high, expected
+) -> None:
+    from referee.release_methods import LevelChange, tolerance_reading
+
+    got = tolerance_reading(
+        LevelChange(estimate=estimate, low=low, high=high, days=14), 0.05, direction
+    )
+    assert got == expected
