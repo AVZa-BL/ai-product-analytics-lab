@@ -304,8 +304,8 @@ def test_a_mix_shift_is_found_and_no_shift_is_not(tmp_path: Path) -> None:
         ({"kpi": "arpdau", "direction": "decrease", "size_relative": 0.05}, 0.20, "REL-014", None),
         ({"kpi": "arpdau", "direction": "increase", "size_relative": 0.05}, 0.20, None, None),
         ({"kpi": "arpdau", "direction": "increase", "size_relative": 0.10}, 0.07, "REL-015", None),
-        ({"kpi": "arpdau", "direction": "increase", "size_relative": 0.05}, 0.0, "REL-015", None),
-        ({"kpi": "arpdau", "direction": "increase"}, 0.0, "REL-015", None),
+        ({"kpi": "arpdau", "direction": "increase", "size_relative": 0.05}, 0.004, "REL-015", None),
+        ({"kpi": "arpdau", "direction": "increase"}, 0.004, "REL-015", None),
         ({"kpi": "arpdau", "direction": "decrease", "size_relative": 0.05}, -0.20, None, None),
     ],
 )
