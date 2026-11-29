@@ -408,9 +408,9 @@ RELEASE_RULES: tuple[Rule[ReleaseContext], ...] = (
         "one look: it is not adjusted for the number of KPIs read or for reading the data again "
         "tomorrow. Measured on synthetic series with no change at all (5,000 in each of 162 "
         "cells, `docs/simulations/release_null.json`): a breach was shown on more than 5% of "
-        "them in 38 cells at a 3% tolerance, 23 at 5% and 6 at 10%, nearly all with a daily noise "
-        "of 40% of the level (31 of the 38) and most with a four-week baseline (25 of 38); the "
-        "worst, four weeks, 28 days, noise 40% and autocorrelation 0.6, showed one on 13.8%. "
+        "them in 42 cells at a 3% tolerance, 27 at 5% and 8 at 10%, nearly all with a daily noise "
+        "of 40% of the level (33 of the 42) and most with a four-week baseline (27 of 42); the "
+        "worst, four weeks, 28 days, noise 40% and autocorrelation 0.6, showed one on 15.3%. "
         "Where the daily noise is that large, read a shown breach as a possible one.",
         remediation="Have the owner decide in writing whether the change is accepted. Check "
         "what else changed (REL-010), the mix of players (REL-013) and the trend (REL-018) first. "

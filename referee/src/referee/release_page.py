@@ -17,6 +17,7 @@ from html import escape
 from typing import Any
 
 from referee.release_report import findings_text
+from referee.report import _inert
 
 _WIDTH, _HEIGHT, _LEFT, _RIGHT, _TOP, _BOTTOM = 640, 170, 52, 12, 12, 24
 
@@ -116,6 +117,7 @@ def _chart(entry: dict[str, Any], day0: str) -> str:
 
 def render_release_page(report: dict[str, Any]) -> str:
     """The release report as one self-contained HTML page."""
+    report = _inert(report)  # control characters become escapes before anything else
     e = lambda value: escape(str(value), quote=True)  # noqa: E731
     spec, release, as_of = report["spec"], report["release"], report["as_of"]
     verdict = report["verdict"]

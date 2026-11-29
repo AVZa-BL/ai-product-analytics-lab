@@ -172,5 +172,3 @@ def test_an_error_without_a_position_is_reported_with_the_source_alone() -> None
 
 
 # --- A timestamp YAML cannot build ---------------------------------------------------------------
-
-
