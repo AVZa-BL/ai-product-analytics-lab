@@ -9,7 +9,7 @@
 - Show evidence for a cut (coverage unchanged, or a mutation that is still caught) and say
   what remains unverified.
 
-## Mark finished chats as done
+## Rename finished chats
 
 - When a task is fully and successfully completed (requested work done and verified, nothing
   failing or blocked), rename the chat as the last step. New title = `✅ [done] <original title>`,
