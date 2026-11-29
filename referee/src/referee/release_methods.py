@@ -93,7 +93,7 @@ def weekday_baseline(values: np.ndarray, first_weekday: int) -> Baseline:
 
 @dataclass(frozen=True, kw_only=True)
 class LevelChange:
-    estimate: float  # the mean ratio of the post days to their baseline, minus one
+    estimate: float  # the post days' total over their baselines' total, minus one
     low: float
     high: float
     days: int
@@ -109,20 +109,25 @@ def level_change(
 ) -> LevelChange:
     """The level change of the post days and its 95% interval (design 5.3).
 
+    The estimate is the post days' total over the total of their baselines, minus one: the design
+    said the mean of each day's ratio, which a weekday whose baseline is small (a KPI that is
+    often zero) lets dominate (on the lab's net revenue it read +101% where the totals fell 11%).
     The interval is a seeded moving-block bootstrap of the pre window's relative residuals: each
     draw lays blocks of seven consecutive days end to end until it is as long as the post window,
-    and the mean of its residuals is one value of what the change would be if nothing changed.
+    and the baseline-weighted mean of its residuals (the weights of the post days, in order) is one
+    value of what the change would be if nothing changed.
     The interval is the estimate minus that distribution's 97.5% and 2.5% points.
     """
     values = np.asarray(values, dtype=float)
     if len(values) == 0:
         raise ValueError("a level change needs at least one post day")
-    estimate = float((values / baseline.profile[np.asarray(weekdays)]).mean() - 1)
+    weights = baseline.profile[np.asarray(weekdays)]
+    estimate = float(values.sum() / weights.sum() - 1)
     rng = np.random.default_rng(seed)
     blocks = ceil(len(values) / BLOCK_DAYS)
     windows = np.lib.stride_tricks.sliding_window_view(baseline.residuals, BLOCK_DAYS)
     starts = rng.integers(0, len(windows), size=(draws, blocks))
-    null = windows[starts].reshape(draws, -1)[:, : len(values)].mean(axis=1)
+    null = windows[starts].reshape(draws, -1)[:, : len(values)] @ weights / weights.sum()
     tail = (1 - COVERAGE) / 2
     low_null, high_null = np.quantile(null, [tail, 1 - tail])
     return LevelChange(
@@ -200,13 +205,11 @@ def pre_trend(
     pre_days = baseline.weeks * WEEK
     weeks_from_middle = (pre_days + 1 + np.asarray(offsets) - (pre_days - 1) / 2) / WEEK
     drift = per_week * weeks_from_middle
-    ratios = np.asarray(values, dtype=float) / (
-        baseline.profile[np.asarray(weekdays)] * (1 + drift)
-    )
-    adjusted = float(ratios.mean() - 1) if np.all(drift > -1) else None
+    expected = baseline.profile[np.asarray(weekdays)] * (1 + drift)
+    adjusted = float(np.sum(values) / expected.sum() - 1) if np.all(drift > -1) else None
     return Trend(
         per_week=per_week,
-        p_value=float(fit.pvalue),
+        p_value=float(fit.pvalue) if np.isfinite(fit.pvalue) else 1.0,
         extrapolated=float(drift.mean()),
         adjusted_estimate=adjusted,
     )

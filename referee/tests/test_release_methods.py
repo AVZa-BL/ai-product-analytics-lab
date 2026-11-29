@@ -96,7 +96,7 @@ def test_the_interval_is_seeded_and_the_same_inputs_give_the_same_numbers() -> N
     assert level_change(baseline, post, weekdays, seed=7) != first  # the seed is what fixes it
     # a pinned reference: a change of numpy's generator or of the bootstrap's recipe moves these
     assert (first.estimate, first.low, first.high) == pytest.approx(
-        (-0.105446, -0.123624, -0.086972), abs=1e-6
+        (-0.105949, -0.123998, -0.087573), abs=1e-6
     )
 
 
@@ -110,6 +110,17 @@ def test_an_interval_widens_with_the_noise_of_the_baseline_and_narrows_with_more
 
     assert interval(0.15, 28) > 2 * interval(0.05, 28)
     assert interval(0.10, 7) > interval(0.10, 56)
+
+
+def test_a_weekday_with_a_small_baseline_does_not_dominate_the_level_change() -> None:
+    """The total of the post days over the total of their baselines, not the mean of daily ratios:
+    a Sunday that is nearly always zero must not turn 0.2 against 0.1 into a change of +100%."""
+    baseline = weekday_baseline(np.tile([10.0, 10, 10, 10, 10, 10, 0.1], 4) + 0.01, 0)
+    post = np.array([10.0, 0.2])  # a Monday as usual and a Sunday twice its baseline
+    change = level_change(baseline, post, np.array([0, 6]))
+
+    assert change.estimate == pytest.approx((10 + 0.2) / (10.01 + 0.11) - 1)
+    assert abs(change.estimate) < 0.02
 
 
 def test_a_level_change_needs_a_day() -> None:
@@ -212,6 +223,14 @@ def test_a_straight_trend_is_found_extrapolated_and_taken_out_of_the_level_chang
     flat = level_change(baseline, post, weekdays).estimate
     assert flat > 0.05  # the flat baseline reads six weeks of trend as a release
     assert trend.adjusted_estimate == pytest.approx(0.0, abs=0.02)
+
+
+def test_a_series_that_never_changes_has_a_p_value_of_one_not_nan() -> None:
+    baseline = weekday_baseline(np.ones(56), 0)
+
+    trend = pre_trend(baseline, np.ones(7), np.arange(7), np.arange(7))
+
+    assert (trend.per_week, trend.p_value, trend.adjusted_estimate) == (0.0, 1.0, 0.0)
 
 
 def test_a_flat_series_has_no_trend_and_the_adjusted_level_is_the_flat_one() -> None:
