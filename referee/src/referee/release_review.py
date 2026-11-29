@@ -21,8 +21,10 @@ from referee.release_methods import (
     Baseline,
     BaselineError,
     LevelChange,
+    MixReading,
     Trend,
     level_change,
+    mix_components,
     outside_band,
     pre_trend,
     weekday_baseline,
@@ -62,6 +64,7 @@ class KpiRead:
     post_dates: tuple[date, ...] = ()  # the readable post days
     post_values: np.ndarray | None = None
     immature: tuple[date, ...] = ()  # post days in the data that are not yet readable
+    immature_values: np.ndarray | None = None  # their values as the data holds them
     baseline: Baseline | None = None
     level: LevelChange | None = None
     trend: Trend | None = None
@@ -82,6 +85,7 @@ class ReleaseContext:
     spec: ReleaseSpec
     export: ReleaseExport
     windows: Windows | None  # None when REL-001 stops the review before it starts
+    as_of: datetime | None  # when the export was taken: `--as-of`, else the manifest's
     blocker: dict | None  # REL-001's evidence
     selected: tuple[str, ...]
     reads: tuple[KpiRead, ...]
@@ -236,6 +240,7 @@ def _read_kpi(
         pre_values=pre_values,
         baseline=baseline,
         immature=tuple(immature),
+        immature_values=np.array([values.get(d, np.nan) for d in immature]),
     )
     if not post_days:
         first = windows.day0 + timedelta(days=1 + kpi.maturity_days + 1)
@@ -271,6 +276,7 @@ def analyse(
             spec=spec,
             export=export,
             windows=None,
+            as_of=when,
             blocker=blocker,
             selected=selected,
             reads=reads,
@@ -283,6 +289,7 @@ def analyse(
         spec=spec,
         export=export,
         windows=windows,
+        as_of=when,
         blocker=None,
         selected=selected,
         reads=reads,
@@ -376,4 +383,21 @@ def review_release(
         findings=findings,
         states=tuple(states),
         context=context,
+    )
+
+
+def mix_reading(context: ReleaseContext, read: KpiRead) -> MixReading | None:
+    """The mix of a rate KPI over the spec's segments, the post days against the baseline."""
+    segments = context.spec.segments
+    if not segments or context.segment_problems or read.kpi.kind != "rate" or read.level is None:
+        return None
+    pre = cells_by(context.export, read.id, (read.pre_dates[0], read.pre_dates[-1]), segments)
+    post = cells_by(context.export, read.id, (read.post_dates[0], read.post_dates[-1]), segments)
+    cells = sorted(set(pre) | set(post))
+    return mix_components(
+        *(
+            np.array([table.get(cell, [0.0, 0.0])[i] for cell in cells])
+            for table in (pre, post)
+            for i in (0, 1)
+        )
     )

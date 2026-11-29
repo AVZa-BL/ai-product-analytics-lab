@@ -13,19 +13,16 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-import numpy as np
-
 from referee.release_methods import (
     MIX_RELATIVE,
     PERSISTENCE,
-    mix_components,
     mix_flags,
     persistent,
     tolerance_reading,
     trend_flags,
     trend_threshold,
 )
-from referee.release_review import KpiRead, ReleaseContext, cells_by
+from referee.release_review import KpiRead, ReleaseContext, mix_reading
 from referee.rules.base import Escalation, Rule
 from referee.rules.references import (
     BERNAL_CUMMINS_GASPARRINI_2017,
@@ -186,25 +183,9 @@ def _rel_012(context: ReleaseContext) -> dict[str, Any] | None:
 
 
 def _rel_013(context: ReleaseContext) -> dict[str, Any] | None:
-    windows, segments = context.windows, context.spec.segments
-    if windows is None or not segments or context.segment_problems:
-        return None
     entries = []
     for read in _readable(context):
-        if read.kpi.kind != "rate":
-            continue
-        pre = cells_by(context.export, read.id, (read.pre_dates[0], read.pre_dates[-1]), segments)
-        post = cells_by(
-            context.export, read.id, (read.post_dates[0], read.post_dates[-1]), segments
-        )
-        cells = sorted(set(pre) | set(post))
-        reading = mix_components(
-            *(
-                np.array([table.get(c, [0.0, 0.0])[i] for c in cells])
-                for table in (pre, post)
-                for i in (0, 1)
-            )
-        )
+        reading = mix_reading(context, read)
         if reading is not None and mix_flags(reading):
             entries.append(
                 {
@@ -216,7 +197,7 @@ def _rel_013(context: ReleaseContext) -> dict[str, Any] | None:
                     "covered": reading.covered,
                 }
             )
-    return None if not entries else {"kpis": entries, "segments": list(segments)}
+    return None if not entries else {"kpis": entries, "segments": list(context.spec.segments)}
 
 
 def _expectation(context: ReleaseContext):
