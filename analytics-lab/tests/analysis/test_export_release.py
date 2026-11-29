@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -18,7 +19,7 @@ LAB = Path(__file__).parents[2]
 FIXTURE = LAB.parent / "referee" / "tests" / "data" / "live_strategy_release_1000"
 
 MART_COLUMNS = (
-    "activity_date_utc date, platform varchar, country_code varchar, acquisition_channel varchar,"
+    "platform varchar, country_code varchar, acquisition_channel varchar,"
     " new_installs bigint, dau bigint, eligible_d1_players bigint, retained_d1_players bigint,"
     " eligible_d7_players bigint, retained_d7_players bigint, session_frequency double,"
     " payers bigint, net_revenue_usd decimal(38,4), event_participation_rate double,"
@@ -27,38 +28,49 @@ MART_COLUMNS = (
 
 
 def build_db(tmp_path: Path) -> Path:
-    """A mart of five rows over three days: two countries on the first, a gap on the second."""
+    """A mart of five rows over three days: two countries on the first, a gap on the second.
+
+    As in the lab's build, the dates and instants are views that cast timestamps with time zone,
+    so the session's time zone changes them."""
     db = tmp_path / "game_analytics" / "dev.duckdb"
     db.parent.mkdir()
     connection = duckdb.connect(str(db))
     connection.sql("create schema main_live_strategy")
-    connection.sql(
-        f"create table main_live_strategy.mart_live_strategy__daily_kpis ({MART_COLUMNS})"
-    )
+    connection.sql(f"create table raw_mart (day timestamptz, {MART_COLUMNS})")
     connection.sql(
         """
-        insert into main_live_strategy.mart_live_strategy__daily_kpis values
-        ('2026-01-01','android','us','organic', 2,3, 2,1, 2,0, 1.5, 0, 9.99, 0.0, 0.3333333),
-        ('2026-01-01','android','de','organic', 1,1, 1,0, 1,1, 2.0, 1, 10.01, 1.0, 0.0),
-        ('2026-01-01','ios','us','paid_search', 1,2, 1,1, 1,0, 1.0, 0, 0.0, 0.0, 0.0),
-        ('2026-01-03','android','us','organic', 0,1, 0,0, 0,0, 1.0, 0, 0.0, 0.0, 0.0),
-        ('2026-01-04','ios','us','paid_search', 0,0, 0,0, 0,0, null, 0, 0.0, null, null)
+        insert into raw_mart values
+        ('2026-01-01 00:00:00+00','android','us','organic',2,3,2,1,2,0,1.5,0,9.99,0.0,0.3333333),
+        ('2026-01-01 00:00:00+00','android','de','organic',1,1,1,0,1,1,2.0,1,10.01,1.0,0.0),
+        ('2026-01-01 00:00:00+00','ios','us','paid_search',1,2,1,1,1,0,1.0,0,0.0,0.0,0.0),
+        ('2026-01-03 00:00:00+00','android','us','organic',0,1,0,0,0,0,1.0,0,0.0,0.0,0.0),
+        ('2026-01-04 00:00:00+00','ios','us','paid_search',0,0,0,0,0,0,null,0,0.0,null,null)
         """
     )
     connection.sql(
+        "create view main_live_strategy.mart_live_strategy__daily_kpis as"
+        " select cast(day as date) as activity_date_utc, * exclude (day) from raw_mart"
+    )
+    connection.sql(
         """
-        create table main_live_strategy.dim_live_strategy__config_versions as select * from (values
-          ('config_001', timestamp '2026-01-01', 'season_10', 1.0, 1.0),
-          ('config_002', timestamp '2026-01-03 12:00:00', 'season_11', 1.28, 0.8))
+        create view main_live_strategy.dim_live_strategy__config_versions as
+        select config_version_id, cast(effective_from_utc as timestamp) as effective_from_utc,
+               season_id, upgrade_cost_multiplier, event_reward_multiplier
+        from (values
+          ('config_001', timestamptz '2026-01-01 00:00:00+00', 'season_10', 1.0, 1.0),
+          ('config_002', timestamptz '2026-01-03 12:00:00+00', 'season_11', 1.28, 0.8))
           t(config_version_id, effective_from_utc, season_id, upgrade_cost_multiplier,
             event_reward_multiplier)
         """
     )
     connection.sql(
         """
-        create table main_live_strategy.stg_live_strategy__live_events as select * from (values
-          ('live_event_001', 'winter_campaign', timestamp '2026-01-02', timestamp '2026-01-04',
-           'season_10'))
+        create view main_live_strategy.stg_live_strategy__live_events as
+        select live_event_id, event_name, cast(starts_at_utc as timestamp) as starts_at_utc,
+               cast(ends_at_utc as timestamp) as ends_at_utc, season_id
+        from (values
+          ('live_event_001', 'winter_campaign', timestamptz '2026-01-02 00:00:00+00',
+           timestamptz '2026-01-04 00:00:00+00', 'season_10'))
           t(live_event_id, event_name, starts_at_utc, ends_at_utc, season_id)
         """
     )
@@ -123,6 +135,23 @@ def test_the_as_of_date_is_not_exported_and_the_files_are_hashed(tmp_path: Path)
     for name, entry in manifest["files"].items():
         assert entry["sha256"] == hashlib.sha256((out / name).read_bytes()).hexdigest()
     assert manifest["files"]["kpi_daily.csv"]["rows"] == len(rows_of(out / "kpi_daily.csv"))
+
+
+@pytest.mark.parametrize("zone", ["Asia/Kolkata", "America/Los_Angeles"])
+def test_the_machines_time_zone_changes_no_byte(tmp_path: Path, zone: str) -> None:
+    db = build_db(tmp_path)
+    here = tmp_path / "here"
+    export(db, ["platform"], AS_OF, here)
+    there = tmp_path / "there"
+    completed = subprocess.run(
+        [sys.executable, "-m", "analytics_lab.export_release", "--db", str(db),
+         "--scenario", "live_strategy", "--segments", "platform",
+         "--as-of", "2026-01-05T00:00:00Z", "--out", str(there)],
+        capture_output=True, text=True, check=False, cwd=LAB, env={**os.environ, "TZ": zone},
+    )
+    assert completed.returncode == 0, completed.stderr
+    for name in sorted(p.name for p in here.iterdir()):
+        assert (there / name).read_bytes() == (here / name).read_bytes(), name
 
 
 def test_the_calendar_holds_releases_inside_the_data_and_not_the_starting_configuration(
