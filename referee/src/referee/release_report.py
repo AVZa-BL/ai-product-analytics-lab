@@ -416,12 +416,13 @@ def _assumptions(report: dict[str, Any]) -> list[str]:
 
 def _quality(report: dict[str, Any], limit: int) -> list[str]:
     lines = []
-    for rule_id in ("REL-002", "REL-003", "REL-005", "REL-016", "REL-017"):
+    for rule_id in ("REL-001", "REL-002", "REL-003", "REL-004", "REL-005", "REL-016", "REL-017"):
         finding = _by_rule(report, rule_id)
         if finding is None:
             continue
-        names = ", ".join(markdown.code(e["kpi"]) for e in finding["evidence"]["kpis"])
-        lines.append(f"- {rule_id}: {finding['title']}: {names}")
+        kpis = finding["evidence"].get("kpis")
+        names = "" if kpis is None else ": " + ", ".join(markdown.code(e["kpi"]) for e in kpis)
+        lines.append(f"- {rule_id}: {finding['title']}{names}")
     if not lines:
         lines.append("- No data-quality rule fired.")
     return lines

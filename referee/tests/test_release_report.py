@@ -206,3 +206,40 @@ def test_the_markdown_helpers_moved_out_of_the_results_report_are_the_same(value
     """`referee.report` imports these under their old names; its tests pin them there."""
     assert markdown.code(value) == span
     assert markdown.text("a|b") == "a\\|b" and markdown.text("variant_b") == "variant_b"
+
+
+def test_a_clear_review_says_in_the_memo_that_no_data_quality_rule_fired(
+    capsys, tmp_path: Path
+) -> None:
+    folder = export(tmp_path / "e")
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "referee_release_spec_version: 1\nid: t\ntitle: T\nowner: o\n"
+        "release: {release_id: rel_1}\npre_period_days: 56\npost_period_days: 28\n"
+    )
+    code, out, _ = run(
+        capsys, [str(spec), str(folder), "--release-id", "rel_1", "--format", "memo"]
+    )
+
+    assert code == 0 and "- No data-quality rule fired." in out
+    assert "Verdict: **clear**" in out and "## Data-quality qualification" in out
+
+
+def test_an_invalid_review_has_a_text_report_and_a_memo_without_windows(
+    capsys, tmp_path: Path
+) -> None:
+    """A release the data cannot place has no windows and no read KPI: both renderers still work
+    and say why, and the memo's data-quality section lists the rule that blocked."""
+    folder = export(tmp_path / "e", days=40)  # the data ends before the release
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "referee_release_spec_version: 1\nid: t\ntitle: T\nowner: o\n"
+        "release: {release_id: rel_1}\npre_period_days: 56\npost_period_days: 28\n"
+    )
+    code, text, _ = run(capsys, [str(spec), str(folder), "--release-id", "rel_1"])
+    _, memo, _ = run(capsys, [str(spec), str(folder), "--release-id", "rel_1", "--format", "memo"])
+
+    assert code == 1 and "Verdict: INVALID" in text and "REL-001" in text
+    assert "not placed in the data: see REL-001" in text
+    assert "Verdict: **invalid**" in memo and "not_readable" in memo
+    assert "- REL-001: The release cannot be placed in the data" in memo
