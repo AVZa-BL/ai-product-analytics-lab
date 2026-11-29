@@ -188,7 +188,7 @@ def bad_calendar(old: str, new: str) -> dict[str, str]:
             "kpi_daily.csv:3: the row repeats line 2",
         ),
         ({"kpi_daily__csv": DAILY[:-9]}, "the file ends in the middle of a row"),
-        ({"kpi_daily__csv": DAILY.replace("\n", '\n"', 1)}, "not readable as CSV"),
+        ({"kpi_daily__csv": DAILY.replace("\n", '\n"', 1)}, "kpi_daily.csv:8: not readable as CSV"),
         (
             bad_catalogue("kind: rate", "kind: ratio"),
             "kpi_catalogue.yaml: kpis[2].kind: must be one of",
@@ -208,12 +208,20 @@ def bad_calendar(old: str, new: str) -> dict[str, str]:
         ({"kpi_catalogue__yaml": "kpis: []\nsegments: [a]\nkpis: []\n"}, "duplicate key 'kpis'"),
         ({"kpi_catalogue__yaml": "- not\n- a mapping\n"}, "kpi_catalogue.yaml: must be a mapping"),
         (
+            {"kpi_catalogue__yaml": CATALOGUE + "extra: 1\n"},
+            "kpi_catalogue.yaml: spec: unknown key 'extra'",
+        ),
+        (
             bad_calendar("2026-04-05T10:00:00Z", "2026-04-05T10:00:00"),
             "release_calendar.csv:2: column 'released_at_utc'",
         ),
         (bad_calendar("2026-04-05T10:00:00Z", "2026-04-05T10:00:00+02:00"), "must be in UTC"),
         (
             bad_calendar("2026-04-09T00:00:00Z", "2026-03-09T00:00:00Z"),
+            "'ends_at_utc': must be after",
+        ),
+        (
+            bad_calendar("2026-04-09T00:00:00Z", "2026-04-01T00:00:00Z"),  # ends when it starts
             "'ends_at_utc': must be after",
         ),
         (bad_calendar(",true,", ",yes,"), "release_calendar.csv:3: column 'holdout'"),
