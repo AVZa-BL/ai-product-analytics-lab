@@ -170,6 +170,9 @@ _PROPERTY = _obj(
         "reuses_existing": _BOOL,
     }
 )
+# The property object is defined once and referenced twice. Written out twice, the schema is too
+# large for the API's output-grammar compiler (HTTP 400 "compiled grammar is too large").
+_PROPERTY_REF = {"$ref": "#/$defs/property"}
 _EVIDENCE = _obj(
     {
         "kind": {"type": "string", "enum": list(get_args(EvidenceKind))},
@@ -192,7 +195,7 @@ PROPOSAL_SCHEMA: dict[str, Any] = _obj(
                     "priority": {"type": "string", "enum": list(get_args(Priority))},
                     "rationale": _TEXT,
                     "evidence": _EVIDENCE,
-                    "properties": {"type": "array", "items": _PROPERTY},
+                    "properties": {"type": "array", "items": _PROPERTY_REF},
                 }
             ),
         },
@@ -203,7 +206,7 @@ PROPOSAL_SCHEMA: dict[str, Any] = _obj(
                     "name": _TEXT,
                     "rationale": _TEXT,
                     "evidence": _EVIDENCE,
-                    "add_properties": {"type": "array", "items": _PROPERTY},
+                    "add_properties": {"type": "array", "items": _PROPERTY_REF},
                 }
             ),
         },
@@ -221,7 +224,7 @@ PROPOSAL_SCHEMA: dict[str, Any] = _obj(
         "assumptions": _TEXTS,
         "open_questions": _TEXTS,
     }
-)
+) | {"$defs": {"property": _PROPERTY}}
 
 
 # --- Validation -----------------------------------------------------------------------------
