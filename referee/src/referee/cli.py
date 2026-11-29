@@ -35,7 +35,6 @@ from referee.display import cap_listing, for_line
 from referee.loader import LoadError, load_release_spec, load_spec
 from referee.monitor import monitor_report, render_monitor_text
 from referee.release_data import ReleaseDataError, load_release_export
-from referee.release_page import render_release_page
 from referee.release_report import release_report, render_release_memo, render_release_text
 from referee.release_review import review_release
 from referee.release_spec import ReleaseSpec
@@ -162,12 +161,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     release.add_argument(
         "--format",
-        choices=("text", "json", "memo", "html"),
+        choices=("text", "json", "memo"),
         default="text",
-        help=(
-            "output format (default: text); memo is a decision memo in markdown, html a static "
-            "page with one chart for each KPI (no script, no external resource)"
-        ),
+        help="output format (default: text); memo is a decision memo in markdown",
     )
 
     narrate = commands.add_parser(
@@ -376,7 +372,6 @@ def _review_release(args: argparse.Namespace) -> int:
         "json": render_json,
         "memo": render_release_memo,
         "text": render_release_text,
-        "html": render_release_page,
     }
     sys.stdout.write(renderers[args.format](report))
     return EXIT_BLOCKED if report["verdict"] in ("invalid", "breach") else EXIT_OK
