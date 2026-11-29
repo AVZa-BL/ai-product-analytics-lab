@@ -29,8 +29,11 @@ last complete day before it. The mart's rows for cohorts that are immature at an
 (a D7 retention of a player installed 3 days before) hold the final values of the whole build; a
 reader that is given an earlier as-of date must leave them out by the catalogue's `maturity_days`.
 
-The CSV is written by Python, not by DuckDB, so the machine's time zone cannot change a byte
-(checked with the zone set to UTC, Asia/Kolkata and America/Los_Angeles). A lab test
+The exporter sets DuckDB's session time zone to UTC: the dbt views cast timestamps with time zone
+to dates and timestamps in the session's zone, so without it a machine in another zone shifts every
+date and instant. With it the four files are identical with the machine's zone set to UTC,
+Asia/Kolkata and America/Los_Angeles (checked on the fixture; the lab test checks it on a small mart
+built from the same kind of views). The CSV is written by Python. A lab test
 (`tests/analysis/test_export_release.py`) regenerates the four files from the build and compares
 them byte for byte; it runs in the live-strategy job of CI, after dbt has built the mart, and is
 skipped where there is no build.
