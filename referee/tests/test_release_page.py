@@ -58,3 +58,19 @@ def test_quotes_and_closing_tags_in_a_title_cannot_leave_their_element(
 
     assert attack not in out and "<b>" not in out
     assert out.count("<title>") == 1 and out.count("</title>") == 1
+
+
+def test_a_page_where_no_kpi_has_a_chart_says_why_in_each_section(capsys, tmp_path: Path) -> None:
+    folder = export(tmp_path / "e", days=40)  # the data ends before the release
+    spec = tmp_path / "s.yaml"
+    spec.write_text(
+        "referee_release_spec_version: 1\nid: t\ntitle: T\nowner: o\n"
+        "release: {release_id: rel_1}\npre_period_days: 56\npost_period_days: 28\n"
+    )
+    code, out, _ = run(
+        capsys, [str(spec), str(folder), "--release-id", "rel_1", "--format", "html"]
+    )
+
+    assert code == 1 and "<svg" not in out and "Verdict: invalid" in out
+    assert "could not be placed in the data" in out
+    assert out.count("Not readable") >= 3 and "REL-001" in out

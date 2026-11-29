@@ -188,6 +188,12 @@ def calendar_row(release_id: str, at: str, ends: str = "", kind: str = "config")
         (calendar_row("early", "2026-01-20T10:00:00Z"), "pre"),
         (calendar_row("same_day", "2026-03-01T12:00:00Z"), "day0"),
         (calendar_row("later", "2026-03-20T00:00:00Z"), "post"),
+        (calendar_row("last_second", "2026-03-29T23:59:59Z"), "post"),  # the horizon's last second
+        (calendar_row("first_instant", "2026-01-04T00:00:00Z"), "pre"),  # the baseline's first
+        (
+            calendar_row("touches", "2025-12-01T00:00:00Z", "2026-01-04T00:00:00Z", "live_event"),
+            "pre, reaching the release",
+        ),  # ends exactly when the baseline starts
         (
             calendar_row("long", "2025-12-01T00:00:00Z", "2026-02-01T00:00:00Z", "live_event"),
             "pre, reaching the release",
@@ -210,6 +216,7 @@ def test_another_release_inside_a_window_is_listed_where_it_falls(
         calendar_row("before", "2025-12-31T23:59:59Z"),  # before the baseline starts
         calendar_row("after", "2026-03-30T00:00:00Z"),  # after the last day of the horizon
         calendar_row("twin", "2026-03-01T00:00:00Z"),  # the same instant: the same change
+        calendar_row("horizon_edge", "2026-03-30T00:00:00Z"),  # the first instant after the horizon
         calendar_row("ended", "2025-11-01T00:00:00Z", "2025-12-31T00:00:00Z", "live_event"),
     ],
 )
@@ -420,3 +427,21 @@ def test_the_mix_of_the_labs_d7_retention_is_the_labs_own_decomposition() -> Non
     assert reading.mix == pytest.approx(-0.017049, abs=5e-7)
     assert reading.within == pytest.approx(-0.014848, abs=5e-7)
     assert reading.standardised == pytest.approx(0.196965, abs=5e-7)
+
+
+def test_a_look_taken_at_midday_reads_only_the_days_that_have_ended(tmp_path: Path) -> None:
+    as_of = datetime.combine(DAY0 + timedelta(days=20), datetime.min.time(), UTC).replace(hour=12)
+    review = run(tmp_path, as_of=as_of)
+    through = {r.id: r.post_dates[-1] for r in review.context.reads}
+
+    # a day is final one day after it ends plus its maturity; the as-of date itself is not read
+    assert through["dau"] == DAY0 + timedelta(days=19)
+    assert through["d7"] == DAY0 + timedelta(days=12)
+
+
+def test_a_kpi_with_no_readable_day_says_when_its_first_post_day_will_be(tmp_path: Path) -> None:
+    as_of = datetime.combine(DAY0 + timedelta(days=4), datetime.min.time(), UTC)
+    review = run(tmp_path, as_of=as_of)
+    d7 = next(r for r in review.context.reads if r.id == "d7")
+
+    assert d7.first_readable_on == DAY0 + timedelta(days=9)  # day 1, its maturity of 7, a day
