@@ -120,15 +120,16 @@ def test_segments_are_summed_and_the_grid_is_complete(tmp_path: Path) -> None:
 
 
 def test_the_as_of_date_is_not_exported_and_the_files_are_hashed(tmp_path: Path) -> None:
-    out = tmp_path / "out"
+    out = tmp_path / "made" / "on" / "demand" / "out"  # the folder and its parents are made
+    before = Path.cwd()
     manifest = export(build_db(tmp_path), ["platform"], AS_OF, out)
+    assert Path.cwd() == before  # the export runs from the database's folder and comes back
     dates = {r["metric_date"] for r in rows_of(out / "kpi_daily.csv")}
     assert max(dates) == "2026-01-04"  # a day is complete only when the as-of date has begun
 
-    # a second export into the same folder changes no byte and leaves the caller where it was
-    before, written = Path.cwd(), (out / "kpi_daily.csv").read_bytes()
+    # a second export into the same folder changes no byte
+    written = (out / "kpi_daily.csv").read_bytes()
     export(tmp_path / "game_analytics" / "dev.duckdb", ["platform"], AS_OF, out)
-    assert Path.cwd() == before
     assert (out / "kpi_daily.csv").read_bytes() == written
     assert json.loads((out / "manifest.json").read_text()) == manifest
     assert manifest["exported_at_utc"] == "2026-01-05T00:00:00Z"
