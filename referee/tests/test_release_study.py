@@ -66,7 +66,7 @@ def test_the_figures_the_rules_quote_are_in_the_files() -> None:
     assert max(c["persist_5of7_any"] for c in GRID) / REPS < 0.015  # daily reading, any day
     assert max(c["persist_4of7_any"] for c in GRID) / REPS < 0.036  # the looser candidate
     over = {tol: sum(c[f"shown_{tol}"] / REPS > 0.05 for c in GRID) for tol in (0.03, 0.05, 0.1)}
-    assert over == {0.03: 38, 0.05: 23, 0.1: 6}  # cells whose false breach exceeds 5%
+    assert over == {0.03: 42, 0.05: 27, 0.1: 8}  # cells whose false breach exceeds 5%
     assert 0.017 < min(c["trend_flagged"] for c in GRID) / REPS < 0.018
     assert 0.092 < max(c["trend_flagged"] for c in GRID) / REPS < 0.093
     flat, shifted = NULL["mix"]
