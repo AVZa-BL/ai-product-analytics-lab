@@ -1,4 +1,4 @@
-"""The release rules, REL (design handoff, section 6): what a before/after review of a release
+"""The release rules, REL (design section 30, section 6): what a before/after review of a release
 shipped to everyone can and cannot say.
 
 Each rule reads a `ReleaseContext` (`referee.release_review`) and returns the evidence that

@@ -1,4 +1,4 @@
-"""The statistics of a release review (design handoff, section 5): a weekday baseline, a daily
+"""The statistics of a release review (design section 30, section 5): a weekday baseline, a daily
 band, the level change with a moving-block bootstrap interval, persistence, a trend check and
 the mix decomposition.
 
@@ -293,7 +293,7 @@ def describe(baseline: Baseline) -> tuple[float, float, float]:
 def nearest_cell(
     weeks: int, horizon: int, seasonality: float, ar: float, noise: float
 ) -> dict[str, float | int]:
-    """The null cell of the release studies nearest to a series (design handoff 5.2 and 11):
+    """The null cell of the release studies nearest to a series (design section 30, 5.2 and 11):
     the closest pre window in weeks, then the closest horizon, then the closest weekday amplitude,
     autocorrelation and (on a log scale) noise. Rates are shares of the cell's series or days."""
     from referee.release_rates_table import COLUMNS, REPS, ROWS

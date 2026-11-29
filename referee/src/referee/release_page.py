@@ -1,4 +1,4 @@
-"""A static HTML page for a release report (design handoff, section 7, step R7).
+"""A static HTML page for a release report (design section 30, section 7, step R7).
 
 One file: no script, no external resource, a Content-Security-Policy that allows inline styles
 only. A header with the release, day 0, the verdict and the fixed sentence; for each KPI its state

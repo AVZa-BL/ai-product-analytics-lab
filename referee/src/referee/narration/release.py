@@ -1,4 +1,4 @@
-"""The narration layer on a release report (design handoff section 8, step R8, option A).
+"""The narration layer on a release report (design section 30, section 8, step R8, option A).
 
 `python -m referee narrate REPORT` on the JSON of `review-release --format json`. The same
 guarantee as for a results report (design 24.1), with no model anywhere: every word on the page is

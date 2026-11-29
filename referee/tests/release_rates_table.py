@@ -3,7 +3,7 @@
     python tests/release_rates_table.py > src/referee/release_rates_table.py
 
 The release report prints the band's nominal coverage and, beside it, what the studies measured
-for the nearest cell of their grid (design handoff sections 5.2 and 11). The package cannot read
+for the nearest cell of their grid (design section 30, sections 5.2 and 11). The package cannot read
 `docs/`, so the rows it quotes are copied into the generated module, one for each null cell of the
 grid: the settings (pre weeks, horizon days, weekday amplitude and noise in whole percent, the
 AR(1) coefficient in tenths) and counts out of `REPS` series, which are exact. A test runs this

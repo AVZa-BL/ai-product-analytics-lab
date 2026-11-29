@@ -1,5 +1,5 @@
-"""The report of a release review: JSON, text and a decision memo from one dict (design handoff,
-section 7).
+"""The report of a release review: JSON, text and a decision memo from one dict (design
+section 30).
 
 `release_report` turns a `ReleaseReview` into plain data, and the renderers read that dict and
 nothing else, so the text and the memo cannot say what the JSON does not. No timestamp, host or

@@ -1,4 +1,4 @@
-"""Read a release export: four files, read in full (design handoff, section 4.1).
+"""Read a release export: four files, read in full (design section 30, section 4.1).
 
 `kpi_daily.csv` (one row per date, segment combination and KPI, numerator and denominator),
 `release_calendar.csv`, `kpi_catalogue.yaml` and `manifest.json`. The reader follows the

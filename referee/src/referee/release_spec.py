@@ -1,4 +1,4 @@
-"""Typed, validated release specification for Referee (design handoff, section 4.2).
+"""Typed, validated release specification for Referee (design section 30, section 4.2).
 
 A release spec registers, before the data is looked at, what a release review reads: the
 release, the whole weeks before it that form the baseline, the horizon after it, which KPIs of

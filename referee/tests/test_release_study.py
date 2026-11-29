@@ -1,4 +1,4 @@
-"""The committed release studies (design handoff section 11): that the files are what the module
+"""The committed release studies (design section 30, section 11): that the files are what the module
 makes, and that the figures the rules quote are in them."""
 
 import json
@@ -60,7 +60,7 @@ def test_a_cell_is_the_same_cell_every_time() -> None:
 
 
 def test_the_figures_the_rules_quote_are_in_the_files() -> None:
-    """REL-011, REL-012, REL-013 and REL-018 print these (the rule texts and the handoff)."""
+    """REL-011, REL-012, REL-013 and REL-018 print these (the rule texts and design section 30)."""
     coverage = [c["inside_days"] / c["days"] for c in GRID]
     assert min(coverage) > 0.934 and max(coverage) < 0.954  # within 1.5 points of 95%
     assert max(c["persist_5of7_any"] for c in GRID) / REPS < 0.015  # daily reading, any day

@@ -15,6 +15,7 @@ Under development, in milestones. 100% by milestone count: all five milestones i
 | 3 | Synthetic experiment in the lab's hybrid scenario | Done |
 | 4 | Results review, `review-results` CLI, decision memo | Done: the export reader and the statistics (4a), the data-fit rules (4b-1), the effect rules (4b-2: RES-004, RES-007 and RES-008, with the design rule DES-009), the report and command (4c-1), the lab's `first_seen_at_utc` column (4c-2) and the decision memo, `--format memo` (4c-3) |
 | 5 | Narration layer: `referee narrate` answers four kinds of question about a saved results report with the engine's own sentences and numbers rounded to six significant digits, and refuses by code what its router recognises as another kind of question; an optional path lets a command of the user's choice select what to show, by identifier. Built and tested offline with fake narrators and a stub subprocess; the model path has been run live once with a model, on one synthetic report: 24 of 24 calls returned a selection that passed the checks, and whether a selection is relevant is not measured. A checker for model-written restatements was probed by language-model agents and a program, not through Referee, and no model was run for it: 0 of the 82 catalogue sentences contain none of the study's loaded words under its full list and 70 under the digits-only ablation, and the checker admitted 0 of 28 hand-written harmful probes under the full list (9 and 26 of 28 under the qualifiers-and-digits and digits-only ablations) (docs/grounding-study.md). The catalogue is frozen as of commit `3365903`. The model-written channel is not shipped because the user decided that the model path selects and never writes. | Done: built and tested offline; run once with a model on one synthetic report |
+| Beyond the five | Release review: `review-release` compares the days after a release shipped to everyone with the weeks before it and reports a state for each KPI and a verdict, from named rules (REL), with evidence and advice (design section 30). A before/after comparison, never a causal claim. | Built and tested on the lab's synthetic data only; never exercised on a real release. Not counted in the figure above, which counts the five milestones |
 
 ## Reviewing a design
 
@@ -88,6 +89,40 @@ python -m referee review-results examples/offer-page-results.yaml \
 | `stop_for_cause` | A sample ratio mismatch (RES-001) or a late-exposure imbalance (RES-012 at blocker level): find the cause before reading anything | 1 |
 
 These words are the monitor's own, not the verdicts of `review-results`. The report lists progress (players against the registered n and days against the registered minimum, which are numbers, never a status), every metric the spec declares with its role and whether it could be read and why not (a metric is never skipped silently), the primary metric's interval so far with no p value, and each guardrail with its interval and number of players. A guardrail beyond its tolerance is `attention` at an interim look, never a stop: an unadjusted 95% interval read at several looks raises false blockers (design section 25), and Referee has no error budget over looks yet. The cohort test (RES-007) and the heavy-tail note (RES-008) are not run. `--format text` or `json`; no memo. A primary metric whose column the export does not hold is refused (status 2) with the reason; any other declared metric that cannot be read is a line of the ledger.
+
+## Reviewing a release
+
+`review-release` reads a release spec and an export of daily KPIs, and compares the days after a release that was shipped to everyone (no holdout) with the weeks before it. It is an interrupted time series, a before/after comparison: it says what moved, by how much against the weekday baseline of the weeks before, whether that is beyond a tolerance the spec registered, and what else happened in the window. It never says the release caused anything, and keeping, shipping or rolling back is not decided here. From this folder:
+
+```bash
+python -m referee review-release examples/season-11-update.yaml \
+    tests/data/live_strategy_release_1000 --release-id config_002
+python -m referee review-release examples/season-11-update.yaml \
+    tests/data/live_strategy_release_1000 --release-id config_002 \
+    --as-of 2026-04-30T00:00:00Z --format memo
+```
+
+The export is four files (`kpi_daily.csv`, `release_calendar.csv`, `kpi_catalogue.yaml`, optionally `manifest.json`; the lab's exporter writes them, `analytics-lab/src/analytics_lab/export_release.py`). Each KPI gets a state and the release a verdict:
+
+| State of a KPI | When |
+| --- | --- |
+| `as_expected` | within the band and the registered tolerance over its readable days (it does not say the release had no impact) |
+| `watch` | a guardrail possibly beyond its tolerance (REL-011), a KPI persistently outside its band (REL-012) or the expected KPI moved the other way (REL-014) |
+| `breach` | a guardrail beyond its tolerance on the whole 95% interval (REL-011 shown) |
+| `too_early` | no readable day after the release yet |
+| `not_readable` | a data-fit rule names it |
+
+| Verdict | Meaning | Exit status |
+| --- | --- | --- |
+| `invalid` | a data-fit rule (REL-001 to REL-004) blocks | 1 |
+| `breach` | a KPI is in breach | 1 |
+| `watch` | a KPI is on watch | 0 |
+| `too_early` | no KPI could be read | 0 |
+| `clear` | nothing blocks or warns; not "no impact" | 0 |
+
+Status 2 means the spec or the export cannot be read, 3 a failure inside Referee. Without `--release-id` the calendar's ids are listed. `--format` is `text`, `json`, `memo` (the lab's decision-memo template) or `html` (one static file: no script, no external resource, one chart for each KPI). The same inputs give the same bytes, and the report carries the spec's fingerprint and the SHA-256 of each file. The rules and their notes are in [`docs/rules.md`](docs/rules.md) (group REL); `python -m referee narrate REPORT` reads a release report too, by code alone (`docs/narration.md`).
+
+What was measured, on synthetic series with no change at all (5,000 in each of 162 cells, `docs/simulations/release_null.json`): the daily band held 93.5% to 95.4% of days; a guardrail breach was *shown* on more than 5% of series in 42 cells at a 3% tolerance, mostly with daily noise of 40% of the level, which is about the noise of the lab's own series, so there a shown breach should be read as possible. What was not: any real release or product, the band's coverage on the lab's series, how the page looks in browsers other than one Chromium, and how `narrate` routes a question about a release (no evaluation set).
 
 ## Asking questions about a saved review
 

@@ -1,4 +1,4 @@
-"""The studies of design handoff section 11: how the release review's band and rules behave on
+"""The studies of design section 30, section 11: how the release review's band and rules behave on
 synthetic daily series with known truth.
 
     python tests/release_simulation.py --workers 4 --out-dir docs/simulations
@@ -276,7 +276,7 @@ def study(reps: int = REPS, workers: int = 1) -> tuple[dict, dict]:
     }
     null = {
         "what": "S1 and S3 of the release review's studies: a true change of zero (design "
-        "handoff section 11), synthetic series.",
+        "design section 30, 11), synthetic series.",
         **head,
         "cells": run(cell_null, null_cells(reps)),
         "mix": run(cell_mix, [(i, shift, reps // 5) for i, shift in enumerate((False, True))]),

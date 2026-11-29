@@ -335,9 +335,9 @@ does not run these rules.
 
 ## Release rules (REL)
 
-A release rule looks at a release spec and an export of daily KPIs (`review-release`, design handoff
-`docs/design/2026-10-29-review-release-handoff.md` section 6), not at an experiment. A release
-was shipped to everyone with no holdout, so the review is a before/after comparison, an
+A release rule looks at a release spec and an export of daily KPIs (`review-release`, design
+section 30), not at an experiment. A release was shipped to everyone with no holdout, so the
+review is a before/after comparison, an
 interrupted time series: it says what moved against the weeks before the release, whether that is
 beyond the registered tolerance, and what else happened in the window. It never says the release
 caused anything. Each KPI gets a state (`as_expected`, `watch`, `breach`, `too_early`,

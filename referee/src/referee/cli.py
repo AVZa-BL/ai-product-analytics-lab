@@ -330,7 +330,7 @@ def _read_release_spec(path: str) -> ReleaseSpec | None:
 
 
 def _review_release(args: argparse.Namespace) -> int:
-    """`review-release` (design handoff, section 7): advisory, and a breach or an invalid
+    """`review-release` (design section 30, section 7): advisory, and a breach or an invalid
     review exits 1 so that a scheduled run can alert on it."""
     spec = _read_release_spec(args.spec)
     if spec is None:

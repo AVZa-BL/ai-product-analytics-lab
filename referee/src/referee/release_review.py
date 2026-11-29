@@ -1,4 +1,4 @@
-"""A release review: the spec and the export read together (design handoff, sections 5 to 6).
+"""A release review: the spec and the export read together (design section 30, sections 5 to 6).
 
 `analyse` turns a validated release spec and a release export into a `ReleaseContext`: the
 windows, and for each selected KPI the series, the baseline, the level change and the checks the

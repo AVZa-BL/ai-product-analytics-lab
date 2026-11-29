@@ -13,8 +13,8 @@
 # can never be a breach), what the release was meant to do, and the segments the mix check
 # reads.
 #
-# The command, `review-release`, is step R6 of docs/design/2026-10-29-review-release-handoff.md
-# and is not built yet; until then this file is read by the tests, which pin its fingerprint.
+# The command is `review-release` (design section 30); run it against the committed lab export:
+# python -m referee review-release examples/season-11-update.yaml tests/data/live_strategy_release_1000 --release-id config_002
 referee_release_spec_version: 1
 id: season_11_update_2026_04
 title: Season 11 update (upgrade costs +28%, event rewards -20%)

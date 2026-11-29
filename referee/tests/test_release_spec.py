@@ -1,4 +1,4 @@
-"""The release spec (handoff section 4.2): fully valid or rejected with every violation."""
+"""The release spec (design section 30, 4.2): fully valid or rejected with every violation."""
 
 import copy
 import pickle
