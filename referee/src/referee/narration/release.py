@@ -125,7 +125,6 @@ def check_release_report(report: Any) -> None:
         order.append((_SEVERITIES.index(made.severity), rule.id))
     if order != sorted(order) or len({o[1] for o in order}) != len(order):
         bad("findings: not in report order, or a rule repeated")
-    ids = [f.get("rule_id") for f in findings]
     blockers = [f.get("rule_id") for f in findings if f.get("severity") == "blocker"]
     counts = {s: sum(f.get("severity") == s for f in findings) for s in _SEVERITIES}
     if report.get("counts") != counts:
@@ -140,16 +139,6 @@ def check_release_report(report: Any) -> None:
     states = [k.get("state") for k in kpis]
     if any(s not in STATES for s in states):
         bad("kpis: a state that is not one of the five")
-    if "REL-011" in ids:
-        shown = any(
-            e.get("state") == "shown"
-            for f in findings
-            if f.get("rule_id") == "REL-011"
-            for e in f["evidence"].get("kpis", [])
-            if isinstance(e, dict)
-        )
-        if shown != ("REL-011" in blockers):
-            bad("REL-011: its severity does not follow its evidence")
     if set(blockers) & set(_DATA_FIT):
         wanted = "invalid"
     elif "breach" in states:

@@ -148,3 +148,162 @@ def test_a_release_report_that_fails_the_check_is_status_two(capsys, tmp_path: P
     status, out, err = page(capsys, tmp_path, None, report)
 
     assert (status, out) == (2, "") and "cannot be used as a results report" in err
+
+
+# --- A report in each verdict, built from the golden and kept consistent ----------------------
+
+
+def variant(drop=(), states=None, add=(), **evidence):
+    """The golden with some findings dropped or added (by the catalogue's own `Rule.finding`), the
+    states of its KPIs set, and counts, blocking rules, groups and verdict made to follow."""
+    report = copy.deepcopy(REPORT)
+    rules = {rule.id: rule for rule in RELEASE_RULES}
+    findings = [f for f in report["findings"] if f["rule_id"] not in drop]
+    for rule_id, found in add:
+        made = rules[rule_id].finding(found)
+        findings.append(
+            {
+                "rule_id": rule_id,
+                "severity": made.severity,
+                "title": made.title,
+                "evidence": found,
+                "why_it_matters": made.why_it_matters,
+                "remediation": made.remediation,
+                "references": list(made.references),
+            }
+        )
+    rank = {"blocker": 0, "warning": 1, "info": 2}
+    report["findings"] = sorted(findings, key=lambda f: (rank[f["severity"]], f["rule_id"]))
+    for kpi in report["kpis"]:
+        kpi["state"] = (states or {}).get(kpi["kpi"], kpi["state"])
+    blockers = [f["rule_id"] for f in report["findings"] if f["severity"] == "blocker"]
+    report["counts"] = {s: sum(f["severity"] == s for f in report["findings"]) for s in rank}
+    report["blocking_rule_ids"] = blockers
+    report["blocking_groups"] = {
+        "data": [r for r in blockers if r in ("REL-001", "REL-002", "REL-003", "REL-004")],
+        "harm": [r for r in blockers if r == "REL-011"],
+    }
+    kinds = {k["state"] for k in report["kpis"]}
+    report["verdict"] = (
+        "invalid"
+        if report["blocking_groups"]["data"]
+        else "breach"
+        if "breach" in kinds
+        else "watch"
+        if "watch" in kinds
+        else "clear"
+        if "as_expected" in kinds
+        else "too_early"
+    )
+    return report
+
+
+ALL = {k["kpi"]: "as_expected" for k in REPORT["kpis"]}
+GAP = (
+    "REL-002",
+    {
+        "kpis": [{"kpi": "dau", "days_missing": 1, "first_missing": ["2026-03-05"]}],
+        "pre_period_days": 56,
+    },
+)
+
+
+@pytest.mark.parametrize(
+    ("report", "verdict"),
+    [
+        (variant(drop=("REL-011",), states={**ALL, "d7_retention": "watch"}), "watch"),
+        (variant(drop=("REL-011",), states=ALL), "clear"),
+        (variant(drop=("REL-011",), states={k: "too_early" for k in ALL}), "too_early"),
+        (variant(drop=("REL-011",), states={k: "not_readable" for k in ALL}), "too_early"),
+        (variant(add=(GAP,)), "invalid"),
+    ],
+)
+def test_a_consistent_report_of_every_verdict_passes_and_a_wrong_verdict_does_not(
+    report: dict, verdict: str
+) -> None:
+    assert report["verdict"] == verdict
+    check_release_report(copy.deepcopy(report))
+    for wrong in {"breach", "watch", "clear", "too_early", "invalid"} - {verdict}:
+        tampered = copy.deepcopy(report)
+        tampered["verdict"] = wrong
+        with pytest.raises(ReportError, match="verdict"):
+            check_release_report(tampered)
+
+
+def test_a_number_that_is_not_finite_is_refused_wherever_it_is() -> None:
+    for place in ("spec", "findings", "kpis"):
+        report = copy.deepcopy(REPORT)
+        node = report[place][0] if place != "spec" else report["spec"]
+        node["x"] = [{"y": float("nan")}]
+        with pytest.raises(ReportError, match="not finite"):
+            check_release_report(report)
+
+
+# --- What the pages print ---------------------------------------------------------------------
+
+
+def test_numbers_print_with_separators_and_without_trailing_zeros(capsys, tmp_path) -> None:
+    report = copy.deepcopy(REPORT)
+    entry = report["findings"][0]["evidence"]["kpis"][0]
+    entry.update(
+        {"days": 1234, "estimate": 100.0, "low": 0.5, "high": -0.0489444444, "tolerance": 3}
+    )
+    entry["outside_days"] = True  # a bool is not a number to print
+    _, out, _ = page(capsys, tmp_path, "what should we do next?", report)
+
+    line = next(ln for ln in out.splitlines() if ln.startswith("  KPI d7_retention: registered"))
+    assert "readable days: 1,234" in line and "change against the baseline: 100;" in line
+    assert "lower end of the 95% interval: 0.5;" in line
+    assert "upper end of the 95% interval: -0.0489444;" in line
+    assert "registered tolerance: 3;" in line and "days outside the band" not in line
+
+
+def test_effect_numbers_are_withheld_beside_an_invalid_verdict_and_other_numbers_stay(
+    capsys, tmp_path: Path
+) -> None:
+    report = variant(
+        drop=("REL-011",),
+        add=(
+            GAP,
+            (
+                "REL-011",
+                copy.deepcopy(REPORT["findings"][0]["evidence"])
+                | {"kpis": [{**REPORT["findings"][0]["evidence"]["kpis"][0], "state": "possible"}]},
+            ),
+        ),
+    )
+    assert report["verdict"] == "invalid"
+    _, out, _ = page(capsys, tmp_path, "what should we do next?", report)
+    _, shown, _ = page(capsys, tmp_path, "what should we do next?")
+
+    line = next(ln for ln in out.splitlines() if ln.startswith("  KPI d7_retention"))
+    assert "registered tolerance: 0.03" in line and "readable days: 28" in line
+    for label in ("change against the baseline", "interval"):
+        assert label not in line and label in shown
+    assert "KPI dau: days missing: 1" in out  # the gap's own numbers are not effects
+
+
+def test_a_review_with_nothing_to_say_and_a_rule_that_did_not_fire(capsys, tmp_path) -> None:
+    quiet = variant(drop=("REL-011", "REL-005", "REL-010", "REL-013", "REL-015"), states=ALL)
+    check_release_report(copy.deepcopy(quiet))
+    rollback = page(capsys, tmp_path, "should we ship it?", quiet)[1]
+    causal = page(capsys, tmp_path, "was it the novelty?", quiet)[1]
+    part = page(capsys, tmp_path, "what about Germany?", quiet)[1]
+    summary = page(capsys, tmp_path, None, quiet)[1]
+    checked = page(capsys, tmp_path, "what was checked?", REPORT)[1]
+
+    assert "  none: the rules that ran raised no blocker or warning." in rollback
+    assert "other releases in the window" not in causal and "before/after comparison" in causal
+    assert "REL-013 warning" not in part and "no other breakdown" in part
+    assert "The rules that ran raised no finding." in summary
+    assert "REL-015 ran and raised an info finding" in checked  # not "a info"
+    assert "REL-011 ran and raised a blocker finding" in checked
+
+
+def test_a_question_about_why_is_answered_as_a_summary_even_if_it_names_a_results_rule(
+    capsys, tmp_path: Path
+) -> None:
+    _, out, _ = page(capsys, tmp_path, "Why is the guardrail flagged?")
+
+    assert "Question understood as: a summary of the review." in out
+    assert "[REL-011.why.1]" in out
