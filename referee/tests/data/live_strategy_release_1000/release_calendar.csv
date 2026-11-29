@@ -1,0 +1,6 @@
+release_id,title,released_at_utc,kind,ends_at_utc,holdout,scope
+live_event_001,Live event winter_campaign (season_10),2026-01-21T00:00:00Z,live_event,2026-02-15T00:00:00Z,false,all players
+config_002,"Configuration config_002 (season_11): upgrade costs x1.28, event rewards x0.80",2026-04-01T00:00:00Z,config,,false,all players
+live_event_002,Live event season_update (season_11),2026-04-01T00:00:00Z,live_event,2026-06-30T00:00:00Z,false,all players
+config_003,"Configuration config_003 (season_11): upgrade costs x1.20, event rewards x0.85",2026-05-01T12:00:00Z,config,,false,all players
+config_004,"Configuration config_004 (season_11): upgrade costs x1.15, event rewards x0.90",2026-05-31T18:00:00Z,config,,false,all players
