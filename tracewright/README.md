@@ -14,7 +14,7 @@ All example data is synthetic. The repository contains no production, customer, 
 | --- | --- | --- |
 | 1 | Tracking-plan schema, 12 review rules, `review-plan` | Done |
 | 2 | `propose`: feature documents + current plan → proposal with types and reasons; `import-plan` from CSV | Done, see *What is verified* |
-| 3 | Run `propose` on a real design document with a real model, and judge the proposals against what an analyst would write | Next. Needs an API key and one real document |
+| 3 | Run `propose` on a real design document with a real model, and judge the proposals against what an analyst would write | Run once live on the synthetic example (see *What is verified*); a real document is still needed |
 | 4 | Read the current tracking from a **Google Sheet** (recognises common headers, `--map` for the rest, `--dry-run` to check) | Built and tested against stand-ins for Google; never run against a real sheet |
 | 5 | Compare a plan with events actually observed in an export (drift) | Planned |
 
@@ -30,8 +30,9 @@ Nothing here is built yet.
 
 - **Verified by tests (offline):** the schema and its validation, the document loader, the evidence check, the collision/type/naming checks and the merge, the repair loop, the report files (golden files), the CSV and spreadsheet importer (column recognition, value cleaning, two hand-written example layouts, the Google Sheets reader against stand-ins for Google and against a server on this machine), and the **real Anthropic SDK against a mocked HTTP transport**: the request body (including repair feedback), the streaming parse (including thinking blocks), a refusal, a truncated or otherwise unfinished response, an empty one, HTTP errors 400, 401, 403, 404, 429 and 500, a connection that fails before or during the response, and missing credentials or a missing profile. The tests run with the Anthropic credentials of the machine removed from the environment and from the home directory, and a test that opens a non-local network connection fails.
 - **Not verified:** a read from a real Google Sheet (no Google account was available), or the steps for getting a Google access token. See [`docs/google-sheets.md`](docs/google-sheets.md).
-- **Not verified:** a live call to a model. No API credentials were available where this was built, so `propose` has never run against the real API. The request shape follows the SDK documentation and is accepted by the SDK, but the API's own validation of it has not been exercised.
-- **Not evaluated:** how good the proposals are. The worked example below is **hand-written** to show what the output looks like and to exercise the checks; it is not model output. Judge proposal quality on your own documents before trusting it.
+- **Verified live, once, on the synthetic example only:** `propose` ran against the real API (`claude-opus-5-5`, effort `high`): the request and output schema were accepted, and the first attempt passed every check (6,187 tokens in, 13,066 out, about 111 s). The API had first rejected the output schema as too large (HTTP 400, "compiled grammar is too large") until the property object was defined once and referenced; that fix is merged, and a minimal request with the repository's schema is accepted. The run itself used an equivalent patched schema; it has not been repeated with the merged code.
+- **Not verified:** the repair loop on real model output (nothing needed repair), any real design document, and any real Google Sheet. One run on one short synthetic document says little about how often the checks fire.
+- **Not evaluated:** how good the proposals are. An agent compared the one live proposal with the hand-written reference; no analyst has judged it. The worked example below is **hand-written** to show what the output looks like and to exercise the checks; it is not model output. Judge proposal quality on your own documents before trusting it.
 
 ## Try it without a model
 
