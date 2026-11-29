@@ -127,7 +127,6 @@ def read_mart(db: Path, segments: Sequence[str]) -> pd.DataFrame:
     with _working_directory(db.parent):
         connection = duckdb.connect(str(db.name), read_only=True)
         try:
-            connection.sql("set TimeZone = 'UTC'")
             return connection.sql(" union all ".join(parts)).df()
         finally:
             connection.close()
@@ -137,7 +136,6 @@ def read_calendar(db: Path, first_date: datetime) -> list[dict[str, str]]:
     with _working_directory(db.parent):
         connection = duckdb.connect(str(db.name), read_only=True)
         try:
-            connection.sql("set TimeZone = 'UTC'")
             configs = connection.sql(
                 f"select config_version_id, effective_from_utc, season_id, upgrade_cost_multiplier,"
                 f" event_reward_multiplier from {CONFIG_VERSIONS}"
