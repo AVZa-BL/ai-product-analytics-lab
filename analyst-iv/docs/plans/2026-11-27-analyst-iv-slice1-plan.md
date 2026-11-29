@@ -33,7 +33,7 @@ Tests need no network and no key. T25 (manual) needs `ANTHROPIC_API_KEY`. The de
 
 ## Index of the tasks
 
-Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 1,345. Risk is the planning stage's judgement of how costly a mistake in the task would be.
+Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 1,421. Risk is the planning stage's judgement of how costly a mistake in the task would be.
 
 | Task | Title | Layer | Depends on | Files created | Tests | Risk |
 | --- | --- | ---: | --- | --- | ---: | --- |
@@ -46,19 +46,19 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 | [T06](#task-t06--table-and-text-readers-strict-csv-classified-by-columns-markdown-and-plain-text) | Table and text readers: strict CSV classified by columns, Markdown and plain text | 2 | T01, T02 | `tests/test_reader_csv.py`, `tests/test_reader_text.py`, `src/analyst_iv/readers/text.py`, `src/analyst_iv/readers/csv.py` | 43 | medium |
 | [T07](#task-t07--word-reader-refuse-what-python-docx-cannot-see-read-paragraphs-tables-headers-comments) | Word reader: refuse what python-docx cannot see, read paragraphs, tables, headers, comments | 2 | T01, T02 | `tests/docx_builder.py`, `tests/test_reader_docx.py`, `src/analyst_iv/readers/docx.py` | 21 | medium |
 | [T08](#task-t08--computed-entries-what-of-referees-output-may-be-cited-no-effect-size-when-invalid) | Computed entries: what of Referee's output may be cited, no effect size when invalid | 2 | T01, T02, T04 | `tests/test_computed.py`, `src/analyst_iv/computed.py` | 23 | medium |
-| [T09](#task-t09--gates-what-referees-verdict-lets-the-report-say-and-recommend-the-ship-allow-list-no-verdict-gates) | Gates: what Referee's verdict lets the report say and recommend, the ship allow-list, no-verdict gates | 2 | T04 | `tests/test_gates.py`, `src/analyst_iv/gates.py` | 88 | high |
+| [T09](#task-t09--gates-what-referees-verdict-lets-the-report-say-and-recommend-the-ship-allow-list-no-verdict-gates) | Gates: what Referee's verdict lets the report say and recommend, the ship allow-list, no-verdict gates | 2 | T04 | `tests/test_gates.py`, `src/analyst_iv/gates.py` | 91 | high |
 | [T10](#task-t10--field-table-every-leaf-of-referees-spec-as-a-closed-claim-path-with-the-d7-whitelist) | Field table: every leaf of Referee's spec as a closed claim path, with the D7 whitelist | 2 | T04 | `tests/test_fields.py`, `src/analyst_iv/fields.py` | 30 | medium |
 | [T11](#task-t11--staging-a-recorded-data-mapping-becomes-a-contract-shaped-export-or-a-list-of-questions) | Staging: a recorded data mapping becomes a contract-shaped export, or a list of questions | 3 | T04, T05, T06 | `tests/test_staging.py`, `src/analyst_iv/staging.py` | 27 | high |
 | [T12](#task-t12--image-reader-bytes-checked-without-a-decoder-figures-read-as-strings-replay-tied-to-the-image) | Image reader: bytes checked without a decoder, figures read as strings, replay tied to the image | 3 | T01, T02, T03, T05 | `tests/png_builder.py`, `tests/test_reader_image.py`, `src/analyst_iv/readers/image.py` | 49 | high |
 | [T13](#task-t13--draft-schema-strict-parsing-draft-prompt-and-the-evidence-rules-v1-v3-v4) | Draft schema, strict parsing, draft prompt, and the evidence rules V1, V3, V4 | 3 | T02, T03, T04, T05, T08, T09 | `tests/test_draft.py`, `tests/test_verify_evidence.py`, `src/analyst_iv/draft.py`, `src/analyst_iv/verify_evidence.py` | 57 | high |
 | [T14](#task-t14--inputs-door-validate-every-input-read-it-number-the-facts-read-images-last) | Inputs door: validate every input, read it, number the facts, read images last | 4 | T02, T03, T05, T06, T07, T12 | `tests/test_inputs.py`, `src/analyst_iv/inputs.py` | 25 | medium |
 | [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 35 | high |
-| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 201 | high |
+| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 202 | high |
 | [T17](#task-t17--mapping-claims-with-quotes-the-d7-whitelist-questions-instead-of-guesses-the-documents-to-verdict-chain) | Mapping: claims with quotes, the D7 whitelist, questions instead of guesses, the documents-to-verdict chain | 4 | T01, T02, T03, T04, T05, T06, T10, T11 | `tests/test_mapping.py`, `src/analyst_iv/mapping.py`, `examples/briefs/offer-page.md`, `examples/briefs/clean-offer.md`, `examples/replays/offer-page.map.json`, `examples/replays/clean-offer.map.json` | 73 | high |
-| [T18](#task-t18--report-markdown-and-json-every-referee-finding-rendered-by-code-v8-prose-escaping-the-counts-report-the-allow-list-note) | Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note | 4 | T02, T04, T05, T09, T11, T13 | `tests/test_report.py`, `src/analyst_iv/report.py` | 60 | medium |
+| [T18](#task-t18--report-markdown-and-json-every-referee-finding-rendered-by-code-v8-prose-escaping-the-counts-report-the-allow-list-note) | Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note | 4 | T02, T04, T05, T09, T11, T13 | `tests/test_report.py`, `src/analyst_iv/report.py` | 63 | medium |
 | [T19](#task-t19--verify-composed-the-draft-step-repair-then-drop-and-list-the-tamper-table-on-two-real-runs) | Verify composed, the draft step (repair, then drop and list), the tamper table on two real runs | 5 | T02, T03, T04, T05, T06, T08, T09, T13, T15, T16, T17, T18 | `tests/test_verify.py`, `src/analyst_iv/verify.py`, `examples/replays/offer-page.draft.json`, `examples/replays/clean-offer.draft.json` | 20 | high |
-| [T20](#task-t20--counts-mapping-cells-and-claims-checked-by-code-questions-instead-of-guesses-a-per-arm-summary) | Counts mapping: cells and claims checked by code, questions instead of guesses (a per-arm summary) | 5 | T02, T03, T04, T05, T06, T07, T14, T17 | `tests/test_counts.py`, `src/analyst_iv/counts.py`, `examples/briefs/offer-summary.md`, `examples/summaries/offer-summary.csv`, `examples/replays/offer-summary.map.json` | 166 | high |
-| [T21](#task-t21--counts-readout-as-a-function-a-per-arm-summary-to-a-readout-without-a-referee-verdict-offline-end-to-end) | Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end | 6 | T02, T03, T04, T05, T08, T09, T14, T18, T19, T20 | `tests/test_readout_counts.py`, `src/analyst_iv/readout_counts.py`, `examples/replays/offer-summary.draft.json` | 7 | medium |
+| [T20](#task-t20--counts-mapping-cells-and-claims-checked-by-code-questions-instead-of-guesses-a-per-arm-summary) | Counts mapping: cells and claims checked by code, questions instead of guesses (a per-arm summary) | 5 | T02, T03, T04, T05, T06, T07, T14, T17 | `tests/test_counts.py`, `src/analyst_iv/counts.py`, `examples/briefs/offer-summary.md`, `examples/summaries/offer-summary.csv`, `examples/replays/offer-summary.map.json` | 232 | high |
+| [T21](#task-t21--counts-readout-as-a-function-a-per-arm-summary-to-a-readout-without-a-referee-verdict-offline-end-to-end) | Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end | 6 | T02, T03, T04, T05, T08, T09, T14, T18, T19, T20 | `tests/test_readout_counts.py`, `src/analyst_iv/readout_counts.py`, `examples/replays/offer-summary.draft.json` | 10 | medium |
 | [T22](#task-t22--readout-pipeline-as-a-function-offline-end-to-end-seven-cases-three-goldens-one-hostile-input) | Readout pipeline as a function, offline end to end: seven cases, three goldens, one hostile input | 7 | T02, T03, T04, T05, T07, T08, T09, T11, T12, T14, T17, T18, T19, T20, T21 | `tests/test_readout.py`, `src/analyst_iv/readout.py`, `tests/golden/offer-page/readout.md`, `tests/golden/clean-offer/readout.md`, `tests/golden/needs-answers/readout.md` | 16 | high |
 | [T23](#task-t23--cli-analyst-iv-readout-exit-statuses-replay-or-live-never-overwrite-without---force) | CLI: analyst-iv readout, exit statuses, replay or live, never overwrite without --force | 8 | T03, T04, T05, T18, T22 | `tests/test_cli.py`, `src/analyst_iv/cli.py`, `src/analyst_iv/__main__.py` | 23 | low |
 | [T24](#task-t24--documentation-project-readme-root-readme-row-d9-wording-what-is-verified-and-what-is-not) | Documentation: project README, root README row (D9 wording), what is verified and what is not | 9 | T00, T23 | `README.md` (replaces the stub of T00), `../README.md` (patch) | 0 (3 shell checks) | low |
@@ -3352,7 +3352,7 @@ git commit -m "feat(analyst-iv): add the model layer: SDK call, offline replay, 
 
 ## Task T04 — Referee bridge on real fixtures: the clean synthetic export and the counts-level calls
 
-**Why.** Every Referee fixture committed in the repository is invalid, so nothing yet shows what a clear or a caution review looks like in the typed form the gates and the report read, or what Referee's own counts-level statistics return for two arms. This task adds the one module that imports Referee and reads the keys of its reports, with Referee's refusals as data that list every problem (Pipeline step 4, Error handling bullet 3, D6); a generator of clean synthetic exports and the spec edits that climb from clear to invalid (Testing bullet 3, Refinements: direct statistics calls and clean fixture); the evidence of the one finding the ship allow-list reads (A2); the 28-day export on which Referee says nothing about players left out under a clear verdict (B1); the fields of Referee's report that tell whether a test ran to its plan, whom no count holds and whether the adjusted estimate is to be read (a covariate that differs between the arms), each read as a key that stops the run when Referee moves it; and `run_counts`, which calls Referee's functions on two counts (A1).
+**Why.** Every Referee fixture committed in the repository is invalid, so nothing yet shows what a clear or a caution review looks like in the typed form the gates and the report read, or what Referee's own counts-level statistics return for two arms. This task adds the one module that imports Referee and reads the keys of its reports, with Referee's refusals as data that list every problem (Pipeline step 4, Error handling bullet 3, D6); a generator of clean synthetic exports and the spec edits that climb from clear to invalid (Testing bullet 3, Refinements: direct statistics calls and clean fixture); the evidence of the one finding the ship allow-list reads (A2); the 28-day export on which Referee says nothing about players left out under a clear verdict (B1); the fields of Referee's report that tell whether a test ran to its plan, whom no count holds and whether the adjusted estimate is to be read (a covariate that differs between the arms), each read as a key that stops the run when Referee moves it; the registered stopping rule, read from the validated spec beside the direction and the alpha (a spec that has none is legal and reads as `None`: it is Referee's own design blocker and no error here); and `run_counts`, which calls Referee's functions on two counts (A1).
 
 **Files.**
 - Create: `analyst-iv/src/analyst_iv/referee_bridge.py`, `analyst-iv/tests/clean_export.py`, `analyst-iv/tests/referee_runs.py`, `analyst-iv/tests/test_referee_bridge.py`, `analyst-iv/tests/test_referee_counts.py`
@@ -3367,7 +3367,7 @@ The tests run the real Referee on real exports: the one committed in the sibling
 | Test | Guards | Missed without it |
 | --- | --- | --- |
 | `test_the_committed_export_reviews_to_the_committed_golden` (one run of about 4 s) | The committed export under Referee's example spec: verdict invalid with blockers RES-001 and RES-002, design revise with DES-001, the four design findings before the six results findings (RES-001, 002, 007, 008, 012, 013) with their severities after escalation (RES-008 a warning). Equal to Referee's golden JSON in layout, text and type and in numbers at 1e-9: every results finding with its texts and evidence, the summary lines, who was assigned and analysed, the export time and its source, the effect table (three arms, two rows, not readable, underpowered), the experiment, Referee's version and the spec's fingerprint; and the registered values of the example spec. Every Referee name the bridge imports is called by one of the tests of this task, so under the CI filter that runs this job on any change in `referee/`, a rename fails in the same pull request (D6). | A renamed function or a changed report key shows only in the full pipeline; a field read from the wrong key (why it matters and remediation swapped, analysed for assigned, observed days for planned days) reaches the report unseen. |
-| `test_the_clean_exports_climb_the_ladder_from_clear_to_invalid` (9 rows) | On 21 days of data: a 21-day plan is clear with no finding; a 14-day plan is caution with RES-007 alone (the data are longer than the plan: the gates close it, Referee does not); no procedure block is design revise (PRO-001) while the results review stays clear; a `purchases_7d` guardrail at tolerance 0.9, 0.5 and 0.3 is clear with one comparison the data cannot rule a breach out of, caution with a RES-004 warning, invalid with a RES-004 blocker, each with its comparison counts. On 14 days of data: plans of 14 and 13 days are caution with RES-007 alone, and a spec whose direction, alpha, sidedness and unit are not the usual ones comes through. Every row also checks that the blockers are the blocker findings of their own review, that observed days are the length of the export and planned days the plan's, that every registered value is the spec's own, that nobody was left out, that Referee does not call the export interim (each row is exported after its planned end) and that no player was assigned before a start date. | No committed fixture is non-invalid, so clear, caution, the guardrail clause of V7 and the allow-list's evidence have no real run behind them; a registered value read from the wrong key (alpha from power) or a constant that equals the usual case shows only on the one spec that differs; an interim flag or a count of ignored players that is a constant. |
+| `test_the_clean_exports_climb_the_ladder_from_clear_to_invalid` (9 rows) | On 21 days of data: a 21-day plan is clear with no finding; a 14-day plan is caution with RES-007 alone (the data are longer than the plan: the gates close it, Referee does not); no procedure block is design revise (PRO-001) while the results review stays clear and the registered stopping rule is `None`; a `purchases_7d` guardrail at tolerance 0.9, 0.5 and 0.3 is clear with one comparison the data cannot rule a breach out of, caution with a RES-004 warning, invalid with a RES-004 blocker, each with its comparison counts. On 14 days of data: plans of 14 and 13 days are caution with RES-007 alone, and a spec whose direction, alpha, sidedness, unit and stopping rule (sequential) are not the usual ones comes through. Every row also checks that the blockers are the blocker findings of their own review, that observed days are the length of the export and planned days the plan's, that every registered value is the spec's own, that nobody was left out, that Referee does not call the export interim (each row is exported after its planned end) and that no player was assigned before a start date. | No committed fixture is non-invalid, so clear, caution, the guardrail clause of V7 and the allow-list's evidence have no real run behind them; a registered value read from the wrong key (alpha from power) or a constant that equals the usual case shows only on the one spec that differs (a stopping rule that is a constant, or a missing one read as fixed_horizon, shows only on the sequential spec and on the one with no procedure block); an interim flag or a count of ignored players that is a constant. |
 | `test_the_clean_spec_keeps_the_minimum_at_14_days_unless_the_plan_is_shorter` (3 rows) | Plans of 13, 14 and 28 days have minimums of 13, 14 and 14. | T09 and T16 build their rows from this helper: a minimum above the plan is a refused spec, and one that follows a long plan blocks a shorter test (RES-003) with no row to say why. |
 | `test_the_cohort_finding_carries_the_evidence_the_allow_list_reads` (2 rows) | On the 14-day export RES-007 is the only finding, a warning, with `summary.flagged` 0 and one `tests` entry (variant_b, purchased_7d, not_evaluated, window_holds_fewer_than_3_blocks); with session units the entry's reason is `unit_not_independent` while `plans.variant_b.reason` is still `window_holds_fewer_than_3_blocks`. | The ship allow-list (A2) reads evidence nobody has seen; a predicate on the plan's reason would let a ship through on units that are not independent. |
 | `test_the_recomputed_statistics_are_the_ones_referee_prints_in_its_findings` | On the committed run the sample ratio test equals RES-001's evidence (counts, expected counts to 2 decimals, chi-square to 4, p, degrees of freedom, method), the power plan equals RES-002's (required per arm, 6,321 in all against 2,835 achievable) and the guardrail summary's line is RES-004's quiet line; on a clean run all three exist (400 and 400 not flagged, 418 required, no guardrail). | 'Recomputed statistics' is empty on a clean run, whose JSON carries none, or differs from the finding Referee prints when the rule fires. |
@@ -3735,6 +3735,9 @@ def assert_registered(view: SpecView, spec: dict[str, Any]) -> None:
     )
     assert view.randomization_unit == spec["population"]["randomization_unit"]
     assert view.has_covariate is ("pre_period_covariate" in design)
+    # No procedure block, or no stopping rule in it, is a legal spec: Referee's design review
+    # blocks it (PRO-001), and the view says None.
+    assert view.stopping_rule == spec.get("procedure", {}).get("stopping_rule")
 
 
 def results_findings(run: RefereeRun) -> list:
@@ -3754,6 +3757,7 @@ def with_units(spec: dict[str, Any], unit: str) -> dict[str, Any]:
 def with_other_registered_values(spec: dict[str, Any]) -> dict[str, Any]:
     spec["hypothesis"]["direction"] = "decrease"
     spec["design"].update(alpha=0.01, sided="one_sided")
+    spec["procedure"]["stopping_rule"] = "sequential"
     return with_units(spec, "session")
 
 
@@ -4502,7 +4506,7 @@ Both test files stop at their first import (the error of the second is quoted, t
 
 ### Step 3 — write the implementation
 
-The bridge builds each view from the report that Referee itself writes (`results_report` and `design_report`: their keys and layout are pinned by Referee's golden test, and the committed-run test here compares types as well as values, so the evidence reaches the other modules as lists, strings and numbers) and the registered values from the validated spec. Three things a clean run's report does not carry are added by calling Referee directly: the sample ratio test on every assigned player (the call RES-001 makes, so its numbers equal that finding's evidence when the rule fires), the power plan that Referee built for the context (the one RES-002 reads) and the summary of the guardrail report, which RES-004 prints only as a line when it is quiet. Keys that the gates depend on are read as keys: the `as_of` and `population` fields, and the `covariate` block of the effect table, which is there exactly when the spec registers a covariate, so a key or a block that Referee moves raises a `KeyError` and is never read as a default (an arm's adjusted block without an estimate has only its error, so its flag is `None`). A refusal of the spec, of the files or of the pair becomes one `RefereeRefusal` with its stage, Referee's own header and every problem, even above the 1,000 lines Referee's command prints; an export time that is not a UTC instant is refused the same way, before anything is read. `run_counts` calls the three counts-level functions, the difference first because its own checks name the arm (`treatment: 120 successes out of 100 is not possible`) and the interval's checks name none.
+The bridge builds each view from the report that Referee itself writes (`results_report` and `design_report`: their keys and layout are pinned by Referee's golden test, and the committed-run test here compares types as well as values, so the evidence reaches the other modules as lists, strings and numbers) and the registered values from the validated spec. Three things a clean run's report does not carry are added by calling Referee directly: the sample ratio test on every assigned player (the call RES-001 makes, so its numbers equal that finding's evidence when the rule fires), the power plan that Referee built for the context (the one RES-002 reads) and the summary of the guardrail report, which RES-004 prints only as a line when it is quiet. Keys that the gates depend on are read as keys: the `as_of` and `population` fields, and the `covariate` block of the effect table, which is there exactly when the spec registers a covariate, so a key or a block that Referee moves raises a `KeyError` and is never read as a default (an arm's adjusted block without an estimate has only its error, so its flag is `None`). The registered stopping rule is read from the validated spec by its plain attribute, like the direction and the alpha: a spec with no procedure block, or with none of the key, has `None` there, and a field that Referee renames stops every run at that one read with an `AttributeError`. A refusal of the spec, of the files or of the pair becomes one `RefereeRefusal` with its stage, Referee's own header and every problem, even above the 1,000 lines Referee's command prints; an export time that is not a UTC instant is refused the same way, before anything is read. `run_counts` calls the three counts-level functions, the difference first because its own checks name the arm (`treatment: 120 successes out of 100 is not possible`) and the interval's checks name none.
 
 <!-- file: analyst-iv/src/analyst_iv/referee_bridge.py -->
 ```python
@@ -4713,6 +4717,8 @@ class SpecView:
     primary_kind: Literal["binary", "continuous", "ratio"]
     randomization_unit: str
     has_covariate: bool
+    # None when the spec has no stopping rule, which Referee's design review blocks (PRO-001).
+    stopping_rule: Literal["fixed_horizon", "sequential"] | None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -4902,6 +4908,7 @@ def _spec_view(spec: ExperimentSpec) -> SpecView:
         primary_kind=spec.primary_metric.kind,
         randomization_unit=spec.population.randomization_unit,
         has_covariate=spec.design.pre_period_covariate is not None,
+        stopping_rule=spec.procedure.stopping_rule,
     )
 
 
@@ -5137,7 +5144,7 @@ difference 0.004005, p 0.0316, sample ratio check flagged: False
 
 ### Step 5 — mutation check
 
-Each change was made by hand, one at a time, on a copy of the project: 140 changes in all, each replacing one piece of text of `referee_bridge.py`, of a test helper or of the generator; 128 were made when the module was written and the last 12 after the code, for the fields that the gates later came to read. The two test files were run against the copy, stopping at the first failure, and the copy was thrown away. The repository's mutation tool was not run: its operators flip comparisons and drop statements, and what these tests guard is mostly which key is read, in what order and under which header, which a hand-made change names exactly; running it over `referee_bridge.py` before the merge is recommended and its result belongs in the pull request. In the right column `refusal[spec]` is the row `spec` of the refusal test, and so on (`keys[x]` is a row of the test of the keys that Referee moves, `start date` the test of the start date); the table lists the first test that fails.
+Each change was made by hand, one at a time, on a copy of the project: 144 changes in all, each replacing one piece of text of `referee_bridge.py`, of a test helper or of the generator; 128 were made when the module was written, 12 after the code for the fields that the gates later came to read, and the last 4 for the registered stopping rule. The two test files were run against the copy, stopping at the first failure, and the copy was thrown away. The repository's mutation tool was not run: its operators flip comparisons and drop statements, and what these tests guard is mostly which key is read, in what order and under which header, which a hand-made change names exactly; running it over `referee_bridge.py` before the merge is recommended and its result belongs in the pull request. In the right column `refusal[spec]` is the row `spec` of the refusal test, and so on (`keys[x]` is a row of the test of the keys that Referee moves, `start date` the test of the start date); the table lists the first test that fails.
 
 | Change | Caught by |
 | --- | --- |
@@ -5174,8 +5181,9 @@ Each change was made by hand, one at a time, on a copy of the project: 140 chang
 | An adjusted block's flag is a constant, or is read with a default (2 changes) | `covariate[does-not-vary]`, `keys[flagged-row]` |
 | The list of flagged arms is empty, or is read with a default (2 changes) | `covariate[differs-between-the-arms]`, `keys[flagged-arms]` |
 | The `covariate` block is read with a default, its `applied` is read with a default, or the block is never expected (3 changes) | `keys[covariate-block]`, `keys[covariate-applied]`, `covariate[usable]` |
+| The registered stopping rule is a constant `fixed_horizon` or a constant `None`, or a spec with none is read as `fixed_horizon` (3 changes) | `ladder[no-stop]`, `committed` |
 
-Two changes survive, and the plan states them instead of hiding them. `GuardrailView.not_evaluated` is read from the summary like its five neighbours, but no run here has a comparison that Referee cannot evaluate (it needs both of its references to be unmeasurable), so a constant 0 passes. `small_count_threshold` written as the number 10 instead of Referee's `SMALL_COUNT` is the same value in Referee 0.1.0; the test compares with Referee's own constant, so a copy fails the day Referee changes it. A first version of the bridge also wrote each report out as JSON text and read it back; that was dropped when the change that removed it survived: Referee 0.1.0 already returns lists, strings and numbers, so nothing could tell the two versions apart, and the type-strict comparison with the golden file guards the property instead.
+Three changes survive, and the plan states them instead of hiding them. `GuardrailView.not_evaluated` is read from the summary like its five neighbours, but no run here has a comparison that Referee cannot evaluate (it needs both of its references to be unmeasurable), so a constant 0 passes. `small_count_threshold` written as the number 10 instead of Referee's `SMALL_COUNT` is the same value in Referee 0.1.0; the test compares with Referee's own constant, so a copy fails the day Referee changes it. The registered stopping rule read with `getattr` and a default of `None` gives the same view for every spec that Referee 0.1.0 accepts: it differs only for a Referee that renames the field, which the plain read turns into an error and which only a stand-in for Referee's own spec could show. A first version of the bridge also wrote each report out as JSON text and read it back; that was dropped when the change that removed it survived: Referee 0.1.0 already returns lists, strings and numbers, so nothing could tell the two versions apart, and the type-strict comparison with the golden file guards the property instead.
 
 What the first draft of the tests had and the final tests do not, each cut because every change was still caught without it. Five reference rows of the counts tests were run with the kept rows against the 20 changes of `run_counts` in the matrix and then cut: the contract's D1 example (treatment 150 of 500 against control 120 of 500; it catches 6 of the 20, none alone), the worked example with its arms swapped (6, none alone), a near-100% arm (495 of 500 against 480 of 500; 6, none alone), the sample ratio check of 997 against 781 (3, none alone) and the refusal for 100 of 100 against 0 of 100 (2, none alone). In the bridge tests the rows for an unknown arm, for a missing metric column and for a ratio metric are one row with two problems (all three reach the same `except ResultsError` line, and a row with two problems also catches the change that keeps only the first); the row 'a UTC instant passes' is the `as_of_time` and `as_of_source` assertion of two export-time rows; the naive timestamps are in two files and number 1,120, above the 1,000 lines Referee's command prints, which also catches the header without thousands separators and a list cut at 1,000.
 
@@ -5191,7 +5199,7 @@ git commit -m "feat(analyst-iv): add the Referee bridge, the clean synthetic exp
 - Not done on purpose: nothing is redacted here (T08 withholds under an invalid verdict and under a flagged sample ratio check; the views hold Referee's numbers as it prints them); the views have no field for the report's `secondary_metrics`, `origin_sensitivity` or a finding's `references`, so none of them is read; `run_counts` looks at no name (two arms with one name would share a key of the sample ratio view; the counts mapping, T20, refuses that before) and at no count beyond what Referee refuses; `load_spec_file`, which only the tests and the example specs use, lets Referee's own `LoadError` and `SpecError` through.
 - Known gaps: the header of a refusal of the files counts with Referee's `total` and the list holds at most the 10,000 problems Referee keeps (the generated files have 560 rows, so a larger file is not exercised); the `manifest` label of the export time's source and an `OSError` after Referee's checks (a file that vanishes) are not tested, because the staged exports have no manifest and a vanishing file is a bug; the guardrail summary is read for one guardrail on one arm; the adjusted estimate is pinned to Referee's own output on a synthetic covariate, not derived independently; only Referee 0.1.0 and this machine were used, so the floats are compared at 1e-9 and the summary lines as text, as Referee's own text goldens do.
 - The two test files take about 25 s together on this machine, not the 8 s of the plan's estimate: the committed review alone is 4 s, each of the three guardrail runs 2 s, each of the eleven runs of the covariate and key rows about 1 s. No row was found that could be dropped to save the time, so the estimate in the plan is what is wrong.
-- Evidence limits: the 140 changes are hand-made and were chosen after the code was written, so a fault nobody thought of is not shown to be caught, and `tools/mutation` was not run. Three checks were made once outside the replay and are not repeated by it: `mypy --strict` found nothing in the module; the three generated exports are byte for byte the files of the planning prototype, and the counts literals agree with a script of plain formulas to about 1e-15. Nothing here needs a model, a key or the network.
+- Evidence limits: the 144 changes are hand-made and were chosen after the code was written, so a fault nobody thought of is not shown to be caught, and `tools/mutation` was not run. Three checks were made once outside the replay and are not repeated by it: `mypy --strict` found nothing in the module; the three generated exports are byte for byte the files of the planning prototype, and the counts literals agree with a script of plain formulas to about 1e-15. Nothing here needs a model, a key or the network.
 
 ## Task T05 — Repair loop for every model task: bounded rounds, refuse after the repairs
 
@@ -8854,7 +8862,7 @@ git commit -m "feat(analyst-iv): add the computed entries, with no effect number
 
 ## Task T09 — Gates: what Referee's verdict lets the report say and recommend, the ship allow-list, no-verdict gates
 
-**Why.** Referee labels a results review clear, caution or invalid, but it has no flag for "significant", none for "randomised" and none for "safe to ship", and under a clear verdict it says nothing about players who were left out of the effect row because their outcome window was still open, so what the report may say and recommend has to be decided by code of our own. This task adds that code as one pure module: from a Referee run (or, for a per-arm summary where no review ran, from a counts run) it says whether causal wording and a ship recommendation are allowed, every reason when they are not, which actions stay open and which caveats the report must print (V5 and V7 conditions, Pipeline step 4, D1, D3, D4, D5, A2 the allow-list, A1 no-verdict gates, B1 windows_open under every verdict; and, from the owner's answers after the review of the built plan, C1 a hypothesis registered as two-sided never ships, C2 a test that did not run to its planned length never ships, C3 a guardrail that the data cannot verify closes ship; and, decided in the review and not yet confirmed by the owner, an alpha above 0.10 never ships and a design blocker DES-007 closes causal wording; and, from the review's findings, players left out of every count by a start date close the allow-list path, and a covariate that Referee says differs between the arms makes the comparison not randomised and its adjusted estimate not significant).
+**Why.** Referee labels a results review clear, caution or invalid, but it has no flag for "significant", none for "randomised" and none for "safe to ship", and under a clear verdict it says nothing about players who were left out of the effect row because their outcome window was still open, so what the report may say and recommend has to be decided by code of our own. This task adds that code as one pure module: from a Referee run (or, for a per-arm summary where no review ran, from a counts run) it says whether causal wording and a ship recommendation are allowed, every reason when they are not, which actions stay open and which caveats the report must print (V5 and V7 conditions, Pipeline step 4, D1, D3, D4, D5, A2 the allow-list, A1 no-verdict gates, B1 windows_open under every verdict; and, from the owner's answers after the review of the built plan, C1 a hypothesis registered as two-sided never ships, C2 a test that did not run to its planned length never ships, C3 a guardrail that the data cannot verify closes ship; and, decided in the review and not yet confirmed by the owner, an alpha above 0.10 never ships, a spec that registers a sequential stopping rule never ships and a design blocker DES-007 closes causal wording; and, from the review's findings, players left out of every count by a start date close the allow-list path, and a covariate that Referee says differs between the arms makes the comparison not randomised and its adjusted estimate not significant).
 
 **Files.**
 - Create: `analyst-iv/src/analyst_iv/gates.py`, `analyst-iv/tests/test_gates.py`
@@ -8864,12 +8872,12 @@ git commit -m "feat(analyst-iv): add the computed entries, with no effect number
 
 ### Step 1 — write the failing tests
 
-`gates.py` does no input or output, so every test is a call of `compute_gates`, `warning_on_allow_list` or `no_verdict_gates`. 68 of the 88 collected cases start from a real run of Referee made with T04's helpers (each run is made once per test session): the 21-day export is the clear branch, the 14-day export the caution branch that the allow-list can open, the 5-day and 28-day exports and the two options of the generator (a covariate that differs between the arms, a second week in which one arm loses players) the states of a test that stopped short or whose data went wrong, and the export committed in the sibling project an invalid one. A row that needs a state those runs do not reach edits the typed view of a real run with `dataclasses.replace` (a window left open on one arm, a third arm, a finding of another rule or severity, a data span of 20 days, an export marked interim, players left out by a start date, a hand-made effect table), and the cases of the allow-list predicate build the evidence of one finding by hand, including shapes that Referee never writes. The boundaries of the allow-list (14 days, 20 days), the 21 days of `short_plan`, the days of the plan against the days observed and the ceiling of the alpha are pinned by rows on each side of them and not by a test of the number. `test_ship_needs_two_arms`, `test_allowed_actions` and `test_randomised` of the task's list are not tests of their own: the three-arm row of the axis test is the first, every case of the ladder and the axis test ends in `assert_consistent`, which is the second (ship is among the allowed actions exactly when nothing closes it, and `hold`, `rerun` and `fix_tracking` always are), and the third is the two real runs of a sample ratio mismatch in the ladder (RES-011 in `sample-ratio-drift-from-week-to-week`, RES-001 in `committed-export`) with the axis row `randomisation-not-stated`.
+`gates.py` does no input or output, so every test is a call of `compute_gates`, `warning_on_allow_list` or `no_verdict_gates`. 71 of the 91 collected cases start from a real run of Referee made with T04's helpers (each run is made once per test session): the 21-day export is the clear branch, the 14-day export the caution branch that the allow-list can open, the 5-day and 28-day exports and the two options of the generator (a covariate that differs between the arms, a second week in which one arm loses players) the states of a test that stopped short or whose data went wrong, and the export committed in the sibling project an invalid one. A row that needs a state those runs do not reach edits the typed view of a real run with `dataclasses.replace` (a window left open on one arm, a third arm, a finding of another rule or severity, a data span of 20 days, an export marked interim, players left out by a start date, a hand-made effect table), and the cases of the allow-list predicate build the evidence of one finding by hand, including shapes that Referee never writes. The boundaries of the allow-list (14 days, 20 days), the 21 days of `short_plan`, the days of the plan against the days observed and the ceiling of the alpha are pinned by rows on each side of them and not by a test of the number. `test_ship_needs_two_arms`, `test_allowed_actions` and `test_randomised` of the task's list are not tests of their own: the three-arm row of the axis test is the first, every case of the ladder and the axis test ends in `assert_consistent`, which is the second (ship is among the allowed actions exactly when nothing closes it, and `hold`, `rerun` and `fix_tracking` always are), and the third is the two real runs of a sample ratio mismatch in the ladder (RES-011 in `sample-ratio-drift-from-week-to-week`, RES-001 in `committed-export`) with the axis row `randomisation-not-stated`.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_gate_ladder_on_real_runs` (29 rows) | `compute_gates` on real runs, each row giving the verdict, every code that closes causal wording, every ship blocker in the order of `SHIP_BLOCKERS`, every caveat and the blocking rule ids. Clear: the 21-day export under a 21-day plan allows causal wording and ship and prints only the three caveats of every run (its data span 21 days, which does not matter under clear). The allow-list: the 14-day export under a 14-day plan is caution with RES-007 alone, and ship is allowed with the caveat `allow_list_ship` and not `short_plan`; a 13-day plan is `plan_too_short`; the same export with session units has an RES-007 entry whose reason is `unit_not_independent` while the plan's own reason is still the allowed one, and ship is closed with `verdict_caution`; the 21-day export under a 14-day plan is `data_spans_three_weeks`, and the 14-day run with its days observed set to 20 stays open; a second warning beside the allowed one closes ship with `verdict_caution`, and on a plan of 13 days without `plan_too_short` (the allow-list is not in play); beside the allowed warning, a finding of a severity that is none of blocker, warning and info counts as a warning off the list. No export time is not a block (A4): ship stays open with the caveat `no_export_time`. Guardrails: a tolerance of 0.9, where the data cannot rule a breach out, closes ship with `guardrail_not_verified` and prints the caveat of the same name; 0.5, where a breach is possible, is caution and closes ship with `verdict_caution` and `guardrail_finding` together; 0.3, where it is shown, is invalid, closes causal wording and names RES-004 as the blocker, and with a window open on one arm lists `windows_open` too (it is listed under every verdict); its effect table is readable, so it is also the real run in which a reason that carried a number would reach an invalid readout. A verdict word that is none of the three is invalid. The committed export is invalid with five ship blockers (the invalid verdict, design revise, an unreadable effect table, a sample ratio mismatch, three arms), closes causal wording with `verdict_invalid` and `not_randomised`, names the blocking rule ids of both reviews in order, and has no `randomisation_from_brief` because RES-001 fired (the only real run of that rule; RES-011 has its own row below). The conditions added after the first version, each a real run unless it says it is hand-made: the honest tests, which stay open (a 28-day plan on the 28-day export, with the 21-day and 14-day rows above: Referee rounds the days observed up, so a test that ran its plan is never read as short); a test that stopped before its plan, closed with `ran_short_of_plan` whatever the verdict (the 21-day export under a 28-day plan taken on 2026-05-12, which Referee calls clear with no finding; the same plan without an export time, where Referee cannot call the export interim and the days still count; a 20-day plan on the 14-day export, which also prints `short_plan`, 20 being under 21; a 14-day plan on the 5-day export, which the allow-list used to ship; and, hand-made, a 21-day plan on 20 days of data, one day short); a start date that leaves 37 players out of every count (the day before it no longer counts, so 21 days of data read as 20), which closes the allow-list path with `data_spans_three_weeks` (hand-made rows: one player left out is enough under caution and 37 are no block under clear, and an allowed warning under clear is not on the allow-list path at all); an alpha of 0.1, which is at the ceiling and ships; a verdict of caution that no warning explains, which is closed (hand-made); a second week in which variant_b loses two players of three, where Referee raises RES-011 and the comparison is not randomised (the real run that fires that rule, so a renamed rule id fails here); a pre-period covariate that is 1.5 higher in variant_b, where Referee says not to read the adjusted estimate, the arm is not significant and the comparison is not randomised; and exposure recorded after the treatment, where DES-007 closes causal wording with `exposure_after_treatment` and ship with `design_revise`. | D1 and D3 flip silently; the allow-list opens on a reason it should not (session units), on data longer than the plan or on a plan that is too short; one allowed warning hides another, or an unknown severity or verdict word is waved through; a missing export time blocks, or goes unsaid; a guardrail breach the data cannot rule out is hidden under caution or under clear; a test that stopped early, a test whose start date hides days, a covariate that Referee says not to read or a design that makes the arms incomparable ships or is called causal; a renamed rule id turns a sample ratio drift into a randomised comparison. |
-| `test_each_other_ship_condition_closes_ship_alone_on_both_branches` (12 rows on 2 branches) | Each condition besides the verdict closes ship with its own code and no other, on the clear run and on the caution run that the allow-list opens: design revise (no procedure block in the spec); a design word that is neither proceed nor revise; a registered decrease against a rise in the data (not significant); a two-sided hypothesis against a rise and against a fall (the arms of the spec swapped, so the arm called control falls from 32% to 21%: `direction_unregistered` in both, because a fall cannot be told from a win); an alpha of 0.11, above the ceiling; a guardrail at tolerance 0.9 added to the spec, within its tolerance with the data unable to rule a breach out; randomisation not stated (causal wording closes too); three arms; a RES-004 finding of severity info; one window left open on one arm only, the first arm under clear and the second under caution (causal wording stays allowed); an export that Referee marks as taken before the planned end, the one condition of `ran_short_of_plan` that no real run isolates, because every real export taken early either leaves windows open or spans fewer days than its plan. Every case also checks the verdict word (the branch's name) and `assert_consistent` (the fields agree, and no reason has a digit). | A condition read on one branch only, above all the open-window condition under clear, where Referee is silent (T04 shows a 28-day export that Referee calls clear with 78 of 560 players left out of the effect row); a per-arm decision on a table of several arms; windows read on one arm; D3 that does not close ship; a two-sided hypothesis, a high alpha, a guardrail that cannot be verified or an interim export that ships on one branch. |
+| `test_gate_ladder_on_real_runs` (30 rows) | `compute_gates` on real runs, each row giving the verdict, every code that closes causal wording, every ship blocker in the order of `SHIP_BLOCKERS`, every caveat and the blocking rule ids. Clear: the 21-day export under a 21-day plan allows causal wording and ship and prints only the three caveats of every run (its data span 21 days, which does not matter under clear). The allow-list: the 14-day export under a 14-day plan is caution with RES-007 alone, and ship is allowed with the caveat `allow_list_ship` and not `short_plan`; a 13-day plan is `plan_too_short`; the same export with session units has an RES-007 entry whose reason is `unit_not_independent` while the plan's own reason is still the allowed one, and ship is closed with `verdict_caution`; the 21-day export under a 14-day plan is `data_spans_three_weeks`, and the 14-day run with its days observed set to 20 stays open; a second warning beside the allowed one closes ship with `verdict_caution`, and on a plan of 13 days without `plan_too_short` (the allow-list is not in play); beside the allowed warning, a finding of a severity that is none of blocker, warning and info counts as a warning off the list. No export time is not a block (A4): ship stays open with the caveat `no_export_time`. Guardrails: a tolerance of 0.9, where the data cannot rule a breach out, closes ship with `guardrail_not_verified` and prints the caveat of the same name; 0.5, where a breach is possible, is caution and closes ship with `verdict_caution` and `guardrail_finding` together; 0.3, where it is shown, is invalid, closes causal wording and names RES-004 as the blocker, and with a window open on one arm lists `windows_open` too (it is listed under every verdict); with a sequential stopping rule registered as well, it lists `sequential_not_checked` beside them, between the verdict and the guardrail, in the order of `SHIP_BLOCKERS`; its effect table is readable, so it is also the real run in which a reason that carried a number would reach an invalid readout. A verdict word that is none of the three is invalid. The committed export is invalid with five ship blockers (the invalid verdict, design revise, an unreadable effect table, a sample ratio mismatch, three arms), closes causal wording with `verdict_invalid` and `not_randomised`, names the blocking rule ids of both reviews in order, and has no `randomisation_from_brief` because RES-001 fired (the only real run of that rule; RES-011 has its own row below). The conditions added after the first version, each a real run unless it says it is hand-made: the honest tests, which stay open (a 28-day plan on the 28-day export, with the 21-day and 14-day rows above: Referee rounds the days observed up, so a test that ran its plan is never read as short); a test that stopped before its plan, closed with `ran_short_of_plan` whatever the verdict (the 21-day export under a 28-day plan taken on 2026-05-12, which Referee calls clear with no finding; the same plan without an export time, where Referee cannot call the export interim and the days still count; a 20-day plan on the 14-day export, which also prints `short_plan`, 20 being under 21; a 14-day plan on the 5-day export, which the allow-list used to ship; and, hand-made, a 21-day plan on 20 days of data, one day short); a start date that leaves 37 players out of every count (the day before it no longer counts, so 21 days of data read as 20), which closes the allow-list path with `data_spans_three_weeks` (hand-made rows: one player left out is enough under caution and 37 are no block under clear, and an allowed warning under clear is not on the allow-list path at all); an alpha of 0.1, which is at the ceiling and ships; a spec that registers a sequential stopping rule, which Referee calls clear with no finding (its results review does not read the rule), where causal wording stays open and ship is closed with `sequential_not_checked` alone; a verdict of caution that no warning explains, which is closed (hand-made); a second week in which variant_b loses two players of three, where Referee raises RES-011 and the comparison is not randomised (the real run that fires that rule, so a renamed rule id fails here); a pre-period covariate that is 1.5 higher in variant_b, where Referee says not to read the adjusted estimate, the arm is not significant and the comparison is not randomised; and exposure recorded after the treatment, where DES-007 closes causal wording with `exposure_after_treatment` and ship with `design_revise`. | D1 and D3 flip silently; the allow-list opens on a reason it should not (session units), on data longer than the plan or on a plan that is too short; one allowed warning hides another, or an unknown severity or verdict word is waved through; a missing export time blocks, or goes unsaid; a guardrail breach the data cannot rule out is hidden under caution or under clear; a test that stopped early, a test whose start date hides days, a covariate that Referee says not to read or a design that makes the arms incomparable ships or is called causal; a renamed rule id turns a sample ratio drift into a randomised comparison; a spec that registers a sequential stopping rule ships on a p value that is for one look at the planned end, or is left off the list of codes under a verdict that is closed anyway. |
+| `test_each_other_ship_condition_closes_ship_alone_on_both_branches` (13 rows on 2 branches) | Each condition besides the verdict closes ship with its own code and no other, on the clear run and on the caution run that the allow-list opens: design revise (no procedure block in the spec); a design word that is neither proceed nor revise; a registered decrease against a rise in the data (not significant); a two-sided hypothesis against a rise and against a fall (the arms of the spec swapped, so the arm called control falls from 32% to 21%: `direction_unregistered` in both, because a fall cannot be told from a win); an alpha of 0.11, above the ceiling; a spec that registers a sequential stopping rule (`sequential_not_checked`: Referee has no test for repeated looks, so its p value is for one look at the planned end); a guardrail at tolerance 0.9 added to the spec, within its tolerance with the data unable to rule a breach out; randomisation not stated (causal wording closes too); three arms; a RES-004 finding of severity info; one window left open on one arm only, the first arm under clear and the second under caution (causal wording stays allowed); an export that Referee marks as taken before the planned end, the one condition of `ran_short_of_plan` that no real run isolates, because every real export taken early either leaves windows open or spans fewer days than its plan. Every case also checks the verdict word (the branch's name) and `assert_consistent` (the fields agree, and no reason has a digit). | A condition read on one branch only, above all the open-window condition under clear, where Referee is silent (T04 shows a 28-day export that Referee calls clear with 78 of 560 players left out of the effect row); a per-arm decision on a table of several arms; windows read on one arm; D3 that does not close ship; a two-sided hypothesis, a high alpha, a sequential stopping rule, a guardrail that cannot be verified or an interim export that ships on one branch. |
 | `test_allow_list` (15 rows) | `warning_on_allow_list` on evidence built by hand: a row generated from each entry of `ALLOW_LIST` (a not-run test of that rule with that reason is on the list), and then everything that is not: a flagged test, an entry that was evaluated although it carries the allowed reason, a tested metric between two not-run entries, no tests, evidence whose plan has the allowed reason while its test has `unit_not_independent`, a warning of another rule, an info finding, a finding of the design review, and evidence of shapes that Referee never writes (`{}`, no `summary`, `tests` that is a tuple, an entry without a reason, an entry that is not a mapping, a reason that is a list), which close without raising. | A shortened predicate, a wrong key path or a reason matched on the plan lets ship through on a data defect; a new row of the table that the predicate cannot accept, or a predicate that names the one allowed rule instead of reading the table, is found only when someone adds a row; odd evidence stops a run with a traceback. |
 | `test_significance_is_a_named_criterion` (15 rows) | The criterion is ours, because Referee has no significance flag: the adjusted p value (not the raw one) strictly below the registered alpha (0.0499 passes, 0.05 does not, 0.02 does not when the spec registers 0.01), the sign of the difference in the registered direction (a fall against `increase` fails, against `decrease` it passes, and against `two_sided` the sign is not looked at: the arm is significant by its p value alone, its reason says the hypothesis registers no direction, and ship is closed by `direction_unregistered`), a table that Referee does not call readable fails, an adjusted estimate that Referee says is not to be read fails (its reason says so), an arm without an estimate fails with Referee's error in its reason (also when a covariate was applied and the arm has no adjusted block), half an estimate fails, the CUPED block is the row used when the covariate was applied (its p value and its difference), and with several arms every arm must be significant (three effect rows, the middle one not). Each row also checks `primary_significant`, that `not_significant` is the one ship blocker exactly when it is false (with `direction_unregistered` beside it when the hypothesis is two-sided), that no reason has a digit (the readout prints the reasons and carries no effect number when the effect is withheld), and, for four rows, that a reason that fails names the condition that failed (the alpha, the direction, Referee's own error). | Chance and a wrong reading let ship through: a p equal to alpha, the raw p, an alpha of 0.05 for every spec, a falling metric called a win, a CUPED block that is ignored or read halfway, a decision on one arm of several, an adjusted estimate that Referee says not to read judged like any other; an effect number that reaches the readout of an invalid run through the gates block. |
 | `test_no_verdict_gates` (5 rows) | On the results of `run_counts` (Referee's counts-level functions run on the counts): whatever the numbers, causal wording and ship are closed with the one code `no_verdict`, `hold`, `rerun` and `fix_tracking` stay open, `randomised` and `primary_significant` are false, there is no significance and no blocking rule; `effect_withheld` exactly when the sample ratio check ran and flagged (not when no allocation was stated); `small_counts` is printed when either arm has fewer than the run's own threshold of successes or failures (a zero-success arm, 495 of 500; exactly 10 successes and 10 failures does not warn; a run with another threshold is read at that threshold), `units_basis` and `interval_method` always. | A counts readout that can ship or claim a cause, a flagged sample ratio check that does not withhold the effect, a silent small-count interval. |
@@ -8995,6 +9003,10 @@ def with_alpha(alpha: float) -> Callable[[dict[str, Any]], None]:
         spec["design"]["alpha"] = alpha
 
     return edit
+
+
+def with_a_sequential_stopping_rule(spec: dict[str, Any]) -> None:
+    spec["procedure"]["stopping_rule"] = "sequential"  # Referee has no test for repeated looks
 
 
 def of_5_days(spec: dict[str, Any]) -> None:
@@ -9162,6 +9174,12 @@ LADDER = [
     ),
     # The registered alpha, at the ceiling.
     pytest.param(lambda: clean(edit=with_alpha(0.1)), Want("clear"), id="alpha-at-the-ceiling"),
+    # A stopping rule that Referee cannot check: its p value is for one look, at the planned end.
+    pytest.param(
+        lambda: clean(edit=with_a_sequential_stopping_rule),
+        Want("clear", ("sequential_not_checked",)),
+        id="sequential-stopping-rule",
+    ),
     # Guardrails, and what the allow-list does when a warning is not alone.
     pytest.param(
         lambda: clean(tolerance=0.9),
@@ -9222,12 +9240,15 @@ LADDER = [
         ),
         id="exposure-after-the-treatment",
     ),
-    # Invalid, and the words that count as invalid.
+    # Invalid, and the words that count as invalid. A sequential stopping rule is listed beside
+    # the other codes under every verdict, between the verdict and the guardrail.
     pytest.param(
-        lambda: with_open_window(clean(tolerance=0.3), "control"),
+        lambda: with_open_window(
+            clean(tolerance=0.3, edit=with_a_sequential_stopping_rule), "control"
+        ),
         Want(
             "invalid",
-            ("verdict_invalid", "guardrail_finding", "windows_open"),
+            ("verdict_invalid", "sequential_not_checked", "guardrail_finding", "windows_open"),
             causal=("verdict_invalid",),
             blocking=("RES-004",),
         ),
@@ -9297,6 +9318,13 @@ AXIS = [
     pytest.param(two_sided, None, True, "direction_unregistered", id="two-sided-rise"),
     pytest.param(a_two_sided_fall, None, True, "direction_unregistered", id="two-sided-fall"),
     pytest.param(with_alpha(0.11), None, True, "alpha_too_high", id="alpha-above-the-ceiling"),
+    pytest.param(
+        with_a_sequential_stopping_rule,
+        None,
+        True,
+        "sequential_not_checked",
+        id="sequential-stopping-rule",
+    ),
     pytest.param(
         with_a_guardrail_that_cannot_be_verified,
         None,
@@ -9671,7 +9699,7 @@ The test module cannot import `analyst_iv.gates`, which does not exist yet, so c
 
 Every ship condition is evaluated for every run whatever the others say, and the codes come out in the order of `SHIP_BLOCKERS`, so a run can be closed by `verdict_caution` and `guardrail_finding` together, and `windows_open` is listed under every verdict because Referee itself is silent about open windows under clear; anything outside the vocabulary closes (a verdict word counts as invalid, a design word as revise, a severity as a warning that is off the list). The allow-list path is verdict caution with at least one warning of the results review and every one on the table (a caution that no warning explains is not on it: nothing was checked), and the plan and data-span conditions belong to that path only; `warning_on_allow_list` is the one place that reads raw evidence, it reads each entry of `tests` (never the plan's reason, which stays the allowed one when the units are not independent) and closes on evidence of any other shape without raising. RES-007 is Referee's check of whether the effect differs between cohorts of first exposure, not a test for novelty (DES-003 is the rule for that), and a plan under 21 days cannot show whether an effect fades whether or not that check runs: the allow-list is Analyst's IV's own judgement on top of Referee's caution (A2), and the report says so in its own words beside the recommendation (T18).
 
-Seven conditions were added after the first version, on the owner's answers and the review's. A test that did not run to its planned length is closed on every path (`ran_short_of_plan`): Referee calls an export interim when it was taken before the planned end (the planned days and the seven days of the last outcome window after the first assignment; without an export time it cannot), and the days that the assignments span, which Referee counts from the first to the last and rounds up, are fewer than the plan. A start date puts the players assigned before it in no count and no day, so on the allow-list path they close the data-span condition (their days cannot be seen) and the report says how many they are. A hypothesis registered as two-sided names no direction, so a fall cannot be told from a win: its arm is significant by its p value alone and ship is closed (`direction_unregistered`), while causal wording is left as it was. An alpha above 0.10 closes ship (`alpha_too_high`), and a guardrail that is within its tolerance while the data cannot rule out a breach closes it too (`guardrail_not_verified`, the caveat of the same name still printed). And Referee's own flag on a covariate that differs between the arms makes the adjusted estimate not significant and the comparison not randomised, while DES-007 among the design blockers closes causal wording (`exposure_after_treatment`).
+Eight conditions were added after the first version, on the owner's answers and the review's. A test that did not run to its planned length is closed on every path (`ran_short_of_plan`): Referee calls an export interim when it was taken before the planned end (the planned days and the seven days of the last outcome window after the first assignment; without an export time it cannot), and the days that the assignments span, which Referee counts from the first to the last and rounds up, are fewer than the plan. A start date puts the players assigned before it in no count and no day, so on the allow-list path they close the data-span condition (their days cannot be seen) and the report says how many they are. A hypothesis registered as two-sided names no direction, so a fall cannot be told from a win: its arm is significant by its p value alone and ship is closed (`direction_unregistered`), while causal wording is left as it was. An alpha above 0.10 closes ship (`alpha_too_high`), and a guardrail that is within its tolerance while the data cannot rule out a breach closes it too (`guardrail_not_verified`, the caveat of the same name still printed). And Referee's own flag on a covariate that differs between the arms makes the adjusted estimate not significant and the comparison not randomised, while DES-007 among the design blockers closes causal wording (`exposure_after_treatment`). A spec that registers a sequential stopping rule is closed on every path (`sequential_not_checked`): Referee has no test for repeated looks (its own monitor says that nothing validates them), so the p value of its effect table is the p value of one look at the planned end and does not hold for data that were read more than once, and causal wording is left as it was. A spec with no stopping rule at all is not this code: Referee's design review blocks it (PRO-001) and ship is closed through the design recommendation. A design that was read more than once and registered `fixed_horizon` cannot be told from one that was not by anything in the data (Referee says of its rule PRO-001 that without a declared rule a planned stop cannot be told from a peek), so it is not detected.
 
 <!-- file: analyst-iv/src/analyst_iv/gates.py -->
 ```python
@@ -9684,9 +9712,10 @@ own (the plan and the length of the data). Every ship, under clear as well, need
 run to its planned length (ran_short_of_plan), the outcome windows closed (windows_open: no
 analysed player left out of the effect row because an outcome window was still open at the
 export), a hypothesis that names a direction (direction_unregistered), an alpha of at most
-ALPHA_CEILING and no guardrail whose breach the data cannot rule out. A per-arm summary has no
-Referee review at all: `no_verdict_gates` closes causal wording and ship and leaves hold, rerun,
-fix_tracking open.
+ALPHA_CEILING, a stopping rule that Referee can check (sequential_not_checked: it has no test
+for repeated looks, so its p value is for one look at the planned end) and no guardrail whose
+breach the data cannot rule out. A per-arm summary has no Referee review at all:
+`no_verdict_gates` closes causal wording and ship and leaves hold, rerun, fix_tracking open.
 """
 
 from __future__ import annotations
@@ -9721,6 +9750,7 @@ SHIP_BLOCKERS = (
     "not_significant",
     "direction_unregistered",  # a two-sided hypothesis: a fall cannot be told from a win
     "alpha_too_high",  # the registered alpha is above ALPHA_CEILING
+    "sequential_not_checked",  # a sequential stopping rule: Referee has no test for repeated looks
     "guardrail_finding",
     "guardrail_not_verified",  # within tolerance, but the data cannot rule out a breach
     "not_randomised",
@@ -9898,10 +9928,12 @@ def compute_gates(run: RefereeRun, *, randomisation_stated: bool) -> Gates:
     and data over at most ALLOW_LIST_MAX_OBSERVED_DAYS from which no player was left out for being
     assigned before the start date. On both paths ship needs a design recommendation of proceed, a
     significant primary metric, a hypothesis that names a direction, an alpha of at most
-    ALPHA_CEILING, no RES-004 finding of any severity, no guardrail whose breach the data cannot
-    rule out, a randomised comparison, exactly two arms, a test that ran to its planned length
-    (Referee did not mark the export interim and the assignments span at least the planned days)
-    and no outcome window left open. Every condition is evaluated whatever the others say, so a
+    ALPHA_CEILING, a stopping rule that is not sequential, no RES-004 finding of any severity, no
+    guardrail whose breach the data cannot rule out, a randomised comparison, exactly two arms, a
+    test that ran to its planned length (Referee did not mark the export interim and the
+    assignments span at least the planned days) and no outcome window left open. A spec with no
+    stopping rule at all is Referee's own design blocker (PRO-001), which closes ship through the
+    design recommendation. Every condition is evaluated whatever the others say, so a
     closed ship lists every code that applies. A verdict word outside clear, caution and invalid
     is treated as invalid and a design word other than proceed as revise (the closed defaults).
     """
@@ -9936,6 +9968,7 @@ def compute_gates(run: RefereeRun, *, randomisation_stated: bool) -> Gates:
             "not_significant": not primary_significant,
             "direction_unregistered": run.spec.direction == "two_sided",
             "alpha_too_high": run.spec.alpha > ALPHA_CEILING,
+            "sequential_not_checked": run.spec.stopping_rule == "sequential",
             "guardrail_finding": any(found.rule_id == "RES-004" for found in run.findings),
             "guardrail_not_verified": guardrails is not None and guardrails.not_verified > 0,
             "not_randomised": not randomised,
@@ -10022,9 +10055,9 @@ def no_verdict_gates(run: CountsRun) -> Gates:
 
 ```text
 $ python -m pytest tests/test_gates.py -q
-........................................................................ [ 81%]
-................                                                         [100%]
-88 passed in 0.XXs
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 0.XXs
 ```
 
 ```text
@@ -10056,16 +10089,17 @@ guardrail tolerance 0.3    invalid  causal False ship False withheld True  block
 the committed export       invalid  causal False ship False withheld True  blocking RES-001,RES-002,DES-001; blockers verdict_invalid,design_revise,not_significant,not_randomised,several_arms; extra caveats -
 ```
 
-The states that a test with a fault in its data or in its length reaches, each a real run: a two-sided hypothesis on an export in which the arm called control falls from 32% to 21% (the fall is significant and ship stays closed), a 28-day plan on 21 days of data taken early, a 14-day plan on 5 days of data (which the allow-list used to ship), a start date that leaves players out of every count on the allow-list path, a covariate that is 1.5 higher in one arm (Referee says its adjusted estimate is not to be read), and exposure recorded after the treatment:
+The states that a test with a fault in its data or in its length reaches, each a real run: a two-sided hypothesis on an export in which the arm called control falls from 32% to 21% (the fall is significant and ship stays closed), a 28-day plan on 21 days of data taken early, a 14-day plan on 5 days of data (which the allow-list used to ship), a start date that leaves players out of every count on the allow-list path, a covariate that is 1.5 higher in one arm (Referee says its adjusted estimate is not to be read), exposure recorded after the treatment, and a spec that registers a sequential stopping rule (Referee calls the results clear, and ship is closed):
 
 ```text
-$ python -c "from analyst_iv.gates import compute_gates; from tests.referee_runs import clean_run, clean_spec as s; set_ = lambda spec, part, **values: (spec[part].update(values), spec)[1]; swapped = lambda spec: (spec['arms'][0].pop('is_control'), spec['arms'][1].update(is_control=True), set_(spec, 'hypothesis', direction='two_sided'))[2]; cases = [('two-sided, the arms swapped', lambda: clean_run(swapped(s()))), ('plan 28, 21 days, exported 2026-05-12', lambda: clean_run(s(28), exported_at='2026-05-12T00:00:00Z')), ('plan 14, 5 days', lambda: clean_run(set_(s(14), 'design', min_duration_days=5), days=5)), ('plan 14, 21 days, a start date', lambda: clean_run(set_(s(14), 'design', start_utc='2026-04-12T00:00:00Z'))), ('a covariate that differs between the arms', lambda: clean_run(set_(s(), 'design', pre_period_covariate='pre_spend'), covariate_shift=1.5)), ('exposure after the treatment', lambda: clean_run(set_(s(), 'population', exposure_timing='post_treatment')))]; [print(f'{label:42} {g.verdict:8} causal {\",\".join(g.causal_blockers) or \"-\":26} ship {\",\".join(g.ship_blockers) or \"-\"}') for label, make in cases for g in [compute_gates(make(), randomisation_stated=True)]]"
+$ python -c "from analyst_iv.gates import compute_gates; from tests.referee_runs import clean_run, clean_spec as s; set_ = lambda spec, part, **values: (spec[part].update(values), spec)[1]; swapped = lambda spec: (spec['arms'][0].pop('is_control'), spec['arms'][1].update(is_control=True), set_(spec, 'hypothesis', direction='two_sided'))[2]; cases = [('two-sided, the arms swapped', lambda: clean_run(swapped(s()))), ('plan 28, 21 days, exported 2026-05-12', lambda: clean_run(s(28), exported_at='2026-05-12T00:00:00Z')), ('plan 14, 5 days', lambda: clean_run(set_(s(14), 'design', min_duration_days=5), days=5)), ('plan 14, 21 days, a start date', lambda: clean_run(set_(s(14), 'design', start_utc='2026-04-12T00:00:00Z'))), ('a covariate that differs between the arms', lambda: clean_run(set_(s(), 'design', pre_period_covariate='pre_spend'), covariate_shift=1.5)), ('exposure after the treatment', lambda: clean_run(set_(s(), 'population', exposure_timing='post_treatment'))), ('a sequential stopping rule', lambda: clean_run(set_(s(), 'procedure', stopping_rule='sequential')))]; [print(f'{label:42} {g.verdict:8} causal {\",\".join(g.causal_blockers) or \"-\":26} ship {\",\".join(g.ship_blockers) or \"-\"}') for label, make in cases for g in [compute_gates(make(), randomisation_stated=True)]]"
 two-sided, the arms swapped                clear    causal -                          ship direction_unregistered
 plan 28, 21 days, exported 2026-05-12      clear    causal -                          ship ran_short_of_plan
 plan 14, 5 days                            caution  causal -                          ship ran_short_of_plan
 plan 14, 21 days, a start date             caution  causal -                          ship data_spans_three_weeks
 a covariate that differs between the arms  clear    causal not_randomised             ship not_significant,not_randomised
 exposure after the treatment               clear    causal exposure_after_treatment   ship design_revise
+a sequential stopping rule                 clear    causal -                          ship sequential_not_checked
 ```
 
 And the gates of the worked example of the counts path, where no Referee review ran:
@@ -10077,7 +10111,7 @@ verdict none, design none, causal False, ship False, blockers ('no_verdict',), a
 
 ### Step 5 — mutation check
 
-Each change was made by hand, one at a time, by the writers of the module after its code was written, on a private copy of the project (the folder the tests run in was never touched): 193 changes, each replacing one piece of text of `gates.py` (the one that adds a row to the allow-list table replaces two). The whole of `tests/test_gates.py` was run against the copy, every failing case was recorded, and the copy was thrown away; a change counts as caught when at least one case fails. 154 of the changes were made for the first version of the module (13 of them, `C03`, `C04`, `E05`, `E26`, `E27`, `E30`, `F01`, `F02`, `F03`, `G04`, `G05`, `G14` and `G15`, were written again for the later text of the lines they replace) and 39, `K01` to `K39`, for the conditions added after it, once their code and their rows were written. The repository's mutation tool was not run: it copies the whole repository for each worker and mutates every module of the project, and what these tests guard is mostly which key is read, against which constant and on which branch, which a hand-made change names exactly; running it over `gates.py` before the merge is recommended and its result belongs in the pull request. In the right column `ladder[x]` is the row `x` of `test_gate_ladder_on_real_runs`, `axis[x-clear]` and `axis[x-caution]` the row `x` of `test_each_other_ship_condition_closes_ship_alone_on_both_branches` on the clear and on the caution branch, and `allow-list[x]`, `significance[x]` and `no-verdict[x]` the rows of the other tests; for each group the table gives the first case that fails for each of its changes, in the order of the file (at most three, then a count).
+Each change was made by hand, one at a time, by the writers of the module after its code was written, on a private copy of the project (the folder the tests run in was never touched): 202 changes, each replacing one piece of text of `gates.py` (the one that adds a row to the allow-list table replaces two). The whole of `tests/test_gates.py` was run against the copy, every failing case was recorded, and the copy was thrown away; a change counts as caught when at least one case fails. 154 of the changes were made for the first version of the module (13 of them, `C03`, `C04`, `E05`, `E26`, `E27`, `E30`, `F01`, `F02`, `F03`, `G04`, `G05`, `G14` and `G15`, were written again for the later text of the lines they replace) and 39, `K01` to `K39`, for the conditions added after it, once their code and their rows were written, and 9, `K40` to `K48`, for the sequential stopping rule, once its code and its rows were written. The repository's mutation tool was not run: it copies the whole repository for each worker and mutates every module of the project, and what these tests guard is mostly which key is read, against which constant and on which branch, which a hand-made change names exactly; running it over `gates.py` before the merge is recommended and its result belongs in the pull request. In the right column `ladder[x]` is the row `x` of `test_gate_ladder_on_real_runs`, `axis[x-clear]` and `axis[x-caution]` the row `x` of `test_each_other_ship_condition_closes_ship_alone_on_both_branches` on the clear and on the caution branch, and `allow-list[x]`, `significance[x]` and `no-verdict[x]` the rows of the other tests; for each group the table gives the first case that fails for each of its changes, in the order of the file (at most three, then a count).
 
 | Change | Caught by |
 | --- | --- |
@@ -10137,14 +10171,18 @@ Each change was made by hand, one at a time, by the writers of the module after 
 | **A covariate that Referee says not to read.** The comparison is still randomised, the adjusted estimate is read like any other, an estimate without the flag is not to be read, the reason of a flagged estimate is the one of a p value above alpha, or any covariate that was applied makes the comparison not randomised (5 changes: K27, K28, K29, K35, K39) | `ladder[covariate-differs-between-the-arms]`, `significance[cuped-block-that-referee-says-not-to-read]`, `significance[row-error-and-a-covariate]` |
 | **Exposure after the treatment.** DES-007 does not close causal wording, DES-001 does, or a DES-007 finding of the results review does (3 changes: K30, K31, K32) | `ladder[exposure-after-the-treatment]` |
 | A verdict of caution that no warning explains is on the allow-list; the rule id RES-011 is called RES-014; a missing export time closes ship (3 changes: K33, K34, K38) | `ladder[caution-without-a-warning]`, `ladder[sample-ratio-drift-from-week-to-week]`, `ladder[no-export-time]` |
+| **Added after the code. A sequential stopping rule.** It never closes ship; it closes ship for a spec that registers `fixed_horizon`; it closes ship for every spec but a `fixed_horizon` one, a spec with none included (3 changes: K40, K41, K42) | `ladder[sequential-stopping-rule]`, `ladder[plan-21-clear]`, `axis[design-revise-clear]` |
+| It closes ship under clear only, under caution only, or on the allow-list path only (3 changes: K43, K44, K45) | `ladder[guardrail-breach-shown-and-a-window-open]`, `ladder[sequential-stopping-rule]` |
+| The code is missing from the table of ship blockers; it is not listed under an invalid verdict; it is listed after the last code of the table and not between the alpha and the guardrail (3 changes: K46, K47, K48) | `ladder[sequential-stopping-rule]`, `ladder[guardrail-breach-shown-and-a-window-open]` |
 
-All 193 changes are caught. The first run of the matrix, on the first draft of the tests (124 changes), left one uncaught: that the primary metric counts only the last arm of several, because the one row with several arms had its significant arm first. It is caught now by a row of three arms whose middle one is not significant, which is also the only row that fails for 'one significant arm is enough' and 'only the first arm counts'. The other 123 changes of that run were all caught. When the conditions of the later versions had been added, the 154 changes and the first 34 of the 39 new ones (188 in all) were run again on the new tests, and one was not caught, `E03` (an unknown severity is not looked at): a verdict of caution now needs a warning to be on the allow-list, so a lone finding of an unknown severity closes ship whether it is looked at or not. The row now puts that finding beside the allowed warning, and the change is caught. `K35` to `K39` were made after that run, and the matrix of all 193 was run once more on the final 88 cases, after the cuts described below.
+All 202 changes are caught: the 193 of the earlier matrix on the 88 cases of that time, and the 9 added for the sequential stopping rule on the final 91. The first run of the matrix, on the first draft of the tests (124 changes), left one uncaught: that the primary metric counts only the last arm of several, because the one row with several arms had its significant arm first. It is caught now by a row of three arms whose middle one is not significant, which is also the only row that fails for 'one significant arm is enough' and 'only the first arm counts'. The other 123 changes of that run were all caught. When the conditions of the later versions had been added, the 154 changes and the first 34 of the 39 new ones (188 in all) were run again on the new tests, and one was not caught, `E03` (an unknown severity is not looked at): a verdict of caution now needs a warning to be on the allow-list, so a lone finding of an unknown severity closes ship whether it is looked at or not. The row now puts that finding beside the allowed warning, and the change is caught. `K35` to `K39` were made after that run, and the matrix of all 193 was run once more on the 88 cases of that time, after the cuts described below. The 9 changes of the sequential stopping rule were run on the final 91 cases. `K47` and `K48` are caught only by the real run of the invalid verdict with a guardrail breach and an open window, to which the sequential rule was added for that purpose: with the two new rows alone both survived, because nothing else listed the code beside others under an invalid verdict.
 
-The matrix was then used to take the tests apart. The list of every failing case of every change was kept, and a case that is the only one to fail for some change is the only guard of that change: 59 of the 88 cases are, and 75 of the 193 changes fail one case only. The changes added after the first run exist to show what rows are for: the second table row and the odd evidence (`A15` to `A22`), the readings that are one comparison too small or too much (`D24` to `D29`, `G14` to `G16`, `E34`), and `J01` to `J10`, each of which leaves one condition unread on one branch. Four of those ten fail exactly one case, the axis case of the branch they leave unread (`J03`, significance under caution, fails only `axis[wrong-direction-caution]`: the significance table of this file runs on the clear run, so a condition read on one branch only passes it; `J06`, `J09` and `J10` likewise); `J01` and `J02` (design revise) fail the two design rows of that branch (`J02` also the real run of exposure after the treatment, which `design_revise` closes too), `J05`, `J07` and `J08` the axis case and a real run of the ladder, and `J04` the axis case, a real run and eleven rows of the significance table. Of the 39 changes made for the later conditions, 13 fail one case only (`K07`, `K08`, `K11`, `K14`, `K20`, `K24`, `K26`, `K27`, `K30`, `K32`, `K33`, `K34`, `K35`), and the case that fails for them is kept for that change.
+The matrix was then used to take the tests apart. The list of every failing case of every change was kept, and a case that is the only one to fail for some change is the only guard of that change: of the 88 cases of that matrix, 59 were, and 75 of its 193 changes failed one case only. The changes added after the first run exist to show what rows are for: the second table row and the odd evidence (`A15` to `A22`), the readings that are one comparison too small or too much (`D24` to `D29`, `G14` to `G16`, `E34`), and `J01` to `J10`, each of which leaves one condition unread on one branch. Four of those ten fail exactly one case, the axis case of the branch they leave unread (`J03`, significance under caution, fails only `axis[wrong-direction-caution]`: the significance table of this file runs on the clear run, so a condition read on one branch only passes it; `J06`, `J09` and `J10` likewise); `J01` and `J02` (design revise) fail the two design rows of that branch (`J02` also the real run of exposure after the treatment, which `design_revise` closes too), `J05`, `J07` and `J08` the axis case and a real run of the ladder, and `J04` the axis case, a real run and eleven rows of the significance table. Of the 39 changes made for the later conditions, 13 fail one case only (`K07`, `K08`, `K11`, `K14`, `K20`, `K24`, `K26`, `K27`, `K30`, `K32`, `K33`, `K34`, `K35`), and the case that fails for them is kept for that change.
 
-The 29 cases that are not the only catcher of any change stay for a reason other than a change of this module:
+The 29 cases of that matrix that were not the only catcher of any change stay for a reason other than a change of this module, and the three cases of the sequential stopping rule (a ladder row and the two halves of an axis row) are three more:
 - `ladder[plan-21-clear]` and `ladder[plan-14-allow-list]` are the two reference rows, the real runs on which the clear ship (D1) and the allow-list ship (A2) are stated: 13 and 20 changes fail them and none alone, because every other row is a departure from them. `ladder[plan-14-session-units]` is the real run of the trap (the plan's reason allowed, the entry's not), the twin of the hand-made row below. `ladder[no-export-time]` and `ladder[plan-28-on-28-days]` are honest tests that ship, the first with no export time (A4: a caveat, not a block), the second a plan of 28 days that ran its 28 (Referee rounds the days up, so a test that ran its plan is never read as short). `ladder[plan-14-and-a-start-date-that-leaves-players-out]`, `ladder[plan-28-exported-after-21-days]`, `ladder[plan-28-on-21-days-and-no-export-time]` and `ladder[plan-14-on-5-days]` are the real runs of a test whose start date hides days and of a test that stopped before its plan (with an export that Referee marks interim, with no export time, and on 5 days of data under a plan that the allow-list used to ship): the rows that edit the typed view (`plan-21-on-20-days`, `one-player-before-the-start-date-under-caution`, the axis row of the interim export) reach the same fields without the bridge, and these read them from Referee's own output.
 - The 17 axis cases are halves of pairs, the same row on the clear and on the caution branch, so that a condition read on one branch only fails on the other. Where one half is the only catcher of the change that leaves its branch unread (`J03`, `K11`, `K14` and `E21` on the caution half, `J06` on the clear half; both halves of the three arms, `J09` and `J10`), the other half stays as the pair: `axis[wrong-direction-clear]`, `axis[alpha-above-the-ceiling-clear]`, `axis[guardrail-not-verified-clear]`, `axis[guardrail-info-finding-caution]` and `axis[window-open-on-one-arm-clear]` (the branch on which Referee is silent about open windows, B1). The other pairs share their changes with a real run or with each other: `axis[design-revise-*]` (the real run without a procedure block, the case of D3) and `axis[design-word-outside-proceed-and-revise-*]` (the closed default, which fails `B04` on both branches) close the same condition and catch `J01` and `J02` together; `axis[two-sided-rise-*]` and `axis[two-sided-fall-*]` are a hypothesis registered as two-sided against a rise and against a fall on each branch, where `K36` fails the two rows of the rise, `K37` the two of the fall and a row of the significance table, and `K02` and `K03` (one verdict only) the two of the branch left unread; `axis[randomisation-not-stated-*]` share `J07` and `J08` with a real run each; and `axis[export-before-the-planned-end-*]` are the only cases that fail for `K16` (an interim export that is not read), because no real run isolates that condition: every real export taken early also spans fewer days than its plan.
+- `ladder[sequential-stopping-rule]`, `axis[sequential-stopping-rule-clear]` and `axis[sequential-stopping-rule-caution]` are the only catchers of none of the 9 changes of the sequential rule: each change that one of them fails is failed by another of the three or by the invalid-verdict row. The ladder row is the real run of the scenario that the review reproduced (the 21-day export, a spec that registers `sequential`: verdict clear, causal wording open, ship closed by the one code); the pair runs the code on both branches, so that a condition read on one branch only fails the other half.
 - `allow-list[table-row-RES-007-window_holds_fewer_than_3_blocks]` is the row that the table generates for its present entry and fails for no change, because the real caution run repeats it; it is the mechanism. A copy of the project whose table has a second row (`RES-007`, `fewer_than_3_cohorts_reach_minimum`, nothing else changed) collects 89 cases and passes them all, and when the predicate names the one allowed reason instead of reading the table (`A15`) it is the generated row of the new entry that fails. `allow-list[the-reason-of-the-plan-is-not-the-reason-of-the-test]` is the hand-made trap, whose change `A14` the real session run also fails; `allow-list[no-evidence]` is the plainest of the shapes that must not raise, and `A16` and `A17` also fail the row of the ladder whose second warning carries no evidence.
 
 What the first draft of the tests had and the final tests do not, each cut because every change it failed is still caught without it (none was the only catcher of any change of the first run, except the two named): the 14-day run with its days observed set to 21 (the real 21-day export under a 14-day plan fails the same 18 changes, and the row at 20 pins the other side of the boundary); the session-unit row on a plan of 13 days, the first of the two exceptions, whose one change of its own (`E13`, the plan condition listed outside the allow-list) is now caught by the row of the second warning, which runs on a plan of 13 days; a single other reason in `test_allow_list` (the trap row and the real session run fail the same changes), and the two rows that mixed one other reason, or one tested entry, among not-run entries, replaced by one row of a tested metric between two not-run entries, which is the only row that fails for `A11`, `A12` and `A13` (the row with a bad reason in the middle was the second exception, alone for `A13`); the error row without a covariate (the row with a covariate has the same error and also reaches the missing block); the two rows of `test_randomised` that said 'stated' and 'not stated' (every clear row is the first, the axis row `randomisation-not-stated` the second); and from `test_no_verdict_gates` the worked example (every row asserts the same fields, and 10 successes and 10 failures is the case with no warning) and the control side of the threshold (`threshold-of-run` reads it at another threshold). The task's own `test_ship_needs_two_arms` and `test_allowed_actions` are folded into the axis row `three-arms` and `assert_consistent`, and the real 14-day finding in `test_allow_list` is not a row because both real rows of the ladder run it through the gate.
@@ -10161,10 +10199,10 @@ git commit -m "feat(analyst-iv): add the gates for causal wording and ship, with
 
 **Limits.**
 - Not done on purpose. The module writes no sentence: the report (T18) owns every caveat sentence, the allow-list note and the explanation of each blocker, and the verifier (T16) reads `causal_allowed`, `ship_allowed` and the codes. The one text built here, `ArmSignificance.reason`, is a single sentence that names the condition that failed or held and carries no number (the readout prints it, an effect may be withheld, and the numbers are ledger entries that the verifier checks); the tests pin that it has no digit and, for the failing rows, which condition it names, not its wording. Referee's design findings are not read, only the design recommendation (anything but `proceed` closes ship) and one blocker, DES-007, which also closes causal wording because the arms of such a test are not comparable. The allow-list has the one row of the owner's answer (RES-007, `window_holds_fewer_than_3_blocks`); every other reason code of that rule stays closed, and a new row inherits the plan, data-span and open-window conditions because they sit in `compute_gates` and not in the row. `no_verdict_gates` has no statistics of its own: it reads the counts, the run's small-count threshold and the sample ratio check that T04 made.
-- Known gaps. The criterion reads Referee's effect table, which is two-sided at 95% whatever the spec's `design.sided` and `design.alpha` say and is adjusted for the number of arms with Bonferroni, so a chance win passes at the registered alpha; the report says so (T18). `primary_significant` is true only when every row of the table is, which for the two arms of slice 1 is the one row, and a table with no row is not significant. A verdict of caution with no warning among the findings is a state that Referee cannot produce (it derives caution from a warning); here it is not on the allow-list, and a hand-made row says so. The order of `SHIP_BLOCKERS` is pinned only between codes that occur together in a row. The open-window condition reads `effect.left_out`, which is zero when no export time was given: then the caveat `no_export_time` is the only trace, as the owner decided (A4). The data-span condition uses Referee's own count of days observed (whole days from the first to the last assignment, rounded up, of the players that are in a count), not the length of the test as it ran: with a start date it closes on any player left out, because their days cannot be seen. A test whose assignments stopped before its planned end (enrolment closed early, outcome windows still running) is read as ran short and cannot ship: the gate cannot tell a test that was stopped from one that is still running. Because the days are rounded up, a test that stops assigning less than a day before its plan is not read as short; a test with so few players a day that its first or last day had none is. On 180 generated tests that ran to their plan (7 to 28 days, 30 seeds each, 20 to 40 players a day) none was closed by the rule; with 3 players a day, 8 of 40 tests of 14 days spanned 13 days and would be. That was measured once, outside the replay.
+- Known gaps. The criterion reads Referee's effect table, which is two-sided at 95% whatever the spec's `design.sided` and `design.alpha` say and is adjusted for the number of arms with Bonferroni, so a chance win passes at the registered alpha; the report says so (T18). `primary_significant` is true only when every row of the table is, which for the two arms of slice 1 is the one row, and a table with no row is not significant. A verdict of caution with no warning among the findings is a state that Referee cannot produce (it derives caution from a warning); here it is not on the allow-list, and a hand-made row says so. The order of `SHIP_BLOCKERS` is pinned only between codes that occur together in a row. The open-window condition reads `effect.left_out`, which is zero when no export time was given: then the caveat `no_export_time` is the only trace, as the owner decided (A4). The data-span condition uses Referee's own count of days observed (whole days from the first to the last assignment, rounded up, of the players that are in a count), not the length of the test as it ran: with a start date it closes on any player left out, because their days cannot be seen. A test whose assignments stopped before its planned end (enrolment closed early, outcome windows still running) is read as ran short and cannot ship: the gate cannot tell a test that was stopped from one that is still running. Because the days are rounded up, a test that stops assigning less than a day before its plan is not read as short; a test with so few players a day that its first or last day had none is. On 180 generated tests that ran to their plan (7 to 28 days, 30 seeds each, 20 to 40 players a day) none was closed by the rule; with 3 players a day, 8 of 40 tests of 14 days spanned 13 days and would be. That was measured once, outside the replay. The stopping-rule condition reads what the spec registers: a design that was read more than once and registered `fixed_horizon` is not detected, and a spec with no stopping rule is left to Referee's own design blocker.
 - Unverified. Only Referee 0.1.0 and this machine were used. The allow-list reads three key paths of RES-007's evidence (`summary.flagged`, `tests[*].status`, `tests[*].reason`); a later Referee that moves them fails T04's evidence row and the real-run rows here, which is what the CI filter that runs both is for. That a ship under the allow-list is a sound recommendation is the owner's judgement (A2), made on the design stage's own run of Referee 0.1.0 on one 28-day export with a fading effect (a brief that states a 14-day plan leaves RES-007 not run and ship open on the same data and p value that close ship under a 21- or 28-day plan); nothing in this task re-runs that investigation or tests it. What a person does with a ship that is closed or allowed is outside the module.
-- Evidence limits. The 193 changes are hand-made and were chosen after the code was written, 30 of the first 154 after the first run of the matrix had shown what the rows did and did not catch and the 39 of the later conditions after their rows were written, so a fault nobody thought of is not shown to be caught; the repository's mutation tool was not run. Two checks were made once, outside the replay, and are not repeated by it: `mypy --strict` on `gates.py` with Referee's own modules not followed (it found nothing), and the interface contract's check of its public names with this module swapped into the package of stubs (every annotation of every public name resolves and the names and signatures are those of the stub).
-- What later tasks rely on. The stub is kept: names, signatures, constants and field types are as written, with one public constant (`ALPHA_CEILING`), four codes in `SHIP_BLOCKERS` and one in `CAUSAL_BLOCKERS` added after the first version, and what else is added is private (`_get`, `_arm_significance`, `_listed`, `_SHORT_PLAN_DAYS`). Four texts and behaviours of the stub are fixed or made exact here: `ArmSignificance.reason` has no number (the stub said 'numbers as Referee reports them', which would put an effect number into `readout.json` for an invalid verdict whose effect table is readable); `Gates.design_recommendation` is `revise` for any design word that is not `proceed` (and that closes ship with `design_revise`), as `Gates.verdict` is `invalid` for any verdict word that is not `clear` or `caution`; `significance` has one entry per row of Referee's effect table, in its order, and `primary_significant` needs every one; `ship_blockers` lists every code that applies in the order of `SHIP_BLOCKERS` (a consumer that prints one reason prints the first), and `caveats` come in the order of `CAVEATS`, with `short_plan` left out when `allow_list_ship` is there. `randomisation_stated` is the caller's reading of the documents (T22): D5's 'unit mapped' holds of every run, because a Referee spec cannot be built without its randomisation unit, so the gate adds only the two sample ratio rules. `gates.py` imports `analyst_iv.referee_bridge` only, and Referee not at all.
+- Evidence limits. The 202 changes are hand-made and were chosen after the code was written, 30 of the first 154 after the first run of the matrix had shown what the rows did and did not catch, the 39 of the later conditions after their rows were written and the 9 of the sequential stopping rule after its code and its rows, so a fault nobody thought of is not shown to be caught; the repository's mutation tool was not run. Two checks were made once, outside the replay, and are not repeated by it: `mypy --strict` on `gates.py` with Referee's own modules not followed (it found nothing), and the interface contract's check of its public names with this module swapped into the package of stubs (every annotation of every public name resolves and the names and signatures are those of the stub).
+- What later tasks rely on. The stub is kept: names, signatures, constants and field types are as written, with one public constant (`ALPHA_CEILING`), five codes in `SHIP_BLOCKERS` and one in `CAUSAL_BLOCKERS` added after the first version, and what else is added is private (`_get`, `_arm_significance`, `_listed`, `_SHORT_PLAN_DAYS`). Four texts and behaviours of the stub are fixed or made exact here: `ArmSignificance.reason` has no number (the stub said 'numbers as Referee reports them', which would put an effect number into `readout.json` for an invalid verdict whose effect table is readable); `Gates.design_recommendation` is `revise` for any design word that is not `proceed` (and that closes ship with `design_revise`), as `Gates.verdict` is `invalid` for any verdict word that is not `clear` or `caution`; `significance` has one entry per row of Referee's effect table, in its order, and `primary_significant` needs every one; `ship_blockers` lists every code that applies in the order of `SHIP_BLOCKERS` (a consumer that prints one reason prints the first), and `caveats` come in the order of `CAVEATS`, with `short_plan` left out when `allow_list_ship` is there. `randomisation_stated` is the caller's reading of the documents (T22): D5's 'unit mapped' holds of every run, because a Referee spec cannot be built without its randomisation unit, so the gate adds only the two sample ratio rules. `gates.py` imports `analyst_iv.referee_bridge` only, and Referee not at all.
 
 ## Task T10 — Field table: every leaf of Referee's spec as a closed claim path, with the D7 whitelist
 
@@ -16029,7 +16067,7 @@ git commit -m "feat(analyst-iv): add the verifier's number and hedge rules, V2 a
 
 ### Step 1 — write the failing tests
 
-Fifteen tests, 201 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder proves that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per word: a list is only as good as the words nobody deleted.
+Fifteen tests, 202 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder proves that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per word: a list is only as good as the words nobody deleted.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
@@ -16038,7 +16076,7 @@ Fifteen tests, 201 collected cases, none of which needs a key or a network, and 
 | `test_a_word_is_found_however_it_is_written` (15 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), and in a phrase whose words are joined by each of the typographic hyphens and dashes (hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string: the check the contract asks for (NFKC, zero-width stripping, whole words), as far as it goes. |
 | `test_a_look_alike_letter_is_read_as_the_letter_it_looks_like` (20 rows) | Each of the 20 Cyrillic and Greek letters of the table (U+0430, U+03B1, U+0441, U+0501, U+03C5, U+0435, U+043E, U+03BF, U+03BD, U+051D, U+0440, U+03C1, U+0455, U+04BB, U+0456, U+03B9, U+0443, U+04CF, U+043A, U+03BA), put in a listed word in place of the Latin letter it looks like, still gives the line that names the listed word, once. | A word that a reader reads and a search does not (`cаused` with a Cyrillic a), one table entry deleted without notice. |
 | `test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed` (6 rows) | While a list is closed, a word that mixes two alphabets after the table's look-alikes are read (a Cyrillic, a Greek or an Armenian letter that the table does not hold, in a causal word, in a ship word and in the test of a hypothesis) is refused with a line that says to write the word in one alphabet and names it; a word of one other alphabet (a Greek beta) is not. | A look-alike that the table does not hold hiding a listed word; an over-strict rule that refuses every sentence with a Greek symbol. |
-| `test_v7_ship_only_when_the_gate_allows` (16 rows) | A ship action is refused with one V7 line that spells out the reason of the gate's first code and then lists every code, for each of the fifteen codes of the ship gate (no_verdict, verdict_invalid, verdict_caution, design_revise, not_significant, direction_unregistered, alpha_too_high, guardrail_finding, guardrail_not_verified, not_randomised, several_arms, plan_too_short, ran_short_of_plan, windows_open, data_spans_three_weeks; the line for a two-sided hypothesis says to register increase or decrease to allow a ship); the row for verdict_caution is the gates of the clean run with a guardrail at tolerance 0.5, with the demo's exact line; the row for windows_open uses gates of a clear verdict and its text names the open outcome windows and neither the verdict nor the allow-list (B1); the same action passes when the gates allow ship, also under verdict caution through the allow-list (A2). | Recommending against Referee, against the allow-list's own conditions or on a summary; a text that says a verdict where there is none; a ship gate read as "the verdict is clear", which would close the allow-list's path. |
+| `test_v7_ship_only_when_the_gate_allows` (17 rows) | A ship action is refused with one V7 line that spells out the reason of the gate's first code and then lists every code, for each of the sixteen codes of the ship gate (no_verdict, verdict_invalid, verdict_caution, design_revise, not_significant, direction_unregistered, alpha_too_high, sequential_not_checked, guardrail_finding, guardrail_not_verified, not_randomised, several_arms, plan_too_short, ran_short_of_plan, windows_open, data_spans_three_weeks; the line for a two-sided hypothesis says to register increase or decrease to allow a ship, and the line for a sequential stopping rule says that Referee cannot check it, that its p value is for one look at the planned end and that a ship needs a test that was analysed once, at its planned end); the row for verdict_caution is the gates of the clean run with a guardrail at tolerance 0.5, with the demo's exact line; the row for windows_open uses gates of a clear verdict and its text names the open outcome windows and neither the verdict nor the allow-list (B1); the same action passes when the gates allow ship, also under verdict caution through the allow-list (A2). | Recommending against Referee, against the allow-list's own conditions or on a summary; a text that says a verdict where there is none; a ship gate read as "the verdict is clear", which would close the allow-list's path. |
 | `test_v7_every_action_but_ship_is_never_refused` | `hold`, `rerun` and `fix_tracking` (every member of `ACTIONS` but `ship`) pass against gates closed by every code at once. | A closed gate that leaves the model nothing to recommend. |
 | `test_every_code_the_gates_can_list_has_a_text` | Every code in `SHIP_BLOCKERS` closes ship with one V7 line that lists the code, and every code in `CAUSAL_BLOCKERS` (`no_verdict` and `not_randomised` as well as `verdict_invalid`) closes causal wording with one V5 line that lists it; the codes are read from the live tuples of `gates`. | A blocker added to `gates.py` with no text here, which would stop a real run with an internal error at the first sentence it closes; causal wording closed only by the verdict word, which would leave a summary or a non-randomised comparison open. |
 | `test_ship_wording_backstop` (53 rows, one per word) | Each of the 52 words of `SHIP_WORDS` (the 21 of the contract; `gone live`; `relaunch`, `adopt`, `release`, `enable` and `promote` with their inflections; `deployment` and `deployments`; and the phrases `roll it out`, `take it live`, `put it live`, `push it live`, `turn on`, `make it the default`, `go ahead` and `proceed with`), in a sentence that recommends `hold`, is refused while ship is closed, with the word named; `roll-out`, with a hyphen where the phrase has a space, is the 53rd. | Ship implied in prose under a hold (`Launching the offer is justified`, `Adopt variant B`, `Release it to everyone`, `Go ahead with variant B`). |
@@ -16548,6 +16586,12 @@ V7 = [
         "register increase or decrease to allow a ship",
     ),
     refused("alpha_too_high", "the registered alpha is above 0.1"),
+    refused(
+        "sequential_not_checked",
+        "registers a sequential stopping rule",
+        "Referee cannot check",
+        "a test that was analysed once, at its planned end",
+    ),
     refused("guardrail_finding", "Referee has a finding on a guardrail"),
     refused("guardrail_not_verified", "cannot rule out a breach"),
     refused("not_randomised", "the comparison is not shown to be randomised"),
@@ -17132,6 +17176,11 @@ _REASON: dict[str, str] = {
     "alpha_too_high": (
         f"the registered alpha is above {ALPHA_CEILING}, so a chance win is too likely"
     ),
+    "sequential_not_checked": (
+        "the spec registers a sequential stopping rule, which Referee cannot check: its p value "
+        "is for one look at the planned end; a ship needs a test that was analysed once, at its "
+        "planned end"
+    ),
     "guardrail_finding": "Referee has a finding on a guardrail (RES-004)",
     "guardrail_not_verified": (
         "a guardrail is within its tolerance but the data cannot rule out a breach (Referee counts "
@@ -17380,8 +17429,8 @@ def check_claims(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Pro
 $ python -m pytest tests/test_verify_claims.py -q
 ........................................................................ [ 35%]
 ........................................................................ [ 71%]
-.........................................................                [100%]
-201 passed in 0.XXs
+..........................................................               [100%]
+202 passed in 0.XXs
 ```
 
 ```text
@@ -17431,7 +17480,7 @@ passes  Referee found no blocking problems.
 
 ### Step 5 — mutation check
 
-Each change was made by hand, one at a time, on a private copy of the project, so that the files of the task were never touched: the test file was run against the copy, the failing tests were recorded and the copy was put back. The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build: 226 changes in all, each replacing one piece of text of `verify_claims.py`; the copy with nothing changed passes all 201 cases. 225 were caught and 1 was not: `shipment` added to SHIP_WORDS. The repository's mutation tool was not run on this module: it takes hours, and what these tests guard is mostly word lists, regular expressions and messages, of which its operators generate only some (a run over `verify_claims.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are `word` (`test_v5_causal_wording_follows_the_gate`), `flag` (`test_v5_wording_and_the_claim_flag_must_agree_with_the_gate`), `found` (`test_a_word_is_found_however_it_is_written`), `alike` (`test_a_look_alike_letter_is_read_as_the_letter_it_looks_like`), `mixed` (`test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed`), `verbs` (`test_a_verb_that_describes_as_often_as_it_claims_is_not_a_causal_word`), `V7` (`test_v7_ship_only_when_the_gate_allows`), `actions` (`test_v7_every_action_but_ship_is_never_refused`), `codes` (`test_every_code_the_gates_can_list_has_a_text`), `backstop` (`test_ship_wording_backstop`), `whole` (`test_ship_wording_is_looked_for_as_whole_words_outside_a_ship_and_only_while_closed`), `V9` (`test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is`), `where` (`test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee`), `hypothesis` (`test_v9_reads_the_test_of_a_hypothesis_too`) and `order` (`test_every_rule_runs_on_every_sentence_and_the_problems_come_in_sentence_order`); a number in brackets is how many of the changes of the row that test caught, when it is not all of them.
+Each change was made by hand, one at a time, on a private copy of the project, so that the files of the task were never touched: the test file was run against the copy, the failing tests were recorded and the copy was put back. The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build: 229 changes in all, each replacing one piece of text of `verify_claims.py` (226 for the build and the fixes of the review, then 3 for the text of the sequential stopping rule); the copy with nothing changed passes all 202 cases. 228 were caught and 1 was not: `shipment` added to SHIP_WORDS. The repository's mutation tool was not run on this module: it takes hours, and what these tests guard is mostly word lists, regular expressions and messages, of which its operators generate only some (a run over `verify_claims.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are `word` (`test_v5_causal_wording_follows_the_gate`), `flag` (`test_v5_wording_and_the_claim_flag_must_agree_with_the_gate`), `found` (`test_a_word_is_found_however_it_is_written`), `alike` (`test_a_look_alike_letter_is_read_as_the_letter_it_looks_like`), `mixed` (`test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed`), `verbs` (`test_a_verb_that_describes_as_often_as_it_claims_is_not_a_causal_word`), `V7` (`test_v7_ship_only_when_the_gate_allows`), `actions` (`test_v7_every_action_but_ship_is_never_refused`), `codes` (`test_every_code_the_gates_can_list_has_a_text`), `backstop` (`test_ship_wording_backstop`), `whole` (`test_ship_wording_is_looked_for_as_whole_words_outside_a_ship_and_only_while_closed`), `V9` (`test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is`), `where` (`test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee`), `hypothesis` (`test_v9_reads_the_test_of_a_hypothesis_too`) and `order` (`test_every_rule_runs_on_every_sentence_and_the_problems_come_in_sentence_order`); a number in brackets is how many of the changes of the row that test caught, when it is not all of them.
 
 | Change | Caught by |
 | --- | --- |
@@ -17446,7 +17495,8 @@ Each change was made by hand, one at a time, on a private copy of the project, s
 | **V5.** The gate read the wrong way round; no flag asked of causal wording while open, or a refusal whatever the flag; the effect never asked for, asked of a word only or of a claim only; any cite, a cite that holds the table's name, or only the first cite taken for the effect; the cite asked for while closed; causal wording or a causal claim not refused while closed: 12 changes | `flag`, `word` (2), `codes` (2), `found` (2), `alike` (2), `whole` (1), `V9` (1), `V7` (1), `mixed` (1), `hypothesis` (1), `actions` (1), `backstop` (1), `where` (1), `order` (1) |
 | **V7.** The gate read the wrong way round; a ship action or ship wording not refused; a ship action refused twice: 4 changes | `order`, `whole` (3), `V7` (3), `codes` (3), `backstop` (2), `found` (2), `alike` (2), `V9` (1), `word` (1), `flag` (1), `mixed` (1), `hypothesis` (1), `verbs` (1), `where` (1) |
 | **V9.** A word of the two tables taken out (17 changes); the word after verdict, the word before it, or the verbs after Referee not read; the plural of verdict not read; the windows one word wider or narrower (each of three); the barriers (a semicolon or a full stop not one, a colon or a comma one); a match that is not the nearest; the right verdict refused or a wrong one allowed; a verdict word allowed when there is no verdict; the test of a hypothesis not read; a word named twice or with its raw whitespace: 38 changes | `where` (24), `V9` (23), `hypothesis` (5), `order` (4) |
-| **The texts of the codes.** The text of a code of the gates is not its own (each of the 16 codes); a code has no text: 32 changes | `V7` (30), `codes` (16), `flag` (3), `actions` (1), `whole` (1), `word` (1), `mixed` (1), `verbs` (1), `order` (1), `backstop` (1), `found` (1), `alike` (1) |
+| **The texts of the codes.** The text of a code of the gates is not its own (each of the 16 codes of the build); a code has no text: 32 changes | `V7` (30), `codes` (16), `flag` (3), `actions` (1), `whole` (1), `word` (1), `mixed` (1), `verbs` (1), `order` (1), `backstop` (1), `found` (1), `alike` (1) |
+| **Added after the code. The text of `sequential_not_checked`.** The code has no text, has the text of another code, or loses what a ship needs (3 changes) | `V7` (3), `codes` (1) |
 
 The one change that no test catches, `shipment` added to `SHIP_WORDS`, was left as it is, and no row was added for it: `shipment` names goods on the move, not a decision, so nobody would give the list that word for a reason; the ends of a match, which is where a word of the list could reach into another word, have changes of their own (23 cases catch a match that may end inside a word, and `whole[a-word-that-ends-in-ship]` one that may begin inside one); and a row for every word that a list must not hold would be a list of its own. The words that were thought likely (`effect`, `relationship`, `increased`, `improved`) are caught.
 
@@ -17465,8 +17515,8 @@ git commit -m "feat(analyst-iv): add verifier rules V5, V7 and V9, causal wordin
 **Limits.**
 - Not done here, on purpose. No repair and no drop: T19 sends the `[V5]`, `[V7]` and `[V9]` lines back and drops what still fails. No rendering of the problems, of the warning list or of the allow-list note (T18). No rule on what a ship sentence claims beyond its action and its words: a ship that the allow-list allows can still be overstated in prose (`Referee has no concerns`), the report prints the code-written allow-list note beside the recommendation, and V9 refuses only the verdict words, `cleared`, `approved` and `recommends ship`. Nothing here reads a finding or a number; V5 reads the ledger only to see whether a cited entry sits in Referee's effect table.
 - Known gaps, the lexical backstop's own (the README says so). The lists are lists: a paraphrase passes (`the variant did better`, `the lift stems from the new page`, `Go with variant_b`, `Make variant_b the default`), the common verbs that describe as often as they claim (`increased`, `improved`) are not listed on purpose, a phrase is listed in one tense (`roll it out`, `proceed with`), letters set apart (`s h i p`), digits for letters and words of another language are not read, and a look-alike is read only if the table holds it (a word that mixes alphabets is refused while its list is closed, a word entirely of look-alikes that the table lacks is not). A list is blunt the other way too: a negated or harmless use of a listed word is refused while the gate is closed (`Do not ship until...`, `pre-launch checks`, `shipping costs`, `a release date`, `the cause of the unequal arms`), so the cost is a lost sentence and never a wrong one; the draft prompt of T13 names the words to avoid while a gate is closed, and a refused sentence is repaired twice and then dropped and listed. V9 reads words, not meaning: `Referee found no blocking problems`, `the sample ratio check passed`, `the test passed Referee's review`, `Referee recommends variant_b` and `Referee calls the test clear` pass it, a negation (`the verdict is not clear`) is read as the word, and the windows (four words after `verdict`, two before it, two after Referee) are the writer's judgement, not measured on prose. The `claim` flag is the model's own word: under an open gate V5 makes the wording and the flag agree and asks for a cite of the effect, and that the cited figure belongs to the sentence's arm or metric is not looked at. A message spells out the reason of the first code only, so for `(verdict_caution, guardrail_finding)` the second reason is the code in parentheses, and the report renders it in full. The word `because` stands for the contract's `because of`, and `consequence of` for `as a consequence of`: a whole-word match of the shorter phrase contains the longer.
-- Unverified, and not verifiable without a key. That a real model, sent these lines, changes the sentence: replays ignore the messages, so how often a live model writes a causal word under a closed gate, ship wording under a hold or a verdict word that is not the verdict, and whether two repairs are enough for it, is first known at T25. That `compute_gates` makes every code of the table on a real run: the demo shows `verdict_caution`, `guardrail_finding`, `verdict_invalid`, `design_revise`, `not_significant`, `not_randomised` and `several_arms` on real gates, while `no_verdict` (a per-arm summary), `plan_too_short`, `data_spans_three_weeks`, `windows_open`, `direction_unregistered`, `alpha_too_high`, `guardrail_not_verified`, `ran_short_of_plan` and `exposure_after_treatment` are read here from hand-made gates and are made by T09's ladder.
-- Evidence limits. The 226 changes are hand-made and were chosen by the writer, some after a first run showed which rows nothing else needed, so a fault nobody thought of is not shown to be caught, and the repository's mutation tool was not run. `mypy --strict` with the contract's settings was run on the module outside the replay and found nothing; CI runs ruff and pytest only.
+- Unverified, and not verifiable without a key. That a real model, sent these lines, changes the sentence: replays ignore the messages, so how often a live model writes a causal word under a closed gate, ship wording under a hold or a verdict word that is not the verdict, and whether two repairs are enough for it, is first known at T25. That `compute_gates` makes every code of the table on a real run: the demo shows `verdict_caution`, `guardrail_finding`, `verdict_invalid`, `design_revise`, `not_significant`, `not_randomised` and `several_arms` on real gates, while `no_verdict` (a per-arm summary), `plan_too_short`, `data_spans_three_weeks`, `windows_open`, `direction_unregistered`, `alpha_too_high`, `sequential_not_checked`, `guardrail_not_verified`, `ran_short_of_plan` and `exposure_after_treatment` are read here from hand-made gates and are made by T09's ladder.
+- Evidence limits. The 229 changes are hand-made and were chosen by the writer, some after a first run showed which rows nothing else needed, so a fault nobody thought of is not shown to be caught, and the repository's mutation tool was not run. `mypy --strict` with the contract's settings was run on the module outside the replay and found nothing; CI runs ruff and pytest only.
 - What later tasks rely on. `check_claims(report, ledger, gates)` returns Problems of code `V5`, `V7` or `V9`, `where` the sentence id, all repairable, in sentence order, V5 before V7 before V9 within a sentence; no message holds a sentence's text, a ledger value or an effect number (the only figures are the gate's two day limits, 14 and 20, its alpha ceiling, 0.1, and the rule ids RES-004 and DES-007; a mixed-alphabet message quotes the word, which holds letters only). The line for a per-arm summary is `[V7] S<n>: ship is not allowed: no Referee review ran (no_verdict)`, the `[V7] ... no_verdict` that case (a) of T21 expects for a ship sentence added to its draft. A hand-written draft that is meant to pass must say no ship word (`launched`, `shipping`, `release` and `adopt` included), in a sentence or in the test of a hypothesis, while ship is closed; must say no causal word (`because` and `the effect of` included) and set no `claim` causal while causal wording is closed (this binds the draft replays of the invalid committed export and of a per-arm summary); while causal wording is open, must set `claim` causal on every sentence that uses a causal word and cite a figure of the effect table in it; and must name no verdict but the one of its gates (a per-arm summary names none). `CAUSAL_WORDS` and `SHIP_WORDS` are public tuples (35 and 52 words); a new code in `gates.SHIP_BLOCKERS` needs a text in `_REASON`, and `codes` fails until it has one.
 
 ## Task T17 — Mapping: claims with quotes, the D7 whitelist, questions instead of guesses, the documents-to-verdict chain
@@ -19515,7 +19565,7 @@ git commit -m "feat(analyst-iv): map documents to Referee's spec by quoted claim
 
 ## Task T18 — Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note
 
-**Why.** The report is where a person reads what Referee found and what the model wrote, so what must reach that person cannot depend on the model. This task adds `report.py`, which turns a `Readout` (the run, its gates, the sentences that passed and those that were dropped, every model attempt) into `readout.md` and `readout.json`. Every finding of both reviews is printed from Referee's own findings, so no blocker can be left out, and the final text is checked again (V8, Pipeline step 7, Report structure). The mapping, the questions, the caveats and the allow-list note are printed by code (Pipeline step 3, Error handling bullet 5, D1 to D7, D9, A2). When the verdict is invalid, or the sample ratio check of a per-arm summary flagged, no effect number is printed anywhere: a dropped sentence and every raw answer are shown by code and place only, and the sender's own withheld figures print without their text (B3). A per-arm summary gets a section of its own instead of a verdict (A1), and when an outcome window was still open at the export the report says who the effect row reads and who was left out (B1). The same section says what else the gates read of the run that no finding says: how many players a start date left out of every count, the covariate that Referee says is not to be read (C1 to C3 of the review: the adjusted estimate is then not significant), and that the test ran short of its plan; and under Recommendations a kept ship sentence is followed by the registered alpha and, when the export has no time, by the sentence that no outcome window was checked (R1, R3). Every string that a sender or a model wrote is escaped before it is printed, so a document cannot make a heading, a link or a table row in the report.
+**Why.** The report is where a person reads what Referee found and what the model wrote, so what must reach that person cannot depend on the model. This task adds `report.py`, which turns a `Readout` (the run, its gates, the sentences that passed and those that were dropped, every model attempt) into `readout.md` and `readout.json`. Every finding of both reviews is printed from Referee's own findings, so no blocker can be left out, and the final text is checked again (V8, Pipeline step 7, Report structure). The mapping, the questions, the caveats and the allow-list note are printed by code (Pipeline step 3, Error handling bullet 5, D1 to D7, D9, A2). When the verdict is invalid, or the sample ratio check of a per-arm summary flagged, no effect number is printed anywhere: a dropped sentence and every raw answer are shown by code and place only, and the sender's own withheld figures print without their text (B3). A per-arm summary gets a section of its own instead of a verdict (A1), and when an outcome window was still open at the export the report says who the effect row reads and who was left out (B1). The same section says what else the gates read of the run that no finding says: how many players a start date left out of every count, the covariate that Referee says is not to be read (C1 to C3 of the review: the adjusted estimate is then not significant), that the test ran short of its plan, and that the spec registers a sequential stopping rule, which Referee cannot check; and under Recommendations a kept ship sentence is followed by the registered alpha and, when the export has no time, by the sentence that no outcome window was checked (R1, R3). Every string that a sender or a model wrote is escaped before it is printed, so a document cannot make a heading, a link or a table row in the report.
 
 **Files.**
 - Create: `analyst-iv/src/analyst_iv/report.py`, `analyst-iv/tests/test_report.py`
@@ -19535,15 +19585,15 @@ Every readout of these tests is built by hand around a real Referee run (the com
 | `test_no_effect_number_when_the_sample_ratio_check_flags` | the same for a per-arm summary whose check flagged (997 against 781 at 50/50): no rate, interval, difference, z or p of Referee's functions, and none of the two figures the sender printed (a rate cell, a figure read from a screenshot) that the readout withheld in its ledger, in any attempt, problem line or dropped sentence; the ledger JSON shows the two entries with no text and `withheld` true; `rates` and `difference` are null; every attempt of the three tasks is a hash and a length, with `[CODE] where` for each line | B3: the sender's printed figures reaching the report through the ledger JSON, an image answer or a problem line, and a model's rates |
 | `test_nothing_is_withheld_when_the_check_does_not_flag` | the same readout with a check that passes: the scan finds the forms, the table prints the rates, every entry and attempt is whole, the dropped sentence is shown with its messages | a withholding that is always on, and a scan that has nothing to find |
 | `test_the_caution_list_names_every_warning_of_the_results_review` | under verdict caution, Conclusions ends with every warning of the results review (not an info finding, not a design warning); nothing under clear or invalid | a caution verdict whose reasons are only in a section nobody reads under Conclusions |
-| `test_every_caveat_code_has_a_sentence_with_its_facts` | `CAVEAT_TEXT` has the keys of `CAVEATS` and the phrases of the table at the end of CONTRACT.md section 7, among them the criterion that is read against a direction only when the hypothesis registers one, says that a two-sided hypothesis registers none and ship stays closed, names the ceiling of the alpha and never speaks of "the registered direction"; the guardrail that cannot be verified, whose ship stays closed; and the allow-list sentence, which says that the plan the brief states is shorter than 21 days and the cohort check did not run | a caveat without its sentence, or one that has lost a fact the owner asked for |
+| `test_every_caveat_code_has_a_sentence_with_its_facts` | `CAVEAT_TEXT` has the keys of `CAVEATS` and the phrases of the table at the end of CONTRACT.md section 7, among them the criterion that is read against a direction only when the hypothesis registers one, says that a two-sided hypothesis registers none and ship stays closed, names the ceiling of the alpha and never speaks of "the registered direction"; the guardrail that cannot be verified, whose ship stays closed; the small-count caveat, which says that the interval can cover well under 95% (about 92% at 10 successes and 10 failures in each arm); and the allow-list sentence, which says that the plan the brief states is shorter than 21 days and the cohort check did not run | a caveat without its sentence, or one that has lost a fact the owner asked for |
 | `test_the_allow_list_sentence_is_printed_under_recommendations_and_not_under_limits` | the allow-list sentence is under Recommendations and not under "What this does not tell you", where another caveat of the same gates is; a RES-007 finding that is no warning gets no row of the allow-list | the owner's conditions on D1 to D7 silently absent, or the note printed twice |
 | `test_registered_values_the_data_map_and_the_assumptions_are_printed_with_their_source` | each registered value with its path, value, kind, every cite with file, location and label, and its quote; an id that is not in the ledger is said so; the data map and the assumptions | D7: values the spec rests on without their words |
 | `test_the_effect_row_says_who_it_reads_and_who_was_left_out` | the three lines of B1 for the 28-day run, every arm named in spec order (a zero too), and none when nobody is left out or when the effect is withheld | an effect row that silently reads a part of the players while ship is closed without a word |
 | `test_the_allow_list_note_follows_the_recommendation_and_only_when_ship_rests_on_it` (5 rows: a ship sentence, no recommendation, a plan that is not a whole number of weeks, the clear 21-day run, a caution run with a second warning that is not on the list) | the note follows the recommendation sentences or `NO_RECOMMENDATION` and appears once, with the allowed rule, its reason and why, and without the short-plan sentence; with Referee's design finding DES-002 among the findings it has one more line, that the plan is not a whole number of weeks, so some weekdays weigh more; absent under clear, when ship is closed and when a warning is off the list | A2: the condition that the report says so next to the recommendation in code-written text, and a note that claims a ship recommendation exists when none does |
-| `test_the_verdict_section_says_what_the_gates_read_beside_the_findings` (8 rows: a start date that leaves 37 players out, one player, a covariate that differs between the arms, a balanced covariate, the 21-day export under a 28-day plan taken early, the same without an export time, an export taken before the planned end with the days of the plan observed, a clean run) | the number of players that no count holds, in the plural and the singular; Referee's line that the adjusted estimate is not to be read, naming the arms and only when one is flagged; the line that the test ran short of its plan, with the days spanned against the days planned and the planned end of the export, each only when it is true, and not for a test that ran to its plan | a start date that hides players without a word, an adjusted estimate that Referee says not to read printed as any other, a ship that is closed for a reason no line of the report names |
+| `test_the_verdict_section_says_what_the_gates_read_beside_the_findings` (9 rows: a start date that leaves 37 players out, one player, a covariate that differs between the arms, a balanced covariate, the 21-day export under a 28-day plan taken early, the same without an export time, an export taken before the planned end with the days of the plan observed, a spec that registers a sequential stopping rule, a clean run) | the number of players that no count holds, in the plural and the singular; Referee's line that the adjusted estimate is not to be read, naming the arms and only when one is flagged; the line that the test ran short of its plan, with the days spanned against the days planned and the planned end of the export, each only when it is true, and not for a test that ran to its plan; the line that the spec registers a sequential stopping rule, which Referee cannot check, and what ship waits for, only when it does (the clean run prints none of the notes) | a start date that hides players without a word, an adjusted estimate that Referee says not to read printed as any other, a ship that is closed for a reason no line of the report names |
 | `test_a_kept_ship_sentence_is_followed_by_the_alpha_and_by_what_no_export_time_leaves_unchecked` (5 rows: a ship sentence, the alpha of 0.1, a ship sentence with no export time, a hold and a rerun with no export time, a hold) | under Recommendations a kept ship sentence is followed by the registered alpha as the spec holds it, and, when the export has no time, by the sentence that no outcome window was checked; neither for a hold or a rerun | a ship recommendation that does not say at which alpha it was judged, or that rests on windows nobody checked in a section that nobody reads |
-| `test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` | the headline line, the section "No Referee verdict" with its reason, the sample ratio check, the table of Referee's own numbers (reference values of CONTRACT.md section 11), the list of what a player-level review would have checked (each id), the Mapping of the four cells, the control, the metric, the allocation and a key, and the two caveats | the counts path has no format, and its reason is left to the model |
-| `test_the_sample_ratio_check_is_said_whatever_happened_to_it` (3 rows: no allocation, flagged, an exact test) | "not run" with the reason and what to quote; a flagged check prints counts without a comparison and says that the sender's own figures and figures read from an image are not cited either; the p value of a flagged check in scientific notation; an exact test is named | a flagged check that prints its comparison, a check that was silently skipped |
+| `test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` | the headline line, the section "No Referee verdict" with its reason, the sample ratio check, the table of Referee's own numbers (reference values of CONTRACT.md section 11), written as a header line, its separator line and the rows, with a blank line before the sentence under it, and no line about small counts for counts that are not small, the list of what a player-level review would have checked (each id), the Mapping of the four cells, the control, the metric, the allocation and a key, and the two caveats | the counts path has no format, and its reason is left to the model; a table that renders as plain lines because its separator row is gone, or a sentence that becomes a row because the blank line is |
+| `test_the_sample_ratio_check_is_said_whatever_happened_to_it` (5 rows: no allocation, flagged, flagged with a metric key, flagged with small counts, an exact test) | "not run" with the reason and what to quote; a flagged check prints counts without a comparison, as a header line, a separator line and the rows, and says that the sender's own figures and figures read from an image are not cited either; the p value of a flagged check in scientific notation; with a metric key the line says that the units are those of the selected metric, which may be a step of a funnel that the treatment changes, and the flag says that the units differ from the stated split (not that the arms are not the size it promises, which is what a check on assigned units says); an exact test is named, and the line under the interval that says that it can cover well under 95% is printed exactly, with Referee's threshold, for the small counts where an interval is printed and not under a flagged check, whose interval is withheld | a flagged check that prints its comparison, a check that was silently skipped; a funnel step that the treatment changes reported as arms that are not the size they should be, which withholds the effect on a false fact; an interval of small counts that says nothing where it is printed |
 | `test_a_counts_readout_that_stopped_for_answers_has_the_counts_headline` | the counts line for a question whose path is `counts` or starts with `counts.`, and not for `data` or a name that only begins with counts | a run that stopped for answers without saying which path it was on |
 | `test_hostile_text_cannot_make_structure` (11 rows: heading, list items and a quote; links and images; HTML; backticks; a table bar; newlines; control and zero-width characters; a lone surrogate; emphasis; a backslash before a mark; character references (`&#x39;&#x39;.5&#x25;`, `&amp;`, `&lt;b&gt;`, `&#10;&#35;`); each planted in a per-player readout, a stopped run, a per-arm summary and a flagged one) | the string in a sentence, a test, an entry's text, label and location, a file name, an arm name, a key, an assumption, a question, a finding's words and a spec's arm names stays in its line, makes no block and opens no mark; the report is encodable in UTF-8 | a document or the model steers the Markdown a person reads, or writes a number or a word as a character reference that a renderer turns into the digit or the letter while the checks saw a code |
 | `test_prose_escaping_keeps_what_a_reader_needs` (8 rows) | identifiers with underscores are left as they are; a marker that would start a block (`1)`, `2024.`, `- `, `---`, `## `) is protected, and so is an underscore that could open emphasis; the text is stripped | a report that is correct but unreadable, or one that protects too little |
@@ -20179,7 +20229,7 @@ PHRASES = {
     ],
     "units_basis": ["taken as independent", "once", "assigned players"],
     "interval_method": ["Wilson", "Wald", "pooled", "can disagree", "no adjustment"],
-    "small_counts": ["rough", "10"],
+    "small_counts": ["rough", "10", "well under 95%", "92%"],
     "no_export_time": ["no outcome window was checked", "does not rest on a check"],
 }
 
@@ -20296,6 +20346,11 @@ def with_alpha_of_a_tenth(spec: dict[str, Any]) -> dict[str, Any]:
     return spec
 
 
+def with_a_sequential_rule(spec: dict[str, Any]) -> dict[str, Any]:
+    spec["procedure"]["stopping_rule"] = "sequential"
+    return spec
+
+
 def with_population(run: RefereeRun, **changes: Any) -> RefereeRun:
     return dataclasses.replace(run, population=dataclasses.replace(run.population, **changes))
 
@@ -20358,9 +20413,25 @@ VERDICT_NOTES = [
         id="export-taken-before-the-planned-end-only",
     ),
     pytest.param(
+        lambda: clean_run(with_a_sequential_rule(clean_spec())),
+        [
+            "The spec registers a sequential stopping rule, which Referee cannot check: the p "
+            "value of its effect table is for one look at the planned end. Ship waits for a test "
+            "that was analysed once, at its planned end."
+        ],
+        ["players assigned before", "NOT TO BE READ", "ran short"],
+        id="a-sequential-stopping-rule",
+    ),
+    pytest.param(
         lambda: clean_run(),
         [],
-        ["players assigned before", "NOT TO BE READ", "ran short", SHORT_OF_THE_PLAN],
+        [
+            "players assigned before",
+            "NOT TO BE READ",
+            "ran short",
+            SHORT_OF_THE_PLAN,
+            "stopping rule",
+        ],
         id="nothing-to-say",
     ),
 ]
@@ -20532,8 +20603,14 @@ def test_a_counts_report_has_its_own_verdict_section_and_never_says_ship() -> No
     assert (
         "1 degree(s) of freedom, p 0.4673" in verdict and "The first row is the control" in verdict
     )
-    assert "| control | 24,310 | 1,021 | 4.20% | 3.95% to 4.46% |" in verdict
-    assert "| treatment | 24,150 | 1,111 | 4.60% | 4.34% to 4.87% |" in verdict
+    assert (  # the header, its separator and the first row are one table; a blank line ends it
+        "| Arm | Units | Successes | Rate | 95% Wilson interval |\n"
+        "| --- | ---: | ---: | ---: | --- |\n"
+        "| control | 24,310 | 1,021 | 4.20% | 3.95% to 4.46% |\n"
+        "| treatment | 24,150 | 1,111 | 4.60% | 4.34% to 4.87% |\n\n"
+        "The first row is the control arm"
+    ) in verdict
+    assert "small counts" not in verdict.casefold()
     assert "+0.40 pp (95% Wald interval +0.04 pp to +0.77 pp)" in verdict
     assert "pooled z test z 2.149, two-sided p 0.0316" in verdict
     assert len(PLAYER_LEVEL_CHECKS) >= 7 and all(what for _, what in PLAYER_LEVEL_CHECKS)
@@ -20553,15 +20630,28 @@ def test_a_counts_report_has_its_own_verdict_section_and_never_says_ship() -> No
 
 
 @pytest.mark.parametrize(
-    ("counts", "said"),
+    ("counts", "said", "key"),
     [
-        pytest.param(counts_of((24310, 1021), (24150, 1111), None), "not run", id="no-allocation"),
-        pytest.param(counts_of((997, 127), (781, 109)), "FLAGGED", id="flagged"),
-        pytest.param(counts_of((40, 4), (60, 6)), "(exact test)", id="exact-test"),
+        pytest.param(
+            counts_of((24310, 1021), (24150, 1111), None), "not run", None, id="no-allocation"
+        ),
+        pytest.param(counts_of((997, 127), (781, 109)), "FLAGGED", None, id="flagged"),
+        pytest.param(
+            counts_of((3000, 1021), (3500, 1111)), "FLAGGED", "payment", id="flagged-with-a-key"
+        ),
+        pytest.param(counts_of((40, 4), (60, 6)), "(exact test)", None, id="exact-test"),
+        pytest.param(
+            counts_of((40, 4), (60, 6), (0.9, 0.1)), "FLAGGED", None, id="flagged-and-small"
+        ),
     ],
 )
-def test_the_sample_ratio_check_is_said_whatever_happened_to_it(counts: CountsRun, said: str):
-    markdown = render_markdown(counts_readout(counts))
+def test_the_sample_ratio_check_is_said_whatever_happened_to_it(
+    counts: CountsRun, said: str, key: str | None
+):
+    keyed = Registered(path="counts.key", value=key or "", kind="document", cites=("E3",), quote="")
+    markdown = render_markdown(
+        counts_readout(counts, registered=(*counts_registered(counts), *([keyed] if key else [])))
+    )
     verdict = text_of(markdown, "No Referee verdict")
     mapping = text_of(markdown, "Mapping")
 
@@ -20571,15 +20661,38 @@ def test_the_sample_ratio_check_is_said_whatever_happened_to_it(counts: CountsRu
         assert "no allocation was cited" in verdict and "50/50" in verdict
         assert "chi-square" not in verdict
     if counts.srm is not None and counts.srm.flagged:
-        assert "| control | 997 | 127 |" in verdict and "Rate" not in verdict
-        assert "chi-square 26.2407" in verdict and "p 3.01e-07. FLAGGED" in verdict
+        first = f"| control | {counts.control.units:,} | {counts.control.successes:,} |"
+        assert f"| Arm | Units | Successes |\n| --- | ---: | ---: |\n{first}\n" in verdict
+        assert "Rate" not in verdict
+        assert f"chi-square {counts.srm.chi_square:.4f}" in verdict
+        assert f"p {counts.srm.p_value:.2e}" in verdict and ". FLAGGED" in verdict
         assert "no rate, interval, difference or p value is shown" in verdict
         assert "figures read from an image are not cited either" in verdict
         assert "numbers a document states in its text are not withheld" in verdict
     else:
         assert "Rate" in verdict and "95% Wald interval" in verdict
+    # With a key the units are those of the selected metric, which may be a step of a funnel that
+    # the treatment changes: the flag says that they differ from the split, not that arms do.
+    funnel = (
+        "the units of the selected metric 'payment', which may be a funnel step that the "
+        "treatment changes"
+    )
+    assert (funnel in verdict) is (key is not None)
+    assert ("FLAGGED: the units differ from the stated split" in verdict) is (key is not None)
+    assert ("FLAGGED: the arms are not the size the stated split promises" in verdict) is (
+        key is None and said == "FLAGGED"
+    )
     small = counts.small_count_threshold
     assert (CAVEAT_TEXT["small_counts"] in markdown) == (counts.treatment.successes < small)
+    # Where the interval is printed, the line that says it can fall short.
+    line = (
+        f"Small counts: an arm has fewer than {small} successes or failures, so this interval "
+        "can cover well under 95%."
+    )
+    flagged = counts.srm is not None and counts.srm.flagged
+    near = "can cover well under 95%" in verdict
+    assert near is (counts.treatment.successes < small and not flagged)
+    assert line in verdict or not near
 
 
 def test_a_counts_readout_that_stopped_for_answers_has_the_counts_headline() -> None:
@@ -21088,11 +21201,13 @@ The test module imports `analyst_iv.report`, which does not exist yet, so collec
 
 `report.py` reads typed views only and never `FindingView.evidence`, so the second place where an effect number could leak (T08 is the first) stays shut. Every finding of both reviews is printed from `run.findings` whatever the model wrote, which is V8 by construction; `missing_blockers` re-checks the final text by looking, inside the verdict section only, for the line that `_verdict` writes for each blocker (`- RES-001 (results review, blocker): <title>`). The id alone would not do: the advice of RES-007 names RES-013, and a kept sentence may name any rule, so a blocker left out would pass. A line that starts like a finding cannot come from a sentence, an evidence line or a quote, because those never start a line with a rule id.
 
+The sample ratio line says what its units are: those of the table, or, when a metric key was registered, those of the selected metric, which may be a step of a funnel that the treatment changes, so that the flag then says that the units differ from the stated split and not that the arms are not the size it promises. When the gates list the small-count caveat, a line under the interval says that it can cover well under 95%, because the caveat itself is in the last section, far from the number it is about.
+
 One predicate decides what may not be printed, `gates.effect_withheld`, and the report reads it in four places. The verdict section says that no effect size is shown (invalid verdict), or the counts section prints units and successes without rate, interval, difference or p (flagged sample ratio check). A dropped sentence is shown by id, section and rule codes, and in the JSON with an empty text, test and message, because a model can divide two cells and write the rate. The raw answers of the draft task, and on the counts path those of the map and image tasks too, are shown as `withheld: sha256 <digest>, <n> characters` with only the `[CODE] where` start of each problem and feedback line (an image answer lists every figure it read and a problem line can print a cell's text). `rates` and `difference` of the counts JSON are null. The sender's own printed figures are blanked in the ledger by T21 before the draft is asked for; this module prints the ledger as it is given, which is why a withheld entry shows its id, label, location and `withheld: true` and no text.
 
 Escaping is the other half. `escape_prose` is the one door for what a sender or a model wrote, and for Referee's own words too (they are escaped as well, cheaply). Backslash, backtick, `*`, `~`, `[`, `]`, `<`, `>`, `|` and `&` (a character reference is a number or a letter to a renderer) are protected wherever they stand, an underscore only when it is not inside a word (so `variant_b` stays readable), a `#`, `-` or `+` or a list number only when what follows could make it start a block (so `-3.5%` and `0.5/0.5` are left as they are), control, zero-width, line-break and surrogate characters become `\uXXXX`, and the text is stripped. Identifiers that the code wrote (a claim path) go in a code span that nothing inside can close. The texts of this module (the caveat sentences, the note on the allow-list, the limits of the verifier, which say which quantities in words, which comparators, which names with digits and which direction words are not checked) are plain text; the phrases that CONTRACT.md section 7 names are in them and a test asserts each. A string that no document wrote and that the contract does not fix, such as the headline, is the report's own wording, and T22's goldens pin it.
 
-Four things are printed that the findings do not say, because a gate reads them. The verdict section says how many players a start date left out of every count (Referee prints it in its text report and not in any finding), that Referee marks the adjusted estimate as not to be read when a covariate differs between the arms (the report writes the sentence from the flagged arms, since the bridge carries the flags and not Referee's text), and that the test ran short of its plan, with the days spanned against the days planned and the planned end that the export was taken before; it prints them under every verdict, because none holds an effect number. Under Recommendations a kept ship sentence is followed by the registered alpha, the one value that the significance rests on that the model does not write, and, when the export has no time, by the sentence that no outcome window was checked, which was only in the last section before. The allow-list note gets one more line when Referee's design finding DES-002 is among the findings, because a plan that is not a whole number of weeks weights some weekdays more.
+Five things are printed that the findings do not say, because a gate reads them. The verdict section says how many players a start date left out of every count (Referee prints it in its text report and not in any finding), that Referee marks the adjusted estimate as not to be read when a covariate differs between the arms (the report writes the sentence from the flagged arms, since the bridge carries the flags and not Referee's text), that the test ran short of its plan, with the days spanned against the days planned and the planned end that the export was taken before, and that the spec registers a sequential stopping rule, which Referee cannot check (its results review has no finding for the rule, so nothing else tells the reader that the p value of the effect table is for one look at the planned end); it prints them under every verdict, because none holds an effect number. Under Recommendations a kept ship sentence is followed by the registered alpha, the one value that the significance rests on that the model does not write, and, when the export has no time, by the sentence that no outcome window was checked, which was only in the last section before. The allow-list note gets one more line when Referee's design finding DES-002 is among the findings, because a plan that is not a whole number of weeks weights some weekdays more.
 
 <!-- file: analyst-iv/src/analyst_iv/report.py -->
 ```python
@@ -21197,7 +21312,8 @@ CAVEAT_TEXT: dict[str, str] = {
     "small_counts": (
         "An arm has fewer successes or failures than Referee's small-count threshold (10 in "
         "Referee 0.1.0), so the Wald interval of the difference is rough: Referee says so of its "
-        "own function."
+        "own function. It can cover well under 95%: about 92% with 10 successes and 10 failures "
+        "in each arm, and far less when an arm is very small beside the other."
     ),
 }
 
@@ -21440,6 +21556,7 @@ def _verdict(readout: Readout, run: RefereeRun) -> list[str]:
     else:
         lines += _effect_notes(run)
     lines += _population_notes(readout, run)
+    lines += _stopping_rule_notes(readout)
     lines += [
         "Every finding of both reviews, with the severity Referee reports after escalation:",
         "",
@@ -21506,6 +21623,20 @@ def _population_notes(readout: Readout, run: RefereeRun) -> list[str]:
     return [*notes, ""] if notes else []
 
 
+def _stopping_rule_notes(readout: Readout) -> list[str]:
+    """What no finding says about a sequential stopping rule: Referee has no test for repeated
+    looks, so the p value of its effect table is for one look at the planned end. No effect
+    number, so it is printed whatever the verdict."""
+    if readout.gates is None or "sequential_not_checked" not in readout.gates.ship_blockers:
+        return []
+    return [
+        "- The spec registers a sequential stopping rule, which Referee cannot check: the p value "
+        "of its effect table is for one look at the planned end. Ship waits for a test that was "
+        "analysed once, at its planned end.",
+        "",
+    ]
+
+
 _FINDING_LINE = re.compile(r"^- (\S+) \((?:design|results) review, ", re.MULTILINE)
 _VERDICT_SECTION = re.compile(
     rf"^## {re.escape(_VERDICT)}\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL
@@ -21518,6 +21649,7 @@ def _p_value(value: float) -> str:
 
 def _no_verdict(readout: Readout, counts: CountsRun) -> list[str]:
     srm, withheld = counts.srm, _withheld(readout)
+    key = next((item.value for item in readout.registered if item.path == "counts.key"), None)
     lines = [
         "A per-arm summary holds no per-player data, which is what Referee's two reviews read, so "
         "no Referee review ran: there is no verdict, no finding and no design recommendation. "
@@ -21533,13 +21665,22 @@ def _no_verdict(readout: Readout, counts: CountsRun) -> list[str]:
         share = " to ".join(f"{part:.4g}" for part in counts.allocation or ())
         observed = ", ".join(f"{escape_prose(name)} {n:,}" for name, n in srm.observed.items())
         expected = ", ".join(f"{escape_prose(name)} {e:,.1f}" for name, e in srm.expected.items())
-        outcome = (
-            "FLAGGED: the arms are not the size the stated split promises"
-            if srm.flagged
-            else "Not flagged"
+        # With a metric key the units are those of the selected metric: a step of a funnel, which
+        # the treatment changes, would differ from the split although the arms were as planned.
+        units = (
+            "the units of the table"
+            if key is None
+            else f"the units of the selected metric '{escape_prose(key)}', which may be a funnel "
+            "step that the treatment changes,"
         )
+        flagged = (
+            "the arms are not the size the stated split promises"
+            if key is None
+            else "the units differ from the stated split"
+        )
+        outcome = f"FLAGGED: {flagged}" if srm.flagged else "Not flagged"
         lines.append(
-            f"Sample ratio check (the units of the table against the split a document states, "
+            f"Sample ratio check ({units} against the split a document states, "
             f"{share}): observed {observed}; expected {expected}; chi-square "
             f"{srm.chi_square:.4f} with {srm.degrees_of_freedom} degree(s) of freedom, p "
             f"{_p_value(srm.p_value)}{' (exact test)' if srm.method == 'exact' else ''}. {outcome}."
@@ -21573,6 +21714,12 @@ def _no_verdict(readout: Readout, counts: CountsRun) -> list[str]:
             f"interval {diff.ci_low * 100:+.2f} pp to {diff.ci_high * 100:+.2f} pp); pooled z test "
             f"z {diff.z_statistic:.3f}, two-sided p {_p_value(diff.p_value)}."
         )
+        if readout.gates is not None and "small_counts" in readout.gates.caveats:
+            lines += [
+                "",
+                f"Small counts: an arm has fewer than {counts.small_count_threshold} successes or "
+                "failures, so this interval can cover well under 95%.",
+            ]
     lines += [
         "",
         "A player-level review would also have checked the following, and this input cannot:",
@@ -21962,8 +22109,8 @@ def write_outputs(readout: Readout, out: str | Path, *, force: bool = False) -> 
 
 ```text
 $ python -m pytest tests/test_report.py -q
-............................................................             [100%]
-60 passed in 0.XXs
+...............................................................          [100%]
+63 passed in 0.XXs
 ```
 
 ```text
@@ -22028,7 +22175,7 @@ Results review: clear. Design review: proceed.
 
 ### Step 5 — mutation check
 
-Each change was made by hand, by the writers after the code, one at a time, on a private copy of the project, so that the files of the task were never touched: the test file was run against the copy, the failing rows were recorded and the copy was put back. 265 changes in all, each replacing one piece of text of `report.py` (the last 14 of the first 252 were made after the code, for the lines added later, six more for the fixes of the review, see the second table, and 7 more for the fixes of the review of the verifier, see the third); the copy with nothing changed passed all 60 cases after the last one. 263 were caught; the two that were not are marked in the table. The copies read Referee's runs from a disk cache of their own (a pickle of each run), which only saves time. The repository's mutation tool was not run on this module: it takes hours, and what these tests guard is mostly text and format, of which its operators generate only some (a run over `report.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are named by their first words: `findings` (`test_every_finding_is_printed_whatever_the_draft_says`), `v8`, `invalid` (`test_no_effect_number_when_the_verdict_is_invalid`), `flagged` (`test_no_effect_number_when_the_sample_ratio_check_flags`), `control` (`test_nothing_is_withheld_when_the_check_does_not_flag`), `caution`, `phrases` (`test_every_caveat_code_has_a_sentence_with_its_facts`), `where` (`test_the_allow_list_sentence_is_printed_under_recommendations_and_not_under_limits`), `registered`, `effect-row`, `note` (the allow-list note), `verdict notes` (`test_the_verdict_section_says_what_the_gates_read_beside_the_findings`), `ship notes` (`test_a_kept_ship_sentence_is_followed_by_the_alpha_and_by_what_no_export_time_leaves_unchecked`), `counts` (`test_a_counts_report_has_its_own_verdict_section_and_never_says_ship`), `ratio` (`test_the_sample_ratio_check_is_said_whatever_happened_to_it`), `headline`, `hostile`, `prose`, `sections`, `flags`, `provenance`, `json-keys`, `json-values` and `files`; a bracket names a row.
+Each change was made by hand, by the writers after the code, one at a time, on a private copy of the project, so that the files of the task were never touched: the test file was run against the copy, the failing rows were recorded and the copy was put back. 289 changes in all, each replacing one piece of text of `report.py` (the last 14 of the first 252 were made after the code, for the lines added later, six more for the fixes of the review, see the second table, 7 more for the fixes of the review of the verifier, see the third, 5 more for the line about a sequential stopping rule, see the fourth, and 19 more for the lines of a per-arm summary that the review of the counts path changed, see the fifth); the copy with nothing changed passed all 63 cases after the last one. 287 were caught; the two that were not are marked in the table. The copies read Referee's runs from a disk cache of their own (a pickle of each run), which only saves time (the 19 of the fifth table were run without it). The repository's mutation tool was not run on this module: it takes hours, and what these tests guard is mostly text and format, of which its operators generate only some (a run over `report.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are named by their first words: `findings` (`test_every_finding_is_printed_whatever_the_draft_says`), `v8`, `invalid` (`test_no_effect_number_when_the_verdict_is_invalid`), `flagged` (`test_no_effect_number_when_the_sample_ratio_check_flags`), `control` (`test_nothing_is_withheld_when_the_check_does_not_flag`), `caution`, `phrases` (`test_every_caveat_code_has_a_sentence_with_its_facts`), `where` (`test_the_allow_list_sentence_is_printed_under_recommendations_and_not_under_limits`), `registered`, `effect-row`, `note` (the allow-list note), `verdict notes` (`test_the_verdict_section_says_what_the_gates_read_beside_the_findings`), `ship notes` (`test_a_kept_ship_sentence_is_followed_by_the_alpha_and_by_what_no_export_time_leaves_unchecked`), `counts` (`test_a_counts_report_has_its_own_verdict_section_and_never_says_ship`), `ratio` (`test_the_sample_ratio_check_is_said_whatever_happened_to_it`), `headline`, `hostile`, `prose`, `sections`, `flags`, `provenance`, `json-keys`, `json-values` and `files`; a bracket names a row.
 
 | Change | Caught by |
 | --- | --- |
@@ -22077,7 +22224,24 @@ The 7 changes made for the line of an empty section and for the list of rules of
 
 The five changes of the build that stood on the lines these fixes rewrote (the line of an empty section, two of them; the note of the allow-list put before the recommendations, one; and the list of rules, two) no longer matched the text; the line of an empty section and the list of rules are the seven above, and the note was written again for the new text and is caught by the same test as before (`test_the_allow_list_note_follows_the_recommendation_and_only_when_ship_rests_on_it`, three of its rows).
 
-Two changes were not caught, and each is answered in the table (the first is equivalent, the second cannot be told apart here). The first draft of the tests had 64 cases, and 19 were cut because every change they caught was still caught without them, the 238 changes having been run again on the cut version: nine of the ten rows of the caveat-placement test (only `allow_list_ship` goes through a line of its own; the others share one line, which `counts` and `phrases` also exercise); the row of the 21-day export in the findings test; a hold sentence and a closed ship in the allow-list note test (a ship sentence, no recommendation and a warning off the list catch the same changes); the small-count row of the sample ratio test (its sentence prints through the same line as `units_basis`); three hostile rows, since `heading`, `list-item` and `quote` are now one row and so are `link` and `image` (a heading, a list item and a number at the start of a string are in `prose`); and three prose rows (`0.5/0.5`, `#hashtag` and `-3.5%`: a marker with no space after it is guarded by the counts report, whose allocation `0.5/0.5` begins with a number, and by `control`). Rows that no change tells apart from another were kept on purpose: the two rows of the invalid test (the committed export has an effect table that Referee calls unreadable, and would not show a code that prints the effect only when the table is readable; the other row would), the two rows of the findings test (a design review that raises an info finding is a case of its own), `block-markers` and `links-and-images` (the kinds that the contract names), and `prose[variant_b]` (the only row that states that identifiers stay readable: the findings test catches the same change only because Referee's advice happens to hold underscores).
+The 5 changes made for the line about a sequential stopping rule, on the module as it stands, each caught:
+
+| Change | Caught by |
+| --- | --- |
+| The line is never printed, or the function that writes it is not called: 2 changes | `verdict notes[a-sequential-stopping-rule]` |
+| The line is printed for every run: 1 change | `verdict notes[nothing-to-say]`; `effect-row` |
+| The line is written for another code of the gates (the alpha's); the line loses what ship waits for: 2 changes | `verdict notes[a-sequential-stopping-rule]` |
+
+The 19 changes made for the lines of a per-arm summary that the review of the counts path changed (the key in the sample ratio line, the line of small counts beside the interval, the layout of both tables), on the module as it stands, each caught:
+
+| Change | Caught by |
+| --- | --- |
+| **The sample ratio line and its key.** The key is never read; a readout is always read as keyed; the key is not escaped; a keyed check says that its units are the table's; the funnel step that the treatment changes is not mentioned; a keyed flag says that the arms are not the size the split promises; a plain flag says that the units differ; a check that does not flag says flagged (8 changes) | `ratio[flagged-with-a-key]` for the first, fourth, fifth and sixth; `ratio[flagged]`, `[exact-test]` and `[flagged-and-small]` for the second; `hostile` (ten rows) for the third; `ratio[flagged]` and `[flagged-and-small]` for the seventh; `counts` and `ratio[exact-test]` for the eighth |
+| **The line of small counts, beside the interval.** Never printed; printed for every readout; printed under a withheld effect; names another threshold than Referee's; does not say that the interval can cover well under 95% (5 changes) | `ratio[exact-test]`; `counts` and `ratio[no-allocation]`; `ratio[flagged]`, `[flagged-with-a-key]` and `[flagged-and-small]`; `ratio[exact-test]`; `ratio[exact-test]` |
+| The caveat sentence does not say how far (about 92% at 10 successes and 10 failures) or gives another figure (2 changes) | `phrases`, for each |
+| **The layout of the two tables.** The table of a flagged check has no separator line; the rates table has none; the sentence under it has no blank line before it; the rates table has no header line (4 changes) | `ratio` (the three flagged rows); `counts`; `counts`; `counts`, `ratio[no-allocation]` and `ratio[exact-test]` |
+
+Two changes were not caught, and each is answered in the table (the first is equivalent, the second cannot be told apart here). The first draft of the tests had 64 cases, and 19 were cut because every change they caught was still caught without them, the 238 changes having been run again on the cut version: nine of the ten rows of the caveat-placement test (only `allow_list_ship` goes through a line of its own; the others share one line, which `counts` and `phrases` also exercise); the row of the 21-day export in the findings test; a hold sentence and a closed ship in the allow-list note test (a ship sentence, no recommendation and a warning off the list catch the same changes); the small-count row of the sample ratio test (its sentence printed through the same line as `units_basis`; the line that the review of the counts path put beside the interval is a line of its own, and rows `exact-test` and `flagged-and-small` of the same test are the ones that catch it, see the fifth table); three hostile rows, since `heading`, `list-item` and `quote` are now one row and so are `link` and `image` (a heading, a list item and a number at the start of a string are in `prose`); and three prose rows (`0.5/0.5`, `#hashtag` and `-3.5%`: a marker with no space after it is guarded by the counts report, whose allocation `0.5/0.5` begins with a number, and by `control`). Rows that no change tells apart from another were kept on purpose: the two rows of the invalid test (the committed export has an effect table that Referee calls unreadable, and would not show a code that prints the effect only when the table is readable; the other row would), the two rows of the findings test (a design review that raises an info finding is a case of its own), `block-markers` and `links-and-images` (the kinds that the contract names), and `prose[variant_b]` (the only row that states that identifiers stay readable: the findings test catches the same change only because Referee's advice happens to hold underscores).
 
 
 ### Step 6 — commit
@@ -22848,7 +23012,7 @@ git commit -m "feat(analyst-iv): add the composed verifier and the draft step, w
 
 ## Task T20 — Counts mapping: cells and claims checked by code, questions instead of guesses (a per-arm summary)
 
-**Why.** A per-arm summary (the units and the successes of two arms) reaches Referee's counts-level functions as four whole numbers, and Referee cannot tell a wrong column from a right one, so the mapping is the one place where a wrong readout can be stopped (A1, option B; S2). The model says which cells are the units and the successes of the control and of the treatment, and code accepts them only when the table and a quote of a document back every claim: the control by the table's own arm name or by one clause of two closed forms, never defaulted; what a success is; the allocation, read by code from a clause of a document and never from a table (D7); for a table of several metrics one key cell for each arm and one sentence of the brief that writes that metric (B2). What code cannot prove is a repairable problem that goes back to the model, or a question that stops the run and says what to ask, and nothing is guessed (Pipeline step 3, Error handling bullets 1, 2 and 4, Testing bullets 3 and 4). The task also names the sender's own printed figures that a failed sample ratio check withholds from the ledger (B3, `sender_figure_ids`).
+**Why.** A per-arm summary (the units and the successes of two arms) reaches Referee's counts-level functions as four whole numbers, and Referee cannot tell a wrong column from a right one, so the mapping is where a wrong readout is stopped, as far as code can stop it (A1, option B; S2). The model says which cells are the units and the successes of the control and of the treatment, and code accepts them only when the table and a quote of a document back every claim that code can check. It proves that the four cells are whole counts under headings that do not say rate, share, mean or deviation; that they line up in one table; that the two arms are named in one column (or one row); that every other line of the table below its header either holds a count of its own or is asked about (a third arm?); that the control is named by the table's own arm name or by one clause of two closed forms (never defaulted, and a clause of the documents that the model did not quote still counts); that the allocation is read by code from a clause of a document and never from a table (D7); and, for a table of several metrics, that one key cell for each arm and the whole sentence of the brief that writes that metric agree (B2). What code can prove wrong is a repairable problem that goes back to the model, or a question that stops the run and says what to ask. What it cannot decide is printed for a person to judge and is not proved: which count column is the denominator (the units of an arm may be assigned players, analysed players or sessions), whether the model's units for a success are true (a success may be an event), and whether the metric a sentence of the brief names is the one the test is about; the quote of what a success is, the other metrics of the table that the brief names and an assumption line carry them to the report (Pipeline step 3, Error handling bullets 1, 2 and 4, Testing bullets 3 and 4). The task also names the sender's own printed figures that a failed sample ratio check withholds from the ledger (B3, `sender_figure_ids`).
 
 **Files.**
 - Create: `analyst-iv/src/analyst_iv/counts.py`, `analyst-iv/tests/test_counts.py`, `analyst-iv/examples/briefs/offer-summary.md`, `analyst-iv/examples/summaries/offer-summary.csv`, `analyst-iv/examples/replays/offer-summary.map.json`
@@ -22858,21 +23022,23 @@ git commit -m "feat(analyst-iv): add the composed verifier and the draft step, w
 
 ### Step 1 — write the failing tests
 
-Eleven tests and 166 collected cases, none of which needs a key or a network. The attack table is one parametrized test of 85 rows over the real readers: a row is a table in bytes (CSV text, or a Word file that `tests/docx_builder.py` writes), the paragraphs of a brief, and one answer that a model might give (a right answer changed in one place, or a wrong one), and says what the check makes of it: accepted (with what it registers and prints), a problem line that goes back to the model, or a question that is compared whole, word for word, with the text of CONTRACT.md section 8b. The model is a scripted proposer or the committed replay. The expected outcomes were written with the rules, by one hand: the table shows that the rules are implementable and exercised, not that the set is complete. Every table is made up: the tables of several metrics are `goal,arm,units,successes` and variants of it, a Word table, and a twenty-column long table in made-up names; nothing here comes from a vendor.
+Thirteen tests and 232 collected cases, none of which needs a key or a network. The attack table is one parametrized test of 113 rows over the real readers: a row is a table in bytes (CSV text, or a Word file that `tests/docx_builder.py` writes), the paragraphs of a brief, and one answer that a model might give (a right answer changed in one place, or a wrong one), and says what the check makes of it: accepted (with what it registers and prints), a problem line that goes back to the model, or a question that is compared whole, word for word, with the text of CONTRACT.md section 8b. The model is a scripted proposer or the committed replay. The expected outcomes were written with the rules, by one hand: the table shows that the rules are implementable and exercised, not that the set is complete. Every table is made up: the tables of several metrics are `goal,arm,units,successes` and variants of it, a Word table, and a twenty-column long table in made-up names; nothing here comes from a vendor.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_counts_mapping_attack_table` (85 rows) | Accepted: arms as rows (a header wrapped over two lines, as a spreadsheet wraps one) and as columns, a Word table with thousands commas, a rate cell that agrees (the assumption names it by id and location, never by its text), a totals line left out by arithmetic, one unit and every unit, the largest whole number a float holds, a table that goes past column Z, a row of the table that is no arm and says what a success is, the label of a cell as the words that say it, an unequal split read in the order of the arm names, a clause of the brief that names the control (and the table's words when they agree). Problems, each one asserted by its line: roles swapped, units and successes swapped, a cell of another row or column, a typo in a claimed value, zero units, `1.000`, a percent, a hedged cell, a Markdown table or a bare number in a paragraph, a count inside a cell, one row or one column for both arms, two tables, a total row as an arm, two arms with one name, an arm with no name, a rate cell that disagrees (units taken from `assigned`: and no computed rate is printed in the line), a rate cell of the other arm or that is no number, means and deviations, a variation id as units, a count above the largest whole number, an id that is not in the ledger, a clause not in its paragraph, a sentence that is no clause, a clause for the arm that the model took for the treatment, a control clause or an allocation read from a table cell, a clause that states no split, a metric quote that is not in its entry. Questions, each compared whole: a cell read from an image, three arms, a totals line that hides a third arm, two arms that say control, A and B with nothing that says which, a table and a brief that disagree, successes that may be events or are unclear, a success said only in an image. The metric key has 25 rows: accepted (a goal with its totals line and its other values named in table order, the cap of three, exactly three, a three-letter key, a Word header cell that is no value, a long table with a rate cell and the cell that says units on the arm's own row); problems (two keys, a key cell of another row, a longer metric, two metrics or a plural or a longer word around the metric in one sentence, a key sentence that is a table cell, a cell inside a cell, an image, not verbatim or under 8 characters, two columns, a key of two letters or a year, arms as columns, a sentence and no key cells and the reverse, a cell that says units on another metric's row); questions (a third arm on a row with a dash, a metric cell merged over both arm rows) | The five silent wrong-mapping classes that S2's four checks leave (cells of two rows or two columns, a totals line, a third arm or several rows per arm, swapped roles, `1.000`); the control, the metric or the allocation taken from a place that is no document; a rate corroborated by the wrong columns; and, with a key, a metric read under the wrong rows, a longer or different metric than the brief names, a segment or a number taken for a metric, a hidden third arm on a row with no key, a key sentence that a table cell or a picture supplies, a key read from a wide layout |
+| `test_counts_mapping_attack_table` (113 rows) | Accepted (25 rows): arms as columns (with and without a rate cell), a rate cell that agrees (the assumption names it by id and location, never by its text), a totals line left out by arithmetic, one unit and every unit, the largest whole number a float holds, a table that goes on past column Z, the label of a cell, or the header of a column, as the words that say what a success is, a clause of the brief that names the control (and the table's words when they agree; the same clause twice; a figure read from a picture that names the other arm is no statement), an unequal split read in the order of the arm names (a split written in a table cell is no statement of one), a second table with two arms that is named as left out (a table of fewer than four counts is not). Problems (63 rows), each one asserted by its line: roles swapped, units and successes swapped, a cell of another row or column, a typo in a claimed value, zero units, `1.000`, a paragraph that is a number, one row for both arms, the units or the successes of the arms from two columns, two tables, a total row as an arm, two arms with one name, an arm with no name or a name that is only a piece of the table's, the two names in two columns, an arm named by a cell that is no name (a count, a rate, a dash in a notes column), a rate cell that disagrees (units taken from `assigned`: and no computed rate is printed in the line), a rate cell of the other arm, a rate cell that is no number or holds more decimals than a cell can, means and deviations, a variation id as units, a count above the largest whole number or with more digits than any count has, an id that is not in the ledger, a clause not in its paragraph, a sentence that is no clause, a clause for the arm that the model took for the treatment, a control clause or an allocation read from a table cell, a clause that states no split, a split that the brief states and the claim leaves out, a metric quote that is not in its entry. Questions (25 rows), each compared whole: a cell read from an image, three arms, a totals line that hides a third arm, a line with no count where the units are (a note under the table, a text, `24310.0`, a table inside the cell, a third arm listed before the chosen ones, a table with no header row), a column with no count when the arms are columns, two arms that say control, A and B with nothing that says which, a table and a brief that disagree (with the clause quoted and with none quoted), two statements that name different arms as the control (the model quoted one of them or neither), two statements of different splits (in two paragraphs and in one), successes that may be events (arms as rows or as columns) or are unclear, a success said only in an image. The metric key has 32 rows: accepted (a goal with its totals line and its other values, a sentence judged alone in a paragraph that names another metric, a quote of exactly 8 characters, a three-letter key, the three other values named when the first row is another goal, a value of the key's column with one row at the top of the table, a Word header cell that is no value, a long table with a rate cell and the cell that says units on the arm's own row, the rows of another metric that hold no count); problems (two keys, a key cell of another row, a quote cut before a longer metric, before a second metric or before `, not X`, a quote that crosses the end of a sentence, a plural or a longer word around the metric, a key sentence that is a table cell, a cell inside a cell, an image, not verbatim or under 8 characters, two columns, a key of two letters or a year, arms as columns, a sentence and no key cells and the reverse, a cell that says units on another metric's row); questions (a third arm on a row with a dash, a third arm of the key with no count, a metric cell merged over both arm rows) | The silent wrong-mapping classes that S2's four checks leave (cells of two rows or two columns, a totals line, a third arm or several rows per arm, swapped roles, `1.000`) and the ones that the review of this task added (a third arm with no count where the units are, in any layout and in a table of one file or of a Word file, a second table read without a word, a count read as a rate by its heading, a name taken from a notes cell or written in two columns); the control, the metric or the allocation taken from a place that is no document, or from one statement of two that disagree, or from a figure read from a picture or a table cell; a rate corroborated by the wrong columns; a number of more digits than Python reads, which ends the run in an internal error; and, with a key, a metric read under the wrong rows, a quote cut so that the sentence it comes from writes a longer or another metric, a segment or a number taken for a metric, a hidden third arm on a row with no key, a key sentence that a table cell or a picture supplies, a key read from a wide layout |
 | `test_malformed_counts_answers_list_every_violation` (6 rows) | Not JSON, a list, an unknown key beside two missing keys (`key_cite` and `key_evidence` among them), a word outside an enum, values that are not strings, and an answer with nine faults at once: the whole list is compared, so none is cut and none is repeated | Invalid structure accepted, one problem per round, an API 400 seen only live |
 | `test_the_schema_is_inside_the_api_subset_and_is_what_the_parser_reads` | `COUNTS_SCHEMA` passes the shared checker of the API's subset (closed objects, every property required, no union, nothing named reasoning, thinking or trace); an instance made from the schema parses; the dataclasses list the same keys in the same order | A key that the parser asks for and the schema does not send, or the reverse; a 400 seen only live |
-| `test_allocation_shares` (22 rows) | `50/50` with and without its final dot, `a:b`, `a-b` and `a–b`; `90/10` between control and treatment, between A and B and between B and A (the a of traffic is not arm A); percentages in either order; `1/2 each`; a date before the split; and what is no split: `90/10` with no names, `assigned equally`, `0.5 / 0.5`, `60/30`, two percentages that sum to 60, three percentages, `1/20`, `11/2` | The sample ratio check run on a share that the brief never stated (D7), run against a reversed split, or skipped on the commonest phrase |
+| `test_allocation_shares` (29 rows) | `50/50` with and without its final dot, `a:b`, `a-b` and `a–b`; `90/10` between control and treatment, between variant A and variant B and between variant B and variant A; percentages in either order; `1/2 each`; a date before the split; and what is no split: `90/10` with no names, `assigned equally`, `0.5 / 0.5`, `60/30`, two percentages that sum to 60, three percentages, `1/20`, `11/2`, a number of 4,400 digits, a split at the end or at the start of a longer number (twenty zeros before `50/50`; `50/` before a number of seventeen digits), and the two ways an arm named `A` reads wrong, the article (`a 90/10 split between B and A`, `A 90/10 split was used between B and A`) and a bare name (`between A and B`): a name of one or two characters counts only with its role word | The sample ratio check run on a share that the brief never stated (D7), run against a reversed split, or skipped on the commonest phrase; a healthy 90/10 test flagged because the article `a` was read as arm A; an internal error from a number of 4,400 digits; a long number read by its tail or its head as a split |
+| `test_a_paragraph_is_cut_into_sentences` (4 rows) | A paragraph is cut after `.`, after `!`, `?` and `;` (when white space follows, so the point of `50.5/49.5` cuts nothing) and at every line break | The sentence that the key, the control and the split are read from: a quote cut so that a longer metric stands after it, a clause inside a paragraph that no one quoted, two splits in one paragraph |
 | `test_control_clause` (28 rows) | One clause of each of the two forms for each role word (variant, group, arm, version, variation, cell), each copula (`is`, `was`, `=`, `:`), a final `.`, `;` or `,`, a name written with a hyphen, an underscore, a full-width letter or extra spaces; and what is no clause: an article (`A control group sees the old page`), a truncated clause, a negation, a role reversal, the other arm, a second arm after the first, `(control)`, a name of two characters with no role word | The sign of every difference rests on a model's choice that code accepts although the brief says otherwise: the old bag-of-words test passed an article, a negation and a role reversal (re-run by the reviewer) |
-| `test_control_and_total_words` (12 rows) | A row for each of the 4 control words and the 6 totals words (an arm named with it is the control, or a totals line); `Default page` and `Current page` are not control words; `Ally Pall` holds the word all only inside other words | A deleted word goes unnoticed |
-| `test_repair_loop_and_questions` (5 rows) | A wrong answer, then a right one, is accepted after one repair (the line goes back with the model's own answer); a wrong answer twice becomes a question of kind `unresolved` with the last problem line and the ask sentence; a missing status with no note is a problem, and with a note a question with no repair round; an ambiguous status the same; the texts of the three status questions are exact | The repair loop and the question texts of the counts path untested |
+| `test_the_words_that_change_what_a_table_says` (28 rows) | A row for each of the 4 control words and the 6 totals words (an arm named with it is the control, or a totals line); `Default page` and `Current page` are not control words; `Ally Pall` holds the word all only inside other words; a row for each of the 14 words of the list that makes a count column a rate, a share, a mean or a deviation (`%`, `percent`, `pct`, `rate`, `share`, `mean`, `avg`, `average`, `median`, `sd`, `std`, `deviation`, `lift`, `p value`, each in a header such as `conversion_pct` and `mean_orders`: the cell under it is refused as a count); `orders ratecard` holds the word rate only inside another word, and an arm named `New rate card` is no heading | A deleted word goes unnoticed; a whole-number percentage, mean or deviation read as a count by its digits; an arm whose name holds a rate word refused |
+| `test_repair_loop_and_questions` (7 rows) | A wrong answer, then a right one, is accepted after one repair (the line goes back with the model's own answer); a wrong answer twice becomes a question of kind `unresolved` that says where the problem is, names the file and the place of the cell where the line named its id, ends in a full stop and asks for the columns; a missing status with no note is a problem, and with a note a question with no repair round; an ambiguous status the same; a note of exactly the limit is kept whole, and one of 1,000 characters is cut at the limit and marked; the texts of the three status questions are exact | The repair loop and the question texts of the counts path untested; a model's note repeated without a limit |
+| `test_an_unresolved_question_asks_for_what_would_fix_it` (9 rows: two key cells, a key cell of another row, the arm chosen as the control, a key sentence, a control clause, what a success is, a name that looks like entry ids, a note the model left empty, a split clause) | A model that keeps failing the same check: the question holds the problem line, with each entry id replaced by the file and place of its cell (a quoted name that looks like an id, or an id that is no entry, stays as written), ends in a full stop and, chosen by the place of the problem, says what to write or ask for instead (the metric in one sentence as the table writes it, the control as `Variant A is the control`, what a success is, the split as `50/50`, a note that says what to ask; the columns for any other place) | The same closing sentence about columns after every kind of failure, which is the wrong remedy for most of them; an entry id that the analyst cannot read; a name rewritten as a place |
 | `test_the_committed_replay_maps_the_committed_table_to_the_worked_example` | The three example files: 24,310 and 1,021, 24,150 and 1,111, an allocation of 0.5 and 0.5, the registered values with the quotes that write them, the assumption lines | The later tasks read these files; a replay that drifts from its brief or its table is found there, two tasks later |
 | `test_uses_counts_path` (4 rows) | A small table with no dataset gives True; a brief only, an image entry with a place like a cell, and a dataset together with a small table give False | A summary reaches Referee (which reads one row per arm as one player per arm) or a per-player run is diverted |
 | `test_a_failed_check_withholds_the_senders_figures_and_nothing_a_document_says` | A 12-entry ledger (a paragraph, the four count cells that a check registers, a rate cell, a Word cell, a cell inside a cell, a figure read from a picture, a header, a computed entry and a CSV cell whose location carries a header with a line break) gives exactly {the rate cell, the Word cell, the cell inside it, the picture figure, the wrapped-header cell} | A flagged readout in which a sender's printed column, a Word cell, a cell inside a cell or a screenshot figure stays citable, or a document's prose becomes uncitable (six single-rule changes of the function fail on this one assertion) |
-| `test_everything_a_sender_wrote_is_fenced_and_the_model_is_told_the_rules` | The ledger sits in one fence whose end marker carries the digest of the whole text (a forged end marker in a cell cannot close it), the system prompt carries the data-handling clause and the rules, the user content ends with the closing instruction, the request carries the schema and the task `map` (not in the task's list: the one place where a sender's cell reaches the model for this task, and T17 pins its own) | An unfenced cell steers the model; a request that carries no schema or another task, seen only live |
+| `test_everything_a_sender_wrote_is_fenced_and_the_model_is_told_the_rules` | The ledger sits in one fence whose end marker carries the digest of the whole text (a forged end marker in a cell cannot close it), the system prompt carries the data-handling clause and the rules, both blocks of the user content are text blocks and the last one ends with the closing instruction, the request carries the schema and the task `map` (not in the task's list: the one place where a sender's cell reaches the model for this task, and T17 pins its own) | An unfenced cell steers the model; a request that carries no schema or another task, seen only live |
 
 <!-- file: analyst-iv/tests/test_counts.py -->
 ```python
@@ -22902,6 +23068,7 @@ import pytest
 from analyst_iv.counts import (
     COUNTS_SCHEMA,
     MAX_COUNT,
+    MAX_NOTE_CHARS,
     ArmClaim,
     CountsAnswer,
     CountsCheck,
@@ -22914,6 +23081,7 @@ from analyst_iv.counts import (
     parse_counts_answer,
     run_counts_mapping,
     sender_figure_ids,
+    sentences,
     uses_counts_path,
 )
 from analyst_iv.fence import DATA_HANDLING, fence
@@ -22951,8 +23119,8 @@ IMAGE_ONLY = (
     "calculation. Ask the data owner for the table as a CSV file or a Word table."
 )
 IMAGE_ONLY_METRIC = (
-    "What a success is appears only in an image ({id}). Nothing read from a picture is evidence "
-    "here: say it in a sentence of the brief, or ask the data owner."
+    "What a success is appears only in an image ({place}). Nothing read from a picture is "
+    "evidence here: say it in a sentence of the brief, or ask the data owner."
 )
 SEVERAL_ARMS = (
     "The table holds {n} numbers on the units line ({values}): more than two arms, or several "
@@ -22967,10 +23135,15 @@ SEVERAL_ARMS_KEYED = (
     "the two arms of one metric; it cannot choose among three arms. Send a table with only "
     "those two arms and that metric."
 )
+NO_COUNT = (
+    "{what} {name!r} ({place}) has no count in the units {along}: is it a third arm? A readout "
+    "compares one control with one treatment on one metric. Send a table with only those two "
+    "arms and that metric."
+)
 NO_KEY_CELL = (
-    "The brief names the metric, but the table writes none on the row of {arm} ({units}, "
-    "{successes}): a merged or empty cell has none. Send the table with the metric written on "
-    "every row of that column, or cut it to the two arms of that metric."
+    "The brief names the metric, but the table writes none on the row of {arm}: a merged or "
+    "empty cell has none. Send the table with the metric written on every row of that column, "
+    "or cut it to the two arms of that metric."
 )
 WHICH_ARM_IS_THE_CONTROL = (
     "Which arm is the control, the one the difference is measured from? The table calls the arms "
@@ -22982,21 +23155,42 @@ CONTROL_CLASH = (
     "The table's arm name {t} says it is the control, but the brief says {x} is: '{quote}'. "
     "Which arm is the control? Make the table's arm names and the brief agree, then run again."
 )
+CONTROL_STATED_TWICE = (
+    "The brief says both '{a}' ({a_at}) and '{b}' ({b_at}). Which arm is the control, the one "
+    "the difference is measured from? Keep one statement in the brief, then run again."
+)
+SPLIT_STATED_TWICE = (
+    "The brief states two different splits: '{a}' ({a_at}) and '{b}' ({b_at}). Which one was "
+    "used? Keep one statement in the brief, then run again."
+)
 UNITS_OR_EVENTS = (
-    "Does the column {header} count units that succeeded (each unit once, for example visitors "
+    "Does the {line} {header} count units that succeeded (each unit once, for example visitors "
     "who purchased) or events (for example orders, where one unit can count several times)? The "
     "test needs units. Say which in the brief, or ask the data owner."
 )
-UNRESOLVED = (
-    "{line} Ask the data owner to confirm which columns hold the units and the successes of "
-    "each arm."
+# What an unresolved question asks for, by the place of the problem it still holds.
+ASK_COLUMNS = (
+    "Ask the data owner to confirm which columns hold the units and the successes of each arm."
 )
+ASK_KEY = (
+    "Write the metric in one sentence of the brief exactly as the table writes it, or cut the "
+    "table to the two arms of that metric."
+)
+ASK_CONTROL = (
+    "Say which arm is the control in one sentence of the brief, as `Variant A is the control` "
+    "(with your arm names), or name the arm control in the table."
+)
+ASK_METRIC = "Say in the brief what a success is: a unit that succeeded, each unit counted once."
+ASK_SPLIT = (
+    "Write the split in one sentence of the brief, as 50/50 or as 90/10 between control and "
+    "treatment."
+)
+ASK_NOTE = "Check this against the table and the brief, then run again."
 
 # ------------------------------------------------------------------------------- the tables
 SUCCESS = "A success is a player who bought at least once, each player counted once."
 SPLIT = "Assignment is random, 50/50."
 PLAIN = "arm,units,successes\ncontrol,24310,1021\ntreatment,24150,1111\n"
-WRAPPED = 'arm,"units\n(analysed)",successes\ncontrol,24310,1021\ntreatment,24150,1111\n'
 COLUMNS = "metric,control,treatment\nunits,24310,24150\nsuccesses,1021,1111\n"
 COMMAS = (
     "arm,visitors,conversions,conversion_rate\n"
@@ -23026,15 +23220,18 @@ NOTE_COLUMN = (
 )
 EVERY_UNIT = "arm,units,successes\ncontrol,1,0\ntreatment,100,100\n"
 LARGEST = f"arm,units,successes\ncontrol,{MAX_COUNT},5\ntreatment,24150,1111\n"
-TIE = "arm,units,successes,rate\ncontrol,800,100,13%\ntreatment,400,52,13%\n"
-WIDE = (  # a table that goes on past column Z: the units are in AA, the successes in AB
-    "arm,"
-    + ",".join(f"filler{n}" for n in range(1, 26))
-    + ",units,successes\n"
+WIDE = (  # a table that goes on past column Z: the successes are in B, the units in AA
+    "arm,successes,"
+    + ",".join(f"filler{n}" for n in range(1, 25))
+    + ",units\n"
     + "".join(
-        f"{arm},{','.join(['7'] * 25)},{units},{hits}\n"
+        f"{arm},{hits},{','.join(['7'] * 24)},{units}\n"
         for arm, units, hits in (("control", 24310, 1021), ("treatment", 24150, 1111))
     )
+)
+TOP_VALUE = (  # the first data row is the only row of another metric
+    "goal,arm,units,successes\nsignup,control,5000,300\n"
+    "purchase,control,24310,1021\npurchase,treatment,24150,1111\n"
 )
 QUARTET = (  # four goals, so a key has three other values
     "goal,arm,units,successes\n"
@@ -23049,9 +23246,19 @@ HEDGED_RATE = (
     "arm,units,successes,rate\ncontrol,24310,1021,about 4.2%\ntreatment,24150,1111,4.60%\n"
 )
 HUGE = f"arm,units,successes\ncontrol,{MAX_COUNT + 1},5\ntreatment,24150,1111\n"
-PIPE_TABLE = (
-    "| arm | assigned | analysed |\n| --- | --- | --- |\n| control | 997 | 926 |\n"
-    "| variant_b | 1,046 | 969 |"
+BIG = "9" * 5000  # more digits than any count has
+LONG_RATE = (
+    "arm,units,successes,rate\ncontrol,24310,1021,0." + "1" * 40 + "\ntreatment,24150,1111,4.60%\n"
+)
+FOUR_TEXT_TABLE = "arm,units,successes,notes\nHoldout,27392,2130,-\nTreatment,27325,2101,-\n"
+HOLDOUT = "arm,units,successes\nHoldout,27392,2130\nTreatment,27325,2101\n"
+COLUMNS_RATE = (
+    "metric,control,treatment\nunits,24310,24150\nsuccesses,1021,1111\nrate,4.20%,4.60%\n"
+)
+THIRD_COLUMN = "metric,control,treatment,variant_c\nunits,24310,24150,\nsuccesses,1021,1111,1100\n"
+KEYED_THIRD = (  # a third arm of the key's own metric, whose units cell is blank
+    "goal,arm,units,successes\npurchase,control,24310,1021\npurchase,treatment,24150,1111\n"
+    "purchase,variant_c,,1100\n"
 )
 
 
@@ -23064,22 +23271,49 @@ def wcell(row: int, column: int, table: int = 1) -> str:
     return f"table {table}, row {row}, column {column}"
 
 
-WORD_PLAIN = word(
-    ("Arm", "Users", "Conversions"),
-    ("Control", "24,310", "1,021"),
-    ("Treatment", "24,150", "1,111"),
-)
 TWO_TABLES = docx_bytes(
     Table(rows=[("Arm", "Users", "Conv."), ("Control", "24310", "1021")]),
     "Second table, a pilot.",
     Table(rows=[("Arm", "Users", "Conv."), ("Pilot", "100", "10"), ("Treatment", "24150", "1111")]),
 )
-# The units of the control are in a table inside a cell: a cell inside a cell is not a plain cell.
-NESTED_COUNT = docx_bytes(
+WORD_HEADER = word(  # the header of the successes column says what a success is
+    ("Arm", "Users", "Players who bought"),
+    ("Control", "24310", "1021"),
+    ("Treatment", "24150", "1111"),
+)
+NESTED_THIRD = docx_bytes(  # the units of a third arm are in a table inside its units cell
+    SUCCESS,
     Table(
-        rows=[("Arm", "Users", "Conv."), ("Control", "", "1021"), ("Treatment", "24150", "1111")],
-        inside={(1, 1): Table(rows=[("24310",)])},
-    )
+        rows=[
+            ("Arm", "Users", "Conv."),
+            ("Control", "24310", "1021"),
+            ("Treatment", "24150", "1111"),
+            ("Variant C", "", "1100"),
+        ],
+        inside={(3, 1): Table(rows=[("24000",)])},
+    ),
+)
+HEADERLESS = word(  # a Word table need not have a header row: its first row is an arm
+    ("Control", "24310", "1021"),
+    ("Treatment", "24150", "1111"),
+    ("Variant C", "24000", "1100"),
+)
+TWO_RESULTS_TABLES = docx_bytes(  # two tables with two arms each: which one is the test?
+    SUCCESS,
+    "Overall results",
+    Table(
+        rows=[
+            ("Arm", "Users", "Conv."),
+            ("Control", "24310", "1021"),
+            ("Treatment", "24150", "1111"),
+        ]
+    ),
+    "Mobile only",
+    Table(
+        rows=[("Arm", "Users", "Conv."), ("Control", "9000", "300"), ("Treatment", "8900", "290")]
+    ),
+    "Players a day",
+    Table(rows=[("Day", "Players"), ("Monday", "812"), ("Tuesday", "790")]),
 )
 # Tables that hold several metrics, and the briefs that name one (all synthetic).
 GOALS = (
@@ -23188,6 +23422,13 @@ def at(ledger: Ledger, ref: str) -> str:
     return found[0]
 
 
+def place(ledger: Ledger, ref: str) -> str:
+    """Where an entry is, the way a question says it: its file and its location."""
+    entry = ledger.get(at(ledger, ref))
+    assert entry is not None
+    return f"{entry.file}, {entry.location}"
+
+
 def text_at(ledger: Ledger, ref: str) -> str:
     entry = ledger.get(at(ledger, ref))
     assert entry is not None
@@ -23283,15 +23524,17 @@ class Case:
     ] = ()  # phrases of the lines that say it (problems; assumptions if accepted)
     # A question is compared whole: (kind, path, text), or a function of the ledger that gives it
     asks: tuple[str, str, str] | Callable[[Ledger], tuple[str, str, str]] | None = None
-    paragraphs: tuple[str, ...] = (SUCCESS, SPLIT)
+    paragraphs: tuple[str, ...] = (SUCCESS,)
     extra: tuple[Fact, ...] = ()
     allocation: tuple[float, float] | None = None  # what an accepted claim must read
     verify: tuple[Verifier, ...] = ()  # anything else that the row pins
 
 
-def assumes(*lines: str) -> Verifier:
+def assumes(*lines: str | Callable[[Ledger], str]) -> Verifier:
     def verify(check: CountsCheck, ledger: Ledger) -> None:
-        assert check.assumptions == lines
+        assert check.assumptions == tuple(
+            line(ledger) if callable(line) else line for line in lines
+        )
 
     return verify
 
@@ -23400,33 +23643,33 @@ KEY_MESSAGE = "key_evidence: cite a paragraph of the brief (not a table cell or 
 CASES = [
     # ------------------------------------------------------- accepted: the shapes of a table
     Case(
-        "arms-as-rows-with-a-wrapped-header",
-        WRAPPED,
-        plain,
-        "accepted",
-        verify=(
-            assumes(
-                "control: the table calls it 'control'",
-                "no rate cell was cited to corroborate the counts",
-            ),
-        ),
-    ),
-    Case(
         "arms-as-columns",
         COLUMNS,
         lambda L: answer(L, arm(L, "control", "B2", "B3"), arm(L, "treatment", "C2", "C3")),
         "accepted",
     ),
     Case(
-        "a-word-table-with-thousands-commas",
-        WORD_PLAIN,
+        "arms-as-columns-with-a-rate-cell",
+        COLUMNS_RATE,
         lambda L: answer(
             L,
-            arm(L, "Control", wcell(2, 2), wcell(2, 3)),
-            arm(L, "Treatment", wcell(3, 2), wcell(3, 3)),
+            arm(L, "control", "B2", "B3", rate="B4"),
+            arm(L, "treatment", "C2", "C3", rate="C4"),
         ),
         "accepted",
-        has=("control: the table calls it 'Control'",),
+        verify=(
+            assumes(
+                "control: the table calls it 'control'",
+                lambda L: (
+                    f"control: the table's own rate cell ({at(L, 'B4')}, B4 (row 4, column "
+                    "'control')) agrees with the counts"
+                ),
+                lambda L: (
+                    f"treatment: the table's own rate cell ({at(L, 'C4')}, C4 (row 4, column "
+                    "'treatment')) agrees with the counts"
+                ),
+            ),
+        ),
     ),
     Case(
         "a-rate-cell-that-agrees",
@@ -23508,32 +23751,6 @@ CASES = [
         has=("control.units: E2 '1.000' is not a whole count written in digits",),
     ),
     Case(
-        "a-percent-as-a-count",
-        COMMAS,
-        lambda L: answer(L, arm(L, "control", "B2", "D2"), arm(L, "treatment", "B3", "D3")),
-        "problem",
-        has=("control.successes: E4 '4.20%' is not a whole count written in digits",),
-    ),
-    Case(
-        "a-hedged-cell",
-        "arm,units,successes\ncontrol,about 24000,1021\ntreatment,24150,1111\n",
-        plain,
-        "problem",
-        has=("control.units: E2 'about 24000' is not a whole count written in digits",),
-    ),
-    Case(
-        "a-markdown-table-is-one-paragraph",
-        None,
-        lambda L: answer(
-            L,
-            arm(L, "control", "paragraph 1", "paragraph 1", wrote=("997", "926")),
-            arm(L, "variant_b", "paragraph 1", "paragraph 1", wrote=("1046", "969")),
-        ),
-        "problem",
-        has=("control.units: E1 '| arm | assigned | analysed |",),
-        paragraphs=(PIPE_TABLE,),
-    ),
-    Case(
         "a-paragraph-that-is-a-number",
         None,
         lambda L: answer(
@@ -23544,17 +23761,6 @@ CASES = [
         "problem",
         has=("control.units: E1 '997' is not a whole count written in digits",),
         paragraphs=("997", "926"),
-    ),
-    Case(
-        "a-count-inside-a-cell",
-        NESTED_COUNT,
-        lambda L: answer(
-            L,
-            arm(L, "Control", f"{wcell(2, 2)} > {wcell(1, 1)}", wcell(2, 3)),
-            arm(L, "Treatment", wcell(3, 2), wcell(3, 3)),
-        ),
-        "problem",
-        has=("control.units: E5 '24310' is not a whole count written in digits",),
     ),
     Case(
         "one-row-for-both-arms",
@@ -23667,6 +23873,17 @@ CASES = [
         asks=("ambiguous", "counts.arms", SEVERAL_ARMS.format(n=3, values="997, 1046, 781")),
     ),
     Case(
+        "a-third-arm-in-a-table-with-no-header-row",
+        HEADERLESS,
+        lambda L: answer(
+            L,
+            arm(L, "Control", wcell(1, 2), wcell(1, 3)),
+            arm(L, "Treatment", wcell(2, 2), wcell(2, 3)),
+        ),
+        "question",
+        asks=("ambiguous", "counts.arms", SEVERAL_ARMS.format(n=3, values="24310, 24150, 24000")),
+    ),
+    Case(
         "no-sentence-says-which-arm-is-the-control",
         AB,
         lambda L: answer(L, arm(L, "A", "B2", "C2"), arm(L, "B", "B3", "C3")),
@@ -23678,14 +23895,34 @@ CASES = [
         PLAIN,
         lambda L: plain(L, successes_are="events"),
         "question",
-        asks=("ambiguous", "counts.metric", UNITS_OR_EVENTS.format(header="successes (control)")),
+        asks=(
+            "ambiguous",
+            "counts.metric",
+            UNITS_OR_EVENTS.format(line="column", header="successes"),
+        ),
+    ),
+    Case(
+        "successes-that-may-be-events-when-arms-are-columns",
+        COLUMNS,
+        lambda L: answer(
+            L,
+            arm(L, "control", "B2", "B3"),
+            arm(L, "treatment", "C2", "C3"),
+            successes_are="events",
+        ),
+        "question",
+        asks=("ambiguous", "counts.metric", UNITS_OR_EVENTS.format(line="row", header="successes")),
     ),
     Case(
         "successes-that-are-unclear",
         PLAIN,
         lambda L: plain(L, successes_are="unclear"),
         "question",
-        asks=("ambiguous", "counts.metric", UNITS_OR_EVENTS.format(header="successes (control)")),
+        asks=(
+            "ambiguous",
+            "counts.metric",
+            UNITS_OR_EVENTS.format(line="column", header="successes"),
+        ),
     ),
     Case(
         "what-a-success-is-only-in-an-image",
@@ -23695,7 +23932,7 @@ CASES = [
         asks=lambda L: (
             "image_only",
             "counts.metric",
-            IMAGE_ONLY_METRIC.format(id=at(L, "top-left card")),
+            IMAGE_ONLY_METRIC.format(place="board.png, top-left card"),
         ),
         extra=(image("a success is a player who bought", "top-left card"),),
     ),
@@ -23780,6 +24017,7 @@ CASES = [
         lambda L: plain(L, allocation=("paragraph 2", "Assignment is random, 60/40")),
         "problem",
         has=("allocation: the quote is not a verbatim snippet of the cited entry",),
+        paragraphs=(SUCCESS, SPLIT),
     ),
     Case(
         "an-allocation-clause-that-states-no-split",
@@ -23795,17 +24033,24 @@ CASES = [
         lambda L: clause_for_a(
             L,
             "Variant A is the control",
-            allocation=("paragraph 3", "Traffic is split 87.5/12.5 between B and A"),
+            allocation=(
+                "paragraph 3",
+                "Traffic is split 87.5/12.5 between variant B and variant A",
+            ),
         ),
         "accepted",
-        paragraphs=(A_IS_B_NEW, SUCCESS, "Traffic is split 87.5/12.5 between B and A."),
+        paragraphs=(
+            A_IS_B_NEW,
+            SUCCESS,
+            "Traffic is split 87.5/12.5 between variant B and variant A.",
+        ),
         allocation=(0.125, 0.875),
         verify=(
             registers(
                 "counts.allocation",
                 "0.125/0.875",
                 lambda L: (at(L, "paragraph 3"),),
-                "Traffic is split 87.5/12.5 between B and A",
+                "Traffic is split 87.5/12.5 between variant B and variant A",
             ),
         ),
     ),
@@ -23821,6 +24066,8 @@ CASES = [
                 "a totals line (E27, C8 (row 8, column 'units')) was left out",
                 "the table also holds rows under other values of the key's column "
                 "('purchase', 'purchase value', 'page view' and 1 more); they were left out",
+                "the brief also names other values of the key's column "
+                "('purchase', 'purchase value')",
                 "control: the table calls it 'control'",
                 "no rate cell was cited to corroborate the counts",
             ),
@@ -23861,35 +24108,78 @@ CASES = [
         paragraphs=GOALS_BRIEF,
     ),
     Case(
-        "the-brief-writes-a-longer-metric-than-the-key",
+        "the-key-sentence-is-judged-alone-in-a-paragraph-that-names-another-metric",
+        GOALS,
+        lambda L: goals(
+            L,
+            PURCHASE,
+            ("paragraph 7", "Primary metric: purchase."),
+            ("paragraph 2", "a success is a player who signed up"),
+        ),
+        "accepted",
+        paragraphs=(*GOALS_BRIEF, "Primary metric: purchase. Secondary metric: signup."),
+        verify=(
+            assumes(
+                "the table also holds rows under other values of the key's column "
+                "('purchase value', 'signup', 'page view' and 1 more); they were left out",
+                "the brief also names other values of the key's column "
+                "('purchase value', 'signup')",
+                "control: the table calls it 'control'",
+                "no rate cell was cited to corroborate the counts",
+            ),
+        ),
+    ),
+    Case(
+        "the-key-quote-is-cut-before-a-longer-metric",
         DECIMAL_VALUE,
         lambda L: keyed(
             L,
             ("C2 D2 A2", "C3 D3 A3"),
-            "Primary metric: purchase value (revenue per player).",
+            "Primary metric: purchase",
             metric=("paragraph 2", "a success is a player who bought"),
         ),
         "problem",
         has=(
-            "key_evidence: the quote does not write 'purchase' as a whole phrase "
+            "key_evidence: the sentence of the brief does not write 'purchase' as a whole phrase "
             "(it writes 'purchase value')",
         ),
         paragraphs=("Primary metric: purchase value (revenue per player).", SUCCESS),
     ),
     Case(
-        "one-clause-writes-two-metrics-of-the-table",
+        "the-key-quote-is-cut-before-a-second-metric",
         GOALS,
-        lambda L: goals(L, PURCHASE, ("paragraph 5", "The goals are purchase and signup.")),
+        lambda L: goals(L, PURCHASE, ("paragraph 5", "The goals are purchase")),
         "problem",
-        has=("key_evidence: the quote also writes 'signup'; quote only the part about 'purchase'",),
+        has=("key_evidence: the sentence of the brief also writes 'signup'; name only 'purchase'",),
         paragraphs=GOALS_BRIEF,
+    ),
+    Case(
+        "the-key-quote-is-cut-before-a-negated-metric",
+        GOALS,
+        lambda L: goals(L, PURCHASE, ("paragraph 7", "Primary metric: purchase")),
+        "problem",
+        has=("key_evidence: the sentence of the brief also writes 'signup'; name only 'purchase'",),
+        paragraphs=(*GOALS_BRIEF, "Primary metric: purchase, not signup."),
+    ),
+    Case(
+        "a-key-quote-that-crosses-a-sentence-end-takes-the-whole-paragraph",
+        GOALS,
+        lambda L: goals(L, PURCHASE, ("paragraph 7", "purchase. We also report it")),
+        "problem",
+        has=("key_evidence: the sentence of the brief also writes 'signup'; name only 'purchase'",),
+        paragraphs=(
+            *GOALS_BRIEF,
+            "Primary metric: purchase. We also report it. Secondary: signup.",
+        ),
     ),
     Case(
         "the-brief-writes-the-metric-in-the-plural",
         GOALS,
         lambda L: goals(L, PURCHASE, ("paragraph 6", "Primary metric: purchases.")),
         "problem",
-        has=("key_evidence: the quote does not write 'purchase' as a whole phrase",),
+        has=(
+            "key_evidence: the sentence of the brief does not write 'purchase' as a whole phrase",
+        ),
         paragraphs=GOALS_BRIEF,
     ),
     Case(
@@ -23897,7 +24187,9 @@ CASES = [
         GOALS,
         lambda L: goals(L, PURCHASE, ("paragraph 7", "Primary metric: repurchase.")),
         "problem",
-        has=("key_evidence: the quote does not write 'purchase' as a whole phrase",),
+        has=(
+            "key_evidence: the sentence of the brief does not write 'purchase' as a whole phrase",
+        ),
         paragraphs=(*GOALS_BRIEF, "Primary metric: repurchase."),
     ),
     Case(
@@ -23978,6 +24270,18 @@ CASES = [
         paragraphs=("A success is a player who bought in cr, each player counted once.",),
     ),
     Case(
+        "a-key-quote-of-exactly-eight-characters",
+        PLATFORMS,
+        lambda L: keyed(
+            L,
+            ("C2 D2 A2", "C3 D3 A3"),
+            "ios only",
+            metric=("paragraph 1", "a success is an ios player who bought"),
+        ),
+        "accepted",
+        paragraphs=("The test covers ios only: a success is an ios player who bought.",),
+    ),
+    Case(
         "a-key-of-three-letters-is-enough",
         PLATFORMS,
         lambda L: keyed(
@@ -24056,13 +24360,7 @@ CASES = [
             metric=("paragraph 2", "A success is a player who bought"),
         ),
         "question",
-        asks=lambda L: (
-            "ambiguous",
-            "counts.key",
-            NO_KEY_CELL.format(
-                arm="Treatment", units=at(L, wcell(3, 3)), successes=at(L, wcell(3, 4))
-            ),
-        ),
+        asks=("ambiguous", "counts.key", NO_KEY_CELL.format(arm="Treatment")),
         paragraphs=WORD_BRIEF,
     ),
     Case(
@@ -24075,6 +24373,7 @@ CASES = [
             assumes(
                 "the table also holds rows under other values of the key's column "
                 "('signup', 'revenue'); they were left out",
+                "the brief also names other values of the key's column ('signup')",
                 "control: the table calls it 'Original'",
                 "control: the table's own rate cell (E13, M2 (row 2, column 'rate')) agrees "
                 "with the counts",
@@ -24094,29 +24393,49 @@ CASES = [
         paragraphs=VENDOR_BRIEF,
     ),
     # --------------------------------------- the edges of the rules, one row for each edge
-    Case("the-largest-whole-number-a-float-holds-is-a-count", LARGEST, plain, "accepted"),
-    Case("one-unit-and-all-units", EVERY_UNIT, plain, "accepted"),
     Case(
         "a-table-that-goes-on-past-column-z",
         WIDE,
-        lambda L: answer(L, arm(L, "control", "AA2", "AB2"), arm(L, "treatment", "AA3", "AB3")),
+        lambda L: answer(L, arm(L, "control", "AA2", "B2"), arm(L, "treatment", "AA3", "B3")),
         "accepted",
     ),
+    Case("the-largest-whole-number-a-float-holds-is-a-count", LARGEST, plain, "accepted"),
+    Case("one-unit-and-all-units", EVERY_UNIT, plain, "accepted"),
     Case(
         "a-key-with-three-other-values-names-them-all",
         QUARTET,
         lambda L: keyed(
             L,
-            ("C2 D2 A2", "C3 D3 A3"),
-            "Primary metric: alpha",
+            ("C4 D4 A4", "C5 D5 A5"),
+            "Primary metric: beta",
             metric=("paragraph 1", "A success is a player who bought"),
         ),
         "accepted",
-        paragraphs=("Primary metric: alpha. A success is a player who bought, once each.",),
+        paragraphs=("Primary metric: beta. A success is a player who bought, once each.",),
         verify=(
             assumes(
                 "the table also holds rows under other values of the key's column "
-                "('beta', 'gamma', 'delta'); they were left out",
+                "('alpha', 'gamma', 'delta'); they were left out",
+                "control: the table calls it 'control'",
+                "no rate cell was cited to corroborate the counts",
+            ),
+        ),
+    ),
+    Case(
+        "a-value-of-the-key-column-with-one-row-at-the-top",
+        TOP_VALUE,
+        lambda L: keyed(
+            L,
+            ("C3 D3 A3", "C4 D4 A4"),
+            "Primary metric: purchase",
+            metric=("paragraph 1", "A success is a player who bought"),
+        ),
+        "accepted",
+        paragraphs=("Primary metric: purchase. A success is a player who bought, once each.",),
+        verify=(
+            assumes(
+                "the table also holds rows under other values of the key's column ('signup'); "
+                "they were left out",
                 "control: the table calls it 'control'",
                 "no rate cell was cited to corroborate the counts",
             ),
@@ -24144,6 +24463,22 @@ CASES = [
         has=("control.name: nothing in the table puts the name '' on the line of E2 and E3",),
     ),
     Case(
+        "a-name-that-only-one-header-writes",
+        "arm,units of control,successes\nctrl-1,24310,1021\nvariant-1,24150,1111\n",
+        lambda L: answer(L, arm(L, "control", "B2", "C2"), arm(L, "variant-1", "B3", "C3")),
+        "problem",
+        has=(
+            "control.name: nothing in the table puts the name 'control' on the line of E2 and E3",
+        ),
+    ),
+    Case(
+        "a-name-that-is-only-a-piece-of-what-the-table-writes",
+        PLAIN,
+        lambda L: answer(L, arm(L, "contr", "B2", "C2"), arm(L, "treatment", "B3", "C3")),
+        "problem",
+        has=("control.name: nothing in the table puts the name 'contr' on the line of E2 and E3",),
+    ),
+    Case(
         "a-totals-line-does-not-hide-a-third-arm",
         THIRD_ARM,
         plain,
@@ -24153,6 +24488,362 @@ CASES = [
             "counts.arms",
             SEVERAL_ARMS.format(n=4, values="24310, 24150, 48460, 24000"),
         ),
+    ),
+    # ---------------------------------------- a third arm that no count on its line shows
+    Case(
+        "a-note-under-the-table-may-be-a-third-arm",
+        FOOTNOTE,
+        plain,
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(
+                what="Row",
+                name="*A success is a player who bought",
+                place=place(L, "A4"),
+                along="column",
+            ),
+        ),
+    ),
+    Case(
+        "a-third-arm-listed-before-the-chosen-arms",
+        "arm,units,successes\nvariant_c,,1100\ncontrol,24310,1021\ntreatment,24150,1111\n",
+        lambda L: answer(L, arm(L, "control", "B3", "C3"), arm(L, "treatment", "B4", "C4")),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(what="Row", name="variant_c", place=place(L, "A2"), along="column"),
+        ),
+    ),
+    Case(
+        "a-third-arm-with-text-for-units",
+        f"{PLAIN}variant_c,n/a,1100\n",
+        plain,
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(
+                what="Row", name="variant_c, n/a", place=place(L, "A4"), along="column"
+            ),
+        ),
+    ),
+    Case(
+        "a-third-arm-with-a-decimal-for-units",
+        f"{PLAIN}variant_c,24310.0,1100\n",
+        plain,
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(
+                what="Row", name="variant_c, 24310.0", place=place(L, "A4"), along="column"
+            ),
+        ),
+    ),
+    Case(
+        "a-third-arm-whose-units-are-in-a-table-inside-the-cell",
+        NESTED_THIRD,
+        lambda L: answer(
+            L,
+            arm(L, "Control", wcell(2, 2), wcell(2, 3)),
+            arm(L, "Treatment", wcell(3, 2), wcell(3, 3)),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(
+                what="Row", name="Variant C", place=place(L, wcell(4, 1)), along="column"
+            ),
+        ),
+        paragraphs=(),
+    ),
+    Case(
+        "a-column-with-no-count-when-the-arms-are-columns",
+        THIRD_COLUMN,
+        lambda L: answer(L, arm(L, "control", "B2", "B3"), arm(L, "treatment", "C2", "C3")),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(what="Column", name="variant_c", place=place(L, "D3"), along="row"),
+        ),
+    ),
+    Case(
+        "a-third-arm-of-the-key-with-no-count",
+        KEYED_THIRD,
+        lambda L: keyed(L, ("C2 D2 A2", "C3 D3 A3"), "Primary metric: purchase."),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.arms",
+            NO_COUNT.format(
+                what="Row", name="purchase, variant_c", place=place(L, "A4"), along="column"
+            ),
+        ),
+        paragraphs=PURCHASE_BRIEF,
+    ),
+    Case(
+        "rows-of-another-metric-with-no-count-are-no-arms",
+        DECIMAL_VALUE,
+        lambda L: keyed(L, ("C2 D2 A2", "C3 D3 A3"), "Primary metric: purchase."),
+        "accepted",
+        paragraphs=PURCHASE_BRIEF,
+        verify=(
+            assumes(
+                "the table also holds rows under other values of the key's column "
+                "('purchase value'); they were left out",
+                "control: the table calls it 'control'",
+                "no rate cell was cited to corroborate the counts",
+            ),
+        ),
+    ),
+    Case(
+        "a-second-table-with-two-arms-is-said-to-be-left-out",
+        TWO_RESULTS_TABLES,
+        lambda L: answer(
+            L,
+            arm(L, "Control", wcell(2, 2, 2), wcell(2, 3, 2)),
+            arm(L, "Treatment", wcell(3, 2, 2), wcell(3, 3, 2)),
+        ),
+        "accepted",
+        paragraphs=(),
+        verify=(
+            assumes(
+                lambda L: (
+                    f"another table with whole counts was left out "
+                    f"({at(L, wcell(2, 2))}, summary.docx, {wcell(2, 2)})"
+                ),
+                "control: the table calls it 'Control'",
+                "no rate cell was cited to corroborate the counts",
+            ),
+        ),
+    ),
+    # ------------------------------------ who says which arm is the control, and what names an arm
+    Case(
+        "the-brief-says-which-arm-is-the-control-and-the-model-quotes-nothing",
+        HOLDOUT,
+        lambda L: answer(
+            L,
+            arm(L, "Holdout", "B2", "C2"),
+            arm(L, "Treatment", "B3", "C3"),
+            metric=("paragraph 1", "a success is a player who bought"),
+        ),
+        "question",
+        asks=(
+            "ambiguous",
+            "counts.control",
+            CONTROL_CLASH.format(t="Holdout", x="Treatment", quote="Treatment is the control"),
+        ),
+        paragraphs=(SUCCESS, "Treatment is the control."),
+    ),
+    Case(
+        "two-statements-of-the-control-name-different-arms",
+        AB,
+        lambda L: answer(
+            L,
+            arm(L, "A", "B2", "C2"),
+            arm(L, "B", "B3", "C3"),
+            evidence=("paragraph 1", "Variant A is the control"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.control",
+            CONTROL_STATED_TWICE.format(
+                a="Variant A is the control",
+                a_at=place(L, "paragraph 1"),
+                b="Variant B is the control",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=(
+            "Variant A is the control.",
+            "Assignment is random. Variant B is the control.",
+            SUCCESS,
+        ),
+    ),
+    Case(
+        "a-figure-read-from-an-image-is-no-statement-of-the-control",
+        AB,
+        lambda L: answer(
+            L,
+            arm(L, "A", "B2", "C2"),
+            arm(L, "B", "B3", "C3"),
+            evidence=("paragraph 1", "Variant A is the control"),
+            metric=("paragraph 2", "a success is a player who bought"),
+        ),
+        "accepted",
+        paragraphs=("Variant A is the control.", SUCCESS),
+        extra=(image("Variant B is the control", "top-left panel"),),
+    ),
+    Case(
+        "two-statements-of-the-control-name-different-arms-and-the-model-quotes-neither",
+        AB,
+        lambda L: answer(
+            L,
+            arm(L, "A", "B2", "C2"),
+            arm(L, "B", "B3", "C3"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.control",
+            CONTROL_STATED_TWICE.format(
+                a="Variant A is the control",
+                a_at=place(L, "paragraph 1"),
+                b="Variant B is the control",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=("Variant A is the control.", "Variant B is the control.", SUCCESS),
+    ),
+    Case(
+        "the-same-statement-of-the-control-twice-is-no-clash",
+        AB,
+        lambda L: answer(
+            L,
+            arm(L, "A", "B2", "C2"),
+            arm(L, "B", "B3", "C3"),
+            evidence=("paragraph 1", "Variant A is the control"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "accepted",
+        paragraphs=("Variant A is the control.", "Variant A is the control.", SUCCESS),
+    ),
+    Case(
+        "the-two-names-are-written-in-two-columns",
+        "id,first,second,units,successes\n1,control,,24310,1021\n2,,variant,24150,1111\n",
+        lambda L: answer(L, arm(L, "control", "D2", "E2"), arm(L, "variant", "D3", "E3")),
+        "problem",
+        has=("control.name: nothing in the table puts the name 'control' on the line of",),
+    ),
+    Case(
+        "arms-named-by-their-own-counts",
+        COMMAS,
+        lambda L: answer(L, arm(L, "24,310", "B2", "C2"), arm(L, "24,150", "B3", "C3")),
+        "problem",
+        has=("control.name: nothing in the table puts the name '24,310' on the line of",),
+    ),
+    Case(
+        "arms-named-by-their-rates",
+        COMMAS,
+        lambda L: answer(L, arm(L, "4.20%", "B2", "C2"), arm(L, "4.60%", "B3", "C3")),
+        "problem",
+        has=("control.name: nothing in the table puts the name '4.20%' on the line of",),
+    ),
+    Case(
+        "a-cell-that-is-no-arm-name-is-named-as-an-arm",
+        FOUR_TEXT_TABLE,
+        lambda L: answer(
+            L,
+            arm(L, "Treatment", "B3", "C3"),
+            arm(L, "-", "B2", "C2"),
+            evidence=("paragraph 2", "Treatment is the control"),
+            metric=("paragraph 1", "a success is a player who bought"),
+        ),
+        "problem",
+        has=("treatment.name: nothing in the table puts the name '-' on the line of",),
+        paragraphs=(SUCCESS, "Treatment is the control."),
+    ),
+    # --------------------------------------------- the clauses of the brief that state the split
+    Case(
+        "two-statements-of-the-split-differ",
+        PLAIN,
+        lambda L: plain(
+            L,
+            allocation=("paragraph 2", "Assignment is random, 50/50"),
+            metric=("paragraph 1", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.allocation",
+            SPLIT_STATED_TWICE.format(
+                a="Assignment is random, 50/50",
+                a_at=place(L, "paragraph 2"),
+                b="Assignment is random, 90/10 between control and treatment",
+                b_at=place(L, "paragraph 3"),
+            ),
+        ),
+        paragraphs=(SUCCESS, SPLIT, "Assignment is random, 90/10 between control and treatment."),
+    ),
+    Case(
+        "two-statements-of-the-split-in-one-paragraph",
+        PLAIN,
+        lambda L: plain(
+            L,
+            allocation=("paragraph 2", "Assignment is random, 50/50"),
+            metric=("paragraph 1", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.allocation",
+            SPLIT_STATED_TWICE.format(
+                a="Assignment is random, 50/50",
+                a_at=place(L, "paragraph 2"),
+                b="Later traffic was split 90/10 between control and treatment",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=(
+            SUCCESS,
+            "Assignment is random, 50/50. Later traffic was split 90/10 between control and "
+            "treatment.",
+        ),
+    ),
+    Case(
+        "a-table-cell-is-no-statement-of-the-split",
+        "arm,units,successes,notes\ncontrol,24310,1021,Split 90/10 between control and treatment\n"
+        "treatment,24150,1111,-\n",
+        lambda L: plain(
+            L,
+            allocation=("paragraph 2", "Assignment is random, 50/50"),
+            metric=("paragraph 1", "a success is a player who bought"),
+        ),
+        "accepted",
+        paragraphs=(SUCCESS, SPLIT),
+        allocation=(0.5, 0.5),
+    ),
+    Case(
+        "a-split-that-the-brief-states-and-the-claim-leaves-out",
+        PLAIN,
+        plain,
+        "problem",
+        has=("allocation: E8 states a split ('Assignment is random, 50/50')",),
+        paragraphs=(SUCCESS, SPLIT),
+    ),
+    # ---------------------------------------------- a number with more digits than a count has
+    Case(
+        "a-count-of-one-digit-more-than-the-largest-has",
+        f"arm,units,successes\ncontrol,{'9' * 17},1021\ntreatment,24150,1111\n",
+        plain,
+        "problem",
+        has=("control.units: E2 '99999999999999999' is not a whole count written in digits",),
+    ),
+    Case(
+        "a-count-with-more-digits-than-a-count-can-have",
+        f"arm,units,successes\ncontrol,{BIG},1021\ntreatment,24150,1111\n",
+        plain,
+        "problem",
+        has=("control.units: E2 '9999",),
+    ),
+    Case(
+        "a-rate-cell-with-more-decimals-than-a-cell-can-hold",
+        LONG_RATE,
+        lambda L: answer(
+            L,
+            arm(L, "control", "B2", "C2", rate="D2"),
+            arm(L, "treatment", "B3", "C3", rate="D3"),
+        ),
+        "problem",
+        has=("control.rate: 'E4' is not a cell on this arm's line that holds a plain number",),
     ),
     Case(
         "both-arms-say-they-are-the-control",
@@ -24221,16 +24912,6 @@ CASES = [
         has=("control.rate: 'E4' is not a cell on this arm's line that holds a plain number",),
     ),
     Case(
-        "a-rate-cell-at-a-tie-is-rounded-half-up",
-        TIE,
-        lambda L: answer(
-            L,
-            arm(L, "control", "B2", "C2", rate="D2"),  # 100 of 800 is 12.5%
-            arm(L, "treatment", "B3", "C3", rate="D3"),
-        ),
-        "accepted",
-    ),
-    Case(
         "a-metric-quote-that-is-not-in-the-paragraph",
         PLAIN,
         lambda L: plain(L, metric=("paragraph 1", "a success is a visitor who purchased")),
@@ -24254,10 +24935,16 @@ CASES = [
         ),
     ),
     Case(
-        "what-a-success-is-said-by-a-row-of-the-table-that-is-no-arm",
-        FOOTNOTE,
-        lambda L: plain(L, metric=("A4", "a success is a player who bought")),
+        "what-a-success-is-said-by-the-header-of-a-column",
+        WORD_HEADER,
+        lambda L: answer(
+            L,
+            arm(L, "Control", wcell(2, 2), wcell(2, 3)),
+            arm(L, "Treatment", wcell(3, 2), wcell(3, 3)),
+            metric=(wcell(1, 3), "Players who bought"),
+        ),
         "accepted",
+        paragraphs=(),
     ),
     Case(
         "an-allocation-quote-with-no-cite",
@@ -24487,9 +25174,13 @@ ALLOCATIONS = [
     ("Assignment is random, 50/50.", "control", "treatment", (0.5, 0.5)),
     ("Assignment is random, 50/50", "control", "treatment", (0.5, 0.5)),
     ("Traffic is split 90/10 between control and treatment.", "control", "treatment", (0.9, 0.1)),
-    ("Traffic is split 90/10 between A and B.", "A", "B", (0.9, 0.1)),
-    ("Traffic is split 90/10 between B and A.", "A", "B", (0.1, 0.9)),  # the a of traffic is no arm
+    ("Traffic is split 90/10 between variant A and variant B.", "A", "B", (0.9, 0.1)),
+    ("Traffic is split 90/10 between variant B and variant A.", "A", "B", (0.1, 0.9)),
+    ("Traffic is split 90/10 between A and B.", "A", "B", None),  # a bare short name is no arm
+    ("Assignment is random, a 90/10 split between B and A.", "A", "B", None),  # the article a
+    ("A 90/10 split was used between B and A.", "A", "B", None),  # and the article A
     ("Traffic is split 90/10.", "control", "treatment", None),
+    ("Traffic is split 90/10 to the control.", "control", "treatment", None),  # one name only
     ("Users are split 50% / 50%.", "control", "treatment", (0.5, 0.5)),
     ("90% of players see the old page, 10% the new one.", "old", "new", (0.9, 0.1)),
     ("control gets 80%, treatment 20%", "control", "treatment", (0.8, 0.2)),
@@ -24511,6 +25202,27 @@ ALLOCATIONS = [
     ("control gets 20%, a pilot 30% and treatment 50%", "control", "treatment", None),
     ("1/20 of the traffic is held out", "control", "treatment", None),
     ("The ratio was 11/2 in the first week", "control", "treatment", None),
+    pytest.param(  # a longer number is read whole or not at all, never by its tail or its head
+        "The code " + "0" * 20 + "50/50 is no split.",
+        "control",
+        "treatment",
+        None,
+        id="a-split-at-the-end-of-a-longer-number",
+    ),
+    pytest.param(
+        "Assignment is random, 50/" + "0" * 14 + "507.",
+        "control",
+        "treatment",
+        None,
+        id="a-split-at-the-start-of-a-longer-number",
+    ),
+    pytest.param(  # more digits than any count has: no split, and no crash
+        "Assignment is random, " + "9" * 4400 + "/1.",
+        "control",
+        "treatment",
+        None,
+        id="a-number-of-more-digits-than-any-count-has",
+    ),
 ]
 
 
@@ -24519,6 +25231,31 @@ def test_allocation_shares(
     quote: str, control: str, treatment: str, shares: tuple[float, float] | None
 ) -> None:
     assert allocation_shares(quote, control, treatment) == shares
+
+
+@pytest.mark.parametrize(
+    ("text", "cut"),
+    [
+        pytest.param(
+            "Primary metric: purchase. Secondary: signup.",
+            ["Primary metric: purchase.", "Secondary: signup."],
+            id="a-full-stop",
+        ),
+        pytest.param(
+            "Is it purchase? No! A day; a week",
+            ["Is it purchase?", "No!", "A day;", "a week"],
+            id="a-question-mark-an-exclamation-mark-and-a-semicolon",
+        ),
+        pytest.param("one\ntwo\n\nthree", ["one", "two", "three"], id="a-line-break"),
+        pytest.param(
+            "The split is 50.5/49.5 today.",
+            ["The split is 50.5/49.5 today."],
+            id="a-point-inside-a-number",
+        ),
+    ],
+)
+def test_a_paragraph_is_cut_into_sentences(text: str, cut: list[str]) -> None:
+    assert sentences(text) == cut
 
 
 CLAUSES = [
@@ -24569,22 +25306,46 @@ WORDS = [
     ),
     ("neither", "Default page"),  # and a page that is the Current page: neither is a control word
     ("inside", "Ally Pall"),  # the word all is inside words, not a word
+    # The header of a count column that says what it is not: one row for each word of the list.
+    *(
+        ("label", header)
+        for header in (
+            "orders (%)",
+            "percent of orders",
+            "conversion_pct",
+            "conversion rate",
+            "share of orders",
+            "mean_orders",
+            "avg orders",
+            "average orders",
+            "median orders",
+            "sd of orders",
+            "std of orders",
+            "deviation of orders",
+            "lift",
+            "p_value",
+        )
+    ),
+    ("label-inside", "orders ratecard"),  # the word rate is inside another word
+    ("arm-name", "rate card"),  # the name of an arm is no label of a column
 ]
 
 
 @pytest.mark.parametrize(("role", "name"), WORDS)
-def test_control_and_total_words(role: str, name: str) -> None:
-    """Each word of the two lists changes what a table says about an arm; a word that is not on
-    a list, or only inside other words, does not."""
+def test_the_words_that_change_what_a_table_says(role: str, name: str) -> None:
+    """Each word of the three lists changes what a table says (about an arm, or about the numbers
+    of a column); a word that is not on a list, or only inside other words, does not."""
     first, second = {
         "control": (name, "New page"),
         "neither": (name, "Current page"),
         "total": ("control", name),
         "inside": ("control", name),
+        "label": ("control", "New page"),
+        "label-inside": ("control", "New page"),
+        "arm-name": (f"Control {name}", f"New {name}"),
     }[role]
-    ledger = ledger_of(
-        f"arm,units,successes\n{first},24310,1021\n{second},24150,1111\n", (SUCCESS,)
-    )
+    header = name if role.startswith("label") else "successes"
+    ledger = ledger_of(f"arm,units,{header}\n{first},24310,1021\n{second},24150,1111\n", (SUCCESS,))
     claim = answer(ledger, arm(ledger, first, "B2", "C2"), arm(ledger, second, "B3", "C3"))
 
     check = check_counts(parse_counts_answer(json.dumps(claim)), ledger)
@@ -24595,6 +25356,9 @@ def test_control_and_total_words(role: str, name: str) -> None:
         "total": ("problem", "is a totals line"),
         "neither": ("question", "which arm is the control"),
         "inside": ("accepted", "control: the table calls it 'control'"),
+        "label": ("problem", "names a rate, a share, a mean or a deviation"),
+        "label-inside": ("accepted", "control: the table calls it 'control'"),
+        "arm-name": ("accepted", f"control: the table calls it '{first}'"),
     }[role]
     assert kind == want, lines
     assert any(phrase.casefold() in line.casefold() for line in lines), lines
@@ -24646,9 +25410,13 @@ def saying(right: dict[str, Any], status: str, note: str) -> dict[str, Any]:
 def loops(ledger: Ledger, right: dict[str, Any]) -> dict[str, Any]:
     """Each scenario: the answers the model gives, the repairs it is allowed, how many attempts
     are made, the lines sent back, the questions left and the arms that are read."""
-    typo = (
+    typo = (  # what the model is told: the id of the entry
         f"[COUNTS] control.units: you wrote '24301' but {at(ledger, 'B2')} says '24310'; "
         "write the number the cell holds"
+    )
+    typo_asked = (  # what the analyst is asked: the file and the place of the cell, a full stop
+        f"control.units: you wrote '24301' but {place(ledger, 'B2')} says '24310'; "
+        f"write the number the cell holds. {ASK_COLUMNS}"
     )
     no_note = (
         "[COUNTS] note: status 'missing' needs a note that says what is missing or unclear "
@@ -24661,7 +25429,7 @@ def loops(ledger: Ledger, right: dict[str, Any]) -> dict[str, Any]:
             1,
             2,
             (typo,),
-            [("unresolved", "counts", UNRESOLVED.format(line=typo))],
+            [("unresolved", "counts", typo_asked)],
             (None, None),
         ),
         "a-missing-status-with-no-note-is-a-problem": (
@@ -24688,6 +25456,22 @@ def loops(ledger: Ledger, right: dict[str, Any]) -> dict[str, Any]:
             [("ambiguous", "counts", f"{NOTE} {ASK_AMBIGUOUS}")],
             (None, None),
         ),
+        "a-note-of-the-limit-is-kept-whole": (
+            [saying(right, "missing", "x" * MAX_NOTE_CHARS)],
+            2,
+            1,
+            (),
+            [("missing", "counts", f"{'x' * MAX_NOTE_CHARS} {ASK_MISSING}")],
+            (None, None),
+        ),
+        "a-long-note-is-cut": (
+            [saying(right, "missing", "x" * 1000)],
+            2,
+            1,
+            (),
+            [("missing", "counts", f"{'x' * MAX_NOTE_CHARS}... {ASK_MISSING}")],
+            (None, None),
+        ),
     }
 
 
@@ -24699,6 +25483,8 @@ def loops(ledger: Ledger, right: dict[str, Any]) -> dict[str, Any]:
         "a-missing-status-with-no-note-is-a-problem",
         "a-missing-status-is-a-question-at-once",
         "an-ambiguous-status-is-a-question-at-once",
+        "a-note-of-the-limit-is-kept-whole",
+        "a-long-note-is-cut",
     ],
 )
 def test_repair_loop_and_questions(name: str) -> None:
@@ -24720,6 +25506,131 @@ def test_repair_loop_and_questions(name: str) -> None:
     assert [(q.kind, q.path, q.text) for q in check.questions] == questions
     assert (check.control, check.treatment) == arms
     assert check.problems == ()  # what is still wrong after the repairs is a question
+
+
+UNRESOLVED = [
+    pytest.param(
+        GOALS,
+        GOALS_BRIEF,
+        lambda L: answer(
+            L,
+            arm(L, "control", "C2", "D2", key="A2"),
+            arm(L, "treatment", "C7", "D7", key="A7"),
+            key=("paragraph 3", "Primary metric: purchase."),
+            metric=SIGNUP_SUCCESS,
+        ),
+        "key: the arms are read under different keys ('purchase' and 'signup'); both must be "
+        "the same metric.",
+        ASK_KEY,
+        id="two-key-cells",
+    ),
+    pytest.param(
+        GOALS,
+        GOALS_BRIEF,
+        lambda L: answer(
+            L,
+            arm(L, "control", "C2", "D2", key="A2"),
+            arm(L, "treatment", "C7", "D7", key="A3"),  # the key of the purchase rows
+            key=("paragraph 3", "Primary metric: purchase."),
+            metric=SIGNUP_SUCCESS,
+        ),
+        lambda L: (
+            f"treatment.key: '{at(L, 'A3')}' is not a plain cell on the row of {place(L, 'C7')} "
+            f"and {place(L, 'D7')}. Cite the cell that writes the metric on this arm's own row; "
+            "if the row has none (a merged or blank cell), the table must write the metric on "
+            "every row."
+        ),
+        ASK_KEY,
+        id="a-key-cell-of-another-row",
+    ),
+    pytest.param(
+        AB,
+        ("Variant B is the control.", SUCCESS),
+        lambda L: clause_for_a(L, "Variant B is the control"),
+        "control: you chose 'A' as the control, but the brief says 'B' is; the sign of every "
+        "difference depends on it.",
+        ASK_CONTROL,
+        id="the-arm-chosen-as-the-control",
+    ),
+    pytest.param(
+        GOALS,
+        GOALS_BRIEF,
+        lambda L: goals(L, key=("paragraph 1", "signup")),
+        "key_evidence: the quote is not a verbatim snippet of the cited entry, or is under 8 "
+        "characters.",
+        ASK_KEY,
+        id="a-key-sentence",
+    ),
+    pytest.param(
+        AB,
+        (A_IS_B_NEW, SUCCESS),
+        lambda L: clause_for_a(L, "Variant B is the control"),
+        "control_evidence: the quote is not a verbatim snippet of the cited entry, or is under 8 "
+        "characters.",
+        ASK_CONTROL,
+        id="a-control-clause",
+    ),
+    pytest.param(
+        PLAIN,
+        (SUCCESS,),
+        lambda L: plain(L, metric=("paragraph 1", "a success is a visitor who purchased")),
+        "metric: successes_are 'units' needs a quote that says what a success is and is a "
+        "verbatim snippet, of at least 8 characters, of the text or label of the cited entry.",
+        ASK_METRIC,
+        id="what-a-success-is",
+    ),
+    pytest.param(
+        "arm,units,successes\nOld page,24310,1021\nE7 or the E99 arm,24150,1111\n",
+        ("The old page is the control.", SUCCESS),
+        lambda L: answer(
+            L,
+            arm(L, "E7 or the E99 arm", "B3", "C3"),
+            arm(L, "Old page", "B2", "C2"),
+            evidence=("paragraph 1", "The old page is the control"),
+            metric=("paragraph 2", "a success is a player who bought"),
+        ),
+        "control: you chose 'E7 or the E99 arm' as the control, but the brief says 'Old page' is; "
+        "the sign of every difference depends on it.",
+        ASK_CONTROL,
+        id="a-name-that-looks-like-entry-ids",
+    ),
+    pytest.param(
+        PLAIN,
+        (SUCCESS,),
+        lambda L: plain(L, status="missing"),
+        "note: status 'missing' needs a note that says what is missing or unclear and what to ask.",
+        ASK_NOTE,
+        id="a-note-the-model-left-empty",
+    ),
+    pytest.param(
+        PLAIN,
+        (SUCCESS, SPLIT),
+        lambda L: plain(L, allocation=("paragraph 2", "Assignment is random, 60/40")),
+        "allocation: the quote is not a verbatim snippet of the cited entry, or is under 8 "
+        "characters.",
+        ASK_SPLIT,
+        id="a-split-clause",
+    ),
+]
+
+
+@pytest.mark.parametrize(("table", "paragraphs", "wrong", "line", "ask"), UNRESOLVED)
+def test_an_unresolved_question_asks_for_what_would_fix_it(
+    table: str,
+    paragraphs: tuple[str, ...],
+    wrong: Callable[[Ledger], dict[str, Any]],
+    line: str | Callable[[Ledger], str],
+    ask: str,
+) -> None:
+    ledger = ledger_of(table, paragraphs)
+    model = Scripted(wrong(ledger), wrong(ledger))
+
+    outcome = run_counts_mapping(ledger, model, max_repairs=1)
+
+    said = line(ledger) if callable(line) else line
+    assert [(q.kind, q.path, q.text) for q in outcome.check.questions] == [
+        ("unresolved", "counts", f"{said} {ask}")
+    ]
 
 
 def test_the_committed_replay_maps_the_committed_table_to_the_worked_example() -> None:
@@ -24870,6 +25781,7 @@ def test_everything_a_sender_wrote_is_fenced_and_the_model_is_told_the_rules() -
     request = build_request(ledger)
 
     assert (request.task, request.schema) == ("map", COUNTS_SCHEMA)
+    assert [block["type"] for block in request.content] == ["text", "text"]
     evidence, closing = (block["text"] for block in request.content)
     assert evidence == fence("evidence ledger", ledger.render())
     assert "[read-from-image]" in evidence  # the model sees what a model read from a picture
@@ -24880,8 +25792,10 @@ def test_everything_a_sender_wrote_is_fenced_and_the_model_is_told_the_rules() -
         "never guessed",
         "Variant A is the control",
         "The control group is variant A",
+        "quote that clause, also when the table's arm names",
         "key_cite",
         "key_evidence",
+        "quote the whole sentence",
     ):
         assert words in request.system
 ```
@@ -24911,15 +25825,15 @@ ERROR tests/test_counts.py
 1 error in 0.XXs
 ```
 
-The test module cannot import `analyst_iv.counts`, which does not exist yet (nor do the three example files that the tests read), so collection stops before any test runs: a missing module is the failure that belongs here, not a typo in a test or a wrong expected value. That the expected values are right is shown in Step 4, where the same tests pass against code written to the contract, and in Step 5, where 203 of 204 changes of that code are refused.
+The test module cannot import `analyst_iv.counts`, which does not exist yet (nor do the three example files that the tests read), so collection stops before any test runs: a missing module is the failure that belongs here, not a typo in a test or a wrong expected value. That the expected values are right is shown in Step 4, where the same tests pass against code written to the contract, and in Step 5, where 266 of 267 changes of that code are refused.
 
 ### Step 3 — write the implementation
 
-`counts.py` is two small vocabularies and nine rules. The vocabulary says what a cell is, and one function tells the kinds apart: a *plain cell* (a CSV cell, or a Word cell that is not inside another cell), a *count cell* (a plain cell whose text is a whole count in digits, with thousands commas allowed: that it is exact, has no unit and has a value follows from its digits, because a reader types a cell by code), *prose* (a paragraph, header, footer or comment) and a cell inside a cell. A location is read by its start only, because a CSV location ends in the sender's own header text, which may hold a line break or a quote. `check_counts` then applies the rules of CONTRACT.md section 8b in their order, and the first rule that finds a violation ends the check after listing all of its violations: status, the four cells, the layout (one table; arms as rows or as columns; both layouts are one function applied to the table and to its transpose), the names, the number of arms with the metric key, the control, the rate cell, what a success is, the allocation. A violation is a problem (`[COUNTS] where: message`, which the repair loop sends back to the model) or a question (final: it says what to ask, and no counts run). `control` and `treatment` of the result are set only when nothing is open, so a caller cannot take a half-checked arm. The model writes cell ids and the numbers it read, never a share, a rate or a difference; the one number code reads from a document is the split, by a closed grammar (`a/b`, `a:b`, `a-b` or `a–b` whose parts sum to 100, two percentages that sum to 100, or `1/2`), and the control is never defaulted: it is the arm that the table names with one of four words, or the arm that one clause of two closed forms in a document names, and a table and a clause that disagree are a question, not a repair toward the table. A rate cell that the model cites is only a witness, and a problem line that rejects it names the table's own cell and the chosen cells, never a rate that code computed (it would be printed in the attempts of a run whose sample ratio check then flags). `run_counts_mapping` is `run_with_repairs` with this parser and this check; what is still a problem after the repairs becomes a question of kind `unresolved` that carries the last problem line. `sender_figure_ids` is what a failed sample ratio check withholds (every table cell, a cell inside a cell included, and every figure read from a picture, except the four cells that the check registered); T21 applies it to the ledger before the draft is asked for.
+`counts.py` is two small vocabularies and nine rules. The vocabulary says what a cell is, and one function tells the kinds apart: a *plain cell* (a CSV cell, or a Word cell that is not inside another cell), a *count cell* (a plain cell whose text is a whole count in digits, with thousands commas allowed: that it is exact, has no unit and has a value follows from its digits, because a reader types a cell by code), *prose* (a paragraph, header, footer or comment) and a cell inside a cell. A location is read by its start only, because a CSV location ends in the sender's own header text, which may hold a line break or a quote. `check_counts` then applies the rules of CONTRACT.md section 8b in their order, and the first rule that finds a violation ends the check after listing all of its violations: status, the four cells, the layout (one table; arms as rows or as columns; both layouts are one function applied to the table and to its transpose), the heading of each count (it does not say rate, share, mean or deviation: whole numbers of those pass as counts by their digits), the names (written in one column or row, and no count, rate or dash), the number of arms with the metric key (every line of the table below its header that holds anything is an arm), the control, the rate cell, what a success is, the allocation. A violation is a problem (`[COUNTS] where: message`, which the repair loop sends back to the model) or a question (final: it says what to ask, and no counts run; a question that repeats the model's own note cuts it at 500 characters and marks the cut). `control` and `treatment` of the result are set only when nothing is open, so a caller cannot take a half-checked arm. A check that passes proves the claims named above and no more: it does not prove which count column is the denominator, or that the model's units for a success are true, and it prints the quote of what a success is and an assumption line for a person to judge, so that nothing that code could not prove is presented as proved. The model writes cell ids and the numbers it read, never a share, a rate or a difference; the one number code reads from a document is the split, by a closed grammar (`a/b`, `a:b`, `a-b` or `a–b` whose parts sum to 100, two percentages that sum to 100, or `1/2`; an arm of one or two characters counts in it only with its role word, because a bare `a` is the article), and the control is never defaulted: it is the arm that the table names with one of four words, or the arm that one clause of two closed forms in a document names, and a table and a clause that disagree are a question, not a repair toward the table. The two grammars are applied to every sentence of every paragraph, header, footer and comment, not only to the sentence that the model quotes: two sentences that name different arms as the control, or state different splits, are a question; a clause that the model did not quote is read as if it had; and a split that a document states and the claim leaves out is a problem that names the sentence. A rate cell that the model cites is only a witness, and a problem line that rejects it names the table's own cell and the chosen cells, never a rate that code computed (it would be printed in the attempts of a run whose sample ratio check then flags). `run_counts_mapping` is `run_with_repairs` with this parser and this check; what is still a problem after the repairs becomes a question of kind `unresolved` that carries the last problem line, with the file and place of each cell in place of its id, and says what to write or ask for, chosen by the place of the problem. `sender_figure_ids` is what a failed sample ratio check withholds (every table cell, a cell inside a cell included, and every figure read from a picture, except the four cells that the check registered); T21 applies it to the ledger before the draft is asked for.
 
-The metric key (B2) is the part that is larger than the owner's estimate: `_Key`, `_phrases`, `_key` and `_other_values` are 126 formatted lines, against about 40, and the attack table holds 25 rows for it, against 5. The key cells must be plain cells on the row of the arm's own units and successes (so the arms are rows), in one column and equal after normalising; the key holds a word of three letters; one sentence of the brief (never a table cell, a cell inside a cell or a picture) writes the key as a whole phrase, the longest value of the column first, and no other value of that column; and the count of arms is made on the rows of the key, a row with a blank key counting as one, so that a third arm cannot hide under a dash. One arm without a key cell is a question when its row holds nothing in the key's column (a merged cell) and a problem when the row holds another metric. The question about a success that exists only in a picture has the path `counts.metric` (CONTRACT.md names `counts` for the cells and says only "a question of kind `image_only`" for this one, so the text is this task's own).
+The metric key (B2) is the part that is larger than the owner's estimate: `_Key`, `_phrases`, `_key` and `_other_values` are 151 formatted lines, against about 40, and the attack table holds 32 rows for it, against 5. The key cells must be plain cells on the row of the arm's own units and successes (so the arms are rows), in one column and equal after normalising; the key holds a word of three letters; the sentence of the brief that the quote is cut from (never a table cell, a cell inside a cell or a picture) writes the key as a whole phrase, the longest value of the column first, and no other value of that column, which is the sentence and not the quote, because a quote that stops before a longer metric, a second metric or `, not signup` would pass if the quote were judged (a sentence is cut after `.`, `!`, `?` and `;` and at a line break, and a quote that crosses the end of a sentence takes the whole paragraph); and the count of arms is made on every row of the key below the header, a row with a blank key counting as one, so that a third arm cannot hide under a dash. The report also names the other values of the key's column that any paragraph of the brief writes, because a sentence that writes a metric licenses reading it whether or not it calls it the primary one. One arm without a key cell is a question when its row holds nothing in the key's column (a merged cell) and a problem when the row holds another metric. The question about a success that exists only in a picture has the path `counts.metric` (CONTRACT.md names `counts` for the cells and says only "a question of kind `image_only`" for this one, so the text is this task's own).
 
-Three simplifications are the result of the first runs of Step 5 and are not in the contract's wording: what makes a count cell (above), the lookarounds of the split pattern (a number takes all its digits and a pair that does not sum to 100 is skipped, so they decided nothing; the consequence is that a chained `50/50/100` reads as 50/50), and the rate witness, which is one pattern (`0.042` or `4.2%`) in place of three tests of the cell's typing. The three example files are synthetic and say so on the first line of the brief. The ids of the replay are the real ones: the brief is the first input, so its five paragraphs are E1 to E5 and the six cells of the table are E6 to E11. The brief says that the arm named control is the control, which is no clause of the closed forms, so the replay leaves the control evidence empty and the table decides.
+Three simplifications are the result of the first runs of Step 5 and are not in the contract's wording: what makes a count cell (above), the rate witness, which is one pattern (`0.042` or `4.2%`) in place of three tests of the cell's typing, and a pair that does not sum to 100, which is skipped (so a chained `50/50/100` reads as 50/50). The number patterns of the split, the percentage and the rate and the pattern of a count take at most 16 digits (a rate at most 16 after the point), so that a number of 4,400 digits is no number, not an integer too long for Python to read, which ended the run in an internal error before; a rate cell with more decimals than a cell can is no plain number for the same reason. The three example files are synthetic and say so on the first line of the brief. The ids of the replay are the real ones: the brief is the first input, so its five paragraphs are E1 to E5 and the six cells of the table are E6 to E11. The brief says that the arm named control is the control, which is no clause of the closed forms, so the replay leaves the control evidence empty and the table decides.
 
 <!-- file: analyst-iv/src/analyst_iv/counts.py -->
 ```python
@@ -24970,9 +25884,29 @@ SuccessesAre = Literal["units", "events", "unclear"]
 # Whole words of an arm name; one tested row per word (a deleted word goes unnoticed otherwise).
 CONTROL_WORDS: tuple[str, ...] = ("control", "baseline", "holdout", "original")
 TOTAL_WORDS: tuple[str, ...] = ("total", "all", "overall", "combined", "sum", "aggregate")
+# Whole words of the heading of a count column that say it holds a rate, a share, a mean or a
+# deviation (a percent sign says the same); one tested row per word.
+RATE_WORDS: tuple[str, ...] = (
+    "percent",
+    "pct",
+    "rate",
+    "share",
+    "mean",
+    "avg",
+    "average",
+    "median",
+    "sd",
+    "std",
+    "deviation",
+    "lift",
+    "p value",
+)
 MAX_COUNT = 9_007_199_254_740_992  # 2**53: the largest whole number a float holds exactly
+MAX_DIGITS = 16  # the digits of MAX_COUNT: a longer run of digits is read as no number at all
 MIN_KEY_LETTERS = 3  # a metric key holds a word of this many letters, or a sentence cannot name it
 MAX_KEY_VALUES_SHOWN = 3  # other values of the key's column named in the printed assumption line
+MAX_NOTE_CHARS = 500  # how much of the model's own note a question repeats
+HEADER_LINE = 1  # the first row (or, with the arms as columns, the first column) holds headers
 
 _ROLE_WORDS = ("group", "arm", "variant", "variation", "version", "cell")
 _FORMS = (
@@ -25096,8 +26030,9 @@ class _Cell(NamedTuple):
 
 _CSV_CELL = re.compile(r"([A-Z]+)[0-9]+ \(row ([0-9]+), column ")  # the START: the header follows
 _WORD_CELL = re.compile(r"table ([0-9]+), row ([0-9]+), column ([0-9]+)")
-_COUNT = re.compile(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+")
-_RATE = re.compile(r"([0-9]+(?:\.[0-9]+)?)(%?)")  # a rate cell: 0.041999 or 4.20%
+_COUNT = re.compile(rf"[0-9]{{1,{MAX_DIGITS}}}|[0-9]{{1,3}}(?:,[0-9]{{3}}){{1,5}}")
+# A rate cell: 0.041999 or 4.20%. No more digits than a number code reads (a longer one is no rate).
+_RATE = re.compile(rf"([0-9]{{1,{MAX_DIGITS}}}(?:\.[0-9]{{1,{MAX_DIGITS}}})?)(%?)")
 
 
 def _kind(entry: Entry) -> Literal["cell", "prose", "other"]:
@@ -25236,10 +26171,11 @@ _SYSTEM = (
     "units are in one column (or one row) and their successes in another. A totals line is not "
     "an arm. rate_cite is the id of the table's own rate cell for the arm, only when it has one "
     "(code checks it against your counts), else empty.\n"
-    "- control_evidence: say which arm is the control only when the table's arm names do not "
-    "(control, baseline, holdout, original). cite is a paragraph, header, footer or comment of a "
-    "document, never a table cell; quote is ONE clause copied exactly, of one of two forms: "
-    f"{_FORMS}. Nothing else may stand in the clause.\n"
+    "- control_evidence: when a document says which arm is the control, quote that clause, also "
+    "when the table's arm names (control, baseline, holdout, original) say it too: code compares "
+    "the two. Leave it empty when no document says it. cite is a paragraph, header, footer or "
+    "comment of a document, never a table cell; quote is ONE clause copied exactly, of one of "
+    f"two forms: {_FORMS}. Nothing else may stand in the clause.\n"
     "- metric: successes_are is units when each unit is counted once (a visitor who purchased); "
     "events when a unit may be counted several times (orders); unclear when you cannot tell. cite "
     "is the entry whose text or label says what a success is, and quote at least 8 characters "
@@ -25250,7 +26186,8 @@ _SYSTEM = (
     "row, and each metric has two arms): for each arm put in key_cite the cell of that column on "
     "the arm's own row, and in key_evidence one sentence of the brief (a paragraph, header, "
     "footer or comment, never a table cell) that writes that metric exactly as the cell does "
-    "and no other value of that column. A day, a segment or a number is not a metric: say "
+    "and no other value of that column; quote the whole sentence, because code reads the "
+    "sentence that your quote is cut from. A day, a segment or a number is not a metric: say "
     "ambiguous. When the table has one row for each arm, key_cite and key_evidence stay empty.\n"
 )
 
@@ -25279,31 +26216,54 @@ def _norm(text: str) -> str:
     return " ".join(folded.split())
 
 
-def _word_starts(text: str, word: str) -> list[int]:
-    """Where `word` stands in `text` as a whole word: no letter or digit right before or after."""
-    wanted = _norm(word)
-    if not wanted:
-        return []
-    pattern = rf"(?<![^\W_]){re.escape(wanted)}(?![^\W_])"
-    return [found.start() for found in re.finditer(pattern, _norm(text))]
-
-
 def _has_word(text: str, word: str) -> bool:
-    return bool(_word_starts(text, word))
+    """`word` stands in `text` as a whole word: no letter or digit right before or after."""
+    wanted = _norm(word)
+    pattern = rf"(?<![^\W_]){re.escape(wanted)}(?![^\W_])"
+    return re.search(pattern, _norm(text)) is not None
 
 
-_NUMBER = r"([0-9]+(?:\.[0-9]+)?)"
-_SPLIT = re.compile(rf"{_NUMBER}\s*[/:\-\u2013]\s*{_NUMBER}")  # a number takes all its digits
+_NUMBER = rf"(?<![0-9])([0-9]{{1,{MAX_DIGITS}}}(?:\.[0-9]{{1,{MAX_DIGITS}}})?)(?![0-9])"
+_SPLIT = re.compile(rf"{_NUMBER}\s*[/:\-\u2013]\s*{_NUMBER}")
 _PERCENT = re.compile(rf"{_NUMBER}\s*%")
 _HALF = re.compile(r"(?<![0-9])1\s*/\s*2(?![0-9])")
+_CW = "(?:" + "|".join(re.escape(word) for word in CONTROL_WORDS) + ")"
+_ROLE = "(?:" + "|".join(_ROLE_WORDS) + ")"
+_COPULA = r"(?:\s+(?:is|was)\s+|\s*[=:]\s*)"
+_SENTENCE_END = re.compile(r"(?<=[.!?;])\s+|\n+")
+
+
+def sentences(text: str) -> list[str]:
+    """The sentences of a paragraph: it is cut after . ! ? and ; (when white space follows, so a
+    point inside a number cuts nothing) and at every line break."""
+    return [part.strip() for part in _SENTENCE_END.split(text) if part.strip()]
+
+
+def _clause(sentence: str) -> str:
+    """A sentence as a quote of it is written: without its final punctuation."""
+    return sentence.rstrip(".;,!? ")
+
+
+def _arm_pattern(name: str) -> str:
+    """How an arm is named in a clause: its name, as a whole word. A name of at most two
+    characters needs its role word (variant A, group B): a bare A is the English article."""
+    arm = re.escape(_norm(name))
+    return rf"{_ROLE}\s+{arm}" if len(_norm(name)) <= 2 else rf"(?:{_ROLE}\s+)?{arm}"
+
+
+def _arm_starts(text: str, name: str) -> list[int]:
+    """Where `name` is written as an arm in `text`: the places of `_arm_pattern`, as whole words."""
+    found = re.finditer(rf"(?<![^\W_]){_arm_pattern(name)}(?![^\W_])", _norm(text))
+    return [match.start() for match in found]
 
 
 def allocation_shares(
     quote: str, control_name: str, treatment_name: str
 ) -> tuple[float, float] | None:
-    """Read the split a clause states, with the closed grammar of CONTRACT.md section 8b (a split
-    a/b whose parts sum to 100, two percentages that sum to 100, or 1/2); None when it states none.
-    An unequal split is read in the order the two arm names are written and needs both names."""
+    """Read the split a clause states, with a closed grammar: a split a/b whose parts sum to 100,
+    two percentages that sum to 100, or 1/2; None when it states none. An unequal split is read in
+    the order the two arm names are written and needs both names (an arm of one or two characters
+    only with its role word, as in variant A)."""
     text = quote.casefold()
     split = next((m for m in _SPLIT.finditer(text) if Fraction(m[1]) + Fraction(m[2]) == 100), None)
     percents = [Fraction(found) / 100 for found in _PERCENT.findall(text)]
@@ -25317,28 +26277,21 @@ def allocation_shares(
         return None
     if parts[0] == parts[1]:
         return float(parts[0]), float(parts[1])
-    control, treatment = _word_starts(quote, control_name), _word_starts(quote, treatment_name)
+    control, treatment = _arm_starts(quote, control_name), _arm_starts(quote, treatment_name)
     if not (control and treatment):
         return None
     first, second = parts if control[0] < treatment[0] else parts[::-1]
     return float(first), float(second)
 
 
-_CW = "(?:" + "|".join(re.escape(word) for word in CONTROL_WORDS) + ")"
-_ROLE = "(?:" + "|".join(_ROLE_WORDS) + ")"
-_COPULA = r"(?:\s+(?:is|was)\s+|\s*[=:]\s*)"
-
-
 def control_clause_names(quote: str, name: str) -> bool:
-    """True when the whole quote is one clause of the two closed forms of CONTRACT.md section 8b
-    rule 6 that says the arm called `name` is the control (`Variant A is the control`, `The control
-    group is variant A`). A negation, a second arm or any other word makes it False; a name of at
-    most two characters needs its role word (variant, group, arm, version, variation, cell)."""
-    clause, arm = _norm(quote).rstrip(".;,").strip(), _norm(name)
-    role = rf"{_ROLE}\s+" if len(arm) <= 2 else rf"(?:{_ROLE}\s+)?"
-    named = f"{role}{re.escape(arm)}"
-    first = rf"(?:the\s+)?{named}{_COPULA}(?:(?:the|our)\s+)?{_CW}(?:\s+{_ROLE})?"
-    second = rf"(?:the\s+)?{_CW}(?:\s+{_ROLE})?{_COPULA}{named}"
+    """True when the whole quote is one clause of the two closed forms that say the arm called
+    `name` is the control (`Variant A is the control`, `The control group is variant A`). A
+    negation, a second arm or any other word makes it False; a name of at most two characters
+    needs its role word (variant, group, arm, version, variation, cell)."""
+    clause, arm = _norm(quote).rstrip(".;,").strip(), _arm_pattern(name)
+    first = rf"(?:the\s+)?{arm}{_COPULA}(?:(?:the|our)\s+)?{_CW}(?:\s+{_ROLE})?"
+    second = rf"(?:the\s+)?{_CW}(?:\s+{_ROLE})?{_COPULA}{arm}"
     return re.fullmatch(first, clause) is not None or re.fullmatch(second, clause) is not None
 
 
@@ -25347,7 +26300,6 @@ class _Stop(Exception):
     """A rule found violations: the check ends here (CONTRACT.md section 8b)."""
 
     def __init__(self, found: list[Problem | Question]) -> None:
-        super().__init__(len(found))
         self.found = found
 
 
@@ -25384,10 +26336,15 @@ _SEVERAL_ARMS_KEYED = (
     "the two arms of one metric; it cannot choose among three arms. Send a table with only "
     "those two arms and that metric."
 )
+_NO_COUNT = "{what} {name!r} ({place}) has no count in the units {along}: is it a third arm?"
+_ONE_AND_ONE = (
+    "A readout compares one control with one treatment on one metric. Send a table with only "
+    "those two arms and that metric."
+)
 _NO_KEY_CELL = (
-    "The brief names the metric, but the table writes none on the row of {arm} ({units}, "
-    "{successes}): a merged or empty cell has none. Send the table with the metric written on "
-    "every row of that column, or cut it to the two arms of that metric."
+    "The brief names the metric, but the table writes none on the row of {arm}: a merged or "
+    "empty cell has none. Send the table with the metric written on every row of that column, "
+    "or cut it to the two arms of that metric."
 )
 _WHICH_CONTROL = (
     "Which arm is the control, the one the difference is measured from? The table calls the arms "
@@ -25399,19 +26356,48 @@ _CONTROL_CLASH = (
     "The table's arm name {t} says it is the control, but the brief says {x} is: '{quote}'. "
     "Which arm is the control? Make the table's arm names and the brief agree, then run again."
 )
+_CONTROL_STATED_TWICE = (
+    "The brief says both '{a}' ({a_at}) and '{b}' ({b_at}). Which arm is the control, the one "
+    "the difference is measured from? Keep one statement in the brief, then run again."
+)
+_SPLIT_STATED_TWICE = (
+    "The brief states two different splits: '{a}' ({a_at}) and '{b}' ({b_at}). Which one was "
+    "used? Keep one statement in the brief, then run again."
+)
 _UNITS_OR_EVENTS = (
-    "Does the column {header} count units that succeeded (each unit once, for example visitors "
+    "Does the {line} {header} count units that succeeded (each unit once, for example visitors "
     "who purchased) or events (for example orders, where one unit can count several times)? The "
     "test needs units. Say which in the brief, or ask the data owner."
 )
 _IMAGE_ONLY_METRIC = (
-    "What a success is appears only in an image ({id}). Nothing read from a picture is evidence "
-    "here: say it in a sentence of the brief, or ask the data owner."
+    "What a success is appears only in an image ({place}). Nothing read from a picture is "
+    "evidence here: say it in a sentence of the brief, or ask the data owner."
 )
-_UNRESOLVED = (
-    "{line} Ask the data owner to confirm which columns hold the units and the successes of "
-    "each arm."
+# What an unresolved question asks for, by the place of the problem it still holds.
+_ASK_COLUMNS = (
+    "Ask the data owner to confirm which columns hold the units and the successes of each arm."
 )
+_ASK_KEY = (
+    "Write the metric in one sentence of the brief exactly as the table writes it, or cut the "
+    "table to the two arms of that metric."
+)
+_ASK_CONTROL = (
+    "Say which arm is the control in one sentence of the brief, as `Variant A is the control` "
+    "(with your arm names), or name the arm control in the table."
+)
+_ASK_METRIC = "Say in the brief what a success is: a unit that succeeded, each unit counted once."
+_ASK_SPLIT = (
+    "Write the split in one sentence of the brief, as 50/50 or as 90/10 between control and "
+    "treatment."
+)
+_ASK_NOTE = "Check this against the table and the brief, then run again."
+_ASK_BY_PLACE = {  # the other places (the cells, the names, a rate) ask for the columns
+    **dict.fromkeys(("key", "key_evidence"), _ASK_KEY),
+    **dict.fromkeys(("control", "control_evidence"), _ASK_CONTROL),
+    "metric": _ASK_METRIC,
+    "allocation": _ASK_SPLIT,
+    "note": _ASK_NOTE,
+}
 _NOT_A_PARAGRAPH = "cite a paragraph of the brief (not a table cell or an image) that {what}."
 _NOT_VERBATIM = "the quote is not a verbatim snippet of the cited entry, or is under 8 characters."
 
@@ -25443,6 +26429,28 @@ class _Ctx:
             and (at.row == here.row if self.rows else at.col == here.col)
         ]
 
+    def parts(self, entry: Entry) -> tuple[str, str]:
+        """The header of a cell's column and the first cell of its row, as the readers put them
+        in its label (`header (first cell)`); the first cell is left out when it is no words."""
+        here = self.pos[entry.id]
+        row = [
+            (e, at)
+            for e in self.ledger
+            if (at := self.pos.get(e.id)) is not None
+            and (at.file, at.table, at.row) == (here.file, here.table, here.row)
+        ]
+        first = min(row, key=lambda item: item[1].col)[0]
+        suffix = f" ({first.text})"
+        if first is not entry and entry.label.endswith(suffix):
+            return entry.label.removesuffix(suffix), first.text
+        return entry.label, ""
+
+    def heading(self, entry: Entry) -> str:
+        """What the table calls the numbers of a cell: the header of its column when the arms are
+        rows, the first cell of its row when they are columns."""
+        header, lead = self.parts(entry)
+        return (header if self.rows else lead) or entry.label
+
 
 def _found_in(quote: str, *texts: str) -> bool:
     """A quote of at least MIN_QUOTE_CHARS characters that is a verbatim snippet of a text."""
@@ -25455,8 +26463,10 @@ def _status(answer: CountsAnswer) -> None:
     if not answer.note.strip():
         message = f"status {answer.status!r} needs a note that says what is missing or unclear "
         raise _Stop([_problem("note", message + "and what to ask")])
-    text = f"{answer.note.strip()} {_ASK[answer.status]}"
-    raise _Stop([Question(kind=answer.status, path="counts", text=text)])
+    note = answer.note.strip()
+    if len(note) > MAX_NOTE_CHARS:
+        note = note[:MAX_NOTE_CHARS].rstrip() + "..."
+    raise _Stop([Question(kind=answer.status, path="counts", text=f"{note} {_ASK[answer.status]}")])
 
 
 def _cells(answer: CountsAnswer, ledger: Ledger) -> tuple[dict[str, Entry], dict[str, Entry]]:
@@ -25551,21 +26561,50 @@ def _layout(units: dict[str, Entry], successes: dict[str, Entry], pos: dict[str,
     return as_rows
 
 
+def _labels(ctx: _Ctx) -> None:
+    """A count sits under a heading that does not say it is a rate, a share, a mean or a
+    deviation: whole numbers of those pass as counts by their digits."""
+    found: list[Problem | Question] = []
+    for role in _ROLES:
+        for what, entry in (("units", ctx.units[role]), ("successes", ctx.successes[role])):
+            heading = ctx.heading(entry)
+            if "%" in heading or any(_has_word(heading, word) for word in RATE_WORDS):
+                message = (
+                    f"{entry.id} {entry.text!r} sits under {heading!r}, a heading that names a "
+                    "rate, a share, a mean or a deviation, not a count"
+                )
+                found.append(_problem(f"{role}.{what}", message))
+    if found:
+        raise _Stop(found)
+
+
+def _could_name(text: str) -> bool:
+    """False for a cell that no arm is called: nothing, a dash, a count or a rate."""
+    return bool(_norm(text)) and _COUNT.fullmatch(text) is None and _RATE.fullmatch(text) is None
+
+
 def _names(ctx: _Ctx) -> None:
-    """Rule 4: two names, neither a totals line, each on its own line of the table."""
+    """Rule 4: two names, neither a totals line, each on its own line of the table, in one column
+    (arms as rows) or one row (arms as columns), and neither a count, a rate nor a dash."""
     names = {role: ctx.arm(role).name for role in _ROLES}
     found: list[Problem | Question] = []
     if _norm(names["control"]) == _norm(names["treatment"]):
         found.append(_problem("name", f"the two arms have the same name ({names['control']!r})"))
+    spot: dict[str, set[int]] = {role: set() for role in _ROLES}  # where each name is written
+    for role in _ROLES:
+        for entry in ctx.line(role):
+            if _could_name(entry.text) and _norm(entry.text) == _norm(names[role]):
+                at = ctx.pos[entry.id]
+                spot[role].add(at.col if ctx.rows else at.row)
+    on_one_line = bool(spot["control"] & spot["treatment"])
     for role in _ROLES:
         word = next((w for w in TOTAL_WORDS if _has_word(names[role], w)), None)
         units, successes = ctx.units[role], ctx.successes[role]
         on_labels = _has_word(units.label, names[role]) and _has_word(successes.label, names[role])
-        on_line = any(_norm(e.text) == _norm(names[role]) for e in ctx.line(role))
         if word:
             message = f"{names[role]!r} is a totals line (it holds the word {word!r}), not an arm"
             found.append(_problem(f"{role}.name", message))
-        elif not (on_labels or on_line):
+        elif not (_could_name(names[role]) and (on_labels or on_one_line)):
             found.append(
                 _problem(
                     f"{role}.name",
@@ -25584,13 +26623,12 @@ class _Key:
     cells: tuple[Entry, Entry]  # the two key cells
     evidence: Entry  # the paragraph of the brief that writes the metric
     others: tuple[str, ...]  # the other values of the key's column, as the table writes them
+    named: tuple[str, ...]  # those of them that a document of the brief also writes
 
 
 def _phrases(text: str, values: set[str]) -> set[str]:
     """The values that a text writes as whole phrases, the longest first at each place."""
-    pattern = "|".join(re.escape(v) for v in sorted(values, key=len, reverse=True) if v)
-    if not pattern:
-        return set()
+    pattern = "|".join(re.escape(v) for v in sorted(values, key=len, reverse=True))
     found = re.finditer(rf"(?<![^\W_])(?:{pattern})(?![^\W_])", _norm(text))
     return {match.group(0) for match in found}
 
@@ -25623,9 +26661,7 @@ def _key(ctx: _Ctx) -> _Key | None:
             for e in ledger
         )
         if blank:
-            text = _NO_KEY_CELL.format(
-                arm=ctx.arm(gap).name, units=ctx.units[gap].id, successes=ctx.successes[gap].id
-            )
+            text = _NO_KEY_CELL.format(arm=ctx.arm(gap).name)
             raise _Stop([Question(kind="ambiguous", path="counts.key", text=text)])
     if lacking:
         raise _Stop(
@@ -25678,62 +26714,159 @@ def _key(ctx: _Ctx) -> _Key | None:
     elif not _found_in(quote, cited.text):
         found.append(_problem("key_evidence", _NOT_VERBATIM))
     else:
-        written = _phrases(quote, {*values, key})
+        # The sentence the quote is cut from is judged, not the cut: a quote that stops before a
+        # longer metric or before a second one would pass. A quote that crosses a sentence end
+        # takes the whole paragraph.
+        judged = [s for s in sentences(cited.text) if quote_in(s, quote)] or [cited.text]
+        written = set().union(*(_phrases(sentence, {*values, key}) for sentence in judged))
         extra = ", ".join(repr(name) for name in sorted(written - {key}))
         if key not in written:
             shown = extra or "none of the values of that column"
             message = (
-                f"the quote does not write {control.text!r} as a whole phrase (it writes {shown}); "
+                f"the sentence of the brief does not write {control.text!r} as a whole phrase "
+                f"(it writes {shown}); "
             )
             found.append(
                 _problem("key_evidence", message + "write the metric exactly as the table does.")
             )
         elif extra:
-            message = f"the quote also writes {extra}; quote only the part about {control.text!r}."
-            found.append(_problem("key_evidence", message))
+            message = f"the sentence of the brief also writes {extra}; name only {control.text!r}"
+            found.append(_problem("key_evidence", message + " in a sentence."))
     if found:
         raise _Stop(found)
     assert cited is not None
-    rows_of_key = frozenset(r for r in data if r not in column or _norm(column[r].text) == key)
+    below = {c.row for _, c in in_sheet}  # every row that holds anything
+    rows_of_key = frozenset(r for r in below if r not in column or _norm(column[r].text) == key)
+    said = set().union(*(_phrases(e.text, {*values, key}) for e in ledger if _kind(e) == "prose"))
+    named = tuple(text for name, text in values.items() if name in said)
     return _Key(
-        rows=rows_of_key, cells=(control, treatment), evidence=cited, others=tuple(values.values())
+        rows=rows_of_key,
+        cells=(control, treatment),
+        evidence=cited,
+        others=tuple(values.values()),
+        named=named,
     )
 
 
-def _third_number(ctx: _Ctx, key: _Key | None) -> Entry | None:
-    """Rule 5, the count: a totals line (returned), or a question when there are more than two."""
+def _place(entry: Entry) -> str:
+    """Where an entry is, as a person is told: its file and its location, on one line."""
+    return " ".join(f"{entry.file}, {entry.location}".split())
+
+
+def _arms(ctx: _Ctx, key: _Key | None) -> Entry | None:
+    """Rule 5, the count: every line of the table below its headers that holds anything is an arm
+    (with a key, every such line of the key). A totals line is returned and left out. More than two
+    numbers on the units line, or a line with no count where the units are (a blank cell, a text, a
+    decimal, a table inside the cell), is a question: it may be a third arm."""
     here = ctx.pos[ctx.units["control"].id]
-    chosen = {ctx.units["control"].id, ctx.units["treatment"].id}
-    line = [
-        entry
+    sheet = [
+        (entry, cell)
         for entry in ctx.ledger
-        if (at := ctx.pos.get(entry.id)) is not None
-        and (at.file, at.table) == (here.file, here.table)
-        and _is_count(entry)
-        and (at.col == here.col if ctx.rows else at.row == here.row)
-        and (key is None or at.row in key.rows)
+        if (cell := ctx.pos.get(entry.id)) is not None
+        and (cell.file, cell.table) == (here.file, here.table)
     ]
-    extra = [entry for entry in line if entry.id not in chosen]
-    if not extra:
-        return None
+
+    def line_of(cell: _Cell) -> int:  # the arm: its row, or its column
+        return cell.row if ctx.rows else cell.col
+
+    def place_of(cell: _Cell) -> int:  # where along the arm's line
+        return cell.col if ctx.rows else cell.row
+
+    chosen = {line_of(ctx.pos[ctx.units[role].id]) for role in _ROLES}
+    lines = sorted(
+        chosen
+        | {
+            line_of(cell)
+            for _, cell in sheet
+            if line_of(cell) > HEADER_LINE and (key is None or line_of(cell) in key.rows)
+        }
+    )
+    counted = {
+        line_of(cell): entry
+        for entry, cell in sheet
+        if line_of(cell) in lines and place_of(cell) == place_of(here) and _is_count(entry)
+    }
+    extra = [counted[n] for n in lines if n in counted and n not in chosen]
+    none = [n for n in lines if n not in counted]
     total = _count(ctx.units["control"]) + _count(ctx.units["treatment"])
-    if len(extra) == 1 and _count(extra[0]) == total:
-        return extra[0]
-    values = ", ".join(entry.text for entry in line)
-    if key is None:
-        text = _SEVERAL_ARMS.format(n=len(line), values=values)
-    else:
-        text = _SEVERAL_ARMS_KEYED.format(n=len(line), key=key.cells[0].text, values=values)
-    raise _Stop([Question(kind="ambiguous", path="counts.arms", text=text)])
+    totals = extra.pop() if len(extra) == 1 and _count(extra[0]) == total else None
+    found: list[Problem | Question] = []
+    if extra:
+        values = ", ".join(counted[n].text for n in lines if n in counted)
+        if key is None:
+            text = _SEVERAL_ARMS.format(n=len(counted), values=values)
+        else:
+            text = _SEVERAL_ARMS_KEYED.format(n=len(counted), key=key.cells[0].text, values=values)
+        found.append(Question(kind="ambiguous", path="counts.arms", text=text))
+    if none:
+        said = []
+        for n in none:
+            cells = sorted(
+                ((place_of(cell), entry) for entry, cell in sheet if line_of(cell) == n),
+                key=lambda item: item[0],
+            )
+            first = cells[0][1]
+            if ctx.rows:  # the words of the row, or its first cell when it holds nothing else
+                words = [entry.text for _, entry in cells if not _is_count(entry)]
+                name = ", ".join(words) or first.text
+            else:  # the header of the column
+                name = ctx.parts(first)[0] or first.text
+            said.append(
+                _NO_COUNT.format(
+                    what="Row" if ctx.rows else "Column",
+                    name=name,
+                    place=_place(first),
+                    along="column" if ctx.rows else "row",
+                )
+            )
+        found.append(
+            Question(kind="ambiguous", path="counts.arms", text=" ".join([*said, _ONE_AND_ONE]))
+        )
+    if found:
+        raise _Stop(found)
+    return totals
+
+
+def _other_tables(ctx: _Ctx) -> list[str]:
+    """An assumption for each other table of the inputs that holds at least as many whole counts as
+    a readout reads (the units and the successes of two arms): it was left out."""
+    here = ctx.pos[ctx.units["control"].id]
+    counts: dict[tuple[str, str], list[Entry]] = {}
+    for entry in ctx.ledger:
+        cell = ctx.pos.get(entry.id)
+        if cell is not None and (cell.file, cell.table) != (here.file, here.table):
+            if _is_count(entry):
+                counts.setdefault((cell.file, cell.table), []).append(entry)
+    return [
+        f"another table with whole counts was left out ({found[0].id}, {found[0].file}, "
+        f"{found[0].location})"
+        for found in counts.values()
+        if len(found) >= len(_COUNT_PATHS)
+    ]
+
+
+def _control_statements(ctx: _Ctx, names: dict[str, str]) -> list[tuple[Entry, str, str]]:
+    """Every clause of the documents that says an arm is the control, in the order they stand:
+    (the entry, the clause, the role of the arm it names). Each sentence of every prose entry is
+    read with the same closed forms as a quote is."""
+    return [
+        (entry, _clause(sentence), role)
+        for entry in ctx.ledger
+        if _kind(entry) == "prose"
+        for sentence in sentences(entry.text)
+        for role in _ROLES
+        if control_clause_names(sentence, names[role])
+    ]
 
 
 def _control(ctx: _Ctx) -> tuple[str, Registered]:
     """Rule 6: which arm is the control, from the table's own words or one clause of a document;
-    never defaulted, and a table and a clause that disagree are a question."""
+    never defaulted. A table and a clause that disagree, or clauses that name both arms, are a
+    question. A clause of a document that the model did not quote still counts."""
     names = {role: ctx.arm(role).name for role in _ROLES}
     table = [role for role in _ROLES if any(_has_word(names[role], w) for w in CONTROL_WORDS)]
     evidence, cited = ctx.answer.control_evidence, ctx.ledger.get(ctx.answer.control_evidence.cite)
-    clause: str | None = None
+    clause: tuple[Entry, str, str] | None = None  # the entry, the clause, the arm it names
     if evidence.cite or evidence.quote:
         if cited is None or _kind(cited) != "prose":
             message = _NOT_A_PARAGRAPH.format(what="says which arm is the control")
@@ -25752,19 +26885,30 @@ def _control(ctx: _Ctx) -> tuple[str, Registered]:
                     )
                 ]
             )
-        clause = named[0]
-    if clause is not None:
-        other = _ROLES[1 - _ROLES.index(clause)]
-        if table == [other]:
-            text = _CONTROL_CLASH.format(t=names[other], x=names[clause], quote=evidence.quote)
+        clause = (cited, evidence.quote, named[0])
+    said = [*([clause] if clause else []), *_control_statements(ctx, names)]
+    for entry, quote, role in said:
+        if role != said[0][2]:
+            text = _CONTROL_STATED_TWICE.format(
+                a=_clause(said[0][1]),
+                a_at=_place(said[0][0]),
+                b=_clause(quote),
+                b_at=_place(entry),
+            )
             raise _Stop([Question(kind="ambiguous", path="counts.control", text=text)])
-        decided = clause
+    clause = clause or (said[0] if said else None)
+    if clause is not None:
+        other = _ROLES[1 - _ROLES.index(clause[2])]
+        if table == [other]:
+            text = _CONTROL_CLASH.format(t=names[other], x=names[clause[2]], quote=clause[1])
+            raise _Stop([Question(kind="ambiguous", path="counts.control", text=text)])
+        decided = clause[2]
     elif len(table) == 1:
         decided = table[0]
     else:
         text = _WHICH_CONTROL.format(a=names["control"], b=names["treatment"])
         raise _Stop([Question(kind="ambiguous", path="counts.control", text=text)])
-    by_brief = clause is not None and table != [clause]
+    by_brief = clause is not None and table != [clause[2]]
     if decided != "control":
         says = "the brief" if by_brief else "the table"
         raise _Stop(
@@ -25776,14 +26920,15 @@ def _control(ctx: _Ctx) -> tuple[str, Registered]:
                 )
             ]
         )
-    if by_brief and cited is not None:
-        line = f"control: the brief says {evidence.quote!r} ({cited.id})"
+    if by_brief and clause is not None:
+        entry, quote, _ = clause
+        line = f"control: the brief says {quote!r} ({entry.id})"
         return line, Registered(
             path="counts.control",
             value=names["control"],
             kind="document",
-            cites=(cited.id,),
-            quote=evidence.quote,
+            cites=(entry.id,),
+            quote=quote,
         )
     line = f"control: the table calls it {names['control']!r}"
     return line, Registered(
@@ -25836,12 +26981,13 @@ def _metric(ctx: _Ctx, key: _Key | None) -> Registered:
     """Rule 8: a success is a unit counted once, said in a quote of the cited entry."""
     claim = ctx.answer.metric
     if claim.successes_are != "units":
-        header = ctx.successes["control"].label
-        text = _UNITS_OR_EVENTS.format(header=header)
+        text = _UNITS_OR_EVENTS.format(
+            line="column" if ctx.rows else "row", header=ctx.heading(ctx.successes["control"])
+        )
         raise _Stop([Question(kind="ambiguous", path="counts.metric", text=text)])
     entry = ctx.ledger.get(claim.cite)
     if entry is not None and entry.trust == "read-from-image":
-        text = _IMAGE_ONLY_METRIC.format(id=entry.id)
+        text = _IMAGE_ONLY_METRIC.format(place=_place(entry))
         raise _Stop([Question(kind="image_only", path="counts.metric", text=text)])
     found: list[Problem | Question] = []
     if entry is None:
@@ -25875,9 +27021,26 @@ def _metric(ctx: _Ctx, key: _Key | None) -> Registered:
 
 
 def _allocation(ctx: _Ctx) -> tuple[tuple[float, float] | None, Registered | None]:
-    """Rule 9: the split is read by code from a clause of a document, never from a table."""
+    """Rule 9: the split is read by code from a clause of a document, never from a table. A split
+    that a document states and the model leaves out is a problem; two documents (or two sentences)
+    that state different splits are a question."""
     claim = ctx.answer.allocation
+    names = (ctx.answer.control.name, ctx.answer.treatment.name)
+    stated = [
+        (entry, _clause(sentence), shares)
+        for entry in ctx.ledger
+        if _kind(entry) == "prose"
+        for sentence in sentences(entry.text)
+        if (shares := allocation_shares(sentence, *names)) is not None
+    ]
     if not (claim.cite or claim.quote):
+        if stated:
+            first, sentence, _ = stated[0]
+            message = (
+                f"{first.id} states a split ({sentence!r}); cite it as the allocation (an empty "
+                "claim means that no document states one)"
+            )
+            raise _Stop([_problem("allocation", message)])
         return None, None
     entry = ctx.ledger.get(claim.cite)
     if entry is None or _kind(entry) != "prose":
@@ -25885,19 +27048,29 @@ def _allocation(ctx: _Ctx) -> tuple[tuple[float, float] | None, Registered | Non
         raise _Stop([_problem("allocation", message)])
     if not _found_in(claim.quote, entry.text):
         raise _Stop([_problem("allocation", _NOT_VERBATIM)])
-    shares = allocation_shares(claim.quote, ctx.answer.control.name, ctx.answer.treatment.name)
+    shares = allocation_shares(claim.quote, *names)
     if shares is None:
         raise _Stop(
             [
                 _problem(
                     "allocation",
                     "the clause states no split that this tool reads: a split such as 50/50 or "
-                    "90/10 (an unequal one needs both arm names, in the order of the numbers), "
-                    "two percentages that sum to 100%, or 1/2; leave the claim empty when no "
+                    "90/10 (an unequal one needs both arm names, in the order of the numbers, "
+                    "and an arm of one or two characters its role word, as in variant A), two "
+                    "percentages that sum to 100%, or 1/2; leave the claim empty when no "
                     "clause of a document states one",
                 )
             ]
         )
+    for other, sentence, other_shares in stated:
+        if other_shares != shares:
+            text = _SPLIT_STATED_TWICE.format(
+                a=_clause(claim.quote),
+                a_at=_place(entry),
+                b=sentence,
+                b_at=_place(other),
+            )
+            raise _Stop([Question(kind="ambiguous", path="counts.allocation", text=text)])
     value = f"{shares[0]:g}/{shares[1]:g}"
     registered = Registered(
         path="counts.allocation", value=value, kind="document", cites=(entry.id,), quote=claim.quote
@@ -25911,15 +27084,17 @@ def _check(answer: CountsAnswer, ledger: Ledger) -> CountsCheck:
     pos = {entry.id: cell for entry in ledger if (cell := _cell(entry)) is not None}
     rows = _layout(units, successes, pos)
     ctx = _Ctx(answer=answer, ledger=ledger, units=units, successes=successes, pos=pos, rows=rows)
+    _labels(ctx)
     _names(ctx)
     key = _key(ctx)
-    totals = _third_number(ctx, key)
+    totals = _arms(ctx, key)
     control_line, control = _control(ctx)
     rate_lines = _rates(ctx)
     metric = _metric(ctx, key)
     shares, allocation = _allocation(ctx)
     assumptions = [
         *([f"a totals line ({totals.id}, {totals.location}) was left out"] if totals else []),
+        *_other_tables(ctx),
         *_other_values(key),
         control_line,
         *rate_lines,
@@ -25966,15 +27141,28 @@ def _check(answer: CountsAnswer, ledger: Ledger) -> CountsCheck:
 
 
 def _other_values(key: _Key | None) -> list[str]:
-    if key is None or not key.others:
+    if key is None:
         return []
-    shown = ", ".join(repr(value) for value in key.others[:MAX_KEY_VALUES_SHOWN])
-    more = len(key.others) - MAX_KEY_VALUES_SHOWN
-    if more > 0:
-        shown += f" and {more} more"
+
+    def shown(values: tuple[str, ...]) -> str:
+        text = ", ".join(repr(value) for value in values[:MAX_KEY_VALUES_SHOWN])
+        more = len(values) - MAX_KEY_VALUES_SHOWN
+        return f"{text} and {more} more" if more > 0 else text
+
     return [
-        f"the table also holds rows under other values of the key's column ({shown}); "
-        "they were left out"
+        *(
+            [
+                f"the table also holds rows under other values of the key's column "
+                f"({shown(key.others)}); they were left out"
+            ]
+            if key.others
+            else []
+        ),
+        *(
+            [f"the brief also names other values of the key's column ({shown(key.named)})"]
+            if key.named
+            else []
+        ),
     ]
 
 
@@ -25992,6 +27180,24 @@ def check_counts(answer: CountsAnswer, ledger: Ledger) -> CountsCheck:
             registered=(),
             assumptions=(),
         )
+
+
+# An entry id in a message to the model, which is not part of a quoted text.
+_ENTRY_ID = re.compile(r"(?<![\w'\"])E[1-9][0-9]*(?![\w'\"])")
+
+
+def _unresolved(problem: Problem, ledger: Ledger) -> str:
+    """What the analyst reads when the model did not settle a problem: its place and message
+    with the file and place of each cell in place of its id, ending in a full stop, and what to
+    write or ask for, chosen by the place of the problem."""
+
+    def at(found: re.Match[str]) -> str:
+        entry = ledger.get(found[0])
+        return found[0] if entry is None else _place(entry)
+
+    message = _ENTRY_ID.sub(at, problem.message).rstrip(" .;:,")
+    ask = _ASK_BY_PLACE.get(problem.where.rpartition(".")[2], _ASK_COLUMNS)
+    return f"{problem.where}: {message}. {ask}"
 
 
 def run_counts_mapping(
@@ -26017,7 +27223,7 @@ def run_counts_mapping(
         on_attempt=on_attempt,
     )
     left = tuple(
-        Question(kind="unresolved", path="counts", text=_UNRESOLVED.format(line=problem.line()))
+        Question(kind="unresolved", path="counts", text=_unresolved(problem, ledger))
         for problem in result.problems
     )
     final = replace(checks[-1], problems=(), questions=(*checks[-1].questions, *left))
@@ -26071,10 +27277,11 @@ treatment,24150,1111
 
 ```text
 $ python -m pytest tests/test_counts.py -q
-........................................................................ [ 43%]
-........................................................................ [ 86%]
-......................                                                   [100%]
-166 passed in 0.XXs
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+................                                                         [100%]
+232 passed in 0.XXs
 ```
 
 ```text
@@ -26118,13 +27325,14 @@ $ python -c "import json; from tests.test_counts import example_answer, example_
 [COUNTS] cells: the four count cells do not line up: each arm's units and successes must share a row (or a column), the two arms' units must share a column (or a row) and their successes another one; units from two columns (assigned and analysed, say) are refused
 ```
 
-And the keyed check of a table that holds five goals: the right answer for the goal the brief names (the key is registered with the two key cells and the sentence, the totals line and the other values are printed), then the same answer with the treatment's key cell on another goal's row:
+And the keyed check of a table that holds five goals: the right answer for the goal the brief names (the key is registered with the two key cells and the sentence; the totals line, the other values of the column and the ones that the brief also names are printed), then the same answer with the treatment's key cell on another goal's row:
 
 ```text
 $ python -c "import json; from tests.test_counts import GOALS, GOALS_BRIEF, at, goals, ledger_of; from analyst_iv.counts import check_counts, parse_counts_answer; ledger = ledger_of(GOALS, GOALS_BRIEF); good = goals(ledger); check = check_counts(parse_counts_answer(json.dumps(good)), ledger); print(*[f'{r.path} = {r.value} {r.cites} {r.quote!r}' for r in check.registered if r.path == 'counts.key'], *check.assumptions, sep=chr(10)); good['treatment']['key_cite'] = at(ledger, 'A3'); print(*[p.line() for p in check_counts(parse_counts_answer(json.dumps(good)), ledger).problems], sep=chr(10))"
 counts.key = signup ('E17', 'E21', 'E45') 'Primary metric: signup.'
 a totals line (E27, C8 (row 8, column 'units')) was left out
 the table also holds rows under other values of the key's column ('purchase', 'purchase value', 'page view' and 1 more); they were left out
+the brief also names other values of the key's column ('purchase', 'purchase value')
 control: the table calls it 'control'
 no rate cell was cited to corroborate the counts
 [COUNTS] treatment.key: 'E5' is not a plain cell on the row of E23 and E24. Cite the cell that writes the metric on this arm's own row; if the row has none (a merged or blank cell), the table must write the metric on every row.
@@ -26132,13 +27340,19 @@ no rate cell was cited to corroborate the counts
 
 ### Step 5 — mutation check
 
-Each change was made by hand, one at a time, on a private copy of the package that was put first on the module path, so that the files of the task were never touched: the test file was run against the copy with every case, the failing cases were recorded and the copy was put back. 204 changes in all, each replacing one piece of text of `counts.py`; the copy with nothing changed passed all 166 cases before the first and the file was identical after the last. 203 were caught, and every one of the 166 cases fails under at least one change. The one that is not caught is marked in the table; it is equivalent. The repository's mutation tool was not run: it takes hours, and its operators generate few of the text, pattern and word-list changes that these rules are made of (a run over `counts.py` is recommended, and its result belongs in the commit message, not in the replay). The first complete run, 193 changes against 175 cases, left 12 uncaught, and each was answered. Three did not match the code at all (the list of changes had typed an en dash where the code has its escape), and one changed nothing (an invented change); both kinds were corrected or dropped. One is equivalent. Seven were gaps of the tests: the sender test registered one cell instead of the four that a check registers; two percentage rows could not tell a change because the arm names were not in their quotes; the second form of the control clause was not tried against a second clause after it; a key phrase inside a longer word before it (`repurchase`) was not tried; the check of the row of a metric cell was not shown to be a rule of the key only; and an allocation printed with fewer decimals than it has was not noticed (the unequal split is now 87.5/12.5). Twelve changes were added after that run, when the list of cases that fail under no change was read (14 cases): the nine at the end of the table (the schema, the two words that are not control words, a default control, `equally` read as a half, a path that is never taken) and three in the clause group (the old bag-of-words rule, a negation, any arm named). Six clause rows that failed under no single-token change fail under the old rule, which is the design they were written against. In the right column the tests are named by their first words: `attack` (`test_counts_mapping_attack_table`), `malformed`, `schema`, `shares` (`test_allocation_shares`), `clause` (`test_control_clause`), `words` (`test_control_and_total_words`), `loop` (`test_repair_loop_and_questions`), `example`, `path` (`test_uses_counts_path`), `sender` and `prompt`; a bracket names a row, and a number of rows is given when more than two fail.
+Each change was made by hand, one at a time, on a private copy of the package that was put first on the module path, so that the files of the task were never touched: the test file was run against the copy with every case, the failing cases were recorded and the copy was put back. 267 changes in all, each replacing one piece of text of `counts.py`; the copy with nothing changed passed all 232 cases before the first and the file was identical after the last. 266 were caught; the 1 that was not is marked in the table and is equivalent. Every one of the 232 cases fails under at least one change.
+
+The list is the one of the first version of the tests, kept and changed. That version ran 193 changes against 175 cases and left 12 uncaught at its first complete run: seven were gaps of the tests, closed with rows (the sender test registered one cell instead of the four that a check registers; two percentage rows could not tell a change because the arm names were not in their quotes; the second form of the control clause was not tried against a second clause after it; a key phrase inside a longer word before it (`repurchase`) was not tried; the check of the row of a metric cell was not shown to be a rule of the key only; and an allocation printed with fewer decimals than it has was not noticed), three changes did not match the code (an en dash typed where the code has its escape), one changed nothing and one was equivalent. The review of the counts path then changed the code in many places, so the list was rebuilt for the code as it now stands: the changes that no longer matched the text were written again, the changes for the new rules were added (the sentence a key is judged by, every line of the table an arm, other tables, names and headings read again, the statements of the documents, the question that ends a run, the note of the model, the digits of a number, the request), and the last group of the table was added for rows that a run of this list asked for. The table is the run of the final tests against the final code.
+
+Beside the hand-made changes, a script generated 981 changes of `counts.py` from its syntax tree (a comparison or a boolean operator turned, a constant moved by one, a statement or a returned value dropped, an element dropped from a list, a string prefixed with two letters) and ran each against the cases, stopping at the first failure: 897 were caught and 84 were not. After the rows that this run asked for were added and the guards that nothing reached were deleted, the 84 were run again against the final file and the final cases (the 897 were not: the cases only grew): 78 are not caught. They are of five kinds. The type aliases of the answer and of the kind of an entry, and the flags of the dataclasses (frozen, keyword-only), which no behaviour reads. The place names and the tails of the messages of problem lines (`cells`, `name`, `key`, `metric`, `allocation`, `write the metric exactly as the table does`) at the places where no row compares them. Constants and spellings that the cases read from the module or that change nothing seen (the length that a question repeats of the model's note, the two constants that number the columns of a cell, of which the second misreads only a table that holds counts of one arm in both A and AA, and then refuses it; the two letters added to a strip set; which of two key cells that are equal after normalising is printed). Changes that are equivalent (`<` for `<=` between two places that cannot be equal, the rounding unit of a rate, of which `quantize` reads only the exponent, the cell of a column read from the arm's row where both are the same cell). And a claim that is half filled (a cite and no quote, one arm's key cell and not the other's), which is read as no claim and ends a step later as a question or a problem, never as a readout. The script is the generator of a minimalism review of this plan, not the repository's mutation tool, which was not run: it takes hours, and its operators generate few of the text, pattern and word-list changes that these rules are made of (a run over `counts.py` is recommended, and its result belongs in the commit message, not in the replay).
+
+In the right column the tests are named by their first words: `attack` (`test_counts_mapping_attack_table`), `malformed`, `schema`, `shares` (`test_allocation_shares`), `sentences` (`test_a_paragraph_is_cut_into_sentences`), `clause` (`test_control_clause`), `words` (`test_the_words_that_change_what_a_table_says`), `loop` (`test_repair_loop_and_questions`), `ask` (`test_an_unresolved_question_asks_for_what_would_fix_it`), `example`, `path` (`test_uses_counts_path`), `sender` and `prompt`; a bracket names a row, and a number of rows is given when more than two fail.
 
 | Change | Caught by |
 | --- | --- |
-| **Word lists and constants.** CONTROL_WORDS without control | `attack` (33 rows); `clause` (15 rows); `words` (2 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
+| **Word lists and constants.** CONTROL_WORDS without control | `attack` (47 rows); `clause` (15 rows); `words` (4 rows); `loop` [a-wrong-answer-is-repaired-once]; `ask` (4 rows); `example` |
 | CONTROL_WORDS without baseline | `clause` (1 row); `words` (1 row) |
-| CONTROL_WORDS without holdout | `clause` (1 row); `words` (1 row) |
+| CONTROL_WORDS without holdout | `attack` [the-brief-says-which-arm-is-the-control-and-the-model-quotes-nothing]; `clause` (1 row); `words` (1 row) |
 | CONTROL_WORDS without original | `attack` [a-long-table-read-with-a-key-a-rate-and-the-cell-that-says-units], [a-cell-that-says-units-on-another-metrics-row]; `words` (1 row) |
 | TOTAL_WORDS without total | `attack` [a-total-row-read-as-an-arm]; `words` (1 row) |
 | TOTAL_WORDS without all | `words` (1 row) |
@@ -26148,19 +27362,19 @@ Each change was made by hand, one at a time, on a private copy of the package th
 | TOTAL_WORDS without aggregate | `words` (1 row) |
 | MAX_COUNT: a count equal to it is refused | `attack` [the-largest-whole-number-a-float-holds-is-a-count] |
 | MIN_KEY_LETTERS 2 | `attack` [a-key-of-two-letters], [a-key-that-is-a-year] |
-| MIN_KEY_LETTERS 4 | `attack` (3 rows) |
-| MAX_KEY_VALUES_SHOWN 2 | `attack` [a-key-with-its-totals-line-and-the-other-values-left-out], [a-key-with-three-other-values-names-them-all] |
-| MAX_KEY_VALUES_SHOWN 4 | `attack` [a-key-with-its-totals-line-and-the-other-values-left-out] |
+| MIN_KEY_LETTERS 4 | `attack` (4 rows) |
+| MAX_KEY_VALUES_SHOWN 2 | `attack` (3 rows) |
+| MAX_KEY_VALUES_SHOWN 4 | `attack` [a-key-with-its-totals-line-and-the-other-values-left-out], [the-key-sentence-is-judged-alone-in-a-paragraph-that-names-another-metric] |
 | More than the cap: 'and 0 more' is printed | `attack` [a-key-with-three-other-values-names-them-all] |
-| A header with a line break hides the cell (pattern runs to the end) | `attack` [arms-as-rows-with-a-wrapped-header]; `sender` |
+| A header with a line break hides the cell (pattern runs to the end) | `sender` |
 | A cell inside a cell is prose | `attack` [the-key-sentence-is-a-nested-table-cell]; `sender` |
-| An image entry can be a cell (kind) | `attack` [the-key-sentence-is-read-from-an-image] |
+| An image entry can be a cell (kind) | `attack` [the-key-sentence-is-read-from-an-image], [a-figure-read-from-an-image-is-no-statement-of-the-control] |
 | An image entry can be a plain cell | `path` [an-image-entry-with-a-place-like-a-cell] |
-| A Word cell is read by a prefix | `attack` [a-count-inside-a-cell] |
+| A Word cell is read by a prefix | `attack` [a-third-arm-whose-units-are-in-a-table-inside-the-cell] |
 | Column letters are added, not read as a number | `attack` [a-table-that-goes-on-past-column-z] |
-| A count is read by its prefix | `attack` (3 rows) |
-| No thousands commas | `attack` (5 rows) |
-| A count need not be a plain cell | `attack` [a-paragraph-that-is-a-number], [a-count-inside-a-cell] |
+| A count is read by its prefix | `attack` (5 rows) |
+| No thousands commas | `attack` (6 rows) |
+| A count need not be a plain cell | `attack` [a-paragraph-that-is-a-number] |
 | **The claimed numbers.** The claimed number is not compared | `attack` [a-typo-in-a-claimed-value]; `loop` [a-wrong-answer-is-repaired-once], [a-wrong-answer-twice-becomes-a-question] |
 | The claimed number keeps its commas | `attack` (6 rows) |
 | **The path and the sender's figures.** Uses_counts_path: a dataset does not matter | `path` [a-dataset-and-a-small-table] |
@@ -26185,13 +27399,12 @@ Each change was made by hand, one at a time, on a private copy of the package th
 | Prompt: another task | `example`; `prompt` |
 | Prompt: the two clause forms not told | `prompt` |
 | **Reading words.** Norm: no NFKC | `clause` (1 row) |
-| Norm: no casefold | `attack` (11 rows); `clause` (15 rows); `words` (10 rows) |
-| Norm: underscores stay | `clause` (1 row) |
+| Norm: no casefold | `attack` (17 rows); `clause` (15 rows); `words` (11 rows); `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids] |
+| Norm: underscores stay | `clause` (1 row); `words` (1 row) |
 | Norm: hyphens stay | `attack` [a-third-arm-on-a-row-with-a-dash-for-a-metric]; `clause` (1 row) |
 | Norm: white space not collapsed | `clause` (1 row) |
 | Whole words: nothing needed before | `words` (1 row) |
-| Whole words: nothing needed after | `shares` (1 row); `words` (1 row) |
-| Whole words: an empty word is found | `attack` [an-arm-with-no-name] |
+| Whole words: nothing needed after | `attack` [a-name-that-is-only-a-piece-of-what-the-table-writes]; `words` (2 rows) |
 | **The allocation grammar.** Split: parts need not sum to 100 | `shares` (4 rows) |
 | Split: the first number pair is the split | `shares` (4 rows) |
 | Split: no colon | `shares` (1 row) |
@@ -26201,153 +27414,219 @@ Each change was made by hand, one at a time, on a private copy of the package th
 | Percentages: need not sum to 100 | `shares` (1 row) |
 | Half: read inside a longer number (after) | `shares` (1 row) |
 | Half: read inside a longer number (before) | `shares` (1 row) |
-| Equal parts need names | `shares` (8 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
-| Unequal parts need no names | `shares` (1 row) |
+| Equal parts need names | `attack` (4 rows); `shares` (8 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
+| Unequal parts need no names | `shares` (5 rows) |
 | Unequal parts: first name takes the first part, reversed | `attack` [an-unequal-split-is-read-in-the-order-of-the-names]; `shares` (6 rows) |
 | Unequal parts: never reversed | `attack` [an-unequal-split-is-read-in-the-order-of-the-names]; `shares` (2 rows) |
 | **The control clause grammar.** Role words without group | `clause` (2 rows) |
 | Role words without arm | `clause` (1 row) |
-| Role words without variant | `attack` (3 rows); `clause` (7 rows) |
+| Role words without variant | `attack` (7 rows); `shares` (2 rows); `clause` (7 rows); `ask` [the-arm-chosen-as-the-control] |
 | Role words without variation | `clause` (1 row) |
 | Role words without version | `clause` (1 row) |
 | Role words without cell | `clause` (1 row) |
 | Clause: a name of two characters needs no role | `clause` (1 row) |
-| Clause: a name of three characters needs a role | `clause` (1 row) |
-| Clause: no final dot ignored | `clause` (1 row) |
+| Clause: a name of three characters needs a role | `shares` (1 row); `clause` (1 row) |
+| Clause: no final dot ignored | `attack` (3 rows); `clause` (1 row) |
 | Clause: no final semicolon ignored | `clause` (1 row) |
 | Clause: no final comma ignored | `clause` (1 row) |
 | Clause: no 'was' | `clause` (1 row) |
 | Clause: no '=' | `clause` (1 row) |
 | Clause: no ':' | `clause` (2 rows) |
 | Clause: no 'our' | `clause` (1 row) |
-| Clause: no 'the' before the control word | `attack` (5 rows); `clause` (12 rows) |
+| Clause: no 'the' before the control word | `attack` (10 rows); `clause` (12 rows); `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids] |
 | Clause: no role after the control word (first form) | `clause` (1 row) |
 | Clause: no role after the control word (second form) | `clause` (1 row) |
-| Clause: no 'the' at the start (first form) | `attack` [the-table-and-the-brief-do-not-agree-about-the-control]; `clause` (2 rows) |
+| Clause: no 'the' at the start (first form) | `attack` [the-table-and-the-brief-do-not-agree-about-the-control]; `clause` (2 rows); `ask` [a-name-that-looks-like-entry-ids] |
 | Clause: no 'the' at the start (second form) | `clause` (1 row) |
 | Clause: the first form is read by its prefix | `clause` (1 row) |
 | Clause: the second form is read by its prefix | `clause` (1 row) |
-| Clause: the old rule (a name, a control word, nothing else needed) | `clause` (10 rows) |
+| Clause: the old rule (a name, a control word, nothing else needed) | `attack` [two-statements-of-the-split-differ], [two-statements-of-the-split-in-one-paragraph]; `clause` (10 rows) |
 | Clause: a negation is read | `clause` (1 row) |
-| Clause: any arm is named | `attack` (5 rows); `clause` (2 rows) |
-| Clause: the role of a short name is optional | `clause` (3 rows) |
+| Clause: any arm is named | `attack` (10 rows); `shares` (6 rows); `clause` (2 rows); `loop` [a-wrong-answer-is-repaired-once]; `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids]; `example` |
+| Clause: the role of a short name is optional | `shares` (3 rows); `clause` (3 rows) |
 | **The status.** Status: a note of white space is a note | `loop` [a-missing-status-with-no-note-is-a-problem] |
 | Status: the note is not trimmed | `loop` [a-missing-status-is-a-question-at-once] |
-| Status: a missing note is not a problem | `loop` [a-missing-status-with-no-note-is-a-problem] |
-| **Rule 2, the four cells.** Cells: an id not in the ledger | `attack` [a-cite-that-is-not-in-the-ledger] |
+| Status: a missing note is not a problem | `loop` [a-missing-status-with-no-note-is-a-problem]; `ask` [a-note-the-model-left-empty] |
+| **The four cells.** Cells: an id not in the ledger | `attack` [a-cite-that-is-not-in-the-ledger] |
 | Cells: an image cell is a problem, not a question | `attack` [a-cell-read-from-an-image] |
-| Cells: a cell that is not a count | `attack` (7 rows) |
+| Cells: a cell that is not a count | `attack` (5 rows) |
 | Cells: units of zero | `attack` [zero-units] |
 | Cells: units of one refused | `attack` [one-unit-and-all-units] |
 | Cells: successes may exceed units | `attack` [units-and-successes-swapped], [units-from-an-id-column] |
 | Cells: successes equal to units refused | `attack` [one-column-for-the-units-and-the-successes], [one-unit-and-all-units] |
 | Cells: no largest count | `attack` [a-count-above-the-largest-whole-number-a-float-holds] |
 | Cells: an image cell is not a question | `attack` [a-cell-read-from-an-image] |
-| **Rule 3, the layout.** Layout: two tables | `attack` [two-tables] |
+| **The layout.** Layout: two tables | `attack` [two-tables] |
 | Layout: units of the arms in two columns | `attack` [mixed-units-from-two-columns] |
 | Layout: successes of the arms in two columns | `attack` [successes-from-two-columns] |
 | Layout: units and successes in one column | `attack` [one-column-for-the-units-and-the-successes] |
 | Layout: units and successes of an arm on two rows | `attack` [successes-from-the-other-arms-row] |
 | Layout: successes of the treatment on another row than its units | `attack` [the-treatments-successes-from-the-controls-row] |
 | Layout: both arms on one row | `attack` [one-row-for-both-arms] |
-| Layout: arms as columns are not read | `attack` [arms-as-columns], [a-key-with-arms-as-columns] |
-| Layout: only arms as rows | `attack` [arms-as-columns], [a-key-with-arms-as-columns] |
-| Layout: arms as columns are read as rows | `attack` [arms-as-columns] |
-| **Rule 4, the names.** Names: two arms with one name | `attack` [two-arms-with-one-name] |
+| Layout: arms as columns are not read | `attack` (5 rows) |
+| Layout: only arms as rows | `attack` (5 rows) |
+| Layout: arms as columns are read as rows | `attack` (4 rows) |
+| **The names.** Names: two arms with one name | `attack` [two-arms-with-one-name] |
 | Names: a totals line is an arm | `attack` [a-total-row-read-as-an-arm]; `words` (6 rows) |
-| Names: only the labels say the name | `attack` (24 rows) |
-| Names: only the line says the name | `attack` [arms-as-columns], [a-key-with-arms-as-columns] |
-| Names: both the labels and the line | `attack` (26 rows) |
-| Names: one label is enough | **not caught** (equivalent: the units and the successes of an arm have the same lead and header once the layout has passed) |
-| Names: the name is not compared with the text | `attack` [an-arm-with-no-name] |
-| **Rule 5, the metric key.** Key: key cells alone do not start it | `attack` [key-cells-and-no-key-sentence] |
+| Names: only the labels say the name | `attack` (32 rows); `ask` (3 rows) |
+| Names: only the line says the name | `attack` (5 rows) |
+| Names: both the labels and the line | `attack` (37 rows); `ask` (3 rows) |
+| Names: one label is enough | `attack` [a-name-that-only-one-header-writes] |
+| Names: the name is not compared with the text | `attack` [a-name-that-is-only-a-piece-of-what-the-table-writes] |
+| **The metric key.** Key: key cells alone do not start it | `attack` [key-cells-and-no-key-sentence] |
 | Key: a sentence alone does not start it | `attack` [a-key-sentence-and-no-key-cells] |
-| Key: the cell of another row is a key cell | `attack` (3 rows) |
+| Key: the cell of another row is a key cell | `attack` (3 rows); `ask` [a-key-cell-of-another-row] |
 | Key: one arm lacking is the same as both | `attack` [a-key-with-arms-as-columns], [a-key-sentence-and-no-key-cells] |
-| Key: a lacking arm is always a question | `attack` [a-key-cell-on-another-row-than-the-arms-counts] |
+| Key: a lacking arm is always a question | `attack` [a-key-cell-on-another-row-than-the-arms-counts]; `ask` [a-key-cell-of-another-row] |
 | Key: a lacking arm is never a question | `attack` [a-metric-cell-merged-over-both-arm-rows] |
 | Key: a key of digits | `attack` [a-key-that-is-a-year] |
 | Key: no letters needed | `attack` [a-key-of-two-letters], [a-key-that-is-a-year] |
 | Key: two columns | `attack` [the-two-key-cells-are-in-two-columns] |
-| Key: two keys | `attack` [the-arms-are-read-under-different-keys] |
+| Key: two keys | `attack` [the-arms-are-read-under-different-keys]; `ask` [two-key-cells] |
 | Key: other values include the header rows | `attack` [a-word-header-is-not-a-value-of-the-key-column] |
-| Key: other values include the key itself | `attack` (5 rows) |
+| Key: other values include the key itself | `attack` (8 rows) |
 | Key: data rows are any rows | `attack` [a-word-header-is-not-a-value-of-the-key-column] |
 | Key: a dash is a value of the column | `attack` [a-third-arm-on-a-row-with-a-dash-for-a-metric] |
 | Key: a row with no key cell is not a row of the key | `attack` [a-third-arm-on-a-row-with-a-dash-for-a-metric] |
 | Key: the sentence may be a cell | `attack` (3 rows) |
-| Key: the sentence need not be verbatim | `attack` [the-key-sentence-is-not-in-the-paragraph], [the-key-sentence-is-a-snippet-of-under-eight-characters] |
+| Key: the sentence need not be verbatim | `attack` [the-key-sentence-is-not-in-the-paragraph], [the-key-sentence-is-a-snippet-of-under-eight-characters]; `ask` [a-key-sentence] |
 | Key: the metric need not be written | `attack` (3 rows) |
-| Key: another metric may be written | `attack` [one-clause-writes-two-metrics-of-the-table] |
-| Key: the shortest value wins | `attack` [the-brief-writes-a-longer-metric-than-the-key] |
+| Key: another metric may be written | `attack` (3 rows) |
+| Key: the shortest value wins | `attack` (3 rows) |
 | Key: a value inside a word is written (before) | `attack` [the-brief-writes-a-longer-word-around-the-metric] |
 | Key: a value inside a word is written (after) | `attack` [the-brief-writes-the-metric-in-the-plural] |
-| Key: rows of any key | `attack` (7 rows) |
+| Key: rows of any key | `attack` (11 rows) |
 | Key: the printed cites | `attack` [a-key-with-its-totals-line-and-the-other-values-left-out] |
-| **Rule 5, more than two numbers.** Arms: a totals line and a third arm | `attack` [a-totals-line-does-not-hide-a-third-arm] |
-| Arms: any third number is a totals line | `attack` [three-arms], [a-third-arm-on-a-row-with-a-dash-for-a-metric] |
+| **More than two numbers.** Arms: a totals line and a third arm | **not caught** (equivalent: when a second count is left on the units line a question is asked whichever of the two was taken for the totals line, and the question does not name the one taken) |
+| Arms: any third number is a totals line | `attack` (3 rows) |
 | Arms: the plain text for a key | `attack` [a-third-arm-on-a-row-with-a-dash-for-a-metric] |
-| **Rule 6, the control.** Control: the clause may be a table cell | `attack` [the-control-clause-is-a-table-cell] |
-| Control: the clause need not be verbatim | `attack` [a-clause-that-is-not-in-the-paragraph] |
+| **The control.** Control: the clause may be a table cell | `attack` [the-control-clause-is-a-table-cell] |
+| Control: the clause need not be verbatim | `attack` [a-clause-that-is-not-in-the-paragraph]; `ask` [a-control-clause] |
 | Control: a quote that is no clause | `attack` [a-sentence-that-is-not-a-clause-of-the-two-forms] |
-| Control: a clause against the table is repaired toward the table | `attack` [the-table-and-the-brief-do-not-agree-about-the-control] |
-| Control: the clause names the control whatever the model chose | `attack` [the-clause-names-the-arm-the-model-took-for-the-treatment] |
+| Control: a clause against the table is repaired toward the table | `attack` [the-table-and-the-brief-do-not-agree-about-the-control], [the-brief-says-which-arm-is-the-control-and-the-model-quotes-nothing] |
+| Control: the clause names the control whatever the model chose | `attack` [the-clause-names-the-arm-the-model-took-for-the-treatment]; `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids] |
 | Control: two arms that say control | `attack` [both-arms-say-they-are-the-control] |
-| Control: the arm the model chose need not be the control | `attack` [roles-swapped-against-the-table], [the-clause-names-the-arm-the-model-took-for-the-treatment] |
+| Control: the arm the model chose need not be the control | `attack` [roles-swapped-against-the-table], [the-clause-names-the-arm-the-model-took-for-the-treatment]; `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids] |
 | Control: the brief says it even when the table does | `attack` [the-table-and-the-brief-agree-about-the-control] |
-| Control: the table says it even when the brief does | `attack` [a-clause-of-the-brief-names-the-control], [the-clause-names-the-arm-the-model-took-for-the-treatment] |
-| Control: no control word in a name | `attack` (32 rows); `words` (5 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
-| **Rule 7, the rate cell.** Rate: every arm's rate is looked at | `attack` (26 rows); `words` (5 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
+| Control: the table says it even when the brief does | `attack` [a-clause-of-the-brief-names-the-control], [the-clause-names-the-arm-the-model-took-for-the-treatment]; `ask` [the-arm-chosen-as-the-control], [a-name-that-looks-like-entry-ids] |
+| Control: no control word in a name | `attack` (42 rows); `words` (7 rows); `loop` [a-wrong-answer-is-repaired-once]; `ask` [what-a-success-is], [a-split-clause]; `example` |
+| **The rate cell.** Rate: every arm's rate is looked at | `attack` (36 rows); `words` (7 rows); `loop` [a-wrong-answer-is-repaired-once]; `ask` [what-a-success-is], [a-split-clause]; `example` |
 | Rate: a rate cell of another arm | `attack` [a-rate-cell-of-the-other-arm] |
-| Rate: a rate that is not a plain number | `attack` [a-rate-cell-that-is-not-a-plain-number] |
-| Rate: a percent is read as a fraction | `attack` [a-rate-cell-that-agrees], [a-rate-cell-at-a-tie-is-rounded-half-up] |
+| Rate: a rate that is not a plain number | `attack` [a-rate-cell-with-more-decimals-than-a-cell-can-hold], [a-rate-cell-that-is-not-a-plain-number] |
+| Rate: a percent is read as a fraction | `attack` [arms-as-columns-with-a-rate-cell], [a-rate-cell-that-agrees] |
 | Rate: a fraction is read as a percent | `attack` [a-long-table-read-with-a-key-a-rate-and-the-cell-that-says-units] |
-| Rate: rounded half to even | `attack` (6 rows) |
-| Rate: rounded down | `attack` (6 rows) |
-| Rate: the cell's own decimals not used | `attack` [a-long-table-read-with-a-key-a-rate-and-the-cell-that-says-units], [a-rate-cell-at-a-tie-is-rounded-half-up] |
+| Rate: rounded half to even | `attack` (7 rows) |
+| Rate: rounded down | `attack` (7 rows) |
+| Rate: the cell's own decimals not used | `attack` [a-long-table-read-with-a-key-a-rate-and-the-cell-that-says-units] |
 | Rate: a disagreement is an agreement | `attack` (4 rows) |
 | Rate: a computed rate is printed | `attack` [a-rate-cell-that-disagrees-because-the-units-are-assigned] |
-| **Rule 8, what a success is.** Metric: unclear is accepted | `attack` [successes-that-are-unclear] |
-| Metric: events are accepted | `attack` [successes-that-may-be-events] |
+| **What a success is.** Metric: unclear is accepted | `attack` [successes-that-are-unclear] |
+| Metric: events are accepted | `attack` [successes-that-may-be-events], [successes-that-may-be-events-when-arms-are-columns] |
 | Metric: an image cite is a problem | `attack` [what-a-success-is-only-in-an-image] |
 | Metric: an unknown cite | `attack` [a-metric-cite-that-is-not-in-the-ledger] |
-| Metric: the quote need not be in the entry | `attack` [a-metric-quote-that-is-not-in-the-paragraph] |
+| Metric: the quote need not be in the entry | `attack` [a-metric-quote-that-is-not-in-the-paragraph]; `ask` [what-a-success-is] |
 | Metric: the label is not searched | `attack` [what-a-success-is-said-by-the-label-of-a-cell] |
-| Metric: the text is not searched | `attack` (22 rows); `words` (5 rows); `loop` [a-wrong-answer-is-repaired-once]; `example` |
+| Metric: the text is not searched | `attack` (31 rows); `words` (7 rows); `loop` [a-wrong-answer-is-repaired-once]; `ask` [a-split-clause]; `example` |
 | Metric: a cell of another row | `attack` [a-cell-that-says-units-on-another-metrics-row] |
 | Metric: a cell of an arm's row refused | `attack` [a-long-table-read-with-a-key-a-rate-and-the-cell-that-says-units], [a-cell-that-says-units-on-another-metrics-row] |
-| Metric: the row is checked without a key | `attack` [what-a-success-is-said-by-a-row-of-the-table-that-is-no-arm] |
-| **Rule 9, the allocation.** Allocation: half a claim is none | `attack` [an-allocation-quote-with-no-cite] |
+| Metric: the row is checked without a key | `attack` [what-a-success-is-said-by-the-header-of-a-column] |
+| **The allocation.** Allocation: half a claim is none | `attack` [an-allocation-quote-with-no-cite] |
 | Allocation: from a table cell | `attack` [an-allocation-from-a-table-cell] |
-| Allocation: quote need not be verbatim | `attack` [an-allocation-quote-that-is-not-in-the-paragraph] |
+| Allocation: quote need not be verbatim | `attack` [an-allocation-quote-that-is-not-in-the-paragraph]; `ask` [a-split-clause] |
 | Allocation: no split is read | `attack` [an-allocation-clause-that-states-no-split] |
 | Allocation: names swapped | `attack` [an-unequal-split-is-read-in-the-order-of-the-names] |
 | Allocation: printed with its rounding | `attack` [an-unequal-split-is-read-in-the-order-of-the-names] |
 | **What is registered and printed.** Check: totals printed after the control | `attack` [a-key-with-its-totals-line-and-the-other-values-left-out] |
 | Check: the totals line not printed | `attack` [a-totals-line-left-out-by-arithmetic], [a-key-with-its-totals-line-and-the-other-values-left-out] |
-| Check: the key is not registered | `attack` (5 rows) |
-| Check: the allocation is not registered | `attack` [an-unequal-split-is-read-in-the-order-of-the-names]; `example` |
-| **The repair loop.** Loop: the repairs are not passed on | `loop` [a-wrong-answer-twice-becomes-a-question] |
-| Loop: the attempts are not reported | `loop` (5 rows) |
-| Loop: what is left is not a question | `loop` [a-wrong-answer-twice-becomes-a-question] |
+| Check: the key is not registered | `attack` (9 rows) |
+| Check: the allocation is not registered | `attack` [an-unequal-split-is-read-in-the-order-of-the-names], [a-table-cell-is-no-statement-of-the-split]; `example` |
+| **The repair loop.** Loop: the repairs are not passed on | `loop` [a-wrong-answer-twice-becomes-a-question]; `ask` (9 rows) |
+| Loop: the attempts are not reported | `loop` (7 rows) |
+| Loop: what is left is not a question | `loop` [a-wrong-answer-twice-becomes-a-question]; `ask` (9 rows) |
 | Loop: the problems stay problems | `loop` [a-wrong-answer-twice-becomes-a-question] |
+| **The sentence a key is judged by.** Key: the quote is judged, not its sentence | `attack` (4 rows) |
+| Key: a quote that crosses a sentence end is judged by itself | `attack` [a-key-quote-that-crosses-a-sentence-end-takes-the-whole-paragraph] |
+| Sentences: no cut after a semicolon | `sentences` [a-question-mark-an-exclamation-mark-and-a-semicolon] |
+| Sentences: no cut after ! and ? | `sentences` [a-question-mark-an-exclamation-mark-and-a-semicolon] |
+| Sentences: no cut after a full stop | `attack` (3 rows); `sentences` [a-full-stop] |
+| Sentences: no cut at a line break | `sentences` [a-line-break] |
+| Key: the other metrics of the brief are not named | `attack` (3 rows) |
+| Key: every other value is named | `attack` (8 rows) |
+| Key: only the paragraph of the key is read for other metrics | `attack` (3 rows) |
+| **Every line of the table is an arm.** Arms: the header line is the second | `attack` [a-third-arm-listed-before-the-chosen-arms] |
+| Arms: the header line is none | `attack` (7 rows) |
+| Arms: a line with no count is no question | `attack` (7 rows) |
+| Arms: the chosen lines are not always read | `attack` [a-third-arm-in-a-table-with-no-header-row] |
+| Arms: a column is called by its text | `attack` [a-column-with-no-count-when-the-arms-are-columns] |
+| Arms: a row is called by its first cell | `attack` (3 rows) |
+| Arms: the line is called a row whatever the layout | `attack` [a-column-with-no-count-when-the-arms-are-columns] |
+| Arms: the line lacks a column whatever the layout | `attack` [a-column-with-no-count-when-the-arms-are-columns] |
+| **Other tables.** Other tables: never named | `attack` [a-second-table-with-two-arms-is-said-to-be-left-out] |
+| Other tables: one count is a table | `attack` [a-second-table-with-two-arms-is-said-to-be-left-out] |
+| Other tables: five counts are needed | `attack` [a-second-table-with-two-arms-is-said-to-be-left-out] |
+| Other tables: the chosen table is named too | `attack` (14 rows); `example` |
+| Other tables: any cell counts | `attack` [a-second-table-with-two-arms-is-said-to-be-left-out] |
+| **Headings and names read again.** Labels: not checked | `words` (14 rows) |
+| Labels: a percent sign is no sign | `words` (1 row) |
+| Labels: the whole label is read | `words` (1 row) |
+| Labels: no word of the list | `words` (13 rows) |
+| Names: a dash can be a name | `attack` [an-arm-with-no-name], [a-cell-that-is-no-arm-name-is-named-as-an-arm] |
+| Names: a count can be a name | `attack` [arms-named-by-their-own-counts] |
+| Names: a rate can be a name | `attack` [arms-named-by-their-rates] |
+| Names: the two arms need not share a column | `attack` (3 rows) |
+| Names: a name that is no name passes by the labels | `attack` [an-arm-with-no-name], [a-cell-that-is-no-arm-name-is-named-as-an-arm] |
+| Heading: the lead is used when the arms are rows | `attack` (3 rows); `words` (15 rows) |
+| Heading: the first cell is kept in the header | `attack` (3 rows); `words` (1 row) |
+| Events: the question says column whatever the layout | `attack` [successes-that-may-be-events-when-arms-are-columns] |
+| Events: the label is shown | `attack` (3 rows) |
+| **The statements of the documents.** Control: the statements of the documents are not read | `attack` (3 rows) |
+| Control: a clause that the model did not quote is not used | `attack` [the-brief-says-which-arm-is-the-control-and-the-model-quotes-nothing] |
+| Control: clauses that name both arms are no question | `attack` [two-statements-of-the-control-name-different-arms], [two-statements-of-the-control-name-different-arms-and-the-model-quotes-neither] |
+| Control: the sentences are not cut | `attack` [two-statements-of-the-control-name-different-arms] |
+| Control: a figure read from an image is a statement | `attack` [a-figure-read-from-an-image-is-no-statement-of-the-control] |
+| Allocation: a split left out is no problem | `attack` [a-split-that-the-brief-states-and-the-claim-leaves-out] |
+| Allocation: other statements are not compared | `attack` [two-statements-of-the-split-differ], [two-statements-of-the-split-in-one-paragraph] |
+| Allocation: the sentences are not cut | `attack` [two-statements-of-the-split-in-one-paragraph] |
+| Allocation: a table cell can state a split | `attack` [a-table-cell-is-no-statement-of-the-split] |
+| **The question that ends a run.** Unresolved: the ids stay | `loop` [a-wrong-answer-twice-becomes-a-question]; `ask` [a-key-cell-of-another-row] |
+| Unresolved: an id that is not in the ledger is replaced | `ask` [a-name-that-looks-like-entry-ids] |
+| Unresolved: no full stop | `loop` [a-wrong-answer-twice-becomes-a-question]; `ask` (9 rows) |
+| Unresolved: the same ask for every place | `ask` (9 rows) |
+| Unresolved: the whole place decides the ask | `ask` [a-key-cell-of-another-row] |
+| Unresolved: a quoted text that looks like an id is replaced | `ask` [a-key-cell-of-another-row], [a-name-that-looks-like-entry-ids] |
+| **The note of the model.** Status: the note is not cut | `loop` [a-long-note-is-cut] |
+| Status: the cut is not marked | `loop` [a-long-note-is-cut] |
+| **The digits of a number.** Digits: a count has any number of digits | `attack` [a-count-of-one-digit-more-than-the-largest-has], [a-count-with-more-digits-than-a-count-can-have] |
+| Digits: a split takes any number of digits | `shares` (2 rows) |
+| Digits: a rate takes any number of decimals | `attack` [a-rate-cell-with-more-decimals-than-a-cell-can-hold] |
+| Digits: a number may start inside a longer one | `shares` (1 row) |
+| Digits: a number may end inside a longer one | `shares` (1 row) |
+| **The prompt about quotes.** Prompt: the clause of a document is not asked for | `prompt` |
+| Prompt: the whole sentence is not asked for | `prompt` |
 | **Added after a second look at what the cases catch.** Schema: objects are open | `schema` |
 | Schema: no property is required | `schema` |
-| Schema: the arm has no key cell | `attack` (85 rows); `malformed` (4 rows); `schema`; `words` (12 rows); `loop` (5 rows); `example` |
+| Schema: the arm has no key cell | `attack` (113 rows); `malformed` (4 rows); `schema`; `words` (28 rows); `loop` (7 rows); `ask` (9 rows); `example` |
 | Schema: a status that the parser must refuse | `malformed` [a-word-outside-an-enum], [every-fault-is-listed-and-none-is-cut] |
 | CONTROL_WORDS also holds default | `words` (1 row) |
 | CONTROL_WORDS also holds current | `words` (1 row) |
 | Control: defaulted when nothing says | `attack` [no-sentence-says-which-arm-is-the-control], [both-arms-say-they-are-the-control]; `words` (1 row) |
 | Half: 'equally' is read as a half | `attack` [an-allocation-clause-that-states-no-split]; `shares` (1 row) |
 | Uses_counts_path: never true | `path` [a-small-table-and-no-dataset] |
+| **Added with the rows of the review of the counts path.** Prompt: the blocks have no type | `prompt` |
+| Quote: exactly the minimum is refused | `attack` [a-key-quote-of-exactly-eight-characters] |
+| Line: the cells of another column are the line of an arm | `attack` [arms-as-columns-with-a-rate-cell] |
+| Key: the first data row is not read for other values | `attack` [a-value-of-the-key-column-with-one-row-at-the-top] |
+| Sentences: a point inside a number cuts | `sentences` [a-point-inside-a-number] |
 
-What the first drafts of the tests had and the final tests do not (the draft had 175 collected cases and the final file has 166), each cut because every change was still caught without it, the matrix above being computed on the cut version:
+What the review of the counts path changed in the tests. The attack table went from 85 rows to 113, the allocation test from 22 rows to 29, the words test from 12 to 28; a test of how a paragraph is cut into sentences (4 rows) and a test of what an unresolved question asks for (9 rows) were added; the file had 166 cases and has 232. The rows written for the findings failed before the code was changed for them (50 of the cases of the file of that time), and the rows added after the first run of the list were each written against a change that no case caught, and fail under it: a name that is only a piece of the table's or that one header writes, a quote that crosses the end of a sentence, a table with no header row, a figure read from a picture or a table cell that states the control or the split, two splits in one paragraph, two clashing statements of the control that the model quoted neither of, a quote of exactly 8 characters, a value of the key's column with one row at the top of the table, a rate cell with the arms as columns, a table past column Z whose units stand in AA and whose successes in B, a long number whose head or tail reads as a split, an unresolved question whose place has a dot, a name that looks like entry ids, and the type of each block of the request. Cut: seven attack rows that another row repeats (`arms-as-rows-with-a-wrapped-header`, `a-word-table-with-thousands-commas`, `a-percent-as-a-count`, `a-hedged-cell`, `a-markdown-table-is-one-paragraph`, `a-count-inside-a-cell` and `a-rate-cell-at-a-tie-is-rounded-half-up`) with the five tables that only they used (a header wrapped over two lines, a Word table with thousands commas, a Markdown table, a count inside a cell, a rate that is a tie): the 18 changes that they used to catch are all caught by other rows; a minimalism review of this plan had run 703 operator changes against the file and proposed to cut thirteen rows that only restate another row's kills, and the hand-made list then showed six of the thirteen to be the only catcher of a change, so they stayed (`a-paragraph-that-is-a-number`, `a-table-that-goes-on-past-column-z`, `one-row-for-both-arms`, `mixed-units-from-two-columns`, `successes-from-two-columns` and `a-rate-cell-of-the-other-arm`). The accepted row `what-a-success-is-said-by-a-row-of-the-table-that-is-no-arm` (a note under the table that says what a success is) went with the rule it tested (a note under the table is now a possible third arm, and a question), and the two rows of a key quote that stops before another metric were replaced by the rows of a quote cut inside a sentence. Code removed because a change to it caught nothing: the guard of an empty word in the whole-word search and the guard of an empty name in the search for an arm's place (the check of a name holds both), the two guards of the phrase finder, the filter of the key's rows above the header (the count of arms applies it again), the call of the parent constructor in the stop, and a function that returned the places of a word where only its yes or no was read.
+
+What the first drafts of the tests had and the first final tests did not (the draft had 175 collected cases and that file 166), each cut because every change was still caught without it, the matrix of that time being computed on the cut version:
 - Two rows of the attack table. `an-arm-that-is-not-on-its-line` (a Word table whose arm cell is merged over two rows) caught no change that `an-arm-with-no-name` and the Word rows of the key do not also catch; `two-metrics-and-no-key` is the same question, with the same text and through the same lines of code, as `three-arms` (four numbers on the units line instead of three).
-- Two rows of the allocation test, `allocation 1/3, 1/3, 1/3` and `Dates such as 2026/05/05 are not a split` (the first is three arms, which the sum-to-100 rule refuses like any other pair that does not sum to 100; the second is refused by the same rule; the row with a date before a real split stays). Two rows of the clause test, `a control group` and `Users in a control group see the old page` (the old bag-of-words rule, which is the design they were written against, is still caught by `A control group sees the old page` and by nine more rows). Two rows of the path test, a per-player dataset alone (a dataset has no cell, so the row gives False whatever the code says about datasets; the row with a small table beside it is the one that matters) and a Word table (the Word cell is read by the attack table). `Default page` and `Current page` are one row.
+- Two rows of the allocation test, `allocation 1/3, 1/3, 1/3` and `Dates such as 2026/05/05 are not a split` (the first is three arms, which the sum-to-100 rule refuses like any other pair that does not sum to 100; the second is refused by the same rule; the row with a date before a real split stays). Two rows of the clause test, `a control group` and `Users in a control group see the old page` (the old bag-of-words rule, which is the design they were written against, is still caught by `A control group sees the old page` and by other rows). Two rows of the path test, a per-player dataset alone (a dataset has no cell, so the row gives False whatever the code says about datasets; the row with a small table beside it is the one that matters) and a Word table (the Word cell is read by the attack table). `Default page` and `Current page` are one row.
 - One row of the key, a key of one letter (cohort A): a key of two letters is refused by every change that refuses one, and a change that lowers the threshold to two is caught only by the two-letter row, which replaced it.
-- Code, not tests: the conditions of a count cell that the digits already say (exact, no unit, a value), a guard against an empty name in the clause test, `.strip()` of a claimed number, the lookarounds of the split and percentage patterns, the three tests of a rate cell's typing, and the second copy of the layout conditions. Each was a line whose change left every case passing, or a line that no case could reach.
+- Code, not tests: the conditions of a count cell that the digits already say (exact, no unit, a value), a guard against an empty name in the clause test, `.strip()` of a claimed number, the lookarounds of the split and percentage patterns (they came back with the limit of 16 digits, with two rows), the three tests of a rate cell's typing, and the second copy of the layout conditions. Each was a line whose change left every case passing, or a line that no case could reach.
 
-Rows that no single change needs alone were kept on purpose when the task names them: the clauses that are no clause (the old rule fails them, and it is a different design, not a change of one token of the new one), and `no-sentence-says-which-arm-is-the-control` next to `Default page` and `both-arms-say-they-are-the-control` (three rows fail under a default control; the rule that the control is never defaulted is the one that every later difference rests on).
+Rows that no single change needs alone were kept on purpose when the task names them: the clauses that are no clause (only the old rule, a different design and not a change of one token of the new one, tells them from it), and `no-sentence-says-which-arm-is-the-control` next to `Default page` and `both-arms-say-they-are-the-control` (three rows fail under a default control; the rule that the control is never defaulted is the one that every later difference rests on).
 
 ### Step 6 — commit
 
@@ -26358,15 +27637,15 @@ git commit -m "feat(analyst-iv): map a per-arm summary to counts by cells and qu
 ```
 
 **Limits.**
-- Not done here, on purpose. No Referee import and no statistics: `check_counts` ends with a name and two whole numbers for each arm, and `referee_bridge.run_counts` (T21) makes the calls. No default and no guess: the control comes from the table's own arm names or from one clause of a document, the allocation from a clause of a document, and the key sentence from a paragraph of the brief (the three are prose by rule: no table cell, no cell inside a cell and no picture is their source), what a success is may be said by the text or the label of a cell, and a rate, a mean, a standard deviation or a table with no counts ends as a question. No arm selector: three arms stay a question, and a key picks the rows of one value of its column and never one of three arms. No wide layout with the metrics as columns: such a table has no key, the older rules read it, and which two of its count columns are the units and the successes is judged from the printed labels and the brief. No direction claim, no JSON reader, no flag and no file written.
-- Known false stops, which end in a question or a problem and never in a wrong readout. An arm name that holds a totals word (`Show all filters`) is read as a totals line; a count written `24310.0` is not a count cell (a rate printed as `4.0` would pass as a count if it were); an arm cell that holds a figure is printed as written. With a key: the brief writes the metric as a plural or in other words than the table does, or with another dash (an en dash or a non-breaking hyphen where the table has `-`; the quote is found and the phrase is not), a key whose longest word has fewer than three letters or none, a metric merged over rows or blank on an arm's row, the metric and the arm in one cell, a grand-total row with a blank key whose units are not the sum of the two arms, and a quote that also writes another value of the column (`total`, `all`, or the article `a` when a one-letter value exists).
-- Known gaps, which the README states (T24) and no code closes. Which column holds the units when the table prints no rate to check them against (assigned, analysed or sessions); which two of several count columns of an arm are the units and the successes (visitors, purchases, signups: the printed labels and the metric quote are the only check); the metric pairing under merged Word headers; that the model's `units` for the successes is true (a person judges the printed quote); that a number in a sentence belongs to the right arm; direction words; that a readout of one metric is one comparison among the table's metrics (no adjustment); and, with a key, that the brief's metric is the key: a longer metric name in the brief that contains the key passes when it is no value of the table, and so does a plural or a misspelling of a longer value of the table (`purchase values` or `purchase valeu` for the key `purchase` when the table has `purchase value`), a negation (`not purchase`), and a column that is no metric (a segment, or a name such as `Day 2`) passes when the brief writes it, so that a column of any kind can reduce three arms to two. A vendor's type columns (whether successes are units, events or sums, and whether units are visitors or sessions) are read only through the printed sentence and labels. The split pattern reads a chained `50/50/100` as 50/50. The order of the rules is not pinned: no row has a fault of each of two rules, so which one is listed first is untested.
-- Unverified, and not verifiable here. That a real model writes these answers from a real brief: the replay is what a perfect model would write, hand-written, and the prompt meets a model first in T25 (key_cite and key_evidence included). That the API accepts `COUNTS_SCHEMA`: it passes the shared checker of the subset, and a live 400 would still be possible. That the questions read well to an analyst: nobody has read them. Any real vendor file: none was read here, and the long-table rows are made-up names in the shape of a documented export. The planning run of 60,000 random multi-metric tables (112 false accepts, all of one cause, the longer metric name above) and its mutation matrices were done on a scratch prototype and were not repeated on this code; the table above is a new set of changes on the real code. The expected outcomes of the rows were written by the writer of the rules, from CONTRACT.md's list and from the first runs of Step 5. `mypy --strict` was run once on `counts.py` outside the replay and found nothing; CI runs ruff and pytest only. Referee's counts-level functions were not run here (T21 runs them).
-- What later tasks rely on. `check_counts` and `run_counts_mapping` give a `CountsCheck` whose `control`, `treatment` and `allocation` are set only when no problem and no question is open; `registered` has the contract's order and paths (`counts.control.units`, `counts.control.successes`, `counts.treatment.units`, `counts.treatment.successes`, `counts.key` only with a key, `counts.control`, `counts.metric`, `counts.allocation` only when stated; all of kind `document`, the four cells with an empty quote); `assumptions` come in the order totals line, other values of the key's column, control, rate cells. The questions and their places: `missing`, `ambiguous` and `unresolved` at `counts`; `image_only` at `counts` (a cell read from an image) and at `counts.metric` (what a success is, in a picture); `ambiguous` at `counts.arms`, `counts.key`, `counts.control` and `counts.metric`. `sender_figure_ids(ledger, check)` is what T21 passes to `Ledger.withhold` when the sample ratio check flagged. The ids of the example files are E1 to E5 (the brief) and E6 to E11 (the table); `tests/test_counts.py` has helpers that later tasks may import rather than rewrite (`ledger_of`, `at`, `arm`, `answer`, `example_ledger`, `example_answer`, the table constants). The commit message of the real commit should carry what the contract asks for: that the metric key is 126 formatted lines and 25 test rows, against the owner's estimate of about 40 and 5.
+- Not done here, on purpose. No Referee import and no statistics: `check_counts` ends with a name and two whole numbers for each arm, and `referee_bridge.run_counts` (T21) makes the calls. No default and no guess: the control comes from the table's own arm names or from one clause of a document, the allocation from a clause of a document, and the key sentence from a paragraph of the brief (the three are prose by rule: no table cell, no cell inside a cell and no picture is their source), what a success is may be said by the text or the label of a cell, and a rate, a mean, a standard deviation (by its decimals, its percent sign or the word of its heading) or a table with no counts ends as a question, while a whole-number mean under a heading that says nothing of the kind (`score`) passes as a count and is judged by a person from the label the report prints. No arm selector: three arms stay a question, and a key picks the rows of one value of its column and never one of three arms. No wide layout with the metrics as columns: such a table has no key, the older rules read it, and which two of its count columns are the units and the successes is judged from the printed labels and the brief. No direction claim, no JSON reader, no flag and no file written.
+- Known false stops, which end in a question or a problem and never in a wrong readout. An arm name that holds a totals word (`Show all filters`) is read as a totals line, an arm named by digits only or by a dash has no name, and two arms whose names are written in two different columns are named by neither; a note under the table, a title row above the header row of a Word table, the notes column of a table with the arms as columns and a totals row with a blank units cell are each read as a possible third arm; a heading that holds a rate word (a column of counts headed `Share of visitors`) is refused; two statements in the brief that the code reads as clauses (`50% mobile, 50% desktop` is a split that sums to 100) can contradict the test's own and ask which one was used; an arm of one or two characters is named in a clause or a split only with its role word (`variant A`); a count written `24310.0` is not a count cell (a rate printed as `4.0` would pass as a count if it were); an arm cell that holds a figure is printed as written. With a key: the brief writes the metric as a plural or in other words than the table does, or with another dash (an en dash or a non-breaking hyphen where the table has `-`; the quote is found and the phrase is not), a key whose longest word has fewer than three letters or none, a metric merged over rows or blank on an arm's row, the metric and the arm in one cell, a grand-total row with a blank key whose units are not the sum of the two arms, and a quote that also writes another value of the column (`total`, `all`, or the article `a` when a one-letter value exists).
+- Known gaps, which the README states (T24) and no code closes. Which column holds the units when the table prints no rate to check them against (assigned, analysed or sessions); which two of several count columns of an arm are the units and the successes (visitors, purchases, signups: the printed labels and the metric quote are the only check); which of two tables of a Word file is the test (the report names the other as left out; code does not ask); a hard-wrapped paragraph is cut at each of its line breaks, so a metric written across two lines is read as two; the metric pairing under merged Word headers; that the model's `units` for the successes is true (a person judges the printed quote); that a number in a sentence belongs to the right arm; direction words; that a readout of one metric is one comparison among the table's metrics (no adjustment); and, with a key, that the brief's metric is the key (the report now names the other values of the column that the brief writes, so that a person sees that the brief names more than one): a longer metric name in the brief that contains the key passes when it is no value of the table, and so does a plural or a misspelling of a longer value of the table (`purchase values` or `purchase valeu` for the key `purchase` when the table has `purchase value`), a negation (`not purchase`), and a column that is no metric (a segment, or a name such as `Day 2`) passes when the brief writes it, so that a column of any kind can reduce three arms to two. A vendor's type columns (whether successes are units, events or sums, and whether units are visitors or sessions) are read only through the printed sentence and labels. The split pattern reads a chained `50/50/100` as 50/50. The order of the rules is not pinned: no row has a fault of each of two rules, so which one is listed first is untested.
+- Unverified, and not verifiable here. That a real model writes these answers from a real brief: the replay is what a perfect model would write, hand-written, and the prompt meets a model first in T25 (key_cite and key_evidence included). That the API accepts `COUNTS_SCHEMA`: it passes the shared checker of the subset, and a live 400 would still be possible. That the questions read well to an analyst: nobody has read them. Any real vendor file: none was read here, and the long-table rows are made-up names in the shape of a documented export. The planning run of 60,000 random multi-metric tables (112 false accepts, all of one cause, the longer metric name above; its generator wrote each quote as a whole sentence, so a quote cut inside a sentence, which the review of the counts path then found, was never tried) and its mutation matrices were done on a scratch prototype and were not repeated on this code; the table above is a new set of changes on the real code. The expected outcomes of the rows were written by the writer of the rules, from CONTRACT.md's list and from the first runs of Step 5. `mypy --strict` was run once on `counts.py` outside the replay and found nothing; CI runs ruff and pytest only. Referee's counts-level functions were not run here (T21 runs them).
+- What later tasks rely on. `check_counts` and `run_counts_mapping` give a `CountsCheck` whose `control`, `treatment` and `allocation` are set only when no problem and no question is open; `registered` has the contract's order and paths (`counts.control.units`, `counts.control.successes`, `counts.treatment.units`, `counts.treatment.successes`, `counts.key` only with a key, `counts.control`, `counts.metric`, `counts.allocation` only when stated; all of kind `document`, the four cells with an empty quote); `assumptions` come in the order totals line, other tables, other values of the key's column, other values that the brief also names, control, rate cells. The questions and their places: `missing`, `ambiguous` and `unresolved` at `counts`; `image_only` at `counts` (a cell read from an image) and at `counts.metric` (what a success is, in a picture); `ambiguous` at `counts.arms` (more than two numbers on the units line, or a line with no count where the units are), `counts.key`, `counts.control` (which arm, a table and a clause that disagree, two statements that disagree), `counts.allocation` (two statements of different splits) and `counts.metric`. `sender_figure_ids(ledger, check)` is what T21 passes to `Ledger.withhold` when the sample ratio check flagged. The ids of the example files are E1 to E5 (the brief) and E6 to E11 (the table); `tests/test_counts.py` has helpers that later tasks may import rather than rewrite (`ledger_of`, `at`, `arm`, `answer`, `example_ledger`, `example_answer`, the table constants). The commit message of the real commit should carry what the contract asks for: that the metric key is 151 formatted lines and 32 test rows, against the owner's estimate of about 40 and 5.
 
 ## Task T21 — Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end
 
-**Why.** A per-arm summary (the units and the successes of two arms) holds no per-player data, so Referee's two reviews cannot read it, and the owner chose a readout without a verdict for it (A1, S2). T20 decides which cells are the four counts; this task is the function that carries them the rest of the way, in one place and in the order the rules need: Referee's own counts-level functions on the four numbers, the gates of a readout without a verdict (no causal wording, no ship: D1), the draft and the verifier (V1 to V7 and V9), and, when the sample ratio check flags, the withholding of what the sender printed, before the draft is asked for (B3). A gap in the mapping stops the run with a question, and nothing after it runs (Pipeline steps 1 to 7, counts branch; Error handling bullets 1, 2, 4 and 5 as a user sees them; Testing bullets 3 and 4; D9: every number is a cell or Referee's own function). It is the first time the counts path runs end to end, offline.
+**Why.** A per-arm summary (the units and the successes of two arms) holds no per-player data, so Referee's two reviews cannot read it, and the owner chose a readout without a verdict for it (A1, S2). T20 decides which cells are the four counts; this task is the function that carries them the rest of the way, in one place and in the order the rules need: Referee's own counts-level functions on the four numbers, the gates of a readout without a verdict (no causal wording, no ship: D1), the draft and the verifier (V1 to V7 and V9), and, when the sample ratio check flags, the withholding of what the sender printed, before the draft is asked for (B3). A gap in the mapping stops the run with a question, and nothing after it runs; what the mapping could not prove about the four numbers (which count column is the denominator, whether a success is a unit) is not claimed, and the report says so by the quote of what a success is and the caveat `units_basis` (Pipeline steps 1 to 7, counts branch; Error handling bullets 1, 2, 4 and 5 as a user sees them; Testing bullets 3 and 4; D9: every number is a cell or Referee's own function). It is the first time the counts path runs end to end, offline.
 
 **Files.**
 - Create: `analyst-iv/src/analyst_iv/readout_counts.py`, `analyst-iv/examples/replays/offer-summary.draft.json`, `analyst-iv/tests/test_readout_counts.py`
@@ -26376,13 +27655,14 @@ git commit -m "feat(analyst-iv): map a per-arm summary to counts by cells and qu
 
 ### Step 1 — write the failing tests
 
-Five tests and seven collected cases, about a second, none of which needs a key or a network. Every run goes through the real door (`read_inputs`) on real files, the committed ones for the example and bytes built in the test for the others (a Word brief with a picture, a CSV table, a PNG), so the ids are the ones the door numbers and the replays cite. The model is the committed replay, or a replay served by a stand-in that is no `ReplayProposer` (so that the run counts as a live one, and that keeps every request it is sent). The statistics are Referee's own, and the oracle of the flagged run is Referee's own result for the same four numbers, looked for by value, in the forms in which a model or a reader would write each number again, in `readout.md` and in every string and number of `readout.json` read back with `json.loads`. The expected outcomes were written with the rules, by one hand: the rows show that the seams are wired, not that a model's sentences are right. Case (b) of the task is extended on purpose: besides the table with the sender's own rate, improvement and p value columns, the run has a Word brief with a picture and a dashboard figure, the other two kinds of input whose figures are the sender's and whose notes and reads must reach the audit trail; and it has two rows, one in which the improvement cell says what a success is (a choice the checker allows, and the case that empties a registered quote) and one in which the sentence of the brief does (the case that must not).
+Six tests and ten collected cases, about two seconds, none of which needs a key or a network. Every run goes through the real door (`read_inputs`) on real files, the committed ones for the example and bytes built in the test for the others (a Word brief with a picture, a CSV table, a PNG), so the ids are the ones the door numbers and the replays cite. The model is the committed replay, or a replay served by a stand-in that is no `ReplayProposer` (so that the run counts as a live one, and that keeps every request it is sent). The statistics are Referee's own, and the oracle of the flagged run is Referee's own result for the same four numbers, looked for by value, in the forms in which a model or a reader would write each number again, in `readout.md` and in every string and number of `readout.json` read back with `json.loads`. The expected outcomes were written with the rules, by one hand: the rows show that the seams are wired, not that a model's sentences are right. Case (b) of the task is extended on purpose: besides the table with the sender's own rate, improvement and p value columns, the run has a Word brief with a picture and a dashboard figure, the other two kinds of input whose figures are the sender's and whose notes and reads must reach the audit trail; and it has two rows, one in which the improvement cell says what a success is (a choice the checker allows, and the case that empties a registered quote) and one in which the sentence of the brief does (the case that must not).
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
 | `test_the_example_summary_becomes_a_readout_that_says_there_is_no_verdict` (case a) | The committed brief, table and two replays through `run_counts_readout` with the progress callback: status ok, nothing dropped, no Referee run. The arms that Referee counted are the arms the mapping chose, the control first, against the split of the brief; the ledger is the 11 inputs followed by Referee's 15 counts entries, none withheld because the check did not flag; ship and causal wording are closed by the gates the readout holds; the kept draft has all four sections, no causal claim and no action but hold and rerun; the quote of what a success is is still registered; the assumptions, the logs (map, then draft), the replay origin and the callback (map attempt 1, draft attempt 1) are as they should be. The Markdown has the headline with the line `Counts-level readout: no Referee verdict.`, the sections in order with `No Referee verdict` where a verdict would be, the sample ratio check and the rates of the worked example (CONTRACT.md section 11), every line of the by-code list of what a player-level review would have checked, the caveats `units_basis` and `interval_method` and not `small_counts`, and the versions. The JSON has `referee` null, the counts, verdict `none`, `randomised` null, V1 to V7 and V9 and no entry withheld. Each of the eleven numbers that Referee returns for the comparison is found where an unflagged report prints it, in the Markdown and as a number of the JSON, so that the scan of the flagged test is not blind. | Every seam of the counts path in one run: the arms handed to Referee (swapped, or no split), the ledger that the draft cites (not extended: V1 drops every sentence that cites a computed entry), the gates, what is registered, logged and printed, the callback; a draft replay that drifts from its ledger or that a rule refuses (T22 and T23 read it); a scan that sees nothing, with which the flagged test would pass on nothing |
 | `test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran` | The committed draft with a ship recommendation and a causal conclusion (`claim` causal, `led to`) added after its eight sentences, `max_repairs` 0: the ship sentence is dropped with a V7 line that names `no_verdict`, the causal one with two V5 lines (the wording and the claim), the eight sentences of the replay stay with their ids, and the status is trimmed. | The verifier given other gates than the readout holds (the first test cannot see it: its draft says neither); the one place where `no ship and no causal wording without a verdict` is shown by sentences that try |
 | `test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed` (2 rows: the success said by a cell, said by the brief) | Case (b) with the contract's numbers: 997 and 781 against 50/50 (chi-square 26.24, flagged). The inputs are a Word brief with a picture, a table with the sender's own columns (a rate that agrees with the counts, an improvement under a header that a spreadsheet wrapped, the cell `about 9.4%`, a p value) and a dashboard with one figure, `11.9%`. The model works out the two rates and their difference from the cells (S3) and cites the improvement cell without writing its figure (S4), `max_repairs` 0. S3 is dropped by V2, S4 by V1, and S1 (the sample ratio entries) and S2 (a count cell) are kept. The model that was asked for the draft was never shown a printed figure (its prompt says WITHHELD and holds none of the five figures); the Word note and the three model calls (image, map, draft) are in the audit trail, in order; the JSON blanks exactly the cells the sender printed (the arm names, the rate, improvement and p value cells of both rows, the dashboard figure) and keeps the four counts whole; the registered quote of what a success is is emptied when its cite is the improvement cell (the Mapping would print `about 9.4%`) and kept when it is the sentence of the brief, and the quote of the split is kept. No number that Referee returns for the comparison (two rates with their intervals, the difference with its interval, z and p) and no figure that the sender printed occurs, in any of 111 forms, in the Markdown or in any string or number of the JSON, the dropped sentences and every attempt's raw answer included (the answers are shown by a hash). Each printed figure is found, by its own forms, in the ledger as the door made it. | `No ship, no causal wording, no effect size under a flagged check` as a user sees it, with the model's own arithmetic and the sender's own printed figures (B3) in the run: a withholding applied after the draft, or not at all, or with the wrong set; the model shown the figures; a quote that prints a withheld cell, or one that is lost although its cite is prose; a report that prints a number it must not (eight changes of the report, the ledger and the set of figures, each refused here, show that the scan is live) |
+| `test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms` (3 rows: a split the table follows, arms that came out reversed, no split stated) | The seam between the mapping and Referee's check, with the committed map answer edited to other numbers and a brief that states `90/10 between control and treatment` (or no split), a draft of one sentence and `max_repairs` 0. With 9000 and 400 against 1000 and 50 the check expects 9000 and 1000 units and does not flag; with the arms the other way round it expects the same and flags, and the effect is withheld; with no split stated no check runs at all | A split handed over reversed (a healthy 90/10 test flagged, and a real failure of the ratio passes), a constant 50/50 (a check against a split that no document states), and a check run when no document states one: every other run here is 50/50, so none of them could tell |
 | `test_a_gap_stops_with_a_question_before_any_statistic_runs` (2 rows: rates only, a wrong cell with no repair round) | Case (c). A table of rates and a model that says the counts are missing (a `missing` question at `counts`, no repair round), and the example table with a model that wrote 24301 where the cell says 24150 and `max_repairs` 0 (an `unresolved` question at `counts`): status needs_answers; the inputs, the ledger and the door's note as the door made them; the one map attempt in the log; no counts, gates, kept sentences or Referee version; the counts headline line. `run_counts` is patched to fail the test if it is called, and the replay has no draft call. | Referee's functions run on counts that the mapping did not settle; a draft asked for when there is nothing to draft; `max_repairs` not reaching the mapping; Error handling bullets 1 and 2 as a user sees them on the counts path |
 | `test_zero_successes_in_both_arms_is_refused_in_referees_words` | The mapping accepts the counts and Referee refuses them: `RefereeRefusal` of stage `counts`, with its header and its own words (`every unit has the same outcome, so nothing can be tested`), comes out of the function, and the model was asked for the map only. | Error handling bullet 2 on the counts path: a refusal turned into another error or into a readout, or a draft asked for after it |
 
@@ -26726,6 +28006,75 @@ def test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran() -> None:
     assert [s.id for s in readout.kept.sentences] == [f"S{n}" for n in range(1, first)]
 
 
+# ----------------------------------------------------------------- the split that is stated
+
+NINETY_TEN = "Assignment is random, 90/10 between control and treatment."
+
+
+@pytest.mark.parametrize(
+    ("split", "control", "treatment", "flagged"),
+    [
+        pytest.param(NINETY_TEN, (9000, 400), (1000, 50), False, id="a-split-the-table-follows"),
+        pytest.param(NINETY_TEN, (1000, 50), (9000, 400), True, id="the-arms-came-out-reversed"),
+        pytest.param(None, (9000, 400), (1000, 50), None, id="no-split-is-stated"),
+    ],
+)
+def test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms(
+    split: str | None,
+    control: tuple[int, int],
+    treatment: tuple[int, int],
+    flagged: bool | None,
+    tmp_path,
+) -> None:
+    """The seam between the mapping and Referee's check: a split that the brief states is handed
+    over as the control's share first, nothing is checked when no document states one."""
+    paragraphs = PARAGRAPHS[:4] if split is None else [*PARAGRAPHS[:4], split]
+    paths = [
+        put(tmp_path, "brief.md", "\n\n".join(paragraphs) + "\n"),
+        put(
+            tmp_path,
+            "summary.csv",
+            "arm,units,successes\n"
+            f"control,{control[0]},{control[1]}\ntreatment,{treatment[0]},{treatment[1]}\n",
+        ),
+    ]
+    ledger = read_inputs(paths, Live()).ledger
+    answer = committed(MAP_REPLAY)
+    for arm, row, (units, successes) in (("control", 2, control), ("treatment", 3, treatment)):
+        answer[arm].update(
+            units_cite=at(ledger, f"B{row}"),
+            units_value=str(units),
+            successes_cite=at(ledger, f"C{row}"),
+            successes_value=str(successes),
+        )
+    answer["metric"]["cite"] = at(ledger, "paragraph 4")
+    if split is None:
+        answer["allocation"] = {"cite": "", "quote": ""}
+    else:
+        answer["allocation"] = {"cite": at(ledger, "paragraph 5"), "quote": split.rstrip(".")}
+    draft = {
+        "sentences": [
+            sentence(
+                "observations",
+                f"The table gives {control[0]} units for control.",
+                [at(ledger, "B2")],
+            )
+        ]
+    }
+    model = Live(call("map", answer), call("draft", draft))
+
+    readout = run_counts_readout(read_inputs(paths, model), model, max_repairs=0)
+
+    assert readout.counts is not None and readout.gates is not None
+    check = readout.counts.srm
+    if flagged is None:
+        assert check is None
+    else:
+        assert check is not None
+        assert dict(check.expected) == {"control": 9000.0, "treatment": 1000.0}
+        assert (check.flagged, readout.gates.effect_withheld) == (flagged, flagged)
+
+
 # ----------------------------------------------------------------- a flagged sample ratio check
 
 
@@ -26994,7 +28343,7 @@ ERROR tests/test_readout_counts.py
 1 error in 0.XXs
 ```
 
-The test module imports `analyst_iv.readout_counts`, which does not exist yet (nor does the draft replay that the tests read), so collection stops at the import before any test runs: a missing module is the failure that belongs here, not a typo in a test or a wrong expected value. That the expected values are right is shown in Step 4, where the same tests pass against code written to the contract, and in Step 5, where 71 of 74 changes of that code, of the files around it and of the scan itself are refused and the other three are explained.
+The test module imports `analyst_iv.readout_counts`, which does not exist yet (nor does the draft replay that the tests read), so collection stops at the import before any test runs: a missing module is the failure that belongs here, not a typo in a test or a wrong expected value. That the expected values are right is shown in Step 4, where the same tests pass against code written to the contract, and in Step 5, where 74 of 76 changes of that code, of the files around it and of the scan itself are refused and the other two are explained.
 
 ### Step 3 — write the implementation
 
@@ -27140,8 +28489,8 @@ The draft replay is the answer of one `draft` call, hand-written like the commit
 
 ```text
 $ python -m pytest tests/test_readout_counts.py -q
-.......                                                                  [100%]
-7 passed in 0.XXs
+..........                                                               [100%]
+10 passed in 0.XXs
 ```
 
 ```text
@@ -27205,7 +28554,7 @@ Counts-level readout: no Referee verdict.
 
 ### Step 5 — mutation check
 
-Each change is a hand-written text substitution, applied one at a time by a small script to a private copy of the project that was put first on the module path, so that the files of the task were never touched: the test file was run against the copy with every case, the failing cases were recorded and the text was put back. 74 changes in all: 54 of `readout_counts.py`, 7 of the draft replay, 8 of three files of earlier tasks (`report.py`, `ledger.py`, `counts.py`), made to show that the scan of the flagged test is live and that this test is also the end-to-end guard of those files on this path, and 5 of the scan in the test file itself. The copy with nothing changed passed all 7 cases before the first change and after the last. 71 were caught and 3 were not, which are explained below. The repository's mutation tool was not run: it takes hours and mutates source files only, not replay files (a run over `readout_counts.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are `example` (`test_the_example_summary_becomes_a_readout_that_says_there_is_no_verdict`), `ship` (`test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran`), `flagged` (`test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed`, whose rows are `cell` and `brief`), `gap` (`test_a_gap_stops_with_a_question_before_any_statistic_runs`, whose rows are `rates` and `wrong cell`) and `refusal` (`test_zero_successes_in_both_arms_is_refused_in_referees_words`).
+Each change is a hand-written text substitution, applied one at a time by a small script to a private copy of the project that was put first on the module path, so that the files of the task were never touched: the test file was run against the copy with every case, the failing cases were recorded and the text was put back. 76 changes in all: 56 of `readout_counts.py`, 7 of the draft replay, 8 of three files of earlier tasks (`report.py`, `ledger.py`, `counts.py`), made to show that the scan of the flagged test is live and that this test is also the end-to-end guard of those files on this path, and 5 of the scan in the test file itself. The copy with nothing changed passed all 10 cases before the first change and after the last. 74 were caught and 2 were not, which are explained below. The repository's mutation tool was not run: it takes hours and mutates source files only, not replay files (a run over `readout_counts.py` is recommended, and its result belongs in the commit message, not in the replay). In the right column the tests are `example` (`test_the_example_summary_becomes_a_readout_that_says_there_is_no_verdict`), `ship` (`test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran`), `flagged` (`test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed`, whose rows are `cell` and `brief`), `seam` (`test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms`, whose rows are `table follows`, `reversed` and `none`), `gap` (`test_a_gap_stops_with_a_question_before_any_statistic_runs`, whose rows are `rates` and `wrong cell`) and `refusal` (`test_zero_successes_in_both_arms_is_refused_in_referees_words`).
 
 | Change | Caught by |
 | --- | --- |
@@ -27213,14 +28562,16 @@ Each change is a hand-written text substitution, applied one at a time by a smal
 | `on_attempt` is not passed to the mapping; not passed to the draft: 2 changes | `example`, for each |
 | `max_repairs` is not passed to the draft | `ship` and both rows of `flagged` (each has one draft answer and `max_repairs` 0) |
 | The default number of repairs is 0 | not caught: see below |
-| **Referee's call.** Control and treatment swapped | `example`, `ship` |
-| The split is not passed on | `example`, `ship`, both rows of `flagged` (no sample ratio entries exist, so the drafts cite ids that are not there) |
-| The split is the constant 0.5/0.5 | not caught: see below |
+| **Referee's call.** Control and treatment swapped | `example`, `ship`, `seam` rows `table follows` and `reversed` |
+| The split is not passed on | `example`, `ship`, both rows of `flagged` (no sample ratio entries exist, so the drafts cite ids that are not there), `seam` rows `table follows` and `reversed` |
+| The split is the constant 0.5/0.5 | all three rows of `seam` |
+| The split is passed with the treatment's share first | `seam` rows `table follows` and `reversed`, each alone |
+| A split is run when no document states one | `seam` row `none`, and only it |
 | The ledger is not extended with Referee's entries | `example`, `ship`, both rows of `flagged` |
 | `RefereeRefusal` is re-raised as another exception | `refusal`, and only it |
 | **The gates.** The gates that the verifier gets and the readout holds allow ship; or allow causal wording: 2 changes | `example`, `ship`, for each |
 | The verifier gets gates that allow ship, or causal wording, while the readout holds the closed ones: 2 changes | `ship`, and only it |
-| After a flagged check the gates say no effect is withheld | both rows of `flagged` |
+| After a flagged check the gates say no effect is withheld | both rows of `flagged` and `seam` row `reversed` |
 | **Withholding.** Nothing is ever withheld; the set of the sender's figures is empty: 2 changes | both rows of `flagged`, for each |
 | The ledger is always withheld | `example`, and only it (a check that did not flag withholds nothing) |
 | The draft is asked with the ledger as it was before the withholding; the readout holds that ledger: 2 changes | both rows of `flagged`, for each (the first shows the model the printed figures and lets a cite of one pass, the second shows them in the JSON) |
@@ -27234,9 +28585,10 @@ Each change is a hand-written text substitution, applied one at a time by a smal
 | The door's notes are dropped | both rows of `flagged` (the note of the picture in the Word brief) |
 | The dropped sentences are not listed | `ship` and both rows of `flagged` |
 | The kept sentences are not handed on | `example`, `ship` and both rows of `flagged` |
-| The counts are not handed on; the log of the draft is not handed on, or comes first: 3 changes | `example` and both rows of `flagged`, for each |
+| The counts are not handed on | `example`, both rows of `flagged` and all three rows of `seam` |
+| The log of the draft is not handed on, or comes first: 2 changes | `example` and both rows of `flagged`, for each |
 | The image reads are left out of the logs | both rows of `flagged` |
-| The origin is always read from the proposer | both rows of `flagged`, both rows of `gap` and `refusal` (a stand-in has no origin) |
+| The origin is always read from the proposer | both rows of `flagged`, both rows of `gap`, `refusal` and all three rows of `seam` (a stand-in has no origin) |
 | The origin is always hand-written | both rows of `flagged` and both rows of `gap` |
 | **The stop for answers.** A question does not stop the run; a stop is reported as ok, or as trimmed; carries no questions; forgets the notes of the door, the log of the mapping, the inputs; blanks an entry of the ledger; claims Referee's version; sets the origin to a constant: 10 changes | both rows of `gap`, for each |
 | The test for a stop asks for both arms to be missing instead of one (`or` becomes `and`) | not caught: equivalent, see below |
@@ -27248,9 +28600,9 @@ Each change is a hand-written text substitution, applied one at a time by a smal
 | **The draft replay.** A wrong cite in the rates sentence; a cite of an id that is not in the ledger; the hold recommendation made a ship; a causal phrase in the conclusion; the rerun recommendation dropped; the reason dropped: 6 changes | `example` and `ship`, for each |
 | The call of the replay is a map call, not a draft call | `example` |
 
-The three changes that no test catches. The default number of repairs: the function takes it from T05's constant (`DEFAULT_MAX_REPAIRS`, pinned there), and T22 is specified to pass `max_repairs` explicitly, so the default is not visible to any caller in the project; a test of it would be a second pin on the same constant, and the change is a literal in place of the constant. The split as a constant 0.5/0.5: both runs here are 50/50, so this and a reversed split cannot be seen; the two ends of the seam are pinned elsewhere (T20 reads the split in the order the arm names are written, T04 runs `run_counts` with 90/10 and takes the control's share first), and the pass-through is one keyword argument; a run with an unequal split would kill it and a reversed split too, at the price of a draft of its own. `or` as `and` in the test for a stop is equivalent: a `CountsCheck` has both arms or neither (T20 sets them only when no problem and no question is open), and `or` is there so that the type of `control` and `treatment` is narrowed after the branch.
+The two changes that no test catches. The default number of repairs: the function takes it from T05's constant (`DEFAULT_MAX_REPAIRS`, pinned there), and T22 is specified to pass `max_repairs` explicitly, so the default is not visible to any caller in the project; a test of it would be a second pin on the same constant, and the change is a literal in place of the constant. `or` as `and` in the test for a stop is equivalent: a `CountsCheck` has both arms or neither (T20 sets them only when no problem and no question is open), and `or` is there so that the type of `control` and `treatment` is narrowed after the branch.
 
-Every test is the only catcher of at least one change: `example` of 13 (the callbacks, the always-withheld ledger, the status, the inputs, the assumptions, the versions, the origin, the replay's call and three changes of the scan), `ship` of 2 (a verifier that is given other gates than the readout holds), `flagged` row `cell` of 3 and row `brief` of 1 (the metric's quote), `gap` row `wrong cell` of 1 (`max_repairs` reaching the mapping) and `refusal` of 1. The row `rates` of `gap` is the one row that no change needs alone: every change of the stop is also caught by `wrong cell`. It is kept because it is case (c) of the task, a table of rates only, which A1 says stops with a question, and it is the only row that runs with the default repairs on a `missing` status; it costs one line.
+Every test is the only catcher of at least one change: `example` of 13 (the callbacks, the always-withheld ledger, the status, the inputs, the assumptions, the versions, the origin, the replay's call and three changes of the scan), `ship` of 2 (a verifier that is given other gates than the readout holds), `flagged` row `cell` of 3 and row `brief` of 1 (the metric's quote), `gap` row `wrong cell` of 1 (`max_repairs` reaching the mapping), `seam` of 3 (the constant split, the split handed over with the treatment's share first, and a split run when no document states one) and `refusal` of 1. Of the three rows of `seam`, `none` alone catches a split run when none is stated; the first two each catch the split handed over in the other order, so neither is the only catcher of anything: they are the two ends of one seam (a split in the order of the arms is not flagged, and the same counts the other way round are), and both are kept because the review of this task asked for both. The row `rates` of `gap` is the one row that no change needs alone: every change of the stop is also caught by `wrong cell`. It is kept because it is case (c) of the task, a table of rates only, which A1 says stops with a question, and it is the only row that runs with the default repairs on a `missing` status; it costs one line.
 
 What was cut. Assertions, not tests, after the first full version: 16 assertions and one condition of another. In `example`: the verdict and design words of the gates, their allowed actions, their caveats, the `flagged` of the check, the prefix of the ledger, the version in the object next to the version printed, that each kept sentence is printed in its section, the two attempt lines of the provenance, and the version in the JSON; in `ship`: the heading of Not supported; in `flagged`: that the counts are set and flagged (two), the note of the Word brief in the Mapping next to the one in the readout, the explicit nulls of `rates` and `difference` next to the scan, and the line of the Not supported section; in `gap`: the `NEEDS ANSWERS` headline and the headings of the stop. Each repeated an assertion of the test beside it or a test of T09 or T18, and the 69 changes were run again against the file as it was before the cuts: the same 66 were caught, by the same tests, so none of the 16 caught anything that the rest does not. Two things were changed rather than cut. The control that shows the scan can see a printed figure first took the forms of all five figures together; the rate that the sender printed agrees with the counts, so its forms are also forms of the computed rate, and the change `the forms of a printed figure are none` was not caught: the control is now one per figure. And the control of the computed numbers, which first asked only that some form be found, is now one per number, so a number whose printed form the scan does not generate cannot hide.
 
@@ -27265,8 +28617,8 @@ git commit -m "feat(analyst-iv): add the counts readout, a per-arm summary to a 
 ```
 
 **Limits.**
-- Not done here, on purpose. No file is written (the command line does that, T23), no choice between the per-player and the counts path (`readout.run_readout` does that, T22: it calls this function after the inputs were read, and its case 7 asserts the counts headline line, which needs the readout rendered, so it renders it itself: nothing is rendered here), no exit status, no progress line (the callback hands over the attempts, the command line prints them), no golden (the counts format is asserted by content here and in T18). No earlier file needed an edit. No new rule: the mapping is T20's, the verifier T13 to T19, the report T18.
-- Known gaps. The map call, like the image reads, is made before anyone knows whether the check flags, so the model that maps the cells is shown the sender's printed figures (it must read the cells to cite them, and the rate cells as witnesses); only the draft that follows, the sentences, the report and the JSON do not carry them, and the report says under No Referee verdict that the table's own figures and figures read from an image are not cited and that numbers a document states in its text are not withheld. Numbers that a document states in its text (a paragraph, a header, a comment, a pasted table of a Markdown file) stay citable after a flagged check, and the allocation clause is printed as written: a documented limit that the README states (T24). The scan looks for the forms that the test builds, 111 of them for 16 numbers (11 that Referee returns, 5 that the sender printed), and not for a number spelled in words or rounded in another way. An unequal split is not run through this function (see Step 5), and neither is a Word table as the sender's table (T20 tests `sender_figure_ids` on one). A number that the model works out from the cells is caught by V2 because it equals no cited entry at the stated rounding; a right number attached to the wrong arm is the lexical limit of V2, which the README states.
+- Not done here, on purpose. No file is written (the command line does that, T23), no choice between the per-player and the counts path (`readout.run_readout` does that, T22: it calls this function after the inputs were read, and its case 7 asserts the counts headline line, which needs the readout rendered, so it renders it itself: nothing is rendered here), no exit status, no progress line (the callback hands over the attempts, the command line prints them), no golden (the counts format is asserted by content here and in T18, whose rows also pin the header line, the separator line and the blank line of both tables). No earlier file needed an edit. No new rule: the mapping is T20's, the verifier T13 to T19, the report T18.
+- Known gaps. The map call, like the image reads, is made before anyone knows whether the check flags, so the model that maps the cells is shown the sender's printed figures (it must read the cells to cite them, and the rate cells as witnesses); only the draft that follows, the sentences, the report and the JSON do not carry them, and the report says under No Referee verdict that the table's own figures and figures read from an image are not cited and that numbers a document states in its text are not withheld. Numbers that a document states in its text (a paragraph, a header, a comment, a pasted table of a Markdown file) stay citable after a flagged check, and the allocation clause is printed as written: a documented limit that the README states (T24). The scan looks for the forms that the test builds, 111 of them for 16 numbers (11 that Referee returns, 5 that the sender printed), and not for a number spelled in words or rounded in another way. An unequal split is run through this function once, in the seam test (9000 and 400 against 1000 and 50 under a 90/10 split), and not in the flagged run, whose split is 50/50; a Word table as the sender's table is not run through it (T20 tests `sender_figure_ids` on one). A number that the model works out from the cells is caught by V2 because it equals no cited entry at the stated rounding; a right number attached to the wrong arm is the lexical limit of V2, which the README states.
 - Unverified, and not verifiable without a key. How a real model answers the counts prompt and the draft prompt for a verdict `none` and for withheld entries: replays ignore prompts, so the prompts are tested by substring in T13 and T20 and meet a model first in T25. Whether a live model's draft survives the checks on this path, and how often a sentence is dropped. That the two replay files read as honest to a person: the draft was written by the writer of the rules, to pass them, and checked against the numbers of the real run, and nobody else has read it. `mypy --strict` with the contract's settings was run on `readout_counts.py` outside the replay and found nothing; CI runs ruff and pytest only. The 69 changes are hand-made and were chosen by the writer, so a fault nobody thought of is not shown to be caught.
 - What later tasks rely on. `run_counts_readout(inputs, proposer, *, max_repairs=2, on_attempt=None)` returns a `Readout` whose status is `needs_answers` (the mapping has questions: `questions`, `assumptions` and `logs` are set, `registered` is empty, `counts`, `gates`, `kept` and `referee_version` are not, and no Referee function ran), `trimmed` or `ok` (`run` None, `counts` set, `gates` of `no_verdict_gates`, `referee_version` the version of the Referee functions that ran, `logs` the image reads, then the mapping, then the draft). It raises `RefereeRefusal(stage="counts")` for counts that Referee cannot test (exit 2) and `ProposerError` when the model or its replay fails (exit 4). After a flagged check the Readout holds the withheld ledger and the quote of what a success is is empty when its cite was withheld. The draft replay cites E1 to E26 of the ledger of the brief (first input) and the table, so a command that passes the inputs in another order cannot use it: the cases that run the example (T22 case 7, the CLI row of T23) must pass the brief first. `tests/test_readout_counts.py` has helpers that the demos above import (`skewed`, `Live`, `call`, `put`, `block`, `RATES_ONLY`, `RATES_TABLE`); no other test module imports it.
 
@@ -28802,7 +30154,7 @@ git commit -m "feat(analyst-iv): add the readout pipeline as a function, with th
 ```
 
 **Limits.**
-- Not done here, on purpose. No file is written and nothing is printed (the command line, T23, writes the two files and prints the lines that the callback hands over); there is no exit status; the contract's extra call to render the JSON, to catch rendering bugs, is cut (Step 3). No golden for the counts path (its format is asserted by content in T18 and T21), none for the JSON (asserted by its keys here and by content in T18: the last digits of a float may differ between machines) and none for a Word or a picture input. The counts cases themselves are T21's: case 7 shows only that the dispatch happens and what it is given. No earlier file needed an edit.
+- Not done here, on purpose. No file is written and nothing is printed (the command line, T23, writes the two files and prints the lines that the callback hands over); there is no exit status; the contract's extra call to render the JSON, to catch rendering bugs, is cut (Step 3). No golden for the counts path (T18 pins the header line, the separator line and the blank line of its two tables, and T18 and T21 assert the content), none for the JSON (asserted by its keys here and by content in T18: the last digits of a float may differ between machines) and none for a Word or a picture input. The counts cases themselves are T21's: case 7 shows only that the dispatch happens and what it is given. No earlier file needed an edit.
 - Deviations from the task's list, each with its reason. The seven cases are seven tests and not one parametrized test: what they assert has nothing in common but the readout. The progress lines are asserted in cases 2, 5, 6 and 7 and in the stops, not in a row of their own, because the lines are what the callbacks of those runs produced. To the three rows of `test_refusals_and_progress` (naive timestamps, an unresolved mapping, progress lines) three tests are added, each for a seam that nothing else shows: the counts row of the unresolved mapping (the dispatch must carry `max_repairs` to T21's function), the report that leaves out a blocker (nothing else calls `missing_blockers` on a run) and the unusable picture (`max_repairs` and the order of the door and the mapping); and the naive-timestamp test also shows that the staged copy of the data is removed. One import crosses a module's privacy: the progress line is `report._attempt_line`, imported by name, because the plan edits no earlier file and a second copy of the format would be one more thing to keep in step; if T18's function is renamed, this import fails at once.
 - Known gaps. (a) The hostile test shows what the code does with one obeying replay: one instruction, one injected value, one piece of markup, one forged marker. An injected statement of a document passes the evidence rules (its quote is there) and the report prints it with the quote; Referee noticed the split here because the export holds 400 and 400 players, but a value that no data contradicts (a title, an owner, an alpha) would be registered and printed with its quote, and that is all a person has to see it by: the README says so (T24). What a live model does with a prompt that carries the instruction is not tested, because a replay ignores the prompt (T25). (b) V5 and V7 read word lists: the dropped sentences of the hostile and picture cases use listed words. (c) The goldens embed Referee's wording, the digests of its committed export and of the generated clean export, and the spec fingerprints, so a change of Referee's text or fixture, or of the generator's draws, changes them; that is why there are three, and they are rewritten by the recipe and the diff is read. (d) The staged copy of the data is removed when the function leaves, by return or by exception, and not if the process is killed. (e) Cases 3 and 6 and the hostile case build their draft with entries looked up by label: a change of one of Referee's labels fails them at the lookup, with the label, and not silently.
 - Unverified, and not verifiable without a key. How a live model maps the brief and writes the draft, whether its sentences survive the checks and how often one is dropped, and whether the prompts hold in front of an injected instruction (a replay ignores the prompt: the mapping, draft and image prompts are tested by substring in T13, T17, T20 and T12 and meet a model first in T25). `mypy --strict` with the contract's settings was run on `readout.py` outside the replay and found nothing; CI runs ruff and pytest only. The 73 changes are hand-made and were chosen by the writer, so a fault nobody thought of is not shown to be caught.
@@ -29846,7 +31198,7 @@ its own block; that lowers the chance that a document steers the model and does 
 | 2 | An input cannot be used, Referee refuses the data (or, for a per-arm summary, the counts), a flag is wrong, or `--out` holds results without `--force` or cannot be written | none |
 | 3 | A failure inside Analyst's IV | none |
 | 4 | The model could not be reached, refused, was cut off, gave an answer that stayed unusable after the repairs (wrong structure, or no sentence at all), there are no credentials, or the replay ran out or was made for another image | none |
-| 5 | **Needs answers**: the inputs do not give everything a review needs; the questions are in the report, no Referee review ran and nothing was drafted | both |
+| 5 | **Needs answers**: the inputs do not give everything a review needs (for a per-arm summary also: the model could not settle the mapping after its repairs); the questions are in the report, no Referee review ran and nothing was drafted | both |
 
 Status 0 says that every sentence passed the checks, not that the experiment is sound: an `invalid`
 verdict is a complete readout. Status 1 is a usable but trimmed readout, so that a script can tell
@@ -29968,6 +31320,7 @@ Every row must hold; `readout.json` lists every one that does not, by code.
 | The primary metric is significant (above) | `not_significant` |
 | The hypothesis names a direction: `increase` or `decrease`, not `two_sided` | `direction_unregistered` |
 | The registered alpha is at most 0.1 | `alpha_too_high` |
+| The spec does not register a `sequential` stopping rule (Referee has no test for repeated looks, so its p value is the p value of one look at the planned end) | `sequential_not_checked` |
 | The comparison is randomised (above) | `not_randomised` |
 | No finding of RES-004 (a guardrail), of any severity | `guardrail_finding` |
 | No guardrail that is within its tolerance while the data cannot rule out a breach (Referee's *not verified*; also printed as a caveat) | `guardrail_not_verified` |
@@ -29995,6 +31348,10 @@ assignments stopped a day or more before its planned end (enrolment closed early
 its first or last day) cannot ship: Referee's effect table is that of a design read once, at its
 planned end. Players assigned before `design.start_utc` are in no count and no day; the report says
 how many.
+
+The stopping-rule row reads what the spec registers, so a design that was read more than once and
+registered `fixed_horizon` is not detected: nothing in the data says how often it was read, and
+without a declared rule, Referee says, a planned stop cannot be told from a peek.
 
 **The allow-list.** Ship under `caution` rests on Analyst's IV's own judgement on top of Referee's
 verdict, which stays `caution`, and the report says so next to the recommendation, in text written
@@ -30028,37 +31385,59 @@ units and of successes written in digits, arms as rows or as columns; a CSV tabl
 rows and 30 columns. Other columns, such as a rate, are not used. The model names the four cells and
 says how the control is known, what a success is and where the split is stated; code checks every
 claim against the cells (they are counts, successes are at most units, they sit in one table, each
-arm's name is on its line). The control comes from the table's own arm names or from a clause such
-as *Variant A is the control*, never from a default. The split is read by code from a clause of a
-document (`50/50`, `90/10 between control and treatment`, two percentages that add up to 100), never
-from a table.
+arm's name is on its line, in one column, and is no count, rate or dash; a count sits under a heading
+that does not say rate, share, mean or deviation). Every row of the table under its header that
+holds anything is an arm, and so is every column when the arms are columns: a row with no count
+where the units are (a note under the table, a blank or text cell) may be a third arm, and stops
+with a question. The control comes from the table's own arm names or from a clause such as *Variant
+A is the control*, never from a default. The split is read by code from a clause of a document
+(`50/50`, `90/10 between control and treatment`, two percentages that add up to 100), never from a
+table. Code reads every sentence of the brief for these two statements, not only the one the model
+quotes: two sentences that name different arms as the control, or state different splits, stop with
+a question; a clause that says which arm is the control and contradicts the table does too, even
+when the model did not quote it; a split that the brief states and the model leaves out is sent
+back. An arm named with one or two characters (*A*, *B*) is read in a clause only with its role
+word (*variant A*): a bare *a* is the article. A number of more than 16 digits is no count, no rate
+and no part of a split. Another table of the inputs that holds whole counts is named under
+Assumptions as left out.
 
 **Printed:** a sample ratio check, only when a document states the split (Referee's `srm_test`);
 each arm's rate with a Wilson interval; the difference, treatment minus control, with a Wald
 interval and a pooled two-sided z test (Referee's `proportion_interval` and
 `two_proportion_difference`), on the units as the table counts them, which may differ from assigned
-players. No Referee verdict, no causal wording, no ship; hold, rerun and fix_tracking stay open.
+players; with a metric key they are the units of that metric, which may be a funnel step that the
+treatment changes, so a flag then says that the units differ from the split, not that the arms
+do. No Referee verdict, no causal wording, no ship; hold, rerun and fix_tracking stay open.
 Code also lists what a player-level review would have checked and this input cannot: the registered
 sample size and duration, guardrails, differences between the weeks players were first exposed,
 drift of the sample ratio, exposure after purchase, configuration changes, novelty in a short plan,
 outcome windows still open, duplicate players and times that are not UTC, and the covariate
-adjustment. Fewer than 10 successes or failures in an arm is a caveat, not a refusal.
+adjustment. Fewer than 10 successes or failures in an arm is a caveat, not a refusal, and the report
+prints a line beside the interval: the Wald interval of a difference can cover well under 95% (about
+92% with 10 successes and 10 failures in each arm, and far less when a small arm meets a large
+one). Newcombe's and Agresti and Caffo's intervals are better and are not built: no second
+statistics engine.
 
 **Stops with a question:** rates without the counts behind them, means and standard deviations,
 more than two arms or several rows per arm (cut the table to two rows, or name the metric, below),
-a totals row that would be read as an arm, successes above units, counts that exist only in an
-image, a control that no table or document names or on which they disagree, successes that may be
-events and not units, a control or key clause in a form code does not read, and an arm name that
-holds a totals word (*Show all filters*) or a count written `24310.0`. A table pasted into a
-Markdown or text file is read as text, not as a table, and cannot reach this path.
+a row or column with no count where the units are, a totals row that would be read as an arm,
+successes above units, counts that exist only in an image, a control that no table or document
+names or on which they disagree, sentences of the brief that name both arms as the control or state
+two splits, successes that may be events and not units, a control or key clause in a form code
+does not read, and an arm name that holds a totals word (*Show all filters*) or a count written
+`24310.0`. A table pasted into a Markdown or text file is read as text, not as a table, and cannot
+reach this path.
 
 **The metric key.** A table that holds several metrics (one column writes the goal, metric or event
 on every row, with two arm rows per metric; the arms must be rows) is read for the one metric the
 brief names. The model
 cites, for each arm, the cell of that column on the arm's own row, and one sentence of the brief
 that writes the metric exactly as the cell does. Code checks that the cells are on the arms' rows,
-in one column and equal, and that the sentence writes that value and no other value of the column;
-it counts the arms among that metric's rows only, and prints the key and the values left out. It
+in one column and equal, and that the whole sentence the quote is cut from writes that value and
+no other value of the column (a quote that stops before a longer metric, a second metric or *, not
+signup* is refused); it counts the arms among that metric's rows only, and prints the key, the
+values left out and the other metrics of the table that the brief also names, because any sentence
+that writes a metric licenses reading it, whether or not it calls it the primary one. It
 does not choose among arms: three arms for one metric stop with a question, although a column of
 any kind that the brief writes (a segment, a day) selects the rows of that value and so can reduce
 three arms to two. It does not read wide layouts with the metrics as columns (such a table is read
@@ -30254,6 +31633,7 @@ What each statement of the README rests on, so that none rests on a memory of th
 | The significance and the randomisation criteria; a covariate that Referee says is not to be read | `test_gates.py::test_significance_is_a_named_criterion`; `test_gates.py::test_gate_ladder_on_real_runs[sample-ratio-drift-from-week-to-week]`; `test_gates.py::test_gate_ladder_on_real_runs[covariate-differs-between-the-arms]`; `test_referee_bridge.py::test_a_registered_covariate_adds_an_adjusted_estimate_only_when_it_can_be_used[differs-between-the-arms]` |
 | A hypothesis registered as two-sided never ships; an alpha above 0.1 never ships; a guardrail that the data cannot verify closes ship | `test_gates.py::test_each_other_ship_condition_closes_ship_alone_on_both_branches` (rows `two-sided-rise`, `two-sided-fall`, `alpha-above-the-ceiling` and `guardrail-not-verified`, each on both branches); `test_gates.py::test_gate_ladder_on_real_runs[alpha-at-the-ceiling]`; `test_gates.py::test_gate_ladder_on_real_runs[guardrail-not-verified]` |
 | A test that did not run to its planned length cannot ship under any verdict; Referee counts the days rounded up; players left out by a start date are said | `test_gates.py::test_gate_ladder_on_real_runs[plan-28-exported-after-21-days]`, `[plan-28-on-21-days-and-no-export-time]`, `[plan-20-on-14-days]`, `[plan-14-on-5-days]`, `[plan-21-on-20-days]` and, for a test that ran its plan, `[plan-28-on-28-days]`; `test_referee_bridge.py::test_the_export_time_decides_who_is_left_out_of_the_effect_row`; `test_referee_bridge.py::test_a_start_date_leaves_out_the_players_assigned_before_it`; `test_report.py::test_the_verdict_section_says_what_the_gates_read_beside_the_findings` |
+| A spec that registers a sequential stopping rule never ships, and the report says why | `test_gates.py::test_gate_ladder_on_real_runs[sequential-stopping-rule]`; `test_gates.py::test_each_other_ship_condition_closes_ship_alone_on_both_branches` (row `sequential-stopping-rule`, on both branches); `test_report.py::test_the_verdict_section_says_what_the_gates_read_beside_the_findings[a-sequential-stopping-rule]` |
 | The design blocker DES-007 closes causal wording | `test_gates.py::test_gate_ladder_on_real_runs[exposure-after-the-treatment]` |
 | Beside a ship recommendation the report prints the registered alpha and, when the export has no time, that no outcome window was checked | `test_report.py::test_a_kept_ship_sentence_is_followed_by_the_alpha_and_by_what_no_export_time_leaves_unchecked` |
 | A brief with no stopping rule is design `revise` | `test_referee_bridge.py::test_the_clean_exports_climb_the_ladder_from_clear_to_invalid[no-stop]` |
@@ -30262,9 +31642,13 @@ What each statement of the README rests on, so that none rests on a memory of th
 | The allow-list note: Analyst's IV's own judgement, RES-007 is no novelty test, a short test cannot show whether an effect fades, a plan that is not whole weeks weighs some weekdays more | `test_report.py::test_every_caveat_code_has_a_sentence_with_its_facts`; `test_report.py::test_the_allow_list_sentence_is_printed_under_recommendations_and_not_under_limits`; `test_report.py::test_the_allow_list_note_follows_the_recommendation_and_only_when_ship_rests_on_it[a-plan-that-is-not-whole-weeks]` |
 | No effect number when the verdict is invalid | `test_report.py::test_no_effect_number_when_the_verdict_is_invalid`; `test_readout.py::test_the_committed_export_is_invalid_and_the_readout_says_so_without_an_effect`, and the offer-page run (Step 4) |
 | The inputs decide the path; the headline and the section *No Referee verdict* | `test_counts.py::test_uses_counts_path`; `test_readout.py::test_a_per_arm_summary_takes_the_counts_path`; `test_report.py::test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` |
-| Accepted shapes and what stops with a question; the control clause; the split grammar | `test_counts.py::test_counts_mapping_attack_table`; `test_counts.py::test_control_clause`; `test_counts.py::test_control_and_total_words`; `test_counts.py::test_allocation_shares` |
+| Accepted shapes and what stops with a question; the control clause; the split grammar | `test_counts.py::test_counts_mapping_attack_table`; `test_counts.py::test_control_clause`; `test_counts.py::test_the_words_that_change_what_a_table_says`; `test_counts.py::test_allocation_shares`; `test_counts.py::test_a_paragraph_is_cut_into_sentences`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it` |
 | The printed numbers are Referee's own; the list of what a player-level review would have checked; no causal wording and no ship without a verdict | `test_referee_counts.py::test_the_reference_values_are_what_referees_functions_print`; `test_readout_counts.py::test_the_example_summary_becomes_a_readout_that_says_there_is_no_verdict`; `test_readout_counts.py::test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran`; `test_gates.py::test_no_verdict_gates` |
-| The metric key, and what it does not do | `test_counts.py::test_counts_mapping_attack_table` (its key rows) |
+| A number of more than 16 digits is no count, no rate and no part of a split (a longer number is read whole or not at all) | `test_counts.py::test_counts_mapping_attack_table[a-count-with-more-digits-than-a-count-can-have]`; `test_counts.py::test_counts_mapping_attack_table[a-rate-cell-with-more-decimals-than-a-cell-can-hold]`; `test_counts.py::test_allocation_shares[a-number-of-more-digits-than-any-count-has]`; `test_counts.py::test_allocation_shares[a-split-at-the-end-of-a-longer-number]`; `test_counts.py::test_allocation_shares[a-split-at-the-start-of-a-longer-number]` |
+| The metric key, and what it does not do (the whole sentence the quote is cut from is judged; the other metrics the brief names are printed) | `test_counts.py::test_counts_mapping_attack_table` (its key rows) |
+| A row or column with no count where the units are is a possible third arm; another table with whole counts is named as left out; two statements of the control or of the split that disagree are a question; a split the brief states and the model leaves out is sent back | `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `a-third-arm` or `a-note-under-the-table`, `a-column-with-no-count-when-the-arms-are-columns`, `a-second-table-with-two-arms-is-said-to-be-left-out`, `two-statements-of-the-control-name-different-arms`, `two-statements-of-the-split-differ`, `a-split-that-the-brief-states-and-the-claim-leaves-out`); `test_readout_counts.py::test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms` |
+| With a metric key the sample ratio line says that the units may be a funnel step; a small-count interval says that it can cover well under 95% | `test_report.py::test_the_sample_ratio_check_is_said_whatever_happened_to_it[flagged-with-a-key]` and `[exact-test]`; `test_report.py::test_every_caveat_code_has_a_sentence_with_its_facts` |
+| Exit status 5 on a per-arm summary also says that the model could not settle the mapping | `test_counts.py::test_repair_loop_and_questions[a-wrong-answer-twice-becomes-a-question]`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it` |
 | What a failed sample ratio check withholds, and what stays | `test_readout_counts.py::test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed`; `test_counts.py::test_a_failed_check_withholds_the_senders_figures_and_nothing_a_document_says`; `test_report.py::test_no_effect_number_when_the_sample_ratio_check_flags`; `test_verify_evidence.py::test_V1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure` |
 | The exit table, the streams, nothing overwritten without `--force` | `test_cli.py::test_exit_statuses`; `test_cli.py::test_output_discipline`; `test_cli.py::test_results_are_not_overwritten_without_force`; `test_cli.py::test_force_replaces_the_two_files_and_nothing_else` |
 | Escaping of everything a sender or the model wrote; an injected value is registered and printed with its quote | `test_report.py::test_hostile_text_cannot_make_structure`; `test_readout.py::test_an_injection_that_a_model_obeys_changes_nothing_that_the_report_does_not_show` |
@@ -30272,7 +31656,7 @@ What each statement of the README rests on, so that none rests on a memory of th
 | JSON is refused with the formats named | `test_inputs.py::test_a_bad_input_refuses_the_whole_run_before_the_model_is_asked`, and a `.json` file (Step 4) |
 | The word lists of V5 and V7 are lists, a word is found however it is written (a dash, an accent, a character reference, a look-alike letter) and a word of two alphabets is refused while its list is closed | `test_verify_claims.py::test_ship_wording_backstop`; `test_verify_claims.py::test_v5_causal_wording_follows_the_gate`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written`; `test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like`; `test_verify_claims.py::test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed` |
 
-Four statements rest on no test or command, and the README is open about them: the sources of the allow-list (Kohavi et al., read through text extracts at the design stage), that a European `12,345` is misread (the residual risk of any reader that must choose a convention), that the mapping call of a per-arm summary comes before its sample ratio check (so the model has seen the table; by construction of the counts readout, recorded as a known gap in T21), and that some true sentences are refused (a range written with one unit, interval notation, `50/50`, a loss in words, `Do not ship until`, `the cause of the unequal arms`): the V2 messages that say what to write instead are T15's, the V7 refusal is shown by the probe of T16's Step 4, and the rest is the reviewer's measurement (13 of 14 plain sentences refused), which the README states as a limit and no test of this task checks. RES-007 not being a novelty test is Referee's own statement, in `referee/docs/rules.md` (rule DES-009: *It does not test for novelty or adaptation: DES-003 is the rule for those*). The account of the faults made by hand while each module was built is the record of the sections of this plan, which are deleted after the merge.
+Five statements rest on no test or command, and the README is open about them: the sources of the allow-list (Kohavi et al., read through text extracts at the design stage), that a European `12,345` is misread (the residual risk of any reader that must choose a convention), that the mapping call of a per-arm summary comes before its sample ratio check (so the model has seen the table; by construction of the counts readout, recorded as a known gap in T21), that a design that was read more than once and registered `fixed_horizon` is not detected (Referee says of rule PRO-001 that without a declared rule a planned stop cannot be told from a peek; nothing in the data says how often it was read, so a registered `fixed_horizon` is taken as it stands), and that some true sentences are refused (a range written with one unit, interval notation, `50/50`, a loss in words, `Do not ship until`, `the cause of the unequal arms`): the V2 messages that say what to write instead are T15's, the V7 refusal is shown by the probe of T16's Step 4, and the rest is the reviewer's measurement (13 of 14 plain sentences refused), which the README states as a limit and no test of this task checks. RES-007 not being a novelty test is Referee's own statement, in `referee/docs/rules.md` (rule DES-009: *It does not test for novelty or adaptation: DES-003 is the rule for those*). The account of the faults made by hand while each module was built is the record of the sections of this plan, which are deleted after the merge.
 
 ### Step 4 — run the checks and watch them pass
 
@@ -30760,7 +32144,7 @@ Two kinds of evidence back the code in the sections. The first is each writer's:
 
 ### What the plan builds
 
-83 files in `analyst-iv/`: 32 source modules (8,366 lines), 35 Python files of tests and helpers (15,649 lines: 28 test modules of 15,044 lines and 7 helpers of 605), 3 golden files (364 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (567 lines): 25,224 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 84 quoted file blocks and 2 patches.
+83 files in `analyst-iv/`: 32 source modules (8,703 lines), 35 Python files of tests and helpers (16,559 lines: 28 test modules of 15,954 lines and 7 helpers of 605), 3 golden files (364 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (594 lines): 26,498 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 84 quoted file blocks and 2 patches.
 
 ### The suite and the linter
 
@@ -30820,29 +32204,29 @@ The writers also took their tests apart. For T03, T05, T07, T12 and T14 every te
 | T01 | 248 | 476 | 474 | 2 |
 | T02 | 7 | 61 | 61 | 0 |
 | T03 | 55 | 128 | 128 | 0 |
-| T04 | 50 | 140 | 138 | 2 |
+| T04 | 50 | 144 | 141 | 3 |
 | T05 | 18 | 79 | 79 | 0 |
 | T06 | 43 | 108 | 108 | 0 |
 | T07 | 21 | 89 | 89 | 0 |
 | T08 | 23 | 83 | 83 | 0 |
-| T09 | 88 | 193 | 193 | 0 |
+| T09 | 91 | 202 | 202 | 0 |
 | T10 | 30 | 68 | 68 | 0 |
 | T11 | 27 | 80 | 80 | 0 |
 | T12 | 49 | 161 | 161 | 0 |
 | T13 | 57 | 170 | 168 | 2 |
 | T14 | 25 | 65 | 65 | 0 |
 | T15 | 35 | 82 | 80 | 2 |
-| T16 | 201 | 226 | 225 | 1 |
+| T16 | 202 | 229 | 228 | 1 |
 | T17 | 73 | 134 | 134 | 0 |
-| T18 | 60 | 265 | 263 | 2 |
+| T18 | 63 | 289 | 287 | 2 |
 | T19 | 20 | 55 | 55 | 0 |
-| T20 | 166 | 204 | 203 | 1 |
-| T21 | 7 | 74 | 71 | 3 |
+| T20 | 232 | 267 | 266 | 1 |
+| T21 | 10 | 76 | 74 | 2 |
 | T22 | 16 | 73 | 70 | 3 |
 | T23 | 23 | 66 | 65 | 1 |
 | T24 | 0 | see below | | |
 | T25 | 0 | see below | | |
-| **Total** | **1,345** | **3,089** | **3,070** | **19** |
+| **Total** | **1,421** | **3,194** | **3,175** | **19** |
 
 The 19 changes that no test refuses, each as its writer explained it:
 
@@ -30850,6 +32234,7 @@ The 19 changes that no test refuses, each as its writer explained it:
 - **T01.** The same rule also reads a sign before the digits (`x-5%` as minus 5%): no row says whether a hyphen glued to a letter is a separator or a minus; it is read as a separator, as it was before the fixes.
 - **T04.** `GuardrailView.not_evaluated` written as the constant 0: no run here has a guardrail comparison that Referee cannot evaluate.
 - **T04.** `small_count_threshold` written as the number 10: the same value as Referee's `SMALL_COUNT` in 0.1.0 (the test compares with Referee's own constant, so a copy fails the day Referee changes it).
+- **T04.** The registered stopping rule read with `getattr` and a default of `None`: the same view for every spec that Referee 0.1.0 accepts; it differs only for a Referee that renames the field, which the plain read turns into an error and which only a stand-in for Referee's own spec could show.
 - **T13.** Ids in a sentence's text read without regard to case: not a fault (the contract says that only `E` and digits make an id; the change would add complaints about a lower-case `e3` in prose, not miss one), so no row was added.
 - **T13.** An adjusted figure asked for its own twin: equivalent, since the twin of an adjusted figure, looked for with the same arm and name, is the figure itself, which the sentence cites, so no row can tell the change from the code.
 - **T15.** The V6 line naming the last matching entry instead of the first: which of several matching entries a V6 line names is not a rule.
@@ -30857,9 +32242,8 @@ The 19 changes that no test refuses, each as its writer explained it:
 - **T16.** `shipment` added to `SHIP_WORDS`: survives on purpose, because no sentence of any test uses the word and an extra word in a list is a decision about the list (the ends of a match are guarded by changes of their own: the cases that fail when a match may end inside a word, and the row `a-word-that-ends-in-ship` for one that may begin inside a word).
 - **T18.** Withheld also when the readout has no gates: equivalent, since a readout without gates is a stopped run with no draft task and no counts, so no answer is hidden either way.
 - **T18.** Files written without an explicit UTF-8 encoding: the locale of the build machine is UTF-8, so the bytes are the same; the encoding is for machines whose locale is not.
-- **T20.** A name found on one of the two labels is enough, instead of both: argued equivalent (once the layout rule has passed, the units and the successes of an arm share their lead and header), not proved.
+- **T20.** The totals line taken from a list of one extra count, or of more: equivalent, because a second extra count asks the same question whichever is taken for the totals line.
 - **T21.** The default number of repairs is 0: the default is T05's pinned constant and T22 passes the value explicitly.
-- **T21.** The allocation is a constant 0.5/0.5 in the call to `run_counts`: both runs are 50/50; the two ends of the seam are pinned in T20 (the order of the shares) and T04 (90/10, control share first).
 - **T21.** The test for a stop asks for both arms missing (or becomes `and`): equivalent, because a `CountsCheck` has both arms or neither.
 - **T22.** Only a missing spec stops the run: equivalent, because a mapping that checked out has a spec exactly when it has a data map, and the extra condition only narrows a type.
 - **T22.** The JSON is not scanned (a change of the test's own scan): survives by construction.
@@ -30890,11 +32274,11 @@ Each writer asked, of every test row, helper and line of code, whether anything 
 - **T15.** The V2 row "a wrong number" (the contract's sample line is asserted whole by the two-wrong-numbers row); V6 rows for `p < 0.001` and for a range written with *between* (T01's hedge rows own them); the honest rows "two entries cited" and "a rule id, a duration, a date and a 95% interval" (T01's scan rows cover them); the contract's rows for a sign flip, a fraction as a count, `2.3%` against a pp entry and a hidden zero-width number (they test `agrees` and `scan`, whose tables have them); the real-ledger case "a number six entries write"; and the verbatim quoting of Referee's own words in the real-run test. The per-call cache of entry figures and its change were deleted with it: nothing but speed needed it (0.3 s with it and 2.9 s without, for 1,200 wrong figures against 60 entries; 4.7 s and 50 s against 1,000).
 - **T16.** From 76 first-draft cases to 63: V5 rows for a gate closed by `no_verdict` and by randomisation alone (a test over every code of the table closes causal wording by each), the V5 row "open gate, claim causal needs no word", the noun *effect*, a capitals row, a single-code row and a separate demo test, the V7 row "allowed under clear", `hold`, `rerun` and `fix_tracking` as three rows (one test over the live `ACTIONS`), V7 rows `any-section` and `the-test-of-a-hypothesis`, and a second hyphen row. The 108-change matrix was run again after the cuts (107 caught); seven more changes, made after the code for the codes added later, are caught on the 68-case suite. After the review the module was rewritten (the lists, how a text is made plain, the cite of V5, V9) and the matrix was made again on the code as it stands: 226 changes on the 201-case suite, 225 caught; a first run of 192 changes had caught 180 and shown twelve gaps, answered by rows, a more general rule and two cut entries (the non-breaking hyphen, a trust condition on the cited entry).
 - **T17.** Rows cut after a matrix recomputed from the run of 118 cases showed none of them was the only failing test of any change: 34 of the 45 rows of the whitelist test, 4 rows of the malformed-answer test, 4 of the quote test and 4 of the claim-check test. One row (an exact figure beside a hedged one) was added back after a surviving change. 118 cases at the largest, 73 now; all 134 changes are caught.
-- **T18.** With the 238-change matrix run again on the cut version (same result): nine of ten caveat rows (one test keeps `allow_list_ship` and `no_export_time` together), the clear 21-day row of the findings test, two rows of the allow-list note test, the small-count row, hostile-text rows merged from 13 to 10, and three prose rows (`0.5/0.5`, `#hashtag`, `-3.5%`). Code cut: the WITHHELD branch of the entry line (unreachable), showing the label only when the quote is empty, and the public heading constants (the section scoping of V8, cut as redundant, was put back for the fixes of the review, with a row of its own: a file named like a finding satisfied the search of the whole text). No test helper module, golden file or recording helper. Fourteen changes made after the code, for the lines added later, are caught on the 59-case suite, and six more for the fixes of the review on the 60-case suite; seven more, for the line of an empty section and the list of rules, are caught on the same suite.
+- **T18.** With the 238-change matrix run again on the cut version (same result): nine of ten caveat rows (one test keeps `allow_list_ship` and `no_export_time` together), the clear 21-day row of the findings test, two rows of the allow-list note test, the small-count row, hostile-text rows merged from 13 to 10, and three prose rows (`0.5/0.5`, `#hashtag`, `-3.5%`). Code cut: the WITHHELD branch of the entry line (unreachable), showing the label only when the quote is empty, and the public heading constants (the section scoping of V8, cut as redundant, was put back for the fixes of the review, with a row of its own: a file named like a finding satisfied the search of the whole text). No test helper module, golden file or recording helper. Fourteen changes made after the code, for the lines added later, are caught on the 59-case suite, and six more for the fixes of the review on the 60-case suite; seven more, for the line of an empty section and the list of rules, are caught on the same suite; nineteen more, for the lines of a per-arm summary that the review of the counts path changed (the key in the sample ratio line, the line beside the interval of small counts, the layout of both tables), are caught on the 63-case suite. The small-count row cut in the first round has no copy among them: the line beside the interval is a line of its own, with its own rows in the sample ratio test.
 - **T19.** Rows cut with 45 of 45 changes still caught: the tamper row "a changed rate" on the clean run (T15's real-run test quotes every entry of that run in every form), the contract's "one sentence that breaks V1, V2 and V7" (the two failing sentences of the repair row break V1 with V2 and V1 with V2 and V7), the repair row `no-repairs`, and two of three rows of the blocker-mention test; the 10 changes of the fixes of the review are caught on the 20-case suite. Never built: "a causal phrase under invalid" and "ship without the gate" on the committed run (the two verdict flips run the same code).
-- **T20.** Cut because every change was still caught: attack rows `an-arm-that-is-not-on-its-line` and `two-metrics-and-no-key`, the allocation rows `1/3, 1/3, 1/3` and `Dates such as 2026/05/05`, the control-clause rows `a control group` and `Users in a control group see the old page`, two rows of the counts-path selector test, one of two "neither" rows, and a one-letter key row replaced by a two-letter one: from 175 to 166 collected cases. Code removed as redundant, none of it guarded by any row: the exact, unit and value conditions of a count cell, the empty-name guard in `control_clause_names`, `.strip()` in `_whole`, the lookarounds of the split and percentage patterns, three type checks on the rate cell and duplicate layout conditions. 203 of 204 changes are caught, and every one of the 166 cases fails under at least one change.
-- **T21.** Sixteen assertions and one condition cut after the first full version: the 69 changes of that time were run again on the file as it was before the cuts and the same 66 were caught, so none of the 16 caught anything the rest does not. The two `render_markdown` and `render_json` calls at the end of `run_counts_readout`, which the contract asked for to catch rendering bugs, were not made: with them the same 7 cases pass, and `write_outputs` renders both texts before it writes either. No test dropped whole.
-- **T22.** Nine assertions cut after the first full run (65 changes, 61 refused; every change refused before is still refused, two by one test fewer): in the invalid-export, clean, allow-list, decrease, no-data, golden and hostile tests, each repeating another test or an assertion beside it. The extra `render_json` call of the contract was not made (as in T21). No separate test of the progress lines (asserted in cases 2, 5, 6 and 7 and in the two stop rows), none that a `ProposerError` propagates (the function catches nothing), no golden for the counts path or for `readout.json`, no names-pin test, no test of the temporary folder on the success path.
+- **T20.** Cut in two rounds, each time because every change was still caught. First round: attack rows `an-arm-that-is-not-on-its-line` and `two-metrics-and-no-key`, the allocation rows `1/3, 1/3, 1/3` and `Dates such as 2026/05/05`, the control-clause rows `a control group` and `Users in a control group see the old page`, two rows of the counts-path selector test, one of two "neither" rows, and a one-letter key row replaced by a two-letter one: from 175 to 166 collected cases; code removed as redundant, none of it guarded by any row: the exact, unit and value conditions of a count cell, the empty-name guard in `control_clause_names`, `.strip()` in `_whole`, the lookarounds of the split and percentage patterns (they came back with the limit of 16 digits, and two rows), three type checks on the rate cell and duplicate layout conditions. Second round, for the review of the counts path: seven attack rows that another row repeats (a header wrapped over two lines, a Word table with thousands commas, a percent and a hedged cell read as a count, a Markdown table that is one paragraph, a count inside a cell, a rate cell at a rounding tie) and the five tables that only they used, the 18 changes that they caught being still caught by other rows; six more rows that a minimalism review proposed to cut stayed, each the only catcher of a hand-made change; and code that no change was seen in (the guards of an empty word, an empty name and an empty set of phrases, the filter of the key's rows above the header, the parent call of the stop, a function whose list was only read as yes or no). 266 of 267 changes are caught (the one that is not is equivalent), every one of the 232 cases fails under at least one of them, and 78 of 975 operator changes are caught by no case, of the five kinds that Step 5 lists.
+- **T21.** Sixteen assertions and one condition cut after the first full version: the 69 changes of that time were run again on the file as it was before the cuts and the same 66 were caught, so none of the 16 caught anything the rest does not. The two `render_markdown` and `render_json` calls at the end of `run_counts_readout`, which the contract asked for to catch rendering bugs, were not made: with them the same 7 cases of the first version passed, and `write_outputs` renders both texts before it writes either. No test dropped whole. The review of the counts path added one test, of three rows, for the split that reaches Referee's check in the order of the arms (a constant split could not be seen by any run, all of which were 50/50).
+- **T22.** Nine assertions cut after the first full run (65 changes, 61 refused; every change refused before is still refused, two by one test fewer): in the invalid-export, clean, allow-list, decrease, no-data, golden and hostile tests, each repeating another test or an assertion beside it. The extra `render_json` call of the contract was not made (as in T21). No separate test of the progress lines (asserted in cases 2, 5, 6 and 7 and in the two stop rows), none that a `ProposerError` propagates (the function catches nothing), no golden for `readout.json`, none for the counts path (T18 pins the header line, the separator line and the blank line of its two tables, and T18 and T21 the content: a layout that nothing pinned let a table render as plain lines and a sentence become a row), no names-pin test, no test of the temporary folder on the success path.
 - **T23.** A row that blocks the SDK inside the test process was never written: it cannot see an import at the top of a module (against a `cli.py` with `import anthropic` at its top that row passed, while the fresh-interpreter test failed). The wrong-flag cases are one four-row test. Not written because something else holds it: the console script and `python -m` (typed in Step 4 and checked by the replay), a row for an unreadable replay file, the `--help` text, and the order of `--inputs` (nine tests refuse a reversed order through the committed replays). Four rows are kept although no change is caught by them alone: `exit[ok]`, `exit[used_up_replay]`, `live[without-the-sdk]` and `live[without-credentials]`; they are the status table's rows for 0 and 4 and the two causes of a live run that cannot start.
 - **T24.** No pytest test of the README (a test of prose only matches prose): three one-line shell checks catch 12 of 12 changes of the status sentence, the D9 wording and the example commands, each by exactly one check. Not written: a fourth check that every `--help` flag appears in the README; a check of the README's numbers against the code's constants (three such changes stay green and are named in Step 5 and in the limits); the contract's literal scan of docstrings for a status claim (it would fail at once on the module docstring of `readers/image.py`, which says nothing has met the real API; reported as a finding instead); a command for "without credentials the run ends with status 4" (T23's test covers it); and a link check. The README's prose was cut from about 5,700 to 5,570 words in two passes.
 - **T25.** Not written: an image pre-flight on a blank PNG (the rehearsal ran the snippet through its no-key and failure paths, and the pre-flight on the command line already shows the missing-credentials message, status 4, nothing written); a column of first-draft problems per rule in the table; `readout.md` files under `examples/live` (the JSON holds the same kept sentences, the dropped ones and every raw answer); hand-written reference replays for the two metric-key runs; a run with a Word brief (the model never sees a `.docx`, and T07 tests the reader offline); a README skeleton with empty slots (a numbered list instead, so the plan holds no placeholder); and the quoting of any output of the stand-in server (it would look like a result).
@@ -30984,11 +32368,11 @@ The integrator made six fixes after the writers' reports; the sections quote the
    - **Rejected:** A new command or flag; a model call to choose the path; means and standard deviations (no Referee function: a second engine); more than two arms; a third task that only splits a function.
 18. **Counts claims: the model cites cells and writes the numbers it read; code verifies everything else and reads the allocation itself**
    - **Choice:** Checks: whole counts written in digits, successes at most units, one table, arms as rows or as columns, each arm's name on its line, exactly two arms (a totals line left out; for a table of several metrics the rows of one metric, by the metric key below), the control from the table's own words or a document clause of one of two closed forms (never defaulted; a table and a clause that disagree are a question), an optional rate cell against successes over units, what a success is (units, with a quote), and the allocation read by code from a document clause with a closed grammar, never from a table. Small counts (fewer than Referee's SMALL_COUNT of 10 successes or failures in an arm) warn in a caveat and never refuse. No direction claim.
-   - **Why:** A scratch attack table of 50 rows behaved as designed and 17 of 20 single-rule mutants were killed (16 of the rows suffice); S2's four checks alone leave five silent wrong-mapping classes (cross-row or mixed cells, a totals row, a third arm or several rows per arm, swapped roles, 1.000). Warn and not refuse because the readout has no verdict, causal wording or ship and Referee already refuses the impossible cases; Referee's own docstring calls the Wald interval unreliable for a small group and 10 is its number for that. An investigator's exact enumeration (not re-run here) found coverage as low as 0.74 in small unequal arms and not below 0.94 with 10 successes and 10 failures per arm. Direction is dropped because no gate, number or question reads it.
+   - **Why:** A scratch attack table of 50 rows behaved as designed and 17 of 20 single-rule mutants were killed (16 of the rows suffice); S2's four checks alone leave five silent wrong-mapping classes (cross-row or mixed cells, a totals row, a third arm or several rows per arm, swapped roles, 1.000). Warn and not refuse because the readout has no verdict, causal wording or ship and Referee already refuses the impossible cases; Referee's own docstring calls the Wald interval unreliable for a small group and 10 is its number for that. An exact enumeration of Referee's unpooled 95% Wald interval for the difference (every outcome of arms of 20 to 500 units, success rates in steps of 0.05, run again in the review of this plan) gave a coverage of 0.919 at the least when each arm is expected to hold 10 successes and 10 failures (20 units each, rates 0.5 and 0.5; 22.5% of 5,476 grid points fall below 0.94), 0.937 at the least when the observed counts pass Referee's guard of 10 successes and 10 failures per arm, and 0.40 when a small arm of 10 units meets a large one of 500 (rates 0.05 and 0.04). So the interval printed here can cover well under 95%: the caveat says so, a line beside the interval says so when the guard is not met, and the better intervals (Newcombe's, Agresti and Caffo's) stay unbuilt because the owner chose no second statistics engine. Direction is dropped because no gate, number or question reads it.
    - **Rejected:** A model-written allocation share; a default control (first row, A); a bag-of-words test of the control clause (a reviewer showed the article a, a negation and a role reversal pass it); scanning for rate-like cells (a false alarm on a real VWO sample whose percent columns are probabilities); Newcombe, Agresti-Caffo or Fisher code (a second engine); refusing small counts.
 19. **Counts path: a metric key reduces a table of several metrics to one metric (the owner's answer B2)**
    - **Choice:** A table that holds several metrics (a goal, metric or event column, two arm rows per metric) is read for the ONE metric the brief names: each arm cites the cell of that column on its own row, the two cells are in one column and equal in text, a sentence of the brief (a quote of its own, key_evidence, beside the metric quote) writes that metric as a whole phrase and no other value of the column, and exactly two arms remain among the rows of the key (a row with a blank key counts as a row of the key). The key, the brief's sentence and the other values left out are printed. Whatever code cannot prove is a repairable problem or a question: three arms under a key, two grouping columns, a merged or blank metric cell and a key that no sentence can name stay stops.
-   - **Why:** The owner chose B (a metric selector) against the recommendation. The brief's sentence is a claim of its own because the metric quote must say what a success is, and one paragraph should not have to do both jobs (a brief of bullets, or an Optimizely-style table whose own numerator-type cell says units); the prototype in both forms (the metric quote itself, or a separate claim) differs by about 15 lines and 3 rows. The real footprint is larger than the owner's estimate of about 40 lines and 5 test rows: 19 rows are the minimum that kills every single-check mutant of the selector but one (an old row kills that one; 20 are shipped, the first 17 having left four refusals unguarded, which the review found) and the real code is expected at about 90 to 140 lines, because the attack table showed that wrong readouts need the extra checks (the sentence must come from the brief, blank-key rows count, no other value of the column may be written, a key must be nameable). A random test of 60,000 multi-metric tables found one residual hole, a longer metric name in the brief that contains the key and is not a value of the table (112 of 5,159 accepted claims in a generator with one such pair of names), which the README states.
+   - **Why:** The owner chose B (a metric selector) against the recommendation. The brief's sentence is a claim of its own because the metric quote must say what a success is, and one paragraph should not have to do both jobs (a brief of bullets, or an Optimizely-style table whose own numerator-type cell says units); the prototype in both forms (the metric quote itself, or a separate claim) differs by about 15 lines and 3 rows. The real footprint is larger than the owner's estimate of about 40 lines and 5 test rows: 19 rows are the minimum that kills every single-check mutant of the selector but one (an old row kills that one; 20 are shipped, the first 17 having left four refusals unguarded, which the review found) and the real code was expected at about 90 to 140 lines (as built, 151 formatted lines and 32 rows), because the attack table showed that wrong readouts need the extra checks (the sentence must come from the brief, blank-key rows count, no other value of the column may be written, a key must be nameable). A random test of 60,000 multi-metric tables found one residual hole, a longer metric name in the brief that contains the key and is not a value of the table (112 of 5,159 accepted claims in a generator with one such pair of names), which the README states; that generator never cut a quote inside a sentence, so the cut quote that the review of the counts path found (and the code now closes by judging the sentence) was outside what it could find.
    - **Rejected:** An arm selector (the owner declined it: three arms stay a question; the one real vendor sample read has three variations for each goal); wide layouts with the metrics as columns (a wrong pair of count columns would pass as before); a closed list of metric words (any list is vendor-specific); restricting the key to metrics (code cannot tell a metric from a segment or a day: any column value the brief writes is read and printed, dates and numbers are refused); the metric quote itself as the key sentence (smaller, but one paragraph must then say both what a success is and which metric); a closed clause grammar for the key sentence (about 10 lines and 8 rows, and a bullet brief would have to say 'The primary metric is X.' exactly).
 20. **After a failed sample ratio check the sender's own printed figures are withheld too (the owner's answer B3)**
    - **Choice:** When the check of a counts run flags, counts.sender_figure_ids names every parsed table cell (recognised by the start of its location, so a header with a line break hides nothing) except the four registered count cells and every entry read from an image; Ledger.withhold blanks them (id, label, file, location and trust stay; text, value and unit are destroyed; withheld true) before the draft is asked for; V1 refuses a sentence that cites one; the report and readout.json print them without text, and on the counts path the map and image attempts are shown by hash like the draft's (an image answer lists every figure it read and a problem line can print a cell's text). Numbers a document states in its text (paragraphs, headers, footers, comments, a table pasted into a Markdown or text file) stay citable and the README says so. The per-player invalid path is not part of the answer and withholds nothing of the kind.
@@ -31185,6 +32569,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 - That a ship under the allow-list is a sound recommendation: it is the owner's judgement (A2), made on the design stage's own run of Referee on one 28-day export with a fading effect, which this task does not re-run.
 - When T09 was written its consumers (T16, T18, T22) did not exist; their tests are the first to exercise the gates block of `readout.json` and the reasons that carry no number.
 - That a test that ran to its plan is not read as short, beyond generated exports: 180 generated tests of 7 to 28 days (20 to 40 players a day) were none closed by the rule, and 8 of 40 tests of 14 days with 3 players a day span 13 days and would be (measured once, outside the replay); how a real test's assignments fall is not known.
+- That a design registered as `fixed_horizon` was in fact read once, at its planned end: nothing in the data says how often it was read, so the stopping-rule condition reads the registration only and the README says so.
 - No model, key or network is involved in this task, so nothing about a live run is claimed.
 
 **T10, field table.**
@@ -31237,7 +32622,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 **T16, V5, V7 and V9.**
 
 - That a real model, sent these repair lines, changes the sentence: the live drop and repair rates for V5, V7 and V9 are unknown. The windows of V9 (four words after `verdict`, two before it, two after Referee's name), the look-alike table (15 Latin letters) and the word lists are the writer's judgement and were not measured on live prose: V9 reads words, not meaning (`Referee found no blocking problems` passes), and a refused harmless sentence (`a release date`, `the cause of the unequal arms`) costs a repair round.
-- That `compute_gates` makes every code of the table on a real run: the demos show `verdict_caution`, `guardrail_finding`, `verdict_invalid`, `design_revise`, `not_significant`, `not_randomised` and `several_arms` on real gates; `no_verdict`, `plan_too_short`, `data_spans_three_weeks`, `windows_open`, `direction_unregistered`, `alpha_too_high`, `guardrail_not_verified`, `ran_short_of_plan` and `exposure_after_treatment` are read here from hand-made gates (T09's ladder produces them).
+- That `compute_gates` makes every code of the table on a real run: the demos show `verdict_caution`, `guardrail_finding`, `verdict_invalid`, `design_revise`, `not_significant`, `not_randomised` and `several_arms` on real gates; `no_verdict`, `plan_too_short`, `data_spans_three_weeks`, `windows_open`, `direction_unregistered`, `alpha_too_high`, `sequential_not_checked`, `guardrail_not_verified`, `ran_short_of_plan` and `exposure_after_treatment` are read here from hand-made gates (T09's ladder produces them).
 - The writer could not replay the plan end to end; only the section's own file blocks (checked equal) and commands (run for real) were verified.
 
 **T17, mapping.**
@@ -31272,9 +32657,10 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 - Whether the API accepts `COUNTS_SCHEMA`: it passes the plan's subset checker only.
 - The question texts are pinned verbatim, but no data owner has read them.
 - No real vendor file was read; every table in the tests and the example is synthetic.
-- The planning prototype's 60,000-table test and its mutation matrices were not re-run against this code.
+- The planning prototype's 60,000-table test and its mutation matrices were not re-run against this code; the generator of that test never cut a quote inside a sentence.
 - The order in which rules 1 to 9 run is not pinned by any row where two rules fire at once.
-- The one surviving change (a name found on one label is enough) is argued equivalent, not proved; the expected outcomes of the rows were written by the same hand as the code.
+- The one surviving hand-made change (the totals line taken from a list of one extra count) is equivalent by construction: a second extra count asks the same question whichever is taken. The expected outcomes of the rows were written by the same hand as the code.
+- 78 of 975 operator changes of `counts.py` are not caught (a script of this plan's minimalism review, not the repository's mutation tool, which was not run): the type aliases and dataclass flags, the place names and the tails of problem lines where no row compares them, constants that the cases read from the module, equivalent changes, and the reading of a half-filled claim as no claim (which ends as a question or a problem a step later, never as a readout).
 - Referee's counts-level functions are not run here: `counts.py` imports no Referee name, and `referee_bridge.run_counts` is called from T21.
 
 **T21, counts readout.**
@@ -31282,7 +32668,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 - A real model call: how a live model answers the counts prompt, and the draft prompt for a verdict `none` with WITHHELD entries, is untested (replays ignore prompts; only substring tests in T13 and T20 read them). Whether a live draft survives V1 to V7 and V9 on the counts path, and how often sentences are dropped, is unknown.
 - That the hand-written draft replay reads as honest and useful to a person: it was written by the writer of the rules, to pass them, and checked against the numbers of the real run; nobody else has read it.
 - The by-value scan looks for 111 forms of 16 numbers (11 that Referee returns for the comparison, 5 that the sender printed); a number spelled in words or rounded in another way is not found.
-- An unequal split through this function: a constant 0.5/0.5 or a reversed allocation in the call to `run_counts` would not be caught here (both runs are 50/50); the two ends of the seam are pinned in T20 (order of the shares) and T04 (90/10, control share first). The default value of `max_repairs` is not pinned at this level (T05 pins the constant; T22 passes the value).
+- An unequal split through the flagged run: the seam test runs a 90/10 split once, with a draft of one sentence (the split reaches Referee's check in the order of the arms, and no split is run when none is stated), but the flagged run, whose draft cites the sender's figures, is 50/50. The default value of `max_repairs` is not pinned at this level (T05 pins the constant; T22 passes the value).
 - A Word table as the sender's table in a flagged run end to end (T20 tests `sender_figure_ids` on one), and a sender's hostile text in a printed cell on this path (T18 tests the escaping).
 
 **T22, readout pipeline.**
@@ -31350,7 +32736,7 @@ Options:
 Options:
 
 - **A: stop with questions unless the inputs map onto the per-player contract.** Not built (the design stage's recommendation, which the owner did not choose): exit 5 with the exact list of what is missing; a per-arm summary would stop there.
-- **B: also a counts-level readout without a Referee verdict.** What the plan builds (the owner's answer), as two new tasks (a counts mapping and a counts readout) plus edits of thirteen tasks not yet built. Accepted: one small CSV or Word table with exactly two arms and one yes-or-no metric, whole-number counts of units and of successes, arms as rows or columns; the model proposes which cells, code checks every claim; Referee's srm_test (only when a brief states the split), proportion_interval and two_proportion_difference give the numbers. No Referee verdict, no causal wording, no ship (hold, rerun, fix_tracking stay open), no effect number when the sample ratio check flags; a code-written list says what a player-level review would have checked and this input cannot. Limits the README states: means and standard deviations, rates without counts, more than two arms, several rows per arm, counts only in an image, an unnamed control or a control the table and the brief disagree on stop with a question (a table that holds several metrics with two arms each is read for the metric the brief names: Q13, answered B; the one real vendor file read, a VWO sample with three variations for each of six goals, still stops, because three arms stay a question); when the sample ratio check flags, a dropped sentence and every attempt's raw answer are shown by code and place only, and no sentence may cite a table cell other than the four counts or a figure read from an image (B3); numbers a document states in its text stay citable.
+- **B: also a counts-level readout without a Referee verdict.** What the plan builds (the owner's answer), as two new tasks (a counts mapping and a counts readout) plus edits of thirteen tasks not yet built. Accepted: one small CSV or Word table with exactly two arms and one yes-or-no metric, whole-number counts of units and of successes, arms as rows or columns; the model proposes which cells, code checks every claim it can: that the four cells are whole counts under headings that do not say rate, share, mean or deviation, line up in one table and belong to two arms named in one column, that every other line of the table holds a count of its own or is asked about, and that the control, the split and what a success is are quoted from the documents (every sentence of which code reads, so that two statements that disagree are a question); it does not prove which count column is the denominator (assigned players, analysed players or sessions) or that the model's units for a success are true, and prints the quote and an assumption line for a person to judge; Referee's srm_test (only when a brief states the split), proportion_interval and two_proportion_difference give the numbers. No Referee verdict, no causal wording, no ship (hold, rerun, fix_tracking stay open), no effect number when the sample ratio check flags; a code-written list says what a player-level review would have checked and this input cannot. Limits the README states: means and standard deviations, rates without counts, more than two arms, several rows per arm, counts only in an image, an unnamed control or a control the table and the brief disagree on stop with a question (a table that holds several metrics with two arms each is read for the metric the brief names: Q13, answered B; the one real vendor file read, a VWO sample with three variations for each of six goals, still stops, because three arms stay a question); when the sample ratio check flags, a dropped sentence and every attempt's raw answer are shown by code and place only, and no sentence may cite a table cell other than the four counts or a figure read from an image (B3); numbers a document states in its text stay citable.
 
 *Reason.* The owner chose B (the design stage had recommended A: a counts-level readout is not what Referee reviews). It adds a branch with its own rules but no second statistics engine: every number is a Referee function.
 
@@ -31519,7 +32905,7 @@ Options:
 Options:
 
 - **A: no selector; the sender cuts the table.** Not built (the design stage's recommendation, which the owner did not choose). The question says what to send; honest but narrow; the README says so.
-- **B: a metric selector in the counts mapping.** What the plan builds (the owner's answer). A metric key in rule 5 of the counts mapping (T20): each arm cites the cell of one column that writes the metric on its own row, the two cells are equal in text, a sentence of the brief (a quote of its own, key_evidence, beside the metric quote, so that one paragraph need not say both what a success is and which metric) writes that metric as a whole phrase and no other value of the column, and exactly two arms remain among the rows of the key. Turns such cuts from a question into a readout when each metric has two arms. Not built, as asked: an arm selector (three arms for one metric stay a question) and wide layouts with the metrics as columns. A segment or a day that the brief names is read too and printed as such, so such a column can also reduce three arms to two (the report prints the key and the values left out); a longer metric name in the brief that contains the key passes (documented). The footprint is larger than the estimate of about 40 lines and 5 test rows: the measured minimum is 19 rows (20 shipped) and about 90 to 140 lines, that is about four times the rows and two to three and a half times the lines, because the attack table showed that wrong readouts need more checks.
+- **B: a metric selector in the counts mapping.** What the plan builds (the owner's answer). A metric key in rule 5 of the counts mapping (T20): each arm cites the cell of one column that writes the metric on its own row, the two cells are equal in text, a sentence of the brief (a quote of its own, key_evidence, beside the metric quote, so that one paragraph need not say both what a success is and which metric) writes that metric as a whole phrase and no other value of the column, and exactly two arms remain among the rows of the key. Turns such cuts from a question into a readout when each metric has two arms. Not built, as asked: an arm selector (three arms for one metric stay a question) and wide layouts with the metrics as columns. A segment or a day that the brief names is read too and printed as such, so such a column can also reduce three arms to two (the report prints the key and the values left out); a longer metric name in the brief that contains the key passes (documented). The footprint is larger than the estimate of about 40 lines and 5 test rows: as built it is 151 formatted lines and 32 test rows (the planning prototype measured a minimum of 19 rows and about 90 to 140 lines), that is about six times the rows and about four times the lines, because the attack table showed that wrong readouts need more checks.
 
 *Reason.* The owner chose B against the recommendation (A): a table that holds several metrics with two arms each is read for the metric the brief names, instead of stopping with a question. The investigation measured the real footprint and the one residual hole; neither changes the choice and both are in the README.
 
@@ -31540,7 +32926,7 @@ The sections, and the code and comments they quote, use short labels for the ans
 | B3 | follow-up to Q2 | After a failed sample ratio check on a per-arm summary the effect is withheld, and no sentence may cite the sender's own printed figures: table cells other than the four registered count cells, and figures read from images. Numbers a document states in its prose stay citable (the README states the limit). The per-player invalid path is not part of this. |
 | D1 to D9 | Q1 to Q9 | The design stage's labels for the first nine questions; each question above carries its label in brackets. |
 
-The B labels are the answers of the second round; the A labels came before them. Q13's own text says that the footprint of the owner's choice (about 90 to 140 lines and about 20 test rows) is larger than the estimate it was chosen on (about 40 lines and 5 rows).
+The B labels are the answers of the second round; the A labels came before them. Q13's own text says that the footprint of the owner's choice (as built, 151 formatted lines and 32 test rows; the planning estimate was about 90 to 140 lines and about 20 test rows) is larger than the estimate it was chosen on (about 40 lines and 5 rows).
 
 ### Settled earlier
 
