@@ -140,3 +140,10 @@ def load_spec(path: str | Path) -> ExperimentSpec:
 def load_release_spec(path: str | Path) -> ReleaseSpec:
     """Read, parse and validate the release spec file at `path`."""
     return parse_release_spec(_read_file(path), source=str(path))
+
+
+def load_yaml(path: str | Path) -> Any:
+    """The one YAML document of the file at `path`, as plain data, with a spec's refusals
+    (a repeated key, an alias, a merge key, a key that is not text). For the files an export
+    carries beside its data, such as a release export's KPI catalogue; `LoadError` otherwise."""
+    return _read_yaml(_read_file(path), str(path))
