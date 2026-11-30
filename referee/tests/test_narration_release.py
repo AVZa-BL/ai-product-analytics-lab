@@ -364,3 +364,22 @@ def test_a_report_with_no_blocking_rule_says_none_in_its_frame(capsys, tmp_path:
     _, out, _ = page(capsys, tmp_path, None, quiet)
 
     assert "Verdict: watch. Blocking rules: none. Findings: 0 blockers, 3 warnings, 1 info." in out
+
+
+def test_a_compound_question_that_keeps_the_checked_intent_is_still_refused(
+    capsys, tmp_path: Path
+) -> None:
+    _, out, _ = page(capsys, tmp_path, "Should we ship it, and what was checked?")
+
+    assert "Question understood as: a question this layer does not answer." in out
+    assert "does not decide whether to keep, ship or roll back" in out
+
+
+def test_the_problems_listed_are_capped_but_all_of_them_are_counted() -> None:
+    report = copy.deepcopy(REPORT)
+    report["spec"]["x"] = [float("nan")] * 1_500
+
+    with pytest.raises(ReportError) as caught:
+        check_release_report(report)
+
+    assert (len(caught.value.problems), caught.value.total) == (1_000, 1_500)
