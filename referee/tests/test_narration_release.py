@@ -307,3 +307,60 @@ def test_a_question_about_why_is_answered_as_a_summary_even_if_it_names_a_result
 
     assert "Question understood as: a summary of the review." in out
     assert "[REL-011.why.1]" in out
+
+
+# --- Edges the mutation run found ------------------------------------------------------------
+
+
+@pytest.mark.parametrize("key", ["findings", "kpis"])
+def test_a_list_that_mixes_good_items_with_a_bad_one_is_refused(key: str) -> None:
+    report = copy.deepcopy(REPORT)
+    report[key].append("not an object")
+
+    with pytest.raises(ReportError, match=f"{key}: not a list"):
+        check_release_report(report)
+
+
+def test_a_number_that_is_not_finite_in_a_plain_list_is_refused() -> None:
+    report = copy.deepcopy(REPORT)
+    report["spec"]["x"] = [1.0, float("inf")]
+
+    with pytest.raises(ReportError, match="not finite"):
+        check_release_report(report)
+
+
+def test_a_compound_question_that_asks_for_a_decision_is_refused_not_answered(
+    capsys, tmp_path: Path
+) -> None:
+    """The router keeps the intent of the answerable part of a refused question (next steps here);
+    the page must still be the refusal, not the next steps."""
+    _, out, _ = page(capsys, tmp_path, "Should we ship it, and what should we do next?")
+
+    assert "Question understood as: a question this layer does not answer." in out
+    assert "does not decide whether to keep, ship or roll back" in out
+    assert "[REL-011.do.1]" not in out
+
+
+def test_the_rollback_page_lists_what_blocks_or_warns_and_leaves_out_info(
+    capsys, tmp_path: Path
+) -> None:
+    _, out, _ = page(capsys, tmp_path, "should we roll back?")
+    listed = [ln for ln in out.splitlines() if ln.startswith("  REL-")]
+
+    assert [ln.split()[0] for ln in listed] == ["REL-011", "REL-005", "REL-010", "REL-013"]
+    assert not any("REL-015" in ln for ln in listed)  # an info finding is not a reason to hold
+
+
+def test_a_report_without_an_export_time_says_so(capsys, tmp_path: Path) -> None:
+    report = copy.deepcopy(REPORT)
+    report["as_of"] = {"time": None, "source": None}
+    _, out, _ = page(capsys, tmp_path, None, report)
+
+    assert out.splitlines()[0] == "Report of release config_002, export taken not known."
+
+
+def test_a_report_with_no_blocking_rule_says_none_in_its_frame(capsys, tmp_path: Path) -> None:
+    quiet = variant(drop=("REL-011",), states={**ALL, "d7_retention": "watch"})
+    _, out, _ = page(capsys, tmp_path, None, quiet)
+
+    assert "Verdict: watch. Blocking rules: none. Findings: 0 blockers, 3 warnings, 1 info." in out
