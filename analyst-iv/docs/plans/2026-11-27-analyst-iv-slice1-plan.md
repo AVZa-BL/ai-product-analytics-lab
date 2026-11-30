@@ -10,7 +10,7 @@ Analyst's IV, slice 1: an agent that reads the messy inputs of an A/B test (a pe
 
 ## For the owner
 
-**What is built.** Analyst's IV, slice 1: 84 files in `analyst-iv/` (32 source modules, 32,639 lines in all) and 2,187 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
+**What is built.** Analyst's IV, slice 1: 84 files in `analyst-iv/` (32 source modules, 33,050 lines in all) and 2,285 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
 
 **Order.** T00 to T23 build the code, layer by layer; T24 the README; T25, the live run with an API key, is manual and yours.
 
@@ -67,7 +67,7 @@ Work task by task in the order of the index below: T00 to T24 are commits and T2
 - **Where commands run.** From `analyst-iv/` with the venv active, unless a step says the repository root: T00 Step 1 (there is no venv yet), the two patches of files outside `analyst-iv/`, and every Step 6, which goes to the repository root inside a subshell, `( cd ... && git add ... && git commit ... )`, so that the next command is still typed from `analyst-iv/`. File markers and `git add` paths are relative to the repository root.
 - **Markers.** A fenced block under `<!-- file: PATH -->` is the whole content of the file at PATH; under `<!-- patch: PATH -->` it is a diff for `git apply`, run from the repository root. A bash block headed `# expect: fail` must exit non-zero: it is the red run before the code. A text block that begins with `$ ` is that command with its real output, which ends with `(exit code N)` when N is not 0; a text block right after a bash block quotes part of its output. Paths and durations in quoted output are normalised.
 - **The six steps.** 1 write the tests; 2 run them and watch them fail; 3 write the code; 4 run the task's own tests and lint (quoted), then the whole suite and the linter, `python -m pytest -q && ruff check src tests` (typed, not quoted: its output changes with every task); 5 is evidence, a record of how the tests were checked and not an action; 6 commit. T00 has no red run, because the install needs the project files, and T24 has shell checks in place of tests.
-- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 32,744 lines (1.5 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (10,820 lines), T11 to T18 (12,604) and T19 to T24 (9,320).
+- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 33,155 lines (1.5 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (10,820 lines), T11 to T18 (12,984) and T19 to T24 (9,351).
 - **Commit messages.** The blocks give the subject line only. Add the trailers that your tooling requires: the repository's commits written by an agent end with a `Co-Authored-By` line and a session line.
 - **The plan is scaffolding.** Delete it only after T25 has been run and recorded, in the same commit as T25's edits (`CLAUDE.md`: plans are scaffolding, git keeps it).
 
@@ -113,7 +113,7 @@ What the sections use before they explain it. The labels at the end are the only
 
 ## Index of the tasks
 
-Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 2,187. Risk is the planning stage's judgement of how costly a mistake in the task would be.
+Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 2,285. Risk is the planning stage's judgement of how costly a mistake in the task would be.
 
 | Task | Title | Layer | Depends on | Files created | Tests | Risk |
 | --- | --- | ---: | --- | --- | ---: | --- |
@@ -133,7 +133,7 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 | [T13](#task-t13--draft-schema-strict-parsing-draft-prompt-and-the-evidence-rules-v1-v3-v4) | Draft schema, strict parsing, draft prompt, and the evidence rules V1, V3, V4 | 3 | T02, T03, T04, T05, T08, T09 | `tests/test_draft.py`, `tests/test_verify_evidence.py`, `src/analyst_iv/draft.py`, `src/analyst_iv/verify_evidence.py` | 67 | high |
 | [T14](#task-t14--inputs-door-validate-every-input-read-it-number-the-facts-read-images-last) | Inputs door: validate every input, read it, number the facts, read images last | 4 | T02, T03, T05, T06, T07, T12 | `tests/test_inputs.py`, `src/analyst_iv/inputs.py` | 46 | medium |
 | [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 202 | high |
-| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 251 | high |
+| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 349 | high |
 | [T17](#task-t17--mapping-claims-with-quotes-the-whitelist-of-inferable-fields-questions-instead-of-guesses-the-documents-to-verdict-chain) | Mapping: claims with quotes, the whitelist of inferable fields, questions instead of guesses, the documents-to-verdict chain | 4 | T01, T02, T03, T04, T05, T06, T07, T10, T11 | `tests/test_mapping.py`, `src/analyst_iv/mapping.py`, `examples/briefs/offer-page.md`, `examples/briefs/clean-offer.md`, `examples/replays/offer-page.map.json`, `examples/replays/clean-offer.map.json` | 176 | high |
 | [T18](#task-t18--report-markdown-and-json-every-referee-finding-rendered-by-code-v8-prose-escaping-the-counts-report-the-allow-list-note) | Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note | 4 | T02, T04, T05, T09, T11, T13 | `tests/test_report.py`, `src/analyst_iv/report.py` | 110 | medium |
 | [T19](#task-t19--verify-composed-the-draft-step-repair-then-drop-and-list-the-tamper-table-on-two-real-runs) | Verify composed, the draft step (repair, then drop and list), the tamper table on two real runs | 5 | T02, T03, T04, T05, T06, T08, T09, T13, T15, T16, T17, T18 | `tests/test_verify.py`, `src/analyst_iv/verify.py`, `examples/replays/offer-page.draft.json`, `examples/replays/clean-offer.draft.json` | 30 | high |
@@ -150,7 +150,7 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 
 **Where to read it.** GitHub may show this file as plain text or not at all: it holds 332 fenced blocks, because every file is quoted whole. Read it raw or locally; the owner's part is the end of the file (`sed -n '/^## Decisions for the owner/,$p'` prints it).
 
-**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 36 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
+**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 43 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
 
 **What a report looks like.** The three golden files quoted in [T22](#task-t22--readout-pipeline-as-a-function-offline-end-to-end-seven-cases-three-goldens-one-hostile-input) (`tests/golden/clean-offer/readout.md`, `tests/golden/offer-page/readout.md` and `tests/golden/needs-answers/readout.md`) are the `readout.md` that three offline runs write (Referee's real reviews, hand-written model answers); the README quoted in T24 gives the commands that write such a report.
 
@@ -18007,25 +18007,25 @@ Each replaced one piece of text of `verify_figures.py`; the unchanged copy passe
 
 ### Step 1 — write the failing tests
 
-Eighteen tests, 251 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
+Eighteen tests, 349 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_v5_wording_and_the_claim_flag_must_agree_with_the_gate` (13 rows) | While closed: `claim` causal is refused even when no listed word is used (also while the design review blocks with DES-007, exposure after the treatment, and the line says why); a sentence with a word and `claim` causal gets two problems, one each; one line names every word of a sentence, those of the `test` of a hypothesis included; a cite is not looked at (one reason a line). While open: causal wording flagged `claim` causal and citing a figure of the effect table passes, also among other cites, and the same wording flagged descriptive is refused (the flag is how the report and a reader find the causal readings); a causal sentence, flagged or not, with or without a listed word, that cites only a paragraph about something else, only the statement that assignment was random, or only a cell of a table whose column is called like the effect table is refused, because none of them is an effect of this comparison. | A model that writes a cause with a claim of descriptive, or claims one in words the list does not hold; a model told of one word a round (it has two repairs); a causal reading in the test of a hypothesis, which the report prints beside the reason; the spec's second condition for V5, that the entry comes from a randomised comparison, which the gate alone did not carry: a randomised run lets any sentence say `claim` causal, and a brief that describes last quarter's observational lift would have carried a causal conclusion. A sender who names a column `effect.arms` to make a cell of his own count as an effect. |
-| `test_a_word_is_found_however_it_is_written` (30 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that draws as nothing or as a blank (a format character, a Hangul filler, a variation selector, a tag character and the Braille blank, each inside `due to` and in place of the space between its words, and a Braille blank and a variation selector as the space of a ship phrase), and in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not, and a character that draws as nothing in place of the space (`due` and `to`), which a reader sees as two words and a search as one. |
-| `test_a_look_alike_letter_is_read_as_the_letter_it_looks_like` (20 rows) | Each of the 20 Cyrillic and Greek letters of the table (U+0430, U+03B1, U+0441, U+0501, U+03C5, U+0435, U+043E, U+03BF, U+03BD, U+051D, U+0440, U+03C1, U+0455, U+04BB, U+0456, U+03B9, U+0443, U+04CF, U+043A, U+03BA), put in a listed word in place of the Latin letter it looks like, still gives the line that names the listed word, once. | A word that a reader reads and a search does not (`cаused` with a Cyrillic a), one table entry deleted without notice. |
-| `test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed` (21 rows) | While a list is closed, a word whose letters are of two alphabets, and still are once the table's look-alikes are read, is refused with a line that says to write every word in one alphabet and prints the word as it was written: a Cyrillic, a Greek, an Armenian or a Cherokee letter that the table does not hold (in a causal word, a ship word and the test of a hypothesis), a table letter beside one that is not (also when a Hangul filler stands inside the word, which does not split it), and a Latin letter with no plain base (the dotless i, l and o with a stroke). A word with a letter of the phonetic alphabet (small capitals, and a letter of each of the five blocks, the first at both its ends) is refused with a line that says to write it with ordinary letters. A word wholly of one other alphabet is not refused whichever of its letters the table holds (a Greek beta, the Russian word for control, a Greek sentence), and a Russian word that the table turns into `ship` is refused as that word. | A look-alike that the table does not hold hiding a listed word, in another alphabet or in the Latin script (small capitals spell `ship` with no plain letter in it); an over-strict rule that refuses every arm named in Russian, which empties the report into Not supported. |
+| `test_v5_wording_and_the_claim_flag_must_agree_with_the_gate` (13 rows) | While closed: `claim` causal is refused even when no listed word is used (also while the design review blocks with DES-007, exposure after the treatment, and the line says why); a sentence with a word and `claim` causal gets two problems, one each; one line names every word of a sentence, those of the `test` of a hypothesis included; a cite is not looked at (one reason a line). While open: causal wording flagged `claim` causal and citing a figure of the effect table passes, also among other cites, and the same wording flagged descriptive is refused with the whole line (it says to set `claim` to causal or to say what differed instead; the flag is how the report and a reader find the causal readings); a causal sentence, flagged or not, with or without a listed word, that cites only a paragraph about something else, only the statement that assignment was random, or only a cell of a table whose column is called like the effect table is refused, because none of them is an effect of this comparison. | A model that writes a cause with a claim of descriptive, or claims one in words the list does not hold; a model told of one word a round (it has two repairs); a causal reading in the test of a hypothesis, which the report prints beside the reason; the spec's second condition for V5, that the entry comes from a randomised comparison, which the gate alone did not carry: a randomised run lets any sentence say `claim` causal, and a brief that describes last quarter's observational lift would have carried a causal conclusion. A sender who names a column `effect.arms` to make a cell of his own count as an effect. |
+| `test_a_word_is_found_however_it_is_written` (55 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that draws as nothing or as a blank (a format character, each of the four Hangul fillers, a variation selector, a tag character and the Braille blank, each inside `due to` and in place of the space between its words and between those of `go ahead`), in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each), with letters that are symbols (`ship` in a Latin letter in a box, in a circle, in brackets (small and capital) and as half of a flag: a row for each of the five kinds), with the four letters that NFKC cuts in two (`launch` with l and capital L with a middle dot, n with a preceding apostrophe and a with a right half ring), and in capitals that are drawn like Latin ones (`ship`, `launch`, `deploy` and `caused` in Cyrillic and Greek capitals). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not, and a character that draws as nothing in place of the space (`due` and `to`, `go` and `ahead`), which a reader sees as two words and a search as one, the four Hangul fillers being the ones that a reading as nothing alone would hide; a letter that is a symbol, which NFKC leaves alone or turns into three characters (`(s)`) and which draws as the letter, and a letter that NFKC cuts into a letter and a mark that stays a letter or a dot; a capital whose lower case is another letter (the lower case of Greek capital nu is a nu, which the table reads as a v). |
+| `test_a_look_alike_letter_is_read_as_the_letter_it_looks_like` (31 rows) | Each of the 20 Cyrillic and Greek letters of the table (U+0430, U+03B1, U+0441, U+0501, U+03C5, U+0435, U+043E, U+03BF, U+03BD, U+051D, U+0440, U+03C1, U+0455, U+04BB, U+0456, U+03B9, U+0443, U+04CF, U+043A, U+03BA), put in a listed word in place of the Latin letter it looks like, still gives the line that names the listed word, once; so does each of the 11 capitals that have an entry of their own, read before the case is folded (Cyrillic ve, en, em and te; Greek beta, epsilon, eta, mu, nu, tau and upsilon). | A word that a reader reads and a search does not (`cаused` with a Cyrillic a), one table entry deleted without notice; `lauΝch` with a Greek capital nu, which the folded lower case reads as a v, and `deploΥ` with a capital upsilon, read as a u. |
+| `test_a_word_of_two_alphabets_is_refused_where_it_can_hide_a_word` (59 rows) | Where a word of two alphabets can hide a word it is refused with a line that says to write every word in one alphabet and prints the word as it was written, after NFKC (the Greek lunate sigma is a final sigma). While a list is closed that is any word whose letters are of two alphabets, and still are once the table's look-alikes are read: a Cyrillic, a Greek, an Armenian or a Cherokee letter that the table does not hold (in a causal word, a ship word and the test of a hypothesis), a table letter beside one that is not (also when a Hangul filler stands inside the word, which does not split it), a Latin letter with no plain base (the dotless i, l and o with a stroke) and Latin letters glued to Han ones (`App` and two Han letters). The whole line is pinned, with what the word can hide. A word with a letter of the phonetic alphabet (small capitals, and the first and the last Latin letter of each of the five blocks) is refused with a line that says to write it with ordinary letters. A word wholly of one other alphabet is not refused whichever of its letters the table holds (a Greek beta, the Russian word for control, a Greek sentence), and a Russian word that the table turns into `ship` is refused as that word. Han, kana and zhuyin are one alphabet: a name of kanji, katakana and the prolonged sound mark, of hiragana and kanji, of kanji and the iteration mark, and of a zhuyin letter and a Han one is no mix. While no list is closed, V9 refuses a word of two alphabets only when it can be a word that it reads (a verdict word, a verb of Referee's, verdict, its plural, the name Referee, a form of recommend or a ship word of three letters or more, with every letter that is no ASCII letter standing for any letter): the Greek lunate sigma in `cleared` is refused in a clear, an allow-list, an invalid and a closed run, and so is a letter that no table holds in each kind of those words; a unit (the microsecond, a delta before `pp` or `CR`) is not, in a clear and in an allow-list run, while a closed list refuses it as before and V9 draws no third line; nor is a delta before one letter (`Δt`) or two that spell no word (`Δpt`), nor a word of Hangul and Han letters with no Latin letter. A filler between `Referee` and a word with a lunate sigma does not glue the two into a word that hides the shape of one. When a verdict line and a line for a hidden word are both drawn, the verdict line comes first. | A look-alike that the table does not hold hiding a listed word, in another alphabet or in the Latin script (small capitals spell `ship` with no plain letter in it); an over-strict rule that refuses every arm named in Russian or in Japanese, which empties the report into Not supported; a unit such as the microsecond refused in a clear run, where no list looks at the letters; the name, a verb or a ship word hidden from V9 with a letter that no table holds; the last letter of a block of the phonetic letters taken for a Latin letter with no plain base, which an input can excuse. |
 | `test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base` (8 rows) | A word with a Latin letter that has no plain base is let through when an entry of the ledger writes it (in its text or label, in any case), in every state, so that an arm named `Københavns` can be named; it is refused when no entry writes it or only another spelling, and small capitals and a Cyrillic letter are refused even in a word that an input writes. | An arm that no sentence could name; an exception wider than the letters it is for. |
 | `test_v7_ship_only_when_the_gate_allows` (17 rows) | A ship action is refused with one V7 line that spells out the reason of the gate's first code and then lists every code, for each of the sixteen codes of the ship gate (no_verdict, verdict_invalid, verdict_caution, design_revise, not_significant (its line says that not every comparison of the primary metric is significant), direction_unregistered, alpha_too_high, sequential_not_checked, guardrail_finding, guardrail_not_verified, not_randomised, several_arms, plan_too_short, ran_short_of_plan, windows_open, data_spans_three_weeks; the line for a two-sided hypothesis says to register increase or decrease to allow a ship, and the line for a sequential stopping rule says that Referee cannot check it, that its p value is for one look at the planned end and that a ship needs a test that was analysed once, at its planned end); the row for verdict_caution is the gates of the clean run with a guardrail at tolerance 0.5, with the demo's exact line; the row for windows_open uses gates of a clear verdict and its text names the open outcome windows and neither the verdict nor the allow-list (B1); the same action passes when the gates allow ship, also under verdict caution through the allow-list (A2). | Recommending against Referee, against the allow-list's own conditions or on a summary; a text that says a verdict where there is none; a ship gate read as "the verdict is clear", which would close the allow-list's path. |
 | `test_v7_every_action_but_ship_is_never_refused` | `hold`, `rerun` and `fix_tracking` (every member of `ACTIONS` but `ship`) pass against gates closed by every code at once. | A closed gate that leaves the model nothing to recommend. |
 | `test_every_code_the_gates_can_list_has_a_text` | Every code in `SHIP_BLOCKERS` closes ship with one V7 line that lists the code, and every code in `CAUSAL_BLOCKERS` (`no_verdict` and `not_randomised` as well as `verdict_invalid`) closes causal wording with one V5 line that lists it; the codes are read from the live tuples of `gates`. | A blocker added to `gates.py` with no text here, which would stop a real run with an internal error at the first sentence it closes; causal wording closed only by the verdict word, which would leave a summary or a non-randomised comparison open. |
 | `test_ship_wording_is_looked_for_as_whole_words_outside_a_ship_and_only_while_closed` (8 rows) | A ship action that also says `ship` is one problem, not two; the same wording is not looked for while ship is allowed; `relationship` is not `ship`; a verb and its particle are one phrase with three words between them (`Roll the new offer out`) and are not with four; `turned out larger on the second day` and `turned to the page on Monday` are no `turn ... on`, since the words between may not be `out` or `to`; the nouns `adoption`, `promotion` and `enablement` are not listed. | A double count that costs a repair round; a ship that the gates allow but the model cannot write; every sentence with `relationship`, `ownership` or `membership` in it dropped; the object between the verb and its particle (`Roll variant_b out`, `Take it live`) as a way round the list; every `turned out` of an honest report refused as a ship; the nouns of an A/B report refused as ships. |
-| `test_every_form_of_a_listed_phrase_is_refused_while_its_list_is_closed` (38 rows) | Every phrase of the two lists, 57 of causal wording and 83 of ship wording, in a sentence of its own, is refused while its list is closed, with a line that names it. A row holds a verb or a noun with every form it is written in (the third person, past, participle and -ing form, or the plural: `turn on`, `turns on`, `turned on`, `turning on`; `effect of`, `effects of`; for `drive` `drives`, `drove`, `driving` and `has`, `have` and `had driven`) and a row has the causal phrases that have no other form (`because`, `due to`, `thanks to`, `as a result of`, `responsible for`, `attributable to`, `driven by`); a `...` in a phrase stands for up to three words and each form is tried with it empty and with one word in it (`turn on`, `turn it on`). The 35 words that the causal list held before the forms were added and the 52 of the ship list are all among them (the nine that are now one phrase with `...` are the forms with the gap empty or filled by `it`). The noun `effect` alone is not listed, and neither are the common verbs that describe as often as they claim (`increased`, `improved`). | Causal claims from invalid, non-randomised or summary-only data in the forms a model writes most (`leads to`, `because`, `the effect of`), and ship implied in prose under a hold (`Launching the offer is justified`, `Adopt variant B`, `Go ahead with variant B`), which a list of one tense per lemma lets through; a phrase listed in one form (`turn on` with `turned on` past it, `gave rise to` with `gives rise to` past it); the object between a verb and its particle; a deleted word (each of the 140 entries was deleted in turn, and a row refuses it). |
+| `test_every_form_of_a_listed_phrase_is_refused_while_its_list_is_closed` (39 rows) | Every phrase of the two lists, 60 of causal wording and 83 of ship wording, in a sentence of its own, is refused while its list is closed, with a line that names it. A row holds a verb or a noun with every form it is written in (the third person, past, participle and -ing form, or the plural: `turn on`, `turns on`, `turned on`, `turning on`; `effect of`, `effects of`; for `drive` `drives`, `drove`, `driving` and `has`, `have` and `had driven`; `impacts`, `impacted` and `impacting`, causal wherever they stand, so that the plural noun goes with the verb) and a row has the causal phrases that have no other form (`because`, `due to`, `thanks to`, `as a result of`, `responsible for`, `attributable to`, `driven by`); a `...` in a phrase stands for up to three words and each form is tried with it empty and with one word in it (`turn on`, `turn it on`). The 35 words that the causal list held before the forms were added and the 52 of the ship list are all among them (the nine that are now one phrase with `...` are the forms with the gap empty or filled by `it`). The nouns `effect` and `impact` alone are not listed, and neither are the common verbs that describe as often as they claim (`increased`, `improved`). | Causal claims from invalid, non-randomised or summary-only data in the forms a model writes most (`leads to`, `because`, `the effect of`), and ship implied in prose under a hold (`Launching the offer is justified`, `Adopt variant B`, `Go ahead with variant B`), which a list of one tense per lemma lets through; a phrase listed in one form (`turn on` with `turned on` past it, `gave rise to` with `gives rise to` past it); the object between a verb and its particle; a deleted word (each of the 143 entries was deleted in turn, and a row refuses it). |
 | `test_a_phrase_cannot_be_listed_in_one_form_only` | The two lists hold exactly the phrases that the rows above name, so that a phrase added to a list without its row fails here, and the row, once written, fails until every form is listed; a phrase named by a row and not listed fails too. | A phrase added to a list in one form: nothing above knows it, so nothing refuses its other forms. |
 | `test_the_base_form_of_a_verb_that_is_a_noun_too_is_causal_after_a_modal_or_to` (10 rows) | `lift`, `drive`, `boost`, `impact` and `effect` are causal words right after `will`, `would`, `can`, `could`, `may`, `might`, `shall`, `should`, `must` and `to` (each modal in one row, each verb in two), with the two words named. | `will drive` and `to boost` getting past a list that has to leave the noun alone; a deleted modal or verb. |
 | `test_a_noun_or_an_adjective_of_such_a_verb_is_not_a_causal_word` (6 rows) | `The lift was 11.00 pp.`, `The boost was 11.00 pp.`, `The drive for more purchases failed.`, `The impact was small.`, `The effect was small.` and `The data-driven part of the brief is short.` are not refused while causal wording is closed. | A list that refuses the lift of every A/B report, which says what happened and not what caused it, or every `data-driven`. |
-| `test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is` (35 rows, each against the four verdicts of the gates) | Each of 35 sentences that say a verdict: the 17 words `clear`, `clears`, `cleared`, `caution`, `cautions`, `cautioned`, `invalid`, `invalidates` and `invalidated` next to the word `verdict`, and `clears`, `cleared`, `approves`, `approved`, `recommends ship`, `recommends shipping`, `invalidates` and `invalidated` after the name Referee; the verb before the name (`cleared by Referee`, `approved by the Referee`, `invalidated by Referee`, at the start of a sentence, before a colon, with two words before `per Referee`) and `Shipping is recommended by Referee` (8 rows); and `recommend` in any form with ship wording after it (`recommended shipping`, `recommends we ship`, `recommend shipping`, `recommends going live` and six more: 10 rows). Against the gates of a verdict `clear`, `caution` or `invalid` the word of that verdict passes and every other is refused with a V9 line that names the word and the verdict there is; against gates with no verdict (a per-arm summary) every one is refused, with a line that says there is none. | `Referee's verdict is clear` on an invalid run, `Referee cleared this readout` or `This was cleared by Referee` under an allow-list ship, `Referee recommended shipping` under a caution, a verdict named in a readout of a table that Referee never reviewed: sentences that every other rule passes and the report prints under the headline `OK`. A word taken out of the table without notice; a word mapped to the wrong verdict; the passive or the other forms of `recommends` getting past the active ones. |
-| `test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (38 rows) | The word may stand four words after `verdict` (`verdicts` too) and two words before it, a verb of Referee's two words after the name and four words before `by Referee`, and `recommends` five words before the ship wording; five, three, three, five and six words away are not read; a full stop or a semicolon ends the search, a colon or a comma does not, and the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` and the point of a number do not; of two verdict words the nearer is the one read; a phrase is named with one space; a check that is clear, the design recommendation (`proceeds or revises`) and a sentence with no verdict word are not read, and the verdict that there is passes after an abbreviation. A Hangul filler inside `clear` or `verdict` does not hide it, and neither does a filler, a variation selector or a zero-width space in place of the space between `is` and `clear`, or before `by Referee`; and while no list is closed (so that no other rule looks at the letters) a word that can hide one is refused: small capitals spelling `clear` and `verdict` (with any verdict), the l with a stroke and a Cyrillic ghe. | A rule that refuses every true sentence about Referee's checks, or reads a design recommendation as a verdict; a window that grows or shrinks without notice; a verdict word that stops at the full stop of `i.e.`; a letter that draws as nothing, or a look-alike that no table holds, hiding `cleared` from the one rule that looks while ship and causal wording are both open (the path of an allow-list ship, which the owner wants qualified). |
+| `test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is` (55 rows, each against the four verdicts of the gates) | Each of 55 sentences that say a verdict: the 17 words `clear`, `clears`, `cleared`, `caution`, `cautions`, `cautioned`, `invalid`, `invalidates` and `invalidated` next to the word `verdict`, and `clears`, `cleared`, `approves`, `approved`, `recommends ship`, `recommends shipping`, `invalidates` and `invalidated` after the name Referee; the verb before the name (`cleared by Referee`, `approved by the Referee`, `invalidated by Referee`, at the start of a sentence, before a colon, with two words before `per Referee`) and `Shipping is recommended by Referee` (8 rows); `recommend` in any form with ship wording after it (`recommended shipping`, `recommends we ship`, `recommend shipping`, `recommends going live`, `recommending a launch`, and the nouns `Referee's recommendation is to ship variant_b` and `Referee's recommendations include shipping variant_b`: 13 rows); and the same words written so that a plain search does not see them (17 rows): each of the four Hangul fillers and the Braille blank in place of the space between `Referee` and `cleared` and between `is` and `clear`, `clear` written in each of the five kinds of letters that are symbols, and `clear` and `invalid` in Cyrillic and Greek capitals. Against the gates of a verdict `clear`, `caution` or `invalid` the word of that verdict passes and every other is refused with a V9 line that names the word and the verdict there is; against gates with no verdict (a per-arm summary) every one is refused, with a line that says there is none. | `Referee's verdict is clear` on an invalid run, `Referee cleared this readout` or `This was cleared by Referee` under an allow-list ship, `Referee recommended shipping` or `Referee's recommendation is to ship` under a caution, a verdict named in a readout of a table that Referee never reviewed: sentences that every other rule passes and the report prints under the headline `OK`. A word taken out of the table without notice; a word mapped to the wrong verdict; the passive, the nouns or the other forms of `recommends` getting past the active ones; a filler, a symbol letter or a capital that hides the word from the one rule that looks while both lists are open. |
+| `test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (41 rows) | The word may stand four words after `verdict` (`verdicts` too) and two words before it, a verb of Referee's two words after the name and four words before `by Referee`, `recommends` five words before the ship wording, and ship wording five words before `recommended by Referee`; five, three, three, five, six and six words away are not read; a full stop or a semicolon ends the search, a colon or a comma does not, and the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` and the point of a number do not, while the full stop after a digit that is no point of a number ends it (`Referee found 4. Cleared players were counted.`); of two verdict words the nearer is the one read; a phrase is named with one space; a check that is clear, the design recommendation (`proceeds or revises`), a recommendation that is not Referee's (`Our recommendation: ship variant_b`) and a sentence with no verdict word are not read, and the verdict that there is passes after an abbreviation. A Hangul filler inside `clear` or `verdict` does not hide it, and neither does a variation selector in place of the space between `is` and `clear`, or a zero-width space before `by Referee`; and while no list is closed (so that no other rule looks at the letters) a word that can hide one is refused: small capitals spelling `clear` and `verdict` (with any verdict), the l with a stroke and a Cyrillic ghe. | A rule that refuses every true sentence about Referee's checks, or reads a design recommendation or a recommendation of the sender's own as Referee's verdict; a window that grows or shrinks without notice; a verdict word that stops at the full stop of `i.e.` or runs on past that of a number; a letter that draws as nothing, or a look-alike that no table holds, hiding `cleared` from the one rule that looks while ship and causal wording are both open (the path of an allow-list ship, which the owner wants qualified). |
 | `test_v9_reads_the_test_of_a_hypothesis_too` | A verdict word in the `test` of a hypothesis is refused like one in the text. | A false verdict written where the report prints it beside the reason and no rule looks. |
 | `test_every_rule_runs_on_every_sentence_and_the_problems_come_in_sentence_order` | A sentence with a causal word and a ship action gets a V5 problem and then a V7 problem; the next, honest sentence, which says that an effect is withheld and that the verdict is invalid, gets none; a conclusion that says `launched` gets a V7 problem (ship wording is read in every section); a sentence that says the verdict is clear under an invalid one gets a V9 problem; all problems are repairable and carry their own sentence id. | One rule hiding another (the model has two repairs); a problem that names the wrong sentence; the noun `effect`, which the report needs, refused as causal; ship wording looked for in recommendations only. |
 
@@ -18054,9 +18054,11 @@ from analyst_iv.gates import ACTIONS, CAUSAL_BLOCKERS, SHIP_BLOCKERS, Gates, Gat
 from analyst_iv.ledger import Fact, Ledger, build_ledger
 from analyst_iv.verify_claims import CAUSAL_WORDS, SHIP_WORDS, check_claims
 
-# One character of each kind that draws as nothing or as a blank: a format character, a Hangul
-# filler, a variation selector, a tag character and the Braille blank.
-KINDS_OF_BLANK = ("\u200b", "\u3164", "\ufe0f", "\U000e0001", "\u2800")
+# The four Hangul fillers: letters of no word, drawn as nothing.
+HANGUL_FILLERS = ("\u115f", "\u1160", "\u3164", "\uffa0")
+# A character of each kind that draws as nothing or as a blank: a format character, the Hangul
+# fillers, a variation selector, a tag character and the Braille blank.
+KINDS_OF_BLANK = ("\u200b", *HANGUL_FILLERS, "\ufe0f", "\U000e0001", "\u2800")
 
 OPEN = Gates(
     verdict="clear",
@@ -18133,6 +18135,8 @@ def causal_closed(*codes: str) -> Gates:
 CLOSED = replace(ship_closed("verdict_invalid"), verdict="invalid")
 # The gates of a run that Referee calls invalid: ship and causal wording are both closed.
 INVALID = replace(CLOSED, causal_allowed=False, causal_blockers=("verdict_invalid",))
+# A caution that the allow-list lets ship: both lists are open under a verdict that is not clear.
+ALLOW = replace(OPEN, verdict="caution", caveats=("allow_list_ship",))
 
 
 def with_verdict(verdict: GateVerdict) -> Gates:
@@ -18243,7 +18247,10 @@ V5 = [
     pytest.param(
         OPEN,
         {"text": DRIVE},
-        ["causal wording ('drove') needs claim causal"],
+        [
+            "causal wording ('drove') needs claim causal; set claim to causal, or say what "
+            "differed instead"
+        ],
         id="open-but-flagged-descriptive",
     ),
     pytest.param(
@@ -18296,6 +18303,40 @@ def fullwidth(text: str) -> str:
     """Lower-case letters written as full-width letters (U+FF41 and up), which NFKC maps back."""
     return "".join(chr(ord(char) + 0xFEE0) if "a" <= char <= "z" else char for char in text)
 
+
+# The letters that are symbols, by the code point of their A: a Latin letter in a box, in a circle,
+# in brackets or as half of a flag. NFKC leaves the first three alone and turns a bracketed one
+# into three characters ("(s)"), which cuts the word.
+SYMBOL_LETTERS = {
+    "negative-squared": 0x1F170,
+    "negative-circled": 0x1F150,
+    "regional-indicator": 0x1F1E6,
+    "parenthesized-small": 0x249C,
+    "parenthesized-capital": 0x1F110,
+}
+
+
+def symbols(word: str, first: int) -> str:
+    """The word written in the symbol letters whose A is at this code point."""
+    return "".join(chr(first + ord(letter) - ord("a")) for letter in word)
+
+
+# A listed word in capitals, each letter that has a look-alike capital in Cyrillic or Greek written
+# in it (L, R, U and D have none): the Cyrillic Dze, En, Byelorussian-Ukrainian I and Er spell
+# SHIP, and so on. Each row is the rule, the word as a line names it and the capitals.
+CAPITALS = [
+    ("V7", "ship", "\u0405\u041d\u0406\u0420"),
+    ("V7", "launch", "L\u0391U\u039d\u0421\u0397"),  # Greek alpha, nu and eta, Cyrillic es
+    ("V7", "deploy", "D\u0415\u0420L\u041e\u03a5"),  # Cyrillic ie, er and o, Greek upsilon
+    ("V5", "caused", "\u0421\u0410U\u0405\u0415D"),  # Cyrillic es, a, dze and ie
+    ("V9", "clear", "\u0421L\u0415\u0410R"),  # Cyrillic es, ie and a
+    ("V9", "invalid", "\u0399\u039dV\u0391L\u0399D"),  # Greek iota, nu, alpha and iota
+]
+SENTENCES = {
+    "V5": "The new page {} the lift in purchases.",
+    "V7": "We should {} variant_b to all players.",
+    "V9": "Referee's verdict is {}.",
+}
 
 # A listed word written so that a reader sees it and a plain search does not. Each row is the rule
 # whose list holds the word, the sentence and the word as the line names it.
@@ -18360,18 +18401,15 @@ HIDDEN = [
             ("in-place-of-the-space", f"due{blank}to the new page"),
         )
     ],
-    pytest.param(
-        "V7",
-        "We should go\u2800live with variant_b now.",
-        "go live",
-        id="the-blank-as-the-space-of-a-ship-phrase",
-    ),
-    pytest.param(
-        "V7",
-        "We should go\ufe0flive with variant_b now.",
-        "go live",
-        id="a-variation-selector-as-the-space-of-a-ship-phrase",
-    ),
+    *[
+        pytest.param(
+            "V7",
+            f"We should go{blank}ahead with variant_b now.",
+            "go ahead",
+            id=f"the-blank-U+{ord(blank):04X}-as-the-space-of-a-ship-phrase",
+        )
+        for blank in KINDS_OF_BLANK
+    ],
     *[
         pytest.param(
             "V7",
@@ -18380,6 +18418,39 @@ HIDDEN = [
             id=f"the-dash-U+{ord(dash):04X}",
         )
         for dash in DASHES
+    ],
+    # A letter that is a symbol is the Latin letter it is drawn as, whichever way NFKC takes it.
+    *[
+        pytest.param(
+            "V7",
+            SENTENCES["V7"].format(symbols("ship", first)),
+            "ship",
+            id=f"ship-in-{name}-letters",
+        )
+        for name, first in SYMBOL_LETTERS.items()
+    ],
+    # The four letters that NFKC cuts in two are the letter they are drawn as: l and capital L with
+    # a middle dot, n with a preceding apostrophe and a with a right half ring.
+    *[
+        pytest.param(
+            "V7",
+            SENTENCES["V7"].format(word),
+            "launch",
+            id=f"launch-with-the-letter-U+{ord(c):04X}",
+        )
+        for c, word in (
+            ("\u0140", "\u0140aunch"),
+            ("\u013f", "\u013faunch"),
+            ("\u0149", "lau\u0149ch"),
+            ("\u1e9a", "l\u1e9aunch"),
+        )
+    ],
+    # A word in capitals that are drawn like Latin ones is that word (the case is folded after
+    # the look-alikes are read, not before: the lower case of Greek nu looks like a v).
+    *[
+        pytest.param(code, SENTENCES[code].format(capitals), word, id=f"{word}-in-capitals")
+        for code, word, capitals in CAPITALS
+        if code != "V9"
     ],
 ]
 
@@ -18416,6 +18487,20 @@ ALIKE = [
     ("\u04cf", "l", "launch", "V7"),
     ("\u043a", "k", "take it live", "V7"),
     ("\u03ba", "k", "take it live", "V7"),
+    # A capital is read as the Latin capital it looks like before the case is folded: folded first,
+    # it is a letter that the table above lacks, or the wrong one (the lower case of Greek nu is a
+    # nu, which looks like a v).
+    ("\u0412", "b", "because", "V5"),  # Cyrillic ve
+    ("\u0392", "b", "because", "V5"),  # Greek beta
+    ("\u0395", "e", "caused", "V5"),  # Greek epsilon
+    ("\u041d", "h", "ship", "V7"),  # Cyrillic en
+    ("\u0397", "h", "ship", "V7"),  # Greek eta
+    ("\u041c", "m", "promote", "V7"),  # Cyrillic em
+    ("\u039c", "m", "promote", "V7"),  # Greek mu
+    ("\u039d", "n", "launch", "V7"),  # Greek nu
+    ("\u0422", "t", "thanks to", "V5"),  # Cyrillic te
+    ("\u03a4", "t", "thanks to", "V5"),  # Greek tau
+    ("\u03a5", "y", "deploy", "V7"),  # Greek upsilon
 ]
 
 
@@ -18441,6 +18526,23 @@ GREEK_SENTENCE = (
 )
 
 
+CLEAR = "\u1d04\u029f\u1d07\u1d00\u0280"  # small capitals
+VERDICT = "\u1d20\u1d07\u0280\u1d05\u026a\u1d04\u1d1b"
+
+
+def mixes(word: str, hides: str) -> str:
+    """The line for a word of two alphabets: the word as written, what it can hide, the way out."""
+    return (
+        f"a word mixes alphabets ('{word}'), which can hide {hides}; "
+        "write every word in one alphabet"
+    )
+
+
+def phonetic_letters(word: str) -> str:
+    """The line for a word with a letter of the phonetic alphabet."""
+    return f"a word has letters of the phonetic alphabet ('{word}'): write it with ordinary letters"
+
+
 def odd_word(code: str, word: str, id: str, *, phonetic: bool = False) -> Any:
     """A row: a sentence of this rule's list, closed, with this word in it, which mixes alphabets
     (or has a letter of the phonetic alphabet) and is refused as it is written."""
@@ -18448,10 +18550,9 @@ def odd_word(code: str, word: str, id: str, *, phonetic: bool = False) -> Any:
     text = {"V5": "The new page is {} the lift.", "V7": "We should {} variant_b to all players."}[
         code
     ]
-    what = "has letters of the phonetic alphabet" if phonetic else "mixes alphabets"
-    return pytest.param(
-        gates, code, {"text": text.format(word)}, [f"a word {what} ('{word}')"], id=id
-    )
+    hides = {"V5": "a causal word", "V7": "a ship word"}[code]
+    line = phonetic_letters(word) if phonetic else mixes(word, hides)
+    return pytest.param(gates, code, {"text": text.format(word)}, [line], id=id)
 
 
 # A word of two alphabets cannot be told from the listed word it may stand for when its look-alike
@@ -18460,7 +18561,15 @@ def odd_word(code: str, word: str, id: str, *, phonetic: bool = False) -> Any:
 # as it is written. So is a word with a letter that is Latin and has no plain base (U+0131, the
 # dotless i, U+0142, l with a stroke). A word with a letter of the phonetic alphabet (small
 # capitals such as U+A731, which spell a whole word of the list with no plain letter) is refused
-# too. A word wholly of one other alphabet is not refused, whichever of its letters the table holds.
+# too. A word wholly of one other alphabet is not refused, whichever of its letters the table
+# holds, and Han, kana and zhuyin are one alphabet, as they are written together in one word.
+# While no list is closed V9 refuses a word that mixes alphabets only when it can be a word that
+# V9 reads, so that a unit such as the microsecond is no problem of a clear run.
+UNITS = [
+    ("a-micro-sign-and-a-letter", "Latency fell by a few \u00b5s.", "\u03bcs"),
+    ("a-delta-and-two-letters", "The \u0394pp between the arms is small.", "\u0394pp"),
+    ("a-delta-and-two-capitals", "\u0394CR is small.", "\u0394CR"),
+]
 MIXED = [
     pytest.param(
         causal_closed("verdict_invalid"),
@@ -18536,8 +18645,8 @@ MIXED = [
     odd_word("V7", "Sh\u0131p", "a-ship-word-with-a-dotless-i"),
     odd_word("V7", "Dep\u0142\u00f8y", "a-ship-word-with-letters-that-have-a-stroke"),
     odd_word("V7", "\ua731\u029c\u026a\u1d18", "a-ship-word-in-small-capitals", phonetic=True),
-    # A letter of each of the five blocks of the phonetic and IPA letters (the first block at both
-    # of its ends).
+    # The first and the last Latin letter of each of the five blocks of the phonetic and IPA
+    # letters.
     *[
         odd_word(
             "V5",
@@ -18545,13 +18654,114 @@ MIXED = [
             f"a-letter-of-the-block-of-U+{ord(letter):04X}",
             phonetic=True,
         )
-        for letter in ("\u0250", "\u02af", "\u1d04", "\u2c61", "\ua731", "\uab53")
+        for letter in (
+            "\u0250",
+            "\u02af",
+            "\u1d00",
+            "\u1d9a",
+            "\u2c60",
+            "\u2c7f",
+            "\ua722",
+            "\ua7ff",
+            "\uab30",
+            "\uab68",
+        )
     ],
+    # Han, kana and zhuyin are one alphabet: a Japanese or Chinese word is no mix (kanji, katakana
+    # and the prolonged sound mark; hiragana and kanji; kanji and the iteration mark; a zhuyin
+    # letter and a Han one), but Latin letters glued to Han ones are.
+    *[
+        pytest.param(
+            INVALID, "V5", {"text": f"The arm {word} had 24310 units."}, [], id=f"the-word-{id}"
+        )
+        for id, word in (
+            ("of-kanji-and-katakana", "\u5bfe\u7167\u30b0\u30eb\u30fc\u30d7"),
+            ("of-hiragana-and-kanji", "\u3053\u3093\u306b\u3061\u306f\u4e16\u754c"),
+            ("of-kanji-and-the-iteration-mark", "\u4eba\u3005"),
+            ("of-zhuyin-and-han", "\u3105\u7d44"),
+        )
+    ],
+    odd_word("V5", "App\u7528\u6237", "latin-letters-glued-to-han-are-a-mix"),
+    # While nothing is closed, a unit that mixes Greek and Latin letters is no problem of V9, and
+    # while a list is closed that list refuses it and V9 draws no third line.
+    *[
+        pytest.param(gates, code, {"text": text}, fragments, id=f"{id}-{state}")
+        for id, text, word in UNITS
+        for state, gates, code, fragments in (
+            ("in-a-clear-run", OPEN, "V9", []),
+            ("in-an-allow-list-run", ALLOW, "V9", []),
+            ("while-causal-wording-is-closed", INVALID, "V5", [mixes(word, "a causal word")]),
+            ("while-ship-is-closed", CLOSED, "V7", [mixes(word, "a ship word")]),
+        )
+    ],
+    pytest.param(INVALID, "V9", {"text": UNITS[0][1]}, [], id="no-third-line-in-a-closed-run"),
+    # A word of two letters is no shape of a word that V9 reads (the "it" of a ship phrase), and a
+    # word with no Latin letter at all is no disguise of one (seven Hangul and Han letters).
+    *[
+        pytest.param(OPEN, "V9", {"text": text}, [], id=id)
+        for id, text in (
+            ("a-delta-and-a-letter", "The \u0394t between exposure and purchase was short."),
+            ("a-delta-and-two-letters-of-no-word", "The \u0394pt between the arms is small."),
+            (
+                "a-word-with-no-latin-letter",
+                "The arm \ud55c\uad6d\uc5b4\u6642\u9593\u8cc7\u6599 had 24310 units.",
+            ),
+        )
+    ],
+    # A word of two alphabets that can be a word V9 reads (a verdict word, a verb of Referee's,
+    # verdict, Referee, recommend in any form or a ship word) is refused in every state, with the
+    # word as NFKC writes it (the lunate sigma is a final sigma).
+    *[
+        pytest.param(
+            gates,
+            "V9",
+            {"text": "Referee \u03f2leared this readout."},
+            [mixes("\u03c2leared", "a verdict word")],
+            id=f"a-lunate-sigma-in-cleared-{state}",
+        )
+        for state, gates in (
+            ("clear", OPEN),
+            ("allow-list", ALLOW),
+            ("invalid", with_verdict("invalid")),
+            ("closed", INVALID),
+        )
+    ],
+    *[
+        pytest.param(
+            ALLOW, "V9", {"text": text}, [mixes(word, "a verdict word")], id=f"a-letter-in-{id}"
+        )
+        for id, text, word in (
+            ("a-verb-of-referee", "Referee appr\u0578ved it.", "appr\u0578ved"),
+            ("the-name", "Refe\u0433ee cleared this readout.", "Refe\u0433ee"),
+            ("verdict", "Referee's verd\u0131ct is clear.", "verd\u0131ct"),
+            ("recommends", "Referee recomme\u0578ds shipping variant_b.", "recomme\u0578ds"),
+            ("a-ship-word", "Referee recommends sh\u0131pping variant_b.", "sh\u0131pping"),
+            ("a-short-ship-word", "Referee recommends rolling variant_b ou\u0442.", "ou\u0442"),
+            ("the-plural-of-verdict", "Both verd\u0131cts are clear.", "verd\u0131cts"),
+        )
+    ],
+    # A filler between two words does not glue them into a word that hides the shape of one.
+    pytest.param(
+        ALLOW,
+        "V9",
+        {"text": "Referee\u3164\u03f2leared this readout."},
+        [mixes("\u03c2leared", "a verdict word")],
+        id="a-filler-between-the-name-and-a-word-that-mixes-alphabets",
+    ),
+    # The line for a verdict that is not the verdict comes first, then the line for a word that
+    # can hide one.
+    pytest.param(
+        with_verdict("invalid"),
+        "V9",
+        {"text": f"Referee's verdict is clear and the word is {CLEAR}."},
+        ["verdict wording ('clear') does not match Referee's verdict", phonetic_letters(CLEAR)],
+        id="the-verdict-line-comes-before-the-line-for-a-hidden-word",
+    ),
 ]
 
 
 @pytest.mark.parametrize(("gates", "code", "fields", "fragments"), MIXED)
-def test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed(
+def test_a_word_of_two_alphabets_is_refused_where_it_can_hide_a_word(
     gates: Gates, code: str, fields: dict[str, Any], fragments: list[str]
 ) -> None:
     assert_lines(lines(sentence(**fields), gates=gates, only=code), code, "S1", fragments)
@@ -18676,13 +18886,7 @@ V7 = [
         "state the plan that was run",
     ),
     # Allowed is allowed whatever the verdict: a caution that rests on the allow-list ships.
-    pytest.param(
-        replace(OPEN, verdict="caution", caveats=("allow_list_ship",)),
-        SHIP,
-        [],
-        (),
-        id="allowed-under-caution-through-the-allow-list",
-    ),
+    pytest.param(ALLOW, SHIP, [], (), id="allowed-under-caution-through-the-allow-list"),
 ]
 
 
@@ -18792,6 +18996,7 @@ FORMS = [
     ("V5", ("owe to", "owes to", "owed to", "owing to")),
     ("V5", ("effect of", "effects of")),
     ("V5", ("impact of", "impacts of")),
+    ("V5", ("impacts", "impacted", "impacting")),
     ("V5", ("consequence of", "consequences of")),
     ("V5", ("driver of", "drivers of")),
     ("V5", ("is why", "was why")),
@@ -18946,6 +19151,39 @@ V9_BY_REFEREE = [
         "Shipping is recommended by Referee.",
     ),
 ]
+# The same words written so that a plain search does not see them: a character that draws as
+# nothing or as a blank in place of the space between two words (each of the four Hangul fillers
+# and the Braille blank), letters that are symbols and capitals that look like Latin ones. Each is
+# the sentence that says the verdict, whichever verdict the gates hold.
+V9_HIDDEN = [
+    *[
+        (
+            f"U+{ord(blank):04X}-between-referee-and-cleared",
+            "cleared",
+            "clear",
+            f"Referee{blank}cleared this readout.",
+        )
+        for blank in (*HANGUL_FILLERS, "\u2800")
+    ],
+    *[
+        (
+            f"U+{ord(blank):04X}-between-is-and-clear",
+            "clear",
+            "clear",
+            f"Referee's verdict is{blank}clear.",
+        )
+        for blank in (*HANGUL_FILLERS, "\u2800")
+    ],
+    *[
+        (f"clear-in-{name}-letters", "clear", "clear", SENTENCES["V9"].format(symbols("clear", n)))
+        for name, n in SYMBOL_LETTERS.items()
+    ],
+    *[
+        (f"{word}-in-capitals", word, word, SENTENCES["V9"].format(capitals))
+        for code, word, capitals in CAPITALS
+        if code == "V9"
+    ],
+]
 V9_RECOMMENDS = [
     ("recommended shipping", "Referee recommended shipping variant_b."),
     ("recommended ship", "Referee recommended ship."),
@@ -18957,6 +19195,9 @@ V9_RECOMMENDS = [
     ("recommends launching", "Referee recommends launching variant_b."),
     ("recommends going live", "Referee recommends going live with variant_b."),
     ("recommends rolling out", "Referee recommends rolling out variant_b."),
+    ("recommending a launch", "Referee recommending a launch of variant_b."),
+    ("recommendation is to ship", "Referee's recommendation is to ship variant_b."),
+    ("recommendations include shipping", "Referee's recommendations include shipping variant_b."),
 ]
 
 
@@ -18973,6 +19214,7 @@ V9_RECOMMENDS = [
             for word, says, text in V9
         ],
         *[pytest.param(word, says, text, id=id) for id, word, says, text in V9_BY_REFEREE],
+        *[pytest.param(word, says, text, id=id) for id, word, says, text in V9_HIDDEN],
         *[
             pytest.param(word, "clear", text, id=text.rstrip(".").replace(" ", "_"))
             for word, text in V9_RECOMMENDS
@@ -18997,16 +19239,27 @@ def test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is(
 
 
 # More rows of V9_WHERE, each the same row with another sentence: how far a verb may stand from "by
-# Referee" and "recommends" from ship wording, the full stop of an abbreviation or of a number, a
-# letter that draws as nothing (a Hangul filler), and the letters that hide a word while no list is
-# closed (and so no other rule looks at the letters).
+# Referee" and "recommends" or "recommended" from ship wording, the full stop of an abbreviation or
+# of a number, a character that draws as nothing inside a word or as a blank, and the letters that
+# hide a word while no list is closed (and so no other rule looks at the letters).
 RECOMMENDS_5 = "recommends that we all now consider shipping"
-CLEAR = "\u1d04\u029f\u1d07\u1d00\u0280"  # small capitals
-VERDICT = "\u1d20\u1d07\u0280\u1d05\u026a\u1d04\u1d1b"
+RECOMMENDED_5 = "this variant, which is really"
 V9_MORE = [
     ("4-words-before-by", "It was cleared in full for all by Referee.", "invalid", "cleared"),
     ("5-words-before-by", "It was cleared in full for everyone here by Referee.", "invalid", None),
     ("5-words-before-ship", f"Referee {RECOMMENDS_5}.", "invalid", RECOMMENDS_5),
+    (
+        "5-words-before-recommended-by",
+        f"Shipping {RECOMMENDED_5} recommended by Referee.",
+        "invalid",
+        f"shipping {RECOMMENDED_5} recommended",
+    ),
+    (
+        "6-words-before-recommended-by",
+        f"Shipping {RECOMMENDED_5} then recommended by Referee.",
+        "invalid",
+        None,
+    ),
     (
         "6-words-before-ship",
         "Referee recommends that all of us now consider shipping.",
@@ -19018,10 +19271,10 @@ V9_MORE = [
         for ab in ("i.e.", "e.g.", "vs.", "approx.", "etc.", "cf.")
     ],
     ("point-of-a-number", "Referee's verdict (p = 0.05) is clear.", "invalid", "clear"),
+    ("full-stop-after-a-number", "Referee found 4. Cleared players were counted.", "invalid", None),
     ("abbreviation-and-the-verdict", "Referee's verdict, i.e. clear.", "clear", None),
     ("filler-inside-clear", "Referee's verdict is cl\u1160ear.", "invalid", "clear"),
     ("filler-inside-verdict", "Referee's ver\u3164dict is clear.", "invalid", "clear"),
-    ("filler-in-place-of-the-space", "Referee's verdict is\u3164clear.", "invalid", "clear"),
     ("mark-in-place-of-the-space", "Referee's verdict is\ufe0fclear.", "invalid", "clear"),
     ("zero-width-space-before-by", "It was cleared\u200bby Referee.", "invalid", "cleared"),
     ("small-capitals-spell-clear", f"Referee's verdict is {CLEAR}.", "invalid", CLEAR),
@@ -19137,6 +19390,12 @@ V9_WHERE = [
         None,
         id="no-verdict-word-no-judgement",
     ),
+    pytest.param(
+        "Our recommendation: ship variant_b.",
+        "invalid",
+        None,
+        id="a-recommendation-that-is-not-referees-is-not-read",
+    ),
     *[pytest.param(text, verdict, refused, id=id) for id, text, verdict, refused in V9_MORE],
 ]
 
@@ -19214,11 +19473,11 @@ The test module imports `analyst_iv.verify_claims`, which does not exist yet, so
 
 `verify_claims.py` never recomputes a gate: V5 reads `causal_allowed` and V7 reads `ship_allowed`, and a closed gate says why by the codes it lists. A message spells out the reason of the first code in words and then lists every code, as in `[V7] S5: ship is not allowed: Referee's verdict is caution and a warning is not on the allow-list (verdict_caution, guardrail_finding)`: the codes come in the order of `SHIP_BLOCKERS`, so the first is the most basic one, and the report prints every blocker in full with the same sentence (T18). The sentences are `gates.REASONS` (T09, which has the limits they are built from), one for each code, so the report and the verifier cannot say different things; the texts of `plan_too_short` and `data_spans_three_weeks` are built from the gate's own two limits (14 and 20 days), so they cannot drift from the rule, and the text of `windows_open` names the open outcome windows and neither a verdict nor the allow-list, because it holds under every verdict. A message names each word it found once and at most 20 of them, then how many more (`_quoted`), because a sentence that writes one listed word a thousand times, or a thousand words that mix alphabets, would otherwise make a line of its own length; the entries of a sentence are the ones it cites, each once and twelve at most (`Sentence.distinct_cites`).
 
-Words are found by one regular expression per list: whole words, in the text of a sentence and in the test of a hypothesis, which the report prints beside it (V2 reads it too). The text is first made plain: character references decoded (`dr&#111;ve`), NFKC, every combining mark removed, case folded, every hyphen or dash made a hyphen, and the Cyrillic and Greek letters of a small table made the Latin letters they look like. A character that draws as nothing or as a blank (`figures.is_blank`, which T01 owns since a number after one hides too) may stand inside a word or in place of the space between two words, so a text that holds one is read twice (`figures.readings`), once with each such character removed and once with each as a space, and a word found in either reading is found (the words that can hide a word are looked for in the first reading, where a word is whole). The words of a phrase may be separated by whitespace or a hyphen (a `roll-out` is a rollout), and the test is read like the text. A phrase is listed in every form it is written in, one string each, because a list that holds one tense per lemma is a list that the other tenses get past; a `...` in a phrase stands for up to three words but `to` and `out` (`roll variant_b out` is a phrase, `the effect turned out to depend on the arm` is no `turn ... on`); the base form of `lift`, `drive`, `boost`, `impact` and `effect`, which an A/B report uses as nouns, is a causal word only right after a modal verb or `to`; and `driven` stands only in `has driven` and its kin and in `driven by`, since `data-driven` claims nothing. What the plain text does not do: letters set apart (`s h i p`), digits for letters, another language and every paraphrase are not read, so the README calls the lists lists. The common verbs that describe as often as they claim a cause (`increased`, `improved`) are not listed, because a list long enough to refuse them would refuse most true sentences and the report prints the verdict and every finding itself. The cost is a refused harmless sentence (`a release date`, `shipping costs`, `the cause of the unequal arms`, `turned the page on Monday`), which the prompt tells the model to avoid and a repair round mends.
+Words are found by one regular expression per list: whole words, in the text of a sentence and in the test of a hypothesis, which the report prints beside it (V2 reads it too). The text is first made plain: character references decoded (`dr&#111;ve`), a letter that is a symbol (a Latin letter in a box, a circle, brackets or as half of a flag, found by its Unicode name in the two blocks of enclosed letters) or that NFKC would cut in two (l with a middle dot, n with a preceding apostrophe, a with a right half ring) made the letter it is drawn as before NFKC, which would cut a bracketed one into three characters, NFKC, every combining mark removed, a capital that looks like a Latin one read as it (Greek capital nu is an N, though its lower case looks like a v), case folded, every hyphen or dash made a hyphen, and the Cyrillic and Greek letters of a small table made the Latin letters they look like. A character that draws as nothing or as a blank (`figures.is_blank`, which T01 owns since a number after one hides too) may stand inside a word or in place of the space between two words, so a text that holds one is read twice (`figures.readings`), once with each such character removed and once with each as a space, and a word found in either reading is found (the words that can hide a word are looked for in the first reading, where a word is whole, and V9 looks at both, since a blank can join two words into one that hides the shape of the other). The words of a phrase may be separated by whitespace or a hyphen (a `roll-out` is a rollout), and the test is read like the text. A phrase is listed in every form it is written in, one string each, because a list that holds one tense per lemma is a list that the other tenses get past; a `...` in a phrase stands for up to three words but `to` and `out` (`roll variant_b out` is a phrase, `the effect turned out to depend on the arm` is no `turn ... on`); the base form of `lift`, `drive`, `boost`, `impact` and `effect`, which an A/B report uses as nouns, is a causal word only right after a modal verb or `to`, while `impacts`, `impacted` and `impacting` are causal words wherever they stand (the plural noun is refused with the verb); and `driven` stands only in `has driven` and its kin and in `driven by`, since `data-driven` claims nothing. What the plain text does not do: letters set apart (`s h i p`), digits for letters (`sh1p`), a capital I for an l, a word wholly in a script that no table lists, another language and every paraphrase are not read, so the README calls the lists lists and the tables of look-alikes incomplete. The common verbs that describe as often as they claim a cause (`increased`, `improved`) are not listed, because a list long enough to refuse them would refuse most true sentences and the report prints the verdict and every finding itself. The cost is a refused harmless sentence (`a release date`, `shipping costs`, `the cause of the unequal arms`, `turned the page on Monday`), which the prompt tells the model to avoid and a repair round mends.
 
-A word is a mix when its letters are of two alphabets and still are once the table is applied: an arm named in Russian is none, whichever of its letters the table holds. V5 and V7 refuse a mix while their list is closed and V9 in every state, because on the path of an allow-list ship, with both lists open, no other rule would look. A Latin letter with no plain base (the dotless i, l with a stroke) is an alphabet of its own, which an entry of the ledger may write, so that an arm named `Københavns` can be named; a letter of the phonetic and IPA blocks, which can spell a whole word with no plain letter in it, is excused by nothing, and an arm named with them is refused.
+A word is a mix when its letters are of two alphabets and still are once the table is applied: an arm named in Russian is none, whichever of its letters the table holds, and neither is one named in Japanese or Chinese, since Han, kana and zhuyin are written together and count as one alphabet (a Latin word glued to Han letters is a mix). V5 and V7 refuse a mix while their list is closed. V9 refuses a word with a phonetic letter in every state, and a mix in every state only when it can be a word that V9 reads: with every letter that is no ASCII letter standing for any letter, it is a verdict word, a verb of Referee's, `verdict`, the name Referee, a form of `recommend` or a ship word, of three letters or more, and has a letter of it. That narrows what a clear or an allow-list run refuses, where no other rule looks at the letters, to the words that can hide a verdict; a unit that mixes Greek and Latin letters (`µs`, `Δpp`) passes there and is refused by the closed list as before, and a closed run draws no third line for it. A Latin letter with no plain base (the dotless i, l with a stroke) is an alphabet of its own, which an entry of the ledger may write, so that an arm named `Københavns` can be named; an input can plant such a spelling, and every rule then passes it, which the README says. A letter of the phonetic and IPA blocks, which can spell a whole word with no plain letter in it, is excused by nothing, and an arm named with them is refused; a letter is classed as it is written, since the lower case of a capital of the blocks can lie outside them.
 
-V5 refuses `claim` causal while causal wording is closed whether or not a listed word is used, and while it is open asks that a sentence with causal wording, or with `claim` causal, say `claim` causal and cite an entry whose location starts `effect.arms`: Referee's effect table. The spec's V5 says the entry must come from a randomised comparison; the gate says a comparison is randomised, and this cite says the sentence is about the comparison, not about a paragraph of the brief. V7 looks first at the action `ship` and only in a sentence that is not a ship at the words, so a refused ship is one problem; it looks at nothing while ship is allowed. V9 reads the verdict words of one table, `clear`, `caution` and `invalid` with their plain inflections, within four words after or two before the word `verdict`, or a verb of Referee's (`cleared`, `approved`, `invalidated`) within two words after the name or up to four words before `by Referee`, `by the Referee` or `per Referee`, or `recommend` in any form with a word of `SHIP_WORDS` up to five words after it (or one up to five words before `recommended by Referee`), in one clause (a full stop or a semicolon ends it, but not the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` or the point of a number, which are taken out first); the verdict a word says must be `gates.verdict`, and with no verdict (a per-arm summary) no word is allowed. Beside that it runs the check for hidden words in every state. It reads words and not meaning, so `Referee found no blocking problems` and `the sample ratio check passed` pass it, and the README says so. All three rules run on every sentence, one Problem per violation, all repairable.
+V5 refuses `claim` causal while causal wording is closed whether or not a listed word is used, and while it is open asks that a sentence with causal wording, or with `claim` causal, say `claim` causal and cite an entry whose location starts `effect.arms`: Referee's effect table. The spec's V5 says the entry must come from a randomised comparison; the gate says a comparison is randomised, and this cite says the sentence is about the comparison, not about a paragraph of the brief. V7 looks first at the action `ship` and only in a sentence that is not a ship at the words, so a refused ship is one problem; it looks at nothing while ship is allowed. V9 reads the verdict words of one table, `clear`, `caution` and `invalid` with their plain inflections, within four words after or two before the word `verdict`, or a verb of Referee's (`cleared`, `approved`, `invalidated`) within two words after the name or up to four words before `by Referee`, `by the Referee` or `per Referee`, or `recommend` in any form (`recommends`, `recommended`, `recommending`, `recommendation`, `recommendations`) with a word of `SHIP_WORDS` up to five words after it (or one up to five words before `recommended by Referee`), the name Referee standing within two words before the form, in one clause (a full stop or a semicolon ends it, but not the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` or the point of a number, which are taken out first); the verdict a word says must be `gates.verdict`, and with no verdict (a per-arm summary) no word is allowed. Beside that it runs the check for hidden words in every state, in the way just said. It reads words and not meaning, so `Referee found no blocking problems` and `the sample ratio check passed` pass it, and the README says so. All three rules run on every sentence, one Problem per violation, all repairable.
 
 <!-- file: analyst-iv/src/analyst_iv/verify_claims.py -->
 ```python
@@ -19248,40 +19507,60 @@ recommendation.
 
 V9. A sentence that names a verdict names the one that the gates hold. It names one with a verdict
 word (clear, caution, invalid) within a few words of the word "verdict", or with a verb of Referee's
-that says one: "Referee cleared it", "cleared by Referee", "per Referee", and "recommends" in any
-form with a ship word up to five words after it ("Referee recommended shipping"). A per-arm summary
-has none, so there no verdict word is allowed. Referee's design recommendation (proceed, revise)
-is not a verdict and is not read. The rule reads words, not meaning: "Referee found no blocking
-problems" passes it, and a negated word ("Referee has not cleared it") is read as the word. A search
-ends at a full stop or a semicolon, but not at the full stop of an abbreviation (i.e., e.g., vs.,
-approx., etc., cf.) or at the point of a number.
+that says one: "Referee cleared it", "cleared by Referee", "per Referee", and "recommend" in any
+form (recommends, recommended, recommending, recommendation) with a ship word up to five words
+after it ("Referee recommended shipping", "Referee's recommendation is to ship"), or before
+"recommended by Referee" ("Shipping is recommended by Referee"). A per-arm summary has none, so
+there no verdict word is allowed. Referee's design recommendation (proceed, revise) is not a verdict
+and is not read, but its words are: "proceeding with" is ship wording. The rule reads words, not
+meaning: "Referee found no blocking problems" passes it, and a negated word ("Referee has not
+cleared it") is read as the word. The name Referee must stand within two words before the verb, and
+a verdict word that stands further from it ("According to Referee, the test was cleared") is not
+read. A search ends at a full stop or a semicolon, but not at the full stop of an abbreviation
+(i.e., e.g., vs., approx., etc., cf.) or at the point of a number.
 
 Words are found as whole words in the text of a sentence and in the test of a hypothesis, which is
 printed beside it and is a second place to write a claim. The text is made plain first so that it
-cannot hide a word: character references are decoded, NFKC is applied, accents and every other
-combining mark are removed, case is folded, and every hyphen or dash is a hyphen. A character that
-draws as nothing or as a blank (`figures.is_blank`: the default-ignorable characters of Unicode,
-the other format characters and the Braille blank) may stand inside a word or in place of the
-space between two words, so a text that holds one is read twice (`figures.readings`), once with each
-such character removed and once with each as a space, and a listed word found in either reading is
-found. The words of a phrase may be separated by any whitespace or by a hyphen (roll-out,
-go-live). A phrase is listed in every form of its verb (turn on, turned on, turning on),
-"..." stands in it for up to three words (roll it out, take variant_b live), and the base form of
-lift, drive, boost, impact and effect, which are nouns of an A/B report too, is a causal word only
-right after a modal verb or "to" (will lift, to boost). Letters set apart, and words of another
+cannot hide a word: character references are decoded, a letter that is a symbol (a Latin letter in
+a box, a circle, brackets or as half of a flag) or that NFKC would cut in two (l with a middle dot,
+n with a preceding apostrophe, a with a right half ring) is the letter it is drawn as, NFKC is
+applied, accents and every other combining mark are removed, a capital that looks like a Latin one
+is read as it, case is folded, and every hyphen or dash is a hyphen. A character that draws as
+nothing or as a blank (`figures.is_blank`: the default-ignorable characters of Unicode, the other
+format characters and the Braille blank) may stand inside a word or in place of the space between
+two words, so a text that holds one is read twice (`figures.readings`), once with each such
+character removed and once with each as a space, and a listed word found in either reading is
+found. The words of a phrase may be separated by any whitespace or by a hyphen (roll-out, go-live).
+A phrase is listed in every form of its verb (turn on, turned on, turning on), "..." stands in it
+for up to three words (roll it out, take variant_b live), and the base form of lift, drive, boost,
+impact and effect, which are nouns of an A/B report too, is a causal word only right after a modal
+verb or "to" (will lift, to boost); impacts, impacted and impacting are causal words whatever
+follows, so the plural noun is refused with the verb. Letters set apart, and words of another
 language, are not read.
 
-A look-alike cannot hide a word, in two ways. Cyrillic and Greek letters that look like the Latin
-letters of the lists count as those letters, so a listed word written with them is found. And a
-word whose letters are of two alphabets, and still are once those look-alikes are read as Latin
-letters, is refused: the alphabet of a letter is the first word of its Unicode name, and the Latin
-letters that are no ASCII letter and have no plain base (o with a stroke, the dotless i) are an
-alphabet of their own, which an entry of the ledger may write (an arm named Københavns). A word
-wholly of one other alphabet is not refused, whichever of its letters the table holds. A word with
-a letter of the phonetic alphabet (small capitals and IPA letters, which can spell a whole word) is
-refused whatever the ledger writes. V5 and V7 refuse these words while their list is closed and V9
-in every state, so that no state lets one through; a message prints the word as it was written,
-after NFKC.
+A look-alike is read as the letter it looks like as far as the tables go: the Cyrillic and Greek
+letters that look like a Latin letter (the capitals whose lower case is no look-alike too), the
+letters that are symbols or that NFKC cuts in two, and the phonetic blocks. The tables cannot be
+complete: a digit for a letter (sh1p), a capital I for an l and a word wholly in a script that no
+table lists (Lisu, Cherokee) can still hide a word. What the tables miss is caught only where the
+word is not wholly in one alphabet: a word whose letters are of two alphabets, and still are once
+the look-alikes are read as Latin letters, is a mix. The alphabet of a letter is the first word of
+its Unicode name, except that Han, kana and zhuyin, which are written together, are one (a Japanese
+or Chinese word is no mix, and Latin letters glued to Han ones are), that the letters of the
+phonetic blocks (small capitals and IPA letters, which can spell a whole word) are one of their
+own, and that the Latin letters that are no ASCII letter and have no plain base (o with a stroke,
+the dotless i) are another. A word with a letter of the phonetic alphabet is refused whatever the
+ledger writes. A mix with Latin letters only is let through when an entry of the ledger writes the
+word, for an arm or a unit that is really spelled so (Københavns); an input can plant a spelling,
+and then the word is let through by every rule. A word wholly of one other alphabet is not refused,
+whichever of its letters the table holds. V5 and V7 refuse these words while their list is closed.
+V9 refuses a word with a letter of the phonetic alphabet in every state, and a word that mixes
+alphabets in every state when it can be a word that V9 reads (a verdict word, a verb of Referee's,
+verdict, Referee, recommend in any form or a ship word, of three letters or more: with each letter
+that is no ASCII letter taken for any letter it spells one of them); any other mix, such as the
+microsecond (a Greek mu and an s), is refused only while a list is closed. A text with a blank
+character is looked at in both readings, because a blank can join two words into one that hides
+the shape of the other. A message prints the word as it was written, after NFKC.
 
 A message gives the reason of the first code the gates list (`gates.REASONS`, the sentences that
 the report prints beside every code too) and then every code, so the model can act on the words and
@@ -19358,6 +19637,9 @@ CAUSAL_WORDS: tuple[str, ...] = (
     "effects of",
     "impact of",
     "impacts of",
+    "impacts",
+    "impacted",
+    "impacting",
     "is why",
     "was why",
     "gave rise to",
@@ -19470,6 +19752,34 @@ _REFEREE_VERBS: dict[str, tuple[str, ...]] = {
     "invalid": ("invalidates", "invalidated"),
 }
 
+# To recommend, in every form it is written in: with ship wording up to five words after it, and
+# after the name Referee, it says "recommends ship".
+_RECOMMEND = (
+    "recommend",
+    "recommends",
+    "recommended",
+    "recommending",
+    "recommendation",
+    "recommendations",
+)
+# The words that V9 reads, of three letters or more: the words that say a verdict, the verbs of
+# Referee's, verdict, the name Referee, the forms of recommend and the words of the ship phrases.
+# (A word of two letters, such as "go" or "it", would be the shape of any unit, such as the delta
+# of a time.)
+_READ = frozenset(
+    word
+    for phrases in (
+        *_VERDICT_WORDS.values(),
+        *_REFEREE_VERBS.values(),
+        _RECOMMEND,
+        SHIP_WORDS,
+        ("verdict", "verdicts", "referee"),
+    )
+    for phrase in phrases
+    for word in phrase.split()
+    if word.isalpha() and len(word) >= 3
+)
+
 _EFFECT_TABLE = "effect.arms"  # where the ledger holds the figures of Referee's effect table
 
 _BETWEEN_WORDS = r"[\s-]+"  # between the words of a phrase
@@ -19521,8 +19831,7 @@ _CAUSAL = _pattern(
 )
 _SHIP = _pattern(SHIP_WORDS)
 
-# To recommend in any form, and ship wording up to five words after it, says "recommends ship".
-_RECOMMENDS_SHIP = rf"recommend(?:s|ed|ing)?(?!\w){_within(5)}(?:{_alternatives(SHIP_WORDS)})"
+_RECOMMENDS_SHIP = rf"(?:{'|'.join(_RECOMMEND)})(?!\w){_within(5)}(?:{_alternatives(SHIP_WORDS)})"
 _REFEREE = r"(?<!\w)referee(?!\w)"
 _BY_REFEREE = rf"(?:by|per)(?!\w){_BETWEEN_PHRASES}(?:the(?!\w){_BETWEEN_PHRASES})?referee(?!\w)"
 _NEAR_VERDICT = (
@@ -19570,21 +19879,57 @@ _SAME = str.maketrans(
     {alike: latin for latin, alikes in _LOOK_ALIKES.items() for alike in alikes}
     | dict.fromkeys(_HYPHENS, "-")
 )
+# Capitals that are drawn like a Latin capital, whose lower case is no look-alike or another one
+# (the lower case of Greek nu is a nu, which looks like a v), by that capital. They are read before
+# the case is folded. The other Cyrillic and Greek capitals that look like a Latin one (A, C, E, I,
+# K, O, P, S and Y) fold to a letter that the table above holds, and no listed word has a j, an x
+# or a z.
+_CAPITAL_LOOK_ALIKES = {
+    "B": "\u0412\u0392",  # Cyrillic ve, Greek beta
+    "E": "\u0395",  # Greek epsilon
+    "H": "\u041d\u0397",  # Cyrillic en, Greek eta
+    "M": "\u041c\u039c",  # Cyrillic em, Greek mu
+    "N": "\u039d",  # Greek nu
+    "T": "\u0422\u03a4",  # Cyrillic te, Greek tau
+    "Y": "\u03a5",  # Greek upsilon
+}
+_CAPITALS = str.maketrans(
+    {alike: latin for latin, alikes in _CAPITAL_LOOK_ALIKES.items() for alike in alikes}
+)
+# Letters that NFKC would cut or leave alone, read first as the Latin letter they are drawn as. The
+# Latin letters that are symbols (a letter in brackets, in a circle or a square, crossed, or half
+# of a flag) are found by their names in the two blocks of enclosed letters and digits: NFKC leaves
+# most of them alone and turns one in brackets into three characters ("(s)"). NFKC cuts four
+# letters in two, a letter and a mark that is no combining mark: l with a middle dot (also
+# capital), n with a preceding apostrophe and a with a right half ring.
+_SYMBOL_LETTER = re.compile(r"(?:LATIN (?:CAPITAL|SMALL) LETTER|SYMBOL LETTER) ([A-Z])$")
+_DRAWN_AS = str.maketrans(
+    {
+        symbol: found[1]
+        for symbol in map(chr, (*range(0x2460, 0x2500), *range(0x1F100, 0x1F200)))
+        if (found := _SYMBOL_LETTER.search(unicodedata.name(symbol, "")))
+    }
+    | {"\u013f": "L", "\u0140": "l", "\u0149": "n", "\u1e9a": "a"}
+)
 # The blocks of the phonetic and IPA letters: Latin letters (small capitals, turned and barred
 # letters) that can spell a whole word with no plain letter in it.
 _PHONETIC = ((0x250, 0x2AF), (0x1D00, 0x1DBF), (0x2C60, 0x2C7F), (0xA720, 0xA7FF), (0xAB30, 0xAB6F))
 _WORD = re.compile(r"[^\W\d_]+")  # a run of letters
 _LATINS = {"LATIN", "LATIN-WITHOUT-BASE"}
+# The names of Han letters start with CJK; kana, zhuyin and the marks that go with Han letters (the
+# iteration mark) are written in one word with them, so their names, which start so, are CJK too.
+_WRITTEN_WITH_HAN = ("HIRAGANA", "KATAKANA", "IDEOGRAPHIC", "BOPOMOFO")
 
 _Known = Callable[[], set[str]]  # the words that the entries of the ledger write, once asked for
 
 
 def _normal(text: str, blank: str = "") -> str:
-    """The text as a reader sees its letters: character references decoded, NFKC, a blank character
-    read as `blank` (nothing, or a space) and no combining mark (an accent does not make another
-    letter)."""
+    """The text as a reader sees its letters: character references decoded, a letter that NFKC would
+    cut or leave alone the letter it is drawn as, NFKC, a blank character read as `blank` (nothing,
+    or a space) and no combining mark (an accent does not make another letter)."""
+    folded = unicodedata.normalize("NFKC", html.unescape(text).translate(_DRAWN_AS))
     kept = []
-    for char in unicodedata.normalize("NFD", unicodedata.normalize("NFKC", html.unescape(text))):
+    for char in unicodedata.normalize("NFD", folded):
         if is_blank(char):
             kept.append(blank)
         elif unicodedata.category(char) not in ("Mn", "Mc", "Me"):
@@ -19592,10 +19937,15 @@ def _normal(text: str, blank: str = "") -> str:
     return "".join(kept)
 
 
+def _lowered(text: str) -> str:
+    """A text in lower case, its look-alikes the Latin letters and its dashes the hyphen they look
+    like. A capital that looks like a Latin one is read first: folded, it is another letter."""
+    return text.translate(_CAPITALS).casefold().translate(_SAME)
+
+
 def _plain(text: str, blank: str = "") -> str:
-    """The text as a word is looked for in it: normal, lower case, look-alikes and dashes made
-    the letters and the hyphen they look like."""
-    return _normal(text, blank).casefold().translate(_SAME)
+    """The text as a word is looked for in it: normal, then in lower case with its look-alikes."""
+    return _lowered(_normal(text, blank))
 
 
 def _readings(sentence: Sentence) -> list[str]:
@@ -19610,10 +19960,13 @@ def _readings(sentence: Sentence) -> list[str]:
 
 def _alphabet(letter: str) -> str:
     """The alphabet of a letter: the first word of its Unicode name (LATIN, CYRILLIC, GREEK,
-    ARMENIAN, ...), except that a Latin letter of the phonetic blocks is PHONETIC and any other
-    Latin letter that is no ASCII letter (o with a stroke, the dotless i) is LATIN-WITHOUT-BASE:
-    the accents are off by now, so no ASCII letter is its base."""
+    ARMENIAN, ...), except that Han, kana and zhuyin, which are written together in one word, are
+    CJK, a Latin letter of the phonetic blocks is PHONETIC and any other Latin letter that is no
+    ASCII letter (o with a stroke, the dotless i) is LATIN-WITHOUT-BASE: the accents are off by now,
+    so no ASCII letter is its base."""
     name = unicodedata.name(letter, "?").split()[0]
+    if name.startswith(_WRITTEN_WITH_HAN):
+        return "CJK"
     if name != "LATIN" or letter.isascii():
         return name
     if any(low <= ord(letter) <= high for low, high in _PHONETIC):
@@ -19631,24 +19984,41 @@ def _ledger_words(ledger: Ledger) -> set[str]:
     }
 
 
-def _odd_words(sentence: Sentence, known: _Known) -> tuple[list[str], list[str]]:
+def _odd_words(
+    sentence: Sentence, known: _Known, *, every_reading: bool = False
+) -> tuple[list[str], list[str]]:
     """The words of a sentence (and of its test), as the sender wrote them, that can hide a listed
     word: those with a letter of the phonetic alphabet, and those that mix alphabets: the letters of
     the word are of two alphabets and still are once the look-alikes of the table are the Latin
     letters they look like. That does not count when the letters differ in Latin letters only and
-    an entry of the ledger writes the word."""
+    an entry of the ledger writes the word. The words are those of the text with its blank
+    characters removed, which holds every word that a blank cuts in two; with `every_reading`
+    also those of the text with each as a space."""
     phonetic, mixed = [], []
     for field in (sentence.text, sentence.test or ""):
-        for word in _WORD.findall(_normal(field)):
-            letters = word.casefold()
-            alphabets = {_alphabet(letter) for letter in letters}
-            alike = {_alphabet(letter) for letter in letters.translate(_SAME)}
-            if "PHONETIC" in alphabets:
-                phonetic.append(word)
-            elif len(alphabets) > 1 and len(alike) > 1:
-                if alike != _LATINS or letters not in known():
-                    mixed.append(word)
+        for blank in readings(field) if every_reading else ("",):
+            for word in _WORD.findall(_normal(field, blank)):
+                alphabets = {_alphabet(letter) for letter in word}
+                alike = {_alphabet(letter) for letter in _lowered(word)}
+                if "PHONETIC" in alphabets:
+                    phonetic.append(word)
+                elif len(alphabets) > 1 and len(alike) > 1:
+                    if alike != _LATINS or word.casefold() not in known():
+                        mixed.append(word)
     return phonetic, mixed
+
+
+def _can_be_read(word: str) -> bool:
+    """Whether a word that mixes alphabets can be one of the words that V9 reads: it has a letter
+    of one, and is that word but for letters that are no ASCII letters, each of which can stand for
+    any letter (a look-alike that no table holds, such as the Greek lunate sigma for a c)."""
+    plain = _plain(word)
+    return any(
+        len(read) == len(plain)
+        and any(a == b for a, b in zip(plain, read, strict=True))
+        and all(a == b or not a.isascii() for a, b in zip(plain, read, strict=True))
+        for read in _READ
+    )
 
 
 def _used(pattern: re.Pattern[str], sentence: Sentence) -> list[str]:
@@ -19673,9 +20043,19 @@ def _why(codes: tuple[str, ...]) -> str:
     return f"{REASONS[codes[0]]} ({', '.join(codes)})"
 
 
-def _hides(sentence: Sentence, known: _Known, what: str) -> list[str]:
-    """A line for the words that can hide a word that a rule reads (`what` says which)."""
-    phonetic, mixed = _odd_words(sentence, known)
+def _hides(
+    sentence: Sentence,
+    known: _Known,
+    what: str,
+    can_hide: Callable[[str], bool] | None = None,
+) -> list[str]:
+    """A line for the words that can hide a word that a rule reads (`what` says which). With
+    `can_hide`, of the words that mix alphabets only those that it holds are named, and a text with
+    a blank character is read both ways: a blank can join two words into one that hides the shape
+    of the other."""
+    phonetic, mixed = _odd_words(sentence, known, every_reading=can_hide is not None)
+    if can_hide is not None:
+        mixed = list(filter(can_hide, mixed))
     found = []
     if phonetic:
         found.append(
@@ -19702,7 +20082,7 @@ def _causal(sentence: Sentence, ledger: Ledger, gates: Gates, known: _Known) -> 
         found = []
         if words and sentence.claim != "causal":
             found.append(
-                f"causal wording ({_quoted(words)}) needs claim causal; set claim causal, or "
+                f"causal wording ({_quoted(words)}) needs claim causal; set claim to causal, or "
                 "say what differed instead"
             )
         if (words or sentence.claim == "causal") and not _cites_effect(sentence, ledger):
@@ -19771,7 +20151,7 @@ def _verdict(sentence: Sentence, gates: Gates, known: _Known) -> list[str]:
             f"verdict wording ({_quoted(wrong)}) does not match Referee's verdict, which is "
             f"{gates.verdict}; name that verdict, or leave the verdict out"
         )
-    return found + _hides(sentence, known, "a verdict word")
+    return found + _hides(sentence, known, "a verdict word", _can_be_read)
 
 
 def check_claims(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Problem, ...]:
@@ -19793,11 +20173,12 @@ def check_claims(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Pro
 
 ```text
 $ python -m pytest tests/test_verify_claims.py -q
-........................................................................ [ 28%]
-........................................................................ [ 57%]
-........................................................................ [ 86%]
-...................................                                      [100%]
-251 passed in 0.XXs
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 61%]
+........................................................................ [ 82%]
+.............................................................            [100%]
+349 passed in 0.XXs
 ```
 
 ```text
@@ -19858,8 +20239,8 @@ refused We should ꜱʜɪᴘ variant_b.
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **481 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 480 were refused by at least one test and 1 was refused by no test; the 1 is listed with the reason given for it under *Mutation evidence*.
-The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them. The group that closed the residues of the number readings added the second reading of a text with a blank character to this module and made 9 changes of it (the readings of a text and of its test in the cite rule, in V7 and in V9, what a blank character is read as and the default of the plain text), every one refused by a row; the first run left the default alive, which got a row for a filler inside a word of two alphabets.
+The writers made **568 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 560 were refused by at least one test and 8 were refused by no test; the 8 are listed with the reason given for it under *Mutation evidence*.
+The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them. The group that closed the residues of the number readings added the second reading of a text with a blank character to this module and made 9 changes of it (the readings of a text and of its test in the cite rule, in V7 and in V9, what a blank character is read as and the default of the plain text), every one refused by a row; the first run left the default alive, which got a row for a filler inside a word of two alphabets. The group that closed the word residues of those fixes (a Hangul filler read as a space in every rule, capitals and letters that are symbols read as the letters they are drawn as, Han and kana as one alphabet, a word of two alphabets refused by V9 only where it can be a word V9 reads, the forms of `recommend` and `impact`) made 87 changes of the module as it stands, among them the nine that a check of the rows had found no row noticing (the point of a number, `recommending`, both windows before `recommended by Referee`, the tails of the two lines for a hidden word, the order of the V9 lines and the ends of the phonetic blocks) and the five that it had found equivalent in practice: a row refuses each but seven, which are listed with their reasons under *Mutation evidence*.
 
 ### Step 6 — commit
 
@@ -19873,9 +20254,9 @@ The module was rewritten for the fixes of the review (the lists, how a text is m
 
 **Limits.**
 - Not done here, on purpose. No repair and no drop: T19 sends the `[V5]`, `[V7]` and `[V9]` lines back and drops what still fails. No rendering of the problems, of the warning list or of the allow-list note (T18). No rule on what a ship sentence claims beyond its action and its words: a ship that the allow-list allows can still be overstated in prose (`Referee has no concerns`), the report prints the code-written allow-list note beside the recommendation, and V9 refuses only the verdict words, `cleared`, `approved`, `invalidated` and `recommends` with ship wording after it. Nothing here reads a finding or a number; V5 reads the ledger only to see whether a cited entry sits in Referee's effect table.
-- Known gaps, the lexical backstop's own (the README says so). The lists are lists: a paraphrase passes (`the variant did better`, `the lift stems from the new page`, `Go with variant_b`, `Make variant_b the default`), the common verbs that describe as often as they claim (`increased`, `improved`) are not listed on purpose, nor are the nouns of an A/B report (`adoption`, `promotion`, `enablement`, `the lift`, `a boost`) or a verb whose object stands more than three words from its particle (`Roll the new offer page out`), `attributing the lift to` (the object stands between the verb and `to`) or `Purchases are driven up`, letters set apart (`s h i p`), digits for letters and words of another language are not read, and a look-alike is read only if the table holds it or the word mixes it with other letters (a word that mixes alphabets or has a phonetic letter is refused; a word wholly of one other alphabet that the table lacks, such as a Cherokee word that looks like `ship`, is not; and a hiding word that an input itself writes with a Latin letter that has no plain base is let through, as an arm named `Københavns` must be). A list is blunt the other way too: a negated or harmless use of a listed word is refused while the gate is closed (`Do not ship until...`, `pre-launch checks`, `shipping costs`, `a release date`, `the cause of the unequal arms`, `turned the page on Monday`, `Referee does not recommend shipping`), so the cost is a lost sentence and never a wrong one; the draft prompt of T13 names the words to avoid while a gate is closed, and a refused sentence is repaired twice and then dropped and listed. V9 reads words, not meaning: `Referee found no blocking problems`, `the sample ratio check passed`, `the test passed Referee's review`, `Referee recommends variant_b` and `Referee calls the test clear` pass it, a negation (`the verdict is not clear`) is read as the word, and the windows (four words after `verdict`, two before it, two after Referee, four before `by Referee`, five between `recommends` and the ship wording) are the writer's judgement, not measured on prose. The `claim` flag is the model's own word: under an open gate V5 makes the wording and the flag agree and asks for a cite of the effect, and that the cited figure belongs to the sentence's arm or metric is not looked at. A message spells out the reason of the first code only, so for `(verdict_caution, guardrail_finding)` the second reason is the code in parentheses, and the report renders it in full. The word `because` stands for `because of`, and `consequence of` for `as a consequence of`: a whole-word match of the shorter phrase contains the longer.
+- Known gaps, the lexical backstop's own (the README says so). The lists are lists: a paraphrase passes (`the variant did better`, `the lift stems from the new page`, `Go with variant_b`, `Make variant_b the default`), the common verbs that describe as often as they claim (`increased`, `improved`) are not listed on purpose, nor are the nouns of an A/B report (`adoption`, `promotion`, `enablement`, `the lift`, `a boost`) or a verb whose object stands more than three words from its particle (`Roll the new offer page out`), `attributing the lift to` (the object stands between the verb and `to`) or `Purchases are driven up`, letters set apart (`s h i p`), digits for letters (`sh1p`), a capital I for an l and words of another language are not read, and a look-alike is read only if a table holds it or the word mixes it with other letters (the tables hold the Cyrillic and Greek letters that look like a Latin letter, the capitals among them whose lower case would be another letter, the letters that are symbols or that NFKC cuts in two, and the phonetic blocks, and can never be complete: a word that mixes alphabets or has a phonetic letter is refused, a mixed word in every state only where it can be a word that V9 reads, and otherwise while a list is closed; a word wholly of one other alphabet that no table lists, such as a Lisu or Cherokee word that looks like `ship`, is not; and a hiding word that an input itself writes with a Latin letter that has no plain base is let through by every rule, as an arm named `Københavns` must be, so that a document that writes `shıp` once lets the sender use that spelling). A list is blunt the other way too: a negated or harmless use of a listed word is refused while the gate is closed (`Do not ship until...`, `pre-launch checks`, `shipping costs`, `a release date`, `the cause of the unequal arms`, `turned the page on Monday`, `Referee does not recommend shipping`, and the honest uses that the forms of a listed phrase bring in: `Players who switched arms on day 8`, `The test went ahead as planned`, `Referee proceeded with the review`, `The export was taken live from the warehouse`, `The aim is to lift the sample size`, `The impacts were small`, and `The design was approved by Referee's design review`, where `by Referee` reads the name through the possessive; the README gives a rewrite for each that was run and is accepted), so the cost is a lost sentence and never a wrong one; the draft prompt of T13 names the words to avoid while a gate is closed, and a refused sentence is repaired twice and then dropped and listed. V9 reads words, not meaning: `Referee found no blocking problems`, `the sample ratio check passed`, `the test passed Referee's review`, `Referee recommends variant_b` and `Referee calls the test clear` pass it, a negation (`the verdict is not clear`) is read as the word, and the windows (four words after `verdict`, two before it, two after Referee, four before `by Referee`, five between `recommends` and the ship wording) are the writer's judgement, not measured on prose: a verdict word further from the name (`According to Referee, the test was cleared`, `The test was cleared by both Referee reviews`) and a ship phrase before `Referee recommends them` are not read, and a letter that no table holds in `by`, `per`, `the` or a word of fewer than three letters of a ship phrase hides the word from V9 while no list is closed. The `claim` flag is the model's own word: under an open gate V5 makes the wording and the flag agree and asks for a cite of the effect, and that the cited figure belongs to the sentence's arm or metric is not looked at. A message spells out the reason of the first code only, so for `(verdict_caution, guardrail_finding)` the second reason is the code in parentheses, and the report renders it in full. The word `because` stands for `because of`, and `consequence of` for `as a consequence of`: a whole-word match of the shorter phrase contains the longer.
 - Unverified, and not verifiable without a key. That a real model, sent these lines, changes the sentence: replays ignore the messages, so how often a live model writes a causal word under a closed gate, ship wording under a hold or a verdict word that is not the verdict, and whether two repairs are enough for it, is first known at T25. That `compute_gates` makes every code of the table on a real run: the demo shows `verdict_caution`, `guardrail_finding`, `verdict_invalid`, `design_revise`, `not_significant`, `not_randomised` and `several_arms` on real gates, while `no_verdict` (a per-arm summary), `plan_too_short`, `data_spans_three_weeks`, `windows_open`, `direction_unregistered`, `alpha_too_high`, `sequential_not_checked`, `guardrail_not_verified`, `ran_short_of_plan` and `exposure_after_treatment` are read here from hand-made gates and are made by T09's ladder.
-- What later tasks rely on. `check_claims(report, ledger, gates)` returns Problems of code `V5`, `V7` or `V9`, `where` the sentence id, all repairable, in sentence order, V5 before V7 before V9 within a sentence; no message holds a ledger value or an effect number (the only figures are the gate's two day limits, 14 and 20, its alpha ceiling, 0.1, and the rule ids RES-004 and DES-007; a message quotes the words it found: a hidden word holds letters only, and a phrase with `...` in it or `recommends` and its ship wording up to three or five words of the sentence between its ends). The line for a per-arm summary is `[V7] S<n>: ship is not allowed: no Referee review ran (no_verdict)`, the `[V7] ... no_verdict` that case (a) of T21 expects for a ship sentence added to its draft. A hand-written draft that is meant to pass must say no ship word (`launched`, `shipping`, `release` and `adopt` included), in a sentence or in the test of a hypothesis, while ship is closed; must say no causal word (`because` and `the effect of` included) and set no `claim` causal while causal wording is closed (this binds the draft replays of the invalid committed export and of a per-arm summary); while causal wording is open, must set `claim` causal on every sentence that uses a causal word and cite a figure of the effect table in it; and must name no verdict but the one of its gates (a per-arm summary names none). `CAUSAL_WORDS` and `SHIP_WORDS` are public tuples (57 and 83 phrases, each in every form it is written in; a `...` in one stands for up to three words); a new code in `gates.SHIP_BLOCKERS` needs a text in `_REASON`, and `codes` fails until it has one.
+- What later tasks rely on. `check_claims(report, ledger, gates)` returns Problems of code `V5`, `V7` or `V9`, `where` the sentence id, all repairable, in sentence order, V5 before V7 before V9 within a sentence; no message holds a ledger value or an effect number (the only figures are the gate's two day limits, 14 and 20, its alpha ceiling, 0.1, and the rule ids RES-004 and DES-007; a message quotes the words it found: a hidden word holds letters only, and a phrase with `...` in it or `recommends` and its ship wording up to three or five words of the sentence between its ends). The line for a per-arm summary is `[V7] S<n>: ship is not allowed: no Referee review ran (no_verdict)`, the `[V7] ... no_verdict` that case (a) of T21 expects for a ship sentence added to its draft. A hand-written draft that is meant to pass must say no ship word (`launched`, `shipping`, `release` and `adopt` included), in a sentence or in the test of a hypothesis, while ship is closed; must say no causal word (`because` and `the effect of` included) and set no `claim` causal while causal wording is closed (this binds the draft replays of the invalid committed export and of a per-arm summary); while causal wording is open, must set `claim` causal on every sentence that uses a causal word and cite a figure of the effect table in it; and must name no verdict but the one of its gates (a per-arm summary names none). `CAUSAL_WORDS` and `SHIP_WORDS` are public tuples (60 and 83 phrases, each in every form it is written in; a `...` in one stands for up to three words); a new code in `gates.SHIP_BLOCKERS` needs a text in `_REASON`, and `codes` fails until it has one.
 
 ## Task T17 — Mapping: claims with quotes, the whitelist of inferable fields, questions instead of guesses, the documents-to-verdict chain
 
@@ -36023,12 +36404,19 @@ listed word in either reading.
 **V9** is not in the design. A sentence that names a verdict names the one Referee gave:
 *clear*, *caution* or *invalid* within a few words of *verdict*, or with Referee's name and
 *cleared*, *approved* or *invalidated* (*Referee cleared it*, *cleared by Referee*, *per Referee*),
-or *recommends* in any form with ship wording up to five words after it (*Referee recommended
-shipping*), must be the verdict of the run. A per-arm summary has no verdict, so there no verdict
-word is allowed. Referee's design recommendation (*proceed*, *revise*) is not a verdict and is not
-read. It reads words, not meaning: *Referee found no blocking problems*, *the sample ratio check
-passed* and *Referee calls the test clear* pass it, and *Referee has not cleared it* is read as the
-word *cleared*.
+or *recommend* in any form (*recommends*, *recommended*, *recommendation*) with ship wording up to
+five words after it (*Referee recommended shipping*, *Referee's recommendation is to ship*) or
+before *recommended by Referee* (*Shipping is recommended by Referee*), must be the verdict of the
+run. A per-arm summary has no verdict, so there no verdict word is allowed. Referee's design
+recommendation (*proceed*, *revise*) is not read as a verdict, but its words are: *Referee's design
+review recommends proceeding with the test* is refused while ship is closed, because *proceeding
+with* is ship wording. It reads words, not meaning: *Referee found no blocking problems*, *the
+sample ratio check passed* and *Referee calls the test clear* pass it, and *Referee has not cleared
+it* and *Referee does not recommend shipping* are read as the words *cleared* and *recommend
+shipping*. A window is a trade between what it catches and the honest sentences it refuses: the
+name is read up to two words before the verb and the verb up to four words before *by Referee* or
+*per Referee*, so *According to Referee, the test was cleared* and *The test was cleared by both
+Referee reviews* are not read.
 
 A sentence of more than 400 characters, or the 41st sentence of an answer, is a problem of that
 sentence alone: it is sent back and, if it stays, dropped and listed. An answer that holds no
@@ -36493,17 +36881,30 @@ as the draft's are.
   (the word lists are lists: *increased*, *improved*, *produced* and *the variant did better* pass
   V5, *go with variant_b* and *make variant_b the default* pass V7, and the nouns of an A/B report
   (*the lift*, *a boost*, *the adoption rate*, *a promotion*, *enablement*) are not listed; letters
-  set apart (*s h i p*) and words of another language are not read; a look-alike letter that is in
-  no table hides a word only when the whole word is written in that one script, since a word that
-  mixes alphabets, or has a phonetic letter (small capitals, IPA letters), is refused in every
-  state, so an arm named with phonetic letters is refused, and one named with a letter that has no
-  plain base (*Københavns*) is let through only when an input writes it so; and a harmless
-  *shipping costs*, *a release date* or *turned the page on Monday* is refused while ship is
-  closed); what a sentence says about Referee's findings in words that are no verdict word
-  (*Referee found no blocking problems*, *the sample ratio check passed*, *the test passed
-  Referee's review*, *Referee recommends variant_b*): V9 reads only a verdict word near
-  *verdict* and Referee's name with *cleared*, *approved*, *invalidated* or *recommends* and ship
-  wording; a quantity in words that is not a
+  set apart (*s h i p*) and words of another language are not read; the tables of look-alikes hold
+  the Cyrillic and Greek letters that look like a Latin letter, the letters that are symbols (a
+  Latin letter in a box, a circle, brackets or as half of a flag), four letters that NFKC cuts in
+  two (*ŀ*, *Ŀ*, *ŉ* and *ẚ*) and the phonetic blocks, and they can never be complete: a digit for
+  a letter (*sh1p*, *d3ploy*), a capital I for an l (*Iaunch*) and a word written wholly in a
+  script that no table lists (Lisu or Cherokee letters) can still hide a word; a word that mixes
+  alphabets is refused while ship or causal wording is closed, and by V9 in every state where it
+  can be a word that V9 reads (a unit such as *µs* is refused only while a list is closed); a word
+  with a phonetic letter (small capitals, IPA letters) is refused in every state, so an arm named
+  with phonetic letters is refused; Han, kana and zhuyin are one alphabet, so a Japanese or
+  Chinese name is no mix, while Latin letters glued to Han ones (*App用户*) are; a name written with
+  a letter that has no plain base (*Københavns*) is let through when an input writes it so; that
+  exception is for an arm or a unit that is really spelled so, and a document that writes *shıp*
+  once lets the sender use that spelling, which every rule then passes; and a harmless *shipping
+  costs*, *a release date* or *turned the page on Monday* is refused while ship is closed); what a
+  sentence says about Referee's findings in words that are no verdict word (*Referee found no
+  blocking problems*, *the sample ratio check passed*, *the test passed Referee's review*,
+  *Referee recommends variant_b*): V9 reads only a verdict word near *verdict* and Referee's name
+  with *cleared*, *approved*, *invalidated* or *recommend* in any form and ship wording, with the
+  windows named above, so that a verdict word more than two words after the name (*As Referee
+  found, the readout is cleared*) and a ship phrase before *Referee recommends them* are not read,
+  and a look-alike letter that no table holds in *by*, *per*, *the* or in a word of fewer than
+  three letters of a ship phrase (*go*, *on*, *it*) hides the word from V9 while no list is
+  closed; a quantity in words that is not a
   number from three up, a big unit, a fraction, a ratio or a multiple (*two*, *most*, *several*), a
   number glued to a letter (`x10`) or inside a name (`RES-001`, a 90-day period, also in words (a
   ninety-day test)), a number written with digit full stops (`⒐⒏⒎`, which reads as the version 9.8.7), a
@@ -36555,7 +36956,18 @@ as the draft's are.
   17.09 pp* or *4.91 pp and 17.09 pp*, the unit on each end), interval notation, a threshold (*below
   0.001*), a split written `50/50`, a loss written in words, and, while ship or causal wording is
   closed, *Do not ship until ...*, *Do not launch* and *the cause of the unequal arms* (a listed
-  word is refused whatever surrounds it). A table without a recognised id column of more than 100
+  word is refused whatever surrounds it: while ship is closed *Players who switched arms on day 8*
+  (write *changed arms*), *The test went ahead as planned* (*ran as planned*), *Referee proceeded
+  with the review* (*ran the review*), *The export was taken live from the warehouse* (*pulled
+  directly from the warehouse*) and *Referee's design review recommends proceeding with the test*
+  (*proceeding to the test*); while causal wording is closed *The aim is to lift the sample size*
+  (*to raise*), *To drive traffic* (*To attract traffic*), *You can lift the restriction* (*You can
+  remove the restriction*), *We will drive the test* (*We will run the test*) and the plural noun in
+  *The impacts were small* (*The differences were small*); and in every state *Referee does not
+  recommend shipping* (*Referee makes no recommendation about acting on the offer*), *The design was
+  approved by Referee's design review* and *The sample ratio check was cleared by Referee's own
+  test*, where *by Referee* reads the name through the possessive (write the active form: *Referee's
+  own test cleared the sample ratio check*)). A table without a recognised id column of more than 100
   rows is refused, and the message says to name the id column `player_id`. A CSV, Word or text file of more
   than 20,000,000 bytes (about 260,000 rows of a per-player table) is refused, with the advice to split it
   or to pass only the part that is about the test, and so is a picture of more than 7,500,000 bytes. A
@@ -36649,7 +37061,7 @@ What each statement of the README rests on, so that none rests on a memory of th
 | A claim that is still refused after the repairs is a question that holds its place and what to write in the brief, with an example, and nothing a model wrote; Referee's own refusals and the counts mapping's problems are printed with every span in quotes that is neither one word nor a text of the ledger replaced by its length | `test_mapping.py::test_a_claim_that_stays_wrong_is_asked_as_a_sentence_to_write_in_the_brief`; `test_mapping.py::test_spec_violations_are_repairable_problems_then_unresolved_questions`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it`; `test_readout.py::test_no_sentence_a_model_wrote_reaches_the_report_through_a_question` |
 | A question is written by code: the model's note of a missing or ambiguous value is not in it and stays in `readout.json` | `test_mapping.py::test_questions_stop_the_mapping`; `test_counts.py::test_repair_loop_and_questions[a-missing-status-is-a-question-at-once]` and `[an-ambiguous-status-is-a-question-at-once]` |
 | A gap is a question and the run stops with status 5; a missing role of the data is a question | `test_cli.py::test_exit_statuses[needs_answers]`; `test_staging.py::test_every_missing_contract_column_is_a_question_and_nothing_is_staged`; `test_readout.py::test_a_brief_and_no_data_asks_for_the_three_tables_and_names_the_counts_alternative` |
-| V9 names the verdict of the run and reads words only; V8 is claimed for per-player data only (a per-arm summary has no finding) | `test_verify_claims.py::test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is`; `test_verify_claims.py::test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee`; `test_verify.py::test_the_verifier_catches_each_tampering[a_wrong_verdict_word]`; `test_report.py::test_every_finding_is_printed_whatever_the_draft_says`; `test_report.py::test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` |
+| V9 names the verdict of the run and reads words only (the nouns *recommendation* and *recommendations* count as forms of *recommend*, and a window is a trade: a verdict word further from the name is not read); V8 is claimed for per-player data only (a per-arm summary has no finding) | `test_verify_claims.py::test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is`; `test_verify_claims.py::test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee`; `test_verify.py::test_the_verifier_catches_each_tampering[a_wrong_verdict_word]`; `test_report.py::test_every_finding_is_printed_whatever_the_draft_says`; `test_report.py::test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` |
 | How a figure is read: US thousands, a negative entry with its minus sign, a minus set apart as a dash, points in brackets with no sign refused, and the refusals that say what to write instead (an interval written with a dash or with *between*, which hedges both ends: write *from A to B* or *A and B*; interval notation, a threshold, a split written `50/50`, a loss written in words; a number that a document writes with the word *point* or *points* is read as percentage points whatever it counts, and a sentence that quotes it without the word is refused with the entry named) | `test_figures.py::test_scan_reads_each_number_as_it_is_written`; `test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states`; `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (also the rows `a-count-quoted-from-5-point`, `a-count-quoted-from-3-points`, `a-count-quoted-from-11-pts` and `a-count-quoted-from-2-percentage-point`); `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[an-interval-written-with-a-dash-says-how-to-write-it]` and `[an-interval-written-with-between-says-how-to-write-it]`; `test_verify_figures.py::test_honest_sentences_pass` |
 | A date or an instant that a sentence writes must be held by a cited entry: the same day, or for an instant the same moment | `test_figures.py::test_a_date_is_held_by_its_day_and_an_instant_by_its_moment`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (the rows `an-instant-another-than-the-entry-holds`, `a-day-another-than-the-entry-holds`, `a-moment-where-the-entry-holds-a-day` and `a-date-of-an-entry-the-sentence-does-not-cite`); `test_verify_figures.py::test_honest_sentences_pass` (`another-offset`, `an-instant-holds-its-day`, `two-dates-of-one-entry`, `the-date-of-the-second-cited-entry`) |
 | A hedge is attached to the figure it stands next to, through emphasis marks, quotes, brackets, commas and dashes, and not across another word; the ends of a range keep their hedge through such marks, and *the* stands between a word that says about and its figure, not between a comparator and its figure | `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_figures.py::test_a_hedge_belongs_to_the_figure_it_stands_next_to`; `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-entry-writes-through-emphasis-is-still-its-hedge]` and the rows `a-range-with-bold-between-keeps-its-hedge-on-both-ends`, `a-range-with-bold-and-a-dash-keeps-its-hedge-on-both-ends`, `a-range-in-brackets-keeps-its-hedge-on-both-ends` and `a-range-after-a-percent-sign-keeps-its-hedge-on-both-ends` |
@@ -36693,9 +37105,9 @@ What each statement of the README rests on, so that none rests on a memory of th
 | The SDK was run at 1.17.0 only; the range is `anthropic>=1.12,<2` | `pyproject.toml` holds the range; the environment of this plan installs 1.17.0 and no other version was installed (not a test) |
 | A reworded Referee finding fails this project's tests, and the goldens are written again by `regenerate()`; no test pins Referee's names | `test_referee_bridge.py::test_the_committed_export_reviews_to_the_committed_golden` fails when a finding is reworded; `regenerate()` is run in T22's Step 4, after which the golden rows pass |
 | JSON is refused with the formats named | `test_inputs.py::test_a_bad_input_refuses_the_whole_run_before_the_model_is_asked`, and a `.json` file (Step 4) |
-| The word lists of V5 and V7 are lists that hold every form of a phrase, a word is found however it is written (a dash, an accent, a character reference, a blank, a look-alike letter), a word of two alphabets is refused while its list is closed, a word with a phonetic letter in every state, and a Latin letter with no plain base is let through in a word that an input writes | `test_verify_claims.py::test_every_form_of_a_listed_phrase_is_refused_while_its_list_is_closed`; `test_verify_claims.py::test_a_phrase_cannot_be_listed_in_one_form_only`; `test_verify_claims.py::test_the_base_form_of_a_verb_that_is_a_noun_too_is_causal_after_a_modal_or_to`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written`; `test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like`; `test_verify_claims.py::test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed`; `test_verify_claims.py::test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base`; `test_verify_claims.py::test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (the rows that a letter hides a word from V9) |
+| The word lists of V5 and V7 are lists that hold every form of a phrase (the plural noun *impacts* goes with the verb), a word is found however it is written (a dash, an accent, a character reference, a blank, a letter that is a symbol, a capital, a look-alike letter), the tables of look-alikes cannot be complete, a word of two alphabets is refused while its list is closed and by V9 in every state when it can be a word that V9 reads (a unit such as *µs* only while a list is closed), a word with a phonetic letter in every state, Han, kana and zhuyin are one alphabet, and a Latin letter with no plain base is let through in a word that an input writes | `test_verify_claims.py::test_every_form_of_a_listed_phrase_is_refused_while_its_list_is_closed`; `test_verify_claims.py::test_a_phrase_cannot_be_listed_in_one_form_only`; `test_verify_claims.py::test_the_base_form_of_a_verb_that_is_a_noun_too_is_causal_after_a_modal_or_to`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written`; `test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like`; `test_verify_claims.py::test_a_word_of_two_alphabets_is_refused_where_it_can_hide_a_word`; `test_verify_claims.py::test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base`; `test_verify_claims.py::test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (the rows that a letter hides a word from V9) |
 
-Eight statements rest on no test or command, and the README is open about them: the sources of the allow-list (Kohavi et al., read through text extracts at the design stage), that a European `12,345` is misread (the residual risk of any reader that must choose a convention), that the mapping call of a per-arm summary comes before its sample ratio check (so the model has seen the table; by construction of the counts readout, recorded as a known gap in T21), that a design that was read more than once and registered `fixed_horizon` is not detected (Referee says of rule PRO-001 that without a declared rule a planned stop cannot be told from a peek; nothing in the data says how often it was read, so a registered `fixed_horizon` is taken as it stands, and the report prints it with its quote beside a kept ship recommendation), that a viewer which links bare web addresses (GitHub does) turns one in a readout into a link, the report escaping every Markdown construct (two renderers were run on hostile strings at the review of this plan, and no test renders Markdown), and that some true sentences are refused (a range written with one unit, interval notation, `50/50`, a loss in words, `Do not ship until`, `the cause of the unequal arms`): the V2 messages that say what to write instead are T15's, the V7 refusal is shown by the probe of T16's Step 4, and the rest is the reviewer's measurement (13 of 14 plain sentences refused), which the README states as a limit and no test of this task checks; that a Word file near the 20 MB XML limit can take about a minute and about 1 GiB before it is refused or read, which T07's Limits records from a run outside the suite (a header of 18 MiB of XML: 56 seconds and 1,019 MiB); and that the guard of `tests/conftest.py` lets `sendmsg` with an address, `gethostbyname`, `getnameinfo` and a call of the C-level socket class through, and refuses a test runner that reports each test over a local socket from inside the test process (probed once by hand, as T00's Limits say; no such runner was run). RES-007 not being a novelty test is Referee's own statement, in `referee/docs/rules.md` (rule DES-009: *It does not test for novelty or adaptation: DES-003 is the rule for those*). The account of the faults made by hand while each module was built is the record of the sections of this plan, and the plan is deleted only after T25 has been run and recorded.
+Eight statements rest on no test or command, and the README is open about them: the sources of the allow-list (Kohavi et al., read through text extracts at the design stage), that a European `12,345` is misread (the residual risk of any reader that must choose a convention), that the mapping call of a per-arm summary comes before its sample ratio check (so the model has seen the table; by construction of the counts readout, recorded as a known gap in T21), that a design that was read more than once and registered `fixed_horizon` is not detected (Referee says of rule PRO-001 that without a declared rule a planned stop cannot be told from a peek; nothing in the data says how often it was read, so a registered `fixed_horizon` is taken as it stands, and the report prints it with its quote beside a kept ship recommendation), that a viewer which links bare web addresses (GitHub does) turns one in a readout into a link, the report escaping every Markdown construct (two renderers were run on hostile strings at the review of this plan, and no test renders Markdown), and that some true sentences are refused (a range written with one unit, interval notation, `50/50`, a loss in words, `Do not ship until`, `the cause of the unequal arms`, and the honest sentences that the forms of a listed phrase refuse, each with a rewrite that was run against the code and accepted): the V2 messages that say what to write instead are T15's, the V7 refusal is shown by the probe of T16's Step 4, and the rest is the reviewer's measurement (13 of 14 plain sentences refused) and a run of each rewrite by hand, which the README states as a limit and no test of this task checks; that a Word file near the 20 MB XML limit can take about a minute and about 1 GiB before it is refused or read, which T07's Limits records from a run outside the suite (a header of 18 MiB of XML: 56 seconds and 1,019 MiB); and that the guard of `tests/conftest.py` lets `sendmsg` with an address, `gethostbyname`, `getnameinfo` and a call of the C-level socket class through, and refuses a test runner that reports each test over a local socket from inside the test process (probed once by hand, as T00's Limits say; no such runner was run). RES-007 not being a novelty test is Referee's own statement, in `referee/docs/rules.md` (rule DES-009: *It does not test for novelty or adaptation: DES-003 is the rule for those*). The account of the faults made by hand while each module was built is the record of the sections of this plan, and the plan is deleted only after T25 has been run and recorded.
 
 ### Step 4 — run the checks and watch them pass
 
@@ -37193,11 +37605,11 @@ Two kinds of evidence back the code in the sections. The first is each writer's:
 
 ### What the plan builds
 
-84 files in `analyst-iv/`: 32 source modules (10,404 lines), 36 Python files of tests and helpers (20,850 lines: 28 test modules of 20,189 lines and 8 helpers of 661), 3 golden files (398 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (709 lines): 32,639 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 85 quoted file blocks and 2 patches.
+84 files in `analyst-iv/`: 32 source modules (10,525 lines), 36 Python files of tests and helpers (21,109 lines: 28 test modules of 20,448 lines and 8 helpers of 661), 3 golden files (398 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (740 lines): 33,050 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 85 quoted file blocks and 2 patches.
 
 ### The suite and the linter
 
-The sandbox suite collects **2,187 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
+The sandbox suite collects **2,285 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
 
 ### Quotes and freshness
 
@@ -37225,7 +37637,7 @@ What the test in the suite does (`tests/test_independence.py`, T00): one paramet
 
 ### Mutation evidence
 
-Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,193 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
+Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,280 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
 
 - **What the changes show.** The writers chose the changes after the code was written, some after a first run showed which rows nothing else needed, so a fault nobody thought of is not shown to be caught, and a cut or a kept row is judged against the changes that were tried, not against faults in general.
 - **Why by hand.** The repository's `tools/mutation` was not run on any module: its operators flip comparisons and drop statements, and most of what these modules check lives in the content of regular expressions, word lists, messages and tables of paths, which its operators do not generate.
@@ -37250,7 +37662,7 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | T13 | 67 | 192 | 190 | 2 |
 | T14 | 46 | 96 | 96 | 0 |
 | T15 | 202 | 112 | 110 | 2 |
-| T16 | 251 | 481 | 480 | 1 |
+| T16 | 349 | 568 | 560 | 8 |
 | T17 | 176 | 263 | 258 | 5 |
 | T18 | 110 | 379 | 376 | 3 |
 | T19 | 30 | 55 | 55 | 0 |
@@ -37260,9 +37672,9 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | T23 | 28 | 65 | 65 | 0 |
 | T24 | 0 | see Step 5 | | |
 | T25 | 0 | none (manual) | | |
-| **Total** | **2,187** | **4,193** | **4,157** | **36** |
+| **Total** | **2,285** | **4,280** | **4,237** | **43** |
 
-The 36 changes that no test refuses, each with the reason given for it:
+The 43 changes that no test refuses, each with the reason given for it:
 
 - **T01.** The rule that a unit after the digits makes a figure wherever it stands is also tried right after a digit: nothing is read differently, since a run of digits is one figure whichever digit it starts at; only a long run of digits glued to a letter gets slower to scan.
 - **T01.** The same rule also reads a sign before the digits (`x-5%` as minus 5%): no row says whether a hyphen glued to a letter is a separator or a minus; it is read as a separator, as it was before the fixes.
@@ -37282,6 +37694,13 @@ The 36 changes that no test refuses, each with the reason given for it:
 - **T15.** The V6 line naming the last matching entry instead of the first: which of several matching entries a V6 line names is not a rule.
 - **T15.** Naming an entry for its brackets whenever it writes the number just so, readable or not: no line that is shown changes, since the advice of the unit and the sign has already taken every readable entry whose digits fit, so only an entry that cannot be read reaches the brackets.
 - **T16.** `shipment` added to `SHIP_WORDS`: survives on purpose, because no sentence of any test uses the word and an extra word in a list is a decision about the list (the ends of a match are guarded by changes of their own: the cases that fail when a match may end inside a word, and the row `a-word-that-ends-in-ship` for one that may begin inside a word).
+- **T16.** The last letter of the symbol letters (the regional indicator Z) cut off the table: survives, because no word of the lists or of V9 has a z, so no sentence can tell.
+- **T16.** The check that a word of a phrase is made of letters (`word.isalpha()`) removed from the words that V9 reads: survives, because the gap mark `...` of a phrase would then be a word of three characters, and no letter of a sentence equals a dot, so it can match nothing.
+- **T16.** `casefold` replaced by `lower` in the plain text: survives, because the two differ only for letters (sharp s, the final sigma) that no listed word and no entry of a table holds.
+- **T16.** `functools.cache` taken off the words that the ledger writes: survives, because it changes how often the ledger is read and not what is refused.
+- **T16.** The full stop of an abbreviation made a space instead of nothing: survives, because it changes the count of words in a search window by one at its edge, where no sentence of a row stands; the abbreviation rows pass either way.
+- **T16.** The look-behind of the pattern of the abbreviations taken off: survives, because a word that ends in one of the abbreviations and is followed by a full stop (`pvs.`) would then lose its full stop, and no row writes one.
+- **T16.** The prefix of Referee's effect table (`effect.arms`) cut by its last letter: survives, because no location of the ledger starts `effect.arm` and is not an `effect.arms` one.
 - **T17.** The check of another option of an enum is made for every kind of row and not only for the enums: equivalent, since a row that is no enum has no options and the loop of the check does nothing.
 - **T17.** An empty text value passes: no row, because `quote_in` refuses an empty value and only a change of that function lets one through (its own test has the row for an empty quote), and Referee refuses an empty title in its own words.
 - **T17.** The length of a cited entry is read as written and not as normalised: equivalent for every text that a reader makes, since none makes an entry whose emphasis marks or zero-width characters bring it below 8 characters.
@@ -37502,7 +37921,7 @@ Places where the design spec's wording could not be followed literally, or neede
    - **The plan says:** The report and the README say: the stated plan is shorter than 21 days, so Referee's cohort check did not run; that check is not a test for novelty or fading either; a test this short (plan and data) cannot show whether an early effect fades whether or not it runs; the recommendation rests on Analyst's IV's allow-list, not on Referee. Sources (read through extracts): Kohavi et al., KDD 2012 (a week is the minimum; novelty is assessed by the delta over time) and Kohavi, Tang and Xu 2020 (run longer when novelty or primacy is suspected).
 23. **The spec says:** Verification rules V1 to V8: the verdict is read only through V5, V7 and V8 (causal wording, a ship recommendation, every blocker printed).
    - **Issue:** Nothing in V1 to V8 reads what a sentence says about Referee's verdict: 'Referee's verdict is clear' passes every rule on an invalid run, and under an allow-list ship 'Referee cleared this readout' passes while the report's own note says the verdict is caution.
-   - **The plan says:** One narrow rule beyond V1 to V8, V9, added on the owner's answer C4 and run by verify_claims: a sentence that puts clear, caution or invalid within a few words of the word 'verdict' (either order, the word or its plain inflection), or puts 'cleared', 'approved' or 'recommends' with ship wording after it (and a few verbs of the same kind) next to the name Referee, after it or before 'by Referee', must name the verdict that the gates hold; under a verdict of caution those verbs are refused; a per-arm summary has none, so there no verdict word is allowed; Referee's design recommendation (proceed, revise) is not a results verdict and is not read. It reads words, not meaning: 'Referee found no blocking problems' passes, and the README says so.
+   - **The plan says:** One narrow rule beyond V1 to V8, V9, added on the owner's answer C4 and run by verify_claims: a sentence that puts clear, caution or invalid within a few words of the word 'verdict' (either order, the word or its plain inflection), or puts 'cleared', 'approved' or 'recommend' in any form (the nouns recommendation and recommendations too) with ship wording after it (and a few verbs of the same kind) next to the name Referee, after it or before 'by Referee', must name the verdict that the gates hold; under a verdict of caution those verbs are refused; a per-arm summary has none, so there no verdict word is allowed; Referee's design recommendation (proceed, revise) is not a results verdict and is not read. It reads words, not meaning: 'Referee found no blocking problems' passes, and the README says so.
 
 ## What is not verified
 
@@ -37535,7 +37954,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 
 ### Limits that apply to every task
 
-- **Hand-made evidence.** What the 4,193 hand-made changes show and do not show, the 36 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
+- **Hand-made evidence.** What the 4,280 hand-made changes show and do not show, the 43 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
 - **Types.** `mypy` is not part of CI and the replay does not run it; see *Types* under *Mutation evidence*.
 - **Replays.** The whole plan was replayed by the lead (see *Verification evidence* for what that covered and the numbers); T25 is not replayed.
 - **Environment.** Only Python 3.12.3 on Linux, with the dependency versions of the day (lxml moved from 6.1.3 to 6.2.0 between two runs, which is why the plan quotes no version except the project's own), only Referee 0.1.0 and only SDK 1.17.0. The CI workflow has not run on GitHub's runners and branch-protection settings are not visible. `actionlint` was not run by T00's writer (its install was refused); the section cites a clean run recorded in the repository's conventions notes, made while the plan was prepared. Other operating systems, other shells and other terminal encodings were not tried.
@@ -37812,7 +38231,7 @@ Options:
 
 Options:
 
-- **A: one narrow rule, V9.** What the plan builds (the owner's answer, C4). V9, run by `verify_claims`: a sentence that puts clear, caution or invalid within a few words of the word verdict (either order, the word or its plain inflection), or puts cleared, approved or recommends with ship wording after it (and a few verbs of the same kind) next to the name Referee, after it or before 'by Referee', must name the verdict that the gates hold; under caution those verbs are refused; a per-arm summary has no verdict, so there no verdict word is allowed. Referee's design recommendation (proceed, revise) is not a results verdict and is not read. It reads words, not meaning: 'Referee found no blocking problems' passes, and the README says so.
+- **A: one narrow rule, V9.** What the plan builds (the owner's answer, C4). V9, run by `verify_claims`: a sentence that puts clear, caution or invalid within a few words of the word verdict (either order, the word or its plain inflection), or puts cleared, approved or recommend in any form (the nouns recommendation and recommendations too) with ship wording after it (and a few verbs of the same kind) next to the name Referee, after it or before 'by Referee', must name the verdict that the gates hold; under caution those verbs are refused; a per-arm summary has no verdict, so there no verdict word is allowed. Referee's design recommendation (proceed, revise) is not a results verdict and is not read. It reads words, not meaning: 'Referee found no blocking problems' passes, and the README says so.
 - **B: no rule beyond V1 to V8.** Not built. A sentence may say anything about the verdict that the gates do not forbid.
 
 *Reason.* The rule is narrow on purpose: a list long enough to read meaning would refuse true sentences. The cost is one function, its table of rows and a tamper row in T19.
