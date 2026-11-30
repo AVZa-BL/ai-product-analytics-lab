@@ -10,7 +10,7 @@ Analyst's IV, slice 1: an agent that reads the messy inputs of an A/B test (a pe
 
 ## For the owner
 
-**What is built.** Analyst's IV, slice 1: 84 files in `analyst-iv/` (32 source modules, 33,927 lines in all) and 2,366 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
+**What is built.** Analyst's IV, slice 1: 84 files in `analyst-iv/` (32 source modules, 34,470 lines in all) and 2,457 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
 
 **Order.** T00 to T23 build the code, layer by layer; T24 the README; T25, the live run with an API key, is manual and yours.
 
@@ -67,7 +67,7 @@ Work task by task in the order of the index below: T00 to T24 are commits and T2
 - **Where commands run.** From `analyst-iv/` with the venv active, unless a step says the repository root: T00 Step 1 (there is no venv yet), the two patches of files outside `analyst-iv/`, and every Step 6, which goes to the repository root inside a subshell, `( cd ... && git add ... && git commit ... )`, so that the next command is still typed from `analyst-iv/`. File markers and `git add` paths are relative to the repository root.
 - **Markers.** A fenced block under `<!-- file: PATH -->` is the whole content of the file at PATH; under `<!-- patch: PATH -->` it is a diff for `git apply`, run from the repository root. A bash block headed `# expect: fail` must exit non-zero: it is the red run before the code. A text block that begins with `$ ` is that command with its real output, which ends with `(exit code N)` when N is not 0; a text block right after a bash block quotes part of its output. Paths and durations in quoted output are normalised.
 - **The six steps.** 1 write the tests; 2 run them and watch them fail; 3 write the code; 4 run the task's own tests and lint (quoted), then the whole suite and the linter, `python -m pytest -q && ruff check src tests` (typed, not quoted: its output changes with every task); 5 is evidence, a record of how the tests were checked and not an action; 6 commit. T00 has no red run, because the install needs the project files, and T24 has shell checks in place of tests.
-- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 34,032 lines (1.5 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (11,013 lines), T11 to T18 (13,616) and T19 to T24 (9,403).
+- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 34,575 lines (1.6 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (11,093 lines), T11 to T18 (13,636) and T19 to T24 (9,846).
 - **Commit messages.** The blocks give the subject line only. Add the trailers that your tooling requires: the repository's commits written by an agent end with a `Co-Authored-By` line and a session line.
 - **The plan is scaffolding.** Delete it only after T25 has been run and recorded, in the same commit as T25's edits (`CLAUDE.md`: plans are scaffolding, git keeps it).
 
@@ -113,12 +113,12 @@ What the sections use before they explain it. The labels at the end are the only
 
 ## Index of the tasks
 
-Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 2,366. Risk is the planning stage's judgement of how costly a mistake in the task would be.
+Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 2,457. Risk is the planning stage's judgement of how costly a mistake in the task would be.
 
 | Task | Title | Layer | Depends on | Files created | Tests | Risk |
 | --- | --- | ---: | --- | --- | ---: | --- |
 | [T00](#task-t00--scaffold-ci-job-and-boundary-guards) | Scaffold, CI job and boundary guards | 0 | none | `pyproject.toml`, `.gitignore`, `README.md`, `src/analyst_iv/__init__.py`, `src/analyst_iv/errors.py`, `src/analyst_iv/vocab.py`, `src/analyst_iv/readers/__init__.py`, `tests/__init__.py`, `tests/conftest.py`, `tests/test_independence.py`, `../.github/workflows/ci.yml` (patch) | 17 | low |
-| [T01](#task-t01--number-matcher-literal-preserving-scan-cell-grammar-hedges-pure-leaf) | Number matcher: literal-preserving scan, cell grammar, hedges (pure leaf) | 1 | T00 | `tests/blanks.py`, `tests/test_figures.py`, `src/analyst_iv/figures.py` | 409 | high |
+| [T01](#task-t01--number-matcher-literal-preserving-scan-cell-grammar-hedges-pure-leaf) | Number matcher: literal-preserving scan, cell grammar, hedges (pure leaf) | 1 | T00 | `tests/blanks.py`, `tests/test_figures.py`, `src/analyst_iv/figures.py` | 422 | high |
 | [T02](#task-t02--ledger-evidence-entries-stable-ids-trust-levels) | Ledger: evidence entries, stable ids, trust levels | 1 | T00 | `tests/test_ledger.py`, `src/analyst_iv/ledger.py` | 7 | low |
 | [T03](#task-t03--model-layer-one-proposer-interface-real-sdk-call-and-offline-replay-fenced-prompts) | Model layer: one proposer interface, real SDK call and offline replay, fenced prompts | 1 | T00 | `tests/schemas.py`, `tests/test_fence.py`, `tests/test_proposers.py`, `src/analyst_iv/fence.py`, `src/analyst_iv/proposers.py` | 46 | medium |
 | [T04](#task-t04--referee-bridge-on-real-fixtures-the-clean-synthetic-export-and-the-counts-level-calls) | Referee bridge on real fixtures: the clean synthetic export and the counts-level calls | 1 | T00 | `tests/clean_export.py`, `tests/referee_runs.py`, `tests/test_referee_bridge.py`, `tests/test_referee_counts.py`, `src/analyst_iv/referee_bridge.py` | 52 | high |
@@ -132,15 +132,15 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 | [T12](#task-t12--image-reader-bytes-checked-without-a-decoder-figures-read-as-strings-replay-tied-to-the-image) | Image reader: bytes checked without a decoder, figures read as strings, replay tied to the image | 3 | T01, T02, T03, T05 | `tests/png_builder.py`, `tests/test_reader_image.py`, `src/analyst_iv/readers/image.py` | 34 | high |
 | [T13](#task-t13--draft-schema-strict-parsing-draft-prompt-and-the-evidence-rules-v1-v3-v4) | Draft schema, strict parsing, draft prompt, and the evidence rules V1, V3, V4 | 3 | T02, T03, T04, T05, T08, T09 | `tests/test_draft.py`, `tests/test_verify_evidence.py`, `src/analyst_iv/draft.py`, `src/analyst_iv/verify_evidence.py` | 67 | high |
 | [T14](#task-t14--inputs-door-validate-every-input-read-it-number-the-facts-read-images-last) | Inputs door: validate every input, read it, number the facts, read images last | 4 | T02, T03, T05, T06, T07, T12 | `tests/test_inputs.py`, `src/analyst_iv/inputs.py` | 46 | medium |
-| [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 202 | high |
-| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 364 | high |
+| [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 203 | high |
+| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 366 | high |
 | [T17](#task-t17--mapping-claims-with-quotes-the-whitelist-of-inferable-fields-questions-instead-of-guesses-the-documents-to-verdict-chain) | Mapping: claims with quotes, the whitelist of inferable fields, questions instead of guesses, the documents-to-verdict chain | 4 | T01, T02, T03, T04, T05, T06, T07, T10, T11, T13 | `tests/test_mapping.py`, `src/analyst_iv/mapping.py`, `examples/briefs/offer-page.md`, `examples/briefs/clean-offer.md`, `examples/replays/offer-page.map.json`, `examples/replays/clean-offer.map.json` | 223 | high |
 | [T18](#task-t18--report-markdown-and-json-every-referee-finding-rendered-by-code-v8-prose-escaping-the-counts-report-the-allow-list-note) | Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note | 4 | T02, T04, T05, T09, T11, T13 | `tests/test_report.py`, `src/analyst_iv/report.py` | 110 | medium |
 | [T19](#task-t19--verify-composed-the-draft-step-repair-then-drop-and-list-the-tamper-table-on-two-real-runs) | Verify composed, the draft step (repair, then drop and list), the tamper table on two real runs | 5 | T02, T03, T04, T05, T06, T08, T09, T13, T15, T16, T17, T18 | `tests/test_verify.py`, `src/analyst_iv/verify.py`, `examples/replays/offer-page.draft.json`, `examples/replays/clean-offer.draft.json` | 30 | high |
-| [T20](#task-t20--counts-mapping-cells-and-claims-checked-by-code-questions-instead-of-guesses-a-per-arm-summary) | Counts mapping: cells and claims checked by code, questions instead of guesses (a per-arm summary) | 5 | T02, T03, T04, T05, T06, T07, T14, T17 | `tests/test_counts.py`, `src/analyst_iv/counts.py`, `examples/briefs/offer-summary.md`, `examples/summaries/offer-summary.csv`, `examples/replays/offer-summary.map.json` | 375 | high |
-| [T21](#task-t21--counts-readout-as-a-function-a-per-arm-summary-to-a-readout-without-a-referee-verdict-offline-end-to-end) | Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end | 6 | T02, T03, T04, T05, T08, T09, T14, T18, T19, T20 | `tests/test_readout_counts.py`, `src/analyst_iv/readout_counts.py`, `examples/replays/offer-summary.draft.json` | 10 | medium |
+| [T20](#task-t20--counts-mapping-cells-and-claims-checked-by-code-questions-instead-of-guesses-a-per-arm-summary) | Counts mapping: cells and claims checked by code, questions instead of guesses (a per-arm summary) | 5 | T02, T03, T04, T05, T06, T07, T14, T17 | `tests/test_counts.py`, `src/analyst_iv/counts.py`, `examples/briefs/offer-summary.md`, `examples/summaries/offer-summary.csv`, `examples/replays/offer-summary.map.json` | 447 | high |
+| [T21](#task-t21--counts-readout-as-a-function-a-per-arm-summary-to-a-readout-without-a-referee-verdict-offline-end-to-end) | Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end | 6 | T02, T03, T04, T05, T08, T09, T14, T18, T19, T20 | `tests/test_readout_counts.py`, `src/analyst_iv/readout_counts.py`, `examples/replays/offer-summary.draft.json` | 12 | medium |
 | [T22](#task-t22--readout-pipeline-as-a-function-offline-end-to-end-seven-cases-three-goldens-one-hostile-input) | Readout pipeline as a function, offline end to end: seven cases, three goldens, one hostile input | 7 | T02, T03, T04, T05, T07, T08, T09, T11, T12, T14, T16, T17, T18, T19, T20, T21 | `tests/test_readout.py`, `src/analyst_iv/readout.py`, `tests/golden/offer-page/readout.md`, `tests/golden/clean-offer/readout.md`, `tests/golden/needs-answers/readout.md` | 21 | high |
-| [T23](#task-t23--cli-analyst-iv-readout-exit-statuses-replay-or-live-never-overwrite-without---force) | CLI: analyst-iv readout, exit statuses, replay or live, never overwrite without --force | 8 | T03, T04, T05, T18, T22 | `tests/test_cli.py`, `src/analyst_iv/cli.py`, `src/analyst_iv/__main__.py` | 28 | low |
+| [T23](#task-t23--cli-analyst-iv-readout-exit-statuses-replay-or-live-never-overwrite-without---force) | CLI: analyst-iv readout, exit statuses, replay or live, never overwrite without --force | 8 | T03, T04, T05, T18, T22 | `tests/test_cli.py`, `src/analyst_iv/cli.py`, `src/analyst_iv/__main__.py` | 29 | low |
 | [T24](#task-t24--documentation-project-readme-root-readme-row-goal-wording-what-is-verified-and-what-is-not) | Documentation: project README, root README row (goal wording), what is verified and what is not | 9 | T00, T23 | `README.md` (replaces the stub of T00), `../README.md` (patch) | 0 (3 shell checks) | low |
 | [T25](#manual-task-t25---live-run-on-synthetic-inputs-manual-owner-with-an-api-key-recorded-honestly) | Live run on synthetic inputs (manual, owner with an API key), recorded honestly | 10 | T24 | none quoted: the run records `examples/live/` (see the section) | 0 (manual) | high |
 
@@ -150,7 +150,7 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 
 **Where to read it.** GitHub may show this file as plain text or not at all: it holds 333 fenced blocks, because every file is quoted whole. Read it raw or locally; the owner's part is the end of the file (`sed -n '/^## Decisions for the owner/,$p'` prints it).
 
-**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 44 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
+**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 46 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
 
 **What a report looks like.** The three golden files quoted in [T22](#task-t22--readout-pipeline-as-a-function-offline-end-to-end-seven-cases-three-goldens-one-hostile-input) (`tests/golden/clean-offer/readout.md`, `tests/golden/offer-page/readout.md` and `tests/golden/needs-answers/readout.md`) are the `readout.md` that three offline runs write (Referee's real reviews, hand-written model answers); the README quoted in T24 gives the commands that write such a report.
 
@@ -676,9 +676,11 @@ The tests are tables. Each row is one way to read a number wrongly, or to miss a
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_scan_reads_each_number_as_it_is_written` (44 rows) | Sign (`+`, `-`, U+2212), percent sign and words, `pp` and percentage points, money, thousands, decimals as written (4.20 has two), `6.72961e-10` as one figure, `a/b`, a vulgar fraction, `1/0`; ids, rule ids, ISO dates, versions (`⒐⒏⒎`, digits with full stops, read as the version 9.8.7, too), `7-day`, `95% interval` are not returned, `21 days` and `5%` are; a zero-width, full-width or Arabic-Indic digit, a number after an ellipsis and every digit after a malformed group are seen. What a renderer shows is what is read: a character reference (`&#x39;`, `&minus;`, `&percnt;`) is the character it stands for, and a vulgar fraction after a digit is a number of its own (`1½%` is the figures 1 and ½%, not 11/2). A unit makes a number a figure after a letter or an underscore (`x99%`, `_12%_`, `p7 percent`, `x$5`) while a name with digits and no unit (`x10`, `N99`) is not read. A size scales the value and keeps the digits it was written with (`400k`, `24.3K`, `2M`, `1.5B`, `3bn`, `7mn`, `5 thousand` to `1 trillion`, `6 hundred`, `$2.5M`), and a lower case `m`, a spaced `k` and `90km` are no size. A dash of any kind right before the digits is a minus and a dash between two numbers is a range; brackets around a percent, a count, points with more words or points with a sign (`(+0.4 pp)`, `(-1.2 pp)`) are no minus. A character that draws as nothing or as a blank (`is_blank`: the default-ignorable code points of Unicode, every other format character and the Braille blank) is no letter and no gap inside a number: it is read as nothing, the Braille blank as a space, so that a number after one is read and a figure that one cuts apart (`4`, a blank and `.2%`) is whole; `readings` says that a text that holds one has a second reading, as a space, and `scan` and `spelled_quantities` take it as `blank`, which T15 uses. So is a digit that has a digit value and no decimal value (the dingbat and the double circled digits). An underscore run that does not stand between two letters or digits is emphasis: `_987_` and `__987__` are 987, while `x_987`, `E12`, `v2`, `purchases_7d`, `a_1`, `x__987` and `__init__2` keep their digits. Every word for points (`pp`, `ppt`, `ppts`, `pps`, `pt`, `pts`, `p.p.`, `point`, `percentage point`, `percent points`, joined by white space or a hyphen, a non-breaking one too) is the unit pp and every word for percent (`pct`, `per-cent`, `percents`, `percentage`, `percentages`, the Arabic and the small percent sign) the unit percent, and the word `in` may stand before either (`11 in pp`, `32.25 in percent`, `32.25 in %`, while `5 in 7 players` is two plain numbers); the words that are plain English as well (`point`, `percentage`) count right after digits and not after a letter (`the E12 points`, `the x3 percentage`), a figure followed by `percentile` or by a word for basis points (`bp`, `bps`, `basis points`) has a unit of its own, and `a 5-point scale` reads its 5 as points. More sizes scale the value (`mil`, `MM`, `mio`, `lakh`, `lac`, `crore`, `Mrd`, `tn`, and a lower case `mm` is a length), and `bn`, `mn`, `MM` and the upper case `K`, `M` and `B` scale the value also after one space of any kind (`400 K`, `400 mn`), which `5 k`, `7 m`, `7 b` and `5 MB` do not; digits in groups of three joined by single underscores are one number (`400_000`) and any other grouping is one figure that cannot be compared (`400_0000`, `400__000`, `400_00`, `400_7`; its own test below). Six characters that look like a minus and the words `minus` and `negative` (`Negative` too) right before the digits are a minus, and `minus-5 pp`, `minus5 pp` and `treatment minus control was 0.4 pp` are not; emphasis between a sign and its digits is dropped, so that it cannot hide the sign (`-**11 pp**`, `minus **11 pp**`, ``negative `11 pp` ``, U+2212 and `_11 pp_`, `**minus** 11 pp`, `-~~$0.5~~`), and stays where it is anywhere else (`a **7 pp** gain`); and a sign word is a sign only before a figure, so that before a name that `scan` leaves out (`no negative 7-day effect`, `a negative 95% interval`, `minus 0.1.0 releases`, `minus 2026-05-20`, `minus RES-001`) it is a plain word. | Specwright's tokenizer drops the sign and reads 6.729606e-10 as 6.73 and 10 (both run during planning); a number that hides from V2, or is read as another, passes as right. A number that a model or a document writes as a character reference, glued to a letter, with a size suffix, after a vulgar fraction or with an en dash shows a reader one number and the verifier another: 99.5% passes unseen, 400k is read as 400, `1½%` as 5.5% and a loss as a gain. The same for a number behind a Hangul filler, between underscores or in dingbat digits, `0.11 points` for 11 pp and `400 mil` for 400 (a plain number a hundred or a million times too small), and a loss written with a heavy minus or as `minus 11 pp`. A character that draws as nothing before a number, or between its digits, its unit or its sign, hides the figure (`0.3225` and a variation selector before `%` is the plain 0.3225, which passes for 32.25%, a hundred times too small, and a minus cut off its digits passes a loss for a gain); a spaced `400 K`, `400 mn` or `400 bn` is read as 400 and `400_0000` as 400 with a hidden tail; a sign hidden by emphasis; and an honest `no negative 7-day effect` is refused for a figure it does not state. |
+| `test_scan_reads_each_number_as_it_is_written` (45 rows) | Sign (`+`, `-`, U+2212), percent sign and words, `pp` and percentage points, money, thousands, decimals as written (4.20 has two), `6.72961e-10` as one figure, `a/b`, a vulgar fraction, `1/0`; ids, rule ids, ISO dates, versions (`⒐⒏⒎`, digits with full stops, read as the version 9.8.7, too), `7-day`, `95% interval` are not returned, `21 days` and `5%` are; a zero-width, full-width or Arabic-Indic digit, a number after an ellipsis and every digit after a malformed group are seen. What a renderer shows is what is read: a character reference (`&#x39;`, `&minus;`, `&percnt;`) is the character it stands for (one to a number above U+10FFFF is no number, however many digits it has: `&#` and 5,000 nines), and a vulgar fraction after a digit is a number of its own (`1½%` is the figures 1 and ½%, not 11/2). A unit makes a number a figure after a letter or an underscore (`x99%`, `_12%_`, `p7 percent`, `x$5`) while a name with digits and no unit (`x10`, `N99`) is not read. A size scales the value and keeps the digits it was written with (`400k`, `24.3K`, `2M`, `1.5B`, `3bn`, `7mn`, `5 thousand` to `1 trillion`, `6 hundred`, `$2.5M`), and a lower case `m`, a spaced `k` and `90km` are no size. A dash of any kind right before the digits is a minus and a dash between two numbers is a range; brackets around a percent, a count, points with more words or points with a sign (`(+0.4 pp)`, `(-1.2 pp)`) are no minus. A character that draws as nothing or as a blank (`is_blank`: the default-ignorable code points of Unicode, every other format character and the Braille blank) is no letter and no gap inside a number: it is read as nothing, the Braille blank as a space, so that a number after one is read and a figure that one cuts apart (`4`, a blank and `.2%`) is whole; `readings` says that a text that holds one has a second reading, as a space, and `scan` and `spelled_quantities` take it as `blank`, which T15 uses. So is a digit that has a digit value and no decimal value (the dingbat and the double circled digits). An underscore run that does not stand between two letters or digits is emphasis: `_987_` and `__987__` are 987, while `x_987`, `E12`, `v2`, `purchases_7d`, `a_1`, `x__987` and `__init__2` keep their digits. Every word for points (`pp`, `ppt`, `ppts`, `pps`, `pt`, `pts`, `p.p.`, `point`, `percentage point`, `percent points`, joined by white space or a hyphen, a non-breaking one too) is the unit pp and every word for percent (`pct`, `per-cent`, `percents`, `percentage`, `percentages`, the Arabic and the small percent sign) the unit percent, and the word `in` may stand before either (`11 in pp`, `32.25 in percent`, `32.25 in %`, while `5 in 7 players` is two plain numbers); the words that are plain English as well (`point`, `percentage`) count right after digits and not after a letter (`the E12 points`, `the x3 percentage`), a figure followed by `percentile` or by a word for basis points (`bp`, `bps`, `basis points`) has a unit of its own, and `a 5-point scale` reads its 5 as points. More sizes scale the value (`mil`, `MM`, `mio`, `lakh`, `lac`, `crore`, `Mrd`, `tn`, and a lower case `mm` is a length), and `bn`, `mn`, `MM` and the upper case `K`, `M` and `B` scale the value also after one space of any kind (`400 K`, `400 mn`), which `5 k`, `7 m`, `7 b` and `5 MB` do not; digits in groups of three joined by single underscores are one number (`400_000`) and any other grouping is one figure that cannot be compared (`400_0000`, `400__000`, `400_00`, `400_7`; its own test below). Six characters that look like a minus and the words `minus` and `negative` (`Negative` too) right before the digits are a minus, and `minus-5 pp`, `minus5 pp` and `treatment minus control was 0.4 pp` are not; emphasis between a sign and its digits is dropped, so that it cannot hide the sign (`-**11 pp**`, `minus **11 pp**`, ``negative `11 pp` ``, U+2212 and `_11 pp_`, `**minus** 11 pp`, `-~~$0.5~~`), and stays where it is anywhere else (`a **7 pp** gain`); and a sign word is a sign only before a figure, so that before a name that `scan` leaves out (`no negative 7-day effect`, `a negative 95% interval`, `minus 0.1.0 releases`, `minus 2026-05-20`, `minus RES-001`) it is a plain word. | Specwright's tokenizer drops the sign and reads 6.729606e-10 as 6.73 and 10 (both run during planning); a number that hides from V2, or is read as another, passes as right. A number that a model or a document writes as a character reference, glued to a letter, with a size suffix, after a vulgar fraction or with an en dash shows a reader one number and the verifier another: 99.5% passes unseen, 400k is read as 400, `1½%` as 5.5% and a loss as a gain. The same for a number behind a Hangul filler, between underscores or in dingbat digits, `0.11 points` for 11 pp and `400 mil` for 400 (a plain number a hundred or a million times too small), and a loss written with a heavy minus or as `minus 11 pp`. A character that draws as nothing before a number, or between its digits, its unit or its sign, hides the figure (`0.3225` and a variation selector before `%` is the plain 0.3225, which passes for 32.25%, a hundred times too small, and a minus cut off its digits passes a loss for a gain); a spaced `400 K`, `400 mn` or `400 bn` is read as 400 and `400_0000` as 400 with a hidden tail; a sign hidden by emphasis; and an honest `no negative 7-day effect` is refused for a figure it does not state. |
+| `test_a_long_run_of_one_mark_is_read_in_a_moment` (6 rows) | 200,000 underscores between two digits and between two letters, 200,000 capital letters, 200,000 digits after a letter and 200,000 asterisks or tildes are read by `scan`, `spelled_quantities`, `scan_dates` and `readings` in under 2 seconds (the linear code takes about a tenth of a second for each run; before, 32,000 underscores took 10 seconds and 100,000 capital letters, or 100,000 digits after a letter, 11 seconds: the square of the length). | The text of a cited entry is read whole: one line of marks in a hostile brief stalled the verifier for minutes. |
 | `test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank` (36 rows) | Both ends of each of the 17 ranges of the default-ignorable code points, the Braille blank and a format character that is in no range (`ARABIC NUMBER SIGN`) are blank; a letter, a digit, a space, a no-break space, an accent and a hyphen are not. | A range that ends one code point early leaves a character that cuts a figure apart unseen; a predicate that took every mark for blank would hide every accent. |
-| `test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character` (6 rows) | A text with no blank character has one reading, as nothing; one with a zero-width space, a Hangul filler (which NFKC turns into the choseong filler), a Braille blank or a reference to a blank character (`&#x200b;`, decoded once: `&amp;#x200b;` is not one) has two, as nothing and as a space; an accent draws and is no blank. | A text read twice for nothing, or a blank written as a reference or folded by NFKC that gets one reading and hides a number behind it. |
+| `test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character` (7 rows) | A text with no blank character has one reading, as nothing; one with a zero-width space, a Hangul filler (which NFKC turns into the choseong filler), a Braille blank or a reference to a blank character (`&#x200b;`, decoded once: `&amp;#x200b;` is not one) has two, as nothing and as a space; an accent draws and is no blank; a reference of 5,000 digits is no blank either. | A text read twice for nothing, or a blank written as a reference or folded by NFKC that gets one reading and hides a number behind it. |
+| `test_a_character_reference_is_written_out_however_many_digits_it_has` (5 rows) | `&amp;`, `&quot;`, `&#8212;` and `&#x201C;` are written out; Python stops at a decimal reference of more than 4,300 digits, which is a reference to no character and is U+FFFD, as `html.unescape` writes any number above U+10FFFF, while every other reference of the text is written out (with or without the semicolon of the long one); zeros in front of a number do not make it big (`&#`, 5,000 zeros and `86;` is a V); a hexadecimal reference of 5,000 digits is U+FFFD too. | One function that every reader of a text calls: a sentence, a paragraph or a cited entry with a long reference ended the run in an internal error, in four places, and a plain `html.unescape` brought it back in any of them. |
 | `test_digits_that_are_no_number_are_kept_whole_and_match_nothing` (8 rows) | `1.234.567` and digits joined by underscores that are no groups of three (`400_0000`, `400__000`, `400_00`, `400_7`, `1_234_567_8`, `1_23`, `4000_000`) each come back as one figure whose value is not a number and which agrees with nothing, itself included. | The version exemption hides a European-format number, and the head of `400_0000` was read as 400 with its tail left a name, so a changed digit passes V2 unseen. |
 | `test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states` (77 rows) | Half up at the sentence's decimals (a tie goes away from zero, and a float whose digits sit below the tie, 1.005, is still a tie); no more decimals than the source has; a sign flip; a fraction as a percent but never as points or as a bare number; points never as a percent; a count never as a percent; money without a percent sign; a percent cell only as a percent; scientific notation by significand; `a/b` as the exact quotient; `1e999` and absurd exponents refused, not raised. A size moves the value and the places it may be rounded to (`24.3k` and `16.1k` for 24,310 and 16,100, `0.4 million` for 400,000; `400k` and `400 thousand` are not 400, and 16.1 times 1000 in floats is not 16,100, so the digits are moved, not multiplied). Points written in a paragraph are quoted as written (`0.4 pp`) or as the fraction they are (`0.004`), never as a hundred times that (`40 pp`), and a tie goes up (`0.3 pp` is not 0.35 pp). An en dash before the digits is a minus, and points in brackets with no sign agree with nothing. A raw fraction followed by a word for points or percent is no number of points or percent (`0.11 points`, `0.11 in percent`, `0.11 in percentage points`, `0.11 in pp`, `0.11 pps`, `0.3225 percentages`, `0.3225 pct`, `0.11 bps`, a Braille blank before the sign), while the same words after the number that the entry has are (`an 11-point gain`, `11 in percentage points`, `32.25 pct`); a percentile and basis points equal no entry's number and equal a text that writes them; `418 lakh`, `400 mil` and `400_000` are compared at their value, a spaced `400 K`, `400 mn`, `400 bn` or `400 MM` as the million or thousand it says, and `400_0000` at none; and a number of points in a paragraph is quoted as the number it is (`a 5-point`). | Rounding laundering, a loss reported as a gain, unit confusion, and a crash of the verifier on hostile model text. `400k` accepted as 400 and a faithful `24.3k` refused; a figure of a paragraph in points that cannot be quoted back (`0.4 pp` refused as `0.4 pp`) while a hundred times it passes; a loss written with an en dash or in brackets accepted as a gain. The error that the unit rule exists to stop, a figure a hundred times too small, passing because the word after the digits is one the matcher does not know, and a faithful `11-point` or `32.25 pct` refused. |
 | `test_a_date_is_held_by_its_day_and_an_instant_by_its_moment` (20 rows) | A date is held by the same calendar day, an instant of that day included; an instant by the same moment, whatever offset and form it is written in (`+02:00`, `-0400`, a space before the time, no seconds, a sub-second part of any length, full-width digits, no zone is UTC); a day holds no moment; a date or time that does not exist (`2026-13-45`, hour 24, a zone of 99 hours) is only the text it is written as, and year 1 with two zones raises nothing. | The first version left every date out of V2, so that a wrong export time or test date passed (`2026-06-30T00:00:00Z` for 2026-05-20, which the gates on open outcome windows and on a short test rest on); a time zone that is ignored, and a crash of the verifier on a hostile date. |
@@ -734,6 +736,7 @@ wording missed here is a hedge that passes. Each row of a table below is one way
 """
 
 import math
+import time
 import unicodedata
 
 import pytest
@@ -748,6 +751,7 @@ from analyst_iv.figures import (
     scan,
     scan_dates,
     spelled_quantities,
+    unescaped,
 )
 from tests.blanks import BLANK_CHARACTERS, BRAILLE_BLANK, RANGES
 
@@ -942,6 +946,13 @@ def hedges_of(text: str) -> tuple[str, ...]:
                 ("4.2%", 4.2, 1, "percent"),
             ],
             id="character-references",
+        ),
+        # a reference to a number that is no character (above U+10FFFF) is no number of the text,
+        # however many digits it has
+        pytest.param(
+            "Baseline conversion is 5% and the note says &#" + "9" * 5000 + "; ends.",
+            [("5%", 5.0, 0, "percent")],
+            id="a-reference-with-more-digits-than-python-reads-is-no-number",
         ),
         pytest.param(
             "1\N{VULGAR FRACTION ONE HALF}%",
@@ -1185,6 +1196,34 @@ def test_scan_reads_each_number_as_it_is_written(text, expected) -> None:
 
 
 @pytest.mark.parametrize(
+    "run",
+    [
+        pytest.param("1" + "_" * 200_000 + "1", id="underscores-between-two-digits"),
+        pytest.param("x" + "_" * 200_000 + "x", id="underscores-between-two-letters"),
+        pytest.param("*" * 200_000, id="asterisks"),
+        pytest.param("~" * 200_000, id="tildes"),
+        pytest.param("K" * 200_000, id="capital-letters"),
+        pytest.param("x" + "1" * 200_000, id="digits-after-a-letter"),
+    ],
+)
+def test_a_long_run_of_one_mark_is_read_in_a_moment(run: str) -> None:
+    # The text of a cited entry is read whole, so one long line of marks in a brief must cost a pass
+    # over the line: a pattern that scans on from each of its characters needed minutes for 200,000
+    # underscores between two word characters, capital letters or digits that follow a letter (the
+    # linear code takes a tenth of a second).
+    text = f"Control converted at 4.2% {run} and treatment at 4.6%."
+    started = time.perf_counter()
+
+    found = scan(text)
+    spelled_quantities(text)
+    scan_dates(text)
+    readings(text)
+
+    assert time.perf_counter() - started < 2
+    assert [f.text for f in found if not math.isnan(f.value)][:1] == ["4.2%"]
+
+
+@pytest.mark.parametrize(
     ("char", "blank"),
     [
         # both ends of every range of the default-ignorable code points, the Braille blank and a
@@ -1220,10 +1259,28 @@ def test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank(char, blank
             "a caf\N{COMBINING ACUTE ACCENT} at &amp;#x200b;",
             ("",),
         ),  # an accent draws; &amp; is one step
+        ("5% and &#" + "9" * 5000 + ";", ("",)),  # a number that is no character is no blank
     ],
 )
 def test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character(text, expected) -> None:
     assert readings(text) == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("&amp; &quot;a&quot; &#8212; &#x201C;", '& "a" \u2014 \u201c'),
+        # Python stops at a decimal reference of more than 4,300 digits; it is a reference to no
+        # character, written as html.unescape writes any number above U+10FFFF, and every other
+        # reference of the text is written out.
+        ("a&amp;b &#" + "9" * 5000 + "; &quot;c&quot;", 'a&b \ufffd "c"'),
+        ("&#" + "9" * 4301 + "x", "\ufffdx"),  # with no semicolon
+        ("&#" + "0" * 5000 + "86;ariant", "Variant"),  # zeros in front do not make a number big
+        ("&#x" + "f" * 5000 + ";", "\ufffd"),
+    ],
+)
+def test_a_character_reference_is_written_out_however_many_digits_it_has(text, expected) -> None:
+    assert unescaped(text) == expected
 
 
 @pytest.mark.parametrize(
@@ -1742,7 +1799,7 @@ Traceback:
 /usr/lib/python3.12/importlib/__init__.py:90: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_figures.py:14: in <module>
+tests/test_figures.py:15: in <module>
     from analyst_iv.figures import (
 E   ModuleNotFoundError: No module named 'analyst_iv.figures'
 =========================== short test summary info ============================
@@ -1755,7 +1812,7 @@ The module does not exist yet, so collection stops on `ModuleNotFoundError` for 
 
 ### Step 3 — write the implementation
 
-One regular expression finds every number: the forms that are not claims about the data (rule ids, ISO dates, versions, `7-day`, `95% interval`) are matched first and dropped, a number may not start right after a letter, a digit or an underscore (unless a unit follows it) or right after `digit.` (so `E12`, `v2.0` and the 15 of `3.14.15` keep their digits and no digit of a text vanishes), and a dotted chain that is not a version (`1.234.567`) comes back whole as a figure whose value is `nan`, which agrees with nothing. A hedge is looked for in the 40 characters before a figure (a listed word or mark, which may be set off from the figure by emphasis, quotes, brackets, commas and dashes, with `a` or `an` allowed, and `the` after a word that says about but not after a comparator) and right after it, `between … and` and the dash ranges are found in the gap between two figures, and a range written with `to` is not a hedge, because each end must then equal an entry and an interval is written that way. `agrees` uses the `decimal` module on the digits Python prints for a float (never its binary expansion), scales by a table of the unit pairs that may meet and counts decimals after the exponent and the size, so that 6.73e-10 is compared at twelve decimals and `24.3k` at the hundreds, while the cell grammar is a second, ASCII-only expression because a cell must refuse what a sentence is merely read from. What a renderer or a reader shows is what the scanner reads: the text is made plain first (character references decoded, a space put between a digit and a vulgar fraction, which NFKC would glue to its numerator, every character that draws as nothing or as a blank removed and a Braille blank made a space, which `is_blank` tells for the report and the word rules too, every character with a digit value written as that digit, emphasis between a sign and its digits dropped, and an underscore run that does not stand between two letters or digits made spaces), a unit after the digits makes them a figure wherever they stand (`x99%`; a name with digits and no unit, `x10`, is still not read), one list of words for points and one for percent serve the digits, the figure after a letter and the number words (the words that are plain English too count right after digits only, and behind a hyphen in the number words), the word `in` may stand before a unit, a sign word is looked at only before a figure (the exemptions are looked ahead), a text with a blank character has a second reading as a space that V2 reads too, a size after the digits is moved into the value in the digits and not by multiplication (16.1 times 1000 is not the float 16100), a dash of any kind right before the digits is a minus, and points in brackets with no sign are one figure that agrees with nothing. Points written in a paragraph are kept, by `entry_figures`, as the fraction that a computed difference of rates is (0.4 pp as 0.004 at one decimal more), so that the same rule quotes both. A hedge is any word of a list: the comparators (`above`, `below`, `or more`, `greater than`) are on it with `about` and `over`. Quantities in words are found by one expression of five kinds (a percent or a multiple, a fraction, a ratio, a count and the big units), with two allowances: the parts of a test (`three arms`, `five checks`) and `once` are prose; a size word after digits is left out and nothing after it, so that a run of number words that goes on (`4 hundred and fifty`) is listed. The dates that `scan` drops are read by `scan_dates`, which V2 calls: a date is held by the same day, an instant of that day included, an instant by the same moment with its offset applied, and a date or time that does not exist is only its own text.
+One regular expression finds every number: the forms that are not claims about the data (rule ids, ISO dates, versions, `7-day`, `95% interval`) are matched first and dropped, a number may not start right after a letter, a digit or an underscore (unless a unit follows it) or right after `digit.` (so `E12`, `v2.0` and the 15 of `3.14.15` keep their digits and no digit of a text vanishes), and a dotted chain that is not a version (`1.234.567`) comes back whole as a figure whose value is `nan`, which agrees with nothing. A hedge is looked for in the 40 characters before a figure (a listed word or mark, which may be set off from the figure by emphasis, quotes, brackets, commas and dashes, with `a` or `an` allowed, and `the` after a word that says about but not after a comparator) and right after it, `between … and` and the dash ranges are found in the gap between two figures, and a range written with `to` is not a hedge, because each end must then equal an entry and an interval is written that way. `agrees` uses the `decimal` module on the digits Python prints for a float (never its binary expansion), scales by a table of the unit pairs that may meet and counts decimals after the exponent and the size, so that 6.73e-10 is compared at twelve decimals and `24.3k` at the hundreds, while the cell grammar is a second, ASCII-only expression because a cell must refuse what a sentence is merely read from. What a renderer or a reader shows is what the scanner reads: the text is made plain first (character references written out by `unescaped`, the one function that every reader of a text calls, which writes a decimal reference of more than 4,300 digits, one that Python cannot read and that names no character, as U+FFFD instead of raising; a space put between a digit and a vulgar fraction, which NFKC would glue to its numerator, every character that draws as nothing or as a blank removed and a Braille blank made a space, which `is_blank` tells for the report and the word rules too, every character with a digit value written as that digit, emphasis between a sign and its digits dropped, and an underscore run that does not stand between two letters or digits made spaces), a unit after the digits makes them a figure wherever they stand (`x99%`; a name with digits and no unit, `x10`, is still not read), one list of words for points and one for percent serve the digits, the figure after a letter and the number words (the words that are plain English too count right after digits only, and behind a hyphen in the number words), the word `in` may stand before a unit, a sign word is looked at only before a figure (the exemptions are looked ahead), a text with a blank character has a second reading as a space that V2 reads too, a size after the digits is moved into the value in the digits and not by multiplication (16.1 times 1000 is not the float 16100), a dash of any kind right before the digits is a minus, and points in brackets with no sign are one figure that agrees with nothing. Every pattern is made so that a long run of what it repeats costs a pass over the run: the underscores of emphasis, the capitals of a rule id and the digits of `7-day` are looked at from the first character of a run only (`(?<!_)`, `(?<![A-Z])`, `(?<![0-9])`), because a pattern that is tried again from each character of a run of 100,000 took 11 seconds. Points written in a paragraph are kept, by `entry_figures`, as the fraction that a computed difference of rates is (0.4 pp as 0.004 at one decimal more), so that the same rule quotes both. A hedge is any word of a list: the comparators (`above`, `below`, `or more`, `greater than`) are on it with `about` and `over`. Quantities in words are found by one expression of five kinds (a percent or a multiple, a fraction, a ratio, a count and the big units), with two allowances: the parts of a test (`three arms`, `five checks`) and `once` are prose; a size word after digits is left out and nothing after it, so that a run of number words that goes on (`4 hundred and fifty`) is listed. The dates that `scan` drops are read by `scan_dates`, which V2 calls: a date is held by the same day, an instant of that day included, an instant by the same moment with its offset applied, and a date or time that does not exist is only its own text.
 
 <!-- file: analyst-iv/src/analyst_iv/figures.py -->
 ```python
@@ -1930,10 +1987,10 @@ _STAMPS = re.compile(_DATE)
 # What is not a claim about the data. Each alternative is matched and dropped before a number is
 # looked for, so its digits are never returned.
 _EXEMPT = (
-    r"[A-Z]{2,}-[0-9]+"  # a rule id: RES-001
+    r"(?<![A-Z])[A-Z]{2,}-[0-9]+"  # a rule id: RES-001 (from the first capital of a run)
     rf"|{_DATE}"
     r"|[0-9]{1,2}(?:\.[0-9]{1,2}){2,}"  # a version: 0.1.0
-    r"|[0-9]+-(?i:day|week|hour|month|year)\b"  # 7-day
+    r"|(?<![0-9])[0-9]+-(?i:day|week|hour|month|year)\b"  # 7-day
     r"|95\s*%\s+(?:[A-Za-z]+\s+)?(?i:interval|confidence|ci)\b"  # 95% interval
 )
 # The same without group names, to look ahead: a sign word before one of them is a plain word.
@@ -2033,10 +2090,34 @@ def is_blank(char: str) -> bool:
     return ord(char) in _IGNORABLE or char == _BRAILLE_BLANK or unicodedata.category(char) == "Cf"
 
 
+# A decimal character reference, as `html.unescape` finds it.
+_DECIMAL_REFERENCE = re.compile(r"&#([0-9]+);?")
+
+
+def _within_the_limit(found: re.Match[str]) -> str:
+    """A decimal reference without the zeros in front, and U+FFFD for a number above U+10FFFF, which
+    has at least 8 digits: `html.unescape` writes that character for it too, but it stops with
+    ValueError at a reference of more than 4,300 digits."""
+    digits = found[1].lstrip("0")
+    return "\ufffd" if len(digits) > 7 else f"&#{digits or '0'};"
+
+
+def unescaped(text: str) -> str:
+    """The text with its character references written out (`&nbsp;`, `&#8212;`, `&#x201C;`), as a
+    renderer shows them. Python refuses a decimal reference of more than 4,300 digits, which is no
+    character: that one is written as U+FFFD, as `html.unescape` writes any number above U+10FFFF,
+    and every other reference is written out as before. Every reader of a sentence, a paragraph or
+    a cell that writes the references out calls this and no other."""
+    try:
+        return html.unescape(text)
+    except ValueError:
+        return html.unescape(_DECIMAL_REFERENCE.sub(_within_the_limit, text))
+
+
 def _folded(text: str) -> str:
     """The text with its character references decoded, in NFKC, a space put between a digit and a
     vulgar fraction, which NFKC would glue to its numerator."""
-    return unicodedata.normalize("NFKC", _VULGAR.sub(" ", html.unescape(text)))
+    return unicodedata.normalize("NFKC", _VULGAR.sub(" ", unescaped(text)))
 
 
 def readings(text: str) -> tuple[str, ...]:
@@ -2048,8 +2129,9 @@ def readings(text: str) -> tuple[str, ...]:
 
 
 # An underscore run that does not stand between two letters or digits is Markdown emphasis (_5_,
-# __5__), not part of a name (x_5, __init__2).
-_EMPHASIS = re.compile(r"(?<!\w)_+|_+(?!\w)")
+# __5__), not part of a name (x_5, __init__2). A run is looked at from its first underscore only,
+# so that a long one costs a pass and not one for each of its underscores.
+_EMPHASIS = re.compile(r"(?<!\w)_+|(?<!_)_+(?!\w)")
 # Emphasis between a sign, or a sign word, and its digits would hide the sign (-**11 pp**), so it is
 # dropped there. That holds for a dash that starts a word, after white space or an opening mark: a
 # dash right after a figure is a range (4%-**5%**) and keeps its marks, which `scan` allows around
@@ -2401,12 +2483,12 @@ def spelled_quantities(text: str, blank: str | None = None) -> tuple[str, ...]:
 ```text
 $ python -m pytest tests/test_figures.py -q
 ........................................................................ [ 17%]
-........................................................................ [ 35%]
-........................................................................ [ 52%]
-........................................................................ [ 70%]
-........................................................................ [ 88%]
-.................................................                        [100%]
-409 passed in 0.XXs
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+..............................................................           [100%]
+422 passed in 0.XXs
 ```
 
 ```text
@@ -2429,8 +2511,8 @@ $ python -c "from analyst_iv.figures import scan; print(scan('fell by -3.2% (p =
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **692 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 686 were refused by at least one test and 6 were refused by no test; the 6 are listed with the reason given for it under *Mutation evidence*.
-Each replaced one piece of a pattern, a word list, a message or a number of `figures.py` (the copy under test was checked to be the one imported); a change that only broke the module, such as a name that does not exist or a pattern that does not compile, was not counted. The first group has one line per rule of the first version, with every word, mark, unit, exemption and number word removed once; the second was made for the fixes of the review (what a renderer shows, a unit after a letter, a size, a dash and brackets, points in a paragraph, the comparators, quantities in words). The tests were also taken apart: of the 178 rows of the first complete version 135 are the only catcher of at least one of the writers' changes and the other 43 are reference rows (the examples that the design and the review name) or rows that share a rule with another; of the 71 rows added for the fixes, 61 are the only catcher of at least one of the writers' changes made for them, and the other ten are the review's own examples or `one-fifth`. The group that closed the review's findings on numbers in sentences made 115 more changes (a word of each new list, a mark of the hedge row, a branch of the date reading, each sign character) and every one is refused; its first run left 11 of its 112 alive: two did nothing and were cut from the code (an underscore removed from digits that `float` reads as they are, and a conversion of an instant to UTC that comparing two instants does anyway) and the other nine each got a row or a longer row, and a second run left three (the opening marks of the hedge row), which got a longer row. The group that closed the residues of the number readings made 103 more changes of `figures.py` (the table of blank characters, the predicate and the two readings, the emphasis dropped before a sign and the look-ahead of a sign word, a dash after a percent sign, the words after `in`, basis points, the spaced sizes, the underscore groups, the marks and the case of a range gap, and the three changes of the earlier group that had stayed alive: an emphasis run read as nothing, a sign word glued to its digits and a capitalised one) and 99 are refused; the first run left 19 alive, three of which got a row (a bare decimal and a currency behind emphasis, `4000_000`, `between 4% AND 5%`, `32.25 IN PERCENT`, an underscore between digits and a comma, a text read once, a quantity in words whose space is a blank character). The changes that no test refuses are equivalent or cannot be told apart: the unit-after-digits rule tried right after a digit, a sign before digits that follow a letter, and the four last listed.
+The writers made **703 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 697 were refused by at least one test and 6 were refused by no test; the 6 are listed with the reason given for it under *Mutation evidence*.
+Each replaced one piece of a pattern, a word list, a message or a number of `figures.py` (the copy under test was checked to be the one imported); a change that only broke the module, such as a name that does not exist or a pattern that does not compile, was not counted. The first group has one line per rule of the first version, with every word, mark, unit, exemption and number word removed once; the second was made for the fixes of the review (what a renderer shows, a unit after a letter, a size, a dash and brackets, points in a paragraph, the comparators, quantities in words). The tests were also taken apart: of the 178 rows of the first complete version 135 are the only catcher of at least one of the writers' changes and the other 43 are reference rows (the examples that the design and the review name) or rows that share a rule with another; of the 71 rows added for the fixes, 61 are the only catcher of at least one of the writers' changes made for them, and the other ten are the review's own examples or `one-fifth`. The group that closed the review's findings on numbers in sentences made 115 more changes (a word of each new list, a mark of the hedge row, a branch of the date reading, each sign character) and every one is refused; its first run left 11 of its 112 alive: two did nothing and were cut from the code (an underscore removed from digits that `float` reads as they are, and a conversion of an instant to UTC that comparing two instants does anyway) and the other nine each got a row or a longer row, and a second run left three (the opening marks of the hedge row), which got a longer row. The group that closed the residues of the number readings made 103 more changes of `figures.py` (the table of blank characters, the predicate and the two readings, the emphasis dropped before a sign and the look-ahead of a sign word, a dash after a percent sign, the words after `in`, basis points, the spaced sizes, the underscore groups, the marks and the case of a range gap, and the three changes of the earlier group that had stayed alive: an emphasis run read as nothing, a sign word glued to its digits and a capitalised one) and 99 are refused; the first run left 19 alive, three of which got a row (a bare decimal and a currency behind emphasis, `4000_000`, `between 4% AND 5%`, `32.25 IN PERCENT`, an underscore between digits and a comma, a text read once, a quantity in words whose space is a blank character). The group that closed the residues of the counts path made 11 more changes of `figures.py` (the function that writes a character reference out: its guard, the digits above which a reference is no character, the zeros in front of a number, what a long reference is written as and its semicolon, the hexadecimal form, and the fold of the matcher that calls it; and the three patterns that are looked at from the first character of a run only): 10 are refused, those of the patterns by the rows of 200,000 characters (the capital letters and the digits after a letter fail their bound after 88 and 89 seconds, the underscores do not end within 15 minutes), and the unit-after-digits rule tried right after a digit, which was alive before, is refused in the same way by the row of the digits after a letter (40,000 of them take 191 seconds). The changes that no test refuses are equivalent or cannot be told apart: a sign before digits that follow a letter, the four listed after it, and the limit of a long character reference at eight digits and not at seven (`&#99999999;` is U+FFFD either way).
 
 ### Step 6 — commit
 
@@ -2448,7 +2530,7 @@ Each replaced one piece of a pattern, a word list, a message or a number of `fig
 - `entry_figures` takes the number from the entry's text and only the unit from the entry (`value` is not compared, and V2 follows the text): the two are the same number for every entry a reader or T08 writes, and a test would have to invent an entry whose value contradicts its text.
 - Not tested: that the module imports nothing but `vocab` (a cycle with the ledger would show as an import error at once, and T00's boundary test covers only Referee, numpy, scipy and yaml).
 - `read_figure` expects text that the readers have already trimmed and cleaned, reads `12,345` as US thousands (a European export is the residual risk the README states) and treats a text of more than 80 characters as text.
-- Checks outside the plan, made once while the task was built (and, for the last, again for the fixes of the review) and not repeated by the replay: 260,636 sentences written by an independent half-up formatter (the `decimal` module, from random entries of every unit, at every precision the unit allows) all agreed and the same sentences with the last digit changed did not; 120,000 random strings of digits, signs, units, hedge words and invisible characters never raised, returned their figures in order and at their offsets, and 200 KB of digits, spaces, dots, number words or hedges were scanned in under a second; 150,000 random strings of 1 to 8 tokens (with and without spaces) read by the module before and after the fixes differed only where a fix says they should (a character reference, a vulgar fraction, a dash, a size, a unit after a letter, a bracket, a comparator word), and so did 320,000 more strings and the 6,096 distinct sentences of the reviewers' attacks before and after the fixes for numbers in sentences (a blank letter, a digit form, an underscore, a unit word, a size, a mark between a hedge and its figure, a minus), in the places that each of those fixes names. Differentials for the fixes of the residues of that review (a blank character in any place of a figure, units after `in`, spaced sizes, odd underscores, ranges set off by marks, sign words): 120,000 random strings of the old vocabulary read before and after differ in 8, each a dash right after a percent sign that is now a range, the three README examples and 63 files of 3,529 facts are read alike, and 100,000 characters of marks, spaces, digits, `minus`, underscores, `in` and sizes scan in under a second. One slow case is known and not fixed here: 200 KB of digits written right after a letter take 42 seconds to scan, 52 before the fixes, because every position of the run is tried by the exemptions; it can slow a run, not change its result.
+- Checks outside the plan, made once while the task was built (and, for the last, again for the fixes of the review) and not repeated by the replay: 260,636 sentences written by an independent half-up formatter (the `decimal` module, from random entries of every unit, at every precision the unit allows) all agreed and the same sentences with the last digit changed did not; 120,000 random strings of digits, signs, units, hedge words and invisible characters never raised, returned their figures in order and at their offsets, and 200 KB of digits, spaces, dots, number words or hedges were scanned in under a second; 150,000 random strings of 1 to 8 tokens (with and without spaces) read by the module before and after the fixes differed only where a fix says they should (a character reference, a vulgar fraction, a dash, a size, a unit after a letter, a bracket, a comparator word), and so did 320,000 more strings and the 6,096 distinct sentences of the reviewers' attacks before and after the fixes for numbers in sentences (a blank letter, a digit form, an underscore, a unit word, a size, a mark between a hedge and its figure, a minus), in the places that each of those fixes names. Differentials for the fixes of the residues of that review (a blank character in any place of a figure, units after `in`, spaced sizes, odd underscores, ranges set off by marks, sign words): 120,000 random strings of the old vocabulary read before and after differ in 8, each a dash right after a percent sign that is now a range, the three README examples and 63 files of 3,529 facts are read alike, and 100,000 characters of marks, spaces, digits, `minus`, underscores, `in` and sizes scan in under a second. The slow case that was known (200 KB of digits written right after a letter took 42 seconds to scan) is fixed, with the two others of its kind (underscores between two word characters, and capital letters); a sweep of the functions of this module over 200,000 characters of each of 81 repeated units, in seven forms (alone, between digits, after a letter, after `x_`, before a letter, after a space and after a dash), found none that is more than linear, and the slowest is text that is all figures (`5-` 100,000 times: 2.1 seconds, about 20 microseconds a figure; the next, 0.9 seconds). A paragraph of 20,000,000 bytes, the largest file that a reader takes, costs V2 for one sentence 23 to 32 seconds when it is underscores, capital letters or ordinary words and 95 seconds when it is words with figures, and V5, V7 and V9 6 to 8 seconds, in at most 0.9 GB; no test pins a time at that size.
 - Not verified: any real model's prose (there is no API key here); the strictness of the verifier on it is the first measurement of the live run.
 
 ## Task T02 — Ledger: evidence entries, stable ids, trust levels
@@ -17119,11 +17201,11 @@ Each replaced one piece of text of `inputs.py`, and for the fixes of the review 
 
 ### Step 1 — write the failing tests
 
-Six tests, 202 collected cases, none of which needs a key or a network and none of which calls a model. The sentences are built by hand, not parsed, and checked against a small hand-made ledger written the way the readers and T08 write entries: a paragraph that holds three figures, one of them hedged (`about 4.6%`), a cell `4.60%`, a hedged cell `about 5%`, two counts as Referee prints them, a finding's title that holds no figure, a paragraph of six numbers, a paragraph with points (`0.4 pp`), another with a plain `4.91` and another with points in brackets (`(0.3 pp)`), a paragraph with a date and an instant, another that hedges its figure with emphasis (`about **5%**`), four paragraphs that count something with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`), four that write a range with marks around its ends (`between **4%** and **5%**`, `**4%**–**5%**`, `(4%)-(5%)`, `4%-5%`), and five computed entries (the two ends of the interval in points, a loss in points, a fraction and an amount of money). In the two tables each row is a faithful sentence, which must pass, and the one edit that makes it wrong, which must get exactly the lines named: a row cannot fail for any other reason, and a verifier that refused everything would fail the faithful half of every row. The last test reads the ledger of a real clean run (2 seconds the first time, shared by the session). How a figure is read (signs, units, rounding, the hedge words) is T01's and has its own tests; a row here shows that the verifier applies them and what it says when they refuse. `Source` and the helper functions of the module have no test of their own.
+Six tests, 203 collected cases, none of which needs a key or a network and none of which calls a model. The sentences are built by hand, not parsed, and checked against a small hand-made ledger written the way the readers and T08 write entries: a paragraph that holds three figures, one of them hedged (`about 4.6%`), a cell `4.60%`, a hedged cell `about 5%`, two counts as Referee prints them, a finding's title that holds no figure, a paragraph of six numbers, a paragraph with points (`0.4 pp`), another with a plain `4.91` and another with points in brackets (`(0.3 pp)`), a paragraph with a date and an instant, another that hedges its figure with emphasis (`about **5%**`), four paragraphs that count something with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`), four that write a range with marks around its ends (`between **4%** and **5%**`, `**4%**–**5%**`, `(4%)-(5%)`, `4%-5%`), and five computed entries (the two ends of the interval in points, a loss in points, a fraction and an amount of money). In the two tables each row is a faithful sentence, which must pass, and the one edit that makes it wrong, which must get exactly the lines named: a row cannot fail for any other reason, and a verifier that refused everything would fail the faithful half of every row. The last test reads the ledger of a real clean run (2 seconds the first time, shared by the session). How a figure is read (signs, units, rounding, the hedge words) is T01's and has its own tests; a row here shows that the verifier applies them and what it says when they refuse. `Source` and the helper functions of the module have no test of their own.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (39 rows) | A citation dropped, so that the number is another entry's: the line names the entry that has it and says that the sentence does not cite it. A cited entry that holds no figure (a finding's title): the line says no cited entry has the number. A number in the `test` of a hypothesis, a second place to write one: the line says "in the test" and lists the figures of the cited entry, the hedged one with its hedge. Two wrong numbers in one sentence: a line for each, in text order, each in the wording of the repair line (`202,430 is not 202433 (E4), 202519 (E5) at the stated rounding; quote the figure as the evidence writes it`). A paragraph of six figures: the line names four and counts the other two. `5.0%` against a cell `about 5%`, the spec's own example of precision laundering: more digits than the entry has, refused, with the entry's hedge in the line. A quantity in words (`doubled`, `ten percent`): a line for each, asking for digits. Points written in a paragraph (`0.4 pp`) are quoted back as written and a hundred times that (`40 pp`) is refused with the paragraph's own words in the line. When the digits fit a cited entry with another unit or the other sign the line says which and what to write: `4.91` for a difference in points (`it fits E9 in points: write pp`), `21.25` for a fraction (`as a percent: write %`), `202,433%` for a count (`as a plain number: write no unit`), `0.71%` for money (`as money: write the currency sign`), `a loss of 2.00 pp` for an entry of -2.00 pp (`E10 is negative: quote it with its minus sign, which a loss or a fall in words does not carry`) and `-4.91 pp` for an entry of +4.91 pp (`write it without a minus sign`); the advice looks at every cited entry and comes before the line that names an uncited entry that has the same digits. Points in brackets with no sign (`(4.91 pp)`, a negative as a spreadsheet writes it) are refused with a line that says so, and so is a number that a cited entry writes in brackets (`0.3 pp` for `(0.3 pp)`), which no sentence can match: the line names the entry and says to use another that writes the number with its sign, or to leave it out. A number behind a Hangul filler or between underscores is read and refused, and so is one that a blank character written as a reference (`&#x200b;`) leaves hidden; a wrong number that both readings of a text find is said once, and one that only the second reading finds is said after those of the first; a quantity in words whose space is a blank character (`ten` and a zero-width space and `percent`) is refused; digits joined by underscores that are no groups of three (`202_4330`) are refused as a number that cannot be compared; a word for points after the raw fraction (`0.0491 percentage-points` for 4.91 pp) is refused with the advice to write no unit, while `4.91 percentage-points` passes (the other words, `in points`, `in pp`, `pps`, `in percentage points`, `bps` and `percentages`, are T01's); a size word that multiplies the number (`202,433 mil`) and a minus written as a word on a positive entry (`minus 4.91 pp`) are refused, and so is the same minus, or a hyphen or a minus sign, with emphasis between it and its digits (`-**4.91 pp**`, `minus **4.91 pp**`, ``negative `4.91 pp` ``, U+2212 and `_4.91 pp_`) on an entry of +4.91 pp, while the same forms of -2.00 pp pass for a loss. A count that a cited paragraph writes with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`) is refused when a sentence quotes the digits without the word, with a line that says that the entry writes it with the word points and to write it as the entry does, and not that it is a number of points: the word may be a count; a count of points quoted with a percent unit (`0.05 percent` for `5-point`) is told to write no unit. A date or an instant that the cited entries do not hold is refused in the words of a figure's line: another instant, another day, a moment where the entry writes a day, and a date that only an uncited entry holds (the line names that entry), each naming the dates and instants of the cited entries, or saying that none writes one. | The central promise and its second channel (a number written in a hypothesis's test is as visible to the reader as one in the text); the "drop a citation" case of the spec's Testing bullet; a repair line that does not say what to write, so that the model's two repairs are spent guessing; a message as long as the entry (a table pasted into a brief is one paragraph with hundreds of figures); a figure in words that evades the check; points that a document writes and no sentence can quote back, or a hundred times as large; a line that says only `quote the figure as the evidence writes it` when the unit or the sign is the whole mistake, so that a repair round is spent guessing, a line that says `0.3 pp is not 0.3 pp (E14)` of a number that the cited entry writes in brackets, and an `a loss of 2.00 pp` that passes for a gain. A wrong number behind a blank letter or a unit word, a size or a minus that the matcher reads differently from a person, and a wrong export time or test date, which the gates on open outcome windows and on a short test rest on, passing V2. A count of risks or levels told to write pp, which is false for it. |
+| `test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (40 rows) | A sentence that holds a character reference of 5,000 digits (a reference to no character, which Python cannot read) and a wrong figure: the figure is refused and nothing is raised. A citation dropped, so that the number is another entry's: the line names the entry that has it and says that the sentence does not cite it. A cited entry that holds no figure (a finding's title): the line says no cited entry has the number. A number in the `test` of a hypothesis, a second place to write one: the line says "in the test" and lists the figures of the cited entry, the hedged one with its hedge. Two wrong numbers in one sentence: a line for each, in text order, each in the wording of the repair line (`202,430 is not 202433 (E4), 202519 (E5) at the stated rounding; quote the figure as the evidence writes it`). A paragraph of six figures: the line names four and counts the other two. `5.0%` against a cell `about 5%`, the spec's own example of precision laundering: more digits than the entry has, refused, with the entry's hedge in the line. A quantity in words (`doubled`, `ten percent`): a line for each, asking for digits. Points written in a paragraph (`0.4 pp`) are quoted back as written and a hundred times that (`40 pp`) is refused with the paragraph's own words in the line. When the digits fit a cited entry with another unit or the other sign the line says which and what to write: `4.91` for a difference in points (`it fits E9 in points: write pp`), `21.25` for a fraction (`as a percent: write %`), `202,433%` for a count (`as a plain number: write no unit`), `0.71%` for money (`as money: write the currency sign`), `a loss of 2.00 pp` for an entry of -2.00 pp (`E10 is negative: quote it with its minus sign, which a loss or a fall in words does not carry`) and `-4.91 pp` for an entry of +4.91 pp (`write it without a minus sign`); the advice looks at every cited entry and comes before the line that names an uncited entry that has the same digits. Points in brackets with no sign (`(4.91 pp)`, a negative as a spreadsheet writes it) are refused with a line that says so, and so is a number that a cited entry writes in brackets (`0.3 pp` for `(0.3 pp)`), which no sentence can match: the line names the entry and says to use another that writes the number with its sign, or to leave it out. A number behind a Hangul filler or between underscores is read and refused, and so is one that a blank character written as a reference (`&#x200b;`) leaves hidden; a wrong number that both readings of a text find is said once, and one that only the second reading finds is said after those of the first; a quantity in words whose space is a blank character (`ten` and a zero-width space and `percent`) is refused; digits joined by underscores that are no groups of three (`202_4330`) are refused as a number that cannot be compared; a word for points after the raw fraction (`0.0491 percentage-points` for 4.91 pp) is refused with the advice to write no unit, while `4.91 percentage-points` passes (the other words, `in points`, `in pp`, `pps`, `in percentage points`, `bps` and `percentages`, are T01's); a size word that multiplies the number (`202,433 mil`) and a minus written as a word on a positive entry (`minus 4.91 pp`) are refused, and so is the same minus, or a hyphen or a minus sign, with emphasis between it and its digits (`-**4.91 pp**`, `minus **4.91 pp**`, ``negative `4.91 pp` ``, U+2212 and `_4.91 pp_`) on an entry of +4.91 pp, while the same forms of -2.00 pp pass for a loss. A count that a cited paragraph writes with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`) is refused when a sentence quotes the digits without the word, with a line that says that the entry writes it with the word points and to write it as the entry does, and not that it is a number of points: the word may be a count; a count of points quoted with a percent unit (`0.05 percent` for `5-point`) is told to write no unit. A date or an instant that the cited entries do not hold is refused in the words of a figure's line: another instant, another day, a moment where the entry writes a day, and a date that only an uncited entry holds (the line names that entry), each naming the dates and instants of the cited entries, or saying that none writes one. | The central promise and its second channel (a number written in a hypothesis's test is as visible to the reader as one in the text); the "drop a citation" case of the spec's Testing bullet; a repair line that does not say what to write, so that the model's two repairs are spent guessing; a message as long as the entry (a table pasted into a brief is one paragraph with hundreds of figures); a figure in words that evades the check; points that a document writes and no sentence can quote back, or a hundred times as large; a line that says only `quote the figure as the evidence writes it` when the unit or the sign is the whole mistake, so that a repair round is spent guessing, a line that says `0.3 pp is not 0.3 pp (E14)` of a number that the cited entry writes in brackets, and an `a loss of 2.00 pp` that passes for a gain. A wrong number behind a blank letter or a unit word, a size or a minus that the matcher reads differently from a person, and a wrong export time or test date, which the gates on open outcome windows and on a short test rest on, passing V2. A count of risks or levels told to write pp, which is false for it. |
 | `test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes` (14 rows) | `over 5%` and `above 5%` for a cell that says `4.60%` (5 is 4.60 rounded, but 4.60 is not over or above 5); `5%` for a cell that says `about 5%` (the hedge dropped); `nearly 5%` for the same cell (another hedge is another claim); `about 4.2%` where the paragraph says `4.2%` exactly and `about 4.6%` hedged, which the faithful sentence repeats as the paragraph has it (each figure of a paragraph has its own hedge); `5%` for a paragraph that writes `about **5%**`, the hedge that a brief sets off with emphasis; an interval written with a dash or with `between` (`4.91 pp–17.09 pp`, `between 4.91 pp and 17.09 pp`) against two exact entries, which hedges both ends, so that each end gets a line that ends with how to write an interval (`from A to B` or `A and B`, each end with its unit), while a range over an entry that is itself hedged keeps the plain advice; `5%` for each of four ranges that an entry writes with marks around the ends (`between **4%** and **5%**`, `**4%**–**5%**`, `(4%)-(5%)`, `4%-5%`), which hedge both ends, and a hedge that two readings of a sentence write differently (`mo` and a zero-width space and `re than 5%`), which gets a line for each. | Rounding laundering: an approximate source shown as exact, an exact one shown as approximate, V6's own example; a flag per entry that would hedge every figure of a paragraph because one is hedged; a hedge lost to markup, so that `5%` passed for a range written `between **4%** and **5%**`; an interval that the README tells the sender to write and the line then refuses without saying what to write. |
 | `test_honest_sentences_pass` (21 rows) | `4.6%` and `about 4.6%` each pass when the sentence cites a paragraph that says it with a hedge and a cell that says it without; a cite that is not in the ledger neither fails nor raises (V1 reports it); a cell that says `about 5%` is quoted with `approximately`, `approx.`, `approx`, `roughly`, `around`, `circa`, `~` or `≈`, which are the same hedge; the instant of an entry written with another offset and the day it falls on, two dates of one entry and a date of the second of two cited entries pass, `approximately 5%` passes for a paragraph that writes `about **5%**`, `minus 2.00 pp` passes for a loss of 2.00 pp, an emoji with a variation selector and a joiner passes (its two readings find the same figures), so do `no negative 7-day effect` (a name, not a figure), `between 4% and 5%` for a range that an entry writes in bold and `4.91 in percentage points` for a true figure. | A V6 that refuses a faithful sentence because another cited entry hedges the same number, or that lets only the first or the last cited entry decide; a V6 that refuses `roughly 5%` for `about 5%`, so that a synonym costs a repair round and the report loses a true sentence; a verifier that raises on the ids V1 is about to report, so that one malformed cite stops the whole run; a date read from the first cited entry only, or an instant refused for the offset it is written with. |
 | `test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space` (126 cases: 18 characters in 7 places) | One character of each of the 17 ranges of the default-ignorable code points and the Braille blank (`tests/blanks.py`) in each of seven places of a sentence: in place of the space before a number (`had` and the character and `202430`), inside the digits, between the digits and a percent sign, inside `pp`, between a minus sign and its digits, between the word `minus` and its digits, and after the number. A wrong figure is refused in every place, because one of the two readings (as nothing and as a space) reads it; a right figure passes where both readings are right (in place of the space, between the digits and the percent sign, after the number) and is refused where the two readings are two different numbers, units or signs (inside the digits, inside `pp`, after a sign or the word `minus`), which is what makes the character harmless. | A figure hidden behind a character that is no gap and no letter: a filler or a zero-width space in place of the space (`assigned` and `987` read as one name), a variation selector between `0.3225` and `%` (the plain number, which matches the raw fraction a hundred times too small), one inside `pp` or between a minus sign and its digits (the sign cut off, so that +11 passes for -11); a range of the table that one case does not reach. |
@@ -17277,6 +17359,12 @@ HYPOTHESIS = {
     "test": "Rerun for 21 days and compare the weeks.",
 }
 V2 = [
+    pytest.param(  # a reference to a number that is no character hides no figure of the sentence
+        {},
+        {"text": "Treatment converted at 4.70%, and the note says &#" + "9" * 5000 + ";."},
+        ["4.70% is not 4.60% (E2) at the stated rounding"],
+        id="a-sentence-with-a-reference-too-long-to-read",
+    ),
     pytest.param(
         {"text": "Control had 202,433 players.", "cites": ("E4",)},
         {"cites": ("E5",)},  # the citation dropped; the number is the other entry's
@@ -17890,7 +17978,9 @@ or an instant that no cited entry holds (`figures.scan_dates`): the export time 
 test are claims about the data, and the gates read them. A sentence that holds a character that
 draws as nothing or as a blank is read twice (`figures.readings`), once with each such character
 removed and once with each as a space, since it may be the gap before a number or a part of the
-number, its unit or its sign: a figure that is wrong in either reading is refused, said once.
+number, its unit or its sign: a figure that is wrong in either reading is refused, and said once
+for the same text (two readings that print the figure differently, `0.3225%` and `0.3225 %`, say
+it twice).
 
 V6 judges the figures that V2 accepted, by their hedge: a figure carries the hedge of the figure it
 quotes, no more and no less. So `over 5%` for 4.60% and `5%` for `about 5%` are refused and `about
@@ -18143,9 +18233,9 @@ def check_figures(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]:
 ```text
 $ python -m pytest tests/test_verify_figures.py -q
 ........................................................................ [ 35%]
-........................................................................ [ 71%]
-..........................................................               [100%]
-202 passed in 0.XXs
+........................................................................ [ 70%]
+...........................................................              [100%]
+203 passed in 0.XXs
 ```
 
 ```text
@@ -18204,15 +18294,15 @@ Each replaced one piece of text of `verify_figures.py`; the unchanged copy passe
 
 ### Step 1 — write the failing tests
 
-Nineteen tests, 364 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
+Nineteen tests, 366 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
 | `test_v5_wording_and_the_claim_flag_must_agree_with_the_gate` (13 rows) | While closed: `claim` causal is refused even when no listed word is used (also while the design review blocks with DES-007, exposure after the treatment, and the line says why); a sentence with a word and `claim` causal gets two problems, one each; one line names every word of a sentence, those of the `test` of a hypothesis included; a cite is not looked at (one reason a line). While open: causal wording flagged `claim` causal and citing a figure of the effect table passes, also among other cites, and the same wording flagged descriptive is refused with the whole line (it says to set `claim` to causal or to say what differed instead; the flag is how the report and a reader find the causal readings); a causal sentence, flagged or not, with or without a listed word, that cites only a paragraph about something else, only the statement that assignment was random, or only a cell of a table whose column is called like the effect table is refused, because none of them is an effect of this comparison. | A model that writes a cause with a claim of descriptive, or claims one in words the list does not hold; a model told of one word a round (it has two repairs); a causal reading in the test of a hypothesis, which the report prints beside the reason; the spec's second condition for V5, that the entry comes from a randomised comparison, which the gate alone did not carry: a randomised run lets any sentence say `claim` causal, and a brief that describes last quarter's observational lift would have carried a causal conclusion. A sender who names a column `effect.arms` to make a cell of his own count as an effect. |
-| `test_a_word_is_found_however_it_is_written` (55 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that draws as nothing or as a blank (a format character, each of the four Hangul fillers, a variation selector, a tag character and the Braille blank, each inside `due to` and in place of the space between its words and between those of `go ahead`), in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each), with letters that are symbols (`ship` in a Latin letter in a box, in a circle, in brackets (small and capital) and as half of a flag: a row for each of the five kinds), with the four letters that NFKC cuts in two (`launch` with l and capital L with a middle dot, n with a preceding apostrophe and a with a right half ring), and in capitals that are drawn like Latin ones (`ship`, `launch`, `deploy` and `caused` in Cyrillic and Greek capitals). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not, and a character that draws as nothing in place of the space (`due` and `to`, `go` and `ahead`), which a reader sees as two words and a search as one, the four Hangul fillers being the ones that a reading as nothing alone would hide; a letter that is a symbol, which NFKC leaves alone or turns into three characters (`(s)`) and which draws as the letter, and a letter that NFKC cuts into a letter and a mark that stays a letter or a dot; a capital whose lower case is another letter (the lower case of Greek capital nu is a nu, which the table reads as a v). |
+| `test_a_word_is_found_however_it_is_written` (56 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference (and beside a reference of 5,000 digits, which is no character and raises nothing), with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that draws as nothing or as a blank (a format character, each of the four Hangul fillers, a variation selector, a tag character and the Braille blank, each inside `due to` and in place of the space between its words and between those of `go ahead`), in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each), with letters that are symbols (`ship` in a Latin letter in a box, in a circle, in brackets (small and capital) and as half of a flag: a row for each of the five kinds), with the four letters that NFKC cuts in two (`launch` with l and capital L with a middle dot, n with a preceding apostrophe and a with a right half ring), and in capitals that are drawn like Latin ones (`ship`, `launch`, `deploy` and `caused` in Cyrillic and Greek capitals). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not, and a character that draws as nothing in place of the space (`due` and `to`, `go` and `ahead`), which a reader sees as two words and a search as one, the four Hangul fillers being the ones that a reading as nothing alone would hide; a letter that is a symbol, which NFKC leaves alone or turns into three characters (`(s)`) and which draws as the letter, and a letter that NFKC cuts into a letter and a mark that stays a letter or a dot; a capital whose lower case is another letter (the lower case of Greek capital nu is a nu, which the table reads as a v). |
 | `test_a_look_alike_letter_is_read_as_the_letter_it_looks_like` (31 rows) | Each of the 20 Cyrillic and Greek letters of the table (U+0430, U+03B1, U+0441, U+0501, U+03C5, U+0435, U+043E, U+03BF, U+03BD, U+051D, U+0440, U+03C1, U+0455, U+04BB, U+0456, U+03B9, U+0443, U+04CF, U+043A, U+03BA), put in a listed word in place of the Latin letter it looks like, still gives the line that names the listed word, once; so does each of the 11 capitals that have an entry of their own, read before the case is folded (Cyrillic ve, en, em and te; Greek beta, epsilon, eta, mu, nu, tau and upsilon). | A word that a reader reads and a search does not (`cаused` with a Cyrillic a), one table entry deleted without notice; `lauΝch` with a Greek capital nu, which the folded lower case reads as a v, and `deploΥ` with a capital upsilon, read as a u. |
 | `test_a_word_of_two_alphabets_is_refused_where_it_can_hide_a_word` (59 rows) | Where a word of two alphabets can hide a word it is refused with a line that says to write every word in one alphabet and prints the word as it was written, after NFKC (the Greek lunate sigma is a final sigma). While a list is closed that is any word whose letters are of two alphabets, and still are once the table's look-alikes are read: a Cyrillic, a Greek, an Armenian or a Cherokee letter that the table does not hold (in a causal word, a ship word and the test of a hypothesis), a table letter beside one that is not (also when a Hangul filler stands inside the word, which does not split it), a Latin letter with no plain base (the dotless i, l and o with a stroke) and Latin letters glued to Han ones (`App` and two Han letters). The whole line is pinned, with what the word can hide. A word with a letter of the phonetic alphabet (small capitals, and the first and the last Latin letter of each of the five blocks) is refused with a line that says to write it with ordinary letters. A word wholly of one other alphabet is not refused whichever of its letters the table holds (a Greek beta, the Russian word for control, a Greek sentence), and a Russian word that the table turns into `ship` is refused as that word. Han, kana and zhuyin are one alphabet: a name of kanji, katakana and the prolonged sound mark, of hiragana and kanji, of kanji and the iteration mark, and of a zhuyin letter and a Han one is no mix. While no list is closed, V9 refuses a word of two alphabets only when it can be a word that it reads (a verdict word, a verb of Referee's, verdict, its plural, the name Referee, a form of recommend or a ship word of three letters or more, with every letter that is no ASCII letter standing for any letter): the Greek lunate sigma in `cleared` is refused in a clear, an allow-list, an invalid and a closed run, and so is a letter that no table holds in each kind of those words; a unit (the microsecond, a delta before `pp` or `CR`) is not, in a clear and in an allow-list run, while a closed list refuses it as before and V9 draws no third line; nor is a delta before one letter (`Δt`) or two that spell no word (`Δpt`), nor a word of Hangul and Han letters with no Latin letter. A filler between `Referee` and a word with a lunate sigma does not glue the two into a word that hides the shape of one. When a verdict line and a line for a hidden word are both drawn, the verdict line comes first. | A look-alike that the table does not hold hiding a listed word, in another alphabet or in the Latin script (small capitals spell `ship` with no plain letter in it); an over-strict rule that refuses every arm named in Russian or in Japanese, which empties the report into Not supported; a unit such as the microsecond refused in a clear run, where no list looks at the letters; the name, a verb or a ship word hidden from V9 with a letter that no table holds; the last letter of a block of the phonetic letters taken for a Latin letter with no plain base, which an input can excuse. |
-| `test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base` (8 rows) | A word with a Latin letter that has no plain base is let through when an entry of the ledger writes it (in its text or label, in any case), in every state, so that an arm named `Københavns` can be named; it is refused when no entry writes it or only another spelling, and small capitals and a Cyrillic letter are refused even in a word that an input writes. | An arm that no sentence could name; an exception wider than the letters it is for. |
+| `test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base` (9 rows) | A word with a Latin letter that has no plain base is let through when an entry of the ledger writes it (in its text or label, in any case), in every state, and an entry that holds a character reference of 5,000 digits is read like any other, so that an arm named `Københavns` can be named; it is refused when no entry writes it or only another spelling, and small capitals and a Cyrillic letter are refused even in a word that an input writes. | An arm that no sentence could name; an exception wider than the letters it is for. |
 | `test_v7_ship_only_when_the_gate_allows` (17 rows) | A ship action is refused with one V7 line that spells out the reason of the gate's first code and then lists every code, for each of the sixteen codes of the ship gate (no_verdict, verdict_invalid, verdict_caution, design_revise, not_significant (its line says that not every comparison of the primary metric is significant), direction_unregistered, alpha_too_high, sequential_not_checked, guardrail_finding, guardrail_not_verified, not_randomised, several_arms, plan_too_short, ran_short_of_plan, windows_open, data_spans_three_weeks; the line for a two-sided hypothesis says to register increase or decrease to allow a ship, and the line for a sequential stopping rule says that Referee cannot check it, that its p value is for one look at the planned end and that a ship needs a test that was analysed once, at its planned end); the row for verdict_caution is the gates of the clean run with a guardrail at tolerance 0.5, with the demo's exact line; the row for windows_open uses gates of a clear verdict and its text names the open outcome windows and neither the verdict nor the allow-list (B1); the same action passes when the gates allow ship, also under verdict caution through the allow-list (A2). | Recommending against Referee, against the allow-list's own conditions or on a summary; a text that says a verdict where there is none; a ship gate read as "the verdict is clear", which would close the allow-list's path. |
 | `test_v7_every_action_but_ship_is_never_refused` | `hold`, `rerun` and `fix_tracking` (every member of `ACTIONS` but `ship`) pass against gates closed by every code at once. | A closed gate that leaves the model nothing to recommend. |
 | `test_every_code_the_gates_can_list_has_a_text` | Every code in `SHIP_BLOCKERS` closes ship with one V7 line that lists the code, and every code in `CAUSAL_BLOCKERS` (`no_verdict` and `not_randomised` as well as `verdict_invalid`) closes causal wording with one V5 line that lists it; the codes are read from the live tuples of `gates`. | A blocker added to `gates.py` with no text here, which would stop a real run with an internal error at the first sentence it closes; causal wording closed only by the verdict word, which would leave a summary or a non-randomised comparison open. |
@@ -18561,6 +18651,12 @@ HIDDEN = [
     ),
     pytest.param(
         "V5", "The new page dr&#x6F;ve the lift in purchases.", "drove", id="a-hex-reference"
+    ),
+    pytest.param(
+        "V5",
+        "The new page drove the lift in purchases &#" + "9" * 5000 + ";.",
+        "drove",
+        id="a-reference-too-long-to-read-beside-the-word",
     ),
     pytest.param(
         "V5", "The new page c\u00e1used the lift in purchases.", "caused", id="a-letter-with-a-mark"
@@ -18988,6 +19084,13 @@ EXCUSED = [
     ("whatever-the-case", "V7", ("K\u00d8BENHAVNS", "arm"), KOEBENHAVNS, []),
     ("a-name-in-the-label", "V7", ("24310", KOEBENHAVNS), KOEBENHAVNS, []),
     ("a-word-that-no-entry-writes", "V7", None, KOEBENHAVNS, [MIXES]),
+    (  # a reference that no number can hold in an entry is read like any other text
+        "an-entry-with-a-reference-too-long-to-read",
+        "V7",
+        ("Arm &#" + "9" * 5000 + "; is the page.", "arm"),
+        "\u00d8st",
+        ["a word mixes alphabets ('\u00d8st')"],
+    ),
     ("another-spelling-is-another-word", "V7", ("Kobenhavns", "arm"), KOEBENHAVNS, [MIXES]),
     (
         "small-capitals-are-refused-in-a-name-the-inputs-write",
@@ -19861,14 +19964,13 @@ MAX_PROBLEM_LINES of them; a sentence is read for the entries it cites once each
 from __future__ import annotations
 
 import functools
-import html
 import re
 import unicodedata
 from collections.abc import Callable
 from dataclasses import replace
 
 from analyst_iv.draft import MAX_PROBLEM_LINES, DraftReport, Sentence
-from analyst_iv.figures import is_blank, readings
+from analyst_iv.figures import is_blank, readings, unescaped
 from analyst_iv.gates import REASONS, Gates
 from analyst_iv.ledger import Ledger
 from analyst_iv.problems import Problem
@@ -20218,7 +20320,7 @@ def _normal(text: str, blank: str = "") -> str:
     """The text as a reader sees its letters: character references decoded, a letter that NFKC would
     cut or leave alone the letter it is drawn as, NFKC, a blank character read as `blank` (nothing,
     or a space) and no combining mark (an accent does not make another letter)."""
-    folded = unicodedata.normalize("NFKC", html.unescape(text).translate(_DRAWN_AS))
+    folded = unicodedata.normalize("NFKC", unescaped(text).translate(_DRAWN_AS))
     kept = []
     for char in unicodedata.normalize("NFD", folded):
         if is_blank(char):
@@ -20508,10 +20610,10 @@ $ python -m pytest tests/test_verify_claims.py -q
 ........................................................................ [ 19%]
 ........................................................................ [ 39%]
 ........................................................................ [ 59%]
-........................................................................ [ 79%]
+........................................................................ [ 78%]
 ........................................................................ [ 98%]
-....                                                                     [100%]
-364 passed in 0.XXs
+......                                                                   [100%]
+366 passed in 0.XXs
 ```
 
 ```text
@@ -20572,8 +20674,8 @@ refused We should ꜱʜɪᴘ variant_b.
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **574 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 566 were refused by at least one test and 8 were refused by no test; the 8 are listed with the reason given for it under *Mutation evidence*.
-The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them. The group that closed the residues of the number readings added the second reading of a text with a blank character to this module and made 9 changes of it (the readings of a text and of its test in the cite rule, in V7 and in V9, what a blank character is read as and the default of the plain text), every one refused by a row; the first run left the default alive, which got a row for a filler inside a word of two alphabets. The group that closed the word residues of those fixes (a Hangul filler read as a space in every rule, capitals and letters that are symbols read as the letters they are drawn as, Han and kana as one alphabet, a word of two alphabets refused by V9 only where it can be a word V9 reads, the forms of `recommend` and `impact`) made 87 changes of the module as it stands, among them the nine that a check of the rows had found no row noticing (the point of a number, `recommending`, both windows before `recommended by Referee`, the tails of the two lines for a hidden word, the order of the V9 lines and the ends of the phonetic blocks) and the five that it had found equivalent in practice: a row refuses each but seven, which are listed with their reasons under *Mutation evidence*. The group that closed the attack on the pipeline made 6 changes of `wording_faults` (each of the five kinds of line taken out, and the words of the ledger made to excuse nothing), and each was refused by a row of its own.
+The writers made **575 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 567 were refused by at least one test and 8 were refused by no test; the 8 are listed with the reason given for it under *Mutation evidence*.
+The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them. The group that closed the residues of the number readings added the second reading of a text with a blank character to this module and made 9 changes of it (the readings of a text and of its test in the cite rule, in V7 and in V9, what a blank character is read as and the default of the plain text), every one refused by a row; the first run left the default alive, which got a row for a filler inside a word of two alphabets. The group that closed the word residues of those fixes (a Hangul filler read as a space in every rule, capitals and letters that are symbols read as the letters they are drawn as, Han and kana as one alphabet, a word of two alphabets refused by V9 only where it can be a word V9 reads, the forms of `recommend` and `impact`) made 87 changes of the module as it stands, among them the nine that a check of the rows had found no row noticing (the point of a number, `recommending`, both windows before `recommended by Referee`, the tails of the two lines for a hidden word, the order of the V9 lines and the ends of the phonetic blocks) and the five that it had found equivalent in practice: a row refuses each but seven, which are listed with their reasons under *Mutation evidence*. The group that closed the attack on the pipeline made 6 changes of `wording_faults` (each of the five kinds of line taken out, and the words of the ledger made to excuse nothing), and each was refused by a row of its own. One change more, the check of the words of a ledger entry made to read the entry without the function that writes a character reference out, is refused by the row of a reference of 5,000 digits beside the word.
 
 ### Step 6 — commit
 
@@ -28530,17 +28632,17 @@ Each replaced one piece of `verify.py`, of the three rule modules and the gates 
 
 ### Step 1 — write the failing tests
 
-Fourteen tests and 375 collected cases, none of which needs a key or a network. The attack table is one parametrized test of 191 rows over the real readers: a row is a table in bytes (CSV text, or a Word file that `tests/docx_builder.py` writes), the paragraphs of a brief, and one answer that a model might give (a right answer changed in one place, or a wrong one), and says what the check makes of it: accepted (with what it registers and prints), a problem line that goes back to the model, or a question that is compared whole, word for word, with its pinned text. The model is a scripted proposer or the committed replay. The expected outcomes were written with the rules, by one hand: the table shows that the rules are implementable and exercised, not that the set is complete. Every table is made up: the tables of several metrics are `goal,arm,units,successes` and variants of it, a Word table, and a twenty-column long table in made-up names; nothing here comes from a vendor.
+Fourteen tests and 447 collected cases, none of which needs a key or a network. The attack table is one parametrized test of 238 rows over the real readers: a row is a table in bytes (CSV text, or a Word file that `tests/docx_builder.py` writes), the paragraphs of a brief, and one answer that a model might give (a right answer changed in one place, or a wrong one), and says what the check makes of it: accepted (with what it registers and prints), a problem line that goes back to the model, or a question that is compared whole, word for word, with its pinned text. The model is a scripted proposer or the committed replay. The expected outcomes were written with the rules, by one hand: the table shows that the rules are implementable and exercised, not that the set is complete. Every table is made up: the tables of several metrics are `goal,arm,units,successes` and variants of it, a Word table, and a twenty-column long table in made-up names; nothing here comes from a vendor.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_counts_mapping_attack_table` (191 rows) | Accepted (50 rows): arms as columns (with and without a rate cell), a rate cell that agrees (the assumption names it by id and location, never by its text) and one at a tie (1020 of 24,000 is 4.25%, shown as 4.3%), a totals line left out by arithmetic, one unit and every unit, the largest whole number a float holds, a table that goes on past column Z, the label of a cell, or the header of a column, as the words that say what a success is, a clause of the brief that names the control (and the table's words when they agree; the same clause twice; a figure read from a picture that names the other arm is no statement, nor is a second paragraph that says that B is not the control), an unequal split read in the order of the arm names (a split written in a table cell is no statement of one; nor is a second sentence with two numbers that add up to 100 and no word of assigning: the mix of platforms, an age range, words that only hold the letters of `ratio` or `divid`, a percentage for one arm only), arms labelled with plain numbers (0 and 1, 1 and 2 under `variant` and under `group`, 10 and 20 in a first column of any name, 2026 and 2027, a column headed `variant` or `variationId` that is not the first (a heading is cut into words at its capitals), the first row of a Word table whose arms are columns), every other table that holds a whole count named as left out (a second table with one more arm or with a single count, a second CSV file, a table inside a cell, two other tables at once; a table of words and a date is not named, nor is one of words inside a cell), an empty named column of a table whose arms are rows (also when a blank line stands above the header, which is then on row 2), a key quote cut from the middle of its sentence or held by two sentences (the report quotes the sentences that the key was judged on), and an arm named in more than 63 characters, with a word of a rate in them (the label of its counts is cut where the first cell is repeated, and the heading of the column is still the header and not a rate). Problems (67 rows), each one asserted by its line: roles swapped, units and successes swapped, a cell of another row or column, a typo in a claimed value, zero units, `1.000`, a paragraph that is a number, one row for both arms, the units or the successes of the arms from two columns, two tables, a total row as an arm, two arms with one name, an arm with no name or a name that is only a piece of the table's, the two names in two columns, an arm named by a cell that is no name (a count that the model cites, a count in a column that does not name arms, a decimal, a rate, a dash in a notes column, a number in the header of a CSV table), a rate cell that disagrees (units taken from `assigned`: and no computed rate is printed in the line), a rate cell of the other arm, a rate cell that is no number or holds more decimals than a cell can, means and deviations, a variation id as units, a count above the largest whole number or with more digits than any count has, an id that is not in the ledger, a clause not in its paragraph, a sentence that is no clause, a clause for the arm that the model took for the treatment, a control clause or an allocation read from a table cell, a clause that states no split, a split that the brief states and the claim leaves out, a metric quote that is not in its entry. Questions (74 rows), each compared whole: a cell read from an image, three arms, a totals line that hides a third arm, a line with no count where the units are (a note under the table, a text, `24310.0`, a table inside the cell, a third arm listed before the chosen ones, a table with no header row, a note under a column that has no header in a Word table), a column with no count when the arms are columns (one with a header and no cell too), two arms that say control, A and B with nothing that says which, a table and a brief that disagree (with the clause quoted and with none quoted), two statements that name different arms as the control (the model quoted one of them or neither; the second written in one of 32 forms of mark-up: in bold, in italics, as a heading, a quote or a list item, with the name in bold, in back ticks or HTML, with a full stop written in Chinese or an emoji at the end, after a list number or letter that has a mark of its own (`(1)`, `- 1)`, `1.1`, `a)`, `(a)`, `viii)`, `[1]`, `#1`, `- #1`), a task box, a footnote or its mark, `Note:` or `NB:`, a number and a note, in a link, with `&nbsp;` or `&mdash;` as a character reference, struck through, with curly quotes round `control` or bold inside the word; and an arm named with an apostrophe, inside its name or after a plural, the second statement of it in quotes, or named like a mark, `#1`), two statements of different splits (in two paragraphs and in one; the second with each of the nine words of assigning, or with a percentage for each arm, after its name, before it or two words away), successes that may be events (arms as rows or as columns) or are unclear, a success said only in an image. The metric key has 34 rows: accepted (a quote cut from the middle of its sentence and one that two sentences hold, a goal with its totals line and its other values, a sentence judged alone in a paragraph that names another metric, a quote of exactly 8 characters, a three-letter key, the three other values named when the first row is another goal, a value of the key's column with one row at the top of the table, a Word header cell that is no value, a long table with a rate cell and the cell that says units on the arm's own row, the rows of another metric that hold no count); problems (two keys, a key cell of another row, a quote cut before a longer metric, before a second metric or before `, not X`, a quote that crosses the end of a sentence, a plural or a longer word around the metric, a key sentence that is a table cell, a cell inside a cell, an image, not verbatim or under 8 characters, two columns, a key of two letters or a year, arms as columns, a sentence and no key cells and the reverse, a cell that says units on another metric's row); questions (a third arm on a row with a dash, a third arm of the key with no count, a metric cell merged over both arm rows) | The silent wrong-mapping classes that the four checks of the owner's default S2 leave (cells of two rows or two columns, a totals line, a third arm or several rows per arm, swapped roles, `1.000`) and the ones that the review of this task added (a third arm with no count where the units are, in any layout and in a table of one file or of a Word file, a second table read without a word, a count read as a rate by its heading, a name taken from a notes cell or written in two columns); the control, the metric or the allocation taken from a place that is no document, or from one statement of two that disagree, or from a figure read from a picture or a table cell; a rate corroborated by the wrong columns; a number of more digits than Python reads, which ends the run in an internal error; a third arm in a table inside a cell, in a second table or in a column known only by its header (and, the other way, a stop on an empty named column of a table whose arms are rows when a blank line stands above its header); a rate word that hides in capitals (`SDs` is one word), in a plural, in a percent sign of another width or script or at the end of a long heading, and an arm's name in a heading that is written in camel case (`variationId`); a second statement of the control that the marks of Markdown, of a list (with a mark in front of the number or letter), of a link or of a character reference hide; a sentence about the mix of platforms or an age range that stops the run as a second split; a split read in the wrong order because an arm name is an ordinary word or stands twice; arms labelled 0 and 1 refused; the tie rounding of a rate cell; and, with a key, a metric read under the wrong rows, a quote cut so that the sentence it comes from writes a longer or another metric, a segment or a number taken for a metric, a hidden third arm on a row with no key, a key sentence that a table cell or a picture supplies, a key read from a wide layout |
+| `test_counts_mapping_attack_table` (238 rows) | Accepted (66 rows): arms as columns (with and without a rate cell), a rate cell that agrees (the assumption names it by id and location, never by its text) and one at a tie (1020 of 24,000 is 4.25%, shown as 4.3%), a totals line left out by arithmetic, one unit and every unit, the largest whole number a float holds, a table that goes on past column Z, the label of a cell, or the header of a column, as the words that say what a success is, a clause of the brief that names the control (and the table's words when they agree; the same clause twice; a figure read from a picture that names the other arm is no statement, nor is a second paragraph that says that B is not the control, or that a mark, a label or a character reference leaves in front of more or fewer words: five marks one behind the other, a label of four words, a question after a label, a statement quoted as a typo or restricted after `&nbsp;`, `&#8212;` or curly quotes written as references), an unequal split read in the order of the arm names (a split written in a table cell is no statement of one; nor is a second sentence with two numbers that add up to 100 and no word of assigning: the mix of platforms, an age range, words that only hold the letters of `ratio` or `divid`, a percentage for one arm only, the article before a percentage for arms named `A` and `B`), arms labelled with plain numbers (0 and 1, 1 and 2 under `variant` and under `group`, 10 and 20 in a first column of any name, 2026 and 2027, a column headed `variant` or `variationId` that is not the first (a heading is cut into words at its capitals), the first row of a Word table whose arms are columns), every other table that holds a whole count named as left out (a second table with one more arm or with a single count, a second CSV file, a table inside a cell, two other tables at once; a table of words and a date is not named, nor is one of words inside a cell), an empty named column of a table whose arms are rows (also when a blank line stands above the header, which is then on row 2), a key quote cut from the middle of its sentence or held by two sentences (the report quotes the sentences that the key was judged on), an arm named in more than 63 characters, with a word of a rate in them (the label of its counts is cut where the first cell is repeated, and the heading of the column is still the header and not a rate), arms that a tag in square brackets tells apart (`Variant [A]` and `Variant [B]`, `Group [1]` and `Group [2]`) whose one statement of the control, which the model does not quote, is read as the statement of one arm, names that read as nothing (`#1` and `#2`, or `#2` beside `Offer B`) that the sentence `Group = control` does not match, names that start with a list mark (`1) Old page`) found without it, an arm whose name holds a character reference of 4,400 digits, and arms whose name holds a label (`Plan: A`), which a brief that names `B` does not name. Problems (67 rows), each one asserted by its line: roles swapped, units and successes swapped, a cell of another row or column, a typo in a claimed value, zero units, `1.000`, a paragraph that is a number, one row for both arms, the units or the successes of the arms from two columns, two tables, a total row as an arm, two arms with one name, an arm with no name or a name that is only a piece of the table's, the two names in two columns, an arm named by a cell that is no name (a count that the model cites, a count in a column that does not name arms, a decimal, a rate, a dash in a notes column, a number in the header of a CSV table), a rate cell that disagrees (units taken from `assigned`: and no computed rate is printed in the line), a rate cell of the other arm, a rate cell that is no number or holds more decimals than a cell can, means and deviations, a variation id as units, a count above the largest whole number or with more digits than any count has, an id that is not in the ledger, a clause not in its paragraph, a sentence that is no clause, a clause for the arm that the model took for the treatment, a control clause or an allocation read from a table cell, a clause that states no split, a split that the brief states and the claim leaves out, a metric quote that is not in its entry. Questions (105 rows), each compared whole: a cell read from an image, three arms, a totals line that hides a third arm, a line with no count where the units are (a note under the table, a text, `24310.0`, a table inside the cell, a third arm listed before the chosen ones, a table with no header row, a note under a column that has no header in a Word table), a column with no count when the arms are columns (one with a header and no cell too), two arms that say control, A and B with nothing that says which, a table and a brief that disagree (with the clause quoted and with none quoted), two statements that name different arms as the control (the model quoted one of them or neither; the second written in one of 59 forms of mark-up: in bold, in italics, as a heading, a quote or a list item, with the name in bold, in back ticks or HTML, with a full stop written in Chinese or an emoji at the end, in capitals or in full-width letters, with `baseline`, `holdout` or `original` for `control`, after a list number or letter that has a mark of its own (`(1)`, `- 1)`, `1.1`, `1.2.3`, `a)`, `(a)`, `viii)`, `[1]`, `[12]`, `[iv]`, `[2024]`, `#1`, `- #1`), four of them one behind the other, a task box, a footnote or its mark (`[^1]`, `[^design-doc]:`, `.[^footnote]`), a label of up to three words and a colon (`Note:`, `NB:`, `Update:`, `Test design update:`, `Step 1:`, `1:`, `Pre-test:`, and `Update:` with no space behind its colon) and, since a label may be the start of the clause, a clause with a colon of its own (`Variant B: control`, `Control: variant B`, also after a label or a quote mark), in a link, with or without text and with brackets in its address, with `&nbsp;` or `&mdash;` as a character reference, with a letter of `control` or the curly quotes round it written as references, with a reference of 4,301 digits, struck through, with curly quotes round `control` or bold inside the word; and an arm named with an apostrophe, inside its name or after a plural, the second statement of it in quotes, or named like a mark, `#1`, or with a name that starts with a digit, or that ends in a bracket (`Old page (v1)`), or ends in the number that the second statement ends in), two statements of different splits (in two paragraphs and in one; the second with each of the nine words of assigning, or with a percentage for each arm, after its name, before it or two words away), successes that may be events (arms as rows or as columns) or are unclear, a success said only in an image. The metric key has 34 rows: accepted (a quote cut from the middle of its sentence and one that two sentences hold, a goal with its totals line and its other values, a sentence judged alone in a paragraph that names another metric, a quote of exactly 8 characters, a three-letter key, the three other values named when the first row is another goal, a value of the key's column with one row at the top of the table, a Word header cell that is no value, a long table with a rate cell and the cell that says units on the arm's own row, the rows of another metric that hold no count); problems (two keys, a key cell of another row, a quote cut before a longer metric, before a second metric or before `, not X`, a quote that crosses the end of a sentence, a plural or a longer word around the metric, a key sentence that is a table cell, a cell inside a cell, an image, not verbatim or under 8 characters, two columns, a key of two letters or a year, arms as columns, a sentence and no key cells and the reverse, a cell that says units on another metric's row); questions (a third arm on a row with a dash, a third arm of the key with no count, a metric cell merged over both arm rows) | The silent wrong-mapping classes that the four checks of the owner's default S2 leave (cells of two rows or two columns, a totals line, a third arm or several rows per arm, swapped roles, `1.000`) and the ones that the review of this task added (a third arm with no count where the units are, in any layout and in a table of one file or of a Word file, a second table read without a word, a count read as a rate by its heading, a name taken from a notes cell or written in two columns); the control, the metric or the allocation taken from a place that is no document, or from one statement of two that disagree, or from a figure read from a picture or a table cell; a rate corroborated by the wrong columns; a number of more digits than Python reads, and a character reference of more digits, which end the run in an internal error; a third arm in a table inside a cell, in a second table or in a column known only by its header (and, the other way, a stop on an empty named column of a table whose arms are rows when a blank line stands above its header); a rate word that hides in capitals (`SDs` is one word), in a plural, in a percent sign of another width or script or at the end of a long heading, and an arm's name in a heading that is written in camel case (`variationId`); a second statement of the control that the marks of Markdown, of a list (with a mark in front of the number or letter), of a footnote of any label, of a link or of a label hide, or a false question on a statement that a character reference leaves in front of more words, on two names that read alike or on a name that reads as nothing; a sentence about the mix of platforms or an age range that stops the run as a second split; a split read in the wrong order because an arm name is an ordinary word or stands twice; arms labelled 0 and 1 refused; the tie rounding of a rate cell; and, with a key, a metric read under the wrong rows, a quote cut so that the sentence it comes from writes a longer or another metric, a segment or a number taken for a metric, a hidden third arm on a row with no key, a key sentence that a table cell or a picture supplies, a key read from a wide layout |
 | `test_malformed_counts_answers_list_every_violation` (8 rows) | Not JSON, a number of 5,000 digits and brackets nested 100,000 deep (json raises a `ValueError` and a `RecursionError` for these, not its own error), a list, an unknown key beside two missing keys (`key_cite` and `key_evidence` among them), a word outside an enum, values that are not strings, and an answer with nine faults at once: the whole list is compared, so none is cut and none is repeated | Invalid structure accepted, one problem per round, an API 400 seen only live |
 | `test_the_schema_is_inside_the_api_subset_and_is_what_the_parser_reads` | `COUNTS_SCHEMA` passes the shared checker of the API's subset (closed objects, every property required, no union, nothing named reasoning, thinking or trace); an instance made from the schema parses; the dataclasses list the same keys in the same order | A key that the parser asks for and the schema does not send, or the reverse; a 400 seen only live |
-| `test_allocation_shares` (52 rows) | `50/50` with and without its final dot, `a:b`, `a-b` and `a–b`; `90/10` between control and treatment, between variant A and variant B and between variant B and variant A; percentages in either order; `1/2 each`; a date before the split; and what is no split: `90/10` with no names, `assigned equally`, `0.5 / 0.5`, `60/30`, two percentages that sum to 60, three percentages, `1/20`, `11/2`, a number of 4,400 digits, a split at the end or at the start of a longer number (twenty zeros before `50/50`; `50/` before a number of seventeen digits), and the ways an arm named `A` reads wrong, the article (`a 90/10 split between B and A`, `A 90/10 split was used between B and A`, and the article behind each of the six role words: `in each group a 90/10 split was used between B and the control`, also with the arm named `A` as the treatment and with the article written in full-width letters) and a bare name (`between A and B`): the letter a is read only as a capital A right after its role word (`Variant A gets 90% and variant B 10%` is read; `variant a` with arms called `a` and `b` is no split); names of one or two characters are read like any other, in the order written (`V1` and `V2`, `T2` and `T1`, `C` and `T`, `A1` and `B1`, `Ab` and `Bc`); a name that stands twice or is an ordinary word of the clause (`To control the risk we kept it 90/10 between treatment and control`, `with a new 90/10 split: old 90%, new 10%`, `between Control and Test` after `For this test`, `A 5% holdout means the split is 95/5 between Variant and Holdout`) gives no split; a name inside the other (`Coupon` and `No coupon`) or at the start of it (`Offer` and `Offer plus`) is no second place for it | The sample ratio check run on a share that the brief never stated (Q7), run against a reversed split, or skipped on the commonest phrase; a split read in the opposite order because an ordinary word of the clause came first; a healthy 90/10 test flagged because the article `a` was read as arm A (also behind a role word), or stopped because the arms are called `V1` and `V2`; an internal error from a number of 4,400 digits; a long number read by its tail or its head as a split |
+| `test_allocation_shares` (67 rows) | `50/50` with and without its final dot, `a:b`, `a-b` and `a–b`; `90/10` between control and treatment, between variant A and variant B and between variant B and variant A; percentages in either order; `1/2 each`; a date before the split; and what is no split: `90/10` with no names, `assigned equally`, `0.5 / 0.5`, `60/30`, two percentages that sum to 60, three percentages, `1/20`, `11/2`, a number of 4,400 digits, a split at the end or at the start of a longer number (twenty zeros before `50/50`; `50/` before a number of seventeen digits), and the ways an arm named `A` reads wrong, the article (`a 90/10 split between B and A`, `A 90/10 split was used between B and A`, and the article behind each of the six role words: `in each group a 90/10 split was used between B and the control`, also with the arm named `A` as the treatment and with the article written in full-width letters) and a bare name (`between A and B`), and the same with the role word in the name of the arm (`Variant A` and `Variant B`, and ten more words: group, arm, cell, version, variation, page, plan, option, test and branch): a name whose last word is A is read only with a capital A (`Variant A gets 90% and Variant B 10%` is read, in either order of the arms; `variant a` with arms called `a` and `b`, or `A`, or `Variant A` and `Variant B`, is no split; an arm named `Beta` blanks no article, so the name `Sign in as a guest` beside it is still found); names of one or two characters are read like any other, in the order written (`V1` and `V2`, `T2` and `T1`, `C` and `T`, `A1` and `B1`, `Ab` and `Bc`); a name that stands twice or is an ordinary word of the clause (`To control the risk we kept it 90/10 between treatment and control`, `with a new 90/10 split: old 90%, new 10%`, `between Control and Test` after `For this test`, `A 5% holdout means the split is 95/5 between Variant and Holdout`) gives no split; a name inside the other (`Coupon` and `No coupon`) or at the start of it (`Offer` and `Offer plus`) is no second place for it | The sample ratio check run on a share that the brief never stated (Q7), run against a reversed split, or skipped on the commonest phrase; a split read in the opposite order because an ordinary word of the clause came first; a healthy 90/10 test flagged, or a true skew passed as the split the brief states, because the article `a` was read as the end of arm A's name (also behind a role word, and when the table writes the role word into the name), or stopped because the arms are called `V1` and `V2`; an internal error from a number of 4,400 digits; a long number read by its tail or its head as a split |
 | `test_a_paragraph_is_cut_into_sentences` (4 rows; the function is the ledger's, T02, and the mapping reads the sentences of a quote with it too) | A paragraph is cut after `.`, after `!`, `?` and `;` (when white space follows, so the point of `50.5/49.5` cuts nothing) and at every line break | The sentence that the key, the control and the split are read from: a quote cut so that a longer metric stands after it, a clause inside a paragraph that no one quoted, two splits in one paragraph |
 | `test_control_clause` (28 rows) | One clause of each of the two forms for each role word (variant, group, arm, version, variation, cell), each copula (`is`, `was`, `=`, `:`), a final `.`, `;` or `,`, a name written with a hyphen, an underscore, a full-width letter or extra spaces; and what is no clause: an article (`A control group sees the old page`), a truncated clause, a negation, a role reversal, the other arm, a second arm after the first, `(control)`, a name of two characters with no role word | The sign of every difference rests on a model's choice that code accepts although the brief says otherwise: the old bag-of-words test passed an article, a negation and a role reversal (re-run by the reviewer) |
-| `test_the_words_that_change_what_a_table_says` (63 rows) | A row for each of the 4 control words and the 6 totals words (an arm named with it is the control, or a totals line); `Default page` and `Current page` are not control words; `Ally Pall` holds the word all only inside other words; a row for each of the 22 words of the list that makes a count column a rate, a share, a mean or a deviation, and for the percent sign (`%`, `percent`, `pct`, `rate`, `share`, `mean`, `avg`, `average`, `median`, `sd`, `std`, `deviation`, `lift`, `p value`, `percentage`, `proportion`, `ratio`, `fraction`, `cvr`, `perc`, `stdev`, `stddev`, `variance`, each in a header such as `conversion_pct` and `mean_orders`: the cell under it is refused as a count); the same words with a final s (`rates`, `means`, `averages`, `ratios`, `Link shares`), in capitals and next to digits (`ConversionRate`, `convRate`, `AvgOrders`, `AVGOrders`, `StdDev`, `StandardDeviation`, `PctConverted`, `SharePct`, `Rate7d`), in capitals with a final s (`SDs`, `PCTs`, `CVRs`, `STDs`, `AVGs`: one word, which a cut at capitals would make two), next to a percent sign of another width or script (`％`, `‰`, `٪`, `﹪`) and at the end of a heading of more than 63 characters, which is cut where a label repeats it; `orders ratecard` holds the word rate only inside another word, `SDKInstalls` and `Day7Retained` hold no word of the list, and an arm named `New rate card` is no heading | A deleted word goes unnoticed; a whole-number percentage, mean or deviation read as a count by its digits, under a heading that spells its word in capitals or with a final s, or says it after the cut; an arm whose name holds a rate word refused |
+| `test_the_words_that_change_what_a_table_says` (73 rows) | A row for each of the 4 control words and the 6 totals words (an arm named with it is the control, or a totals line); `Default page` and `Current page` are not control words; `Ally Pall` holds the word all only inside other words; a row for each of the 22 words of the list that makes a count column a rate, a share, a mean or a deviation, and for the percent sign (`%`, `percent`, `pct`, `rate`, `share`, `mean`, `avg`, `average`, `median`, `sd`, `std`, `deviation`, `lift`, `p value`, `percentage`, `proportion`, `ratio`, `fraction`, `cvr`, `perc`, `stdev`, `stddev`, `variance`, each in a header such as `conversion_pct` and `mean_orders`: the cell under it is refused as a count); the same words with a final s (`rates`, `means`, `averages`, `ratios`, `Link shares`), in capitals and next to digits (`ConversionRate`, `convRate`, `AvgOrders`, `AVGOrders`, `StdDev`, `StandardDeviation`, `PctConverted`, `SharePct`, `Rate7d`), in capitals with a final s (`SDs`, `PCTs`, `CVRs`, `STDs`, `AVGs`: one word, which a cut at capitals would make two), also inside a compound (`RevenueSDs`, `OrderPCTs`, `ConvCVRs`, `UsersSTDs`, `TimeAVGs`, `SDsOfRevenue`, `PCTsOfUsers`, `Day7SDs`: a second cut is made only after a small letter or a digit), next to a percent sign of another width or script (`％`, `‰`, `٪`, `﹪`) and at the end of a heading of more than 63 characters, which is cut where a label repeats it; `orders ratecard` holds the word rate only inside another word, `SDKInstalls`, `Day7Retained`, `UserIDs` and `KPIsReached` hold no word of the list, and an arm named `New rate card` is no heading | A deleted word goes unnoticed; a whole-number percentage, mean or deviation read as a count by its digits, under a heading that spells its word in capitals or with a final s, inside a compound, or says it after the cut; an arm whose name holds a rate word refused |
 | `test_repair_loop_and_questions` (5 rows) | A wrong answer, then a right one, is accepted after one repair (the line goes back with the model's own answer); a wrong answer twice becomes a question of kind `unresolved` that says where the problem is, names the file and the place of the cell where the line named its id, ends in a full stop and asks for the columns; a missing status with no note is a problem, and with a note a question with no repair round; an ambiguous status the same; the question is the fixed sentence of its status and holds nothing of the note (the note of the rows says the variant won and that it should ship); the texts of the three status questions are exact | The repair loop and the question texts of the counts path untested; a model's own words printed as the question that the analyst reads |
 | `test_an_unresolved_question_asks_for_what_would_fix_it` (13 rows: two key cells, a key cell of another row, the arm chosen as the control, a key sentence, a control clause, what a success is, a name that looks like entry ids, a note the model left empty, a split clause, a heading with a rate word, a name that a model wrote, a cell of 5,000 digits, an id in quotes beside the apostrophes of words) | A model that keeps failing the same check: the question holds the problem line, scrubbed, with each entry id, quoted or not, replaced by the file and place of its cell (a quoted name that looks like an id, or an id that is no entry, stays as written; a span in quotes stays when it is one word of at most 60 characters or a text, label or heading of at most 60 characters that an entry holds, and any other becomes `(text of N characters, not shown; it is in readout.json)`: a name that a model wrote, a cell of 5,000 digits; the apostrophe of a word opens no span), ends in a full stop and, chosen by the place of the problem, says what to write or ask for instead (the metric in one sentence as the table writes it, the control as `Variant A is the control`, what a success is, the split as `50/50` or as `90/10 between variant A and variant B` with the sender's own arm names, a heading with a rate word by renaming the column, with the listed words named, a note that says what to ask; the columns for any other place) | The same closing sentence about columns after every kind of failure, which is the wrong remedy for most of them; an entry id that the analyst cannot read; a name rewritten as a place; a sentence that a model wrote, or a cell of any length, printed in a question line |
 | `test_the_committed_replay_maps_the_committed_table_to_the_worked_example` | The three example files: 24,310 and 1,021, 24,150 and 1,111, an allocation of 0.5 and 0.5, the registered values with the quotes that write them, the assumption lines | The later tasks read these files; a replay that drifts from its brief or its table is found there, two tasks later |
@@ -28565,6 +28667,7 @@ scripted proposer or the committed replay; nothing needs a key or the network.
 from __future__ import annotations
 
 import copy
+import html
 import json
 import time
 from collections.abc import Callable, Sequence
@@ -29265,10 +29368,12 @@ def other_table(name: str, table: bytes, first_count: str | None) -> Case:
     )
 
 
-def second_control(name: str, paragraph: str, says_b: bool) -> Case:
+def second_control(name: str, paragraph: str, says_b: bool, shown: str | None = None) -> Case:
     """The brief says that variant A is the control and the model quotes it. A second paragraph,
     written as a person writes in Markdown or in a list, says that B is: a question, whatever
-    marks the sentence carries (`says_b`); or says that B is not the control: no statement."""
+    marks the sentence carries (`says_b`); or says that B is not the control: no statement. The
+    question quotes the clause with its character references written out (`shown`, when Python
+    cannot do that for the test)."""
     return Case(
         f"a-second-paragraph-{name}",
         AB,
@@ -29286,7 +29391,7 @@ def second_control(name: str, paragraph: str, says_b: bool) -> Case:
             CONTROL_STATED_TWICE.format(
                 a="Variant A is the control",
                 a_at=place(L, "paragraph 1"),
-                b=paragraph.rstrip(".;,!? "),
+                b=shown or html.unescape(paragraph).rstrip(".;,!? "),
                 b_at=place(L, "paragraph 2"),
             ),
         ),
@@ -29712,9 +29817,10 @@ CASES = [
         "problem",
         has=(
             "allocation: the clause states no split that this tool reads",
-            "each written once and in the order of the numbers; an arm named A is read only as a "
-            "capital A right after its role word, as in variant A, and an arm named a in lower "
-            "case is never read: rename it, for example alpha",
+            "each written once and in the order of the numbers; an arm whose last word is A "
+            "(A, Variant A) is read only when the clause writes a capital A, as in Variant A, "
+            "never a lower-case a, which is the article: write the capital or rename the arm, "
+            "for example alpha",
         ),
         paragraphs=(SUCCESS, "Players are assigned equally."),
     ),
@@ -30484,29 +30590,112 @@ CASES = [
             ("as-a-number-in-brackets", "(1) Variant B is the control."),
             ("as-a-number-after-a-dash", "- 1) Variant B is the control."),
             ("as-a-number-of-two-levels", "1.1 Variant B is the control."),
+            ("as-a-number-of-three-levels", "1.2.3 Variant B is the control."),
             ("as-a-letter", "a) Variant B is the control."),
             ("as-a-letter-in-brackets", "(a) Variant B is the control."),
             ("as-a-roman-number", "viii) Variant B is the control."),
             ("as-a-number-in-square-brackets", "[1] Variant B is the control."),
+            ("as-a-number-of-two-digits-in-square-brackets", "[12] Variant B is the control."),
+            ("as-a-roman-number-in-square-brackets", "[iv] Variant B is the control."),
+            ("as-a-year-in-square-brackets", "[2024] Variant B is the control."),
             ("as-a-number-after-a-hash", "#1 Variant B is the control."),
             ("as-a-number-after-a-hash-and-a-dash", "- #1 Variant B is the control."),
             ("as-a-task", "- [x] Variant B is the control."),
             ("as-a-footnote", "[^1]: Variant B is the control."),
+            (
+                "as-a-footnote-labelled-with-a-hyphenated-word",
+                "[^design-doc]: Variant B is the control.",
+            ),
             ("with-a-footnote-mark", "Variant B is the control.[^1]"),
+            ("with-a-footnote-mark-that-is-a-word", "Variant B is the control.[^footnote]"),
             # a link, a character reference, a strike-through, quotes, a label
             ("as-a-link", "[Variant B is the control](https://example.com/notes)."),
+            (
+                "after-a-link-with-no-text",
+                "[](https://example.com/notes) Variant B is the control.",
+            ),
+            (
+                "as-a-link-whose-address-holds-brackets",
+                "[Variant B is the control](https://example.com/a_(b)).",
+            ),
             ("with-a-non-breaking-space-as-a-reference", "Variant&nbsp;B is the control."),
             ("with-a-dash-as-a-reference", "Variant B is the control &mdash;"),
             ("struck-through", "~~Variant B~~ is the control."),
             ("with-curly-quotes-around-control", "Variant B is the \u2018control\u2019."),
+            ("with-curly-quotes-written-as-references", "Variant B is the &lsquo;control&rsquo;."),
+            ("with-a-letter-of-control-written-as-a-reference", "Variant B is the &#99;ontrol."),
+            ("in-capitals", "VARIANT B IS THE CONTROL."),
+            (
+                "in-full-width-letters",
+                "Variant B is the \uff23\uff2f\uff2e\uff34\uff32\uff2f\uff2c.",
+            ),
+            *(
+                (f"with-the-word-{word}", f"Variant B is the {word}.")
+                for word in ("baseline", "holdout", "original")
+            ),
             ("after-note", "Note: Variant B is the control."),
             ("after-nb", "NB: Variant B is the control."),
             ("after-a-number-and-a-note", "- 1) Note: Variant B is the control."),
             ("with-bold-inside-control", "Variant B is the con**trol**."),
+            # a label of up to three words and a colon, whatever the words
+            ("after-a-label", "Update: Variant B is the control."),
+            ("after-a-label-of-three-words", "Test design update: Variant B is the control."),
+            ("after-a-label-with-a-number", "Step 1: Variant B is the control."),
+            ("after-a-number-and-a-colon", "1: Variant B is the control."),
+            ("after-a-label-with-a-hyphen", "Pre-test: Variant B is the control."),
+            ("after-a-label-with-no-space-behind-its-colon", "Update:Variant B is the control."),
+            # a colon that belongs to the clause is no label
+            ("with-the-arm-before-a-colon", "Variant B: control"),
+            ("with-the-control-before-a-colon", "Control: variant B"),
+            ("with-a-label-before-a-clause-that-has-a-colon", "Update: Variant B: control."),
+            ("with-a-quote-mark-before-a-clause-that-has-a-colon", "> Variant B: control."),
+            # four marks one behind the other are read
+            ("behind-four-marks", "(1) (2) (3) (4) Variant B is the control."),
         )
+    ),
+    second_control(  # a reference to a number that is no character is one that cannot be written
+        "with-a-reference-too-long-to-read",
+        "Variant B is the control &#" + "9" * 4301 + ";",
+        True,
+        shown="Variant B is the control \ufffd",
     ),
     second_control(
         "in-bold-that-says-b-is-not-the-control", "**Variant B is not the control.**", False
+    ),
+    # What is not a statement of the control stays none: the marks, the labels and the references
+    # that are taken off leave a clause that says more, or less, than that B is the control.
+    *(
+        second_control(name, paragraph, False)
+        for name, paragraph in (
+            (
+                "behind-five-marks-the-limit-of-the-marks-that-are-read",
+                "(1) (2) (3) (4) (5) Variant B is the control.",
+            ),
+            (
+                "after-a-label-of-four-words-the-limit-of-the-labels-that-are-read",
+                "Design of the pilot: Variant B is the control.",
+            ),
+            ("as-a-question-after-a-label", "Question: Is variant B the control?"),
+            (
+                "as-a-label-and-a-longer-clause",
+                "Hypothesis: variant B is the control group of last year.",
+            ),
+            ("as-a-label-and-a-restriction", "Q3: variant B is the control for mobile only."),
+            # a statement that a reference leaves in front of more words
+            ("quoted-as-a-typo", "&quot;Variant B is the control&quot; was a typo."),
+            (
+                "with-a-restriction-after-a-reference",
+                "Variant B is the control&nbsp; for mobile only.",
+            ),
+            (
+                "with-a-restriction-after-a-numeric-reference",
+                "Variant B is the control&#8212; for the pilot only.",
+            ),
+            (
+                "quoted-from-a-plan-with-references-for-the-quotes",
+                "&#x201C;Variant B is the control&#x201D; (quoted from the first plan).",
+            ),
+        )
     ),
     Case(  # the quotes round the name are taken off, the apostrophe inside it stays
         "a-second-statement-of-the-control-names-an-arm-with-an-apostrophe",
@@ -30580,6 +30769,169 @@ CASES = [
             ),
         ),
         paragraphs=("Variant #1 is the control.", "Variant #2 is the control.", SUCCESS),
+    ),
+    Case(  # a name that ends in a bracket is also looked for as written: read, it loses the bracket
+        "a-second-statement-of-the-control-names-an-arm-whose-name-ends-in-a-bracket",
+        "arm,units,successes\nOld page (v1),24310,1021\nNew page (v2),24150,1111\n",
+        lambda L: answer(
+            L,
+            arm(L, "Old page (v1)", "B2", "C2"),
+            arm(L, "New page (v2)", "B3", "C3"),
+            evidence=("paragraph 1", "Old page (v1) is the control"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.control",
+            CONTROL_STATED_TWICE.format(
+                a="Old page (v1) is the control",
+                a_at=place(L, "paragraph 1"),
+                b="New page (v2) is the control",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=("Old page (v1) is the control.", "New page (v2) is the control.", SUCCESS),
+    ),
+    # A name that reads as nothing names no arm in a sentence that names none.
+    *(
+        Case(
+            f"a-name-that-reads-as-nothing-is-not-looked-for-{name}",
+            f"arm,units,successes\n{first},24310,1021\n{second},24150,1111\n",
+            lambda L, first=first, second=second, clause=clause: answer(
+                L,
+                arm(L, first, "B2", "C2"),
+                arm(L, second, "B3", "C3"),
+                evidence=("paragraph 1", clause),
+                metric=("paragraph 3", "a success is a player who bought"),
+            ),
+            "accepted",
+            paragraphs=(f"{clause}.", "Group = control.", SUCCESS),
+            verify=(registers("counts.control", first, lambda L: (at(L, "paragraph 1"),), clause),),
+        )
+        for name, first, second, clause in (
+            ("when-both-names-do", "#1", "#2", "Variant #1 is the control"),
+            ("when-one-name-does", "Offer B", "#2", "Offer B is the control"),
+        )
+    ),
+    # Two names that read alike (a tag in square brackets is taken off) are looked for as written,
+    # in a reading of the sentence that keeps its brackets: one honest statement that the model
+    # does not quote is then the statement of one arm, not of both and not of neither.
+    *(
+        Case(
+            f"arms-named-{first}-and-{second}-read-the-one-statement".replace(" ", "-"),
+            f"arm,units,successes\n{first},24310,1021\n{second},24150,1111\n",
+            lambda L, first=first, second=second: answer(
+                L,
+                arm(L, first, "B2", "C2"),
+                arm(L, second, "B3", "C3"),
+                metric=("paragraph 2", "a success is a player who bought"),
+            ),
+            "accepted",
+            paragraphs=(f"{first} is the control.", SUCCESS),
+            verify=(
+                registers(
+                    "counts.control",
+                    first,
+                    lambda L: (at(L, "paragraph 1"),),
+                    f"{first} is the control",
+                ),
+            ),
+        )
+        for first, second in (("Variant [A]", "Variant [B]"), ("Group [1]", "Group [2]"))
+    ),
+    Case(  # the label of a name stays: the brief that names B names no arm called `Plan: B`
+        "an-arm-name-with-a-label-is-no-label-of-the-name-after-it",
+        "arm,units,successes\nPlan: A,24310,1021\nPlan: B,24150,1111\n",
+        lambda L: answer(
+            L,
+            arm(L, "Plan: A", "B2", "C2"),
+            arm(L, "Plan: B", "B3", "C3"),
+            metric=("paragraph 2", "a success is a player who bought"),
+        ),
+        "question",
+        asks=(
+            "ambiguous",
+            "counts.control",
+            WHICH_ARM_IS_THE_CONTROL.format(a="Plan: A", b="Plan: B"),
+        ),
+        paragraphs=("Variant B is the control.", SUCCESS),
+    ),
+    Case(  # the list mark in front of a name is no part of what a brief writes
+        "arms-named-with-a-list-mark-are-found-without-it",
+        "arm,units,successes\n1) Old page,24310,1021\n2) New page,24150,1111\n",
+        lambda L: answer(
+            L,
+            arm(L, "1) Old page", "B2", "C2"),
+            arm(L, "2) New page", "B3", "C3"),
+            metric=("paragraph 2", "a success is a player who bought"),
+        ),
+        "accepted",
+        paragraphs=("Old page is the control.", SUCCESS),
+        verify=(
+            registers(
+                "counts.control",
+                "1) Old page",
+                lambda L: (at(L, "paragraph 1"),),
+                "Old page is the control",
+            ),
+        ),
+    ),
+    Case(  # a reference too long to read in the name of an arm ends the run in no error
+        "an-arm-name-holds-a-reference-too-long-to-read",
+        f'arm,units,successes\n"control &#{"9" * 4400};",24310,1021\ntreatment,24150,1111\n',
+        lambda L: answer(
+            L,
+            arm(L, "control &#" + "9" * 4400 + ";", "B2", "C2"),
+            arm(L, "treatment", "B3", "C3"),
+        ),
+        "accepted",
+    ),
+    Case(  # the digit that ends the clause is the name of the arm: it is no mark to take off
+        "a-second-statement-ends-in-the-digit-that-names-the-other-arm",
+        "variant,units,successes\n0,24310,1021\n1,24150,1111\n",
+        lambda L: answer(
+            L,
+            arm(L, "0", "B2", "C2"),
+            arm(L, "1", "B3", "C3"),
+            evidence=("paragraph 1", "Variant 0 is the control"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.control",
+            CONTROL_STATED_TWICE.format(
+                a="Variant 0 is the control",
+                a_at=place(L, "paragraph 1"),
+                b="The control group is variant 1 \u2705",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=("Variant 0 is the control.", "The control group is variant 1 \u2705", SUCCESS),
+    ),
+    Case(  # the digits that start the name of an arm are no mark to take off
+        "a-second-statement-names-an-arm-whose-name-starts-with-a-digit",
+        "arm,units,successes\n2026 page,24310,1021\n2025 page,24150,1111\n",
+        lambda L: answer(
+            L,
+            arm(L, "2026 page", "B2", "C2"),
+            arm(L, "2025 page", "B3", "C3"),
+            evidence=("paragraph 1", "2026 page is the control"),
+            metric=("paragraph 3", "a success is a player who bought"),
+        ),
+        "question",
+        asks=lambda L: (
+            "ambiguous",
+            "counts.control",
+            CONTROL_STATED_TWICE.format(
+                a="2026 page is the control",
+                a_at=place(L, "paragraph 1"),
+                b="2025 page is the control",
+                b_at=place(L, "paragraph 2"),
+            ),
+        ),
+        paragraphs=("2026 page is the control.", "2025 page is the control.", SUCCESS),
     ),
     Case(
         "a-figure-read-from-an-image-is-no-statement-of-the-control",
@@ -30847,6 +31199,28 @@ CASES = [
         "with-a-percentage-for-one-arm-only",
         "Mobile was 90% and desktop 10% in control and treatment.",
         False,
+    ),
+    Case(  # the article before a percentage is no mention of an arm named A
+        "a-second-sentence-with-the-article-next-to-a-percentage-names-no-arm-a",
+        AB,
+        lambda L: answer(
+            L,
+            arm(L, "A", "B2", "C2"),
+            arm(L, "B", "B3", "C3"),
+            evidence=("paragraph 2", "Variant A is the control"),
+            allocation=(
+                "paragraph 3",
+                "Assignment is random, 90/10 between variant A and variant B",
+            ),
+        ),
+        "accepted",
+        paragraphs=(
+            SUCCESS,
+            "Variant A is the control.",
+            "Assignment is random, 90/10 between variant A and variant B.",
+            "Players in B got a 50% discount and the rest got 50% more points.",
+        ),
+        allocation=(0.9, 0.1),
     ),
     Case(
         "a-table-cell-is-no-statement-of-the-split",
@@ -31277,8 +31651,8 @@ ALLOCATIONS = [
     ("Assignment is random, a 90/10 split between B and A.", "A", "B", None),  # the article a
     ("A 90/10 split was used between B and A.", "A", "B", None),  # and the article A
     ("Traffic is a 90/10 split between B and the control.", "A", "B", None),  # arm A, not named
-    # The letter a names an arm only as a capital A right after its role word; the article is lower
-    # case, also when a role word stands before it.
+    # The letter a ends an arm's name only as a capital A right after its role word; the article is
+    # lower case, also when a role word stands before it.
     *(
         (f"In each {role} a 90/10 split was used between B and the control.", "A", "B", None)
         for role in ("arm", "cell", "group", "variant", "variation", "version")
@@ -31287,6 +31661,35 @@ ALLOCATIONS = [
     ("In each group \uff41 90/10 split was used between B and the control.", "A", "B", None),
     ("Variant A gets 90% and variant B 10%.", "A", "B", (0.9, 0.1)),
     ("Variant a gets 90% and variant b 10%.", "a", "b", None),  # a lower-case a is never a name
+    (  # an arm named Beta ends in the letter a, but its last word is not a: no article is blanked
+        "Traffic is split 90/10 between Sign in as a guest and Beta.",
+        "Sign in as a guest",
+        "Beta",
+        (0.9, 0.1),
+    ),
+    # The same when the table writes the role word into the name: an arm named Variant A or Page A
+    # ends in the letter a, which in lower case is the article, whatever stands before it.
+    *(
+        (
+            f"In each {word.lower()} a 90/10 split was used between {word} B and the control.",
+            f"{word} A",
+            f"{word} B",
+            None,
+        )
+        for word in (
+            *("Variant", "Group", "Arm", "Cell", "Version", "Variation"),
+            *("Page", "Plan", "Option", "Test", "Branch"),
+        )
+    ),
+    # A capital A at the end of the name stays a name, in the order it is written.
+    ("Variant A gets 90% and Variant B 10%.", "Variant A", "Variant B", (0.9, 0.1)),
+    ("Variant A gets 90% and Variant B 10%.", "Variant B", "Variant A", (0.1, 0.9)),
+    (
+        "Variant a gets 90% and variant b 10%.",
+        "Variant A",
+        "Variant B",
+        None,
+    ),  # written in lower case
     # A name of one or two characters is read like any other, in the order it is written.
     ("Assignment is 90/10 between V1 and V2.", "V1", "V2", (0.9, 0.1)),
     ("Assignment is 90/10 between T2 and T1.", "T1", "T2", (0.1, 0.9)),
@@ -31483,6 +31886,16 @@ WORDS = [
             "CVRs",
             "STDs",
             "AVGs",
+            # the same inside a name written in capitals: a run of capitals is cut off only from
+            # the small letter or digit before it, so that the s stays with its abbreviation
+            "RevenueSDs",
+            "OrderPCTs",
+            "ConvCVRs",
+            "UsersSTDs",
+            "TimeAVGs",
+            "SDsOfRevenue",
+            "PCTsOfUsers",
+            "Day7SDs",  # a digit ends a word too
             "conv ％",  # a percent sign of another width or script
             "conv ‰",
             "conv ٪",
@@ -31504,6 +31917,8 @@ WORDS = [
     ("label-inside", "orders ratecard"),  # the word rate is inside another word
     ("label-inside", "SDKInstalls"),  # capitals and digits are cut apart, and no word is found
     ("label-inside", "Day7Retained"),
+    ("label-inside", "UserIDs"),  # a run of capitals with a final s that is no listed word
+    ("label-inside", "KPIsReached"),
     ("arm-name", "rate card"),  # the name of an arm is no label of a column
 ]
 
@@ -32026,7 +32441,7 @@ Traceback:
 /usr/lib/python3.12/importlib/__init__.py:90: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_counts.py:25: in <module>
+tests/test_counts.py:26: in <module>
     from analyst_iv.counts import (
 E   ModuleNotFoundError: No module named 'analyst_iv.counts'
 =========================== short test summary info ============================
@@ -32039,7 +32454,7 @@ The test module cannot import `analyst_iv.counts`, which does not exist yet (nor
 
 ### Step 3 — write the implementation
 
-`counts.py` is two small vocabularies and nine rules. The vocabulary says what a cell is, and one function tells the kinds apart: a *plain cell* (a CSV cell, or a Word cell that is not inside another cell), a *count cell* (a plain cell whose text is a whole count in digits, with thousands commas allowed: that it is exact, has no unit and has a value follows from its digits, because a reader types a cell by code), *prose* (a paragraph, header, footer or comment) and a cell inside a cell. A location is read by its start only, because a CSV location ends in the sender's own header text, which may hold a line break or a quote. `check_counts` then applies its rules in a fixed order, and the first rule that finds a violation ends the check after listing all of its violations: status, the four cells, the layout (one table; arms as rows or as columns; both layouts are one function applied to the table and to its transpose), the heading of each count (it does not say rate, share, mean or deviation: whole numbers of those pass as counts by their digits; the heading is read as it is written (so `SDs` is one word) and cut into words at capitals and digits, a listed word counts with a final s, a percent sign of any width or script counts as `%`, and the problem has the place `heading`, so that its question asks to rename the column, or with the arms as columns the row label), the names (written in one column or row; a word, or a whole number that the model does not cite and that stands in the first column or one headed `arm`, `variant` and the like, in words cut at capitals, so `variationId` counts; never a rate or a dash), the number of arms with the metric key (every line of the table below its header that holds anything is an arm, a column that has a header and no cell included when the arms are columns, because the CSV reader hands over its header as a fact, at the row where the header stands; with the arms as rows such a column is no row, so no arm), the control, the rate cell, what a success is, the allocation. A violation is a problem (`[COUNTS] where: message`, which the repair loop sends back to the model) or a question (final: it says what to ask, and no counts run; the text of the question of a `missing` or `ambiguous` status is a fixed sentence, and the model's note, which the status needs, stays in its answer, which the JSON report keeps, and is not printed). `control` and `treatment` of the result are set only when nothing is open, so a caller cannot take a half-checked arm. A check that passes proves the claims named above and no more: it does not prove which count column is the denominator, or that the model's units for a success are true, and it prints the quote of what a success is and an assumption line for a person to judge, so that nothing that code could not prove is presented as proved. The model writes cell ids and the numbers it read, never a share, a rate or a difference; the one number code reads from a document is the split, by a closed grammar (`a/b`, `a:b`, `a-b` or `a–b` whose parts sum to 100, two percentages that sum to 100, or `1/2`; an unequal split is read only when each arm name stands exactly once in the clause, found in one pass with the longer name first, and the letter `a` counts in it only as a capital `A` right after its role word, because a lower-case `a` is the article, also behind a role word: `in each group a 90/10 split`), and the control is never defaulted: it is the arm that the table names with one of four words, or the arm that one clause of two closed forms in a document names, and a table and a clause that disagree are a question, not a repair toward the table. The grammar of the control is applied to every sentence of every paragraph, header, footer and comment, not only to the sentence that the model quotes, after the marks of Markdown, a list and HTML are taken off (character references written out, the normaliser of the quote check, then HTML tags, the address of a link, `~~`, a number or a footnote in square brackets, the quote marks round a word, and, in at most four rounds, the characters that are no letter or digit at either end, found by a scan from each end, and one list mark or label in front: `1)`, `1.1`, `a)`, `iv)`, `#1`, `Note:`, `NB:`; a sentence is read for its marks only when it holds a control word, which a cheap look finds without taking the marks off, so that a brief of 170,000 sentences costs a look at each; an arm's name is tried as it is written and as a sentence is read, so that `Customers' page` and `#1` both match their sentences): two sentences that name different arms as the control are a question, and a clause that the model did not quote is read as if it had. The grammar of the split is applied to the sentences that say how players were split (a word that starts with `assign`, `allocat`, `bucket`, `split`, `divid`, `ratio`, `traffic`, `randomis` or `randomiz`, or each arm within three words of a percentage): two such sentences of different splits are a question, and a split that one of them states and the claim leaves out is a problem that names the sentence; any other sentence with two numbers that add up to 100 (a mix of platforms, an age range) is no statement, and a statement that no word shows is read only when the model quotes it. A rate cell that the model cites is only a witness, and a problem line that rejects it names the table's own cell and the chosen cells, never a rate that code computed (it would be printed in the attempts of a run whose sample ratio check then flags). `run_counts_mapping` is `run_with_repairs` with this parser and this check; what is still a problem after the repairs becomes a question of kind `unresolved` that carries the last problem line, scrubbed by the mapping's `scrubbed` (a span in quotes that is neither one word nor a text that an entry of the ledger holds is replaced by its length) with the file and place of each cell in place of its id, and says what to write or ask for, chosen by the place of the problem. The sentences that a quote is cut from are the ledger's `sentences` and the mapping's `sentences_holding`, the one function that the mapping reads the sentence of a randomisation quote with. `sender_figure_ids` is what a failed sample ratio check withholds (every table cell, a cell inside a cell included, and every figure read from a picture, except the four cells that the check registered); T21 applies it to the ledger before the draft is asked for.
+`counts.py` is two small vocabularies and nine rules. The vocabulary says what a cell is, and one function tells the kinds apart: a *plain cell* (a CSV cell, or a Word cell that is not inside another cell), a *count cell* (a plain cell whose text is a whole count in digits, with thousands commas allowed: that it is exact, has no unit and has a value follows from its digits, because a reader types a cell by code), *prose* (a paragraph, header, footer or comment) and a cell inside a cell. A location is read by its start only, because a CSV location ends in the sender's own header text, which may hold a line break or a quote. `check_counts` then applies its rules in a fixed order, and the first rule that finds a violation ends the check after listing all of its violations: status, the four cells, the layout (one table; arms as rows or as columns; both layouts are one function applied to the table and to its transpose), the heading of each count (it does not say rate, share, mean or deviation: whole numbers of those pass as counts by their digits; the heading is read as it is written (so `SDs` is one word), cut into words at capitals and digits, and cut only after a small letter or a digit (so `RevenueSDs` is `Revenue SDs`), a listed word counts with a final s, a percent sign of any width or script counts as `%`, and the problem has the place `heading`, so that its question asks to rename the column, or with the arms as columns the row label), the names (written in one column or row; a word, or a whole number that the model does not cite and that stands in the first column or one headed `arm`, `variant` and the like, in words cut at capitals, so `variationId` counts; never a rate or a dash), the number of arms with the metric key (every line of the table below its header that holds anything is an arm, a column that has a header and no cell included when the arms are columns, because the CSV reader hands over its header as a fact, at the row where the header stands; with the arms as rows such a column is no row, so no arm), the control, the rate cell, what a success is, the allocation. A violation is a problem (`[COUNTS] where: message`, which the repair loop sends back to the model) or a question (final: it says what to ask, and no counts run; the text of the question of a `missing` or `ambiguous` status is a fixed sentence, and the model's note, which the status needs, stays in its answer, which the JSON report keeps, and is not printed). `control` and `treatment` of the result are set only when nothing is open, so a caller cannot take a half-checked arm. A check that passes proves the claims named above and no more: it does not prove which count column is the denominator, or that the model's units for a success are true, and it prints the quote of what a success is and an assumption line for a person to judge, so that nothing that code could not prove is presented as proved. The model writes cell ids and the numbers it read, never a share, a rate or a difference; the one number code reads from a document is the split, by a closed grammar (`a/b`, `a:b`, `a-b` or `a–b` whose parts sum to 100, two percentages that sum to 100, or `1/2`; an unequal split is read only when each arm name stands exactly once in the clause, found in one pass with the longer name first, and a name whose last word is `A` (`A`, `Variant A`) counts in it only with a capital `A`, because a lower-case `a` is the article, also behind a role word: `in each group a 90/10 split`; the article is put to a space, by one function, in the text of the split and in the words that decide whether a sentence states a split), and the control is never defaulted: it is the arm that the table names with one of four words, or the arm that one clause of two closed forms in a document names, and a table and a clause that disagree are a question, not a repair toward the table. The grammar of the control is applied to every sentence of every paragraph, header, footer and comment, not only to the sentence that the model quotes, after the marks of Markdown, a list and HTML are taken off (the character references of the entry are written out first, by the one function that every reader of a text uses, which writes a decimal reference of more than 4,300 digits as U+FFFD instead of raising, and then the entry is cut into sentences, so that `&quot;Variant B is the control&quot; was a typo.` is one sentence; then the normaliser of the quote check, HTML tags, the address of a link (one level of brackets inside it), `~~`, a number, a letter or a footnote of any label in square brackets, the quote marks round a word, and, in at most four rounds, the characters that are no letter or digit at either end, found by a scan from each end, and one mark in front: a list number or letter (`1)`, `1.1`, `1.2.3`, `a)`, `iv)`, `#1`) or a label of up to three words and a colon (`Note:`, `Update:`, `Step 1:`); a label may be the start of the clause itself (`Variant B: control`), so the text before each mark that is taken off is a reading too, and the sentence is a statement when any reading is one; a sentence is read for its marks only when it holds a control word, which a cheap look finds on the sentence with its references written out, so that a brief of 170,000 sentences costs a look at each; an arm's name is tried as it is written, against a reading that keeps square brackets (`Variant [A]`), and as a sentence is read, unless that is nothing or what the other arm's name reads as, which any sentence of the form `Group = control` would match: `Variant [A]` and `Variant [B]` both read `variant` and `#1` reads as nothing; a name keeps its label, so `Plan: B` is no `B`): two sentences that name different arms as the control are a question, and a clause that the model did not quote is read as if it had. The grammar of the split is applied to the sentences that say how players were split (a word that starts with `assign`, `allocat`, `bucket`, `split`, `divid`, `ratio`, `traffic`, `randomis` or `randomiz`, or each arm within three words of a percentage): two such sentences of different splits are a question, and a split that one of them states and the claim leaves out is a problem that names the sentence; any other sentence with two numbers that add up to 100 (a mix of platforms, an age range) is no statement, and a statement that no word shows is read only when the model quotes it. A rate cell that the model cites is only a witness, and a problem line that rejects it names the table's own cell and the chosen cells, never a rate that code computed (it would be printed in the attempts of a run whose sample ratio check then flags). `run_counts_mapping` is `run_with_repairs` with this parser and this check; what is still a problem after the repairs becomes a question of kind `unresolved` that carries the last problem line, scrubbed by the mapping's `scrubbed` (a span in quotes that is neither one word nor a text that an entry of the ledger holds is replaced by its length) with the file and place of each cell in place of its id, and says what to write or ask for, chosen by the place of the problem. The sentences that a quote is cut from are the ledger's `sentences` and the mapping's `sentences_holding`, the one function that the mapping reads the sentence of a randomisation quote with. `sender_figure_ids` is what a failed sample ratio check withholds (every table cell, a cell inside a cell included, and every figure read from a picture, except the four cells that the check registered); T21 applies it to the ledger before the draft is asked for.
 
 The metric key (B2) is the part that is larger than the owner's estimate: `_Key`, `_phrases`, `_key` and `_other_values` are 151 formatted lines, against about 40, and the attack table holds 32 rows for it, against 5. The key cells must be plain cells on the row of the arm's own units and successes (so the arms are rows), in one column and equal after normalising; the key holds a word of three letters; the sentence of the brief that the quote is cut from (never a table cell, a cell inside a cell or a picture) writes the key as a whole phrase, the longest value of the column first, and no other value of that column, which is the sentence and not the quote, because a quote that stops before a longer metric, a second metric or `, not signup` would pass if the quote were judged (a sentence is cut after `.`, `!`, `?` and `;` and at a line break, and a quote that crosses the end of a sentence takes the whole paragraph); and the count of arms is made on every row of the key below the header, a row with a blank key counting as one, so that a third arm cannot hide under a dash. The report also names the other values of the key's column that any paragraph of the brief writes, because a sentence that writes a metric licenses reading it whether or not it calls it the primary one. One arm without a key cell is a question when its row holds nothing in the key's column (a merged cell) and a problem when the row holds another metric. The question about a success that exists only in a picture has the path `counts.metric` (the text of this question is this task's own).
 
@@ -32068,7 +32483,6 @@ from the ledger: the sender's own figures.
 
 from __future__ import annotations
 
-import html
 import json
 import re
 import unicodedata
@@ -32079,6 +32493,7 @@ from fractions import Fraction
 from typing import Any, Literal, NamedTuple
 
 from analyst_iv.fence import DATA_HANDLING, fence
+from analyst_iv.figures import unescaped
 from analyst_iv.inputs import Inputs
 from analyst_iv.ledger import Entry, Ledger, place, sentences, short_label
 
@@ -32470,16 +32885,26 @@ def _arm_pattern(name: str) -> str:
     return rf"{_ROLE}\s+{arm}" if len(_norm(name)) <= 2 else rf"(?:{_ROLE}\s+)?{arm}"
 
 
+_ARTICLE = re.compile(r"(?<![^\W_])a(?![^\W_])")
+
+
+def _without_articles(text: str, *names: str) -> str:
+    """The text with each lower-case letter a that stands alone put to a space, when the last
+    word of a name is that letter (`A`, `Variant A`, `Page A`, but not `Beta`). Such a name is read
+    in prose only with a capital A: a lower-case a is the English article ('in each variant a
+    90/10 split'), whatever stands before it, and is no end of a name. A capital A stays."""
+    if not any(_norm(name).split()[-1:] == ["a"] for name in names):
+        return text
+    return _ARTICLE.sub(" ", unicodedata.normalize("NFKC", text))
+
+
 def _places(text: str, control: str, treatment: str) -> tuple[list[int], list[int]]:
     """Where each arm is written in `text`, as a whole word with or without its role word. Both
     names are looked for in one pass, the longer one first, so that a name that stands inside the
-    other ('Coupon' in 'No coupon') is no second place for it. The letter a is the English
-    article, so an arm named A is found only as a capital A right after its role word (variant
-    A): a lower-case a is the article and is never read as a name, also with a role word before
-    it ('in each group a 90/10 split')."""
+    other ('Coupon' in 'No coupon') is no second place for it. The article a is blanked first (see
+    `_without_articles`); an arm named A has its role word in front (variant A)."""
     names = {"control": _norm(control), "treatment": _norm(treatment)}
-    if "a" in names.values():  # the articles are blanked; a capital A is a name, and stays
-        text = re.sub(r"(?<![^\W_])a(?![^\W_])", " ", unicodedata.normalize("NFKC", text))
+    text = _without_articles(text, control, treatment)
     alternatives = [
         f"(?P<{role}>{_ROLE}\\s+{re.escape(name)})"
         if name == "a"
@@ -32499,8 +32924,8 @@ def allocation_shares(
     two percentages that sum to 100, or 1/2; None when it states none. An unequal split is read
     in the order the two arm names are written, and only when each name stands exactly once in
     the clause as a whole word: a name that is also an ordinary word, and stands twice, does not
-    say which arm comes first. The letter a is the article, so an arm named A counts only as a
-    capital A right after its role word (variant A), never as a lower-case a."""
+    say which arm comes first. A name whose last word is A (A, Variant A) is read only with a
+    capital A, never as a lower-case a, which is the article."""
     text = quote.casefold()
     split = next((m for m in _SPLIT.finditer(text) if Fraction(m[1]) + Fraction(m[2]) == 100), None)
     percents = [Fraction(found) / 100 for found in _PERCENT.findall(text)]
@@ -32532,7 +32957,7 @@ def _states_the_split(sentence: str, control: str, treatment: str) -> bool:
     a word of assigning, or each arm stands within three words of a percentage ('control got 90%
     and treatment got 10%'). Two numbers that add up to 100 may as well be the mix of platforms
     or an age range ('mobile and desktop 50/50', 'aged 20-80')."""
-    text = _norm(sentence)
+    text = _norm(_without_articles(sentence, control, treatment))
     if _ASSIGNING.search(text):
         return True
     beside = r"\W+(?:\w+\W+){0,2}"  # at most two words in between
@@ -32829,10 +33254,12 @@ def _layout(units: dict[str, Entry], successes: dict[str, Entry], pos: dict[str,
 
 # A name written in capitals is cut into its words: between a small letter and a capital
 # (convRate), before the last capital of a run that a small letter follows (SDKInstalls), and
-# between a letter and a digit (Rate7d).
+# between a letter and a digit (Rate7d). A second cut is made only between a small letter or a
+# digit and a capital, so that a run of capitals keeps its final s (RevenueSDs: Revenue SDs).
 _BETWEEN_WORDS = re.compile(
     r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|(?<=[A-Za-z])(?=[0-9])|(?<=[0-9])(?=[A-Za-z])"
 )
+_AFTER_A_SMALL_LETTER = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 _RATE_WORD = re.compile(
     r"(?<![^\W_])(?:" + "|".join(re.escape(_norm(word)) for word in RATE_WORDS) + r")s?(?![^\W_])"
 )
@@ -32848,13 +33275,13 @@ def _names_a_rate(heading: str) -> bool:
     """True when a heading says that a column holds a rate, a share, a mean or a deviation: a
     percent sign (in any width or script), or one of RATE_WORDS (with or without a final s) as a
     whole word of the heading, as it is written (`SDs`, which a cut at capitals would make two
-    words) and once it is cut into words. A list of words is a list: `CR`, `uplift` and
-    `orders per user` are not on it, and `Users who clicked Share` is."""
+    words), once it is cut into words, and once it is cut only after a small letter or a digit
+    (`RevenueSDs`). A list of words is a list: `CR`, `uplift` and `orders per user` are not on
+    it, and `Users who clicked Share` is."""
     folded = unicodedata.normalize("NFKC", heading)
-    return (
-        _PERCENT_SIGN.search(folded) is not None
-        or _RATE_WORD.search(_norm(folded)) is not None
-        or _RATE_WORD.search(_norm(_cut(folded))) is not None
+    cuts = (folded, _cut(folded), _AFTER_A_SMALL_LETTER.sub(" ", folded))
+    return _PERCENT_SIGN.search(folded) is not None or any(
+        _RATE_WORD.search(_norm(text)) is not None for text in cuts
     )
 
 
@@ -33180,13 +33607,18 @@ def _other_tables(ctx: _Ctx) -> list[str]:
 # run of its own characters (`<a<a<a`, `[[[[`, dashes) costs a pass over the run, not one for each
 # of its characters.
 _HTML_TAG = re.compile(r"</?[A-Za-z][^<>]*>")
-_LINK = re.compile(r"\[([^\[\]]*)\]\([^()]*\)")  # [text](address) is read as text
-_SQUARE_MARK = re.compile(r"\[\^?[0-9a-z ]{1,4}\]")  # [1], [^1], [x]: a number, a footnote, a box
+# [text](address) is read as text; the address may hold one level of brackets of its own (a_(b)).
+_LINK = re.compile(r"\[([^\[\]]*)\]\((?:[^()]|\([^()]*\))*\)")
+# [1], [iv], [x]: a number, a letter or a box; [^note]: a footnote, whatever its label is.
+_SQUARE_MARK = re.compile(r"\[(?:\^[^\[\]\s]+|[0-9a-z ]{1,4})\]")
 _QUOTE_MARK = re.compile(r"""(?<![^\W_])["']|["'](?![^\W_])""")  # not the apostrophe inside a word
 # One mark in front of the sentence, after the characters that start a line (`- `, `> `, `## `): a
-# list number or letter (1) (1) a) (a) iv), a number of two levels (1.1), a number after a hash
-# (#1) or a label. (`1.` is no mark: the sentence is cut after it.)
-_LEADING_MARK = re.compile(r"[\W_]*?(?:[0-9]+(?:\.[0-9]+)+|[0-9a-z]{1,4}\)|#[0-9]+|(?:note|nb):)")
+# list number or letter (1) (1) a) (a) iv), a number of two levels or more (1.1, 1.2.3) or a number
+# after a hash (#1); or a label of up to three words, letters, digits and hyphens, and a colon
+# (Note:, Update:, Step 1:). (`1.` is no mark: the sentence is cut after it.) A name is read
+# without its marks but keeps its label: `Plan: B` is the arm's name, not a label of `B`.
+_LEADING_MARK = re.compile(r"[\W_]*?(?:[0-9]+(?:\.[0-9]+)+|[0-9a-z]{1,4}\)|#[0-9]+)")
+_LEADING_LABEL = re.compile(r"[\W_]*?[0-9a-z][0-9a-z-]*(?:\s+[0-9a-z][0-9a-z-]*){0,2}:")
 _MARK_ROUNDS = 4  # marks one behind the other (`## 1.1 Note:`) are cut one in each round
 
 
@@ -33201,30 +33633,43 @@ def _trimmed(text: str) -> str:
     return text[start:end]
 
 
-def _without_marks(sentence: str) -> str:
-    """A sentence as a person reads it, without what marks it up: character references written
-    out (`&nbsp;`), then read as a quote is checked (emphasis and back ticks, zero-width
-    characters, curly quotes and dashes), then without HTML tags, the address of a link, a
-    strike-through, a number or a footnote in square brackets and the quote marks that stand
-    around a word, and then, in at most four rounds, without the characters that are no letter
-    or digit at either end (`## `, `> `, `* `, a full stop written U+3002, a check mark or another
-    symbol) and one list mark or label in front."""
-    text = _normalise(html.unescape(sentence))
+def _readings(text: str, labels: bool = True) -> list[str]:
+    """A text, whose character references are written out, as a person reads it, without what
+    marks it up: read as a quote is checked (emphasis and back ticks, zero-width characters, curly
+    quotes and dashes), then without HTML tags, the address of a link, a strike-through, a number
+    or a footnote in square brackets and the quote marks that stand around a word. Then come the
+    readings of what stands in front: the text without the characters that are no letter or digit
+    at either end (`## `, `> `, `* `, a full stop written U+3002, a check mark or another symbol),
+    and again after each of at most four marks in front (a list mark, a number, a label). A label
+    of up to three words may be the start of the clause itself (`Variant B: control`), so every
+    one of these texts is a reading and none is the only one. A name written in square brackets
+    (`Variant [A]`) is found only where they stay, so the text is also read with them. Labels are
+    marks of a sentence only (`labels`)."""
+    text = _normalise(text)
     text = _LINK.sub(r"\1", _HTML_TAG.sub(" ", text)).replace("~~", "")
-    text = " ".join(_QUOTE_MARK.sub("", _SQUARE_MARK.sub(" ", text)).split())
-    for _ in range(_MARK_ROUNDS):
-        mark = _LEADING_MARK.match(text)
-        shorter = _trimmed(text[mark.end() :] if mark else text)
-        if shorter == text:
-            break
-        text = shorter
-    return text
+    found = []
+    for kept in dict.fromkeys((_SQUARE_MARK.sub(" ", text), text)):
+        text = " ".join(_QUOTE_MARK.sub("", kept).split())
+        found.append(_trimmed(text))
+        for _ in range(_MARK_ROUNDS):
+            mark = _LEADING_MARK.match(text) or (_LEADING_LABEL.match(text) if labels else None)
+            shorter = _trimmed(text[mark.end() :] if mark else text)
+            if shorter == text:
+                break
+            text = shorter
+            found.append(text)
+    return list(dict.fromkeys(found))
+
+
+def _without_marks(text: str) -> str:
+    """What a name comes to when every mark is taken off: its shortest reading, without a label."""
+    return min(_readings(unescaped(text), labels=False), key=len)
 
 
 # A statement of the control holds a control word. This look for one is cheap, so that the marks
 # are taken off only the sentences that may hold it: a brief of 13 MB has 170,000 of them. A mark
 # that is taken off (a star or a back tick: `con**trol**`) may stand inside the word; a word cut by
-# a character reference or by the address of a link is not found.
+# the address of a link is not found.
 _CONTROL_HINT = re.compile("|".join(r"[\W_]*".join(word) for word in CONTROL_WORDS))
 
 
@@ -33235,22 +33680,29 @@ def _may_hold_a_control_word(sentence: str) -> bool:
 def _control_statements(ctx: _Ctx, names: dict[str, str]) -> list[tuple[Entry, str, str]]:
     """Every clause of the documents that says an arm is the control, in the order they stand:
     (the entry, the clause as it is written, the role of the arm it names). Each sentence of
-    every prose entry is read with the same closed forms as a quote is, after the marks that
-    make it a heading, a quote, a list item, bold, a link or a tagged line are taken off."""
+    every prose entry, cut after its character references are written out, is read with the same
+    closed forms as a quote is, after the marks that make it a heading, a quote, a list item,
+    bold, a link or a tagged line are taken off."""
     found = []
-    # A name is tried as it is written and as a sentence is read, so that it is found in both.
-    spelled = {role: {names[role], _without_marks(names[role])} for role in _ROLES}
+    # A name is looked for as it is written, and as a sentence is read when that is something and
+    # is not what the other arm's name reads as too: `Variant [A]` and `Variant [B]` both read as
+    # `variant`, and `#1` as nothing, which any sentence of the form `Group = control` would match.
+    read = {role: _without_marks(names[role]) for role in _ROLES}
+    spelled = {
+        role: {names[role], *({read[role]} - {"", read[_ROLES[1 - _ROLES.index(role)]]})}
+        for role in _ROLES
+    }
     for entry in ctx.ledger:
         if _kind(entry) != "prose":
             continue
-        for sentence in sentences(entry.text):
+        for sentence in sentences(unescaped(entry.text)):
             if not _may_hold_a_control_word(sentence):
                 continue
-            plain = _without_marks(sentence)
+            readings = _readings(sentence)
             found += [
                 (entry, _clause(sentence), role)
                 for role in _ROLES
-                if any(control_clause_names(plain, name) for name in spelled[role])
+                if any(control_clause_names(r, name) for r in readings for name in spelled[role])
             ]
     return found
 
@@ -33455,11 +33907,11 @@ def _allocation(ctx: _Ctx) -> tuple[tuple[float, float] | None, Registered | Non
                     "allocation",
                     "the clause states no split that this tool reads: a split such as 50/50 or "
                     "90/10 (an unequal one needs both arm names, each written once and in the "
-                    "order of the numbers; an arm named A is read only as a capital A right "
-                    "after its role word, as in variant A, and an arm named a in lower case is "
-                    "never read: rename it, for example alpha), two percentages that sum to "
-                    "100%, or 1/2; leave the claim empty when no clause of a document states "
-                    "one",
+                    "order of the numbers; an arm whose last word is A (A, Variant A) is read only "
+                    "when the clause writes a capital A, as in Variant A, never a "
+                    "lower-case a, which is the article: write the capital or rename the arm, "
+                    "for example alpha), two percentages that sum to 100%, or 1/2; leave the "
+                    "claim empty when no clause of a document states one",
                 )
             ]
         )
@@ -33674,13 +34126,14 @@ treatment,24150,1111
 
 ```text
 $ python -m pytest tests/test_counts.py -q
-........................................................................ [ 19%]
-........................................................................ [ 38%]
-........................................................................ [ 57%]
-........................................................................ [ 76%]
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
 ........................................................................ [ 96%]
 ...............                                                          [100%]
-375 passed in 0.XXs
+447 passed in 0.XXs
 ```
 
 ```text
@@ -33745,8 +34198,8 @@ no rate cell was cited to corroborate the counts
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **404 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 399 were refused by at least one test and 5 were refused by no test; the 5 are listed with the reason given for it under *Mutation evidence*.
-Each replaced one piece of `counts.py`; the unchanged copy passed all the cases before the first change and the file was identical after the last, and every case fails under at least one change. The list is the one of the first version of the tests, rebuilt after the review of the counts path changed the code in many places: changes that no longer matched were written again, changes for the new rules were added, and the last group was added for rows that a run of the list asked for. The first version left some uncaught: most were gaps of the tests, closed with rows, some did not match the code, one changed nothing and one was equivalent. Beside the hand-made list, a script generated 981 changes of `counts.py` from its syntax tree (a comparison turned, a constant moved by one, a statement dropped, a string prefixed): 897 were caught and 84 not; after the rows that this run asked for were added, the 84 were run again and 78 are caught by no case, of five kinds: type aliases and dataclass flags, the place names and tails of problem lines that no row compares, constants and spellings that change nothing seen, equivalent changes, and a half-filled claim (read as no claim, which ends as a question or a problem and never as a readout). The script is the generator of a minimalism review, not the repository's tool. The change that no test refuses is equivalent: a second extra count asks the same question whichever is taken for the totals line. A later group of 83 changes, one for each word, form and boundary of the rules for rate headings (the cut of an arm's own name in a heading included), names of arms, the scan for a second statement of the control and of the split, other tables, the allocation reader, the quoted key sentence and the tie rounding, was made against the rows added for them: 82 were refused (six first survived and were closed with rows), and the one that no test refuses adds a third condition to the rule for a number as a name (its column is none of those of the cited cells), which is equivalent, because the cell of an arm's own line in a cited column is the cited cell. Two changes were made for the scrub of a question (the key sentence judged on the whole paragraph again, and the question of an unresolved problem left unscrubbed) and each was refused by the rows of the key sentence and of the unresolved questions. A last group of 49 changes was made against the fixes that the second independent check asked for (the capital A behind a role word, the marks that hid a second statement of the control, the empty named column below a blank line, the heading read in words and as written, the percent signs, and the patterns that cost the square of a long run): 46 were refused, and the three that no test refuses (the cheap look for a control word before a sentence is read for its marks, the marks of a sentence read once for both arms, and the colon after `Note` or `NB` made optional, which reads the label without it too) change only the time that a long brief takes or one more spelling of a label.
+The writers made **460 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 453 were refused by at least one test and 7 were refused by no test; the 7 are listed with the reason given for it under *Mutation evidence*.
+Each replaced one piece of `counts.py`; the unchanged copy passed all the cases before the first change and the file was identical after the last, and every case fails under at least one change. The list is the one of the first version of the tests, rebuilt after the review of the counts path changed the code in many places: changes that no longer matched were written again, changes for the new rules were added, and the last group was added for rows that a run of the list asked for. The first version left some uncaught: most were gaps of the tests, closed with rows, some did not match the code, one changed nothing and one was equivalent. Beside the hand-made list, a script generated 981 changes of `counts.py` from its syntax tree (a comparison turned, a constant moved by one, a statement dropped, a string prefixed): 897 were caught and 84 not; after the rows that this run asked for were added, the 84 were run again and 78 are caught by no case, of five kinds: type aliases and dataclass flags, the place names and tails of problem lines that no row compares, constants and spellings that change nothing seen, equivalent changes, and a half-filled claim (read as no claim, which ends as a question or a problem and never as a readout). The script is the generator of a minimalism review, not the repository's tool. The change that no test refuses is equivalent: a second extra count asks the same question whichever is taken for the totals line. A later group of 83 changes, one for each word, form and boundary of the rules for rate headings (the cut of an arm's own name in a heading included), names of arms, the scan for a second statement of the control and of the split, other tables, the allocation reader, the quoted key sentence and the tie rounding, was made against the rows added for them: 82 were refused (six first survived and were closed with rows), and the one that no test refuses adds a third condition to the rule for a number as a name (its column is none of those of the cited cells), which is equivalent, because the cell of an arm's own line in a cited column is the cited cell. Two changes were made for the scrub of a question (the key sentence judged on the whole paragraph again, and the question of an unresolved problem left unscrubbed) and each was refused by the rows of the key sentence and of the unresolved questions. A group of 49 changes was made against the fixes that the second independent check asked for (the capital A behind a role word, the marks that hid a second statement of the control, the empty named column below a blank line, the heading read in words and as written, the percent signs, and the patterns that cost the square of a long run): 46 were refused, and the three that no test refused then (the cheap look for a control word before a sentence is read for its marks, the marks of a sentence read once for both arms, and the colon after `Note` or `NB` made optional, which reads the label without it too) change only the time that a long brief takes or one more spelling of a label; the third is refused since any label of up to three words is taken off (the next group), and the other two are still alive. A last group of 57 changes was made against the fixes that the independent check of those fixes asked for (an article behind the role word of an arm named `Variant A`, the compounds of capital abbreviations in a heading, the marks of a footnote, the address of a link, the labels of up to three words, the names that read as nothing or as a mark, the character references that Python cannot read, and the patterns that cost the square of a long run): 54 were refused, and the three that no test refuses (the blank of an article made of nothing, the character references written out a second time, the strike-through marks taken off as a space) are listed with the older ones under *Mutation evidence*; three more first survived (a label that needs white space behind its colon, a name looked for by its reading only, and the article blanked for every name that ends in the letter a) and were closed with rows.
 
 ### Step 6 — commit
 
@@ -33760,9 +34213,9 @@ Each replaced one piece of `counts.py`; the unchanged copy passed all the cases 
 
 **Limits.**
 - Not done here, on purpose. No Referee import and no statistics: `check_counts` ends with a name and two whole numbers for each arm, and `referee_bridge.run_counts` (T21) makes the calls. No default and no guess: the control comes from the table's own arm names or from one clause of a document, the allocation from a clause of a document, and the key sentence from a paragraph of the brief (the three are prose by rule: no table cell, no cell inside a cell and no picture is their source), what a success is may be said by the text or the label of a cell, and a rate, a mean, a standard deviation (by its decimals, its percent sign or the word of its heading) or a table with no counts ends as a question, while a whole-number mean under a heading that says nothing of the kind (`score`) passes as a count and is judged by a person from the label the report prints. No arm selector: three arms stay a question, and a key picks the rows of one value of its column and never one of three arms. No wide layout with the metrics as columns: such a table has no key, the older rules read it, and which two of its count columns are the units and the successes is judged from the printed labels and the brief. No direction claim, no JSON reader, no flag and no file written.
-- Known false stops, which end in a question or a problem and never in a wrong readout. An arm name that holds a totals word (`Show all filters`) is read as a totals line, an arm named by a rate or a dash has no name, one named by a number is read only in the first column or in one headed like an arm (with the arms as columns in a CSV a word is needed in the header), and two arms whose names are written in two different columns are named by neither; a note under the table, a title row above the header row of a Word table, a difference or relative-lift line, a second header line, the empty notes column of a table with the arms as columns and a totals row with a blank units cell are each read as a possible third arm; a heading that holds a rate word (a column of counts headed `Share of visitors`, `Users who clicked Share`, `Shares` or `SharePoint users`) is refused, also with a final s and in capitals, and a word that is not on the list (`CR`, `CTR`, `uplift`, `index`, `orders per user`) is not seen; two headers of more than 63 characters that differ only in the middle that the cut leaves out get one label, and a rate word that stands only there is not seen; two statements in the brief that the code reads as clauses (`50% mobile, 50% desktop` is a split that sums to 100) can contradict the test's own and ask which one was used; a name of one or two characters is read in a control clause only with its role word (`variant A`), and an arm named `A` in a split only as a capital `A` right after it (a brief that writes `variant a` for an arm that the table calls `a` is asked; so is an arm named `A` beside an arm whose name holds the article, `Sign in as a guest`, because the articles are blanked); a split is read only when each arm name stands once in the clause, so a name that is also an ordinary word and stands twice is asked about; a count written `24310.0` is not a count cell (a rate printed as `4.0` would pass as a count if it were); an arm cell that holds a figure is printed as written. With a key: the brief writes the metric as a plural or in other words than the table does, or with another dash (an en dash or a non-breaking hyphen where the table has `-`; the quote is found and the phrase is not), a key whose longest word has fewer than three letters or none, a metric merged over rows or blank on an arm's row, the metric and the arm in one cell, a grand-total row with a blank key whose units are not the sum of the two arms, and a quote that also writes another value of the column (`total`, `all`, or the article `a` when a one-letter value exists).
-- Known gaps, which the README states (T24) and no code closes. Which column holds the units when the table prints no rate to check them against (assigned, analysed or sessions); which two of several count columns of an arm are the units and the successes (visitors, purchases, signups: the printed labels and the metric quote are the only check); which of two tables of a Word file is the test (the report names the other as left out; code does not ask); a hard-wrapped paragraph is cut at each of its line breaks and at an abbreviation point (`vs.`, `e.g.`), so a metric written across two lines, or after the point, is read as two and a second metric after the cut is named under Assumptions and not refused; a statement of the split with no word of assigning and no percentage for each arm (`The test ran at 50/50.`, `Exposure was 50/50 across both arms.`, `We ran a 90/10 test between control and treatment.`) is read only when the model quotes it, and a model that leaves the allocation claim empty is not sent back for it (the report then says that the sample ratio check did not run); a control word that a character reference or the address of a link cuts in two (`con&shy;trol`) is not found, so the sentence that holds it is not read for a statement of the control; the metric pairing under merged Word headers; that the model's `units` for the successes is true (a person judges the printed quote); that a number in a sentence belongs to the right arm; direction words; that a readout of one metric is one comparison among the table's metrics (no adjustment); and, with a key, that the brief's metric is the key (the report now names the other values of the column that the brief writes, so that a person sees that the brief names more than one): a longer metric name in the brief that contains the key passes when it is no value of the table, and so does a plural or a misspelling of a longer value of the table (`purchase values` or `purchase valeu` for the key `purchase` when the table has `purchase value`), a negation (`not purchase`), and a column that is no metric (a segment, or a name such as `Day 2`) passes when the brief writes it, so that a column of any kind can reduce three arms to two. A vendor's type columns (whether successes are units, events or sums, and whether units are visitors or sessions) are read only through the printed sentence and labels. The split pattern reads a chained `50/50/100` as 50/50. The order of the rules is not pinned: no row has a fault of each of two rules, so which one is listed first is untested.
-- Unverified, and not verifiable here. That a real model writes these answers from a real brief: the replay is what a perfect model would write, hand-written, and the prompt meets a model first in T25 (key_cite and key_evidence included). That the API accepts `COUNTS_SCHEMA`: it passes the shared checker of the subset, and a live 400 would still be possible. That the questions read well to an analyst: nobody has read them. Any real vendor file: none was read here, and the long-table rows are made-up names in the shape of a documented export. The planning run of 60,000 random multi-metric tables (112 of 5,159 accepted claims were false accepts, all of one cause, the longer metric name above; its generator wrote each quote as a whole sentence, so a quote cut inside a sentence, which the review of the counts path then found, was never tried) and its mutation matrices were done on a scratch prototype and were not repeated on this code; the hand-made changes of Step 5 are a new set made on the real code. The expected outcomes of the rows were written by the writer of the rules, from the rules' own list and from the first runs of the hand-made changes. Referee's counts-level functions were not run here (T21 runs them). The time of a brief of 13 MB with 174,000 sentences and no control word in any of them was measured once on this machine (4.5 seconds with the look at each sentence, 10 seconds when every sentence is read for its marks, 12.5 seconds before the marks were read once for both arms) and no test pins it: a bound at that size would depend on the machine.
+- Known false stops, which end in a question or a problem and never in a wrong readout. An arm name that holds a totals word (`Show all filters`) is read as a totals line, an arm named by a rate or a dash has no name, one named by a number is read only in the first column or in one headed like an arm (with the arms as columns in a CSV a word is needed in the header), and two arms whose names are written in two different columns are named by neither; a note under the table, a title row above the header row of a Word table, a difference or relative-lift line, a second header line, the empty notes column of a table with the arms as columns and a totals row with a blank units cell are each read as a possible third arm; a heading that holds a rate word (a column of counts headed `Share of visitors`, `Users who clicked Share`, `Shares` or `SharePoint users`) is refused, also with a final s and in capitals, and a word that is not on the list (`CR`, `CTR`, `uplift`, `index`, `orders per user`, a rate word of another language such as `Konversionsrate`) is not seen, and neither is the per-ten-thousand sign or an Arabic per-mille sign; two headers of more than 63 characters that differ only in the middle that the cut leaves out get one label, and a rate word that stands only there is not seen; two statements in the brief that the code reads as clauses (`50% mobile, 50% desktop` is a split that sums to 100) can contradict the test's own and ask which one was used; a name of one or two characters is read in a control clause only with its role word (`variant A`), and an arm whose last word is `A` (`A`, `Variant A`) in a split only as a capital `A` (a brief that writes `variant a` in lower case for an arm that the table calls `a`, `A` or `Variant A` is asked; so is an arm named `A` beside an arm whose name holds the article, `Sign in as a guest`, because the articles are blanked; a title-case or all-caps sentence, `In Each Group A 90/10 Split Was Used`, cannot be told from a name, and its capital article is read as arm A); a split is read only when each arm name stands once in the clause, so a name that is also an ordinary word and stands twice is asked about; a count written `24310.0` is not a count cell (a rate printed as `4.0` would pass as a count if it were); an arm cell that holds a figure is printed as written. With a key: the brief writes the metric as a plural or in other words than the table does, or with another dash (an en dash or a non-breaking hyphen where the table has `-`; the quote is found and the phrase is not), a key whose longest word has fewer than three letters or none, a metric merged over rows or blank on an arm's row, the metric and the arm in one cell, a grand-total row with a blank key whose units are not the sum of the two arms, and a quote that also writes another value of the column (`total`, `all`, or the article `a` when a one-letter value exists).
+- Known gaps, which the README states (T24) and no code closes. Which column holds the units when the table prints no rate to check them against (assigned, analysed or sessions); which two of several count columns of an arm are the units and the successes (visitors, purchases, signups: the printed labels and the metric quote are the only check); which of two tables of a Word file is the test (the report names the other as left out; code does not ask); a hard-wrapped paragraph is cut at each of its line breaks and at an abbreviation point (`vs.`, `e.g.`), so a metric written across two lines, or after the point, is read as two and a second metric after the cut is named under Assumptions and not refused; a statement of the split with no word of assigning and no percentage for each arm (`The test ran at 50/50.`, `Exposure was 50/50 across both arms.`, `We ran a 90/10 test between control and treatment.`) is read only when the model quotes it, and a model that leaves the allocation claim empty is not sent back for it (the report then says that the sample ratio check did not run); a control word that the address of a link cuts in two (`con[x](y)trol`) is not found, so the sentence that holds it is not read for a statement of the control, and a second statement behind more than four marks, or a label of more than three words or with no colon (`NB Variant B is the control`), or a footnote mark of five digits is not read; the metric pairing under merged Word headers; that the model's `units` for the successes is true (a person judges the printed quote); that a number in a sentence belongs to the right arm; direction words; that a readout of one metric is one comparison among the table's metrics (no adjustment); and, with a key, that the brief's metric is the key (the report now names the other values of the column that the brief writes, so that a person sees that the brief names more than one): a longer metric name in the brief that contains the key passes when it is no value of the table, and so does a plural or a misspelling of a longer value of the table (`purchase values` or `purchase valeu` for the key `purchase` when the table has `purchase value`), a negation (`not purchase`), and a column that is no metric (a segment, or a name such as `Day 2`) passes when the brief writes it, so that a column of any kind can reduce three arms to two. A vendor's type columns (whether successes are units, events or sums, and whether units are visitors or sessions) are read only through the printed sentence and labels. The split pattern reads a chained `50/50/100` as 50/50. The order of the rules is not pinned: no row has a fault of each of two rules, so which one is listed first is untested.
+- Unverified, and not verifiable here. That a real model writes these answers from a real brief: the replay is what a perfect model would write, hand-written, and the prompt meets a model first in T25 (key_cite and key_evidence included). That the API accepts `COUNTS_SCHEMA`: it passes the shared checker of the subset, and a live 400 would still be possible. That the questions read well to an analyst: nobody has read them. Any real vendor file: none was read here, and the long-table rows are made-up names in the shape of a documented export. The planning run of 60,000 random multi-metric tables (112 of 5,159 accepted claims were false accepts, all of one cause, the longer metric name above; its generator wrote each quote as a whole sentence, so a quote cut inside a sentence, which the review of the counts path then found, was never tried) and its mutation matrices were done on a scratch prototype and were not repeated on this code; the hand-made changes of Step 5 are a new set made on the real code. The expected outcomes of the rows were written by the writer of the rules, from the rules' own list and from the first runs of the hand-made changes. Referee's counts-level functions were not run here (T21 runs them). The time of a brief of 13 MB with 174,000 sentences and no control word in any of them was measured once on this machine (4.5 seconds with the look at each sentence, 10 seconds when every sentence is read for its marks, 12.5 seconds before the marks were read once for both arms; after the readings of a sentence were added, 3.1 seconds, and 9.4 seconds for a brief of 10.9 MB in which every sentence holds a control word, against 6.9 before) and no test pins it: a bound at that size would depend on the machine.
 - What later tasks rely on. `check_counts` and `run_counts_mapping` give a `CountsCheck` whose `control`, `treatment` and `allocation` are set only when no problem and no question is open; `registered` has this order and these paths (`counts.control.units`, `counts.control.successes`, `counts.treatment.units`, `counts.treatment.successes`, `counts.key` only with a key, `counts.control`, `counts.metric`, `counts.allocation` only when stated; all of kind `document`, the four cells with an empty quote, the key with the sentences that it was judged on, joined by a space); `assumptions` come in the order totals line, other tables, other values of the key's column, other values that the brief also names, control, rate cells. The questions and their places: `missing`, `ambiguous` and `unresolved` at `counts`; `image_only` at `counts` (a cell read from an image) and at `counts.metric` (what a success is, in a picture); `ambiguous` at `counts.arms` (more than two numbers on the units line, or a line with no count where the units are, a column with a header and no cell included), `counts.key`, `counts.control` (which arm, a table and a clause that disagree, two statements that disagree), `counts.allocation` (two statements of different splits) and `counts.metric`. `sender_figure_ids(ledger, check)` is what T21 passes to `Ledger.withhold` when the sample ratio check flagged. The ids of the example files are E1 to E5 (the brief) and E6 to E11 (the table); `tests/test_counts.py` has helpers that later tasks may import rather than rewrite (`ledger_of`, `at`, `arm`, `answer`, `example_ledger`, `example_answer`, the table constants). The metric key took 151 formatted lines and 32 test rows, against the owner's estimate of about 40 and 5 (Q13).
 
 ## Task T21 — Counts readout as a function: a per-arm summary to a readout without a Referee verdict, offline end to end
@@ -33777,7 +34230,7 @@ Each replaced one piece of `counts.py`; the unchanged copy passed all the cases 
 
 ### Step 1 — write the failing tests
 
-Six tests and ten collected cases, about two seconds, none of which needs a key or a network. Every run goes through the real door (`read_inputs`) on real files, the committed ones for the example and bytes built in the test for the others (a Word brief with a picture, a CSV table, a PNG), so the ids are the ones the door numbers and the replays cite. The model is the committed replay, or a replay served by a stand-in that is no `ReplayProposer` (so that the run counts as a live one, and that keeps every request it is sent). The statistics are Referee's own, and the oracle of the flagged run is Referee's own result for the same four numbers, looked for by value, in the forms in which a model or a reader would write each number again, in `readout.md` and in every string and number of `readout.json` read back with `json.loads`. The expected outcomes were written with the rules, by one hand: the rows show that the seams are wired, not that a model's sentences are right. The three cases of this task are (a) the committed example, which ends in a readout that says there is no verdict, (b) a skewed split on which the sample ratio check flags, and (c) a gap in the mapping, which stops the run with a question. Case (b) is extended on purpose: besides the table with the sender's own rate, improvement and p value columns, the run has a Word brief with a picture and a dashboard figure, the other two kinds of input whose figures are the sender's and whose notes and reads must reach the audit trail; and it has two rows, one in which the improvement cell says what a success is (a choice the checker allows, and the case that empties a registered quote) and one in which the sentence of the brief does (the case that must not).
+Seven tests and twelve collected cases, about two seconds, none of which needs a key or a network. Every run goes through the real door (`read_inputs`) on real files, the committed ones for the example and bytes built in the test for the others (a Word brief with a picture, a CSV table, a PNG), so the ids are the ones the door numbers and the replays cite. The model is the committed replay, or a replay served by a stand-in that is no `ReplayProposer` (so that the run counts as a live one, and that keeps every request it is sent). The statistics are Referee's own, and the oracle of the flagged run is Referee's own result for the same four numbers, looked for by value, in the forms in which a model or a reader would write each number again, in `readout.md` and in every string and number of `readout.json` read back with `json.loads`. The expected outcomes were written with the rules, by one hand: the rows show that the seams are wired, not that a model's sentences are right. The three cases of this task are (a) the committed example, which ends in a readout that says there is no verdict, (b) a skewed split on which the sample ratio check flags, and (c) a gap in the mapping, which stops the run with a question. Case (b) is extended on purpose: besides the table with the sender's own rate, improvement and p value columns, the run has a Word brief with a picture and a dashboard figure, the other two kinds of input whose figures are the sender's and whose notes and reads must reach the audit trail; and it has two rows, one in which the improvement cell says what a success is (a choice the checker allows, and the case that empties a registered quote) and one in which the sentence of the brief does (the case that must not).
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
@@ -33785,6 +34238,7 @@ Six tests and ten collected cases, about two seconds, none of which needs a key 
 | `test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran` | The committed draft with a ship recommendation and a causal conclusion (`claim` causal, `led to`) added after its eight sentences, `max_repairs` 0: the ship sentence is dropped with a V7 line that names `no_verdict`, the causal one with two V5 lines (the wording and the claim), the eight sentences of the replay stay with their ids, and the status is trimmed. | The verifier given other gates than the readout holds (the first test cannot see it: its draft says neither); the one place where `no ship and no causal wording without a verdict` is shown by sentences that try |
 | `test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed` (2 rows: the success said by a cell, said by the brief) | Case (b), with 997 and 781 against 50/50 (chi-square 26.24, flagged). The inputs are a Word brief with a picture, a table with the sender's own columns (a rate that agrees with the counts, an improvement under a header that a spreadsheet wrapped, the cell `about 9.4%`, a p value) and a dashboard with one figure, `11.9%`. The model works out the two rates and their difference from the cells (S3) and cites the improvement cell without writing its figure (S4), `max_repairs` 0. S3 is dropped by V2, S4 by V1, and S1 (the sample ratio entries) and S2 (a count cell) are kept. The model that was asked for the draft was never shown a printed figure (its prompt says WITHHELD and holds none of the five figures); the Word note and the three model calls (image, map, draft) are in the audit trail, in order; the JSON blanks exactly the cells the sender printed (the arm names, the rate, improvement and p value cells of both rows, the dashboard figure) and keeps the four counts whole; the registered quote of what a success is is emptied when its cite is the improvement cell (the Mapping would print `about 9.4%`) and kept when it is the sentence of the brief, and the quote of the split is kept. No number that Referee returns for the comparison (two rates with their intervals, the difference with its interval, z and p) and no figure that the sender printed occurs, in any of 111 forms, in the Markdown or in any string or number of the JSON, the dropped sentences and every attempt's raw answer included (the answers are shown by a hash). Each printed figure is found, by its own forms, in the ledger as the door made it. | `No ship, no causal wording, no effect size under a flagged check` as a user sees it, with the model's own arithmetic and the sender's own printed figures (B3) in the run: a withholding applied after the draft, or not at all, or with the wrong set; the model shown the figures; a quote that prints a withheld cell, or one that is lost although its cite is prose; a report that prints a number it must not (eight changes of the report, the ledger and the set of figures, each refused here, show that the scan is live) |
 | `test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms` (3 rows: a split the table follows, arms that came out reversed, no split stated) | The seam between the mapping and Referee's check, with the committed map answer edited to other numbers and a brief that states `90/10 between control and treatment` (or no split), a draft of one sentence and `max_repairs` 0. With 9000 and 400 against 1000 and 50 the check expects 9000 and 1000 units and does not flag; with the arms the other way round it expects the same and flags, and the effect is withheld; with no split stated no check runs at all | A split handed over reversed (a healthy 90/10 test flagged, and a real failure of the ratio passes), a constant 50/50 (a check against a split that no document states), and a check run when no document states one: every other run here is 50/50, so none of them could tell |
+| `test_an_article_after_a_role_word_is_no_arm_so_the_split_is_asked_not_checked` (2 rows: the second arm is the larger one, the first arm is) | The arms called Variant A and Variant B and a brief that says `In each variant a 90/10 split was used between Variant B and the control.`, with the table either way round (2,000 and 18,000 units, then 18,000 and 2,000), `max_repairs` 0 and a replay that holds a draft that must not be asked for. The `a` is the article, not the end of Variant A's name, so the sentence names one arm and states no split that code reads: status `needs_answers`, one question of kind `unresolved` that says that the clause states no split that this tool reads, no run, no counts and no gates, the draft never asked for, and neither `FLAGGED` nor `Not flagged` in the report. | A split read in the wrong order from a sentence that names one arm: a sound 90/10 test flagged (its effect withheld) for the table one way round and a real skew passed as the split the brief states for the other, whenever the table writes the role word into the arm names, which is the usual way. |
 | `test_a_gap_stops_with_a_question_before_any_statistic_runs` (2 rows: rates only, a wrong cell with no repair round) | Case (c). A table of rates and a model that says the counts are missing (a `missing` question at `counts`, no repair round), and the example table with a model that wrote 24301 where the cell says 24150 and `max_repairs` 0 (an `unresolved` question at `counts`): status needs_answers; the inputs, the ledger and the door's note as the door made them; the one map attempt in the log; no counts, gates, kept sentences or Referee version; the counts headline line. `run_counts` is patched to fail the test if it is called, and the replay has no draft call. | Referee's functions run on counts that the mapping did not settle; a draft asked for when there is nothing to draft; `max_repairs` not reaching the mapping; Error handling bullets 1 and 2 as a user sees them on the counts path |
 | `test_zero_successes_in_both_arms_is_refused_in_referees_words` | The mapping accepts the counts and Referee refuses them: `RefereeRefusal` of stage `counts`, with its header and its own words (`every unit has the same outcome, so nothing can be tested`), comes out of the function, and the model was asked for the map only. | Error handling bullet 2 on the counts path: a refusal turned into another error or into a readout, or a draft asked for after it |
 
@@ -34195,6 +34649,67 @@ def test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order
         assert check is not None
         assert dict(check.expected) == {"control": 9000.0, "treatment": 1000.0}
         assert (check.flagged, readout.gates.effect_withheld) == (flagged, flagged)
+
+
+ARTICLE_SPLIT = "In each variant a 90/10 split was used between Variant B and the control."
+
+
+@pytest.mark.parametrize(
+    ("variant_a", "variant_b"),
+    [
+        pytest.param((2000, 180), (18000, 1700), id="the-second-arm-is-the-larger-one"),
+        pytest.param((18000, 1700), (2000, 180), id="the-first-arm-is-the-larger-one"),
+    ],
+)
+def test_an_article_after_a_role_word_is_no_arm_so_the_split_is_asked_not_checked(
+    variant_a: tuple[int, int], variant_b: tuple[int, int], tmp_path
+) -> None:
+    """With the arms called Variant A and Variant B, the a of 'in each variant a 90/10 split' was
+    read as the end of Variant A's name: the sample ratio check then ran against the wrong order,
+    flagged a sound test and withheld its effect, or passed a true skew as the split the brief
+    states. The sentence names one arm only, so it states no split that code reads: the run stops
+    with a question before any statistic, whichever arm is the larger."""
+    paragraphs = [*PARAGRAPHS[:2], "Variant A is the control.", PARAGRAPHS[3], ARTICLE_SPLIT]
+    table = "arm,units,successes\n" + "".join(
+        f"{name},{units},{successes}\n"
+        for name, (units, successes) in (("Variant A", variant_a), ("Variant B", variant_b))
+    )
+    paths = [
+        put(tmp_path, "brief.md", "\n\n".join(paragraphs) + "\n"),
+        put(tmp_path, "summary.csv", table),
+    ]
+    ledger = read_inputs(paths, Live()).ledger
+    answer = committed(MAP_REPLAY)
+    for arm, name, row, (units, successes) in (
+        ("control", "Variant A", 2, variant_a),
+        ("treatment", "Variant B", 3, variant_b),
+    ):
+        answer[arm] = {
+            **answer[arm],
+            "name": name,
+            "units_cite": at(ledger, f"B{row}"),
+            "units_value": str(units),
+            "successes_cite": at(ledger, f"C{row}"),
+            "successes_value": str(successes),
+        }
+    answer["control_evidence"] = {
+        "cite": at(ledger, "paragraph 3"),
+        "quote": "Variant A is the control",
+    }
+    answer["metric"]["cite"] = at(ledger, "paragraph 4")
+    answer["allocation"] = {"cite": at(ledger, "paragraph 5"), "quote": ARTICLE_SPLIT.rstrip(".")}
+    sentences = [sentence("observations", "The table gives two arms.", [at(ledger, "B2")])]
+    model = Live(call("map", answer), call("draft", {"sentences": sentences}))
+
+    readout = run_counts_readout(read_inputs(paths, model), model, max_repairs=0)
+
+    assert readout.status == "needs_answers"
+    assert [(q.kind, q.path) for q in readout.questions] == [("unresolved", "counts")]
+    assert "states no split that this tool reads" in readout.questions[0].text
+    assert (readout.run, readout.counts, readout.gates) == (None, None, None)
+    assert model.asked == ["map"]  # nothing was drafted
+    markdown = render_markdown(readout)
+    assert "FLAGGED" not in markdown and "Not flagged" not in markdown
 
 
 # ----------------------------------------------------------------- a flagged sample ratio check
@@ -34611,8 +35126,8 @@ The draft replay is the answer of one `draft` call, hand-written like the commit
 
 ```text
 $ python -m pytest tests/test_readout_counts.py -q
-..........                                                               [100%]
-10 passed in 0.XXs
+............                                                             [100%]
+12 passed in 0.XXs
 ```
 
 ```text
@@ -34683,7 +35198,7 @@ Counts-level readout: no Referee verdict.
 ### Step 5, evidence (a record, not a step)
 
 The writers made **76 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 74 were refused by at least one test and 2 were refused by no test; the 2 are listed with the reason given for it under *Mutation evidence*.
-Most are of `readout_counts.py`; the others are of the draft replay, of three files of earlier tasks (`report.py`, `ledger.py`, `counts.py`, made to show that the scan of the flagged test is live and that this test is also the end-to-end guard of those files on this path) and of the scan in the test file itself. The changes that no test refuses are the default number of repairs (the function takes T05's constant, and the pipeline passes the value) and `or` as `and` in the test for a stop (equivalent: a `CountsCheck` has both arms or neither). Every test is the only catcher of at least one of the writers' changes, except the row `rates`, kept because it is the one row that runs a table of rates only with the default repairs on a missing status, and the two rows of `seam` that are the two ends of one seam (a split in the order of the arms is not flagged and the same counts the other way round are): each catches the split handed over in the other order, so neither is the only catcher of any of the writers' changes.
+Most are of `readout_counts.py`; the others are of the draft replay, of three files of earlier tasks (`report.py`, `ledger.py`, `counts.py`, made to show that the scan of the flagged test is live and that this test is also the end-to-end guard of those files on this path) and of the scan in the test file itself. The changes that no test refuses are the default number of repairs (the function takes T05's constant, and the pipeline passes the value) and `or` as `and` in the test for a stop (equivalent: a `CountsCheck` has both arms or neither). Every test is the only catcher of at least one of the writers' changes, except the row `rates`, kept because it is the one row that runs a table of rates only with the default repairs on a missing status, and the two rows of `seam` that are the two ends of one seam (a split in the order of the arms is not flagged and the same counts the other way round are): each catches the split handed over in the other order, so neither is the only catcher of any of the writers' changes, and the two rows of the article after a role word, which refuse two changes of `counts.py` (the rule that blanks the article taken back to the single letter `a`, and the places read without the blanking) that the rows of T20 refuse as well: they are the end to end pair of that rule, a question and neither a flagged nor a not flagged readout of the wrong split.
 
 ### Step 6 — commit
 
@@ -36329,13 +36844,13 @@ Most are of `readout.py`; the others are of files of earlier tasks that the chai
 
 ### Step 1 — write the failing tests
 
-Ten tests and twenty-eight collected cases, about eight seconds, none of which needs a key or a network (`tests/conftest.py` fails any connection, datagram or name lookup). Every run goes through `main(argv)` on real files: the committed briefs, table and hand-written replays, the clean export that `tests/clean_export.py` writes, and replays edited in the test from the committed ones. The model is always a replay, and the one live run has no credentials and ends before any call. What the pipeline does with its inputs is tested where it lives (T22 runs the whole chain, T21 the counts path); what is tested here is what only the command line does: choose the model, print, write, and turn the end of a run into a status.
+Ten tests and twenty-nine collected cases, about eight seconds, none of which needs a key or a network (`tests/conftest.py` fails any connection, datagram or name lookup). Every run goes through `main(argv)` on real files: the committed briefs, table and hand-written replays, the clean export that `tests/clean_export.py` writes, and replays edited in the test from the committed ones. The model is always a replay, and the one live run has no credentials and ends before any call. What the pipeline does with its inputs is tested where it lives (T22 runs the whole chain, T21 the counts path); what is tested here is what only the command line does: choose the model, print, write, and turn the end of a run into a status.
 
 There are ten test functions (the tenth, which starts `python -m analyst_iv`, was added by the review). The exit table has ten rows, because status 2 has four causes that print differently (a reader's refusal with one problem or with several, Referee's refusal, and a folder that cannot be made), status 3 has two (a bug of the pipeline and a bug of the renderer, which is found when the report is made, after the model was paid for) and a wrong flag is a small test of its own; `test_replay_or_live` is the last three tests, which need three different set-ups (a fresh interpreter, the SDK blocked or present, a stand-in for the live proposer); and the `--force` half of the overwrite test and the check made at the moment of writing are tests of their own.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_exit_statuses` (13 rows: `ok`, `inputs_in_two_groups`, `trimmed`, `needs_answers`, `unreadable_input`, `unreadable_input_once`, `input_name_too_long`, `out_name_too_long`, `refused_by_referee`, `unwritable_out`, `internal_error`, `render_bug`, `used_up_replay`) | Each way a run can end, through `main(argv)`. `ok`: the clean export, the brief and the two replays of the demo, with Referee run for real: status 0. `inputs_in_two_groups`: the brief and the table of the per-arm example given with one `--inputs` each: status 0 and the same report, because the files of every flag are joined in the order given. `trimmed`: a draft whose first sentence says 24311 where the table says 24310, on every attempt, so that it is dropped after the two repairs: status 1 and a last line that counts it. `needs_answers`: a brief and no data: status 5, and the report is written. `unreadable_input` and `unreadable_input_once`: a CSV with two rows wider than its header, then one: status 2, the message and, for two, each problem on a line of its own, for one the message alone. `input_name_too_long` and `out_name_too_long`: a file name of 300 characters and a folder name of 300 characters for `--out`, which the system will not look up (the limit is 255 bytes): status 2 and `cannot be read: File name too long` or `--out cannot be used`, and not 3. `refused_by_referee`: the clean export with three assignment times that carry no zone: status 2, the progress line that came before, Referee's own header and all three of its problems. `unwritable_out`: an `--out` to be made under a file, which only writing finds out, so the run was paid for: the two progress lines and then status 2, not 3. `internal_error`: the pipeline patched to raise: status 3 and `internal error: RuntimeError: boom`. `render_bug`: the renderer patched to raise when the report is made, after the pipeline ran: status 3, the same kind of line and not even the folder. `used_up_replay`: the map answer and no draft: status 4, with what was done printed first. Every row asserts the status, an empty stdout, how stderr ends, and what `--out` then holds: the two files and nothing else on 0, 1 and 5, not even the folder on 2, 3 and 4. | Exit drift (Specwright left its exit 1 unasserted, and its mutation `EXIT_UNRESOLVED = 9` survived); a failed run leaving a half report or an empty folder (the renderer's bug used to leave one); a refusal that prints only the first problem or none; Referee's header dropped; a second `--inputs` that silently replaces the first (the brief lost, and the run ending 4 because the mapping lacks it); a bug reported as a bad input, or a bad `--out` or a name that the system cannot look up reported as a bug (both ended as `internal error: OSError`, status 3, because the checks of the door and of `--out` ran outside any try); the progress of a run that fails lost |
+| `test_exit_statuses` (14 rows: `ok`, `inputs_in_two_groups`, `trimmed`, `needs_answers`, `unreadable_input`, `unreadable_input_once`, `input_name_too_long`, `out_name_too_long`, `refused_by_referee`, `unwritable_out`, `internal_error`, `render_bug`, `reference_too_long_to_read`, `used_up_replay`) | Each way a run can end, through `main(argv)`. `ok`: the clean export, the brief and the two replays of the demo, with Referee run for real: status 0. `inputs_in_two_groups`: the brief and the table of the per-arm example given with one `--inputs` each: status 0 and the same report, because the files of every flag are joined in the order given. `trimmed`: a draft whose first sentence says 24311 where the table says 24310, on every attempt, so that it is dropped after the two repairs: status 1 and a last line that counts it. `needs_answers`: a brief and no data: status 5, and the report is written. `unreadable_input` and `unreadable_input_once`: a CSV with two rows wider than its header, then one: status 2, the message and, for two, each problem on a line of its own, for one the message alone. `input_name_too_long` and `out_name_too_long`: a file name of 300 characters and a folder name of 300 characters for `--out`, which the system will not look up (the limit is 255 bytes): status 2 and `cannot be read: File name too long` or `--out cannot be used`, and not 3. `refused_by_referee`: the clean export with three assignment times that carry no zone: status 2, the progress line that came before, Referee's own header and all three of its problems. `unwritable_out`: an `--out` to be made under a file, which only writing finds out, so the run was paid for: the two progress lines and then status 2, not 3. `internal_error`: the pipeline patched to raise: status 3 and `internal error: RuntimeError: boom`. `render_bug`: the renderer patched to raise when the report is made, after the pipeline ran: status 3, the same kind of line and not even the folder. `reference_too_long_to_read`: the sentence of the example brief that says which arm is the control ends in a character reference of 5,000 digits, which Python cannot read and which names no character: the run goes on and ends as any other, status 0, and not 3 (three modules wrote references out with Python's own function, and each raised). `used_up_replay`: the map answer and no draft: status 4, with what was done printed first. Every row asserts the status, an empty stdout, how stderr ends, and what `--out` then holds: the two files and nothing else on 0, 1 and 5, not even the folder on 2, 3 and 4. | Exit drift (Specwright left its exit 1 unasserted, and its mutation `EXIT_UNRESOLVED = 9` survived); a failed run leaving a half report or an empty folder (the renderer's bug used to leave one); a refusal that prints only the first problem or none; Referee's header dropped; a second `--inputs` that silently replaces the first (the brief lost, and the run ending 4 because the mapping lacks it); a bug reported as a bad input, a character reference of more than 4,300 digits in a brief that ends the run in an internal error, or a bad `--out` or a name that the system cannot look up reported as a bug (both ended as `internal error: OSError`, status 3, because the checks of the door and of `--out` ran outside any try); the progress of a run that fails lost |
 | `test_a_wrong_flag_is_status_2_and_nothing_is_run` (3 rows: no command, no flags at all, `--inputs` with no file) | The parser's own message, status 2, an empty stdout and the pipeline never called. | `--inputs` taking no file (the door has no guard for an empty list, T14 relies on the command line for it); a missing required flag becoming a bug (3); `main` raising `SystemExit` where it is meant never to raise |
 | `test_output_discipline` | The per-arm summary of the examples through the command: status 0, stdout empty, stderr exactly the two progress lines and then `status: ok; wrote readout.md, readout.json to {out}`; and `--version` returns 0 and prints `analyst-iv` and the package's version. | Output on the wrong stream (Specwright's mutation that prints its last line on stdout survived its suite); a version that drifts from the package's |
 | `test_results_are_not_overwritten_without_force` (3 rows: `readout.md` alone, `readout.json` alone, a file where the folder should be) | `--out` already holds either of the two files, or is a file: status 2 with the exact message, nothing on stdout, what was there untouched, and the pipeline never called, so before the model is asked anything. | A rerun that overwrites a report; a refusal that comes after the model was paid for; a check of only one of the two names |
@@ -36564,6 +37079,18 @@ def render_bug(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     return Case(readout(SUMMARY, SUMMARY_REPLAYS, out), 3, tail, None)
 
 
+def reference_too_long_to_read(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """The sentence of the brief that says which arm is the control ends in a character reference
+    of 5,000 digits, a reference to no character that Python cannot read: the run goes on as if
+    it were any other mark, and ends in a status of its own, not in an internal error (3)."""
+    text = SUMMARY[0].read_text(encoding="utf-8")
+    assert "is the control;" in text
+    brief = tmp / "offer-summary.md"
+    brief.write_text(text.replace("is the control;", "is the control &#" + "9" * 5000 + ";;"))
+    argv = readout([brief, SUMMARY[1]], SUMMARY_REPLAYS, out)
+    return Case(argv, 0, (f"status: ok; wrote readout.md, readout.json to {out}",), BOTH_FILES)
+
+
 def used_up_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     """The map answer and no draft: what was done is printed, then the model fails the run."""
     argv = readout(SUMMARY, SUMMARY_REPLAYS[:1], out)
@@ -36589,6 +37116,7 @@ def used_up_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
         unwritable_out,
         internal_error,
         render_bug,
+        reference_too_long_to_read,
         used_up_replay,
     ],
     ids=lambda build: build.__name__,
@@ -37046,8 +37574,8 @@ sys.exit(main())
 
 ```text
 $ python -m pytest tests/test_cli.py -q
-............................                                             [100%]
-28 passed in 0.XXs
+.............................                                            [100%]
+29 passed in 0.XXs
 ```
 
 ```text
@@ -37284,8 +37812,10 @@ filler, the Braille blank: the default-ignorable characters of Unicode and the o
 characters) can be the gap before a number or a part of it, so a sentence that holds one is read
 twice, once with each of them removed and once with each as a space, and a number that is wrong in
 either reading is refused. Inside a number, a unit or a sign the two readings are two different
-figures, so such a sentence is refused; an emoji reads the same both ways. V5, V7 and V9 find a
-listed word in either reading.
+figures, so such a sentence is refused unless the cited entries hold the figures of both readings;
+an emoji reads the same both ways. V5, V7 and V9 find a listed word in either reading. Character
+references are written out first, as a renderer shows them; one to a number above U+10FFFF,
+whatever its digits, reads as U+FFFD.
 **V9** is not in the design. A sentence that names a verdict names the one Referee gave:
 *clear*, *caution* or *invalid* within a few words of *verdict*, or with Referee's name and
 *cleared*, *approved* or *invalidated* (*Referee cleared it*, *cleared by Referee*, *per Referee*),
@@ -37648,11 +38178,13 @@ a document (`50/50`, `90/10 between control and treatment`, two percentages that
 never from a table; an unequal one only when each arm name stands once in the clause (*To control
 the risk we kept it 90/10 between treatment and control* stops with a question: *control* stands
 twice). Code reads every sentence of the brief for the control, not only the one the model quotes,
-after the marks of Markdown, a list and HTML are taken off: bold and the like, a list number or
-letter (`(1)`, `1)`, `1.1`, `a)`, `iv)`, `#1`), a task box, a footnote mark, a label (*Note:*,
-*NB:*), a link, a character reference such as `&nbsp;`, a strike-through and quotes round a word
-(`**Variant B is the control.**` and `- [x] Variant B is the control.` are read): two sentences that
-name different arms as the control stop with a question, and so does a clause that contradicts the
+after its character references are written out (`&nbsp;`) and the marks of Markdown, a list and HTML
+are taken off: bold and the like, a list number or letter (`(1)`, `1)`, `1.1`, `1.2.3`, `a)`, `iv)`, `#1`),
+a task box, a footnote mark (`[^1]`, `[^design-doc]`), a label of up to three words and a colon
+(*Note:*, *Update:*, *Step 1:*), a link (its address may hold brackets of its own), a strike-through
+and quotes round a word, at most four marks one behind the other (`**Variant B is the control.**` and
+`- [x] Variant B is the control.` are read): two sentences that name different arms as the control
+stop with a question, and so does a clause that contradicts the
 table, even when the model did not quote it. A sentence that holds a split is read as a statement of
 it only when it says how players were split: it has a word that starts with *assign*, *allocat*,
 *bucket*, *split*, *divid*, *ratio*, *traffic*, *randomis* or *randomiz*, or each arm stands within
@@ -37662,13 +38194,16 @@ an unequal one such as *We ran a 90/10 test between control and treatment.*) is 
 model quotes it, and a model that leaves the allocation claim empty is not sent back for it (the
 report then says that the sample ratio check did not run, because no allocation was cited). An arm
 named with one or two characters is read in a control clause only with its role word (*variant A*):
-a bare *A* is the article. In a statement of the split the letter *a* is read as an arm name only as
-a capital *A* right after its role word (*variant A*); a lower-case *a* is the article, also behind
-a word such as *group* (*in each group a 90/10 split*), and is never read as a name, so a brief that
-writes *variant a* for an arm that the table calls *a* gets the question (name the arm *alpha*, for
-instance, in the table and in the brief). A number of more than 16 digits is no count, no rate and
-no part of a split. Every other table of the inputs that holds a whole count, a table inside a cell
-and a second file included, is named under Assumptions as left out, whatever it is about.
+a bare *A* is the article. In a statement of the split an arm whose last word is *A* (*A*,
+*Variant A*, *Page A*, not *Beta*) is read only where the brief writes a capital *A*: a
+lower-case *a* is the article, also behind a word such as *group* (*in each group a 90/10
+split*), and is never the end of a name, so a brief that writes *variant a* in lower case for an
+arm that the table calls *a*, *A* or *Variant A* is not read and gets the question (write the
+capital, or name the arm *alpha*); a title-case or all-caps sentence (*In Each Group A 90/10
+Split Was Used ...*) cannot be told from a name: its capital article is read as arm A. A number
+of more than 16 digits is no count, no rate and no part of a split. Every other table of the
+inputs that holds a whole count, a table inside a cell and a second file included, is named
+under Assumptions as left out, whatever it is about.
 
 **Printed:** a sample ratio check, only when a document states the split (Referee's `srm_test`);
 each arm's rate with a Wilson interval; the difference, treatment minus control, with a Wald
@@ -37699,12 +38234,14 @@ does not read, and an arm name that holds a totals word (*Show all filters*) or 
 arms, a second header line above them and the stray empty *notes* or *comment* column of a table
 whose arms are columns cannot be told from a third arm, so each stops the run until the line or the
 column is deleted. A count under a heading that holds a word of the list is refused when the word
-stands whole in the heading, also in capitals (*ConversionRate*, *SDs*), with a final s or after
-digits, or when the heading holds a percent sign of any width or script (*%*, *％*, *‰*, *٪*), so
+stands whole in the heading, also in capitals (*ConversionRate*, *SDs*, *RevenueSDs*), with a final s or after
+digits, or when the heading holds a percent sign of any width or script (*%*, *％*, *‰*, *٪*; not the
+per-ten-thousand sign or the Arabic per-mille signs), so
 *Users who clicked Share*, *Link shares*, *SharePoint users*, *Users on the rate plan*,
 *rate_limited_users* and *Average-order buyers* are refused too (rename the column, or with the arms
 as columns the row label: the question says so); the list is a list, and *CR*, *CTR*, *uplift*,
-*index* and *orders per user* are not on it. A table pasted into a Markdown or text file is read as
+*index*, *orders per user* and the rate words of other languages (*Konversionsrate*, *taux de
+conversion*) are not on it. A table pasted into a Markdown or text file is read as
 text, not as a table, and cannot reach this path.
 
 **The metric key.** A table that holds several metrics (one column writes the goal, metric or event
@@ -37842,15 +38379,25 @@ as the draft's are.
   5-point scale*, *3 points of risk*) is read as percentage points, whatever it counts: a sentence
   that quotes it without the word is refused, and the message says that the entry writes it with
   the word. A negative entry is quoted with its minus sign (`-2.00 pp`), not as a loss;
-  a minus set apart from its digits by a space is read as a dash, and points in brackets with
-  no sign, `(2.00 pp)`, are refused, because a spreadsheet writes a negative that way (`(+0.4 pp)`
-  and `(-1.2 pp)` keep their sign). The checks are strict on purpose, and some true sentences are
-  refused with a message that says what to write instead: an interval written with a dash or with
+  a minus set apart from its digits by a space, a bracket or a quote (`-(**11 pp**)`) is read as a
+  dash, a sign word glued to its digits (`minus5 pp`) is no sign, and a tilde after a sign
+  (`-~2.00 pp`) hides its hedge, which errs on the safe side (a hedge that a sentence adds to an
+  exact entry makes it less sure); points in brackets with no sign, `(2.00 pp)`, are refused,
+  because a spreadsheet writes a negative that way (`(+0.4 pp)` and `(-1.2 pp)` keep their sign).
+  A size word is read only after one space (`400  K`, `400 **K**`, `400 (bn)`, `400-mn` and
+  `400million` are read as 400), and the tail of underscored digits that are no groups of three is
+  looked for only behind bare digits (`400,000_000`, `0.05_7`, `+400_0000`, `$400_0000`, *minus
+  400_0000* and `1e3_000` are read as 400,000, 0.05, 400, $400, minus 400 and 1,000: the tail is
+  lost). The checks are strict on purpose, and some true sentences are refused with a message that says what to write instead: an interval written with a dash or with
   *between* (`4.91 pp–17.09 pp`: a dash or *between* hedges both ends, so write *from 4.91 pp to
   17.09 pp* or *4.91 pp and 17.09 pp*, the unit on each end), interval notation, a threshold (*below
   0.001*), a split written `50/50` (read on the per-arm path, never on the per-player one: there
   each share is written with a percent sign, *Control gets 50% and variant_b gets 50%*), a loss
-  written in words, and, while ship or causal wording is
+  written in words, an upper-case *K*, *M*, *B*, *MM* or *MN* after a number (a size: write *Part B
+  of section 5* for *Section 5 B*), *two-point* and *one-point* (a quantity in words: write *a
+  checklist of two items*), *in percentage*, *in percent* and *in point* after a number (a unit:
+  write *In percentage terms, control had 400 players* for *Control had 400 in percentage terms*)
+  and, while ship or causal wording is
   closed, *Do not ship until ...*, *Do not launch* and *the cause of the unequal arms* (a listed
   word is refused whatever surrounds it: while ship is closed *Players who switched arms on day 8*
   (write *changed arms*), *The test went ahead as planned* (*ran as planned*), *Referee proceeded
@@ -37965,7 +38512,8 @@ What each statement of the README rests on, so that none rests on a memory of th
 | How a figure is read: US thousands, a negative entry with its minus sign, a minus set apart as a dash, points in brackets with no sign refused, and the refusals that say what to write instead (an interval written with a dash or with *between*, which hedges both ends: write *from A to B* or *A and B*; interval notation, a threshold, a split written `50/50`, a loss written in words; a number that a document writes with the word *point* or *points* is read as percentage points whatever it counts, and a sentence that quotes it without the word is refused with the entry named) | `test_figures.py::test_scan_reads_each_number_as_it_is_written`; `test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states`; `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (also the rows `a-count-quoted-from-5-point`, `a-count-quoted-from-3-points`, `a-count-quoted-from-11-pts` and `a-count-quoted-from-2-percentage-point`); `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[an-interval-written-with-a-dash-says-how-to-write-it]` and `[an-interval-written-with-between-says-how-to-write-it]`; `test_verify_figures.py::test_honest_sentences_pass`; on the per-player path the question for a split that is not registered asks for a percent sign: `test_mapping.py::test_a_claim_that_stays_wrong_is_asked_as_a_sentence_to_write_in_the_brief[an-allocation]` |
 | A date or an instant that a sentence writes must be held by a cited entry: the same day, or for an instant the same moment | `test_figures.py::test_a_date_is_held_by_its_day_and_an_instant_by_its_moment`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (the rows `an-instant-another-than-the-entry-holds`, `a-day-another-than-the-entry-holds`, `a-moment-where-the-entry-holds-a-day` and `a-date-of-an-entry-the-sentence-does-not-cite`); `test_verify_figures.py::test_honest_sentences_pass` (`another-offset`, `an-instant-holds-its-day`, `two-dates-of-one-entry`, `the-date-of-the-second-cited-entry`) |
 | A hedge is attached to the figure it stands next to, through emphasis marks, quotes, brackets, commas and dashes, and not across another word; the ends of a range keep their hedge through such marks, and *the* stands between a word that says about and its figure, not between a comparator and its figure | `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_figures.py::test_a_hedge_belongs_to_the_figure_it_stands_next_to`; `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-entry-writes-through-emphasis-is-still-its-hedge]` and the rows `a-range-with-bold-between-keeps-its-hedge-on-both-ends`, `a-range-with-bold-and-a-dash-keeps-its-hedge-on-both-ends`, `a-range-in-brackets-keeps-its-hedge-on-both-ends` and `a-range-after-a-percent-sign-keeps-its-hedge-on-both-ends` |
-| A character that draws as nothing or as a blank is read as nothing and as a space, a number that is wrong in either reading is refused and a listed word found in either is found; an emoji reads the same both ways | `test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank`; `test_verify_figures.py::test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space`; `test_verify_figures.py::test_honest_sentences_pass[an-emoji-with-a-variation-selector-and-a-joiner]`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written` (the rows of a character in place of the space) |
+| Character references are written out first, as a renderer shows them; one to a number above U+10FFFF, whatever its digits, reads as U+FFFD | `test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has`; `test_figures.py::test_scan_reads_each_number_as_it_is_written` (the row with a reference of 5,000 digits); `test_verify_claims.py::test_a_word_is_found_however_it_is_written` (the same); `test_cli.py::test_exit_statuses` (the row `reference_too_long_to_read`) |
+| A character that draws as nothing or as a blank is read as nothing and as a space, a number that is wrong in either reading is refused unless the cited entries hold the figures of both readings, and a listed word found in either is found; an emoji reads the same both ways | `test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank`; `test_verify_figures.py::test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space`; `test_verify_figures.py::test_honest_sentences_pass[an-emoji-with-a-variation-selector-and-a-joiner]`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written` (the rows of a character in place of the space) |
 | A hypothesis's *what would test it* is checked for three words and its numbers, not for what it says | `test_verify_evidence.py::test_V4_a_reason_is_labelled_and_a_supported_one_cites_a_computed_entry` (three words pass, two do not); what the words say is not read, and no test says so |
 | A number written with digit full stops (`⒐⒏⒎`) reads as the version 9.8.7 and is not read as a number | `test_figures.py::test_scan_reads_each_number_as_it_is_written[digits-with-full-stops-read-as-a-version-and-are-no-number]` |
 | Which quantities in words are refused and which are not (one and two, the parts of a test, `once`, a number word with a time unit such as a ninety-day test) | `test_figures.py::test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not`; `test_figures.py::test_every_number_word_is_listed_before_percent_and_from_three_up_alone` |
@@ -37990,11 +38538,11 @@ What each statement of the README rests on, so that none rests on a memory of th
 | Accepted shapes and what stops with a question; the control clause; the split grammar | `test_counts.py::test_counts_mapping_attack_table`; `test_counts.py::test_control_clause`; `test_counts.py::test_the_words_that_change_what_a_table_says`; `test_counts.py::test_allocation_shares`; `test_counts.py::test_a_paragraph_is_cut_into_sentences`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it` |
 | The printed numbers are Referee's own; the list of what a player-level review would have checked; no causal wording and no ship without a verdict | `test_referee_counts.py::test_the_reference_values_are_what_referees_functions_print`; `test_readout_counts.py::test_the_example_summary_becomes_a_readout_that_says_there_is_no_verdict`; `test_readout_counts.py::test_a_ship_or_causal_sentence_is_dropped_because_no_review_ran`; `test_gates.py::test_no_verdict_gates` |
 | A raw export may label its arms with plain numbers (the first column, or one headed like an arm, in words cut at capitals; the first row of a Word table whose arms are columns), a CSV header with a number is still no name, and a count that the model cites is no name | `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `arms-labelled-` or `arms-named-by-`, `a-number-in-the-header-of-a-csv-table-is-no-name`, `a-name-taken-from-a-count-column-the-model-does-not-cite`) |
-| A count under a heading that holds a word of the list is refused (also in capitals, with a final s, with a percent sign of any width or script, after the cut of a long heading) and the question asks for the column, or the row label, to be renamed | `test_counts.py::test_the_words_that_change_what_a_table_says`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it[a-heading-with-a-rate-word]` |
-| An unequal split is read only when each arm name stands once in the clause, and an arm named A only as a capital A right after its role word; a sentence is a second statement of the split only when it says how players were split; the rate cell of the table is rounded half up | `test_counts.py::test_allocation_shares`; `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `a-second-sentence-`, and `a-rate-cell-at-a-tie-is-rounded-half-up`) |
+| A count under a heading that holds a word of the list is refused (also in capitals, with a final s, inside a compound such as `RevenueSDs`, with a percent sign of any width or script, after the cut of a long heading) and the question asks for the column, or the row label, to be renamed | `test_counts.py::test_the_words_that_change_what_a_table_says`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it[a-heading-with-a-rate-word]` |
+| An unequal split is read only when each arm name stands once in the clause, and an arm whose last word is `A` (`A`, `Variant A`) only with a capital A; a sentence is a second statement of the split only when it says how players were split; the rate cell of the table is rounded half up | `test_counts.py::test_allocation_shares`; `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `a-second-sentence-`, and `a-rate-cell-at-a-tie-is-rounded-half-up`); `test_readout_counts.py::test_an_article_after_a_role_word_is_no_arm_so_the_split_is_asked_not_checked` |
 | A number of more than 16 digits is no count, no rate and no part of a split (a longer number is read whole or not at all) | `test_counts.py::test_counts_mapping_attack_table[a-count-with-more-digits-than-a-count-can-have]`; `test_counts.py::test_counts_mapping_attack_table[a-rate-cell-with-more-decimals-than-a-cell-can-hold]`; `test_counts.py::test_allocation_shares[a-number-of-more-digits-than-any-count-has]`; `test_counts.py::test_allocation_shares[a-split-at-the-end-of-a-longer-number]`; `test_counts.py::test_allocation_shares[a-split-at-the-start-of-a-longer-number]` |
 | The metric key, and what it does not do (the whole sentence the quote is cut from is judged; the other metrics the brief names are printed) | `test_counts.py::test_counts_mapping_attack_table` (its key rows) |
-| A row or column with no count where the units are is a possible third arm (an empty named column is none when the arms are rows, wherever the header stands); another table with whole counts is named as left out; two statements of the control or of the split that disagree are a question; a split the brief states and the model leaves out is sent back | `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `a-third-arm` or `a-note-under-the-table`, `a-column-with-no-count-when-the-arms-are-columns`, `a-column-with-a-header-and-no-cell-may-be-a-third-arm`, `an-empty-column-of-a-table-with-the-arms-as-rows-is-no-arm` and `an-empty-column-of-a-table-with-the-arms-as-rows-is-no-arm-below-a-blank-line`, `a-note-under-a-column-with-no-header-in-a-word-table-may-be-a-third-arm`, `two-other-tables-with-whole-counts-are-each-said-to-be-left-out`, `a-table-inside-a-cell-is-said-to-be-left-out`, `a-second-csv-file-with-a-count-is-said-to-be-left-out`, `two-statements-of-the-control-name-different-arms`, `a-second-paragraph-` (the Markdown, list, link and HTML forms of a second statement of the control) and the rows whose ids start `a-second-statement-of-the-control-names-an-arm-` (a name with an apostrophe, or written like a mark), `two-statements-of-the-split-differ`, `a-second-sentence-` (what counts as a second statement of the split), `a-split-that-the-brief-states-and-the-claim-leaves-out`); `test_readout_counts.py::test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms` |
+| A row or column with no count where the units are is a possible third arm (an empty named column is none when the arms are rows, wherever the header stands); another table with whole counts is named as left out; two statements of the control or of the split that disagree are a question; a split the brief states and the model leaves out is sent back | `test_counts.py::test_counts_mapping_attack_table` (the rows whose ids start `a-third-arm` or `a-note-under-the-table`, `a-column-with-no-count-when-the-arms-are-columns`, `a-column-with-a-header-and-no-cell-may-be-a-third-arm`, `an-empty-column-of-a-table-with-the-arms-as-rows-is-no-arm` and `an-empty-column-of-a-table-with-the-arms-as-rows-is-no-arm-below-a-blank-line`, `a-note-under-a-column-with-no-header-in-a-word-table-may-be-a-third-arm`, `two-other-tables-with-whole-counts-are-each-said-to-be-left-out`, `a-table-inside-a-cell-is-said-to-be-left-out`, `a-second-csv-file-with-a-count-is-said-to-be-left-out`, `two-statements-of-the-control-name-different-arms`, `a-second-paragraph-` (the Markdown, list, footnote, link, label and character-reference forms of a second statement of the control, and the sentences that are none) and the rows whose ids start `a-second-statement-of-the-control-names-an-arm-` (a name with an apostrophe, or written like a mark), `arms-named-` (names that a tag in square brackets tells apart, or a list mark in front of), `a-name-that-reads-as-nothing-` and `an-arm-name-`, `two-statements-of-the-split-differ`, `a-second-sentence-` (what counts as a second statement of the split), `a-split-that-the-brief-states-and-the-claim-leaves-out`); `test_readout_counts.py::test_the_split_a_document_states_reaches_the_sample_ratio_check_in_the_order_of_the_arms` |
 | With a metric key the sample ratio line says that the units may be a funnel step; a small-count interval says that it can cover well under 95% | `test_report.py::test_the_sample_ratio_check_is_said_whatever_happened_to_it[flagged-with-a-key]` and `[exact-test]`; `test_report.py::test_every_caveat_code_has_a_sentence_with_its_facts` |
 | Exit status 5 on a per-arm summary also says that the model could not settle the mapping | `test_counts.py::test_repair_loop_and_questions[a-wrong-answer-twice-becomes-a-question]`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it` |
 | What a failed sample ratio check withholds, and what stays | `test_readout_counts.py::test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed`; `test_counts.py::test_a_failed_check_withholds_the_senders_figures_and_nothing_a_document_says`; `test_report.py::test_no_effect_number_when_the_sample_ratio_check_flags`; `test_verify_evidence.py::test_V1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure` |
@@ -38507,11 +39055,11 @@ Two kinds of evidence back the code in the sections. The first is each writer's:
 
 ### What the plan builds
 
-84 files in `analyst-iv/`: 32 source modules (10,764 lines), 36 Python files of tests and helpers (21,732 lines: 28 test modules of 21,071 lines and 8 helpers of 661), 3 golden files (399 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (754 lines): 33,927 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 85 quoted file blocks and 2 patches.
+84 files in `analyst-iv/`: 32 source modules (10,827 lines), 36 Python files of tests and helpers (22,193 lines: 28 test modules of 21,532 lines and 8 helpers of 661), 3 golden files (399 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (773 lines): 34,470 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 85 quoted file blocks and 2 patches.
 
 ### The suite and the linter
 
-The sandbox suite collects **2,366 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
+The sandbox suite collects **2,457 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
 
 ### Quotes and freshness
 
@@ -38539,7 +39087,7 @@ What the test in the suite does (`tests/test_independence.py`, T00): one paramet
 
 ### Mutation evidence
 
-Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,346 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
+Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,414 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
 
 - **What the changes show.** The writers chose the changes after the code was written, some after a first run showed which rows nothing else needed, so a fault nobody thought of is not shown to be caught, and a cut or a kept row is judged against the changes that were tried, not against faults in general.
 - **Why by hand.** The repository's `tools/mutation` was not run on any module: its operators flip comparisons and drop statements, and most of what these modules check lives in the content of regular expressions, word lists, messages and tables of paths, which its operators do not generate.
@@ -38549,7 +39097,7 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | Task | Tests collected | Hand-made changes | Refused by a test | Not refused |
 | --- | --- | ---: | ---: | ---: |
 | T00 | 17 | 36 | 36 | 0 |
-| T01 | 409 | 692 | 686 | 6 |
+| T01 | 422 | 703 | 697 | 6 |
 | T02 | 7 | 75 | 75 | 0 |
 | T03 | 46 | 123 | 120 | 3 |
 | T04 | 52 | 148 | 144 | 4 |
@@ -38563,27 +39111,27 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | T12 | 34 | 104 | 104 | 0 |
 | T13 | 67 | 193 | 191 | 2 |
 | T14 | 46 | 96 | 96 | 0 |
-| T15 | 202 | 112 | 110 | 2 |
-| T16 | 364 | 574 | 566 | 8 |
+| T15 | 203 | 112 | 110 | 2 |
+| T16 | 366 | 575 | 567 | 8 |
 | T17 | 223 | 297 | 291 | 6 |
 | T18 | 110 | 381 | 378 | 3 |
 | T19 | 30 | 55 | 55 | 0 |
-| T20 | 375 | 404 | 399 | 5 |
-| T21 | 10 | 76 | 74 | 2 |
+| T20 | 447 | 460 | 453 | 7 |
+| T21 | 12 | 76 | 74 | 2 |
 | T22 | 21 | 74 | 71 | 3 |
-| T23 | 28 | 65 | 65 | 0 |
+| T23 | 29 | 65 | 65 | 0 |
 | T24 | 0 | see Step 5 | | |
 | T25 | 0 | none (manual) | | |
-| **Total** | **2,366** | **4,346** | **4,302** | **44** |
+| **Total** | **2,457** | **4,414** | **4,368** | **46** |
 
-The 44 changes that no test refuses, each with the reason given for it:
+The 46 changes that no test refuses, each with the reason given for it:
 
-- **T01.** The rule that a unit after the digits makes a figure wherever it stands is also tried right after a digit: nothing is read differently, since a run of digits is one figure whichever digit it starts at; only a long run of digits glued to a letter gets slower to scan.
 - **T01.** The same rule also reads a sign before the digits (`x-5%` as minus 5%): no row says whether a hyphen glued to a letter is a separator or a minus; it is read as a separator, as it was before the fixes.
 - **T01.** The 13 ways of cutting a range of the table of blank characters that holds only format characters (`U+00AD`, `U+061C`, `U+200B` to `U+200F`, `U+202A` to `U+202E`, `U+2060` to `U+206F`, `U+FEFF`, `U+1BCA0` to `U+1BCA3` and `U+1D173` to `U+1D17A`: dropped, or cut at either end) are counted as one change: none reads anything differently, because every format character is blank by its category as well; the table keeps them so that it holds the whole property of Unicode, which no version of the interpreter's database is trusted for.
 - **T01.** A dash after a word character that is also given its emphasis dropped (`x-**5%**`): the edge rule reads no sign after a word character whatever the marks, so nothing is read differently.
 - **T01.** The look-ahead of a sign word without the form of a rule id (`minus RES-001`): a rule id starts with a letter, so no figure can start where a sign word is followed by one.
 - **T01.** The word `in` before a unit with no white space after it (`5inpp`): no sentence writes a glued `inpp`, and the pattern asks for white space after `in` as it does after any word.
+- **T01.** The limit above which a long character reference is written as U+FFFD with no call of `html.unescape` moved from seven digits to eight: equivalent, because a number of eight digits is above U+10FFFF whichever way it is written and `html.unescape` writes it as U+FFFD itself; the limit only saves the call.
 - **T03.** `DATA_HANDLING` stops naming the digest: the test that read the system clause was cut as a test of prose, and only a model reads the clause.
 - **T03.** `DATA_HANDLING` stops naming the end marker: the same.
 - **T03.** `DATA_HANDLING` stops naming the opening marker: the same.
@@ -38614,9 +39162,11 @@ The 44 changes that no test refuses, each with the reason given for it:
 - **T18.** The short-plan sentence repeating the remark that RES-007 is no test for novelty: no test asserts what a sentence leaves out, and the remark is only said twice.
 - **T20.** The totals line taken from a list of one extra count, or of more: equivalent, because a second extra count asks the same question whichever is taken for the totals line.
 - **T20.** A third condition for a number as the name of an arm (its column is none of the columns of the cited cells) is added: equivalent, because the cell on an arm's own line in a cited column is the cited cell itself, which the rule already refuses; no row, no case of 3,000 generated tables and no input of the review reads differently.
-- **T20.** The cheap look for a control word before a sentence is read for its marks taken away: equivalent in what the check says, and only slower, because every sentence is read for its marks (a brief of 13 MB takes 10 seconds, with the look 4.5); no test pins the time, since a bound at that size depends on the machine.
-- **T20.** The marks of a sentence read once for each of the two arms, as before, in place of once for both: equivalent, because the same text is read twice; only the time of a long brief changes.
-- **T20.** The colon after the label Note or NB made optional: it reads the label without its colon too, which is one more spelling of the same label and hides no statement that is not one.
+- **T20.** The cheap look for a control word before a sentence is read for its marks taken away: equivalent in what the check says, and only slower, because every sentence is read for its marks (a brief of 13 MB takes 9.2 seconds, with the look 3.1); no test pins the time, since a bound at that size depends on the machine.
+- **T20.** The readings of a sentence made once for each of the two arms, as before, in place of once for both: equivalent, because the same text is read twice; only the time of a long brief changes.
+- **T20.** The blank that takes the place of an article made of nothing and not of a space: equivalent, because a lone `a` stands between characters that are no letters or digits, so the two texts differ by one space between two such characters, which no pattern of the split tells apart (the sentences of the allocation table, each with four other pairs of names and in three forms, read the same both ways).
+- **T20.** The character references written out a second time, after the text is normalised: equivalent for every sentence of a row, because every caller writes them out before the text is read; the two differ only for a reference that the normaliser makes (one written in full-width characters) or one written twice (`&amp;lt;`).
+- **T20.** The strike-through marks taken off as a space and not as nothing: survives, because the two differ only for a word that a strike-through cuts in two (`Vari~~ant B~~`), which no row writes.
 - **T21.** The default number of repairs is 0: the default is T05's pinned constant and T22 passes the value explicitly.
 - **T21.** The test for a stop asks for both arms missing (or becomes `and`): equivalent, because a `CountsCheck` has both arms or neither.
 - **T22.** Only a missing spec stops the run: equivalent, because a mapping that checked out has a spec exactly when it has a data map, and the extra condition only narrows a type.
@@ -38846,7 +39396,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 
 ### Gaps that no section closes
 
-1. **Dangling plan references in the committed code.** None is left: a count over `src`, `tests`, `examples`, `README.md` and `pyproject.toml` when the plan is built finds no module docstring that starts with a task number, no line that cites the interface contract and no line that cites a decision label of the plan.
+1. **Dangling plan references in the committed code.** When the plan was built, 0 module docstrings start "Task Tnn.", 0 lines cite `CONTRACT.md` or one of its sections, and 1 lines cite a question number of the plan, in 1 files of `src`, `tests`, `examples` and `README.md`. Referee's code has none of these, and the repository's rule is to delete a plan once its work has merged, so after the merge these comments would point at nothing. A sweep before the merge replaces them with plain wording; it touches every section that quotes a changed file.
 2. **What the whole-plan replay does not show.** The replay is described under *Verification evidence*. It does not show T25, CI's install form `uv pip install --system` on a GitHub runner, other versions of Referee and the SDK, other platforms, or real files.
 3. **A progress line says "to repair" about problems that are not repaired.** The line `{label} attempt {n}: {k} problem(s) to repair` counts every problem of the attempt (`_attempt_line` in `report.py`, pinned by T22's test and goldens), so on the last attempt, after which nothing is repaired, it still says "to repair". Left as it is. `readout.py` also imports that private function across modules.
 4. **The cleaning rule exists twice:** `clean_text` in `readers/text.py` and `_clean` in `readers/docx.py`. A test of the door (T14) pins them equal on nine kinds of character; they were also checked equal on all 1,112,064 non-surrogate code points, in three contexts, once, outside the suite. Making the Word reader import the shared one would make T07 depend on T06, a layer change.
@@ -38857,7 +39407,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 
 ### Limits that apply to every task
 
-- **Hand-made evidence.** What the 4,346 hand-made changes show and do not show, the 44 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
+- **Hand-made evidence.** What the 4,414 hand-made changes show and do not show, the 46 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
 - **Types.** `mypy` is not part of CI and the replay does not run it; see *Types* under *Mutation evidence*.
 - **Replays.** The whole plan was replayed by the lead (see *Verification evidence* for what that covered and the numbers); T25 is not replayed.
 - **Environment.** Only Python 3.12.3 on Linux, with the dependency versions of the day (lxml moved from 6.1.3 to 6.2.0 between two runs, which is why the plan quotes no version except the project's own), only Referee 0.1.0 and only SDK 1.17.0. The CI workflow has not run on GitHub's runners and branch-protection settings are not visible. `actionlint` was not run by T00's writer (its install was refused); the section cites a clean run recorded in the repository's conventions notes, made while the plan was prepared. Other operating systems, other shells and other terminal encodings were not tried.
@@ -38891,7 +39441,7 @@ Options:
 Options:
 
 - **A: stop with questions unless the inputs map onto the per-player contract.** Not built (the design stage's recommendation, which the owner did not choose): exit 5 with the exact list of what is missing; a per-arm summary would stop there.
-- **B: also a counts-level readout without a Referee verdict.** What the plan builds (the owner's answer), as two new tasks (a counts mapping and a counts readout, together 1,683 lines of source and 4,106 lines of tests) with edits of the tasks around them. Accepted: one small CSV or Word table with exactly two arms and one yes-or-no metric, whole-number counts of units and of successes, arms as rows or columns; the model proposes which cells, code checks every claim it can: that the four cells are whole counts under headings that do not say rate, share, mean or deviation, line up in one table and belong to two arms named in one column, that every other line of the table holds a count of its own or is asked about, and that the control, the split and what a success is are quoted from the documents (every sentence of which code reads, so that two statements that disagree are a question); it does not prove which count column is the denominator (assigned players, analysed players or sessions) or that the model's units for a success are true, and prints the quote and an assumption line for a person to judge; Referee's srm_test (only when a brief states the split), proportion_interval and two_proportion_difference give the numbers. No Referee verdict, no causal wording, no ship (hold, rerun, fix_tracking stay open), no effect number when the sample ratio check flags; a code-written list says what a player-level review would have checked and this input cannot. Limits the README states: means and standard deviations, rates without counts, more than two arms, several rows per arm, counts only in an image, an unnamed control or a control the table and the brief disagree on stop with a question (a table that holds several metrics with two arms each is read for the metric the brief names: Q13, answered B; the one real vendor file read, a VWO sample with three variations for each of six goals, still stops, because three arms stay a question); when the sample ratio check flags, a dropped sentence and every attempt's raw answer are shown by code and place only, and no sentence may cite a table cell other than the four counts or a figure read from an image (B3); numbers a document states in its text stay citable.
+- **B: also a counts-level readout without a Referee verdict.** What the plan builds (the owner's answer), as two new tasks (a counts mapping and a counts readout, together 1,720 lines of source and 4,480 lines of tests) with edits of the tasks around them. Accepted: one small CSV or Word table with exactly two arms and one yes-or-no metric, whole-number counts of units and of successes, arms as rows or columns; the model proposes which cells, code checks every claim it can: that the four cells are whole counts under headings that do not say rate, share, mean or deviation, line up in one table and belong to two arms named in one column, that every other line of the table holds a count of its own or is asked about, and that the control, the split and what a success is are quoted from the documents (every sentence of which code reads, so that two statements that disagree are a question); it does not prove which count column is the denominator (assigned players, analysed players or sessions) or that the model's units for a success are true, and prints the quote and an assumption line for a person to judge; Referee's srm_test (only when a brief states the split), proportion_interval and two_proportion_difference give the numbers. No Referee verdict, no causal wording, no ship (hold, rerun, fix_tracking stay open), no effect number when the sample ratio check flags; a code-written list says what a player-level review would have checked and this input cannot. Limits the README states: means and standard deviations, rates without counts, more than two arms, several rows per arm, counts only in an image, an unnamed control or a control the table and the brief disagree on stop with a question (a table that holds several metrics with two arms each is read for the metric the brief names: Q13, answered B; the one real vendor file read, a VWO sample with three variations for each of six goals, still stops, because three arms stay a question); when the sample ratio check flags, a dropped sentence and every attempt's raw answer are shown by code and place only, and no sentence may cite a table cell other than the four counts or a figure read from an image (B3); numbers a document states in its text stay citable.
 
 *Reason.* The owner chose B (the design stage had recommended A: a counts-level readout is not what Referee reviews). It adds a branch with its own rules but no second statistics engine: every number is a Referee function.
 
