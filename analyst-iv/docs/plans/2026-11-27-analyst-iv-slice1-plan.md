@@ -10,7 +10,7 @@ Analyst's IV, slice 1: an agent that reads the messy inputs of an A/B test (a pe
 
 ## For the owner
 
-**What is built.** Analyst's IV, slice 1: 83 files in `analyst-iv/` (32 source modules, 32,051 lines in all) and 1,941 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
+**What is built.** Analyst's IV, slice 1: 84 files in `analyst-iv/` (32 source modules, 32,639 lines in all) and 2,187 tests, written test-first in 25 tasks (T00 to T24). One command: `analyst-iv readout --inputs FILE... --out DIR [--replay FILE]... [--model] [--force]`. A model writes the sentences, code checks every one, and Referee's verdict limits what may be concluded and recommended. No model has been called yet.
 
 **Order.** T00 to T23 build the code, layer by layer; T24 the README; T25, the live run with an API key, is manual and yours.
 
@@ -67,7 +67,7 @@ Work task by task in the order of the index below: T00 to T24 are commits and T2
 - **Where commands run.** From `analyst-iv/` with the venv active, unless a step says the repository root: T00 Step 1 (there is no venv yet), the two patches of files outside `analyst-iv/`, and every Step 6, which goes to the repository root inside a subshell, `( cd ... && git add ... && git commit ... )`, so that the next command is still typed from `analyst-iv/`. File markers and `git add` paths are relative to the repository root.
 - **Markers.** A fenced block under `<!-- file: PATH -->` is the whole content of the file at PATH; under `<!-- patch: PATH -->` it is a diff for `git apply`, run from the repository root. A bash block headed `# expect: fail` must exit non-zero: it is the red run before the code. A text block that begins with `$ ` is that command with its real output, which ends with `(exit code N)` when N is not 0; a text block right after a bash block quotes part of its output. Paths and durations in quoted output are normalised.
 - **The six steps.** 1 write the tests; 2 run them and watch them fail; 3 write the code; 4 run the task's own tests and lint (quoted), then the whole suite and the linter, `python -m pytest -q && ruff check src tests` (typed, not quoted: its output changes with every task); 5 is evidence, a record of how the tests were checked and not an action; 6 commit. T00 has no red run, because the install needs the project files, and T24 has shell checks in place of tests.
-- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 32,156 lines (1.4 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (10,525 lines), T11 to T18 (12,326) and T19 to T24 (9,305).
+- **Branch and delivery.** Work on a branch `feat/analyst-iv-slice1` (the repository's habit is `feat/<project>-<topic>`, merged with a merge commit). The 25 commits hold 32,744 lines (1.5 MB) of quoted files, more than GitHub shows in one pull request (20,000 lines or 1 MB of diff, and no inline comment on a file beyond the limit). Review commit by commit, each of which is within the limit, or open three stacked pull requests cut at layer boundaries: T00 to T10 (10,820 lines), T11 to T18 (12,604) and T19 to T24 (9,320).
 - **Commit messages.** The blocks give the subject line only. Add the trailers that your tooling requires: the repository's commits written by an agent end with a `Co-Authored-By` line and a session line.
 - **The plan is scaffolding.** Delete it only after T25 has been run and recorded, in the same commit as T25's edits (`CLAUDE.md`: plans are scaffolding, git keeps it).
 
@@ -113,12 +113,12 @@ What the sections use before they explain it. The labels at the end are the only
 
 ## Index of the tasks
 
-Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 1,941. Risk is the planning stage's judgement of how costly a mistake in the task would be.
+Layer: a task depends only on tasks of lower layers, so the tasks of one layer do not depend on each other. Files are relative to `analyst-iv/`; `..` is the repository root. Tests are the collected cases of the task's own test modules (a parametrized row counts one); together they are 2,187. Risk is the planning stage's judgement of how costly a mistake in the task would be.
 
 | Task | Title | Layer | Depends on | Files created | Tests | Risk |
 | --- | --- | ---: | --- | --- | ---: | --- |
 | [T00](#task-t00--scaffold-ci-job-and-boundary-guards) | Scaffold, CI job and boundary guards | 0 | none | `pyproject.toml`, `.gitignore`, `README.md`, `src/analyst_iv/__init__.py`, `src/analyst_iv/errors.py`, `src/analyst_iv/vocab.py`, `src/analyst_iv/readers/__init__.py`, `tests/__init__.py`, `tests/conftest.py`, `tests/test_independence.py`, `../.github/workflows/ci.yml` (patch) | 17 | low |
-| [T01](#task-t01--number-matcher-literal-preserving-scan-cell-grammar-hedges-pure-leaf) | Number matcher: literal-preserving scan, cell grammar, hedges (pure leaf) | 1 | T00 | `tests/test_figures.py`, `src/analyst_iv/figures.py` | 322 | high |
+| [T01](#task-t01--number-matcher-literal-preserving-scan-cell-grammar-hedges-pure-leaf) | Number matcher: literal-preserving scan, cell grammar, hedges (pure leaf) | 1 | T00 | `tests/blanks.py`, `tests/test_figures.py`, `src/analyst_iv/figures.py` | 409 | high |
 | [T02](#task-t02--ledger-evidence-entries-stable-ids-trust-levels) | Ledger: evidence entries, stable ids, trust levels | 1 | T00 | `tests/test_ledger.py`, `src/analyst_iv/ledger.py` | 7 | low |
 | [T03](#task-t03--model-layer-one-proposer-interface-real-sdk-call-and-offline-replay-fenced-prompts) | Model layer: one proposer interface, real SDK call and offline replay, fenced prompts | 1 | T00 | `tests/schemas.py`, `tests/test_fence.py`, `tests/test_proposers.py`, `src/analyst_iv/fence.py`, `src/analyst_iv/proposers.py` | 46 | medium |
 | [T04](#task-t04--referee-bridge-on-real-fixtures-the-clean-synthetic-export-and-the-counts-level-calls) | Referee bridge on real fixtures: the clean synthetic export and the counts-level calls | 1 | T00 | `tests/clean_export.py`, `tests/referee_runs.py`, `tests/test_referee_bridge.py`, `tests/test_referee_counts.py`, `src/analyst_iv/referee_bridge.py` | 47 | high |
@@ -132,8 +132,8 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 | [T12](#task-t12--image-reader-bytes-checked-without-a-decoder-figures-read-as-strings-replay-tied-to-the-image) | Image reader: bytes checked without a decoder, figures read as strings, replay tied to the image | 3 | T01, T02, T03, T05 | `tests/png_builder.py`, `tests/test_reader_image.py`, `src/analyst_iv/readers/image.py` | 34 | high |
 | [T13](#task-t13--draft-schema-strict-parsing-draft-prompt-and-the-evidence-rules-v1-v3-v4) | Draft schema, strict parsing, draft prompt, and the evidence rules V1, V3, V4 | 3 | T02, T03, T04, T05, T08, T09 | `tests/test_draft.py`, `tests/test_verify_evidence.py`, `src/analyst_iv/draft.py`, `src/analyst_iv/verify_evidence.py` | 67 | high |
 | [T14](#task-t14--inputs-door-validate-every-input-read-it-number-the-facts-read-images-last) | Inputs door: validate every input, read it, number the facts, read images last | 4 | T02, T03, T05, T06, T07, T12 | `tests/test_inputs.py`, `src/analyst_iv/inputs.py` | 46 | medium |
-| [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 53 | high |
-| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 241 | high |
+| [T15](#task-t15--verifier-figures-v2-numbers-match-a-cited-entry-at-the-stated-rounding-and-v6-hedged-wording) | Verifier figures: V2 (numbers match a cited entry at the stated rounding) and V6 (hedged wording) | 4 | T01, T02, T04, T05, T08, T13 | `tests/test_verify_figures.py`, `src/analyst_iv/verify_figures.py` | 202 | high |
+| [T16](#task-t16--verifier-claims-v5-causal-wording-v7-a-ship-recommendation-and-v9-the-verdict-gated-by-referees-verdict) | Verifier claims: V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), gated by Referee's verdict | 4 | T01, T02, T04, T05, T09, T13 | `tests/test_verify_claims.py`, `src/analyst_iv/verify_claims.py` | 251 | high |
 | [T17](#task-t17--mapping-claims-with-quotes-the-whitelist-of-inferable-fields-questions-instead-of-guesses-the-documents-to-verdict-chain) | Mapping: claims with quotes, the whitelist of inferable fields, questions instead of guesses, the documents-to-verdict chain | 4 | T01, T02, T03, T04, T05, T06, T07, T10, T11 | `tests/test_mapping.py`, `src/analyst_iv/mapping.py`, `examples/briefs/offer-page.md`, `examples/briefs/clean-offer.md`, `examples/replays/offer-page.map.json`, `examples/replays/clean-offer.map.json` | 176 | high |
 | [T18](#task-t18--report-markdown-and-json-every-referee-finding-rendered-by-code-v8-prose-escaping-the-counts-report-the-allow-list-note) | Report: Markdown and JSON, every Referee finding rendered by code (V8), prose escaping, the counts report, the allow-list note | 4 | T02, T04, T05, T09, T11, T13 | `tests/test_report.py`, `src/analyst_iv/report.py` | 110 | medium |
 | [T19](#task-t19--verify-composed-the-draft-step-repair-then-drop-and-list-the-tamper-table-on-two-real-runs) | Verify composed, the draft step (repair, then drop and list), the tamper table on two real runs | 5 | T02, T03, T04, T05, T06, T08, T09, T13, T15, T16, T17, T18 | `tests/test_verify.py`, `src/analyst_iv/verify.py`, `examples/replays/offer-page.draft.json`, `examples/replays/clean-offer.draft.json` | 30 | high |
@@ -148,9 +148,9 @@ Layer: a task depends only on tasks of lower layers, so the tasks of one layer d
 
 **Read first.** The box *For the owner* above, then the last sections: [*Decisions for the owner*](#decisions-for-the-owner) (18 questions, 0 open: 11 answered by the owner and 7 taken as designed without objection, and the 12 decisions of the review that the owner has not yet confirmed), [*Refinements of the design spec*](#refinements-of-the-design-spec) (19 places where the plan words something differently from the spec, 3 against the owner's first-round defaults and 1 for a rule added on the owner's answer) and [*What is not verified*](#what-is-not-verified). Each task section opens with why the task exists, the files it creates and what it depends on, and a table of its tests (what each guards and what would be missed without it); the code follows, then the real output of its runs, then a record of how the tests were checked.
 
-**Where to read it.** GitHub may show this file as plain text or not at all: it holds 331 fenced blocks, because every file is quoted whole. Read it raw or locally; the owner's part is the end of the file (`sed -n '/^## Decisions for the owner/,$p'` prints it).
+**Where to read it.** GitHub may show this file as plain text or not at all: it holds 332 fenced blocks, because every file is quoted whole. Read it raw or locally; the owner's part is the end of the file (`sed -n '/^## Decisions for the owner/,$p'` prints it).
 
-**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 32 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
+**What backs the code.** Every quoted file and every quoted run comes from a scratch sandbox that holds the finished tree. Files are pasted into the sections by a tool, not typed, and a check compares every quoted file with the file on disk; command output is the real output, with paths and durations normalised. Each task from T01 to T23 shows its failing run before the implementation (T00 cannot: the install needs the project files) and, in Step 5, a record of the hand-made changes by which its tests were checked (the 36 that no test refuses are listed under *Mutation evidence*). The whole plan was replayed by a tool in a fresh copy of the repository: the result is under *Verification evidence*. Nothing has been run against a live model: every model answer in the suite is a hand-written replay or a test stand-in, and the live run, T25, is a manual task for a person with an API key.
 
 **What a report looks like.** The three golden files quoted in [T22](#task-t22--readout-pipeline-as-a-function-offline-end-to-end-seven-cases-three-goldens-one-hostile-input) (`tests/golden/clean-offer/readout.md`, `tests/golden/offer-page/readout.md` and `tests/golden/needs-answers/readout.md`) are the `readout.md` that three offline runs write (Referee's real reviews, hand-written model answers); the README quoted in T24 gives the commands that write such a report.
 
@@ -289,10 +289,10 @@ TRUSTS: tuple[Trust, ...] = ("read-from-image", "parsed", "computed")
 
 # How a number is to be read when it is quoted in a sentence; no unit means a plain number.
 # percent: written in percent (4.2 for 4.20%). fraction: a proportion, 0.354 quoted as 35.4%.
-# pp: the difference of two rates, 0.02267 quoted as 2.27 pp. money: an amount. percentile: a
-# number a sentence calls a percentile (the 95 percentile); no entry has that unit, so it equals no
-# number of an entry, only the same words in a text.
-Unit = Literal["percent", "fraction", "pp", "money", "percentile"]
+# pp: the difference of two rates, 0.02267 quoted as 2.27 pp. money: an amount. percentile and
+# basis_points: a number a sentence calls a percentile (the 95 percentile) or basis points (25 bps);
+# no entry has these units, so they equal no number of an entry, only the same words in a text.
+Unit = Literal["percent", "fraction", "pp", "money", "percentile", "basis_points"]
 # The units an entry may have.
 UNITS: tuple[Unit, ...] = ("percent", "fraction", "pp", "money")
 ```
@@ -665,28 +665,63 @@ Some weaken the credential and network guard of `tests/conftest.py` (the key rem
 **Why.** V2 compares every number of a sentence with the entry it cites at the rounding the sentence states and V6 refuses approximate wording on a number the ledger holds exactly, so the verifier, the readers (the value and unit of a cell: Pipeline step 1) and the mappings must read a number the same way, which Specwright's tokenizer cannot (it drops the sign, reads 6.729606e-10 as 6.73 and 10, and has no unit). This task adds that reader as a pure leaf of the import graph, so that a changed number is caught (Testing bullet 1).
 
 **Files.**
-- Create: `analyst-iv/src/analyst_iv/figures.py`, `analyst-iv/tests/test_figures.py`
+- Create: `analyst-iv/src/analyst_iv/figures.py`, `analyst-iv/tests/blanks.py`, `analyst-iv/tests/test_figures.py`
 - Modify: none
 
 **Depends on.** T00.
 
 ### Step 1 — write the failing tests
 
-The tests are tables. Each row is one way to read a number wrongly, or to miss a wording that makes it approximate, and the tables are the specification that later tasks read: the verifier (T15), the readers (T06, T07, T12) and the mappings (T17, T20). Characters that look alike or cannot be seen are written by their Unicode names (`\N{MINUS SIGN}`, `\N{ZERO WIDTH SPACE}`, the full-width and Arabic-Indic digits), so that the plan shows what is tested.
+The tests are tables. Each row is one way to read a number wrongly, or to miss a wording that makes it approximate, and the tables are the specification that later tasks read: the verifier (T15), the readers (T06, T07, T12) and the mappings (T17, T20). Characters that look alike or cannot be seen are written by their Unicode names (`\N{MINUS SIGN}`, `\N{ZERO WIDTH SPACE}`, the full-width and Arabic-Indic digits), so that the plan shows what is tested. Some of the characters that draw as nothing have no name, so `tests/blanks.py` lists them by number (one character of each range of the default-ignorable code points of Unicode and the Braille blank) for this test and two later ones, T15 and T18.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_scan_reads_each_number_as_it_is_written` (38 rows) | Sign (`+`, `-`, U+2212), percent sign and words, `pp` and percentage points, money, thousands, decimals as written (4.20 has two), `6.72961e-10` as one figure, `a/b`, a vulgar fraction, `1/0`; ids, rule ids, ISO dates, versions (`⒐⒏⒎`, digits with full stops, read as the version 9.8.7, too), `7-day`, `95% interval` are not returned, `21 days` and `5%` are; a zero-width, full-width or Arabic-Indic digit, a number after an ellipsis and every digit after a malformed group are seen. What a renderer shows is what is read: a character reference (`&#x39;`, `&minus;`, `&percnt;`) is the character it stands for, and a vulgar fraction after a digit is a number of its own (`1½%` is the figures 1 and ½%, not 11/2). A unit makes a number a figure after a letter or an underscore (`x99%`, `_12%_`, `p7 percent`, `x$5`) while a name with digits and no unit (`x10`, `N99`) is not read. A size scales the value and keeps the digits it was written with (`400k`, `24.3K`, `2M`, `1.5B`, `3bn`, `7mn`, `5 thousand` to `1 trillion`, `6 hundred`, `$2.5M`), and a lower case `m`, a spaced `k` and `90km` are no size. A dash of any kind right before the digits is a minus and a dash between two numbers is a range; brackets around a percent, a count, points with more words or points with a sign (`(+0.4 pp)`, `(-1.2 pp)`) are no minus. A character that is drawn as nothing or as a blank is no letter: the four Hangul fillers, which are letters that a reader cannot see, are removed and the Braille blank is a space, so that a number after one is read, and so is a digit that has a digit value and no decimal value (the dingbat and the double circled digits). An underscore run that does not stand between two letters or digits is emphasis: `_987_` and `__987__` are 987, while `x_987`, `E12`, `v2`, `purchases_7d`, `a_1`, `x__987` and `__init__2` keep their digits. Every word for points (`pp`, `ppt`, `ppts`, `pt`, `pts`, `p.p.`, `point`, `percentage point`, `percent points`, joined by white space or a hyphen, a non-breaking one too) is the unit pp and every word for percent (`pct`, `per-cent`, `percentage`, `in percent`, the Arabic and the small percent sign) the unit percent; the words that are plain English as well (`point`, `percentage`) count right after digits and not after a letter (`the E12 points`, `the x3 percentage`), a figure followed by `percentile` has a unit of its own, and `a 5-point scale` reads its 5 as points. More sizes scale the value (`mil`, `MM`, `mio`, `lakh`, `lac`, `crore`, `Mrd`, `tn`, and a lower case `mm` is a length), digits in groups of three joined by single underscores are one number (`400_000`) and any other grouping is not. Six characters that look like a minus and the words `minus` and `negative` right before the digits are a minus, and `minus-5 pp` and `treatment minus control was 0.4 pp` are not. | Specwright's tokenizer drops the sign and reads 6.729606e-10 as 6.73 and 10 (both run during planning); a number that hides from V2, or is read as another, passes as right. A number that a model or a document writes as a character reference, glued to a letter, with a size suffix, after a vulgar fraction or with an en dash shows a reader one number and the verifier another: 99.5% passes unseen, 400k is read as 400, `1½%` as 5.5% and a loss as a gain. The same for a number behind a Hangul filler, between underscores or in dingbat digits, `0.11 points` for 11 pp and `400 mil` for 400 (a plain number a hundred or a million times too small), and a loss written with a heavy minus or as `minus 11 pp`. |
-| `test_a_dotted_chain_that_is_not_a_version_is_kept_whole_and_matches_nothing` | `1.234.567` comes back as one figure that agrees with nothing, itself included. | The version exemption hides a European-format number, so a changed digit passes V2 unseen. |
-| `test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states` (56 rows) | Half up at the sentence's decimals (a tie goes away from zero, and a float whose digits sit below the tie, 1.005, is still a tie); no more decimals than the source has; a sign flip; a fraction as a percent but never as points or as a bare number; points never as a percent; a count never as a percent; money without a percent sign; a percent cell only as a percent; scientific notation by significand; `a/b` as the exact quotient; `1e999` and absurd exponents refused, not raised. A size moves the value and the places it may be rounded to (`24.3k` and `16.1k` for 24,310 and 16,100, `0.4 million` for 400,000; `400k` and `400 thousand` are not 400, and 16.1 times 1000 in floats is not 16,100, so the digits are moved, not multiplied). Points written in a paragraph are quoted as written (`0.4 pp`) or as the fraction they are (`0.004`), never as a hundred times that (`40 pp`), and a tie goes up (`0.3 pp` is not 0.35 pp). An en dash before the digits is a minus, and points in brackets with no sign agree with nothing. A raw fraction followed by a word for points or percent is no number of points or percent (`0.11 points`, `0.11 in percent`, `0.3225 pct`, a Braille blank before the sign), while the same words after the number that the entry has are (`an 11-point gain`, `32.25 pct`); a percentile equals no entry's number and equals a text that writes it; `418 lakh`, `400 mil` and `400_000` are compared at their value; and a number of points in a paragraph is quoted as the number it is (`a 5-point`). | Rounding laundering, a loss reported as a gain, unit confusion, and a crash of the verifier on hostile model text. `400k` accepted as 400 and a faithful `24.3k` refused; a figure of a paragraph in points that cannot be quoted back (`0.4 pp` refused as `0.4 pp`) while a hundred times it passes; a loss written with an en dash or in brackets accepted as a gain. The error that the unit rule exists to stop, a figure a hundred times too small, passing because the word after the digits is one the matcher does not know, and a faithful `11-point` or `32.25 pct` refused. |
+| `test_scan_reads_each_number_as_it_is_written` (44 rows) | Sign (`+`, `-`, U+2212), percent sign and words, `pp` and percentage points, money, thousands, decimals as written (4.20 has two), `6.72961e-10` as one figure, `a/b`, a vulgar fraction, `1/0`; ids, rule ids, ISO dates, versions (`⒐⒏⒎`, digits with full stops, read as the version 9.8.7, too), `7-day`, `95% interval` are not returned, `21 days` and `5%` are; a zero-width, full-width or Arabic-Indic digit, a number after an ellipsis and every digit after a malformed group are seen. What a renderer shows is what is read: a character reference (`&#x39;`, `&minus;`, `&percnt;`) is the character it stands for, and a vulgar fraction after a digit is a number of its own (`1½%` is the figures 1 and ½%, not 11/2). A unit makes a number a figure after a letter or an underscore (`x99%`, `_12%_`, `p7 percent`, `x$5`) while a name with digits and no unit (`x10`, `N99`) is not read. A size scales the value and keeps the digits it was written with (`400k`, `24.3K`, `2M`, `1.5B`, `3bn`, `7mn`, `5 thousand` to `1 trillion`, `6 hundred`, `$2.5M`), and a lower case `m`, a spaced `k` and `90km` are no size. A dash of any kind right before the digits is a minus and a dash between two numbers is a range; brackets around a percent, a count, points with more words or points with a sign (`(+0.4 pp)`, `(-1.2 pp)`) are no minus. A character that draws as nothing or as a blank (`is_blank`: the default-ignorable code points of Unicode, every other format character and the Braille blank) is no letter and no gap inside a number: it is read as nothing, the Braille blank as a space, so that a number after one is read and a figure that one cuts apart (`4`, a blank and `.2%`) is whole; `readings` says that a text that holds one has a second reading, as a space, and `scan` and `spelled_quantities` take it as `blank`, which T15 uses. So is a digit that has a digit value and no decimal value (the dingbat and the double circled digits). An underscore run that does not stand between two letters or digits is emphasis: `_987_` and `__987__` are 987, while `x_987`, `E12`, `v2`, `purchases_7d`, `a_1`, `x__987` and `__init__2` keep their digits. Every word for points (`pp`, `ppt`, `ppts`, `pps`, `pt`, `pts`, `p.p.`, `point`, `percentage point`, `percent points`, joined by white space or a hyphen, a non-breaking one too) is the unit pp and every word for percent (`pct`, `per-cent`, `percents`, `percentage`, `percentages`, the Arabic and the small percent sign) the unit percent, and the word `in` may stand before either (`11 in pp`, `32.25 in percent`, `32.25 in %`, while `5 in 7 players` is two plain numbers); the words that are plain English as well (`point`, `percentage`) count right after digits and not after a letter (`the E12 points`, `the x3 percentage`), a figure followed by `percentile` or by a word for basis points (`bp`, `bps`, `basis points`) has a unit of its own, and `a 5-point scale` reads its 5 as points. More sizes scale the value (`mil`, `MM`, `mio`, `lakh`, `lac`, `crore`, `Mrd`, `tn`, and a lower case `mm` is a length), and `bn`, `mn`, `MM` and the upper case `K`, `M` and `B` scale the value also after one space of any kind (`400 K`, `400 mn`), which `5 k`, `7 m`, `7 b` and `5 MB` do not; digits in groups of three joined by single underscores are one number (`400_000`) and any other grouping is one figure that cannot be compared (`400_0000`, `400__000`, `400_00`, `400_7`; its own test below). Six characters that look like a minus and the words `minus` and `negative` (`Negative` too) right before the digits are a minus, and `minus-5 pp`, `minus5 pp` and `treatment minus control was 0.4 pp` are not; emphasis between a sign and its digits is dropped, so that it cannot hide the sign (`-**11 pp**`, `minus **11 pp**`, ``negative `11 pp` ``, U+2212 and `_11 pp_`, `**minus** 11 pp`, `-~~$0.5~~`), and stays where it is anywhere else (`a **7 pp** gain`); and a sign word is a sign only before a figure, so that before a name that `scan` leaves out (`no negative 7-day effect`, `a negative 95% interval`, `minus 0.1.0 releases`, `minus 2026-05-20`, `minus RES-001`) it is a plain word. | Specwright's tokenizer drops the sign and reads 6.729606e-10 as 6.73 and 10 (both run during planning); a number that hides from V2, or is read as another, passes as right. A number that a model or a document writes as a character reference, glued to a letter, with a size suffix, after a vulgar fraction or with an en dash shows a reader one number and the verifier another: 99.5% passes unseen, 400k is read as 400, `1½%` as 5.5% and a loss as a gain. The same for a number behind a Hangul filler, between underscores or in dingbat digits, `0.11 points` for 11 pp and `400 mil` for 400 (a plain number a hundred or a million times too small), and a loss written with a heavy minus or as `minus 11 pp`. A character that draws as nothing before a number, or between its digits, its unit or its sign, hides the figure (`0.3225` and a variation selector before `%` is the plain 0.3225, which passes for 32.25%, a hundred times too small, and a minus cut off its digits passes a loss for a gain); a spaced `400 K`, `400 mn` or `400 bn` is read as 400 and `400_0000` as 400 with a hidden tail; a sign hidden by emphasis; and an honest `no negative 7-day effect` is refused for a figure it does not state. |
+| `test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank` (36 rows) | Both ends of each of the 17 ranges of the default-ignorable code points, the Braille blank and a format character that is in no range (`ARABIC NUMBER SIGN`) are blank; a letter, a digit, a space, a no-break space, an accent and a hyphen are not. | A range that ends one code point early leaves a character that cuts a figure apart unseen; a predicate that took every mark for blank would hide every accent. |
+| `test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character` (6 rows) | A text with no blank character has one reading, as nothing; one with a zero-width space, a Hangul filler (which NFKC turns into the choseong filler), a Braille blank or a reference to a blank character (`&#x200b;`, decoded once: `&amp;#x200b;` is not one) has two, as nothing and as a space; an accent draws and is no blank. | A text read twice for nothing, or a blank written as a reference or folded by NFKC that gets one reading and hides a number behind it. |
+| `test_digits_that_are_no_number_are_kept_whole_and_match_nothing` (8 rows) | `1.234.567` and digits joined by underscores that are no groups of three (`400_0000`, `400__000`, `400_00`, `400_7`, `1_234_567_8`, `1_23`, `4000_000`) each come back as one figure whose value is not a number and which agrees with nothing, itself included. | The version exemption hides a European-format number, and the head of `400_0000` was read as 400 with its tail left a name, so a changed digit passes V2 unseen. |
+| `test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states` (77 rows) | Half up at the sentence's decimals (a tie goes away from zero, and a float whose digits sit below the tie, 1.005, is still a tie); no more decimals than the source has; a sign flip; a fraction as a percent but never as points or as a bare number; points never as a percent; a count never as a percent; money without a percent sign; a percent cell only as a percent; scientific notation by significand; `a/b` as the exact quotient; `1e999` and absurd exponents refused, not raised. A size moves the value and the places it may be rounded to (`24.3k` and `16.1k` for 24,310 and 16,100, `0.4 million` for 400,000; `400k` and `400 thousand` are not 400, and 16.1 times 1000 in floats is not 16,100, so the digits are moved, not multiplied). Points written in a paragraph are quoted as written (`0.4 pp`) or as the fraction they are (`0.004`), never as a hundred times that (`40 pp`), and a tie goes up (`0.3 pp` is not 0.35 pp). An en dash before the digits is a minus, and points in brackets with no sign agree with nothing. A raw fraction followed by a word for points or percent is no number of points or percent (`0.11 points`, `0.11 in percent`, `0.11 in percentage points`, `0.11 in pp`, `0.11 pps`, `0.3225 percentages`, `0.3225 pct`, `0.11 bps`, a Braille blank before the sign), while the same words after the number that the entry has are (`an 11-point gain`, `11 in percentage points`, `32.25 pct`); a percentile and basis points equal no entry's number and equal a text that writes them; `418 lakh`, `400 mil` and `400_000` are compared at their value, a spaced `400 K`, `400 mn`, `400 bn` or `400 MM` as the million or thousand it says, and `400_0000` at none; and a number of points in a paragraph is quoted as the number it is (`a 5-point`). | Rounding laundering, a loss reported as a gain, unit confusion, and a crash of the verifier on hostile model text. `400k` accepted as 400 and a faithful `24.3k` refused; a figure of a paragraph in points that cannot be quoted back (`0.4 pp` refused as `0.4 pp`) while a hundred times it passes; a loss written with an en dash or in brackets accepted as a gain. The error that the unit rule exists to stop, a figure a hundred times too small, passing because the word after the digits is one the matcher does not know, and a faithful `11-point` or `32.25 pct` refused. |
 | `test_a_date_is_held_by_its_day_and_an_instant_by_its_moment` (20 rows) | A date is held by the same calendar day, an instant of that day included; an instant by the same moment, whatever offset and form it is written in (`+02:00`, `-0400`, a space before the time, no seconds, a sub-second part of any length, full-width digits, no zone is UTC); a day holds no moment; a date or time that does not exist (`2026-13-45`, hour 24, a zone of 99 hours) is only the text it is written as, and year 1 with two zones raises nothing. | The first version left every date out of V2, so that a wrong export time or test date passed (`2026-06-30T00:00:00Z` for 2026-05-20, which the gates on open outcome windows and on a short test rest on); a time zone that is ignored, and a crash of the verifier on a hostile date. |
 | `test_an_entry_is_quoted_as_its_value_or_as_the_figures_of_its_text` (2 rows) | A computed 0.354 takes the unit of its entry and the decimals of its text; a paragraph is quoted as the figures of its text, each with its hedge. | V2 cannot quote 0.354 as 35.4% (the unit is not in the text); V6 cannot read the hedge of a figure of a paragraph. |
 | `test_a_cell_is_read_as_one_number_or_kept_as_text` (17 rows) | `4.20%`, `24,310`, `$1,234.50`, U+2212, `.5`, a space before `%` are read; `about 5%`, `<0.001`, `5% (about)` are read past their hedge, which stays in the text for V6; `NaN`, `1_000`, `1e3`, a date, full-width digits, `1.` and a cell of 401 digits stay text, and so does a sentence that holds figures. | `float()` reads NaN, 1_000, 1e3 and full-width digits as numbers; an infinity in the ledger stops the JSON writer; a hedged cell is taken for text, so that its figure cannot be cited. |
 | `test_a_cell_in_a_number_format_this_tool_does_not_read_is_refused` (12 rows) | `1,5`, `4,20%`, `-1,5`, `$1,5`, `1 021`, `1.234,56`, `24'310` (both apostrophes), `(5)`, `5-`, `12,34,567`, `1.2.3` raise `NumberFormatError`, and the message holds the cell. | A European-format cell is read as another number, or as text that a sentence then quotes. |
-| `test_each_word_that_hedges_a_number_is_seen` (87 rows) | One row per word that is kept (`about` to `give or take`, `or so`, `(about)`, `~`, `≈`, `±`, `+/-`, `between`, a dash range) and per comparator (`<`, `>`, `<=`, `>=`, `≤`, `≥`, with and without spaces; `above`, `below`, `beyond`, `exceed` with its three forms, `greater`, `higher`, `lower`, `fewer`, `smaller` and `larger than`, `in excess of`, `upward` and `upwards of` before the figure; `or more`, `or less`, `or higher`, `or lower`, `or fewer`, `or better`, `or worse`, `or above`, `or below`, `or over`, `or under`, `and above` and `and below` after it); an article and any case; no hedge in an interval written with `to`, in `recover`, in `or something`, or where no number follows. Emphasis, quotes (straight and curly), brackets, commas, colons and dashes between a hedge and its figure are skipped (`about **5%**`, `nearly “5%”`, `about - 5%`, `at least **209** players`, `p < **0.001**`), after the figure as well (`5% **or so**`), and `the` may stand between a word that says about and its figure (`roughly the 5% mark`) but not between a comparator and its figure (`more than the 418 required`, `below the 0.05 threshold`); a full stop (`about. 5%`), another word (`about every 5%`) and a hedge mark (`about < 5%` is the hedge `<`) are not skipped. The hedges of a text are those that `scan` attaches to its figures (the test collects them with a three-line helper; the module has no function of its own for them). | Specwright guarded 9 of 33 words, so a deleted word went unnoticed and V6 failed open; too wide a net empties the report silently. A comparator that rounds to the entry's digits passes as exact: `above 5 pp` is false for 4.91 and was accepted. A brief in Markdown or Word that writes `about **5%**` loses the hedge in the matcher, so that `5%` passes for it (rounding laundering, V6's own example), and a true `more than the 418 required` is refused. |
-| `test_a_hedge_belongs_to_the_figure_it_stands_next_to` (9 rows) | `from 4.2% to about 4.6%` hedges one end; `between … and` and the four dashes (hyphen, en dash, em dash, figure dash) hedge both ends, with or without spaces; each mark that a hedge may be set off by hedges its own figure and no other (`[about] 1% and {about} 2% and ...` with curly quotes, a closing bracket, a colon, a semicolon and an em dash). | V6 refuses a figure for its neighbour's hedge, or passes the second end of a range, or loses the hedge that a brief sets off with a mark. |
+| `test_each_word_that_hedges_a_number_is_seen` (88 rows) | One row per word that is kept (`about` to `give or take`, `or so`, `(about)`, `~`, `≈`, `±`, `+/-`, `between`, a dash range) and per comparator (`<`, `>`, `<=`, `>=`, `≤`, `≥`, with and without spaces; `above`, `below`, `beyond`, `exceed` with its three forms, `greater`, `higher`, `lower`, `fewer`, `smaller` and `larger than`, `in excess of`, `upward` and `upwards of` before the figure; `or more`, `or less`, `or higher`, `or lower`, `or fewer`, `or better`, `or worse`, `or above`, `or below`, `or over`, `or under`, `and above` and `and below` after it); an article and any case; no hedge in an interval written with `to`, in `recover`, in `or something`, or where no number follows. Emphasis, quotes (straight and curly), brackets, commas, colons and dashes between a hedge and its figure are skipped (`about **5%**`, `nearly “5%”`, `about - 5%`, `at least **209** players`, `p < **0.001**`, `about 0.11 in percent`), after the figure as well (`5% **or so**`), and `the` may stand between a word that says about and its figure (`roughly the 5% mark`) but not between a comparator and its figure (`more than the 418 required`, `below the 0.05 threshold`); a full stop (`about. 5%`), another word (`about every 5%`) and a hedge mark (`about < 5%` is the hedge `<`) are not skipped. The hedges of a text are those that `scan` attaches to its figures (the test collects them with a three-line helper; the module has no function of its own for them). | Specwright guarded 9 of 33 words, so a deleted word went unnoticed and V6 failed open; too wide a net empties the report silently. A comparator that rounds to the entry's digits passes as exact: `above 5 pp` is false for 4.91 and was accepted. A brief in Markdown or Word that writes `about **5%**` loses the hedge in the matcher, so that `5%` passes for it (rounding laundering, V6's own example), and a true `more than the 418 required` is refused. |
+| `test_a_hedge_belongs_to_the_figure_it_stands_next_to` (18 rows) | `from 4.2% to about 4.6%` hedges one end; `between … and` and the four dashes (hyphen, en dash, em dash, figure dash) hedge both ends, with or without spaces; each mark that a hedge may be set off by hedges its own figure and no other (`[about] 1% and {about} 2% and ...` with curly quotes, a closing bracket, a colon, a semicolon and an em dash); the two ends of a range keep their hedge when marks set them off (`between **4%** and **5%**`, `between (4%) and “5%”`, `between 4%, and 5%`, `**4%**–**5%**`, `(4%)-(5%)`), and a dash right after a percent sign is a range, not a minus (`4%-5%`, `4%–5%`), while `4% and 5%` has no hedge. | V6 refuses a figure for its neighbour's hedge, or passes the second end of a range, or loses the hedge that a brief sets off with a mark: a range with its ends in bold or in brackets passed for `5%`, the laundering that `about **5%**` no longer allows. |
 | `test_every_number_word_is_listed_before_percent_and_from_three_up_alone` (33 rows) | `zero` to `trillion` before `percent`, one row per word, and the same word alone as a count from three up (`three players`, `trillion players`), while `zero`, `one` and `two` alone are plain prose. | A figure in words evades every digit check. |
-| `test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not` (47 rows) | A percent or a multiple in number words (`per cent`, `times`, `x`, `percentage points`, `twelve%`, compounds, `-fold`, `halved` and `halving`, `double`, `doubled`, `doubling`, `twice`, `triple`, `thrice`, `quadrupled`, `trebled` and the other forms of each), `half` and a fraction after a, an or a number word (`one-half`, `a third`, `an eighth`, `two thirds`, `one-fifth`, `a fourth` to `a tenth`, `four fifths` to `nine tenths`), a ratio (`one in five`, `nine out of ten`), a count from three up with a run of words and `and` (`nine hundred and one`), the big units alone or in the plural (`a dozen`, `dozens of`, `hundreds of`, `scores of`, `three checkpoints`), a hidden character inside a word. Not quantities: a size after digits (`$1.2 million`, `3 hundred`, `202.4 thousand`), which is part of the figure `scan` reads, even after a character reference (`&amp;`) that moves its offset; `two arms`; `three arms`, `four variants`, `five groups`, `six reviews`, `seven checks`, `eight rules`, `nine comparisons` and `a four sided test`; an ordinal (`a third variant`, `the third week`, `a fourth group`); `once` as a conjunction; `double-blind`, `three-week` and `one-sided`; `on behalf of` and `the propensity scores differ`. A unit after a hyphen is listed (`a twenty-percent lift`, `a ten-percentage-point gain`, `a three-times lift`), so are the multiples `quintuple` to `decuple`, a number word between emphasis underscores (`_ten percent_`) and a run of number words that goes on after a size word (`4 hundred thousand`, `4 hundred and fifty`, `4 hundred twenty`, `4 hundred million`); a number word with a time unit is not (`a ninety-day test`, `a twelve-hour window`, a name like `7-day`), nor are `at one point`, `two points of concern`, `the one percentage that matters` and a size word followed by `and` (`$1.2 million and 3 hundred players`). | A figure in words evades V2 (`nine hundred players`, `a third`, `one in five`, `twelve%`, `quadrupled`), or V2 refuses a sentence about two arms, three variants or a three-week test, or one that quotes `$1.2 million` the way the brief writes it (the size is read as a figure and also refused as a quantity in words). A unit behind a hyphen hides `a twenty-percent lift`, a size word hides `4 hundred and fifty` as 400, and an honest `at one point` is refused. |
+| `test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not` (48 rows) | A percent or a multiple in number words (`per cent`, `times`, `x`, `percentage points`, `twelve%`, compounds, `-fold`, `halved` and `halving`, `double`, `doubled`, `doubling`, `twice`, `triple`, `thrice`, `quadrupled`, `trebled` and the other forms of each), `half` and a fraction after a, an or a number word (`one-half`, `a third`, `an eighth`, `two thirds`, `one-fifth`, `a fourth` to `a tenth`, `four fifths` to `nine tenths`), a ratio (`one in five`, `nine out of ten`), a count from three up with a run of words and `and` (`nine hundred and one`), the big units alone or in the plural (`a dozen`, `dozens of`, `hundreds of`, `scores of`, `three checkpoints`), a hidden character inside a word. Not quantities: a size after digits (`$1.2 million`, `3 hundred`, `202.4 thousand`), which is part of the figure `scan` reads, even after a character reference (`&amp;`) that moves its offset; `two arms`; `three arms`, `four variants`, `five groups`, `six reviews`, `seven checks`, `eight rules`, `nine comparisons` and `a four sided test`; an ordinal (`a third variant`, `the third week`, `a fourth group`); `once` as a conjunction; `double-blind`, `three-week` and `one-sided`; `on behalf of` and `the propensity scores differ`. A unit after a hyphen is listed (`a twenty-percent lift`, `a ten-percentage-point gain`, `a three-times lift`, and the words that are plain English too, `a twelve-point lift`, `a twelve-points lift`, `a twenty-percentage lift`, `twenty-bps`), so are the multiples `quintuple` to `decuple`, a number word between emphasis underscores (`_ten percent_`) and a run of number words that goes on after a size word (`4 hundred thousand`, `4 hundred and fifty`, `4 hundred twenty`, `4 hundred million`); a number word with a time unit is not (`a ninety-day test`, `a twelve-hour window`, a name like `7-day`), nor are `at one point`, `two points of concern`, `the one percentage that matters` and a size word followed by `and` (`$1.2 million and 3 hundred players`). | A figure in words evades V2 (`nine hundred players`, `a third`, `one in five`, `twelve%`, `quadrupled`), or V2 refuses a sentence about two arms, three variants or a three-week test, or one that quotes `$1.2 million` the way the brief writes it (the size is read as a figure and also refused as a quantity in words). A unit behind a hyphen hides `a twenty-percent lift`, a size word hides `4 hundred and fifty` as 400, and an honest `at one point` is refused. |
+
+<!-- file: analyst-iv/tests/blanks.py -->
+```python
+"""The characters that draw as nothing or as a blank, written by number so that no file holds one.
+
+`RANGES` are the default-ignorable code points of Unicode (the standard library has no such
+property), `BLANK_CHARACTERS` the first character of each range and the Braille blank, which is a
+symbol that is drawn as a blank. The tests of the matcher, of V2 and of the report take their
+characters from here.
+"""
+
+RANGES = (
+    (0x00AD, 0x00AD),  # soft hyphen
+    (0x034F, 0x034F),  # combining grapheme joiner
+    (0x061C, 0x061C),  # Arabic letter mark
+    (0x115F, 0x1160),  # Hangul choseong and jungseong fillers
+    (0x17B4, 0x17B5),  # Khmer inherent vowels
+    (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator
+    (0x200B, 0x200F),  # zero-width space and joiners, left-to-right and right-to-left marks
+    (0x202A, 0x202E),  # embeddings and overrides of the text direction
+    (0x2060, 0x206F),  # word joiner, invisible operators, isolates, deprecated controls
+    (0x3164, 0x3164),  # Hangul filler
+    (0xFE00, 0xFE0F),  # variation selectors
+    (0xFEFF, 0xFEFF),  # zero-width no-break space
+    (0xFFA0, 0xFFA0),  # halfwidth Hangul filler
+    (0xFFF0, 0xFFF8),  # unassigned
+    (0x1BCA0, 0x1BCA3),  # shorthand format controls
+    (0x1D173, 0x1D17A),  # musical symbol beam and slur controls
+    (0xE0000, 0xE0FFF),  # tags and variation selectors supplement
+)
+BRAILLE_BLANK = "\N{BRAILLE PATTERN BLANK}"
+BLANK_CHARACTERS = (*(chr(low) for low, _ in RANGES), BRAILLE_BLANK)
+```
 
 <!-- file: analyst-iv/tests/test_figures.py -->
 ```python
@@ -698,6 +733,7 @@ wording on an exact entry, so a number read wrongly here is a wrong number in a 
 wording missed here is a hedge that passes. Each row of a table below is one way to get that wrong.
 """
 
+import math
 import unicodedata
 
 import pytest
@@ -706,22 +742,17 @@ from analyst_iv.figures import (
     NumberFormatError,
     agrees,
     entry_figures,
+    is_blank,
     read_figure,
+    readings,
     scan,
     scan_dates,
     spelled_quantities,
 )
+from tests.blanks import BLANK_CHARACTERS, BRAILLE_BLANK, RANGES
 
 MINUS = "\N{MINUS SIGN}"  # the minus sign that spreadsheets and models write
 ZERO_WIDTH = "\N{ZERO WIDTH SPACE}"
-# Drawn as nothing or as a blank, and no format character: the four Hangul fillers are letters.
-BLANKS = (
-    "\N{HANGUL CHOSEONG FILLER}",
-    "\N{HANGUL JUNGSEONG FILLER}",
-    "\N{HANGUL FILLER}",
-    "\N{HALFWIDTH HANGUL FILLER}",
-    "\N{BRAILLE PATTERN BLANK}",
-)
 # Characters that read as a minus, and that a reader sees as one.
 MINUS_SIGNS = (
     "\N{HEAVY MINUS SIGN}",
@@ -858,9 +889,14 @@ def hedges_of(text: str) -> tuple[str, ...]:
             id="hidden-digits",
         ),
         pytest.param(
-            ", ".join(f"{blank}987" for blank in BLANKS),
-            [("987", 987.0, 0, None)] * len(BLANKS),
-            id="a-blank-letter-or-cell-before-a-number-is-not-a-letter",
+            ", ".join(f"{blank}987" for blank in BLANK_CHARACTERS),
+            [("987", 987.0, 0, None)] * len(BLANK_CHARACTERS),
+            id="a-blank-character-before-a-number-is-not-a-letter",
+        ),
+        pytest.param(
+            ", ".join(f"4{blank}.2%" for blank in BLANK_CHARACTERS if blank != BRAILLE_BLANK),
+            [("4.2%", 4.2, 1, "percent")] * (len(BLANK_CHARACTERS) - 1),
+            id="a-character-that-draws-as-nothing-is-no-gap-in-a-number",
         ),
         pytest.param(
             "assigned\N{BRAILLE PATTERN BLANK}987",
@@ -873,9 +909,9 @@ def hedges_of(text: str) -> tuple[str, ...]:
             id="digits-of-every-block-that-has-a-digit-value",
         ),
         pytest.param(
-            "_987_, __987__ and _987",
-            [("987", 987.0, 0, None)] * 3,
-            id="a-number-in-underscores-is-a-number",
+            "_987_, __987__, _987 and 400_,000",
+            [("987", 987.0, 0, None)] * 3 + [("400", 400.0, 0, None), ("000", 0.0, 0, None)],
+            id="a-number-in-underscores-is-a-number-and-an-underscore-joins-no-digits",
         ),
         pytest.param(
             "x_987, E12, v2, purchases_7d, a_1, x__987 and __init__2",
@@ -915,8 +951,9 @@ def hedges_of(text: str) -> tuple[str, ...]:
         # a unit after the digits makes them a number whatever stands before them; a name with
         # digits and no unit (x10, N99) is not read
         pytest.param(
-            "x99%, _12%_, p7 percent, \N{GREEK CAPITAL LETTER DELTA}5 pp, x0.11 pts and x$5, "
-            "but x10, N99, the E12 points, the x3 percentage and the p95 percentile are names",
+            "x99%, _12%_, p7 percent, \N{GREEK CAPITAL LETTER DELTA}5 pp, x0.11 pts, x$5 and "
+            "p3 bps, but x10, N99, the E12 points, the x3 percentage and the p95 percentile are "
+            "names",
             [
                 ("99%", 99.0, 0, "percent"),
                 ("12%", 12.0, 0, "percent"),
@@ -924,18 +961,21 @@ def hedges_of(text: str) -> tuple[str, ...]:
                 ("5 pp", 5.0, 0, "pp"),
                 ("0.11 pts", 0.11, 2, "pp"),
                 ("$5", 5.0, 0, "money"),
+                ("3 bps", 3.0, 0, "basis_points"),
             ],
             id="a-unit-makes-a-number-after-a-letter-a-figure",
         ),
         # every word that means points is the unit pp, and every word that means percent is the
         # unit percent, with white space or a hyphen between the words and before the unit
         pytest.param(
-            "an 11-point gain, 11 ppt, 11 ppts, 11 pts, 11 pt, 11 p.p., 11 percentage-point, "
-            "11-percentage-points, 11 percent points, 11PP and 11\N{NON-BREAKING HYPHEN}point",
+            "an 11-point gain, 11 ppt, 11 ppts, 11 pps, 11 pts, 11 pt, 11 p.p., "
+            "11 percentage-point, 11-percentage-points, 11 percent points, 11PP and "
+            "11\N{NON-BREAKING HYPHEN}point",
             [
                 ("11-point", 11.0, 0, "pp"),
                 ("11 ppt", 11.0, 0, "pp"),
                 ("11 ppts", 11.0, 0, "pp"),
+                ("11 pps", 11.0, 0, "pp"),
                 ("11 pts", 11.0, 0, "pp"),
                 ("11 pt", 11.0, 0, "pp"),
                 ("11 p.p.", 11.0, 0, "pp"),
@@ -948,17 +988,35 @@ def hedges_of(text: str) -> tuple[str, ...]:
             id="every-word-for-points-is-the-unit-pp",
         ),
         pytest.param(
-            "32.25 pct, 32.25 per-cent, 32.25 percentage, 32.25 in percent, "
+            "32.25 pct, 32.25 per-cent, 32.25 percents, 32.25 percentage, 32.25 percentages, "
             "5\N{ARABIC PERCENT SIGN} and 5\N{SMALL PERCENT SIGN}",
             [
                 ("32.25 pct", 32.25, 2, "percent"),
                 ("32.25 per-cent", 32.25, 2, "percent"),
+                ("32.25 percents", 32.25, 2, "percent"),
                 ("32.25 percentage", 32.25, 2, "percent"),
-                ("32.25 in percent", 32.25, 2, "percent"),
+                ("32.25 percentages", 32.25, 2, "percent"),
                 ("5\N{ARABIC PERCENT SIGN}", 5.0, 0, "percent"),
                 ("5%", 5.0, 0, "percent"),
             ],
             id="every-word-and-sign-for-percent-is-the-unit-percent",
+        ),
+        # the word in may stand between the digits and a unit word or a percent sign
+        pytest.param(
+            "11 in pp, 11 in points, 11 in percentage points, 32.25 in percent, 32.25 IN PERCENT, "
+            "32.25 in %, 0.11 in bps and 5 in 7 players",
+            [
+                ("11 in pp", 11.0, 0, "pp"),
+                ("11 in points", 11.0, 0, "pp"),
+                ("11 in percentage points", 11.0, 0, "pp"),
+                ("32.25 in percent", 32.25, 2, "percent"),
+                ("32.25 IN PERCENT", 32.25, 2, "percent"),
+                ("32.25 in %", 32.25, 2, "percent"),
+                ("0.11 in bps", 0.11, 2, "basis_points"),
+                ("5", 5.0, 0, None),
+                ("7", 7.0, 0, None),
+            ],
+            id="the-word-in-may-come-before-the-unit",
         ),
         pytest.param(
             "the 0.3225 percentile, 95 percentiles and the 95th percentile",
@@ -968,6 +1026,16 @@ def hedges_of(text: str) -> tuple[str, ...]:
                 ("95", 95.0, 0, None),
             ],
             id="a-percentile-is-a-unit-that-no-entry-has",
+        ),
+        pytest.param(
+            "11 bp, 11 bps, 11 basis points and 11-basis-point",
+            [
+                ("11 bp", 11.0, 0, "basis_points"),
+                ("11 bps", 11.0, 0, "basis_points"),
+                ("11 basis points", 11.0, 0, "basis_points"),
+                ("11-basis-point", 11.0, 0, "basis_points"),
+            ],
+            id="basis-points-are-a-unit-that-no-entry-has-either",
         ),
         pytest.param(
             "a 5-point scale",
@@ -1009,10 +1077,26 @@ def hedges_of(text: str) -> tuple[str, ...]:
             ],
             id="more-sizes-and-digits-in-groups-of-three-with-underscores",
         ),
+        # an abbreviation that cannot be taken for a unit of length or time may stand after one
+        # space of any kind: bn, mn, MM and the upper case K, M and B
         pytest.param(
-            "1_234_567.5, 1_23 and 1_2345",
-            [("1_234_567.5", 1234567.5, 1, None), ("1", 1.0, 0, None), ("1", 1.0, 0, None)],
-            id="underscores-join-groups-of-three-and-nothing-else",
+            "400 K, 400 M, 400 B, 400 mn, 400 bn, 400 MM, 400\N{NO-BREAK SPACE}K and 1.5 B",
+            [
+                ("400 K", 4e5, 0, None),
+                ("400 M", 4e8, 0, None),
+                ("400 B", 4e11, 0, None),
+                ("400 mn", 4e8, 0, None),
+                ("400 bn", 4e11, 0, None),
+                ("400 MM", 4e8, 0, None),
+                ("400 K", 4e5, 0, None),
+                ("1.5 B", 1.5e9, 1, None),
+            ],
+            id="a-size-abbreviation-after-one-space",
+        ),
+        pytest.param(
+            "1_234_567.5 and 1_000",
+            [("1_234_567.5", 1234567.5, 1, None), ("1_000", 1000.0, 0, None)],
+            id="underscores-join-groups-of-three",
         ),
         pytest.param(
             "a share of 47.9% (47.9%), (1,021), (2.00 pp lower), (+0.4 pp) and (-1.2 pp)",
@@ -1027,14 +1111,18 @@ def hedges_of(text: str) -> tuple[str, ...]:
             id="brackets-around-more-than-unsigned-points-are-not-a-minus",
         ),
         pytest.param(
-            "400m, 5 k, 90km and 10mm",
+            "400m, 5 k, 7 m, 7 b, 90km, 10 mm, 10mm and 5 MB",
             [
                 ("400", 400.0, 0, None),
                 ("5", 5.0, 0, None),
+                ("7", 7.0, 0, None),
+                ("7", 7.0, 0, None),
                 ("90", 90.0, 0, None),
                 ("10", 10.0, 0, None),
+                ("10", 10.0, 0, None),
+                ("5", 5.0, 0, None),
             ],
-            id="a-lower-case-m-a-spaced-k-and-a-unit-of-length-are-not-sizes",
+            id="a-lower-case-m-or-b-a-spaced-k-and-a-unit-of-length-are-not-sizes",
         ),
         # a dash right before the digits is a minus; a dash between two numbers is a range
         pytest.param(
@@ -1052,15 +1140,43 @@ def hedges_of(text: str) -> tuple[str, ...]:
         ),
         pytest.param(
             ", ".join(f"{sign}11 pp" for sign in MINUS_SIGNS)
-            + ", minus 11 pp, negative 11 pp, treatment minus control was 0.4 pp and minus-5 pp",
+            + ", minus 11 pp, negative 11 pp, Negative 2.00 pp, treatment minus control was 0.4 pp,"
+            " minus-5 pp and minus5 pp",
             [(f"{sign}11 pp", -11.0, 0, "pp") for sign in MINUS_SIGNS]
             + [
                 ("minus 11 pp", -11.0, 0, "pp"),
                 ("negative 11 pp", -11.0, 0, "pp"),
+                ("Negative 2.00 pp", -2.0, 2, "pp"),
                 ("0.4 pp", 0.4, 1, "pp"),
+                ("5 pp", 5.0, 0, "pp"),
                 ("5 pp", 5.0, 0, "pp"),
             ],
             id="a-minus-written-as-a-sign-or-a-word-before-the-digits-is-a-minus",
+        ),
+        # emphasis between a sign and its digits is dropped, so that it cannot hide the sign; the
+        # marks stay where they are anywhere else
+        pytest.param(
+            f"-**11 pp**, minus **11 pp**, negative `11 pp`, {MINUS}_11 pp_, **minus** 11 pp, "
+            "-~~$0.5~~, -**.5 pp**, minus **$2** and a **7 pp** gain",
+            [
+                ("-11 pp", -11.0, 0, "pp"),
+                ("minus 11 pp", -11.0, 0, "pp"),
+                ("negative 11 pp", -11.0, 0, "pp"),
+                (f"{MINUS}11 pp", -11.0, 0, "pp"),
+                ("minus 11 pp", -11.0, 0, "pp"),
+                ("-$0.5", -0.5, 1, "money"),
+                ("-.5 pp", -0.5, 1, "pp"),
+                ("minus $2", -2.0, 0, "money"),
+                ("7 pp", 7.0, 0, "pp"),
+            ],
+            id="emphasis-between-a-sign-and-its-digits-does-not-hide-the-sign",
+        ),
+        # a sign word is a sign only right before a figure: a name that scan leaves out stays out
+        pytest.param(
+            "no negative 7-day effect, a negative 95% interval, minus 0.1.0 releases, minus "
+            "2026-05-20, minus RES-001 and negative 7 pp",
+            [("negative 7 pp", -7.0, 0, "pp")],
+            id="a-sign-word-before-a-name-is-a-plain-word",
         ),
     ],
 )
@@ -1068,9 +1184,58 @@ def test_scan_reads_each_number_as_it_is_written(text, expected) -> None:
     assert seen(text) == expected
 
 
-def test_a_dotted_chain_that_is_not_a_version_is_kept_whole_and_matches_nothing() -> None:
-    (chain,) = scan("there were 1.234.567 players")
-    assert chain.text == "1.234.567"
+@pytest.mark.parametrize(
+    ("char", "blank"),
+    [
+        # both ends of every range of the default-ignorable code points, the Braille blank and a
+        # format character that is in no range, which was removed before too
+        *[
+            pytest.param(chr(code), True, id=f"U+{code:04X}")
+            for code in sorted({code for low, high in RANGES for code in (low, high)})
+        ],
+        pytest.param(BRAILLE_BLANK, True, id="the-braille-blank"),
+        pytest.param("\N{ARABIC NUMBER SIGN}", True, id="a-format-character-outside-the-ranges"),
+        # what draws something, or is a space already, is none
+        pytest.param("a", False, id="a-letter"),
+        pytest.param("5", False, id="a-digit"),
+        pytest.param(" ", False, id="a-space"),
+        pytest.param("\N{NO-BREAK SPACE}", False, id="a-no-break-space"),
+        pytest.param("\N{COMBINING ACUTE ACCENT}", False, id="an-accent"),
+        pytest.param("\N{HYPHEN-MINUS}", False, id="a-hyphen"),
+    ],
+)
+def test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank(char, blank) -> None:
+    assert is_blank(char) is blank
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Control converted at 4.60%.", ("",)),
+        ("4.60\N{ZERO WIDTH SPACE}%", ("", " ")),
+        ("assigned\N{HANGUL FILLER}987", ("", " ")),  # NFKC makes it the choseong filler
+        ("assigned&#x200b;987 and &#8203;", ("", " ")),  # a reference to a blank character
+        ("5\N{BRAILLE PATTERN BLANK}%", ("", " ")),
+        (
+            "a caf\N{COMBINING ACUTE ACCENT} at &amp;#x200b;",
+            ("",),
+        ),  # an accent draws; &amp; is one step
+    ],
+)
+def test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character(text, expected) -> None:
+    assert readings(text) == expected
+
+
+@pytest.mark.parametrize(
+    "written",
+    ["1.234.567", "400_0000", "400__000", "400_00", "400_7", "1_234_567_8", "1_23", "4000_000"],
+)
+def test_digits_that_are_no_number_are_kept_whole_and_match_nothing(written) -> None:
+    """A dotted chain that is not a version and digits joined by underscores that are no groups of
+    three are one figure that cannot be compared, so that no digit of it can be changed unseen."""
+    (chain,) = scan(f"there were {written} players")
+    assert chain.text == written
+    assert math.isnan(chain.value)
     assert not agrees(chain, chain)
 
 
@@ -1127,6 +1292,16 @@ def agree(sentence: str, entry_text: str, value: float | None, unit: str | None)
         ("418 lakh", "41830000", 41830000.0, None, True),
         ("400_000", "400", 400.0, None, False),
         ("400_000", "400,000", 400000.0, None, True),
+        ("400_0000", "400", 400.0, None, False),  # an underscore that is no group of three
+        # a size after one space is a size: a million, a billion, a thousand
+        ("400 mn", "400", 400.0, None, False),
+        ("400 mn", "400000000", 400000000.0, None, True),
+        ("400 bn", "400", 400.0, None, False),
+        ("400 bn", "400000000000", 400000000000.0, None, True),
+        ("400 MM", "400", 400.0, None, False),
+        ("400 MM", "400000000", 400000000.0, None, True),
+        ("400 K", "400", 400.0, None, False),
+        ("400 K", "400000", 400000.0, None, True),
         # points written in a document are quoted as written or as the fraction they are
         ("0.4 pp", "a lift of 0.4 pp", None, None, True),
         ("0.004", "a lift of 0.4 pp", None, None, True),
@@ -1139,6 +1314,16 @@ def agree(sentence: str, entry_text: str, value: float | None, unit: str | None)
         ("11 percentage-points", "0.110000", 0.11, "pp", True),
         ("0.11 points", "0.110000", 0.11, "pp", False),
         ("0.11 in percent", "0.110000", 0.11, "pp", False),
+        ("0.11 in percentage points", "0.110000", 0.11, "pp", False),
+        ("0.11 in points", "0.110000", 0.11, "pp", False),
+        ("0.11 in pp", "0.110000", 0.11, "pp", False),
+        ("0.11 pps", "0.110000", 0.11, "pp", False),
+        ("0.11 bps", "0.110000", 0.11, "pp", False),
+        ("0.3225 percentages", "0.322500", 0.3225, "fraction", False),
+        ("0.3225 percents", "0.322500", 0.3225, "fraction", False),
+        ("11 in percentage points", "0.110000", 0.11, "pp", True),
+        ("11 pps", "0.110000", 0.11, "pp", True),
+        ("32.25 in percent", "0.322500", 0.3225, "fraction", True),
         ("0.11\N{BRAILLE PATTERN BLANK}%", "0.110000", 0.11, "pp", False),
         ("32.25 pct", "0.322500", 0.3225, "fraction", True),
         ("0.3225 pct", "0.322500", 0.3225, "fraction", False),
@@ -1146,6 +1331,8 @@ def agree(sentence: str, entry_text: str, value: float | None, unit: str | None)
         ("32.25 percentile", "0.322500", 0.3225, "fraction", False),
         # a text that writes a percentile can be quoted as written, and no entry has one otherwise
         ("the 95 percentile", "the 95 percentile", None, None, True),
+        ("25 bps", "a lift of 25 bps", None, None, True),
+        ("25 bps", "a lift of 25 pp", None, None, False),
         # a number of points in a paragraph is quoted as the number it is
         ("a 5-point", "a 5-point scale", None, None, True),
         # a dash before the digits is a minus; points in brackets are read as no figure
@@ -1349,6 +1536,7 @@ def test_a_cell_in_a_number_format_this_tool_does_not_read_is_refused(cell) -> N
         # skipped (a brief is Markdown or Word), and the article may be "the"; a full stop, another
         # word and a hedge mark are not skipped
         ("about **5%**", ("about",)),
+        ("about 0.11 in percent", ("about",)),
         ("roughly _5%_", ("roughly",)),
         ("approximately `5%`", ("approximately",)),
         ("approximately (5%)", ("approximately",)),
@@ -1386,11 +1574,25 @@ def test_each_word_that_hedges_a_number_is_seen(text, expected) -> None:
         ("from 4.2% to about 4.6%", (None, "about")),
         ("4.2% (about) and 4.6%", ("about", None)),
         ("between 4% and 5%", ("between", "between")),
+        ("between 4% AND 5%", ("between", "between")),
         ("4-5%", ("range", "range")),
         ("4\N{EN DASH}5%", ("range", "range")),
         ("4\N{EM DASH}5%", ("range", "range")),
         ("4\N{FIGURE DASH}5%", ("range", "range")),
         ("4 - 5%", ("range", "range")),
+        # a range keeps its hedge on both ends when its ends are set off by marks: emphasis,
+        # quotes, brackets, a comma, a colon, a semicolon
+        ("between **4%** and **5%**", ("between", "between")),
+        (
+            "between (4%) and \N{LEFT DOUBLE QUOTATION MARK}5%\N{RIGHT DOUBLE QUOTATION MARK}",
+            ("between", "between"),
+        ),
+        ("between 4%, and 5%", ("between", "between")),
+        ("**4%**\N{EN DASH}**5%**", ("range", "range")),
+        ("(4%)-(5%)", ("range", "range")),
+        ("4%-5%", ("range", "range")),
+        ("4%\N{EN DASH}5%", ("range", "range")),
+        ("4% and 5%", (None, None)),
         (
             "[about] 1% and about [2%] and {about} 3% and about {4%} and (about) 5% and about (6%) "
             "and \N{LEFT SINGLE QUOTATION MARK}about\N{RIGHT SINGLE QUOTATION MARK} 7% and about "
@@ -1452,6 +1654,12 @@ def test_every_number_word_is_listed_before_percent_and_from_three_up_alone(word
         (
             "a twenty-percent lift, a ten-percentage-point gain and a three-times lift",
             ("twenty-percent", "ten-percentage-point", "three-times"),
+        ),
+        # the words that are plain English too (point, percentage) count behind a hyphen, as they
+        # count right after digits
+        (
+            "a twelve-point lift, a twelve-points lift, a twenty-percentage lift and twenty-bps",
+            ("twelve-point", "twelve-points", "twenty-percentage", "twenty-bps"),
         ),
         # a size word after digits is part of the figure, and a run of number words that goes on
         # after it is a quantity in words
@@ -1534,7 +1742,7 @@ Traceback:
 /usr/lib/python3.12/importlib/__init__.py:90: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_figures.py:13: in <module>
+tests/test_figures.py:14: in <module>
     from analyst_iv.figures import (
 E   ModuleNotFoundError: No module named 'analyst_iv.figures'
 =========================== short test summary info ============================
@@ -1547,7 +1755,7 @@ The module does not exist yet, so collection stops on `ModuleNotFoundError` for 
 
 ### Step 3 — write the implementation
 
-One regular expression finds every number: the forms that are not claims about the data (rule ids, ISO dates, versions, `7-day`, `95% interval`) are matched first and dropped, a number may not start right after a letter, a digit or an underscore (unless a unit follows it) or right after `digit.` (so `E12`, `v2.0` and the 15 of `3.14.15` keep their digits and no digit of a text vanishes), and a dotted chain that is not a version (`1.234.567`) comes back whole as a figure whose value is `nan`, which agrees with nothing. A hedge is looked for in the 40 characters before a figure (a listed word or mark, which may be set off from the figure by emphasis, quotes, brackets, commas and dashes, with `a` or `an` allowed, and `the` after a word that says about but not after a comparator) and right after it, `between … and` and the dash ranges are found in the gap between two figures, and a range written with `to` is not a hedge, because each end must then equal an entry and an interval is written that way. `agrees` uses the `decimal` module on the digits Python prints for a float (never its binary expansion), scales by a table of the unit pairs that may meet and counts decimals after the exponent and the size, so that 6.73e-10 is compared at twelve decimals and `24.3k` at the hundreds, while the cell grammar is a second, ASCII-only expression because a cell must refuse what a sentence is merely read from. What a renderer or a reader shows is what the scanner reads: the text is made plain first (character references decoded, a space put between a digit and a vulgar fraction, which NFKC would glue to its numerator, a Hangul filler removed and a Braille blank made a space, which `BLANKS` lists for the report and the word rules too, every character with a digit value written as that digit, and an underscore run that does not stand between two letters or digits made spaces), a unit after the digits makes them a figure wherever they stand (`x99%`; a name with digits and no unit, `x10`, is still not read), one list of words for points and one for percent serve the digits, the figure after a letter and the number words (the words that are plain English too count right after digits only), a size after the digits is moved into the value in the digits and not by multiplication (16.1 times 1000 is not the float 16100), a dash of any kind right before the digits is a minus, and points in brackets with no sign are one figure that agrees with nothing. Points written in a paragraph are kept, by `entry_figures`, as the fraction that a computed difference of rates is (0.4 pp as 0.004 at one decimal more), so that the same rule quotes both. A hedge is any word of a list: the comparators (`above`, `below`, `or more`, `greater than`) are on it with `about` and `over`. Quantities in words are found by one expression of five kinds (a percent or a multiple, a fraction, a ratio, a count and the big units), with two allowances: the parts of a test (`three arms`, `five checks`) and `once` are prose; a size word after digits is left out and nothing after it, so that a run of number words that goes on (`4 hundred and fifty`) is listed. The dates that `scan` drops are read by `scan_dates`, which V2 calls: a date is held by the same day, an instant of that day included, an instant by the same moment with its offset applied, and a date or time that does not exist is only its own text.
+One regular expression finds every number: the forms that are not claims about the data (rule ids, ISO dates, versions, `7-day`, `95% interval`) are matched first and dropped, a number may not start right after a letter, a digit or an underscore (unless a unit follows it) or right after `digit.` (so `E12`, `v2.0` and the 15 of `3.14.15` keep their digits and no digit of a text vanishes), and a dotted chain that is not a version (`1.234.567`) comes back whole as a figure whose value is `nan`, which agrees with nothing. A hedge is looked for in the 40 characters before a figure (a listed word or mark, which may be set off from the figure by emphasis, quotes, brackets, commas and dashes, with `a` or `an` allowed, and `the` after a word that says about but not after a comparator) and right after it, `between … and` and the dash ranges are found in the gap between two figures, and a range written with `to` is not a hedge, because each end must then equal an entry and an interval is written that way. `agrees` uses the `decimal` module on the digits Python prints for a float (never its binary expansion), scales by a table of the unit pairs that may meet and counts decimals after the exponent and the size, so that 6.73e-10 is compared at twelve decimals and `24.3k` at the hundreds, while the cell grammar is a second, ASCII-only expression because a cell must refuse what a sentence is merely read from. What a renderer or a reader shows is what the scanner reads: the text is made plain first (character references decoded, a space put between a digit and a vulgar fraction, which NFKC would glue to its numerator, every character that draws as nothing or as a blank removed and a Braille blank made a space, which `is_blank` tells for the report and the word rules too, every character with a digit value written as that digit, emphasis between a sign and its digits dropped, and an underscore run that does not stand between two letters or digits made spaces), a unit after the digits makes them a figure wherever they stand (`x99%`; a name with digits and no unit, `x10`, is still not read), one list of words for points and one for percent serve the digits, the figure after a letter and the number words (the words that are plain English too count right after digits only, and behind a hyphen in the number words), the word `in` may stand before a unit, a sign word is looked at only before a figure (the exemptions are looked ahead), a text with a blank character has a second reading as a space that V2 reads too, a size after the digits is moved into the value in the digits and not by multiplication (16.1 times 1000 is not the float 16100), a dash of any kind right before the digits is a minus, and points in brackets with no sign are one figure that agrees with nothing. Points written in a paragraph are kept, by `entry_figures`, as the fraction that a computed difference of rates is (0.4 pp as 0.004 at one decimal more), so that the same rule quotes both. A hedge is any word of a list: the comparators (`above`, `below`, `or more`, `greater than`) are on it with `about` and `over`. Quantities in words are found by one expression of five kinds (a percent or a multiple, a fraction, a ratio, a count and the big units), with two allowances: the parts of a test (`three arms`, `five checks`) and `once` are prose; a size word after digits is left out and nothing after it, so that a run of number words that goes on (`4 hundred and fifty`) is listed. The dates that `scan` drops are read by `scan_dates`, which V2 calls: a date is held by the same day, an instant of that day included, an instant by the same moment with its offset applied, and a date or time that does not exist is only its own text.
 
 <!-- file: analyst-iv/src/analyst_iv/figures.py -->
 ```python
@@ -1557,23 +1765,28 @@ Everything that decides "is this the same number at the stated rounding" lives h
 (`verify_figures`), the readers and the mapping all read digits the same way. Imports only `vocab`.
 
 Reading. A number is read as it is written: sign, decimals (4.20 has two), unit (a percent sign or
-word, points, a currency sign or code), a size (24.3k, 2 million, 400 lakh) and nothing more.
-6.72961e-10 is one figure whose decimals are those of its significand; a/b is the quotient; a dash
-of any kind right before the digits, or the word minus or negative, is a minus. The text is first
-made plain, so that a digit cannot hide: character references decoded, NFKC, no invisible
-characters, a character that is drawn as a blank read as one (`BLANKS`), every character that has a
-digit value written 0 to 9, and the underscores of emphasis (_5_, __5__) read as spaces. Not
-returned, because they are not claims about the data: ledger ids, rule ids (RES-001), versions,
-"7-day", "95% interval", and ISO dates, which `scan_dates` reads. Returned: "21 days", "5%", every
-other number. A unit makes a number a figure wherever it stands (x99%, p7 percent); a number with
-no unit that follows a letter, a digit or the underscore of a name is a name (x10, x_5) and is not
-read.
+word, points, a currency sign or code), a size (24.3k, 2 million, 400 lakh, 400 K) and nothing
+more. 6.72961e-10 is one figure whose decimals are those of its significand; a/b is the quotient; a
+dash of any kind right before the digits, or the word minus or negative right before a figure, is
+a minus. The text is first made plain: character references decoded, NFKC, every character that has
+a digit value written 0 to 9, the underscores of emphasis (_5_, __5__) read as spaces, the emphasis
+between a sign and its digits dropped, and a character that draws as nothing or as a blank (see
+`is_blank`) read as nothing, or as a space for the Braille blank. A text that holds such a
+character can be read two ways, as nothing and as a space (see `readings`), and the verifier reads
+it both ways, so that the character cannot be at once the gap before a number and a part of it.
+Not returned, because they are not claims about the data: ledger ids, rule ids (RES-001),
+versions, "7-day", "95% interval", and ISO dates, which `scan_dates` reads. Returned: "21 days",
+"5%", every other number. A unit makes a number a figure wherever it stands (x99%, p7 percent); a
+number with no unit that follows a letter, a digit or the underscore of a name is a name (x10, x_5)
+and is not read; digits joined by underscores that are no groups of three (400_0000) are one
+figure that cannot be compared, like a dotted chain that is no version (1.234.567).
 
-Units. The words that mean points are the unit pp (pp, ppt, pts, point, percentage point, with
-white space or a hyphen between the digits and the unit and between the words), the words that
-mean percent are the unit percent, and a percentile is a unit that no entry has, so that it equals
-nothing but the same words in a text. A word that is plain English too (point, percentage) is a
-unit right after digits only.
+Units. The words that mean points are the unit pp (pp, ppt, pps, pts, point, percentage point,
+with white space or a hyphen between the digits and the unit and between the words), the words that
+mean percent are the unit percent, and basis points and a percentile are units that no entry has,
+so that they equal nothing but the same words in a text. The word in may stand before a unit (11 in
+pp, 32.25 in percent). A word that is plain English too (point, percentage) is a unit right after
+digits only.
 
 Matching. A sentence figure agrees with a source when it equals the source rounded to the decimals
 the sentence writes, and the sentence writes no more decimals than the source has. The tie rule is
@@ -1615,11 +1828,11 @@ class Figure:
     """One number exactly as written in a text, with what was written around it."""
 
     text: str  # the characters as written, e.g. "-3.2%" or "6.72961e-10"
-    start: int  # offset of text in the scanned string (references decoded, NFKC, no invisibles)
+    start: int  # offset of text in the scanned string (the plain text, as `scan` reads it)
     end: int
     value: float  # signed, as written: "-3.2%" is -3.2; "1/3" is 0.3333333333333333
     decimals: int  # digits after the decimal point as written; scientific: those of the significand
-    unit: Unit | None  # "percent", "pp", "money" or "percentile" only when written (not "fraction")
+    unit: Unit | None  # "percent", "pp", "money", "basis_points" or "percentile": only when written
     hedge: str | None  # hedge or comparator attached to it ("about", "over", "~"), else None
 
 
@@ -1636,13 +1849,15 @@ _EXPONENT = rf"[eE]{_SIGN}?[0-9]+"
 _WRITTEN_EXPONENT = re.compile(rf"[eE]({_SIGN}?[0-9]+)")
 # Digits in groups of three are joined by commas (24,310) or by single underscores (400_000).
 _INTEGER = r"(?:[0-9]{1,3}(?:(?:,[0-9]{3})+|(?:_[0-9]{3})+)(?![0-9])|[0-9]+)"
-# A size after the digits: 24.3k means 24,300. A lower case m is a metre or a minute and a lower
-# case mm a millimetre, so only M and MM; a letter that stands apart (5 k) is no size. Beyond the
+_GROUPED = r"[0-9]{1,3}(?:_[0-9]{3})+(?!_*[0-9])"
+# A size after the digits: 24.3k means 24,300. A lower case k is a size only right after the digits;
+# bn, mn, MM and the upper case K, M and B may follow after one space, but a lower case m or b is a
+# metre, a minute or a letter, a lower case mm a millimetre and a spaced k no size. Beyond the
 # English words: mil and mio are a million, Mrd a billion, tn a trillion, lakh and lac a hundred
 # thousand and crore ten million.
 _OTHER_SIZES = "mil|mio|mrd|tn|lakh|lac|crore"
 _SIZE = (
-    rf"(?:(?P<suffix>[kKMB]|MM|(?i:bn|mn|{_OTHER_SIZES}))\b"
+    rf"(?:\s?(?P<suffix>(?<!\s)(?:k|(?i:{_OTHER_SIZES}))|[KMB]|MM|(?i:bn|mn))\b"
     rf"|\s+(?P<word>(?i:thousand|million|billion|trillion|hundred|{_OTHER_SIZES}))\b)"
 )
 _WRITTEN_SIZE = re.compile(rf"(?<=[0-9.]){_SIZE}")
@@ -1684,16 +1899,19 @@ _AFTER = (
 )
 _ARTICLE = r"(?:(?i:an?)\s+)?"
 # A hedge in a brief may be set off from its figure by emphasis, quotes, brackets, commas or dashes
-# (about **5%**, nearly "5%", roughly a 5% mark; the underscores of emphasis are spaces by then). A
-# full stop, a letter and a hedge mark are not among them: "about. 5%" is two sentences and "about
-# every 5%" is no hedge. The article the may stand between a word that says about and its figure
-# (roughly the 5% mark) but not between a comparator and its figure: "more than the 418 required"
-# compares with 418, which is exact.
-_SKIPPED = (
-    r"[\s*`'\"\N{LEFT SINGLE QUOTATION MARK}\N{RIGHT SINGLE QUOTATION MARK}"
+# (about **5%**, nearly "5%", roughly a 5% mark; the underscores of emphasis are spaces by then),
+# and so may the two ends of a range (between **4%** and **5%**, (4%)-(5%)), which keep their hedge.
+# A full stop, a letter and a hedge mark are not among them: "about. 5%" is two sentences and
+# "about every 5%" is no hedge. The article the may stand between a word that says about and its
+# figure (roughly the 5% mark) but not between a comparator and its figure: "more than the 418
+# required" compares with 418, which is exact.
+_MARK_CHARS = (
+    r"\s*`'\"\N{LEFT SINGLE QUOTATION MARK}\N{RIGHT SINGLE QUOTATION MARK}"
     r"\N{LEFT DOUBLE QUOTATION MARK}\N{RIGHT DOUBLE QUOTATION MARK}()\[\]{},:;"
-    r"\-\N{HYPHEN}-\N{HORIZONTAL BAR}]"
 )
+_DASHES = r"\-\N{HYPHEN}-\N{HORIZONTAL BAR}"
+_MARKS = rf"[{_MARK_CHARS}]"
+_SKIPPED = rf"[{_MARK_CHARS}{_DASHES}]"
 _HEDGE_BEFORE = re.compile(rf"(?P<hedge>{_BEFORE}){_SKIPPED}*(?:(?i:an?){_SKIPPED}+)?\Z")
 _HEDGE_BEFORE_THE = re.compile(
     rf"(?P<hedge>(?<!\w)(?i:{_APPROXIMATORS})){_SKIPPED}*(?i:the){_SKIPPED}+\Z"
@@ -1718,21 +1936,30 @@ _EXEMPT = (
     r"|[0-9]+-(?i:day|week|hour|month|year)\b"  # 7-day
     r"|95\s*%\s+(?:[A-Za-z]+\s+)?(?i:interval|confidence|ci)\b"  # 95% interval
 )
+# The same without group names, to look ahead: a sign word before one of them is a plain word.
+_EXEMPT_AHEAD = re.sub(r"\(\?P<\w+>", "(?:", _EXEMPT)
 # The words of a unit, one list for each unit, right after the digits with white space or a hyphen
-# between them and between the words (11 percentage-point, an 11-point gain, 32.25 pct). Words that
-# are also plain English (point, percentage, in percent) are a unit right after digits only, not
-# after a letter or a number word (E12 points to, at one point). A percentile is a unit that no
-# entry has, so it equals nothing but the same words in a text.
+# between them and between the words (11 percentage-point, an 11-point gain, 32.25 pct), and the
+# word in may stand before them (11 in pp, 32.25 in percent). Words that are also plain English
+# (point, percentage) are a unit right after digits only, not after a letter or a number word (E12
+# points to, at one point), and the spelled form of a number reads them behind a hyphen
+# (twelve-point). Basis points and a percentile are units that no entry has, so they equal nothing
+# but the same words in a text.
 _JOIN = r"[\s\-\N{HYPHEN}]"
-_POINT_WORDS = rf"(?:percent(?:age)?{_JOIN}+points?|ppts?|pp|p\.p\.|pts?)"
-_PERCENT_WORDS = rf"(?:per{_JOIN}?cent|pct)"
-_POINTS = rf"(?i:{_POINT_WORDS}|points?)(?!\w)"
-_PERCENT = rf"(?i:{_PERCENT_WORDS}|in\s+percent|percentage)(?!\w)"
+_POINT_WORDS = rf"(?:percent(?:age)?{_JOIN}+points?|pp(?:ts?|s)?|p\.p\.|pts?)"
+_PERCENT_WORDS = rf"(?:per{_JOIN}?cents?|pct)"
+_BASIS_WORDS = rf"(?:bps?|basis{_JOIN}+points?)"
+_PLAIN_POINTS = "points?"
+_PLAIN_PERCENT = "percentages?"
+_POINTS = rf"(?i:{_POINT_WORDS}|{_PLAIN_POINTS})(?!\w)"
+_PERCENT = rf"(?i:{_PERCENT_WORDS}|{_PLAIN_PERCENT})(?!\w)"
+_BASIS = rf"(?i:{_BASIS_WORDS})(?!\w)"
 _PERCENT_SIGNS = r"[%\N{ARABIC PERCENT SIGN}]"
 _PERCENTILE = r"(?i:percentiles?)(?!\w)"
 _CODE = r"(?i:USD|EUR|GBP)\b"
 _UNIT_AFTER = (
-    rf"(?:{_JOIN}*(?:(?i:{_POINT_WORDS}|{_PERCENT_WORDS})(?!\w)|{_PERCENT_SIGNS})|\s*{_CODE})"
+    rf"(?:{_JOIN}*(?:(?i:{_POINT_WORDS}|{_PERCENT_WORDS}|{_BASIS_WORDS})(?!\w)|{_PERCENT_SIGNS})"
+    rf"|\s*{_CODE})"
 )
 # A figure may not start right after a letter, a digit or an underscore (E12, v2 and x1000 keep
 # their digits) nor right after "digit." (the 15 of 3.14.15), but it may follow a full stop or an
@@ -1740,12 +1967,13 @@ _UNIT_AFTER = (
 # figure wherever it stands.
 _CARRIES_A_UNIT = rf"(?={_CURRENCY}|[0-9][0-9,.]*{_UNIT_AFTER})"
 _EDGE = rf"(?:(?<!\w)(?<!\d\.)|(?<=[^\W\d]){_CARRIES_A_UNIT})"
-# A dotted chain that is not a version (1.234.567) is not a number this tool reads: it is one
-# figure that is not a number, so that no digit of it can be changed unseen.
-_CHAIN = rf"(?P<chain>{_EDGE}[0-9]+(?:\.[0-9]+){{2,}})"
+# A dotted chain that is not a version (1.234.567) and digits joined by underscores that are no
+# groups of three (400_0000, 400__000) are not a number this tool reads: each is one figure that is
+# not a number, so that no digit of it can be changed unseen.
+_CHAIN = rf"(?P<chain>{_EDGE}(?:[0-9]+(?:\.[0-9]+){{2,}}|(?!{_GROUPED})[0-9]+(?:_+[0-9]+)+))"
 _FIGURE = (
     rf"{_EDGE}"
-    rf"(?P<sign>(?<!/){_TEXT_SIGN}|(?i:minus|negative)\s+)?"
+    rf"(?P<sign>(?<!/)(?<!{_PERCENT_SIGNS}){_TEXT_SIGN}|(?i:minus|negative)\s+(?!{_EXEMPT_AHEAD}))?"
     rf"(?P<currency>{_CURRENCY})?"
     r"(?P<number>"
     r"(?P<numerator>[0-9]+)[/\N{FRACTION SLASH}]"
@@ -1754,8 +1982,9 @@ _FIGURE = (
     rf"(?:{_INTEGER}(?:\.(?P<fraction>[0-9]+))?|(?<!\.)\.(?P<bare>[0-9]+))(?:{_EXPONENT})?"
     rf"){_SIZE}?"
     r")"
-    rf"(?:{_JOIN}*(?:(?P<points>{_POINTS})|(?P<percentile>{_PERCENTILE})"
-    rf"|(?P<percent>{_PERCENT}|{_PERCENT_SIGNS}))|\s*(?P<code>{_CODE}))?"
+    rf"(?:{_JOIN}*(?i:in\s+)?(?:(?P<points>{_POINTS})|(?P<basis>{_BASIS})"
+    rf"|(?P<percentile>{_PERCENTILE})|(?P<percent>{_PERCENT}|{_PERCENT_SIGNS}))"
+    rf"|\s*(?P<code>{_CODE}))?"
 )
 _TOKEN = re.compile(rf"(?P<exempt>{_EXEMPT})|{_CHAIN}|{_FIGURE}")
 # The vulgar fractions: NFKC would glue the digit before one to its numerator (1½ is 11/2).
@@ -1765,34 +1994,93 @@ _VULGAR = re.compile(
 )
 _BRACKET_OPEN = re.compile(r"\(\s*\Z")
 _BRACKET_CLOSE = re.compile(r"\s*\)")
-# Characters that are drawn as nothing or as a blank and are no format character, so that the rule
-# for invisible characters would keep them: the four Hangul fillers are letters (a number after one
-# would be taken for a name) and the Braille blank is a symbol. What each is read as: nothing, or a
-# space. The report shows them as \uXXXX, and the word rules read them as they do.
-BLANKS: dict[str, str] = {
-    "\N{HANGUL CHOSEONG FILLER}": "",
-    "\N{HANGUL JUNGSEONG FILLER}": "",
-    "\N{HANGUL FILLER}": "",
-    "\N{HALFWIDTH HANGUL FILLER}": "",
-    "\N{BRAILLE PATTERN BLANK}": " ",
-}
+# The characters that draw as nothing or as a blank: the default-ignorable code points of Unicode
+# (format characters, the Hangul fillers, which are letters, and marks such as the variation
+# selectors), written once as ranges because the standard library has no such property; the other
+# format characters; and the Braille blank, a symbol that is drawn as a blank. Such a character can
+# cut the digits, the unit and the sign of a figure from each other, or stand for the space before
+# a number, without a trace.
+_IGNORABLE = frozenset(
+    code
+    for low, high in (
+        (0x00AD, 0x00AD),  # soft hyphen
+        (0x034F, 0x034F),  # combining grapheme joiner
+        (0x061C, 0x061C),  # Arabic letter mark
+        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers
+        (0x17B4, 0x17B5),  # Khmer inherent vowels
+        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator
+        (0x200B, 0x200F),  # zero-width space and joiners, left-to-right and right-to-left marks
+        (0x202A, 0x202E),  # embeddings and overrides of the text direction
+        (0x2060, 0x206F),  # word joiner, invisible operators, isolates, deprecated controls
+        (0x3164, 0x3164),  # Hangul filler
+        (0xFE00, 0xFE0F),  # variation selectors
+        (0xFEFF, 0xFEFF),  # zero-width no-break space
+        (0xFFA0, 0xFFA0),  # halfwidth Hangul filler
+        (0xFFF0, 0xFFF8),  # unassigned
+        (0x1BCA0, 0x1BCA3),  # shorthand format controls
+        (0x1D173, 0x1D17A),  # musical symbol beam and slur controls
+        (0xE0000, 0xE0FFF),  # tags and variation selectors supplement
+    )
+    for code in range(low, high + 1)
+)
+_BRAILLE_BLANK = "\N{BRAILLE PATTERN BLANK}"
+
+
+def is_blank(char: str) -> bool:
+    """True for a character that draws as nothing or as a blank: a default-ignorable code point, any
+    other format character (category Cf) or the Braille blank. The report shows each as \\uXXXX, and
+    the word rules of the verifier read the same characters through this predicate."""
+    return ord(char) in _IGNORABLE or char == _BRAILLE_BLANK or unicodedata.category(char) == "Cf"
+
+
+def _folded(text: str) -> str:
+    """The text with its character references decoded, in NFKC, a space put between a digit and a
+    vulgar fraction, which NFKC would glue to its numerator."""
+    return unicodedata.normalize("NFKC", _VULGAR.sub(" ", html.unescape(text)))
+
+
+def readings(text: str) -> tuple[str, ...]:
+    """What a blank character of the text may stand for: nothing, and when the text holds one, a
+    space too. A blank can be the gap before a number or a part of it (a unit, a sign), and no
+    single reading closes both, so the verifier reads such a text both ways (`scan` takes this as
+    `blank`) and refuses a figure that is wrong in either."""
+    return ("", " ") if any(map(is_blank, _folded(text))) else ("",)
+
+
 # An underscore run that does not stand between two letters or digits is Markdown emphasis (_5_,
 # __5__), not part of a name (x_5, __init__2).
 _EMPHASIS = re.compile(r"(?<!\w)_+|_+(?!\w)")
+# Emphasis between a sign, or a sign word, and its digits would hide the sign (-**11 pp**), so it is
+# dropped there. That holds for a dash that starts a word, after white space or an opening mark: a
+# dash right after a figure is a range (4%-**5%**) and keeps its marks, which `scan` allows around
+# the dash of a range.
+_EMPHASIS_MARKS = "*_`~"
+_SIGN_MARKS = re.compile(
+    rf"(?<![^\s(\[{{,:;])(?P<sign>{_TEXT_SIGN})[{_EMPHASIS_MARKS}]+(?={_CURRENCY}?\.?[0-9])"
+    rf"|(?<!\w)(?P<word>(?i:minus|negative))"
+    rf"(?P<between>[{_EMPHASIS_MARKS}]*\s[{_EMPHASIS_MARKS}\s]*)(?={_CURRENCY}?\.?[0-9])"
+)
+_WITHOUT_MARKS = str.maketrans("", "", _EMPHASIS_MARKS)
 
 
-def _plain(text: str) -> str:
-    """The text as the scanner reads it: character references decoded, NFKC, no invisible
-    characters, a blank read as one, digits written 0 to 9, emphasis underscores as spaces."""
+def _plain(text: str, blank: str | None = None) -> str:
+    """The text as the scanner reads it: character references decoded, NFKC, a blank character read
+    as `blank` (by default the Braille blank as a space and every other as nothing), digits written
+    0 to 9, emphasis between a sign and its digits dropped, other emphasis underscores as spaces."""
     kept = []
-    for char in unicodedata.normalize("NFKC", _VULGAR.sub(" ", html.unescape(text))):
-        if char in BLANKS:
-            kept.append(BLANKS[char])
+    for char in _folded(text):
+        if is_blank(char):
+            read_as = " " if char == _BRAILLE_BLANK else ""
+            kept.append(read_as if blank is None else blank)
         elif (digit := unicodedata.digit(char, None)) is not None:
             kept.append(str(digit))
-        elif unicodedata.category(char) != "Cf":
+        else:
             kept.append(char)
-    return _EMPHASIS.sub(lambda run: " " * len(run[0]), "".join(kept))
+    signed = _SIGN_MARKS.sub(
+        lambda found: found["sign"] or found["word"] + found["between"].translate(_WITHOUT_MARKS),
+        "".join(kept),
+    )
+    return _EMPHASIS.sub(lambda run: " " * len(run[0]), signed)
 
 
 def _decimals_of(value: float) -> int:
@@ -1823,6 +2111,8 @@ def _figure(match: re.Match[str], plain: str) -> Figure:
         unit: Unit | None = "percent"
     elif match["percentile"]:
         unit = "percentile"
+    elif match["basis"]:
+        unit = "basis_points"
     elif match["points"]:
         unit = "pp"
         if not match["sign"] and _BRACKET_OPEN.search(before) and _BRACKET_CLOSE.match(plain, end):
@@ -1846,21 +2136,29 @@ def _figure(match: re.Match[str], plain: str) -> Figure:
     )
 
 
-def scan(text: str) -> tuple[Figure, ...]:
+# What may stand between the two ends of a range: marks around the word and or around a dash.
+_BETWEEN_AND = re.compile(rf"{_MARKS}*and{_MARKS}*", re.IGNORECASE)
+_RANGE_DASH = re.compile(rf"{_MARKS}*[{_DASHES}]{_MARKS}*")
+
+
+def scan(text: str, blank: str | None = None) -> tuple[Figure, ...]:
     """Return the claimable numbers of a text; ids, versions and constants are not returned, and
     dates are read by `scan_dates`.
 
-    A range written with a dash (5-7%) hedges both ends and so does "between 5% and 7%"; a range
-    written with "to" ("from 4.2% to 4.6%") does not: each end must then equal an entry.
+    A range written with a dash (5-7%) hedges both ends and so does "between 5% and 7%", also when
+    emphasis, quotes or brackets set its ends off; a range written with "to" ("from 4.2% to 4.6%")
+    does not: each end must then equal an entry. `blank` is what each character that draws as
+    nothing or as a blank is read as ("" or " "; see `readings`); by default the Braille blank is
+    read as a space and every other as nothing.
     """
-    plain = _plain(text)
+    plain = _plain(text, blank)
     found = [_figure(m, plain) for m in _TOKEN.finditer(plain) if m["exempt"] is None]
     for i in range(1, len(found)):
         before, here = found[i - 1], found[i]
-        gap = plain[before.end : here.start]
-        if before.hedge == "between" and re.fullmatch(r"\s+and\s+", gap, re.IGNORECASE):
+        between = plain[before.end : here.start]
+        if before.hedge == "between" and _BETWEEN_AND.fullmatch(between):
             found[i] = replace(here, hedge="between")
-        elif re.fullmatch(r"\s*[-\N{HYPHEN}-\N{HORIZONTAL BAR}]\s*", gap):
+        elif _RANGE_DASH.fullmatch(between):
             found[i - 1] = replace(before, hedge="range")
             found[i] = replace(here, hedge="range")
     return tuple(found)
@@ -2001,6 +2299,7 @@ _SHIFT: dict[tuple[Unit | None, Unit | None], int] = {
     ("money", "money"): 0,
     ("money", None): 0,
     ("percentile", "percentile"): 0,  # a text that writes a percentile can be quoted as written
+    ("basis_points", "basis_points"): 0,  # and so can one that writes basis points
 }
 
 
@@ -2058,9 +2357,11 @@ _PARTS = r"(?!\s+(?:arms?|variants?|groups?|reviews?|checks?|rules?|comparisons?
 _RUN = rf"(?:[\s-]+(?:{_NUMBER_WORDS}|and)){{0,5}}"
 _SPELLED = re.compile(
     r"(?<!\w)(?i:"
-    # a percent or a multiple: twelve%, ten per cent, a ten-percentage-point gain, three times
+    # a percent or a multiple: twelve%, ten per cent, a ten-percentage-point gain, three times; the
+    # words that are plain English too (point, percentage) count behind a hyphen: twelve-point
     rf"(?:{_NUMBER_WORDS}){_RUN}"
-    rf"(?:{_JOIN}+(?:{_POINT_WORDS}|{_PERCENT_WORDS}|times|x)(?!\w)|\s*{_PERCENT_SIGNS})"
+    rf"(?:{_JOIN}+(?:{_POINT_WORDS}|{_PERCENT_WORDS}|{_BASIS_WORDS}|times|x)(?!\w)"
+    rf"|[\-\N{{HYPHEN}}](?:{_PLAIN_POINTS}|{_PLAIN_PERCENT})(?!\w)|\s*{_PERCENT_SIGNS})"
     rf"|(?:{_NUMBER_WORDS})-?fold"
     r"|halv(?:e|ed|ing)|doubl(?:e|es|ed|ing)|twice|tripl(?:e|es|ed|ing)|thrice"
     r"|(?:quadr|quint|sext|sept|oct|dec)upl(?:e|es|ed|ing)|trebl(?:e|es|ed|ing)"
@@ -2076,14 +2377,14 @@ _SPELLED = re.compile(
 _NUMBER_WORD = re.compile(rf"(?<!\w)(?i:{_NUMBER_WORDS})(?![\w-])")
 
 
-def spelled_quantities(text: str) -> tuple[str, ...]:
+def spelled_quantities(text: str, blank: str | None = None) -> tuple[str, ...]:
     """Return quantities written in words that code cannot check: a percent or a multiple
     (ten percent, doubled), a fraction (half, a third), a ratio (one in five) or a count from three
     up (nine hundred players, a dozen); not a count of the parts of a test (three arms), and not
     the size after digits (1.2 million), which is part of the figure that `scan` reads: only that
     word is left out, so a run of number words that goes on after it (4 hundred and fifty) is
-    listed."""
-    plain = _plain(text)
+    listed. `blank` is as for `scan`."""
+    plain = _plain(text, blank)
     sizes = {
         match.start("word"): match.end("word") for match in _TOKEN.finditer(plain) if match["word"]
     }
@@ -2099,12 +2400,13 @@ def spelled_quantities(text: str) -> tuple[str, ...]:
 
 ```text
 $ python -m pytest tests/test_figures.py -q
-........................................................................ [ 22%]
-........................................................................ [ 44%]
-........................................................................ [ 67%]
-........................................................................ [ 89%]
-..................................                                       [100%]
-322 passed in 0.XXs
+........................................................................ [ 17%]
+........................................................................ [ 35%]
+........................................................................ [ 52%]
+........................................................................ [ 70%]
+........................................................................ [ 88%]
+.................................................                        [100%]
+409 passed in 0.XXs
 ```
 
 ```text
@@ -2127,26 +2429,26 @@ $ python -c "from analyst_iv.figures import scan; print(scan('fell by -3.2% (p =
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **589 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 587 were refused by at least one test and 2 were refused by no test; the 2 are listed with the reason given for it under *Mutation evidence*.
-Each replaced one piece of a pattern, a word list, a message or a number of `figures.py` (the copy under test was checked to be the one imported); a change that only broke the module, such as a name that does not exist or a pattern that does not compile, was not counted. The first group has one line per rule of the first version, with every word, mark, unit, exemption and number word removed once; the second was made for the fixes of the review (what a renderer shows, a unit after a letter, a size, a dash and brackets, points in a paragraph, the comparators, quantities in words). The tests were also taken apart: of the 178 rows of the first complete version 135 are the only catcher of at least one of the writers' changes and the other 43 are reference rows (the examples that the design and the review name) or rows that share a rule with another; of the 71 rows added for the fixes, 61 are the only catcher of at least one of the writers' changes made for them, and the other ten are the review's own examples or `one-fifth`. The group that closed the review's findings on numbers in sentences made 115 more changes (a word of each new list, a mark of the hedge row, a branch of the date reading, each sign character) and every one is refused; its first run left 11 of its 112 alive: two did nothing and were cut from the code (an underscore removed from digits that `float` reads as they are, and a conversion of an instant to UTC that comparing two instants does anyway) and the other nine each got a row or a longer row, and a second run left three (the opening marks of the hedge row), which got a longer row. The changes that no test refuses are equivalent or cannot be told apart: the unit-after-digits rule tried right after a digit, and a sign before digits that follow a letter.
+The writers made **692 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 686 were refused by at least one test and 6 were refused by no test; the 6 are listed with the reason given for it under *Mutation evidence*.
+Each replaced one piece of a pattern, a word list, a message or a number of `figures.py` (the copy under test was checked to be the one imported); a change that only broke the module, such as a name that does not exist or a pattern that does not compile, was not counted. The first group has one line per rule of the first version, with every word, mark, unit, exemption and number word removed once; the second was made for the fixes of the review (what a renderer shows, a unit after a letter, a size, a dash and brackets, points in a paragraph, the comparators, quantities in words). The tests were also taken apart: of the 178 rows of the first complete version 135 are the only catcher of at least one of the writers' changes and the other 43 are reference rows (the examples that the design and the review name) or rows that share a rule with another; of the 71 rows added for the fixes, 61 are the only catcher of at least one of the writers' changes made for them, and the other ten are the review's own examples or `one-fifth`. The group that closed the review's findings on numbers in sentences made 115 more changes (a word of each new list, a mark of the hedge row, a branch of the date reading, each sign character) and every one is refused; its first run left 11 of its 112 alive: two did nothing and were cut from the code (an underscore removed from digits that `float` reads as they are, and a conversion of an instant to UTC that comparing two instants does anyway) and the other nine each got a row or a longer row, and a second run left three (the opening marks of the hedge row), which got a longer row. The group that closed the residues of the number readings made 103 more changes of `figures.py` (the table of blank characters, the predicate and the two readings, the emphasis dropped before a sign and the look-ahead of a sign word, a dash after a percent sign, the words after `in`, basis points, the spaced sizes, the underscore groups, the marks and the case of a range gap, and the three changes of the earlier group that had stayed alive: an emphasis run read as nothing, a sign word glued to its digits and a capitalised one) and 99 are refused; the first run left 19 alive, three of which got a row (a bare decimal and a currency behind emphasis, `4000_000`, `between 4% AND 5%`, `32.25 IN PERCENT`, an underscore between digits and a comma, a text read once, a quantity in words whose space is a blank character). The changes that no test refuses are equivalent or cannot be told apart: the unit-after-digits rule tried right after a digit, a sign before digits that follow a letter, and the four last listed.
 
 ### Step 6 — commit
 
 ```bash
 (
   cd "$(git rev-parse --show-toplevel)" &&
-  git add analyst-iv/src/analyst_iv/figures.py analyst-iv/tests/test_figures.py &&
+  git add analyst-iv/src/analyst_iv/figures.py analyst-iv/tests/blanks.py analyst-iv/tests/test_figures.py &&
   git commit -m "feat(analyst-iv): add the number matcher with its cell grammar and hedge words"
 )
 ```
 
 **Limits.**
-- Not done on purpose: whether a right number belongs to the right arm or metric and whether a cited entry is relevant (the verifier's README says so); quantities in words that `spelled_quantities` does not find (`one` and `two` alone, which are in every sentence about the test, `zero`, a vague amount such as `most`, `several` or `the majority`, a score that is not `scores of`, `once`); a hedge that does not stand next to its figure (`nearly all 5,000 players`, `about every 5%`) or that is set off by anything but the marks listed (`about <b>5%</b>`), a comparator that is not on the list (`minimum`, `capped at`, `within`, `north of`) or a trailing hedge other than `(about)`, `give or take`, `or so`, `or more` and the forms like it; a comma decimal, which is read as two figures (T20 builds its own forms for its by-value scan for that reason); a number glued to a letter that carries no unit (`x10`, `N99`), because a figure may not start right after a letter, a digit or an underscore unless a unit follows it (`was4.9%` is the figure 4.9%), and names such as `RES-001`, `COVID-19`, `x1000`, `CTR-99` and `90-day` keep their digits: exempting them only where the same text stands in a ledger entry would refuse `7-day` whenever the data spells the metric `purchases_7d`, and the numbers that matter in a readout (rates, counts, differences, p values) carry a unit or stand in no such shape; a size that is not `k`, `K`, `M`, `MM`, `B`, `bn`, `mn`, `mil`, `mio`, `Mrd`, `tn`, `lakh`, `lac`, `crore`, `thousand`, `million`, `billion`, `trillion` or `hundred` (`400m`, `5 k` and `400 mln` are read as 400, 5 and 400); a word for points or percent that is not on the lists (`bps`, `pct pts`, `0.11 of a point`), which leaves the digits a plain number; a character that looks like a minus and is not one of those listed; a date that is not ISO (`May 20`, `20/05/2026`), which is read as its numbers, and an instant without a zone, which is read as UTC; a direction word, which carries no sign (`2.00 pp lower`, `a loss of 2.00 pp`, `fell by 2.00 pp`: V2 asks for `-2.00 pp`), and a minus set apart from its digits by a space, which is a dash; brackets around points with no sign only (`(+0.4 pp)` is plus 0.4), not around a percent or a count (`(47.9%)` is read as 47.9%).
+- Not done on purpose: whether a right number belongs to the right arm or metric and whether a cited entry is relevant (the verifier's README says so); quantities in words that `spelled_quantities` does not find (`one` and `two` alone, which are in every sentence about the test, `zero`, a vague amount such as `most`, `several` or `the majority`, a score that is not `scores of`, `once`); a hedge that does not stand next to its figure (`nearly all 5,000 players`, `about every 5%`) or that is set off by anything but the marks listed (`about <b>5%</b>`), a comparator that is not on the list (`minimum`, `capped at`, `within`, `north of`) or a trailing hedge other than `(about)`, `give or take`, `or so`, `or more` and the forms like it; a comma decimal, which is read as two figures (T20 builds its own forms for its by-value scan for that reason); a number glued to a letter that carries no unit (`x10`, `N99`), because a figure may not start right after a letter, a digit or an underscore unless a unit follows it (`was4.9%` is the figure 4.9%), and names such as `RES-001`, `COVID-19`, `x1000`, `CTR-99` and `90-day` keep their digits: exempting them only where the same text stands in a ledger entry would refuse `7-day` whenever the data spells the metric `purchases_7d`, and the numbers that matter in a readout (rates, counts, differences, p values) carry a unit or stand in no such shape; a size that is not `k`, `K`, `M`, `MM`, `B`, `bn`, `mn`, `mil`, `mio`, `Mrd`, `tn`, `lakh`, `lac`, `crore`, `thousand`, `million`, `billion`, `trillion` or `hundred` (`400m`, `5 k` and `400 mln` are read as 400, 5 and 400); a word for points or percent that is not on the lists (`pct pts`, `0.11 of a point`), which leaves the digits a plain number; emphasis between a sign and its digits is dropped only for a dash that starts a word and only for emphasis, so `-"11 pp"` and `-(**11 pp**)` are plus 11; a character that looks like a minus and is not one of those listed; a date that is not ISO (`May 20`, `20/05/2026`), which is read as its numbers, and an instant without a zone, which is read as UTC; a direction word, which carries no sign (`2.00 pp lower`, `a loss of 2.00 pp`, `fell by 2.00 pp`: V2 asks for `-2.00 pp`), and a minus set apart from its digits by a space, which is a dash; brackets around points with no sign only (`(+0.4 pp)` is plus 0.4), not around a percent or a count (`(47.9%)` is read as 47.9%).
 - Strict on purpose, and repaired by rewording: `over`, `under`, `at least`, `more than` and the comparators hedge the figure next to them, so `ran over 14 days` and `p < 0.05` are hedged; `50/50` is the quotient 1, so a sentence that writes a split that way is refused (write `50% each`); a year (`2026`) and a count (`7 days`, `3 arms`) are figures and must equal an entry; `1.2 to 3.4 pp` is two exact figures and the first, having no unit of its own, is refused against a pp entry (write `1.2 pp to 3.4 pp`). How often real model prose trips these is not measured here; the live run (T25) records the drop rate per rule.
 - `entry_figures` takes the number from the entry's text and only the unit from the entry (`value` is not compared, and V2 follows the text): the two are the same number for every entry a reader or T08 writes, and a test would have to invent an entry whose value contradicts its text.
 - Not tested: that the module imports nothing but `vocab` (a cycle with the ledger would show as an import error at once, and T00's boundary test covers only Referee, numpy, scipy and yaml).
 - `read_figure` expects text that the readers have already trimmed and cleaned, reads `12,345` as US thousands (a European export is the residual risk the README states) and treats a text of more than 80 characters as text.
-- Checks outside the plan, made once while the task was built (and, for the last, again for the fixes of the review) and not repeated by the replay: 260,636 sentences written by an independent half-up formatter (the `decimal` module, from random entries of every unit, at every precision the unit allows) all agreed and the same sentences with the last digit changed did not; 120,000 random strings of digits, signs, units, hedge words and invisible characters never raised, returned their figures in order and at their offsets, and 200 KB of digits, spaces, dots, number words or hedges were scanned in under a second; 150,000 random strings of 1 to 8 tokens (with and without spaces) read by the module before and after the fixes differed only where a fix says they should (a character reference, a vulgar fraction, a dash, a size, a unit after a letter, a bracket, a comparator word), and so did 320,000 more strings and the 6,096 distinct sentences of the reviewers' attacks before and after the fixes for numbers in sentences (a blank letter, a digit form, an underscore, a unit word, a size, a mark between a hedge and its figure, a minus), in the places that each of those fixes names. One slow case is known and not fixed here: 200 KB of digits written right after a letter take 44 seconds to scan, 52 before the fixes, because every position of the run is tried by the exemptions; it can slow a run, not change its result.
+- Checks outside the plan, made once while the task was built (and, for the last, again for the fixes of the review) and not repeated by the replay: 260,636 sentences written by an independent half-up formatter (the `decimal` module, from random entries of every unit, at every precision the unit allows) all agreed and the same sentences with the last digit changed did not; 120,000 random strings of digits, signs, units, hedge words and invisible characters never raised, returned their figures in order and at their offsets, and 200 KB of digits, spaces, dots, number words or hedges were scanned in under a second; 150,000 random strings of 1 to 8 tokens (with and without spaces) read by the module before and after the fixes differed only where a fix says they should (a character reference, a vulgar fraction, a dash, a size, a unit after a letter, a bracket, a comparator word), and so did 320,000 more strings and the 6,096 distinct sentences of the reviewers' attacks before and after the fixes for numbers in sentences (a blank letter, a digit form, an underscore, a unit word, a size, a mark between a hedge and its figure, a minus), in the places that each of those fixes names. Differentials for the fixes of the residues of that review (a blank character in any place of a figure, units after `in`, spaced sizes, odd underscores, ranges set off by marks, sign words): 120,000 random strings of the old vocabulary read before and after differ in 8, each a dash right after a percent sign that is now a range, the three README examples and 63 files of 3,529 facts are read alike, and 100,000 characters of marks, spaces, digits, `minus`, underscores, `in` and sizes scan in under a second. One slow case is known and not fixed here: 200 KB of digits written right after a letter take 42 seconds to scan, 52 before the fixes, because every position of the run is tried by the exemptions; it can slow a run, not change its result.
 - Not verified: any real model's prose (there is no API key here); the strictness of the verifier on it is the first measurement of the live run.
 
 ## Task T02 — Ledger: evidence entries, stable ids, trust levels
@@ -16620,13 +16922,14 @@ Each replaced one piece of text of `inputs.py`, and for the fixes of the review 
 
 ### Step 1 — write the failing tests
 
-Five tests, 53 collected cases, none of which needs a key or a network and none of which calls a model. The sentences are built by hand, not parsed, and checked against a small hand-made ledger written the way the readers and T08 write entries: a paragraph that holds three figures, one of them hedged (`about 4.6%`), a cell `4.60%`, a hedged cell `about 5%`, two counts as Referee prints them, a finding's title that holds no figure, a paragraph of six numbers, a paragraph with points (`0.4 pp`), another with a plain `4.91` and another with points in brackets (`(0.3 pp)`), a paragraph with a date and an instant, another that hedges its figure with emphasis (`about **5%**`), and five computed entries (the two ends of the interval in points, a loss in points, a fraction and an amount of money). In the two tables each row is a faithful sentence, which must pass, and the one edit that makes it wrong, which must get exactly the lines named: a row cannot fail for any other reason, and a verifier that refused everything would fail the faithful half of every row. The last test reads the ledger of a real clean run (2 seconds the first time, shared by the session). How a figure is read (signs, units, rounding, the hedge words) is T01's and has its own tests; a row here shows that the verifier applies them and what it says when they refuse. `Source` and the helper functions of the module have no test of their own.
+Six tests, 202 collected cases, none of which needs a key or a network and none of which calls a model. The sentences are built by hand, not parsed, and checked against a small hand-made ledger written the way the readers and T08 write entries: a paragraph that holds three figures, one of them hedged (`about 4.6%`), a cell `4.60%`, a hedged cell `about 5%`, two counts as Referee prints them, a finding's title that holds no figure, a paragraph of six numbers, a paragraph with points (`0.4 pp`), another with a plain `4.91` and another with points in brackets (`(0.3 pp)`), a paragraph with a date and an instant, another that hedges its figure with emphasis (`about **5%**`), four paragraphs that count something with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`), four that write a range with marks around its ends (`between **4%** and **5%**`, `**4%**–**5%**`, `(4%)-(5%)`, `4%-5%`), and five computed entries (the two ends of the interval in points, a loss in points, a fraction and an amount of money). In the two tables each row is a faithful sentence, which must pass, and the one edit that makes it wrong, which must get exactly the lines named: a row cannot fail for any other reason, and a verifier that refused everything would fail the faithful half of every row. The last test reads the ledger of a real clean run (2 seconds the first time, shared by the session). How a figure is read (signs, units, rounding, the hedge words) is T01's and has its own tests; a row here shows that the verifier applies them and what it says when they refuse. `Source` and the helper functions of the module have no test of their own.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
-| `test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (25 rows) | A citation dropped, so that the number is another entry's: the line names the entry that has it and says that the sentence does not cite it. A cited entry that holds no figure (a finding's title): the line says no cited entry has the number. A number in the `test` of a hypothesis, a second place to write one: the line says "in the test" and lists the figures of the cited entry, the hedged one with its hedge. Two wrong numbers in one sentence: a line for each, in text order, each in the wording of the repair line (`202,430 is not 202433 (E4), 202519 (E5) at the stated rounding; quote the figure as the evidence writes it`). A paragraph of six figures: the line names four and counts the other two. `5.0%` against a cell `about 5%`, the spec's own example of precision laundering: more digits than the entry has, refused, with the entry's hedge in the line. A quantity in words (`doubled`, `ten percent`): a line for each, asking for digits. Points written in a paragraph (`0.4 pp`) are quoted back as written and a hundred times that (`40 pp`) is refused with the paragraph's own words in the line. When the digits fit a cited entry with another unit or the other sign the line says which and what to write: `4.91` for a difference in points (`it fits E9 in points: write pp`), `21.25` for a fraction (`as a percent: write %`), `202,433%` for a count (`as a plain number: write no unit`), `0.71%` for money (`as money: write the currency sign`), `a loss of 2.00 pp` for an entry of -2.00 pp (`E10 is negative: quote it with its minus sign, which a loss or a fall in words does not carry`) and `-4.91 pp` for an entry of +4.91 pp (`write it without a minus sign`); the advice looks at every cited entry and comes before the line that names an uncited entry that has the same digits. Points in brackets with no sign (`(4.91 pp)`, a negative as a spreadsheet writes it) are refused with a line that says so, and so is a number that a cited entry writes in brackets (`0.3 pp` for `(0.3 pp)`), which no sentence can match: the line names the entry and says to use another that writes the number with its sign, or to leave it out. A number behind a Hangul filler or between underscores is read and refused; a word for points after the raw fraction (`0.0491 percentage-points` for 4.91 pp) is refused with the advice to write no unit, while `4.91 percentage-points` passes; a size word that multiplies the number (`202,433 mil`) and a minus written as a word on a positive entry (`minus 4.91 pp`) are refused. A date or an instant that the cited entries do not hold is refused in the words of a figure's line: another instant, another day, a moment where the entry writes a day, and a date that only an uncited entry holds (the line names that entry), each naming the dates and instants of the cited entries, or saying that none writes one. | The central promise and its second channel (a number written in a hypothesis's test is as visible to the reader as one in the text); the "drop a citation" case of the spec's Testing bullet; a repair line that does not say what to write, so that the model's two repairs are spent guessing; a message as long as the entry (a table pasted into a brief is one paragraph with hundreds of figures); a figure in words that evades the check; points that a document writes and no sentence can quote back, or a hundred times as large; a line that says only `quote the figure as the evidence writes it` when the unit or the sign is the whole mistake, so that a repair round is spent guessing, a line that says `0.3 pp is not 0.3 pp (E14)` of a number that the cited entry writes in brackets, and an `a loss of 2.00 pp` that passes for a gain. A wrong number behind a blank letter or a unit word, a size or a minus that the matcher reads differently from a person, and a wrong export time or test date, which the gates on open outcome windows and on a short test rest on, passing V2. |
-| `test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes` (9 rows) | `over 5%` and `above 5%` for a cell that says `4.60%` (5 is 4.60 rounded, but 4.60 is not over or above 5); `5%` for a cell that says `about 5%` (the hedge dropped); `nearly 5%` for the same cell (another hedge is another claim); `about 4.2%` where the paragraph says `4.2%` exactly and `about 4.6%` hedged, which the faithful sentence repeats as the paragraph has it (each figure of a paragraph has its own hedge); `5%` for a paragraph that writes `about **5%**`, the hedge that a brief sets off with emphasis; an interval written with a dash or with `between` (`4.91 pp–17.09 pp`, `between 4.91 pp and 17.09 pp`) against two exact entries, which hedges both ends, so that each end gets a line that ends with how to write an interval (`from A to B` or `A and B`, each end with its unit), while a range over an entry that is itself hedged keeps the plain advice. | Rounding laundering: an approximate source shown as exact, an exact one shown as approximate, V6's own example; a flag per entry that would hedge every figure of a paragraph because one is hedged; a hedge lost to markup; an interval that the README tells the sender to write and the line then refuses without saying what to write. |
-| `test_honest_sentences_pass` (17 rows) | `4.6%` and `about 4.6%` each pass when the sentence cites a paragraph that says it with a hedge and a cell that says it without; a cite that is not in the ledger neither fails nor raises (V1 reports it); a cell that says `about 5%` is quoted with `approximately`, `approx.`, `approx`, `roughly`, `around`, `circa`, `~` or `≈`, which are the same hedge; the instant of an entry written with another offset and the day it falls on, two dates of one entry and a date of the second of two cited entries pass, `approximately 5%` passes for a paragraph that writes `about **5%**`, and `minus 2.00 pp` passes for a loss of 2.00 pp. | A V6 that refuses a faithful sentence because another cited entry hedges the same number, or that lets only the first or the last cited entry decide; a V6 that refuses `roughly 5%` for `about 5%`, so that a synonym costs a repair round and the report loses a true sentence; a verifier that raises on the ids V1 is about to report, so that one malformed cite stops the whole run; a date read from the first cited entry only, or an instant refused for the offset it is written with. |
+| `test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (39 rows) | A citation dropped, so that the number is another entry's: the line names the entry that has it and says that the sentence does not cite it. A cited entry that holds no figure (a finding's title): the line says no cited entry has the number. A number in the `test` of a hypothesis, a second place to write one: the line says "in the test" and lists the figures of the cited entry, the hedged one with its hedge. Two wrong numbers in one sentence: a line for each, in text order, each in the wording of the repair line (`202,430 is not 202433 (E4), 202519 (E5) at the stated rounding; quote the figure as the evidence writes it`). A paragraph of six figures: the line names four and counts the other two. `5.0%` against a cell `about 5%`, the spec's own example of precision laundering: more digits than the entry has, refused, with the entry's hedge in the line. A quantity in words (`doubled`, `ten percent`): a line for each, asking for digits. Points written in a paragraph (`0.4 pp`) are quoted back as written and a hundred times that (`40 pp`) is refused with the paragraph's own words in the line. When the digits fit a cited entry with another unit or the other sign the line says which and what to write: `4.91` for a difference in points (`it fits E9 in points: write pp`), `21.25` for a fraction (`as a percent: write %`), `202,433%` for a count (`as a plain number: write no unit`), `0.71%` for money (`as money: write the currency sign`), `a loss of 2.00 pp` for an entry of -2.00 pp (`E10 is negative: quote it with its minus sign, which a loss or a fall in words does not carry`) and `-4.91 pp` for an entry of +4.91 pp (`write it without a minus sign`); the advice looks at every cited entry and comes before the line that names an uncited entry that has the same digits. Points in brackets with no sign (`(4.91 pp)`, a negative as a spreadsheet writes it) are refused with a line that says so, and so is a number that a cited entry writes in brackets (`0.3 pp` for `(0.3 pp)`), which no sentence can match: the line names the entry and says to use another that writes the number with its sign, or to leave it out. A number behind a Hangul filler or between underscores is read and refused, and so is one that a blank character written as a reference (`&#x200b;`) leaves hidden; a wrong number that both readings of a text find is said once, and one that only the second reading finds is said after those of the first; a quantity in words whose space is a blank character (`ten` and a zero-width space and `percent`) is refused; digits joined by underscores that are no groups of three (`202_4330`) are refused as a number that cannot be compared; a word for points after the raw fraction (`0.0491 percentage-points` for 4.91 pp) is refused with the advice to write no unit, while `4.91 percentage-points` passes (the other words, `in points`, `in pp`, `pps`, `in percentage points`, `bps` and `percentages`, are T01's); a size word that multiplies the number (`202,433 mil`) and a minus written as a word on a positive entry (`minus 4.91 pp`) are refused, and so is the same minus, or a hyphen or a minus sign, with emphasis between it and its digits (`-**4.91 pp**`, `minus **4.91 pp**`, ``negative `4.91 pp` ``, U+2212 and `_4.91 pp_`) on an entry of +4.91 pp, while the same forms of -2.00 pp pass for a loss. A count that a cited paragraph writes with the word points (`5-point`, `3 points`, `11 pts`, `2 percentage-point`) is refused when a sentence quotes the digits without the word, with a line that says that the entry writes it with the word points and to write it as the entry does, and not that it is a number of points: the word may be a count; a count of points quoted with a percent unit (`0.05 percent` for `5-point`) is told to write no unit. A date or an instant that the cited entries do not hold is refused in the words of a figure's line: another instant, another day, a moment where the entry writes a day, and a date that only an uncited entry holds (the line names that entry), each naming the dates and instants of the cited entries, or saying that none writes one. | The central promise and its second channel (a number written in a hypothesis's test is as visible to the reader as one in the text); the "drop a citation" case of the spec's Testing bullet; a repair line that does not say what to write, so that the model's two repairs are spent guessing; a message as long as the entry (a table pasted into a brief is one paragraph with hundreds of figures); a figure in words that evades the check; points that a document writes and no sentence can quote back, or a hundred times as large; a line that says only `quote the figure as the evidence writes it` when the unit or the sign is the whole mistake, so that a repair round is spent guessing, a line that says `0.3 pp is not 0.3 pp (E14)` of a number that the cited entry writes in brackets, and an `a loss of 2.00 pp` that passes for a gain. A wrong number behind a blank letter or a unit word, a size or a minus that the matcher reads differently from a person, and a wrong export time or test date, which the gates on open outcome windows and on a short test rest on, passing V2. A count of risks or levels told to write pp, which is false for it. |
+| `test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes` (14 rows) | `over 5%` and `above 5%` for a cell that says `4.60%` (5 is 4.60 rounded, but 4.60 is not over or above 5); `5%` for a cell that says `about 5%` (the hedge dropped); `nearly 5%` for the same cell (another hedge is another claim); `about 4.2%` where the paragraph says `4.2%` exactly and `about 4.6%` hedged, which the faithful sentence repeats as the paragraph has it (each figure of a paragraph has its own hedge); `5%` for a paragraph that writes `about **5%**`, the hedge that a brief sets off with emphasis; an interval written with a dash or with `between` (`4.91 pp–17.09 pp`, `between 4.91 pp and 17.09 pp`) against two exact entries, which hedges both ends, so that each end gets a line that ends with how to write an interval (`from A to B` or `A and B`, each end with its unit), while a range over an entry that is itself hedged keeps the plain advice; `5%` for each of four ranges that an entry writes with marks around the ends (`between **4%** and **5%**`, `**4%**–**5%**`, `(4%)-(5%)`, `4%-5%`), which hedge both ends, and a hedge that two readings of a sentence write differently (`mo` and a zero-width space and `re than 5%`), which gets a line for each. | Rounding laundering: an approximate source shown as exact, an exact one shown as approximate, V6's own example; a flag per entry that would hedge every figure of a paragraph because one is hedged; a hedge lost to markup, so that `5%` passed for a range written `between **4%** and **5%**`; an interval that the README tells the sender to write and the line then refuses without saying what to write. |
+| `test_honest_sentences_pass` (21 rows) | `4.6%` and `about 4.6%` each pass when the sentence cites a paragraph that says it with a hedge and a cell that says it without; a cite that is not in the ledger neither fails nor raises (V1 reports it); a cell that says `about 5%` is quoted with `approximately`, `approx.`, `approx`, `roughly`, `around`, `circa`, `~` or `≈`, which are the same hedge; the instant of an entry written with another offset and the day it falls on, two dates of one entry and a date of the second of two cited entries pass, `approximately 5%` passes for a paragraph that writes `about **5%**`, `minus 2.00 pp` passes for a loss of 2.00 pp, an emoji with a variation selector and a joiner passes (its two readings find the same figures), so do `no negative 7-day effect` (a name, not a figure), `between 4% and 5%` for a range that an entry writes in bold and `4.91 in percentage points` for a true figure. | A V6 that refuses a faithful sentence because another cited entry hedges the same number, or that lets only the first or the last cited entry decide; a V6 that refuses `roughly 5%` for `about 5%`, so that a synonym costs a repair round and the report loses a true sentence; a verifier that raises on the ids V1 is about to report, so that one malformed cite stops the whole run; a date read from the first cited entry only, or an instant refused for the offset it is written with. |
+| `test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space` (126 cases: 18 characters in 7 places) | One character of each of the 17 ranges of the default-ignorable code points and the Braille blank (`tests/blanks.py`) in each of seven places of a sentence: in place of the space before a number (`had` and the character and `202430`), inside the digits, between the digits and a percent sign, inside `pp`, between a minus sign and its digits, between the word `minus` and its digits, and after the number. A wrong figure is refused in every place, because one of the two readings (as nothing and as a space) reads it; a right figure passes where both readings are right (in place of the space, between the digits and the percent sign, after the number) and is refused where the two readings are two different numbers, units or signs (inside the digits, inside `pp`, after a sign or the word `minus`), which is what makes the character harmless. | A figure hidden behind a character that is no gap and no letter: a filler or a zero-width space in place of the space (`assigned` and `987` read as one name), a variation selector between `0.3225` and `%` (the plain number, which matches the raw fraction a hundred times too small), one inside `pp` or between a minus sign and its digits (the sign cut off, so that +11 passes for -11); a range of the table that one case does not reach. |
 | `test_every_problem_names_its_sentence_in_order_and_can_be_repaired` | Three sentences, the middle one faithful: the problems come in sentence order, a sentence's text before its test, each with the code (V2, V6, V2) and the id of its own sentence, each repairable, and the line of a test figure starts with `in the test`. | A problem that names the wrong sentence, so that the drop step removes an honest one; only the first sentence or the first problem of a sentence reported, one fault fixed per round when the model has two repairs; a V2 or V6 problem that the repair loop would not send back. |
 | `test_every_number_of_a_real_run_can_be_quoted_and_a_changed_one_cannot` | In the ledger of the clean 21-day run (T08's entries, Referee's own digits) every entry that holds a number is quoted by a sentence that cites only it: as its text writes it, and, for a fraction or a difference of rates, as the same digits moved two places with `%` or ` pp` (the most digits the entry allows); each sentence passes. The same sentence with the first digit of the text changed gets exactly one V2 line. | The two tasks not fitting: a verifier that takes the figures of an entry from its text alone (`35.4%` for a fraction would then be refused, which no hand-made row shows because none has a fraction or a difference of rates), a T08 format that the matcher reads differently from its value, an honest report emptied by V2. |
 
@@ -16658,6 +16961,7 @@ from analyst_iv.figures import read_figure
 from analyst_iv.ledger import Fact, Ledger, build_ledger
 from analyst_iv.verify_figures import check_figures
 from analyst_iv.vocab import Unit
+from tests.blanks import BLANK_CHARACTERS
 from tests.referee_runs import clean_run
 
 
@@ -16727,6 +17031,14 @@ LEDGER = build_ledger(
         ),
         parsed("", "Baseline conversion is about **5%** per the brief.", "paragraph 8"),  # E16
         computed("upper end of the interval", "0.170872", "pp"),  # E17
+        parsed("", "The scale is a 5-point scale.", "paragraph 9"),  # E18, a count with the word
+        parsed("", "The brief names 3 points of risk.", "paragraph 10"),  # E19
+        parsed("", "Lift: 11 pts.", "paragraph 11"),  # E20
+        parsed("", "The MDE is 2 percentage-point.", "paragraph 12"),  # E21
+        parsed("", "Baseline conversion is between **4%** and **5%**.", "paragraph 13"),  # E22
+        parsed("", "Baseline conversion is **4%**\N{EN DASH}**5%**.", "paragraph 14"),  # E23
+        parsed("", "Baseline conversion is (4%)-(5%).", "paragraph 15"),  # E24
+        parsed("", "Baseline conversion is 4%-5%.", "paragraph 16"),  # E25
     ]
 )
 
@@ -16901,6 +17213,83 @@ V2 = [
         ],
         id="a-word-for-points-after-the-raw-fraction",
     ),
+    # a number that a document writes with the word points is read as points, so a count that
+    # quotes it is refused, with what is true: the entry has the word, and that is how to write it
+    *[
+        pytest.param(
+            {"text": faithful, "cites": (entry,)},
+            {"text": wrong},
+            [
+                f"{figure} is not {written} ({entry}) at the stated rounding; "
+                f"{entry} writes it with the word points ({written}): write it as the entry does"
+            ],
+            id=f"a-count-quoted-from-{written.replace(' ', '-')}",
+        )
+        for entry, faithful, wrong, figure, written in (
+            ("E18", "The scale is a 5-point scale.", "The scale has 5 levels.", "5", "5-point"),
+            ("E19", "There are 3 points of risk.", "There are 3 risks.", "3", "3 points"),
+            ("E20", "The lift was 11 pts.", "The lift was 11.", "11", "11 pts"),
+            ("E21", "The MDE is 2 percentage-point.", "The MDE is 2.", "2", "2 percentage-point"),
+        )
+    ],
+    pytest.param(
+        {"text": "Control had 202,433 players.", "cites": ("E4",)},
+        {"text": "Control had 202_4330 players."},
+        ["202_4330 cannot be compared with a cited number"],
+        id="underscores-that-make-no-groups-of-three",
+    ),
+    pytest.param(
+        {"text": "Control had 202433 players.", "cites": ("E4",)},
+        {"text": "Control had&#x200b;202430 players."},
+        ["202430 is not 202433 (E4) at the stated rounding"],
+        id="a-blank-character-written-as-a-reference",
+    ),
+    pytest.param(
+        {"text": "Control had 202433 players.", "cites": ("E4",)},
+        {"text": "Control had 202430 players\N{ZERO WIDTH SPACE}."},
+        ["202430 is not 202433 (E4) at the stated rounding"],
+        id="a-wrong-number-that-both-readings-find-is-said-once",
+    ),
+    pytest.param(
+        {"text": "Control had 202433 players and variant_b 202519.", "cites": ("E4", "E5")},
+        {"text": "Control had\N{ZERO WIDTH SPACE}202430 players and variant_b 202510."},
+        [
+            "202510 is not 202433 (E4), 202519 (E5) at the stated rounding",
+            "202430 is not 202433 (E4), 202519 (E5) at the stated rounding",
+        ],
+        id="a-number-that-only-the-second-reading-finds-comes-after-those-of-the-first",
+    ),
+    pytest.param(
+        {"text": "Treatment converted at 4.60%.", "cites": ("E2",)},
+        {"text": "Treatment converted at 4.60%, doubled by a ten\N{ZERO WIDTH SPACE}percent lift."},
+        [
+            "'doubled' is a quantity written in words, which code cannot check",
+            "'ten percent' is a quantity written in words, which code cannot check",
+        ],
+        id="a-quantity-in-words-whose-space-is-a-blank-character",
+    ),
+    pytest.param(
+        {"text": "The scale is a 5-point scale.", "cites": ("E18",)},
+        {"text": "The scale has 0.05 percent."},
+        ["0.05 percent is not 5-point (E18) at the stated rounding; it fits E18 as a plain number"],
+        id="a-count-of-points-quoted-in-another-unit-is-told-to-write-no-unit",
+    ),
+    # emphasis between a sign and its digits does not hide the sign: -2.00 pp quotes a loss and
+    # the same sign on a gain is refused
+    *[
+        pytest.param(
+            {"text": f"The difference was {form.format('2.00 pp')}.", "cites": ("E10",)},
+            {"text": f"The lower end was {form.format('4.91 pp')}.", "cites": ("E9",)},
+            ["is not 0.049128 (E9) at the stated rounding; E9 is positive: write it without"],
+            id=f"a-sign-before-emphasis-{name}",
+        )
+        for name, form in (
+            ("a-hyphen", "-**{}**"),
+            ("the-word-minus", "minus **{}**"),
+            ("the-word-negative", "negative `{}`"),
+            ("a-minus-sign", "\N{MINUS SIGN}_{}_"),
+        )
+    ],
     pytest.param(
         {"text": "Control had 202,433 players.", "cites": ("E4",)},
         {"text": "Control had 202,433 mil players."},
@@ -16964,6 +17353,30 @@ def test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding(
 
 
 V6 = [
+    *[
+        pytest.param(
+            {"text": text, "cites": (entry,)},
+            {"text": "Baseline conversion is 5%."},
+            [f"5% is written without a hedge, but {entry} writes it with '{hedge}' (5%)"],
+            id=f"a-range-{name}-keeps-its-hedge-on-both-ends",
+        )
+        for name, entry, text, hedge in (
+            (
+                "with-bold-between",
+                "E22",
+                "Baseline conversion is between **4%** and **5%**.",
+                "between",
+            ),
+            (
+                "with-bold-and-a-dash",
+                "E23",
+                "Baseline conversion is **4%**\N{EN DASH}**5%**.",
+                "range",
+            ),
+            ("in-brackets", "E24", "Baseline conversion is (4%)-(5%).", "range"),
+            ("after-a-percent-sign", "E25", "Baseline conversion is 4%-5%.", "range"),
+        )
+    ],
     pytest.param(
         {},
         {"text": "Treatment converted at over 5%."},  # 5 is 4.60 rounded, but 4.60 is not over 5
@@ -16990,6 +17403,15 @@ V6 = [
         {"text": "The baseline was nearly 5%."},
         ["5% is written with 'nearly', but E3 writes it with 'about' (5%)"],
         id="another-hedge-is-another-claim",
+    ),
+    pytest.param(
+        {"text": "The baseline was about 5%.", "cites": ("E3",)},
+        {"text": "The baseline was mo\N{ZERO WIDTH SPACE}re than 5%."},
+        [
+            "5% is written with 'more than', but E3 writes it with 'about' (5%)",
+            "5% is written without a hedge, but E3 writes it with 'about' (5%)",
+        ],
+        id="a-hedge-that-the-two-readings-write-differently-is-said-for-each",
     ),
     pytest.param(
         {"text": "Control converted at 4.2% and treatment at about 4.6%.", "cites": ("E1",)},
@@ -17092,10 +17514,105 @@ def test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes(
             ("E9", "E15"),
             id="the-date-of-the-second-cited-entry",
         ),
+        # a character that draws as nothing is read two ways, and an emoji reads the same both ways
+        pytest.param(
+            "Treatment converted at 4.60% \N{THUMBS UP SIGN}\N{VARIATION SELECTOR-16}, and "
+            "\N{ADULT}\N{ZERO WIDTH JOINER}\N{PERSONAL COMPUTER} agreed.",
+            ("E2",),
+            id="an-emoji-with-a-variation-selector-and-a-joiner",
+        ),
+        pytest.param(
+            "There was no negative 7-day effect on purchases.",
+            ("E2",),
+            id="a-sign-word-before-a-name-that-is-no-figure",
+        ),
+        pytest.param(
+            "Baseline conversion is between 4% and 5%.",
+            ("E22",),
+            id="a-range-written-without-the-marks-of-the-entry",
+        ),
+        pytest.param(
+            "The lower end was 4.91 in percentage points.",
+            ("E9",),
+            id="the-word-in-before-the-unit-of-a-true-figure",
+        ),
     ],
 )
 def test_honest_sentences_pass(text: str, cites: tuple[str, ...]) -> None:
     assert lines(sentence(text=text, cites=cites)) == []
+
+
+# Where a character that draws as nothing or as a blank may stand in a sentence: a right sentence,
+# a wrong one (a figure that is not the entry's), the entries they cite and whether the right one
+# passes. A character is read both ways, as no character and as a space, and a figure that is wrong
+# in either reading is refused. So a right one passes only where both readings are right: in place
+# of the space before a number (one reading has the number, the other a name), between the digits
+# and their unit (a gap before a percent sign changes nothing) and after the number. Inside the
+# digits, inside a unit word and between a sign, or a sign word, and the digits the two readings are
+# two different numbers, and even the right one is refused.
+BLANK_PLACES = [
+    pytest.param(
+        "Control had{c}202433 players.",
+        "Control had{c}202430 players.",
+        ("E4",),
+        True,
+        id="in-place-of-the-space-before-a-number",
+    ),
+    pytest.param(
+        "Control had 2024{c}33 players.",
+        "Control had 2024{c}30 players.",
+        ("E4",),
+        False,
+        id="inside-the-digits",
+    ),
+    pytest.param(
+        "Control converted at 21.25{c}%.",
+        "Control converted at 0.2125{c}%.",
+        ("E11",),
+        True,
+        id="between-the-digits-and-the-unit",
+    ),
+    pytest.param(
+        "The lower end was 4.91 p{c}p.",
+        "The lower end was 0.0491 p{c}p.",
+        ("E9",),
+        False,
+        id="inside-a-unit-word",
+    ),
+    pytest.param(
+        "The difference was -{c}2.00 pp.",
+        "The lower end was -{c}4.91 pp.",
+        ("E9", "E10"),
+        False,
+        id="between-a-sign-and-the-digits",
+    ),
+    pytest.param(
+        "The difference was minus{c}2.00 pp.",
+        "The lower end was minus{c}4.91 pp.",
+        ("E9", "E10"),
+        False,
+        id="between-a-sign-word-and-the-digits",
+    ),
+    pytest.param(
+        "Control had 202433{c} players.",
+        "Control had 202430{c} players.",
+        ("E4",),
+        True,
+        id="after-the-number",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    "blank", BLANK_CHARACTERS, ids=[f"U+{ord(c):04X}" for c in BLANK_CHARACTERS]
+)
+@pytest.mark.parametrize(("right", "wrong", "cites", "passes"), BLANK_PLACES)
+def test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space(
+    blank: str, right: str, wrong: str, cites: tuple[str, ...], passes: bool
+) -> None:
+    assert (lines(sentence(text=right.format(c=blank), cites=cites)) == []) is passes
+    refused = lines(sentence(text=wrong.format(c=blank), cites=cites))
+    assert refused and all(line.startswith("[V2] S1: ") for line in refused)
 
 
 def test_every_problem_names_its_sentence_in_order_and_can_be_repaired() -> None:
@@ -17159,7 +17676,7 @@ The module under test does not exist yet, so collection stops at the one import 
 
 ### Step 3 — write the implementation
 
-`verify_figures.py` does no arithmetic of its own: it asks T01's `scan` for the figures of a text, `entry_figures` for the figures each cited entry can be quoted as and `agrees` whether one equals the other, and says what it found in the words that the repair loop will send back. The candidates are the figures of the cited entries only, so a number that only an uncited entry has is refused and the message names that entry (the first that has it); a cite that the ledger lacks is skipped, because V1 reports it, and a withheld entry has no text and so no figure. V6 compares the hedge of a figure with the hedge of the cited figure it equals, the same word or none on both sides passing, and the words that say "about" (`approximately`, `approx.`, `roughly`, `around`, `circa`, `~`, `≈`) counting as the same word; the hedge of an entry is read from its text by the same scan, so the entry's `exact` flag is not needed and a paragraph is judged figure by figure. A figure that V2 refused gets no V6 line (it is a wrong number first), every figure of every sentence is judged in one pass, the message of a figure is written only for the lines that are said (a sentence has 20 lines of V2 and V6 at most, `MAX_PROBLEM_LINES`, and then one line that counts the rest), the entries of a sentence are the ones it cites, each once and twelve at most (`Sentence.distinct_cites`), and a message names at most four cited figures, because a table pasted into a brief is one paragraph. A date or an instant is read by `scan_dates` in the sentence and in each cited entry, and one that no cited entry holds is a V2 line in the words of a figure's (the dates and instants of the cited entries, then the entry that holds it, if there is one). A V6 line for a range or `between` ends with how to write an interval. A figure that no cited figure equals is told what to change when a change of the unit (a percent sign, `pp`, a currency sign or none) or of the sign would make it equal one, in the words of the entry's id and the unit or sign it has; a figure that cannot be compared at all (points in brackets, a number with several dots) is told so; only then is the ledger searched for an uncited entry that has the digits, each entry read again for each wrong figure.
+`verify_figures.py` does no arithmetic of its own: it asks T01's `scan` for the figures of a text, `entry_figures` for the figures each cited entry can be quoted as and `agrees` whether one equals the other, and says what it found in the words that the repair loop will send back. The candidates are the figures of the cited entries only, so a number that only an uncited entry has is refused and the message names that entry (the first that has it); a cite that the ledger lacks is skipped, because V1 reports it, and a withheld entry has no text and so no figure. V6 compares the hedge of a figure with the hedge of the cited figure it equals, the same word or none on both sides passing, and the words that say "about" (`approximately`, `approx.`, `roughly`, `around`, `circa`, `~`, `≈`) counting as the same word; the hedge of an entry is read from its text by the same scan, so the entry's `exact` flag is not needed and a paragraph is judged figure by figure. A figure that V2 refused gets no V6 line (it is a wrong number first), every figure of every sentence is judged in one pass, the message of a figure is written only for the lines that are said (a sentence has 20 lines of V2 and V6 at most, `MAX_PROBLEM_LINES`, and then one line that counts the rest), the entries of a sentence are the ones it cites, each once and twelve at most (`Sentence.distinct_cites`), and a message names at most four cited figures, because a table pasted into a brief is one paragraph. A text that holds a character that draws as nothing or as a blank is read in each way that `readings` gives (as nothing and as a space), and a refusal that both readings make is said once, so that such a character can be neither the gap before a number nor a part of its digits, its unit or its sign. A date or an instant is read by `scan_dates` in the sentence and in each cited entry, and one that no cited entry holds is a V2 line in the words of a figure's (the dates and instants of the cited entries, then the entry that holds it, if there is one). A V6 line for a range or `between` ends with how to write an interval. A figure that no cited figure equals is told what to change when a change of the unit (a percent sign, `pp`, a currency sign or none) or of the sign would make it equal one, in the words of the entry's id and the unit or sign it has (an entry that writes the figure with the word points says that it does, and to write it as the entry does: the word may count something); a figure that cannot be compared at all (points in brackets, a number with several dots) is told so; only then is the ledger searched for an uncited entry that has the digits, each entry read again for each wrong figure.
 
 <!-- file: analyst-iv/src/analyst_iv/verify_figures.py -->
 ```python
@@ -17173,7 +17690,10 @@ refused, and the message says what to change: the unit or the sign when the digi
 entry that way, the entry that has the number when the sentence does not cite it. A quantity
 written in words (ten percent, doubled) is refused as well: code cannot compare it. So is a date
 or an instant that no cited entry holds (`figures.scan_dates`): the export time and the dates of a
-test are claims about the data, and the gates read them.
+test are claims about the data, and the gates read them. A sentence that holds a character that
+draws as nothing or as a blank is read twice (`figures.readings`), once with each such character
+removed and once with each as a space, since it may be the gap before a number or a part of the
+number, its unit or its sign: a figure that is wrong in either reading is refused, said once.
 
 V6 judges the figures that V2 accepted, by their hedge: a figure carries the hedge of the figure it
 quotes, no more and no less. So `over 5%` for 4.60% and `5%` for `about 5%` are refused and `about
@@ -17207,6 +17727,7 @@ from analyst_iv.figures import (
     Stamp,
     agrees,
     entry_figures,
+    readings,
     scan,
     scan_dates,
     spelled_quantities,
@@ -17219,6 +17740,8 @@ _NAMED = 4  # figures that a message names before it only counts the rest
 
 Source = tuple[str, Figure]  # a figure that a cited entry can be quoted as, and the entry's id
 Held = tuple[str, Stamp]  # a date or an instant that a cited entry writes, and the entry's id
+Refusal = tuple[str, Callable[[], str]]  # the code of a problem and how to write its message
+Keyed = tuple[tuple[str, str | None], Refusal]  # a refusal and what it is about: a text, its hedge
 
 # The words and marks that all say "about": one hedge, so that a sentence may use another of them.
 _ABOUT = frozenset(
@@ -17268,10 +17791,17 @@ def _figures_of(entry: Entry) -> tuple[Figure, ...]:
 
 
 def _near_miss(figure: Figure, sources: list[Source]) -> str | None:
-    """What to change when the digits fit a cited entry with another unit or the other sign."""
+    """What to change when the digits fit a cited entry with another unit or the other sign. An
+    entry that writes the figure with the word points (5-point, 3 points) is read as points
+    whatever the word counts, so it is not told to write pp: the word may be a count."""
     for entry_id, other in sources:
         for unit, how in _UNIT_ADVICE.items():
             if agrees(replace(figure, unit=unit), other):
+                if unit == "pp" and any(written.unit == "pp" for written in scan(other.text)):
+                    return (
+                        f"{entry_id} writes it with the word points ({other.text}): "
+                        "write it as the entry does"
+                    )
                 return f"it fits {entry_id} {how}"
         if agrees(replace(figure, value=-figure.value), other):
             if other.value < 0:
@@ -17303,8 +17833,9 @@ def check_figures(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]:
         if math.isnan(figure.value):
             return (
                 f"{figure.text} cannot be compared with a cited number: points in brackets read "
-                "as a negative figure and a number with several dots as none; write it as the "
-                "evidence writes it, with a minus sign for a negative figure"
+                "as a negative figure, and a number with several dots or with underscores that "
+                "are no groups of three as none; write it as the evidence writes it, with a "
+                "minus sign for a negative figure"
             )
         named = "a figure of any cited entry"
         if sources:
@@ -17330,7 +17861,7 @@ def check_figures(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]:
             )
         return f"{figure.text} is not {named}; {advice}"
 
-    def judge(figure: Figure, sources: list[Source]) -> tuple[str, Callable[[], str]] | None:
+    def judge(figure: Figure, sources: list[Source]) -> Refusal | None:
         """The code that a figure earns and how to write its message, or None when it is quoted
         faithfully."""
         matches = [(entry_id, other) for entry_id, other in sources if agrees(figure, other)]
@@ -17361,17 +17892,30 @@ def check_figures(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]:
             "write it in digits, as a cited entry writes it"
         )
 
-    def refusals(
-        text: str, sources: list[Source], held: list[Held]
-    ) -> Iterator[tuple[str, Callable[[], str]]]:
-        for figure in scan(text):
+    def wrong_figures(text: str, blank: str, sources: list[Source]) -> Iterator[Keyed]:
+        for figure in scan(text, blank):
             if (refusal := judge(figure, sources)) is not None:
-                yield refusal
+                yield (figure.text, figure.hedge), refusal
+
+    def wrong_words(text: str, blank: str) -> Iterator[Keyed]:
+        for words in spelled_quantities(text, blank):
+            yield (words, None), ("V2", partial(spelled, words))
+
+    def in_each_reading(text: str, wrong: Callable[[str], Iterator[Keyed]]) -> Iterator[Refusal]:
+        """What is wrong in a text in any of its readings; what an earlier reading already found is
+        not said again."""
+        said: set[tuple[str, str | None]] = set()
+        for blank in readings(text):
+            found = list(wrong(blank))
+            yield from (refusal for key, refusal in found if key not in said)
+            said.update(key for key, _ in found)
+
+    def refusals(text: str, sources: list[Source], held: list[Held]) -> Iterator[Refusal]:
+        yield from in_each_reading(text, lambda blank: wrong_figures(text, blank, sources))
         for stamp in scan_dates(text):
             if not any(other.holds(stamp) for _, other in held):
                 yield "V2", partial(undated, stamp, held)
-        for words in spelled_quantities(text):
-            yield "V2", partial(spelled, words)
+        yield from in_each_reading(text, lambda blank: wrong_words(text, blank))
 
     problems: list[Problem] = []
     for sentence in report.sentences:
@@ -17401,8 +17945,10 @@ def check_figures(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]:
 
 ```text
 $ python -m pytest tests/test_verify_figures.py -q
-.....................................................                    [100%]
-53 passed in 0.XXs
+........................................................................ [ 35%]
+........................................................................ [ 71%]
+..........................................................               [100%]
+202 passed in 0.XXs
 ```
 
 ```text
@@ -17426,8 +17972,8 @@ $ python -c "from analyst_iv.draft import DraftReport, Sentence; from analyst_iv
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **96 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 94 were refused by at least one test and 2 were refused by no test; the 2 are listed with the reason given for it under *Mutation evidence*.
-Each replaced one piece of text of `verify_figures.py`; the unchanged copy passed all 53 cases after the last change. Three changes were made later for the cap of lines and the cites that the rule reads (every cite read, the lines not capped, the count of the lines left out wrong by one): the rows of T19's tests refuse each. The smallest set of cases that caught the refused changes of the first matrix had 12 of its 16 cases; the four that were not in it (`hedged-entry`, `over`, `another`, `paragraph`) stay, because each states a rule that the design or the review gives as its own example, at four lines a row. The group that closed the review's findings on numbers in sentences made 11 more changes (the reading of dates and the line for an interval) and every one is refused; a first run left three alive, which got a row (the date of the second of two cited entries) and the whole text of the two lines that they changed. The changes that no test refuses: which of several matching entries a V6 line names is not a rule, and naming an entry for its brackets whenever it writes the number just so changes no line that is shown, since the advice of the unit and the sign has already taken every readable entry whose digits fit.
+The writers made **112 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 110 were refused by at least one test and 2 were refused by no test; the 2 are listed with the reason given for it under *Mutation evidence*.
+Each replaced one piece of text of `verify_figures.py`; the unchanged copy passed all 53 cases after the last change. Three changes were made later for the cap of lines and the cites that the rule reads (every cite read, the lines not capped, the count of the lines left out wrong by one): the rows of T19's tests refuse each. The smallest set of cases that caught the refused changes of the first matrix had 12 of its 16 cases; the four that were not in it (`hedged-entry`, `over`, `another`, `paragraph`) stay, because each states a rule that the design or the review gives as its own example, at four lines a row. The group that closed the review's findings on numbers in sentences made 11 more changes (the reading of dates and the line for an interval) and every one is refused; a first run left three alive, which got a row (the date of the second of two cited entries) and the whole text of the two lines that they changed. The group that closed the residues of the number readings added the two readings of a text with a blank character, the line for an entry that writes a count with the word points and the wording for digits joined by underscores, and made 16 changes of this module (the readings and what each is said, the key of a refusal, the order of the figures, the dates and the quantities, the advice for an entry that writes the word points), every one refused. The changes that no test refuses: which of several matching entries a V6 line names is not a rule, and naming an entry for its brackets whenever it writes the number just so changes no line that is shown, since the advice of the unit and the sign has already taken every readable entry whose digits fit.
 
 ### Step 6 — commit
 
@@ -17442,7 +17988,7 @@ Each replaced one piece of text of `verify_figures.py`; the unchanged copy passe
 **Limits.**
 - Not done here, on purpose. No other rule: V1, V3 and V4 are T13's, V5 and V7 T16's, and T19 composes them and runs the repair and the drop; nothing here sends a problem to the model or removes a sentence. No rule that a derived number (4.6 minus 4.2) is wrong separately: a derived literal equals no cited entry, so V2 refuses it already, and the line says what the cited entries do say. The hedge of each cited figure is read from the entry's text, which also gives the word and the paragraph's own hedges.
 - Known gaps, for the README. A right number on the wrong arm or the wrong metric passes every rule here (the first uncited entry named by the line may be the wrong arm's: `400` is in six entries of the clean run), and so does a cited entry that is irrelevant; a direction word that contradicts a sign (`rose -3.2%` passes, and `fell 3.2%` against `-0.032` is refused for its missing sign and not for the word); a quantity in words that T01 does not find (`two players`, `most`, `several`); a comparator or hedge word that is not on T01's list (`capped at`, `minimum`).
-- Strict on purpose, and repaired by rewording; T01's own list applies (`1.2 to 3.4 pp` has a first end with no unit, `50/50` is the quotient 1, `ran over 21 days` hedges the 21, a difference of rates written with a percent sign, a year or a count that no entry holds, an interval written with a dash or `between`, whose two ends are both hedged and which is refused even when each end equals an entry: the line says to write `from A to B` or `A and B`). A date or an instant a sentence writes is a figure of its own kind: `May 20` is read as the numbers 20 (a figure that no entry holds), and only an ISO date is compared as a date. This task adds: a hedge must be the entry's own or one of the words that say "about", so `5%` for `about 5%` and `nearly 5%` for `about 5%` are refused as well as `5.0%`, and a synonym outside that class (`close to`, `or so`) costs a repair round. The contract's table lists `about 5%` as `5.0%` under V6; it is refused here as V2, because `agrees` already refuses the extra digit and a second line for one figure would only add noise, and the V2 line shows the entry's hedge so that one round fixes both. How often real model prose trips any of this is not measured here: the live run (T25) records the drop rate per rule.
+- Strict on purpose, and repaired by rewording; a sentence with a character that draws as nothing inside a number, its unit or its sign is refused whatever it says, because the two readings of it are two different numbers (a variation selector or a joiner in an emoji is read the same both ways and costs nothing); T01's own list applies (`1.2 to 3.4 pp` has a first end with no unit, `50/50` is the quotient 1, `ran over 21 days` hedges the 21, a difference of rates written with a percent sign, a year or a count that no entry holds, an interval written with a dash or `between`, whose two ends are both hedged and which is refused even when each end equals an entry: the line says to write `from A to B` or `A and B`). A date or an instant a sentence writes is a figure of its own kind: `May 20` is read as the numbers 20 (a figure that no entry holds), and only an ISO date is compared as a date. This task adds: a hedge must be the entry's own or one of the words that say "about", so `5%` for `about 5%` and `nearly 5%` for `about 5%` are refused as well as `5.0%`, and a synonym outside that class (`close to`, `or so`) costs a repair round. The contract's table lists `about 5%` as `5.0%` under V6; it is refused here as V2, because `agrees` already refuses the extra digit and a second line for one figure would only add noise, and the V2 line shows the entry's hedge so that one round fixes both. How often real model prose trips any of this is not measured here: the live run (T25) records the drop rate per rule.
 - Cost. A wrong figure costs one pass over the ledger to find the uncited entry that has it, each entry read again: about 2.4 milliseconds per wrong figure at 60 entries and 42 at 1,000. That is paid only for a line that is said, so a sentence costs at most 20 of them whatever its length: 2,000 wrong numbers in one sentence took 3.7 seconds a round and 6,000 took 10 before the lines were capped, and 20,000 take 0.6 seconds now (a ledger of 41 entries). A per-call cache of the figures of an entry made the pass 10 times faster and was deleted, because nothing but speed needs it.
 - Checked once outside the replay and not repeated: 20,000 random sentences (digits, signs, hedge words, ids, invisible characters, spelled quantities, cites that exist, that do not and that are malformed, a test or none) went through `check_figures` against the test ledger in 1.4 seconds with no exception, every problem a V2 or V6 line on one line and repairable.
 - What the real-run test does not read. Only the clean run is read. The ledger of the committed export (verdict invalid) would add the counts and shares of findings' evidence and Referee's scientific-notation p value (`6.72961e-10`), and a revenue metric would add money entries; all are forms that T01's own rows quote against entries of the same shape, and the committed run costs four seconds more when this file runs alone.
@@ -17457,18 +18003,18 @@ Each replaced one piece of text of `verify_figures.py`; the unchanged copy passe
 - Create: `analyst-iv/src/analyst_iv/verify_claims.py`, `analyst-iv/tests/test_verify_claims.py`
 - Modify: none
 
-**Depends on.** T01 (`BLANKS`, the characters that are drawn as a blank), T02 (`Ledger`, `Fact`, `build_ledger`), T04 (`tests/referee_runs.py`, the real Referee runs of the two demos in Step 4), T05 (`Problem`), T09 (`Gates`, `compute_gates`, `ACTIONS`, `SHIP_BLOCKERS`, `CAUSAL_BLOCKERS` and `REASONS`, the sentence of each code), T08 (`computed_facts`, whose ledger the demos of Step 4 cite) and T13 (`DraftReport`, `Sentence`).
+**Depends on.** T01 (`is_blank` and `readings`, the characters that draw as nothing or as a blank and the two ways to read a text that holds one), T02 (`Ledger`, `Fact`, `build_ledger`), T04 (`tests/referee_runs.py`, the real Referee runs of the two demos in Step 4), T05 (`Problem`), T09 (`Gates`, `compute_gates`, `ACTIONS`, `SHIP_BLOCKERS`, `CAUSAL_BLOCKERS` and `REASONS`, the sentence of each code), T08 (`computed_facts`, whose ledger the demos of Step 4 cite) and T13 (`DraftReport`, `Sentence`).
 
 ### Step 1 — write the failing tests
 
-Eighteen tests, 241 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
+Eighteen tests, 251 collected cases, none of which needs a key or a network, and the model takes no part. The gates are hand-made, one row per code of the ship gate, so that every boundary is one row and no Referee run is needed: T09's ladder shows, on real runs of Referee, that `compute_gates` closes the gates for the right reasons, and the demos of Step 4 run the rules against the gates of three real runs. The ledger is hand-made too: what matters to a causal sentence is only whether a cited entry is a figure of Referee's effect table (its location starts `effect.arms`), so it holds such an entry, two paragraphs of a brief, and a cell of a table whose column is called `effect.arms`. The sentences are built by hand, not parsed. A problem line is what the repair loop sends back to the model, so a row asserts the code and the sentence id exactly and the reason by the fragments that name it. The word lists are guarded by a row per phrase that names every form it is written in, and by a row that keeps those rows equal to the lists: a list is only as good as the words nobody deleted, and a phrase added in one form is a phrase that its other forms get past.
 
 | Test | Guards | Missed without it |
 | --- | --- | --- |
 | `test_v5_wording_and_the_claim_flag_must_agree_with_the_gate` (13 rows) | While closed: `claim` causal is refused even when no listed word is used (also while the design review blocks with DES-007, exposure after the treatment, and the line says why); a sentence with a word and `claim` causal gets two problems, one each; one line names every word of a sentence, those of the `test` of a hypothesis included; a cite is not looked at (one reason a line). While open: causal wording flagged `claim` causal and citing a figure of the effect table passes, also among other cites, and the same wording flagged descriptive is refused (the flag is how the report and a reader find the causal readings); a causal sentence, flagged or not, with or without a listed word, that cites only a paragraph about something else, only the statement that assignment was random, or only a cell of a table whose column is called like the effect table is refused, because none of them is an effect of this comparison. | A model that writes a cause with a claim of descriptive, or claims one in words the list does not hold; a model told of one word a round (it has two repairs); a causal reading in the test of a hypothesis, which the report prints beside the reason; the spec's second condition for V5, that the entry comes from a randomised comparison, which the gate alone did not carry: a randomised run lets any sentence say `claim` causal, and a brief that describes last quarter's observational lift would have carried a causal conclusion. A sender who names a column `effect.arms` to make a cell of his own count as an effect. |
-| `test_a_word_is_found_however_it_is_written` (24 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that is drawn as a blank (each of the four Hangul fillers inside a word, the Braille blank as the space of a causal and of a ship phrase), and in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not. |
+| `test_a_word_is_found_however_it_is_written` (30 rows) | A word is found with a zero-width space inside it, in full-width letters, in a phrase whose words are separated by a no-break space and a line break, written with a decimal or a hexadecimal character reference, with an accent (a precomposed letter, a mark on its own, a diaeresis), with an enclosing mark or a spacing mark, with a character that draws as nothing or as a blank (a format character, a Hangul filler, a variation selector, a tag character and the Braille blank, each inside `due to` and in place of the space between its words, and a Braille blank and a variation selector as the space of a ship phrase), and in a phrase whose words are joined by each of the hyphens and dashes (hyphen-minus, hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, minus sign: a row for each). | A hidden letter, an odd space or a look-alike dash that turns `drove` or `roll-out` into another string, as far as the check of NFKC, zero-width stripping and whole words goes; a letter that draws as nothing inside a word, which a reader sees as a word and a search does not, and a character that draws as nothing in place of the space (`due` and `to`), which a reader sees as two words and a search as one. |
 | `test_a_look_alike_letter_is_read_as_the_letter_it_looks_like` (20 rows) | Each of the 20 Cyrillic and Greek letters of the table (U+0430, U+03B1, U+0441, U+0501, U+03C5, U+0435, U+043E, U+03BF, U+03BD, U+051D, U+0440, U+03C1, U+0455, U+04BB, U+0456, U+03B9, U+0443, U+04CF, U+043A, U+03BA), put in a listed word in place of the Latin letter it looks like, still gives the line that names the listed word, once. | A word that a reader reads and a search does not (`cаused` with a Cyrillic a), one table entry deleted without notice. |
-| `test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed` (20 rows) | While a list is closed, a word whose letters are of two alphabets, and still are once the table's look-alikes are read, is refused with a line that says to write every word in one alphabet and prints the word as it was written: a Cyrillic, a Greek, an Armenian or a Cherokee letter that the table does not hold (in a causal word, a ship word and the test of a hypothesis), a table letter beside one that is not, and a Latin letter with no plain base (the dotless i, l and o with a stroke). A word with a letter of the phonetic alphabet (small capitals, and a letter of each of the five blocks, the first at both its ends) is refused with a line that says to write it with ordinary letters. A word wholly of one other alphabet is not refused whichever of its letters the table holds (a Greek beta, the Russian word for control, a Greek sentence), and a Russian word that the table turns into `ship` is refused as that word. | A look-alike that the table does not hold hiding a listed word, in another alphabet or in the Latin script (small capitals spell `ship` with no plain letter in it); an over-strict rule that refuses every arm named in Russian, which empties the report into Not supported. |
+| `test_a_word_of_two_alphabets_is_refused_while_the_list_is_closed` (21 rows) | While a list is closed, a word whose letters are of two alphabets, and still are once the table's look-alikes are read, is refused with a line that says to write every word in one alphabet and prints the word as it was written: a Cyrillic, a Greek, an Armenian or a Cherokee letter that the table does not hold (in a causal word, a ship word and the test of a hypothesis), a table letter beside one that is not (also when a Hangul filler stands inside the word, which does not split it), and a Latin letter with no plain base (the dotless i, l and o with a stroke). A word with a letter of the phonetic alphabet (small capitals, and a letter of each of the five blocks, the first at both its ends) is refused with a line that says to write it with ordinary letters. A word wholly of one other alphabet is not refused whichever of its letters the table holds (a Greek beta, the Russian word for control, a Greek sentence), and a Russian word that the table turns into `ship` is refused as that word. | A look-alike that the table does not hold hiding a listed word, in another alphabet or in the Latin script (small capitals spell `ship` with no plain letter in it); an over-strict rule that refuses every arm named in Russian, which empties the report into Not supported. |
 | `test_the_inputs_excuse_only_a_latin_letter_that_has_no_plain_base` (8 rows) | A word with a Latin letter that has no plain base is let through when an entry of the ledger writes it (in its text or label, in any case), in every state, so that an arm named `Københavns` can be named; it is refused when no entry writes it or only another spelling, and small capitals and a Cyrillic letter are refused even in a word that an input writes. | An arm that no sentence could name; an exception wider than the letters it is for. |
 | `test_v7_ship_only_when_the_gate_allows` (17 rows) | A ship action is refused with one V7 line that spells out the reason of the gate's first code and then lists every code, for each of the sixteen codes of the ship gate (no_verdict, verdict_invalid, verdict_caution, design_revise, not_significant (its line says that not every comparison of the primary metric is significant), direction_unregistered, alpha_too_high, sequential_not_checked, guardrail_finding, guardrail_not_verified, not_randomised, several_arms, plan_too_short, ran_short_of_plan, windows_open, data_spans_three_weeks; the line for a two-sided hypothesis says to register increase or decrease to allow a ship, and the line for a sequential stopping rule says that Referee cannot check it, that its p value is for one look at the planned end and that a ship needs a test that was analysed once, at its planned end); the row for verdict_caution is the gates of the clean run with a guardrail at tolerance 0.5, with the demo's exact line; the row for windows_open uses gates of a clear verdict and its text names the open outcome windows and neither the verdict nor the allow-list (B1); the same action passes when the gates allow ship, also under verdict caution through the allow-list (A2). | Recommending against Referee, against the allow-list's own conditions or on a summary; a text that says a verdict where there is none; a ship gate read as "the verdict is clear", which would close the allow-list's path. |
 | `test_v7_every_action_but_ship_is_never_refused` | `hold`, `rerun` and `fix_tracking` (every member of `ACTIONS` but `ship`) pass against gates closed by every code at once. | A closed gate that leaves the model nothing to recommend. |
@@ -17479,7 +18025,7 @@ Eighteen tests, 241 collected cases, none of which needs a key or a network, and
 | `test_the_base_form_of_a_verb_that_is_a_noun_too_is_causal_after_a_modal_or_to` (10 rows) | `lift`, `drive`, `boost`, `impact` and `effect` are causal words right after `will`, `would`, `can`, `could`, `may`, `might`, `shall`, `should`, `must` and `to` (each modal in one row, each verb in two), with the two words named. | `will drive` and `to boost` getting past a list that has to leave the noun alone; a deleted modal or verb. |
 | `test_a_noun_or_an_adjective_of_such_a_verb_is_not_a_causal_word` (6 rows) | `The lift was 11.00 pp.`, `The boost was 11.00 pp.`, `The drive for more purchases failed.`, `The impact was small.`, `The effect was small.` and `The data-driven part of the brief is short.` are not refused while causal wording is closed. | A list that refuses the lift of every A/B report, which says what happened and not what caused it, or every `data-driven`. |
 | `test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is` (35 rows, each against the four verdicts of the gates) | Each of 35 sentences that say a verdict: the 17 words `clear`, `clears`, `cleared`, `caution`, `cautions`, `cautioned`, `invalid`, `invalidates` and `invalidated` next to the word `verdict`, and `clears`, `cleared`, `approves`, `approved`, `recommends ship`, `recommends shipping`, `invalidates` and `invalidated` after the name Referee; the verb before the name (`cleared by Referee`, `approved by the Referee`, `invalidated by Referee`, at the start of a sentence, before a colon, with two words before `per Referee`) and `Shipping is recommended by Referee` (8 rows); and `recommend` in any form with ship wording after it (`recommended shipping`, `recommends we ship`, `recommend shipping`, `recommends going live` and six more: 10 rows). Against the gates of a verdict `clear`, `caution` or `invalid` the word of that verdict passes and every other is refused with a V9 line that names the word and the verdict there is; against gates with no verdict (a per-arm summary) every one is refused, with a line that says there is none. | `Referee's verdict is clear` on an invalid run, `Referee cleared this readout` or `This was cleared by Referee` under an allow-list ship, `Referee recommended shipping` under a caution, a verdict named in a readout of a table that Referee never reviewed: sentences that every other rule passes and the report prints under the headline `OK`. A word taken out of the table without notice; a word mapped to the wrong verdict; the passive or the other forms of `recommends` getting past the active ones. |
-| `test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (35 rows) | The word may stand four words after `verdict` (`verdicts` too) and two words before it, a verb of Referee's two words after the name and four words before `by Referee`, and `recommends` five words before the ship wording; five, three, three, five and six words away are not read; a full stop or a semicolon ends the search, a colon or a comma does not, and the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` and the point of a number do not; of two verdict words the nearer is the one read; a phrase is named with one space; a check that is clear, the design recommendation (`proceeds or revises`) and a sentence with no verdict word are not read, and the verdict that there is passes after an abbreviation. A Hangul filler inside `clear` or `verdict` does not hide it, and while no list is closed (so that no other rule looks at the letters) a word that can hide one is refused: small capitals spelling `clear` and `verdict` (with any verdict), the l with a stroke and a Cyrillic ghe. | A rule that refuses every true sentence about Referee's checks, or reads a design recommendation as a verdict; a window that grows or shrinks without notice; a verdict word that stops at the full stop of `i.e.`; a letter that draws as nothing, or a look-alike that no table holds, hiding `cleared` from the one rule that looks while ship and causal wording are both open (the path of an allow-list ship, which the owner wants qualified). |
+| `test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee` (38 rows) | The word may stand four words after `verdict` (`verdicts` too) and two words before it, a verb of Referee's two words after the name and four words before `by Referee`, and `recommends` five words before the ship wording; five, three, three, five and six words away are not read; a full stop or a semicolon ends the search, a colon or a comma does not, and the full stop of `i.e.`, `e.g.`, `vs.`, `approx.`, `etc.` and `cf.` and the point of a number do not; of two verdict words the nearer is the one read; a phrase is named with one space; a check that is clear, the design recommendation (`proceeds or revises`) and a sentence with no verdict word are not read, and the verdict that there is passes after an abbreviation. A Hangul filler inside `clear` or `verdict` does not hide it, and neither does a filler, a variation selector or a zero-width space in place of the space between `is` and `clear`, or before `by Referee`; and while no list is closed (so that no other rule looks at the letters) a word that can hide one is refused: small capitals spelling `clear` and `verdict` (with any verdict), the l with a stroke and a Cyrillic ghe. | A rule that refuses every true sentence about Referee's checks, or reads a design recommendation as a verdict; a window that grows or shrinks without notice; a verdict word that stops at the full stop of `i.e.`; a letter that draws as nothing, or a look-alike that no table holds, hiding `cleared` from the one rule that looks while ship and causal wording are both open (the path of an allow-list ship, which the owner wants qualified). |
 | `test_v9_reads_the_test_of_a_hypothesis_too` | A verdict word in the `test` of a hypothesis is refused like one in the text. | A false verdict written where the report prints it beside the reason and no rule looks. |
 | `test_every_rule_runs_on_every_sentence_and_the_problems_come_in_sentence_order` | A sentence with a causal word and a ship action gets a V5 problem and then a V7 problem; the next, honest sentence, which says that an effect is withheld and that the verdict is invalid, gets none; a conclusion that says `launched` gets a V7 problem (ship wording is read in every section); a sentence that says the verdict is clear under an invalid one gets a V9 problem; all problems are repairable and carry their own sentence id. | One rule hiding another (the model has two repairs); a problem that names the wrong sentence; the noun `effect`, which the report needs, refused as causal; ship wording looked for in recommendations only. |
 
@@ -17504,10 +18050,13 @@ from typing import Any
 import pytest
 
 from analyst_iv.draft import DraftReport, Sentence
-from analyst_iv.figures import BLANKS
 from analyst_iv.gates import ACTIONS, CAUSAL_BLOCKERS, SHIP_BLOCKERS, Gates, GateVerdict
 from analyst_iv.ledger import Fact, Ledger, build_ledger
 from analyst_iv.verify_claims import CAUSAL_WORDS, SHIP_WORDS, check_claims
+
+# One character of each kind that draws as nothing or as a blank: a format character, a Hangul
+# filler, a variation selector, a tag character and the Braille blank.
+KINDS_OF_BLANK = ("\u200b", "\u3164", "\ufe0f", "\U000e0001", "\u2800")
 
 OPEN = Gates(
     verdict="clear",
@@ -17794,23 +18343,34 @@ HIDDEN = [
         "caused",
         id="a-spacing-mark-inside-a-word",
     ),
-    # A character that is drawn as nothing (a Hangul filler, which is a letter) or as a space.
+    # A character that draws as nothing or as a blank is read twice, as nothing (inside a word) and
+    # as a space (in place of the space between two words), and the word is found in either reading.
+    # The predicate is the matcher's and has its own tests: a format character, a Hangul filler, a
+    # variation selector, a tag character and the Braille blank stand for the kinds.
     *[
         pytest.param(
             "V5",
-            f"The lift in purchases is due{blank}to the new page."
-            if BLANKS[blank]
-            else f"The lift in purchases is du{blank}e to the new page.",
+            f"The lift in purchases is {inside}.",
             "due to",
-            id=f"the-blank-U+{ord(blank):04X}",
+            id=f"the-blank-U+{ord(blank):04X}-{where}",
         )
-        for blank in BLANKS
+        for blank in KINDS_OF_BLANK
+        for where, inside in (
+            ("inside-a-word", f"du{blank}e to the new page"),
+            ("in-place-of-the-space", f"due{blank}to the new page"),
+        )
     ],
     pytest.param(
         "V7",
         "We should go\u2800live with variant_b now.",
         "go live",
         id="the-blank-as-the-space-of-a-ship-phrase",
+    ),
+    pytest.param(
+        "V7",
+        "We should go\ufe0flive with variant_b now.",
+        "go live",
+        id="a-variation-selector-as-the-space-of-a-ship-phrase",
     ),
     *[
         pytest.param(
@@ -17929,6 +18489,13 @@ MIXED = [
         {"text": "The offer is \u050doing live on Monday."},
         ["a word mixes alphabets ('\u050doing')"],
         id="a-ship-word",
+    ),
+    pytest.param(
+        causal_closed("verdict_invalid"),
+        "V5",
+        {"text": "The new page is caus\u3164in\u050d the lift in purchases."},
+        ["a word mixes alphabets ('causin\u050d')"],
+        id="a-filler-inside-a-word-does-not-split-it",
     ),
     pytest.param(
         causal_closed("verdict_invalid"),
@@ -18454,6 +19021,9 @@ V9_MORE = [
     ("abbreviation-and-the-verdict", "Referee's verdict, i.e. clear.", "clear", None),
     ("filler-inside-clear", "Referee's verdict is cl\u1160ear.", "invalid", "clear"),
     ("filler-inside-verdict", "Referee's ver\u3164dict is clear.", "invalid", "clear"),
+    ("filler-in-place-of-the-space", "Referee's verdict is\u3164clear.", "invalid", "clear"),
+    ("mark-in-place-of-the-space", "Referee's verdict is\ufe0fclear.", "invalid", "clear"),
+    ("zero-width-space-before-by", "It was cleared\u200bby Referee.", "invalid", "cleared"),
     ("small-capitals-spell-clear", f"Referee's verdict is {CLEAR}.", "invalid", CLEAR),
     ("small-capitals-spell-verdict", f"Referee's {VERDICT} is clear.", "clear", VERDICT),
     ("l-with-a-stroke-in-clear", "Referee's verdict is c\u0142ear.", "caution", "c\u0142ear"),
@@ -18629,7 +19199,7 @@ python -m pytest tests/test_verify_claims.py -q
 ```
 
 ```text
-tests/test_verify_claims.py:23: in <module>
+tests/test_verify_claims.py:22: in <module>
     from analyst_iv.verify_claims import CAUSAL_WORDS, SHIP_WORDS, check_claims
 E   ModuleNotFoundError: No module named 'analyst_iv.verify_claims'
 =========================== short test summary info ============================
@@ -18644,7 +19214,7 @@ The test module imports `analyst_iv.verify_claims`, which does not exist yet, so
 
 `verify_claims.py` never recomputes a gate: V5 reads `causal_allowed` and V7 reads `ship_allowed`, and a closed gate says why by the codes it lists. A message spells out the reason of the first code in words and then lists every code, as in `[V7] S5: ship is not allowed: Referee's verdict is caution and a warning is not on the allow-list (verdict_caution, guardrail_finding)`: the codes come in the order of `SHIP_BLOCKERS`, so the first is the most basic one, and the report prints every blocker in full with the same sentence (T18). The sentences are `gates.REASONS` (T09, which has the limits they are built from), one for each code, so the report and the verifier cannot say different things; the texts of `plan_too_short` and `data_spans_three_weeks` are built from the gate's own two limits (14 and 20 days), so they cannot drift from the rule, and the text of `windows_open` names the open outcome windows and neither a verdict nor the allow-list, because it holds under every verdict. A message names each word it found once and at most 20 of them, then how many more (`_quoted`), because a sentence that writes one listed word a thousand times, or a thousand words that mix alphabets, would otherwise make a line of its own length; the entries of a sentence are the ones it cites, each once and twelve at most (`Sentence.distinct_cites`).
 
-Words are found by one regular expression per list: whole words, in the text of a sentence and in the test of a hypothesis, which the report prints beside it (V2 reads it too). The text is first made plain: character references decoded (`dr&#111;ve`), NFKC, invisible characters and every combining mark removed, the characters of `figures.BLANKS` removed or made a space (T01 owns them, since a number after one hides too), case folded, every hyphen or dash made a hyphen, and the Cyrillic and Greek letters of a small table made the Latin letters they look like. The words of a phrase may be separated by whitespace or a hyphen (a `roll-out` is a rollout), and the test is read like the text. A phrase is listed in every form it is written in, one string each, because a list that holds one tense per lemma is a list that the other tenses get past; a `...` in a phrase stands for up to three words but `to` and `out` (`roll variant_b out` is a phrase, `the effect turned out to depend on the arm` is no `turn ... on`); the base form of `lift`, `drive`, `boost`, `impact` and `effect`, which an A/B report uses as nouns, is a causal word only right after a modal verb or `to`; and `driven` stands only in `has driven` and its kin and in `driven by`, since `data-driven` claims nothing. What the plain text does not do: letters set apart (`s h i p`), digits for letters, another language and every paraphrase are not read, so the README calls the lists lists. The common verbs that describe as often as they claim a cause (`increased`, `improved`) are not listed, because a list long enough to refuse them would refuse most true sentences and the report prints the verdict and every finding itself. The cost is a refused harmless sentence (`a release date`, `shipping costs`, `the cause of the unequal arms`, `turned the page on Monday`), which the prompt tells the model to avoid and a repair round mends.
+Words are found by one regular expression per list: whole words, in the text of a sentence and in the test of a hypothesis, which the report prints beside it (V2 reads it too). The text is first made plain: character references decoded (`dr&#111;ve`), NFKC, every combining mark removed, case folded, every hyphen or dash made a hyphen, and the Cyrillic and Greek letters of a small table made the Latin letters they look like. A character that draws as nothing or as a blank (`figures.is_blank`, which T01 owns since a number after one hides too) may stand inside a word or in place of the space between two words, so a text that holds one is read twice (`figures.readings`), once with each such character removed and once with each as a space, and a word found in either reading is found (the words that can hide a word are looked for in the first reading, where a word is whole). The words of a phrase may be separated by whitespace or a hyphen (a `roll-out` is a rollout), and the test is read like the text. A phrase is listed in every form it is written in, one string each, because a list that holds one tense per lemma is a list that the other tenses get past; a `...` in a phrase stands for up to three words but `to` and `out` (`roll variant_b out` is a phrase, `the effect turned out to depend on the arm` is no `turn ... on`); the base form of `lift`, `drive`, `boost`, `impact` and `effect`, which an A/B report uses as nouns, is a causal word only right after a modal verb or `to`; and `driven` stands only in `has driven` and its kin and in `driven by`, since `data-driven` claims nothing. What the plain text does not do: letters set apart (`s h i p`), digits for letters, another language and every paraphrase are not read, so the README calls the lists lists. The common verbs that describe as often as they claim a cause (`increased`, `improved`) are not listed, because a list long enough to refuse them would refuse most true sentences and the report prints the verdict and every finding itself. The cost is a refused harmless sentence (`a release date`, `shipping costs`, `the cause of the unequal arms`, `turned the page on Monday`), which the prompt tells the model to avoid and a repair round mends.
 
 A word is a mix when its letters are of two alphabets and still are once the table is applied: an arm named in Russian is none, whichever of its letters the table holds. V5 and V7 refuse a mix while their list is closed and V9 in every state, because on the path of an allow-list ship, with both lists open, no other rule would look. A Latin letter with no plain base (the dotless i, l with a stroke) is an alphabet of its own, which an entry of the ledger may write, so that an arm named `Københavns` can be named; a letter of the phonetic and IPA blocks, which can spell a whole word with no plain letter in it, is excused by nothing, and an arm named with them is refused.
 
@@ -18689,10 +19259,13 @@ approx., etc., cf.) or at the point of a number.
 Words are found as whole words in the text of a sentence and in the test of a hypothesis, which is
 printed beside it and is a second place to write a claim. The text is made plain first so that it
 cannot hide a word: character references are decoded, NFKC is applied, accents and every other
-combining mark and invisible character are removed, a character that is drawn as a blank is read
-as one (`figures.BLANKS`: four Hangul fillers and the Braille blank), case is folded, and every
-hyphen or dash is a hyphen. The words of a phrase may be separated by any whitespace or by a hyphen
-(roll-out, go-live). A phrase is listed in every form of its verb (turn on, turned on, turning on),
+combining mark are removed, case is folded, and every hyphen or dash is a hyphen. A character that
+draws as nothing or as a blank (`figures.is_blank`: the default-ignorable characters of Unicode,
+the other format characters and the Braille blank) may stand inside a word or in place of the
+space between two words, so a text that holds one is read twice (`figures.readings`), once with each
+such character removed and once with each as a space, and a listed word found in either reading is
+found. The words of a phrase may be separated by any whitespace or by a hyphen (roll-out,
+go-live). A phrase is listed in every form of its verb (turn on, turned on, turning on),
 "..." stands in it for up to three words (roll it out, take variant_b live), and the base form of
 lift, drive, boost, impact and effect, which are nouns of an A/B report too, is a causal word only
 right after a modal verb or "to" (will lift, to boost). Letters set apart, and words of another
@@ -18725,7 +19298,7 @@ import unicodedata
 from collections.abc import Callable
 
 from analyst_iv.draft import MAX_PROBLEM_LINES, DraftReport, Sentence
-from analyst_iv.figures import BLANKS
+from analyst_iv.figures import is_blank, readings
 from analyst_iv.gates import REASONS, Gates
 from analyst_iv.ledger import Ledger
 from analyst_iv.problems import Problem
@@ -19006,23 +19579,33 @@ _LATINS = {"LATIN", "LATIN-WITHOUT-BASE"}
 _Known = Callable[[], set[str]]  # the words that the entries of the ledger write, once asked for
 
 
-def _normal(text: str) -> str:
-    """The text as a reader sees its letters: character references decoded, NFKC, a blank read as
-    one, and no invisible character and no combining mark (an accent does not make another
+def _normal(text: str, blank: str = "") -> str:
+    """The text as a reader sees its letters: character references decoded, NFKC, a blank character
+    read as `blank` (nothing, or a space) and no combining mark (an accent does not make another
     letter)."""
     kept = []
     for char in unicodedata.normalize("NFD", unicodedata.normalize("NFKC", html.unescape(text))):
-        if char in BLANKS:
-            kept.append(BLANKS[char])
-        elif unicodedata.category(char) not in ("Cf", "Mn", "Mc", "Me"):
+        if is_blank(char):
+            kept.append(blank)
+        elif unicodedata.category(char) not in ("Mn", "Mc", "Me"):
             kept.append(char)
     return "".join(kept)
 
 
-def _plain(text: str) -> str:
+def _plain(text: str, blank: str = "") -> str:
     """The text as a word is looked for in it: normal, lower case, look-alikes and dashes made
     the letters and the hyphen they look like."""
-    return _normal(text).casefold().translate(_SAME)
+    return _normal(text, blank).casefold().translate(_SAME)
+
+
+def _readings(sentence: Sentence) -> list[str]:
+    """The plain texts that a word is looked for in: the text of a sentence and its test, each in
+    every reading of its blank characters."""
+    return [
+        _plain(field, blank)
+        for field in (sentence.text, sentence.test or "")
+        for blank in readings(field)
+    ]
 
 
 def _alphabet(letter: str) -> str:
@@ -19072,8 +19655,8 @@ def _used(pattern: re.Pattern[str], sentence: Sentence) -> list[str]:
     """The listed words a sentence uses, with one space inside a phrase: its text, then its test."""
     return [
         " ".join(match.group().split())
-        for field in (sentence.text, sentence.test or "")
-        for match in pattern.finditer(_plain(field))
+        for plain in _readings(sentence)
+        for match in pattern.finditer(plain)
     ]
 
 
@@ -19173,8 +19756,8 @@ def _verdict(sentence: Sentence, gates: Gates, known: _Known) -> list[str]:
     known, so this rule also looks for the words that hide a listed word in any state."""
     wrong = [
         word
-        for field in (sentence.text, sentence.test or "")
-        for word, verdict in _says(_plain(field))
+        for plain in _readings(sentence)
+        for word, verdict in _says(plain)
         if verdict != gates.verdict
     ]
     found = []
@@ -19210,11 +19793,11 @@ def check_claims(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Pro
 
 ```text
 $ python -m pytest tests/test_verify_claims.py -q
-........................................................................ [ 29%]
-........................................................................ [ 59%]
-........................................................................ [ 89%]
-.........................                                                [100%]
-241 passed in 0.XXs
+........................................................................ [ 28%]
+........................................................................ [ 57%]
+........................................................................ [ 86%]
+...................................                                      [100%]
+251 passed in 0.XXs
 ```
 
 ```text
@@ -19275,8 +19858,8 @@ refused We should ꜱʜɪᴘ variant_b.
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **472 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 471 were refused by at least one test and 1 was refused by no test; the 1 is listed with the reason given for it under *Mutation evidence*.
-The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them.
+The writers made **481 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 480 were refused by at least one test and 1 was refused by no test; the 1 is listed with the reason given for it under *Mutation evidence*.
+The module was rewritten for the fixes of the review (the lists, how a text is made plain, the cite of V5, V9), so the evidence was made again on the code as it stands and replaces the matrix of the build; the unchanged copy passes every case. The change that no test refuses is `shipment` added to the ship words: no sentence of any test uses the word and an extra word in a list is a decision about the list. The first run on the rewritten module caught most and showed gaps, each answered before the final run (a look-alike table entry cut because NFKC makes it the hyphen, a rule for words of two alphabets made general, a cite whose location merely contains the table's name, the verbs of the verdict tables, the plural of `verdict`, the window's punctuation, a match that is not the nearest word, a phrase with its raw whitespace). Two changes were made later for the words that a message names (a word named as many times as it is written, the twenty taken off): the row of the verifier's long lists in T19 refuses each. A later group of fixes, which listed every form of a phrase and read the letters that hide a word, was tried with 241 changes: 101 faults of the module (a blank, a mark, a block of the phonetic letters, an alphabet, the exception of the ledger, a window, an abbreviation, a modal, a gap, a noun or a form left out or put in) and each of the 140 entries of the two lists deleted in turn, which shows that the two tables of one row per word that the rows of every form replaced are not missed. Every change is refused by a row, the two that the first run left (`out` allowed in a gap, a window of five words before `by Referee` where four are read) by one row each. The tests were not taken apart again for the rows added after the review: a change was made for each word, letter, dash and limit of a window, and the rows of V9 and of the cite of V5 are the only catchers of the writers' changes made for them. The group that closed the residues of the number readings added the second reading of a text with a blank character to this module and made 9 changes of it (the readings of a text and of its test in the cite rule, in V7 and in V9, what a blank character is read as and the default of the plain text), every one refused by a row; the first run left the default alive, which got a row for a filler inside a word of two alphabets.
 
 ### Step 6 — commit
 
@@ -22306,7 +22889,7 @@ Every readout of these tests is built by hand around a real Referee run (the com
 | `test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` | the headline line, the section "No Referee verdict" with its reason, the sample ratio check, the table of Referee's own numbers (the reference values of the worked example), written as a header line, its separator line and the rows, with a blank line before the table, one before the sentence under it and one after that sentence (a Markdown table does not render without them), and no line about small counts for counts that are not small, the list of what a player-level review would have checked (each id), the Mapping of the four cells, the control, the metric, the allocation and a key, the line that ship is closed because no Referee review ran, and the two caveats | the counts path has no format, and its reason is left to the model; a table that renders as plain lines because its separator row is gone or the blank line before it is, or a sentence that becomes a row because the blank line under the table is |
 | `test_the_sample_ratio_check_is_said_whatever_happened_to_it` (5 rows: no allocation, flagged, flagged with a metric key, flagged with small counts, an exact test) | "not run" with the reason and what to quote; a flagged check prints counts without a comparison, as a header line, a separator line and the rows, and says that the sender's own figures and figures read from an image are not cited either; the p value of a flagged check in scientific notation; with a metric key the line says that the units are those of the selected metric, which may be a step of a funnel that the treatment changes, and the flag says that the units differ from the stated split (not that the arms are not the size it promises, which is what a check on assigned units says); the *Ship:* line, flagged or not; an exact test is named, and the line under the interval that says that it can cover well under 95% is printed exactly, with Referee's threshold, for the small counts where an interval is printed and not under a flagged check, whose interval is withheld | a flagged check that prints its comparison, a check that was silently skipped; a funnel step that the treatment changes reported as arms that are not the size they should be, which withholds the effect on a false fact; an interval of small counts that says nothing where it is printed |
 | `test_a_counts_readout_that_stopped_for_answers_has_the_counts_headline` | the counts line for a question whose path is `counts` or starts with `counts.`, and not for `data` or a name that only begins with counts | a run that stopped for answers without saying which path it was on |
-| `test_hostile_text_cannot_make_structure` (11 rows: heading, list items and a quote; links and images; HTML; backticks; a table bar; newlines; control, zero-width and blank-looking characters (the Hangul fillers, which are letters drawn as nothing, and the Braille blank); a lone surrogate; emphasis; a backslash before a mark; character references (`&#x39;&#x39;.5&#x25;`, `&amp;`, `&lt;b&gt;`, `&#10;&#35;`); each planted in a per-player readout, a stopped run, a per-arm summary and a flagged one) | the string in a sentence, a test, an entry's text, label and location, a file name, an arm name, a key, an assumption, a question, a finding's words and a spec's arm names, an effect row's arm and the metric stays in its line, makes no block and opens no mark; the report is encodable in UTF-8 | a document or the model steers the Markdown a person reads, or writes a number or a word as a character reference that a renderer turns into the digit or the letter while the checks saw a code |
+| `test_hostile_text_cannot_make_structure` (11 rows: heading, list items and a quote; links and images; HTML; backticks; a table bar; newlines; control, zero-width and blank-looking characters (one of each of the 17 ranges of the default-ignorable code points, which are format characters, Hangul fillers and variation selectors, and the Braille blank); a lone surrogate; emphasis; a backslash before a mark; character references (`&#x39;&#x39;.5&#x25;`, `&amp;`, `&lt;b&gt;`, `&#10;&#35;`); each planted in a per-player readout, a stopped run, a per-arm summary and a flagged one) | the string in a sentence, a test, an entry's text, label and location, a file name, an arm name, a key, an assumption, a question, a finding's words and a spec's arm names, an effect row's arm and the metric stays in its line, makes no block and opens no mark; the report is encodable in UTF-8 | a document or the model steers the Markdown a person reads, or writes a number or a word as a character reference that a renderer turns into the digit or the letter while the checks saw a code |
 | `test_prose_escaping_keeps_what_a_reader_needs` (8 rows) | identifiers with underscores are left as they are; a marker that would start a block (`1)`, `2024.`, `- `, `---`, `## `) is protected, and so is an underscore that could open emphasis; the text is stripped | a report that is correct but unreadable, or one that protects too little |
 | `test_sections_come_in_the_contract_order_and_only_where_there_is_something_to_say` | the headings in order for a per-player run, one with a dropped sentence, a per-arm summary and a stopped run (questions only); the headline of a stopped run and that a dropped sentence is counted in the first line; the inputs with their size and hash; the limits of the verifier close the section | format drift |
 | `test_the_headline_says_what_referee_found_before_that_the_sentences_passed` (4 rows: an invalid verdict, a clear one with a dropped sentence, a per-arm summary, a per-arm summary with a dropped sentence) | the first line of a per-player run is Referee's two verdict words and then that every sentence passed the checks, or how many were dropped, and that this is not a verdict on the experiment; a per-arm summary has no verdict to say and keeps `OK:` and `TRIMMED:` | a skimming reader who sees a bare OK above an invalid verdict |
@@ -22374,6 +22957,7 @@ from analyst_iv.report import (
     write_outputs,
 )
 from analyst_iv.staging import DataMap, TableSource
+from tests.blanks import BLANK_CHARACTERS
 from tests.clean_export import COVARIATE
 from tests.referee_runs import clean_run, clean_spec, committed_run, offer_spec
 
@@ -23885,11 +24469,9 @@ def test_a_counts_readout_that_stopped_for_answers_has_the_counts_headline() -> 
 # Invisible characters are written by number, so that the source file holds none.
 LINE_SEPARATOR, ZERO_WIDTH_SPACE, RIGHT_TO_LEFT = chr(0x2028), chr(0x200B), chr(0x202E)
 WORD_JOINER, BYTE_ORDER_MARK = chr(0x2060), chr(0xFEFF)
-# Drawn as nothing or as a blank and no format character: the four Hangul fillers are letters.
-BLANK_LOOKING = (
-    "\N{HANGUL CHOSEONG FILLER}\N{HANGUL JUNGSEONG FILLER}\N{HANGUL FILLER}"
-    "\N{HALFWIDTH HANGUL FILLER}\N{BRAILLE PATTERN BLANK}"
-)
+# Drawn as nothing or as a blank: one character of every range of the default-ignorable code points
+# and the Braille blank (the variation selectors and the Hangul fillers are no format characters).
+BLANK_LOOKING = "".join(BLANK_CHARACTERS)
 HOSTILE = {
     "block-markers": "- injected item\n1. numbered\n+ plus\n> quoted\n# Injected heading",
     "links-and-images": "[click here](http://evil.example) ![logo](http://evil.example/x.png)",
@@ -24561,7 +25143,7 @@ The sample ratio line says what its units are: those of the table, or, when a me
 
 One predicate decides what may not be printed, `gates.effect_withheld`, and the report reads it in four places. The verdict section says that no effect size is shown (invalid verdict), or the counts section prints units and successes without rate, interval, difference or p (flagged sample ratio check). A dropped sentence is shown by id, section and rule codes, and in the JSON with an empty text, test and message, because a model can divide two cells and write the rate. The raw answers of the draft task, and on the counts path those of the map and image tasks too, are shown as `withheld: sha256 <digest>, <n> characters` with only the `[CODE] where` start of each problem and feedback line (an image answer lists every figure it read and a problem line can print a cell's text). `rates` and `difference` of the counts JSON are null. The sender's own printed figures are blanked in the ledger by T21 before the draft is asked for; this module prints the ledger as it is given, which is why a withheld entry shows its id, label, location and `withheld: true` and no text.
 
-Escaping is the other half. `escape_prose` is the one door for what a sender or a model wrote, and for Referee's own words too (they are escaped as well, cheaply). Backslash, backtick, `*`, `~`, `[`, `]`, `<`, `>`, `|` and `&` (a character reference is a number or a letter to a renderer) are protected wherever they stand, an underscore only when it is not inside a word (so `variant_b` stays readable), a `#`, `-` or `+` or a list number only when what follows could make it start a block (so `-3.5%` and `0.5/0.5` are left as they are), control, zero-width, line-break and surrogate characters, and the four Hangul fillers and the Braille blank (letters and a cell that are drawn as nothing or as a blank, listed by the matcher of T01 as `BLANKS`), become `\uXXXX`, and the text is stripped. Identifiers that the code wrote (a claim path) go in a code span that nothing inside can close. The texts of this module (the caveat sentences, the note on the allow-list, the limits of the verifier, which say which quantities in words, which comparators, which names with digits and which direction words are not checked) are plain text; the phrases that the design of the report names are in them and a test asserts each. A string that no document wrote and that no rule fixes, such as the headline, is the report's own wording, and T22's goldens pin it.
+Escaping is the other half. `escape_prose` is the one door for what a sender or a model wrote, and for Referee's own words too (they are escaped as well, cheaply). Backslash, backtick, `*`, `~`, `[`, `]`, `<`, `>`, `|` and `&` (a character reference is a number or a letter to a renderer) are protected wherever they stand, an underscore only when it is not inside a word (so `variant_b` stays readable), a `#`, `-` or `+` or a list number only when what follows could make it start a block (so `-3.5%` and `0.5/0.5` are left as they are), control, line-break and surrogate characters, and every character that draws as nothing or as a blank (the zero-width and other format characters, the Hangul fillers, the variation selectors and the Braille blank, which T01's `is_blank` tells), become `\uXXXX`, and the text is stripped. Identifiers that the code wrote (a claim path) go in a code span that nothing inside can close. The texts of this module (the caveat sentences, the note on the allow-list, the limits of the verifier, which say which quantities in words, which comparators, which names with digits and which direction words are not checked) are plain text; the phrases that the design of the report names are in them and a test asserts each. A string that no document wrote and that no rule fixes, such as the headline, is the report's own wording, and T22's goldens pin it.
 
 Five things are printed that the findings do not say, because a gate reads them. The verdict section says how many players a start date left out of every count (Referee prints it in its text report and not in any finding), that Referee marks the adjusted estimate as not to be read when a covariate differs between the arms (the report writes the sentence from the flagged arms, since the bridge carries the flags and not Referee's text), that the test ran short of its plan, with the days spanned against the days planned and the planned end that the export was taken before, and that the spec registers a sequential stopping rule, which Referee cannot check (its results review has no finding for the rule, so nothing else tells the reader that the p value of the effect table is for one look at the planned end); it prints them under every verdict, because none holds an effect number. Under Recommendations a kept ship sentence is followed by the registered alpha (the value of the spec that ran, which the significance rests on), by a sentence that says that a model read the values that a ship rests on and that code did not check that a quote says what its value says, and by those values (the direction, each arm's name, share and control flag, alpha again, the planned duration, the stopping rule and the statement that assignment was random), each as the Mapping section prints a registered value with its source and its quote, so that one wrong claim that nothing contradicts, a control arm taken the wrong way round, is shown beside the recommendation that rests on it and not forty lines higher; and, when the export has no time, by the sentence that no outcome window was checked, which was only in the last section before. The allow-list note gets one more line when Referee's design finding DES-002 is among the findings, because a plan that is not a whole number of weeks weights some weekdays more.
 
@@ -24609,7 +25191,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from analyst_iv.draft import SECTIONS, DraftReport, Dropped, Section, Sentence
-from analyst_iv.figures import BLANKS, Figure, agrees, entry_figures, scan
+from analyst_iv.figures import Figure, agrees, entry_figures, is_blank, scan
 from analyst_iv.gates import ALLOW_LIST, ALPHA_CEILING, EFFECT_TABLE_BLOCKERS, REASONS, Gates
 from analyst_iv.ledger import InputRecord, Ledger, sentences
 from analyst_iv.problems import Question, Registered
@@ -24770,7 +25352,7 @@ class Readout:
 
 # ----------------------------------------------------------------------------- escaping
 
-_INVISIBLE = ("Cc", "Cf", "Zl", "Zp", "Cs")  # control, format (zero-width), line breaks, surrogates
+_INVISIBLE = ("Cc", "Zl", "Zp", "Cs")  # control, line breaks, surrogates
 # Marks that open a link, an image, HTML, a code span, emphasis, a table cell, a quote or a
 # character reference (&#x39; is a 9 to a renderer); an underscore only when it is not inside a
 # word (so variant_b stays readable).
@@ -24781,11 +25363,12 @@ _LEAD = re.compile(r"^(?:#{1,6}(?=\s|$)|[-+](?=[\s-]|$)|\d{1,9}[.)](?=\s|$))")
 
 
 def _controls(text: str) -> str:
-    """Control, zero-width, line-break and surrogate characters, and the letters and the blank
-    cell that are drawn as nothing or as a blank, become \\uXXXX."""
+    """Control, line-break and surrogate characters, and every character that draws as nothing or as
+    a blank (`figures.is_blank`: zero-width and format characters, the Hangul fillers, variation
+    selectors and the Braille blank), become \\uXXXX."""
     return "".join(
         f"\\u{ord(char):04x}"
-        if unicodedata.category(char) in _INVISIBLE or char in BLANKS
+        if unicodedata.category(char) in _INVISIBLE or is_blank(char)
         else char
         for char in text
     )
@@ -25815,8 +26398,8 @@ Ship: open. Nothing the gates read closes a ship recommendation; that is not a r
 
 ### Step 5, evidence (a record, not a step)
 
-The writers made **375 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 372 were refused by at least one test and 3 were refused by no test; the 3 are listed with the reason given for it under *Mutation evidence*.
-Each replaced one piece of `report.py`; the changes came in groups as the report grew (the build, the fixes of the review, the review of the verifier, a sequential stopping rule, the lines of a per-arm summary that the review of the counts path changed, the values a ship rests on, the second review's write order, first line, primary-metric block, ship line, cites and what a verdict is not, and the escape of the letters and the cell that are drawn as nothing or as a blank), each group made on the module as it stands and each run against `tests/test_report.py`. The copies read Referee's runs from a disk cache of their own, which only saves time. The changes that no test refuses are withholding also when the readout has no gates (equivalent, since such a readout has no draft task and no counts), files written without an explicit UTF-8 encoding (the locale of the build machine is UTF-8) and the short-plan sentence repeating the remark that RES-007 is no test for novelty (no test asserts what a sentence leaves out). Three changes of the blank lines of the per-arm table (before the table, after the sentence under it, after the table) were added later; two of them had passed the whole suite until the two assertions of the counts report were written. Rows that no change tells apart from another were kept on purpose where the design names the kind (`block-markers`, `links-and-images`) or where only that row states the rule (`prose[variant_b]`). Four more changes were made for the values that a ship rests on and for the line of a sequential rule under an invalid verdict (the planned duration, the stopping rule and the statement of random assignment each taken out of the block, and the line printed only when no effect is withheld), and each was refused by the row that was added for it. Eighteen more changes were made for the third check (the Ship line of an invalid verdict listing the reasons that read the table, not saying that they are left out, saying it on the counts path too, and not naming the allow-list; the correction claimed when none is registered; a p value that never tells itself from the alpha, one that does so when it is equal, one of three digits; an amount with an exponent, of seven digits, with its zeros; the cut of an entry at its start, without a room, without the lead `...`, joined by a space, a sentence longer than the room not cut around the figure; a cite kept for its form of an id; the temporary files left behind), and each is refused by a row.
+The writers made **379 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 376 were refused by at least one test and 3 were refused by no test; the 3 are listed with the reason given for it under *Mutation evidence*.
+Each replaced one piece of `report.py`; the changes came in groups as the report grew (the build, the fixes of the review, the review of the verifier, a sequential stopping rule, the lines of a per-arm summary that the review of the counts path changed, the values a ship rests on, the second review's write order, first line, primary-metric block, ship line, cites and what a verdict is not, and the escape of the letters and the cell that are drawn as nothing or as a blank), each group made on the module as it stands and each run against `tests/test_report.py`. The copies read Referee's runs from a disk cache of their own, which only saves time. The changes that no test refuses are withholding also when the readout has no gates (equivalent, since such a readout has no draft task and no counts), files written without an explicit UTF-8 encoding (the locale of the build machine is UTF-8) and the short-plan sentence repeating the remark that RES-007 is no test for novelty (no test asserts what a sentence leaves out). Three changes of the blank lines of the per-arm table (before the table, after the sentence under it, after the table) were added later; two of them had passed the whole suite until the two assertions of the counts report were written. Rows that no change tells apart from another were kept on purpose where the design names the kind (`block-markers`, `links-and-images`) or where only that row states the rule (`prose[variant_b]`). Four more changes were made for the values that a ship rests on and for the line of a sequential rule under an invalid verdict (the planned duration, the stopping rule and the statement of random assignment each taken out of the block, and the line printed only when no effect is withheld), and each was refused by the row that was added for it. Eighteen more changes were made for the third check (the Ship line of an invalid verdict listing the reasons that read the table, not saying that they are left out, saying it on the counts path too, and not naming the allow-list; the correction claimed when none is registered; a p value that never tells itself from the alpha, one that does so when it is equal, one of three digits; an amount with an exponent, of seven digits, with its zeros; the cut of an entry at its start, without a room, without the lead `...`, joined by a space, a sentence longer than the room not cut around the figure; a cite kept for its form of an id; the temporary files left behind), and each is refused by a row. The group that closed the residues of the number readings made four more changes of the escape (the characters that draw as nothing or as a blank left as they are, only the Braille blank escaped, and the control characters or the line breaks taken out of the escaped categories), and each is refused by a row.
 
 ### Step 6 — commit
 
@@ -35430,6 +36013,13 @@ The checks are deterministic code (`verify_evidence.py`, `verify_figures.py` and
 reads them, and their limits are listed below. V8 is claimed only for per-player data: a per-arm summary
 has no finding. A date or an instant that a sentence writes (the export time, the start of the test)
 is a number too: a cited entry must hold the same day or, for an instant, the same moment (V2).
+A character that draws as nothing or as a blank (a zero-width space, a variation selector, a Hangul
+filler, the Braille blank: the default-ignorable characters of Unicode and the other format
+characters) can be the gap before a number or a part of it, so a sentence that holds one is read
+twice, once with each of them removed and once with each as a space, and a number that is wrong in
+either reading is refused. Inside a number, a unit or a sign the two readings are two different
+figures, so such a sentence is refused; an emoji reads the same both ways. V5, V7 and V9 find a
+listed word in either reading.
 **V9** is not in the design. A sentence that names a verdict names the one Referee gave:
 *clear*, *caution* or *invalid* within a few words of *verdict*, or with Referee's name and
 *cleared*, *approved* or *invalidated* (*Referee cleared it*, *cleared by Referee*, *per Referee*),
@@ -35537,8 +36127,9 @@ stay is the empty `--out` folder, if it was made. Nothing is overwritten without
 replaces those two files and nothing else in `--out`.
 
 Everything a document, a sender or the model wrote reaches the report as escaped text: control,
-zero-width and blank-looking characters (the Hangul fillers and the Braille blank, which are drawn as
-nothing or as a blank) become `\uXXXX`, a leading `#`, list marker, `>` or table bar is neutralised,
+zero-width, blank-looking and default-ignorable characters (the format characters, the Hangul
+fillers, the variation selectors and the Braille blank, which are drawn as nothing or as a blank)
+become `\uXXXX`, a leading `#`, list marker, `>` or table bar is neutralised,
 links written in Markdown syntax, images and raw HTML are inert, a character reference such as
 `&#x39;` is shown as it was written, and a run of backticks cannot close a code span. A bare web
 address, a `www.` address or an e-mail address is not changed, and a viewer that links bare
@@ -35896,7 +36487,9 @@ as the draft's are.
   job on a GitHub runner. A fault nobody thought of is not shown to be caught: `tools/mutation`, the
   repository's mutation tool, has not been run on this project.
 - **Not detectable by the checks:** a right number attached to the wrong arm or metric; a cited
-  entry that is irrelevant to its sentence; causal, directional or ship wording that is paraphrased
+  entry that is irrelevant to its sentence; a hypothesis whose *what would test it* is any three
+  words (*n/a n/a n/a*), which is checked for its three words and its numbers and not for what it
+  says; causal, directional or ship wording that is paraphrased
   (the word lists are lists: *increased*, *improved*, *produced* and *the variant did better* pass
   V5, *go with variant_b* and *make variant_b the default* pass V7, and the nouns of an A/B report
   (*the lift*, *a boost*, *the adoption rate*, *a promotion*, *enablement*) are not listed; letters
@@ -35916,8 +36509,10 @@ as the draft's are.
   ninety-day test)), a number written with digit full stops (`⒐⒏⒎`, which reads as the version 9.8.7), a
   comparator that is not on the list (*capped at*), a hedge with another word between
   it and its figure (a hedge is attached to the figure it stands next to, through emphasis marks,
-  quotes, brackets, commas and dashes, and not across a word: *about every 5%*), and a direction word
-  that contradicts a sign (*fell*, *lower*); a model's reading of an image; white or one-point text in a Word file, or text hidden by a table
+  quotes, brackets, commas and dashes, and not across a word: *about every 5%*; *the* may stand
+  between a word that says about and its figure, *roughly the 5% mark*, and not between a
+  comparator and its figure, because *more than the 418 required* compares with 418), and a
+  direction word that contradicts a sign (*fell*, *lower*); a model's reading of an image; white or one-point text in a Word file, or text hidden by a table
   style, by the default character style or by the defaults of the document, which is read and can
   become a quote. A document is untrusted text: an injected sentence that states a value passes the evidence
   rules and is printed with its quote, and a person has to read those quotes (in the hostile test an
@@ -35948,7 +36543,10 @@ as the draft's are.
   stands only in that middle is not seen by the check of a count's heading. Number formats are read
   as in a US export: `12,345` is twelve thousand three hundred
   and forty-five, which a European export would write for 12.345, and nothing can tell; `1,5` and
-  `1 021` are refused. A negative entry is quoted with its minus sign (`-2.00 pp`), not as a loss;
+  `1 021` are refused. A number that a document writes with the word *point* or *points* (*a
+  5-point scale*, *3 points of risk*) is read as percentage points, whatever it counts: a sentence
+  that quotes it without the word is refused, and the message says that the entry writes it with
+  the word. A negative entry is quoted with its minus sign (`-2.00 pp`), not as a loss;
   a minus set apart from its digits by a space is read as a dash, and points in brackets with
   no sign, `(2.00 pp)`, are refused, because a spreadsheet writes a negative that way (`(+0.4 pp)`
   and `(-1.2 pp)` keep their sign). The checks are strict on purpose, and some true sentences are
@@ -36052,9 +36650,11 @@ What each statement of the README rests on, so that none rests on a memory of th
 | A question is written by code: the model's note of a missing or ambiguous value is not in it and stays in `readout.json` | `test_mapping.py::test_questions_stop_the_mapping`; `test_counts.py::test_repair_loop_and_questions[a-missing-status-is-a-question-at-once]` and `[an-ambiguous-status-is-a-question-at-once]` |
 | A gap is a question and the run stops with status 5; a missing role of the data is a question | `test_cli.py::test_exit_statuses[needs_answers]`; `test_staging.py::test_every_missing_contract_column_is_a_question_and_nothing_is_staged`; `test_readout.py::test_a_brief_and_no_data_asks_for_the_three_tables_and_names_the_counts_alternative` |
 | V9 names the verdict of the run and reads words only; V8 is claimed for per-player data only (a per-arm summary has no finding) | `test_verify_claims.py::test_v9_a_sentence_that_names_a_verdict_names_the_one_there_is`; `test_verify_claims.py::test_v9_reads_only_a_verdict_word_near_verdict_or_a_verb_of_referee`; `test_verify.py::test_the_verifier_catches_each_tampering[a_wrong_verdict_word]`; `test_report.py::test_every_finding_is_printed_whatever_the_draft_says`; `test_report.py::test_a_counts_report_has_its_own_verdict_section_and_never_says_ship` |
-| How a figure is read: US thousands, a negative entry with its minus sign, a minus set apart as a dash, points in brackets with no sign refused, and the refusals that say what to write instead (an interval written with a dash or with *between*, which hedges both ends: write *from A to B* or *A and B*; interval notation, a threshold, a split written `50/50`, a loss written in words) | `test_figures.py::test_scan_reads_each_number_as_it_is_written`; `test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states`; `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding`; `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[an-interval-written-with-a-dash-says-how-to-write-it]` and `[an-interval-written-with-between-says-how-to-write-it]`; `test_verify_figures.py::test_honest_sentences_pass` |
+| How a figure is read: US thousands, a negative entry with its minus sign, a minus set apart as a dash, points in brackets with no sign refused, and the refusals that say what to write instead (an interval written with a dash or with *between*, which hedges both ends: write *from A to B* or *A and B*; interval notation, a threshold, a split written `50/50`, a loss written in words; a number that a document writes with the word *point* or *points* is read as percentage points whatever it counts, and a sentence that quotes it without the word is refused with the entry named) | `test_figures.py::test_scan_reads_each_number_as_it_is_written`; `test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states`; `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (also the rows `a-count-quoted-from-5-point`, `a-count-quoted-from-3-points`, `a-count-quoted-from-11-pts` and `a-count-quoted-from-2-percentage-point`); `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[an-interval-written-with-a-dash-says-how-to-write-it]` and `[an-interval-written-with-between-says-how-to-write-it]`; `test_verify_figures.py::test_honest_sentences_pass` |
 | A date or an instant that a sentence writes must be held by a cited entry: the same day, or for an instant the same moment | `test_figures.py::test_a_date_is_held_by_its_day_and_an_instant_by_its_moment`; `test_verify_figures.py::test_V2_a_number_must_equal_a_cited_entry_at_the_stated_rounding` (the rows `an-instant-another-than-the-entry-holds`, `a-day-another-than-the-entry-holds`, `a-moment-where-the-entry-holds-a-day` and `a-date-of-an-entry-the-sentence-does-not-cite`); `test_verify_figures.py::test_honest_sentences_pass` (`another-offset`, `an-instant-holds-its-day`, `two-dates-of-one-entry`, `the-date-of-the-second-cited-entry`) |
-| A hedge is attached to the figure it stands next to, through emphasis marks, quotes, brackets, commas and dashes, and not across another word | `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_figures.py::test_a_hedge_belongs_to_the_figure_it_stands_next_to`; `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-entry-writes-through-emphasis-is-still-its-hedge]` |
+| A hedge is attached to the figure it stands next to, through emphasis marks, quotes, brackets, commas and dashes, and not across another word; the ends of a range keep their hedge through such marks, and *the* stands between a word that says about and its figure, not between a comparator and its figure | `test_figures.py::test_each_word_that_hedges_a_number_is_seen`; `test_figures.py::test_a_hedge_belongs_to_the_figure_it_stands_next_to`; `test_verify_figures.py::test_V6_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-entry-writes-through-emphasis-is-still-its-hedge]` and the rows `a-range-with-bold-between-keeps-its-hedge-on-both-ends`, `a-range-with-bold-and-a-dash-keeps-its-hedge-on-both-ends`, `a-range-in-brackets-keeps-its-hedge-on-both-ends` and `a-range-after-a-percent-sign-keeps-its-hedge-on-both-ends` |
+| A character that draws as nothing or as a blank is read as nothing and as a space, a number that is wrong in either reading is refused and a listed word found in either is found; an emoji reads the same both ways | `test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank`; `test_verify_figures.py::test_V2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space`; `test_verify_figures.py::test_honest_sentences_pass[an-emoji-with-a-variation-selector-and-a-joiner]`; `test_verify_claims.py::test_a_word_is_found_however_it_is_written` (the rows of a character in place of the space) |
+| A hypothesis's *what would test it* is checked for three words and its numbers, not for what it says | `test_verify_evidence.py::test_V4_a_reason_is_labelled_and_a_supported_one_cites_a_computed_entry` (three words pass, two do not); what the words say is not read, and no test says so |
 | A number written with digit full stops (`⒐⒏⒎`) reads as the version 9.8.7 and is not read as a number | `test_figures.py::test_scan_reads_each_number_as_it_is_written[digits-with-full-stops-read-as-a-version-and-are-no-number]` |
 | Which quantities in words are refused and which are not (one and two, the parts of a test, `once`, a number word with a time unit such as a ninety-day test) | `test_figures.py::test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not`; `test_figures.py::test_every_number_word_is_listed_before_percent_and_from_three_up_alone` |
 | A failing sentence is repaired or dropped and listed; status 1 | `test_verify.py::test_a_failing_sentence_is_repaired_or_dropped_and_listed`; `test_cli.py::test_exit_statuses[trimmed]` |
@@ -36085,7 +36685,7 @@ What each statement of the README rests on, so that none rests on a memory of th
 | Exit status 5 on a per-arm summary also says that the model could not settle the mapping | `test_counts.py::test_repair_loop_and_questions[a-wrong-answer-twice-becomes-a-question]`; `test_counts.py::test_an_unresolved_question_asks_for_what_would_fix_it` |
 | What a failed sample ratio check withholds, and what stays | `test_readout_counts.py::test_a_flagged_check_withholds_what_code_computed_and_what_the_sender_printed`; `test_counts.py::test_a_failed_check_withholds_the_senders_figures_and_nothing_a_document_says`; `test_report.py::test_no_effect_number_when_the_sample_ratio_check_flags`; `test_verify_evidence.py::test_V1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure` |
 | The exit statuses (`--help` lists them), the streams, `--inputs` given more than once, nothing overwritten without `--force` | `test_cli.py::test_exit_statuses` (the row `inputs_in_two_groups` for the repeated flag); `test_cli.py::test_output_discipline`; `test_cli.py::test_results_are_not_overwritten_without_force`; `test_cli.py::test_force_replaces_the_two_files_and_nothing_else` |
-| Escaping of everything a sender or the model wrote (control, zero-width and blank-looking characters are shown as `\uXXXX`); an injected value is registered and printed with its quote | `test_report.py::test_hostile_text_cannot_make_structure`; `test_readout.py::test_an_injection_that_a_model_obeys_changes_nothing_that_the_report_does_not_show` |
+| Escaping of everything a sender or the model wrote (control, zero-width, blank-looking and default-ignorable characters are shown as `\uXXXX`); an injected value is registered and printed with its quote | `test_report.py::test_hostile_text_cannot_make_structure`; `test_readout.py::test_an_injection_that_a_model_obeys_changes_nothing_that_the_report_does_not_show` |
 | The readers' limits: id-like columns (capitals, underscores, hyphens and spaces do not matter), 100 rows and 30 columns, Markdown not parsed, what a Word file may hold, where the text it hides may be (the style of a paragraph with none included) and what it may expand to (20 MB of XML by content type, a part that holds more than its header says), `1,5` refused | `test_reader_csv.py::test_each_id_like_column_name_makes_a_dataset`; `test_reader_csv.py::test_a_table_of_facts_has_at_most_a_hundred_rows_and_thirty_columns`; `test_reader_text.py::test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed`; `test_reader_docx.py::test_a_file_python_docx_would_misread_or_cannot_open_is_refused_with_the_reason`; `test_reader_docx.py::test_the_parts_of_a_file_may_expand_to_the_limits_and_not_one_byte_more`; `test_reader_docx.py::test_a_part_counts_as_xml_when_its_content_type_says_so_whatever_its_name`; `test_reader_docx.py::test_the_default_style_is_the_last_that_says_so_as_python_docx_reads_a_flag`; `test_reader_docx.py::test_text_is_hidden_when_its_mark_is_on_as_word_reads_a_mark`; `test_reader_docx.py::test_what_only_looks_like_a_loss_is_read`; `test_figures.py::test_a_cell_in_a_number_format_this_tool_does_not_read_is_refused` |
 | What is read is capped before any picture is paid for (3,000 facts, 400,000 characters counted in the text that the request is made of, ten images; a table of 100 rows and 30 columns is held to the first two); a header or a first cell of more than 63 characters is cut in the labels to its first 30 characters, three dots and its last 30; a symbolic link is refused | `test_inputs.py::test_more_evidence_than_a_model_can_be_asked_about_is_refused_before_a_picture_is_read`; `test_inputs.py::test_the_columns_and_first_rows_of_a_per_player_file_are_counted_as_the_model_is_shown_them`; `test_inputs.py::test_more_pictures_than_ten_are_refused_before_any_is_read`; `test_inputs.py::test_the_caps_on_the_evidence_are_inclusive`; `test_reader_csv.py::test_a_normal_export_is_read_whatever_its_wrapping[a-header-and-a-first-cell-of-more-than-63-characters-keep-their-head-and-tail]`; `test_inputs.py::test_a_bad_input_refuses_the_whole_run_before_the_model_is_asked[a-link-to-a-file]`; `test_reader_image.py::test_a_file_the_api_would_refuse_or_misread_is_refused_with_the_file_and_the_fix[the-extension-disagrees]` (an image saved with another type's extension is refused with the real type named) |
 | A CSV, Word or text file of more than 20,000,000 bytes is refused with the advice to split it, and so is a picture of more than 7,500,000 bytes | `test_inputs.py::test_a_file_over_its_limit_is_refused_without_being_read` (the limits of the table of refusals are the same constants) |
@@ -36593,17 +37193,17 @@ Two kinds of evidence back the code in the sections. The first is each writer's:
 
 ### What the plan builds
 
-83 files in `analyst-iv/`: 32 source modules (10,270 lines), 35 Python files of tests and helpers (20,411 lines: 28 test modules of 19,779 lines and 7 helpers of 632), 3 golden files (398 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (694 lines): 32,051 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 84 quoted file blocks and 2 patches.
+84 files in `analyst-iv/`: 32 source modules (10,404 lines), 36 Python files of tests and helpers (20,850 lines: 28 test modules of 20,189 lines and 8 helpers of 661), 3 golden files (398 lines), 10 example files (278 lines: 3 briefs, 6 replays and 1 summary CSV), and `README.md`, `pyproject.toml` and `.gitignore` (709 lines): 32,639 lines in all. Two files outside `analyst-iv/` are patched: `.github/workflows/ci.yml` (201 to 224 lines) and the root `README.md` (22 to 23 lines). The plan has 26 sections (25 tasks and the manual T25), 85 quoted file blocks and 2 patches.
 
 ### The suite and the linter
 
-The sandbox suite collects **1,941 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
+The sandbox suite collects **2,187 tests in 28 test modules**; the table under *Mutation evidence* adds up to the same number. Every fix group ran the whole suite and `ruff check src tests` after its changes. The newest clean replay (below) ran the suite in the replayed tree: 1,512 passed in 92.7 s, `ruff check src tests` clean and `ruff format --check` clean (70 files).
 
 ### Quotes and freshness
 
-Every file the sections quote is compared byte for byte with the file in the sandbox when the document is built: 85 blocks checked (83 files and the 2 patches), 1 earlier quote superseded by a later one (the README stub of T00, which T24 replaces whole), 0 problems. All 83 files of the project are quoted by some section, and the only file quoted twice is that README. Every section is the output of one expansion tool run against the sandbox, so every recorded test count, demo output and golden in the plan is what the final tree produces; the sections of a task that a fix group changed were expanded again by that group.
+Every file the sections quote is compared byte for byte with the file in the sandbox when the document is built: 86 blocks checked (84 files and the 2 patches), 1 earlier quote superseded by a later one (the README stub of T00, which T24 replaces whole), 0 problems. All 84 files of the project are quoted by some section, and the only file quoted twice is that README. Every section is the output of one expansion tool run against the sandbox, so every recorded test count, demo output and golden in the plan is what the final tree produces; the sections of a task that a fix group changed were expanded again by that group.
 
-The 26 sections hold 330 fenced blocks in 25 tasks (T25 is manual); the replay tool's lint finds no scratch path or placeholder, and every task has a commit block. The two outside patches apply with `git apply` to the baseline repository and give the sandbox files byte for byte. The task structure passes its validator: 26 tasks in layers 0 to 10, every file and module claimed by one task, every import declared as a dependency and pointing to a lower layer, each layer one more than the highest layer among its dependencies.
+The 26 sections hold 331 fenced blocks in 25 tasks (T25 is manual); the replay tool's lint finds no scratch path or placeholder, and every task has a commit block. The two outside patches apply with `git apply` to the baseline repository and give the sandbox files byte for byte. The task structure passes its validator: 26 tasks in layers 0 to 10, every file and module claimed by one task, every import declared as a dependency and pointing to a lower layer, each layer one more than the highest layer among its dependencies.
 
 ### The whole-plan replay
 
@@ -36625,7 +37225,7 @@ What the test in the suite does (`tests/test_independence.py`, T00): one paramet
 
 ### Mutation evidence
 
-Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,061 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
+Every code section (T00 to T23) ends with an evidence record, Step 5: a record of how its tests were checked, not a step to take. The writers made **4,193 hand-made changes** in all; the table below counts them by task. Each change replaces one piece of text of a module (a key, a condition, a number, a message, a word of a list), is run against the task's own tests on a private copy, and is undone; a change counts as refused when at least one test fails. Where a writer took a task's tests apart (deleted each test or row in turn and ran the changes again), the record says how many were the only catcher of one of the writers' changes. A later fix group adds its own changes to the task's count.
 
 - **What the changes show.** The writers chose the changes after the code was written, some after a first run showed which rows nothing else needed, so a fault nobody thought of is not shown to be caught, and a cut or a kept row is judged against the changes that were tried, not against faults in general.
 - **Why by hand.** The repository's `tools/mutation` was not run on any module: its operators flip comparisons and drop statements, and most of what these modules check lives in the content of regular expressions, word lists, messages and tables of paths, which its operators do not generate.
@@ -36635,7 +37235,7 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | Task | Tests collected | Hand-made changes | Refused by a test | Not refused |
 | --- | --- | ---: | ---: | ---: |
 | T00 | 17 | 36 | 36 | 0 |
-| T01 | 322 | 589 | 587 | 2 |
+| T01 | 409 | 692 | 686 | 6 |
 | T02 | 7 | 75 | 75 | 0 |
 | T03 | 46 | 123 | 120 | 3 |
 | T04 | 47 | 141 | 137 | 4 |
@@ -36649,10 +37249,10 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | T12 | 34 | 104 | 104 | 0 |
 | T13 | 67 | 192 | 190 | 2 |
 | T14 | 46 | 96 | 96 | 0 |
-| T15 | 53 | 96 | 94 | 2 |
-| T16 | 241 | 472 | 471 | 1 |
+| T15 | 202 | 112 | 110 | 2 |
+| T16 | 251 | 481 | 480 | 1 |
 | T17 | 176 | 263 | 258 | 5 |
-| T18 | 110 | 375 | 372 | 3 |
+| T18 | 110 | 379 | 376 | 3 |
 | T19 | 30 | 55 | 55 | 0 |
 | T20 | 375 | 404 | 399 | 5 |
 | T21 | 10 | 76 | 74 | 2 |
@@ -36660,12 +37260,16 @@ Every code section (T00 to T23) ends with an evidence record, Step 5: a record o
 | T23 | 28 | 65 | 65 | 0 |
 | T24 | 0 | see Step 5 | | |
 | T25 | 0 | none (manual) | | |
-| **Total** | **1,941** | **4,061** | **4,029** | **32** |
+| **Total** | **2,187** | **4,193** | **4,157** | **36** |
 
-The 32 changes that no test refuses, each with the reason given for it:
+The 36 changes that no test refuses, each with the reason given for it:
 
 - **T01.** The rule that a unit after the digits makes a figure wherever it stands is also tried right after a digit: nothing is read differently, since a run of digits is one figure whichever digit it starts at; only a long run of digits glued to a letter gets slower to scan.
 - **T01.** The same rule also reads a sign before the digits (`x-5%` as minus 5%): no row says whether a hyphen glued to a letter is a separator or a minus; it is read as a separator, as it was before the fixes.
+- **T01.** The 13 ways of cutting a range of the table of blank characters that holds only format characters (`U+00AD`, `U+061C`, `U+200B` to `U+200F`, `U+202A` to `U+202E`, `U+2060` to `U+206F`, `U+FEFF`, `U+1BCA0` to `U+1BCA3` and `U+1D173` to `U+1D17A`: dropped, or cut at either end) are counted as one change: none reads anything differently, because every format character is blank by its category as well; the table keeps them so that it holds the whole property of Unicode, which no version of the interpreter's database is trusted for.
+- **T01.** A dash after a word character that is also given its emphasis dropped (`x-**5%**`): the edge rule reads no sign after a word character whatever the marks, so nothing is read differently.
+- **T01.** The look-ahead of a sign word without the form of a rule id (`minus RES-001`): a rule id starts with a letter, so no figure can start where a sign word is followed by one.
+- **T01.** The word `in` before a unit with no white space after it (`5inpp`): no sentence writes a glued `inpp`, and the pattern asks for white space after `in` as it does after any word.
 - **T03.** `DATA_HANDLING` stops naming the digest: the test that read the system clause was cut as a test of prose, and only a model reads the clause.
 - **T03.** `DATA_HANDLING` stops naming the end marker: the same.
 - **T03.** `DATA_HANDLING` stops naming the opening marker: the same.
@@ -36931,7 +37535,7 @@ The stand-in server used to rehearse T25's recording commands is not the API: it
 
 ### Limits that apply to every task
 
-- **Hand-made evidence.** What the 4,061 hand-made changes show and do not show, the 32 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
+- **Hand-made evidence.** What the 4,193 hand-made changes show and do not show, the 36 changes that no test refuses, and the run of `tools/mutation` that was not made are under *Mutation evidence*.
 - **Types.** `mypy` is not part of CI and the replay does not run it; see *Types* under *Mutation evidence*.
 - **Replays.** The whole plan was replayed by the lead (see *Verification evidence* for what that covered and the numbers); T25 is not replayed.
 - **Environment.** Only Python 3.12.3 on Linux, with the dependency versions of the day (lxml moved from 6.1.3 to 6.2.0 between two runs, which is why the plan quotes no version except the project's own), only Referee 0.1.0 and only SDK 1.17.0. The CI workflow has not run on GitHub's runners and branch-protection settings are not visible. `actionlint` was not run by T00's writer (its install was refused); the section cites a clean run recorded in the repository's conventions notes, made while the plan was prepared. Other operating systems, other shells and other terminal encodings were not tried.
