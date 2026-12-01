@@ -19,7 +19,7 @@ from typing import get_args
 from tracewright import __version__
 from tracewright.importer import import_plan_tables, read_csv_file
 from tracewright.loader import LoadError, load_plan, render_plan_yaml
-from tracewright.plan import EventStatus, PlanError, PropertyType
+from tracewright.plan import EventStatus, Naming, PlanError, PropertyType
 from tracewright.report import plan_report, render_json, render_text
 from tracewright.review import review_plan
 from tracewright.sheets.google import is_sheet_source, read_google_sheet
@@ -113,6 +113,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="a property that identifies the user or device; repeat for several",
     )
     imp.add_argument("--owner", help="default owner for every event")
+    imp.add_argument(
+        "--naming", choices=get_args(Naming),
+        help="the plan's naming convention (default snake_case); appmetrica keeps PascalCase "
+        "event names and free-form property names unflagged",
+    )
     imp.add_argument(
         "--map", action="append", default=[], metavar="NAME=HEADER",
         help="read the column with this header (or column letter, @E) as NAME (event, property, "
@@ -247,6 +252,7 @@ def _import_plan(args: argparse.Namespace) -> int:
             title=args.title,
             identity_keys=args.identity_keys,
             owner=args.owner,
+            naming=args.naming,
             overrides=overrides,
             ignore_other_columns=args.ignore_other_columns,
             ignore_columns=args.ignore_column,

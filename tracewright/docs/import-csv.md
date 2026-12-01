@@ -11,7 +11,7 @@ python -m tracewright import-plan examples/current-tracking.csv \
 ```
 
 `--identity-key` is the property that ties an event to a user or device (repeat it for several).
-`--owner` is the default owner of every event. Without `--out` the YAML goes to standard output.
+`--owner` is the default owner of every event. `--naming appmetrica` records that the plan keeps the names the app already sends (PascalCase events, free-form properties), so NAM-001 and NAM-002 stop expecting snake_case. Without `--out` the YAML goes to standard output.
 
 ## Format
 

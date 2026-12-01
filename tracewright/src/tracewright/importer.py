@@ -72,6 +72,7 @@ def import_plan_tables(
     title: str,
     identity_keys: list[str],
     owner: str | None = None,
+    naming: str | None = None,
     overrides: Mapping[str, str] | None = None,
     ignore_other_columns: bool = False,
     ignore_columns: Sequence[str] = (),
@@ -113,6 +114,8 @@ def import_plan_tables(
     }
     if owner:
         data["owner"] = owner
+    if naming:
+        data["naming"] = naming
     notes.extend(_notes(events, any("status" in lay for lay in layouts)))
     plan = TrackingPlan.from_dict(data)
     return ImportResult(

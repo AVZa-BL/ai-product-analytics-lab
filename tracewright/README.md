@@ -91,7 +91,7 @@ python -m tracewright review-plan examples/checkout-funnel-clean.yaml --format j
 
 The first recommends **revise** (five blockers); the second **proceed** and is the one to copy. [`docs/rules.md`](docs/rules.md) is the catalogue of all 12 rules (naming, schema, documentation, governance, coverage), generated from the rule code. Exit status: 0 no blocker, 1 a blocker, 2 the plan is unreadable or invalid (every violation listed), 3 internal error.
 
-A plan holds `identity_keys` (the properties that tie an event to a user or device), `events` (name, status `active`/`planned`/`deprecated`, description, trigger, owner, typed `properties`) and `metrics` (each lists the events it needs). Write the YAML by hand, import it from a CSV, or let `propose` extend it.
+A plan holds an optional `naming` (`snake_case`, the default, or `appmetrica` for PascalCase event names and property names left as written; it sets what NAM-001 and NAM-002 check), `identity_keys` (the properties that tie an event to a user or device), `events` (name, status `active`/`planned`/`deprecated`, description, trigger, owner, typed `properties`) and `metrics` (each lists the events it needs). Write the YAML by hand, import it from a CSV, or let `propose` extend it.
 
 ## Limits, stated plainly
 
