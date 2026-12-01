@@ -181,3 +181,9 @@ def test_a_malformed_token_is_a_clear_error_and_never_shown(capsys, google, monk
     code, out, err = run(capsys, URL, *ARGS)
     assert code == 2 and "does not look like an access token" in err
     assert "SECRET" not in out + err and "Traceback" not in err and google.calls == []
+
+
+def test_naming_flag_is_written_to_the_plan(capsys):
+    code, out, _ = run(capsys, FLAT, *ARGS, "--ignore-other-columns", "--naming", "appmetrica")
+    assert code == 0
+    assert "naming: appmetrica" in out

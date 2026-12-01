@@ -12,6 +12,8 @@ from tracewright.rules.references import GDPR_2016_679, KOHAVI_TANG_XU_2020
 # object_action: at least two lowercase words joined by underscores, e.g. checkout_started.
 EVENT_NAME = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)+$")
 PROPERTY_NAME = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
+# naming: appmetrica. Events are PascalCase; property names are free text and are not checked.
+APPMETRICA_EVENT_NAME = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 
 # Name parts that usually mean personal data. A heuristic, so a hit is a question, not a verdict.
 PII_TOKENS = frozenset(
@@ -51,11 +53,14 @@ def _all_properties(plan: TrackingPlan) -> list[tuple[Event, Property]]:
 
 
 def _event_names(plan: TrackingPlan) -> dict[str, Any] | None:
-    bad = [event.name for event in plan.events if not EVENT_NAME.fullmatch(event.name)]
+    pattern = APPMETRICA_EVENT_NAME if plan.naming == "appmetrica" else EVENT_NAME
+    bad = [event.name for event in plan.events if not pattern.fullmatch(event.name)]
     return {"events": bad} if bad else None
 
 
 def _property_names(plan: TrackingPlan) -> dict[str, Any] | None:
+    if plan.naming == "appmetrica":
+        return None
     names = {prop.name for _, prop in _all_properties(plan)}
     bad = sorted(name for name in names if not PROPERTY_NAME.fullmatch(name))
     return {"properties": bad} if bad else None
@@ -65,14 +70,18 @@ NAM_001 = Rule(
     id="NAM-001",
     severity="warning",
     title="Event name does not follow object_action",
-    fires_when="An event name is not at least two lowercase words joined by underscores.",
+    fires_when=(
+        "An event name is not at least two lowercase words joined by underscores; in a plan "
+        "with `naming: appmetrica`, not PascalCase letters and digits."
+    ),
     why_it_matters=(
         "Names such as 'click' or 'CheckoutStarted' cannot be searched, grouped or governed "
         "consistently. A single convention is what lets a query select every event about one "
         "object, and keeps two spellings of one event from splitting its counts."
     ),
     remediation=(
-        "Rename the event to object_action in snake_case, for example checkout_started. "
+        "Rename the event to object_action in snake_case, for example checkout_started (in a "
+        "plan with `naming: appmetrica`, to PascalCase, for example CheckoutStarted). "
         "Deprecate the old name instead of reusing it."
     ),
     references=(KOHAVI_TANG_XU_2020,),
@@ -83,7 +92,10 @@ NAM_002 = Rule(
     id="NAM-002",
     severity="warning",
     title="Property name is not snake_case",
-    fires_when="A property name is not lowercase words joined by underscores.",
+    fires_when=(
+        "A property name is not lowercase words joined by underscores; not checked in a plan "
+        "with `naming: appmetrica`."
+    ),
     why_it_matters=(
         "Warehouses fold case differently, so 'planId' and 'plan_id' can become two columns or "
         "one, depending on the destination. A fixed style removes the ambiguity."

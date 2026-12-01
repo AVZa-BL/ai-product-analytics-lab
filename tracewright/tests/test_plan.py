@@ -51,3 +51,11 @@ def test_a_plan_that_is_not_a_mapping_is_refused():
     assert violations([]) == ("the plan must be a mapping of fields",)  # type: ignore[arg-type]
 
 
+
+
+def test_naming_is_kept_when_set_and_omitted_when_default(raw_plan):
+    assert "naming" not in TrackingPlan.from_dict(raw_plan).to_dict()
+    raw_plan["naming"] = "appmetrica"
+    assert TrackingPlan.from_dict(TrackingPlan.from_dict(raw_plan).to_dict()).naming == "appmetrica"
+    raw_plan["naming"] = "camelCase"
+    assert any(v.startswith("naming:") for v in violations(raw_plan))

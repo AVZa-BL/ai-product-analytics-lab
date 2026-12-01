@@ -22,6 +22,10 @@ VERSION_KEY = "tracewright_plan_version"
 
 EventStatus = Literal["active", "planned", "deprecated"]
 PropertyType = Literal["string", "integer", "number", "boolean", "timestamp", "enum"]
+# The naming convention the NAM rules check. `appmetrica` is for a plan whose names are the ones the
+# app already sends: PascalCase events (PvPShieldStart), property names left as written.
+Naming = Literal["snake_case", "appmetrica"]
+DEFAULT_NAMING: Naming = "snake_case"
 
 class PlanError(ValueError):
     """The plan is malformed. Carries every violation found, not just the first."""
@@ -70,6 +74,7 @@ class TrackingPlan:
     identity_keys: tuple[str, ...]
     events: tuple[Event, ...]
     metrics: tuple[Metric, ...]
+    naming: Naming = DEFAULT_NAMING
 
     @classmethod
     def from_dict(cls, data: object) -> TrackingPlan:
@@ -84,7 +89,10 @@ class TrackingPlan:
 
     def to_dict(self) -> dict[str, Any]:
         """The plan as the plain mapping a YAML file holds, without unset (None) fields."""
-        return {VERSION_KEY: PLAN_VERSION, **_drop_unset(asdict(self))}
+        data = _drop_unset(asdict(self))
+        if data["naming"] == DEFAULT_NAMING:
+            del data["naming"]  # the default is not written, so older plans keep their fingerprint
+        return {VERSION_KEY: PLAN_VERSION, **data}
 
     def canonical_json(self) -> str:
         """JSON that ignores comments, key order and layout: the plan's content only."""
@@ -173,6 +181,7 @@ def _plan(node: Node) -> TrackingPlan | None:
     plan_id = node.identifier("id")
     title = node.text("title")
     owner = node.text("owner", required=False)
+    naming = node.choice("naming", get_args(Naming), default=DEFAULT_NAMING)
     identity = node.strings("identity_keys", required=True)
     events = [e for child in node.items("events") if (e := _event(child)) is not None]
     metrics = [m for child in node.items("metrics", required=False) if (m := _metric(child))]
@@ -190,4 +199,5 @@ def _plan(node: Node) -> TrackingPlan | None:
         identity_keys=identity,
         events=tuple(events),
         metrics=tuple(metrics),
+        naming=naming,  # type: ignore[arg-type]
     )
