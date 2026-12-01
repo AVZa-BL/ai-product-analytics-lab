@@ -10,7 +10,6 @@ a float may differ in its last digits.
 from __future__ import annotations
 
 import json
-import re
 import shlex
 import textwrap
 from collections.abc import Callable, Sequence
@@ -20,6 +19,11 @@ from typing import Any
 from referee import __version__
 from referee.display import DISPLAY_ROW_LIMIT, cap_listing, for_line
 from referee.findings import DesignReview, Finding, ResultsReview
+from referee.markdown import code as _md_code
+from referee.markdown import items as _items
+from referee.markdown import paragraphs as _paragraphs
+from referee.markdown import table as _md_table
+from referee.markdown import text as _md_text
 from referee.results import (
     ResultsContext,
     describe_first_seen,
@@ -754,58 +758,6 @@ MEMO_HEADINGS = (
     "Data-quality qualification",
     "Reproducibility",
 )
-
-
-def _md_code(value: object) -> str:
-    """A value from a spec or an export as a markdown code span, so that it is shown as it is
-    and can open no heading, list, quote, fence or inline construct. The span is fenced with
-    one more backtick than the longest run inside the value, and padded with a space when the
-    value starts or ends with a backtick or has a space at both ends, as CommonMark asks."""
-    text = str(value)
-    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
-    fence = "`" * (longest + 1)
-    # a span that starts or ends with a backtick, or has a space at both ends, loses a character
-    # when it is read back, unless it is padded
-    framed = text.startswith("`") or text.endswith("`") or (text[:1] == text[-1:] == " ")
-    pad = " " if framed and text.strip(" ") else ""
-    return f"{fence}{pad}{text}{pad}{fence}"
-
-
-_MD_MARKS = re.compile(r"[\\`*\[\]<>|&~]|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])")
-
-
-def _md_text(value: object) -> str:
-    """A value from a spec or an export written into a table cell or a sentence: each mark that
-    starts an inline construct (a link, an image, a tag, emphasis, a code span, a cell edge)
-    has a backslash before it, so that the value is shown as it is. An underscore is marked
-    only at the edge of a word, where it can open emphasis; `variant_b` stays as it is."""
-    return _MD_MARKS.sub(lambda mark: "\\" + mark.group(0), str(value))
-
-
-def _md_table(header: Sequence[str], rows: Sequence[Sequence[object]]) -> list[str]:
-    # a cell is escaped, not put in a code span: a pipe inside a code span still ends the cell
-    lines = ["| " + " | ".join(_md_text(cell) for cell in header) + " |"]
-    lines.append("|" + " --- |" * len(header))
-    lines += ["| " + " | ".join(_md_text(cell) for cell in row) + " |" for row in rows]
-    return lines
-
-
-def _paragraphs(*texts: str) -> list[str]:
-    """Each text as one markdown paragraph on a line of its own, a blank line between them.
-
-    The memo is not wrapped, and a value from a spec or an export never starts a line: a line
-    that began with a value could open a heading, a list or a fence.
-    """
-    lines: list[str] = []
-    for text in texts:
-        if lines:
-            lines.append("")
-        lines.append(text)
-    return lines
-
-
-def _items(texts: Sequence[str]) -> list[str]:
-    return [f"- {text}" for text in texts]
 
 
 def _decision_sentences(report: dict[str, Any]) -> list[str]:

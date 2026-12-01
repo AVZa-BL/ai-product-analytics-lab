@@ -36,3 +36,11 @@ HIGGINS_THOMPSON_2002 = (
     "Higgins, Thompson. Quantifying Heterogeneity in a Meta-Analysis. "
     "Statistics in Medicine 21(11), 2002."
 )
+BERNAL_CUMMINS_GASPARRINI_2017 = (
+    "Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of "
+    "public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017."
+)
+KUNSCH_1989 = (
+    "Kunsch. The Jackknife and the Bootstrap for General Stationary Observations. "
+    "Annals of Statistics 17(3), 1989."
+)

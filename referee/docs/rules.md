@@ -25,7 +25,7 @@ instead of a review. HYP-001 covers the one case that check cannot see.
 
 ## Summary
 
-27 rules by default severity: 7 blockers, 16 warnings, 4 info.
+41 rules by default severity: 11 blockers, 23 warnings, 7 info.
 
 | ID | Severity | Title |
 | --- | --- | --- |
@@ -56,6 +56,20 @@ instead of a review. HYP-001 covers the one case that check cannot see.
 | RES-011 | warning | Sample ratio drifts over time although the total passes |
 | RES-012 | warning | Players first exposed after their first purchase |
 | RES-013 | warning | An arm's configuration changed during the test |
+| REL-001 | blocker | The release cannot be placed in the data |
+| REL-002 | blocker | A window has missing days |
+| REL-003 | blocker | A KPI cannot be read from the export |
+| REL-004 | blocker | A segment named by the spec is not in the export |
+| REL-005 | warning | A KPI's baseline cannot be read as a relative change |
+| REL-010 | warning | Something else was released in the window |
+| REL-011 | warning | A guardrail moved beyond its registered tolerance |
+| REL-012 | warning | A KPI has stayed outside its daily band |
+| REL-013 | warning | The mix of players changed with the release |
+| REL-014 | warning | The expected KPI moved against the registered direction |
+| REL-015 | info | No effect is visible on the expected KPI at this precision |
+| REL-016 | info | Days were left out because they are not yet final |
+| REL-017 | info | The review is interim |
+| REL-018 | warning | The weeks before the release were trending |
 
 ## Hypothesis rules (HYP)
 
@@ -318,6 +332,143 @@ does not run these rules.
 - **What to do:** Find out what changed and when. Analyse the versions separately or restart the test on the final configuration; do not pool the versions and read a trend over weeks as novelty. The difference within a week in the evidence is descriptive only: the versions were not randomised.
 - **References:**
   - Kohavi, Tang, Xu. Trustworthy Online Controlled Experiments. Cambridge University Press, 2020.
+
+## Release rules (REL)
+
+A release rule looks at a release spec and an export of daily KPIs (`review-release`, design
+section 30), not at an experiment. A release was shipped to everyone with no holdout, so the
+review is a before/after comparison, an
+interrupted time series: it says what moved against the weeks before the release, whether that is
+beyond the registered tolerance, and what else happened in the window. It never says the release
+caused anything. Each KPI gets a state (`as_expected`, `watch`, `breach`, `too_early`,
+`not_readable`) and the release a verdict: `invalid` if a data-fit rule (REL-001 to REL-004) is a
+blocker, else `breach` if a KPI is in breach (REL-011 shown), else `watch` if one is, else
+`too_early` if no KPI could be read, else `clear`. `clear` does not say the release had no
+impact. The design and results reviews do not run these rules.
+
+### REL-001: The release cannot be placed in the data
+
+- **Severity:** blocker
+- **Fires when:** The release is not a row of the calendar, its day is outside the data, or no day after it is in the data.
+- **Why it matters:** The review compares the days after a release with the weeks before it; without the release's day and a day after it there is nothing to compare.
+- **What to do:** Check the release id and the export's dates. If the calendar row says `holdout: true` the release was an experiment: review it with `review-results`.
+- **References:**
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+
+### REL-002: A window has missing days
+
+- **Severity:** blocker
+- **Fires when:** A KPI lacks a day of the baseline or of the readable days after the release: the day is not in the data, a segment combination is missing from it, or a rate has no players eligible that day.
+- **Why it matters:** A baseline built from fewer than four whole weeks, or from weeks with holes, does not describe the weekday profile it is compared with.
+- **What to do:** Complete the export, or register a longer-running KPI or a window the data covers. Referee does not fill a missing day.
+- **References:**
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+
+### REL-003: A KPI cannot be read from the export
+
+- **Severity:** blocker
+- **Fires when:** A selected KPI is not in the catalogue or has no rows, or one of its values is not finite, is negative where its catalogue entry does not allow it, or has a denominator it should not have or lacks one it needs.
+- **Why it matters:** A value the catalogue does not allow means the export is not what its catalogue says; a level change computed from it could be anything.
+- **What to do:** Correct the export or the catalogue. Referee does not repair a value.
+- **References:** none
+
+### REL-004: A segment named by the spec is not in the export
+
+- **Severity:** blocker
+- **Fires when:** A segment the spec names is not a column of the data or a segment of the catalogue.
+- **Why it matters:** The mix check reads the segments the spec names; a segment that is not there cannot be checked, and saying nothing would read as no mix shift.
+- **What to do:** Name segments the catalogue lists, or export them.
+- **References:** none
+
+### REL-005: A KPI's baseline cannot be read as a relative change
+
+- **Severity:** warning
+- **Fires when:** The mean of a weekday over the baseline is not positive, so a relative change from it is not defined, or a cohort KPI is selected and the time of the export is not known, so its maturity cannot be judged.
+- **Why it matters:** The level change is a ratio to the baseline; from zero or from a negative level it means nothing. The KPI is left out of the review rather than read wrongly.
+- **What to do:** Read such a KPI by another means, or give the export's time with `--as-of`.
+- **References:** none
+
+### REL-010: Something else was released in the window
+
+- **Severity:** warning
+- **Fires when:** Another row of the calendar starts, or is running, inside the baseline, on the release's day or inside the days after it.
+- **Why it matters:** Whatever else changed moves the same KPIs, and the comparison cannot tell which change did. A before/after comparison cannot separate the release from time, seasonality, the mix of players, other releases and changes in how a KPI is measured.
+- **What to do:** Read the other rows before reading a level change, and where one cannot be separated say so in the decision. Do not read the change as this release's.
+- **References:**
+  - Kohavi, Tang, Xu. Trustworthy Online Controlled Experiments. Cambridge University Press, 2020.
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+
+### REL-011: A guardrail moved beyond its registered tolerance
+
+- **Severity:** warning
+- **Fires when:** A guardrail's level change is beyond its registered tolerance on the harmful side: on its point estimate (possible), or on the whole 95% interval (shown). Within the tolerance on the point estimate is no finding, even where the interval reaches beyond it.
+- **Escalates to blocker when:** the whole interval is beyond the tolerance (shown)
+- **Why it matters:** The tolerance was registered before the data was read as the most a KPI may fall. A change beyond it on the whole interval is not explained by the day-to-day noise of the weeks before. A before/after comparison cannot separate the release from time, seasonality, the mix of players, other releases and changes in how a KPI is measured. The interval is for one KPI and one look: it is not adjusted for the number of KPIs read or for reading the data again tomorrow. Measured on synthetic series with no change at all (5,000 in each of 162 cells, `docs/simulations/release_null.json`): a breach was shown on more than 5% of them in 42 cells at a 3% tolerance, 27 at 5% and 8 at 10%, nearly all with a daily noise of 40% of the level (33 of the 42) and most with a four-week baseline (27 of 42); the worst, four weeks, 28 days, noise 40% and autocorrelation 0.6, showed one on 15.3%. Where the daily noise is that large, read a shown breach as a possible one.
+- **What to do:** Have the owner decide in writing whether the change is accepted. Check what else changed (REL-010), the mix of players (REL-013) and the trend (REL-018) first. Do not move the tolerance now. Where a holdout is possible, run one.
+- **References:**
+  - Kunsch. The Jackknife and the Bootstrap for General Stationary Observations. Annals of Statistics 17(3), 1989.
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+  - Johari, Koomen, Pekelis, Walsh. Peeking at A/B Tests: Why It Matters, and What to Do About It. KDD 2017.
+
+### REL-012: A KPI has stayed outside its daily band
+
+- **Severity:** warning
+- **Fires when:** Among the last readable days after the release, enough lie outside the KPI's daily band on the harmful side (the constants are in the report).
+- **Why it matters:** Early in the horizon the interval of the level change is wide; several days outside the band in the last week are a signal that does not wait for it. It is a warning and never more: a few days outside a band that is right 95% of the time are expected by chance. The band held 93.5% to 95.4% of the days of 162 synthetic cells with no change; 5 of the last 7 days outside it fired on at most 1.5% of such series at any day of 28 read daily, and found a fall of 20% (noise 15%) within 28 days in 15% of series, so its silence says little.
+- **What to do:** Read it as an early signal and look again at the next readable days.
+- **References:**
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+
+### REL-013: The mix of players changed with the release
+
+- **Severity:** warning
+- **Fires when:** For a rate KPI, the part of the change that comes from the segments' weights is at least 2% of the baseline rate, in size.
+- **Why it matters:** If the players who arrive after a release differ from those before it, the rate moves without anyone playing differently. The report shows both parts; the raw change is not replaced by the standardised one. In the studies the rule fired on 3.6% of 1,000 series in which no segment's weight moved, and on all 1,000 in which one segment's weight went from 25% to 45% with every segment's rate fixed.
+- **What to do:** Read the within-segment change as the one the mix does not explain, and say that the segments are the ones the spec named: others may hide more.
+- **References:**
+  - Kohavi, Tang, Xu. Trustworthy Online Controlled Experiments. Cambridge University Press, 2020.
+
+### REL-014: The expected KPI moved against the registered direction
+
+- **Severity:** warning
+- **Fires when:** The KPI the spec expected to move moved the other way on the whole 95% interval.
+- **Why it matters:** The release was registered to move this KPI in a direction; the days after it say the opposite, beyond the day-to-day noise. A before/after comparison cannot separate the release from time, seasonality, the mix of players, other releases and changes in how a KPI is measured.
+- **What to do:** Have the owner decide in writing what the registered expectation now means, after reading REL-010 and REL-018.
+- **References:**
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
+
+### REL-015: No effect is visible on the expected KPI at this precision
+
+- **Severity:** info
+- **Fires when:** The interval of the expected KPI includes zero, or its point estimate has not reached the registered size.
+- **Why it matters:** A level change inside its interval is not evidence of no effect: the interval says how large a change the weeks before could not have shown.
+- **What to do:** Say what size the interval could have seen; do not report it as no effect.
+- **References:** none
+
+### REL-016: Days were left out because they are not yet final
+
+- **Severity:** info
+- **Fires when:** Days after the release are in the data but a KPI's cohorts have not matured at the as-of time.
+- **Why it matters:** A D7 retention for a player installed three days ago is not yet known; reading it would pull the level down. The days are listed with when each becomes readable.
+- **What to do:** Look again after the dates given.
+- **References:** none
+
+### REL-017: The review is interim
+
+- **Severity:** info
+- **Fires when:** A KPI has fewer readable days after the release than the spec's horizon.
+- **Why it matters:** The interval is for the days read; a longer horizon would be narrower, and a novelty effect or a fading one is not visible yet.
+- **What to do:** Read it as an interim review, and again when the horizon is complete.
+- **References:** none
+
+### REL-018: The weeks before the release were trending
+
+- **Severity:** warning
+- **Fires when:** The baseline's weekly means trend at the 5% level, and the trend carried to the days after the release is at least half the smallest registered tolerance (2% when there is none).
+- **Why it matters:** The baseline is flat by construction. A KPI that was already rising or falling looks changed after any date. The report shows the level change against a baseline that follows the trend beside the flat one. On series with no trend it fired on 1.8% to 9.3% of them (the most with strongly autocorrelated noise), and it found a trend of 1% a week, eight noisy weeks long, on 11%: a trend that small is not visible.
+- **What to do:** Read the trend-adjusted figure beside the flat one, and do not read either as the release's effect.
+- **References:**
+  - Bernal, Cummins, Gasparrini. Interrupted time series regression for the evaluation of public health interventions: a tutorial. International Journal of Epidemiology 46(1), 2017.
 
 ## How the power plan behind DES-001, DES-004 and DES-005 is computed
 
