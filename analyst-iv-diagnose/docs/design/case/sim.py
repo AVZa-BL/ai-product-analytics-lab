@@ -1,6 +1,6 @@
 """Agent-based generator for the worked example (synthetic mobile game "Tiny Kingdoms").
 
-Standard library only. Run with: python3 -B sim.py [seed]  (writes nothing; imported by make_files.py, case_numbers.py and gen_retention.py)
+Standard library only. Run with: python3 -B sim.py [seed]  (writes nothing; imported by make_files.py and gen_retention.py)
 
 Hidden truth (the tool is never told it):
   * 2026-11-23 (Mon): iOS paid user acquisition is paused. iOS installs drop to half of normal (`pause` = 0.50, the default).

@@ -1,5 +1,5 @@
 """Write the six-week retention table (D1, install-day cohorts 2026-10-19..2026-11-29) of the Tiny Kingdoms case (seed 44, UA pause 0.50) for fixture retention6w.
-    python3 -B gen_retention.py [OUT_DIR]      # default ./data; run make_files.py first into the same folder: the check compares the two case weeks with its two-week table
+    python3 -B gen_retention.py [OUT_DIR]      # default ./data next to this file; run make_files.py first into the same folder: the check compares the two case weeks with its two-week table
 Standard library only."""
 import sys, csv, datetime as dt, pathlib
 sys.dont_write_bytecode = True

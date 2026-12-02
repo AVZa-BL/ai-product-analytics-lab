@@ -1,7 +1,7 @@
 """Write the input files of the Tiny Kingdoms case from the generator (seed 44, UA pause 0.50): the header, the brief, the breakdown
 (98 days, platform x country, with a (total) row), the two-week retention table (D1 and D7), the change log and the players file
-(three weeks, the three columns of contract 2.7: `players.csv`, about 115,000 rows).
-    python3 -B make_files.py [OUT_DIR]      # default ./data next to this file; deterministic; standard library only
+(three weeks, the three columns of contract 2.7: `players.csv`, 116,229 rows).
+    python3 -B make_files.py [OUT_DIR]      # default ./data next to this file (3.5 MB: give a folder outside the repository); deterministic; standard library only
 The files are not committed; the tests of step 1 write them into a temporary folder."""
 import sys, csv, datetime as dt, pathlib
 sys.dont_write_bytecode = True

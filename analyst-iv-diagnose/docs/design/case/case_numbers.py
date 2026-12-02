@@ -1,6 +1,6 @@
 """The computed families of the Tiny Kingdoms case from the generator's files (contract 4; stand-in for the compute modules until they exist; stdlib only).
     CASE_DATA=<folder of make_files.py and gen_retention.py> python3 -B case_numbers.py        (default folder: ./data next to this file)
-Everything the contract's examples cite is computed here; the plan's tests on the real code reproduce these figures (steps 5 and 7), and step 7 deletes this file."""
+The families of contract 4.2 to 4.9 up to the contrast are computed here (the retention headline, the lifecycle and the looks are not); the plan's tests on the real code reproduce these figures (steps 5 and 7), and step 7 deletes this file."""
 import sys, os, csv, math, datetime as dt, statistics, pathlib
 sys.dont_write_bytecode = True
 from fractions import Fraction
