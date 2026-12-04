@@ -4,7 +4,7 @@ from analyst_iv.ledger import Ledger
 from analyst_iv.verify import Sentence, verify
 
 
-def make_ledger(verdict="clear", readable=True):
+def make_ledger(verdict="clear", readable=True, guardrail_breach=False):
     ledger = Ledger()
     ledger.add(key="referee.verdict", label="verdict", value=verdict, source="r", trust="computed")
     ledger.add(
@@ -35,6 +35,14 @@ def make_ledger(verdict="clear", readable=True):
         source="r",
         trust="computed",
     )
+    if guardrail_breach:  # appended last so E1-E8 keep their ids
+        ledger.add(
+            key="finding.warning.RES-004",
+            label="guardrail",
+            value="Guardrail breached",
+            source="r",
+            trust="computed",
+        )
     return ledger  # ids: E1 verdict, E2 readable, E3 n, E4 diff, E5 rel, E6 p, E7 image, E8 finding
 
 
@@ -78,6 +86,8 @@ def test_a_clean_report_passes():
         ("V7", Sentence(section="recommendations", text="Ship.", cites=("E6",), action="ship"),
          {"verdict": "invalid", "readable": False}),
         ("V7", Sentence(section="recommendations", text="Ship.", cites=("E3",), action="ship"), {}),
+        ("V7", Sentence(section="recommendations", text="Ship.", cites=("E6",), action="ship"),
+         {"verdict": "caution", "guardrail_breach": True}),
     ],
 )
 def test_each_rule_catches_its_violation(rule, sentence, ledger_kwargs):

@@ -11,6 +11,7 @@ from analyst_iv.ledger import Entry, Ledger
 SECTIONS = ("observations", "reasons", "conclusions", "recommendations")
 ACTIONS = ("ship", "hold", "rerun", "investigate", "fix_tracking")
 Section = Literal["observations", "reasons", "conclusions", "recommendations"]
+GUARDRAIL_RULE = "RES-004"  # Referee's breached-guardrail finding (rules/results.py)
 
 _IDS = re.compile(r"\b(?:[A-Z]{3}-\d{3}|E\d+)\b")
 _DATES = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
@@ -76,6 +77,9 @@ def verify(sentences: list[Sentence], ledger: Ledger, *, alpha: float = 0.05) ->
     verdict = _flag(ledger, "referee.verdict")
     readable = _flag(ledger, "effect.readable") is True
     valid = verdict in ("clear", "caution") and readable
+    breached = any(
+        e.key.startswith("finding.") and e.key.endswith(f".{GUARDRAIL_RULE}") for e in ledger
+    )
 
     for i, s in enumerate(sentences):
 
@@ -126,8 +130,12 @@ def verify(sentences: list[Sentence], ledger: Ledger, *, alpha: float = 0.05) ->
                 and e.value < alpha
                 for e in entries
             )
-            if not valid or not significant:
-                bad("V7", "ship needs a valid verdict, a readable effect and a cited p below alpha")
+            if not valid or not significant or breached:
+                bad(
+                    "V7",
+                    "ship needs a valid verdict, a readable effect, a cited p below alpha"
+                    " and no breached guardrail",
+                )
 
     joined = " ".join(s.text for s in sentences)
     for entry in ledger:
