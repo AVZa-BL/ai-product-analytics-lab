@@ -15,14 +15,21 @@ GUARDRAIL_RULE = "RES-004"  # Referee's breached-guardrail finding (rules/result
 
 _IDS = re.compile(r"\b(?:[A-Z]{3}-\d{3}|E\d+)\b")
 _DATES = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-_NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?%?")
+# A magnitude suffix (2824k, 3bn) stays in the token so it can never match an entry.
+_NUMBER = re.compile(
+    r"(?<![\w.])-?(?:\d+(?:,\d+)*(?:\.\d+)?|\.\d+)(?:%|(?:bn|[kKmMB])(?![A-Za-z]))?"
+)
+_PLAIN = re.compile(r"-?(?:\d{1,3}(?:,\d{3})+|\d*)(?:\.\d+)?%?")  # what may count as supported
+_DASH_MINUS = re.compile(r"[−–—](?=\.?\d)")
 _CAUSAL = re.compile(
-    r"\b(caused|causes|causing|drove|drives|led to|leads to|"
-    r"because of the (?:variant|treatment|change)|due to the (?:variant|treatment|change))\b",
+    r"\b(cause[sd]?|causing|drive[sn]?|drove|driving|lead(?:s|ing)? to|led to|"
+    r"result(?:s|ed)? in|because of|due to)\b",
     re.IGNORECASE,
 )
+_SHIP = re.compile(r"\b(ship|ships|shipped|shipping|launch|launched|roll(?:ed)? out)\b", re.I)
 APPROXIMATE = re.compile(
-    r"\b(?:about|around|roughly|approximately|nearly|almost|circa)\s+[$€£]?\d|~\s*\d",
+    r"(?:\b(?:about|around|roughly|approximately|approx\.?|nearly|almost|circa)\s+(?:a\s+)?"
+    r"|~\s*|≈\s*)[-+−–—]?[$€£]?\.?\d",
     re.IGNORECASE,
 )
 
@@ -45,11 +52,13 @@ class Problem:
 
 
 def numbers_in(text: str) -> list[str]:
-    cleaned = _DATES.sub(" ", _IDS.sub(" ", text.replace("−", "-")))
+    cleaned = _DATES.sub(" ", _IDS.sub(" ", _DASH_MINUS.sub("-", text.replace("−", "-"))))
     return [m.group(0) for m in _NUMBER.finditer(cleaned)]
 
 
 def _supported(token: str, entries: list[Entry]) -> bool:
+    if not _PLAIN.fullmatch(token):
+        return False
     percent = token.endswith("%")
     raw = token.rstrip("%").replace(",", "")
     try:
@@ -117,15 +126,25 @@ def verify(sentences: list[Sentence], ledger: Ledger, *, alpha: float = 0.05) ->
         elif s.section != "recommendations" and s.action is not None:
             bad("V4", "only recommendations carry an action")
 
-        if _CAUSAL.search(s.text) and not valid:
-            bad("V5", "causal wording needs a valid Referee verdict and a readable effect")
+        randomised = any(
+            e.trust == "computed" and e.key.startswith("effect.") and e.key != "effect.readable"
+            for e in entries
+        )
+        if _CAUSAL.search(s.text) and not (valid and randomised):
+            bad(
+                "V5",
+                "causal wording needs a valid Referee verdict, a readable effect"
+                " and cited evidence from the randomised comparison",
+            )
 
         if APPROXIMATE.search(s.text):
             bad("V6", "approximate wording cannot carry a number")
 
-        if s.action == "ship":
+        if s.action == "ship" or _SHIP.search(s.text):
             significant = any(
-                e.key.endswith(".adjusted_p_value")
+                e.key.startswith("effect.")
+                and e.key.endswith(".adjusted_p_value")
+                and not isinstance(e.value, bool)
                 and isinstance(e.value, int | float)
                 and e.value < alpha
                 for e in entries
