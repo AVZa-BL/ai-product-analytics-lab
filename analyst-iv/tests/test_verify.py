@@ -1,7 +1,7 @@
 import pytest
 
 from analyst_iv.ledger import Ledger
-from analyst_iv.verify import Sentence, verify
+from analyst_iv.verify import Sentence, numbers_in, verify
 
 
 def make_ledger(verdict="clear", readable=True, guardrail_breach=False):
@@ -129,6 +129,10 @@ def test_a_clean_report_passes():
         ("V4", obs("Arms differ.", "E8", kind="supported"), {}),
         ("V4", obs("Arms differ.", "E8", action="hold"), {}),
         ("V4", Sentence(section="recommendations", text="Wait.", cites=("E8",)), {}),
+        # review fix round 3
+        ("V6", obs("It was about an 11% gain.", "E5"), {}),
+        ("V6", obs("The lift was approx.4.2%.", "E5"), {}),
+        ("V2", obs("The difference was – 0.125.", "E9"), {}),         # dash, space, digit
     ],
 )
 def test_each_rule_catches_its_violation(rule, sentence, ledger_kwargs):
@@ -140,6 +144,29 @@ def test_each_rule_catches_its_violation(rule, sentence, ledger_kwargs):
 def test_negated_ship_wording_is_not_a_ship(text):
     problems = verify([COVER, rec(text, "E8", action="hold")], make_ledger(**INVALID))
     assert "V7" not in {p.rule for p in problems}
+
+
+@pytest.mark.parametrize(
+    ("text", "cite"),
+    [
+        ("The test launched on 2026-11-01.", "E8"),
+        ("The variant shipped to half of players.", "E8"),
+        ("The variant was rolled out to 2,824 players.", "E3"),
+    ],
+)
+def test_launch_history_is_not_a_ship(text, cite):
+    problems = verify([COVER, obs(text, cite)], make_ledger())
+    assert "V7" not in {p.rule for p in problems}
+
+
+def test_the_noun_cause_is_not_causal():
+    problems = verify([COVER, obs("The root cause is unknown.", "E8")], make_ledger())
+    assert "V5" not in {p.rule for p in problems}
+
+
+def test_a_dash_between_numbers_is_a_range():
+    assert numbers_in("Days 1 – 7") == ["1", "7"]
+    assert numbers_in("2,824 – 2,900") == ["2,824", "2,900"]
 
 
 def test_causal_wording_is_fine_when_the_data_is_valid():

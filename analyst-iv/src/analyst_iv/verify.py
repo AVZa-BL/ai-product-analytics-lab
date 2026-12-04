@@ -21,16 +21,18 @@ _NUMBER = re.compile(
 )
 _PLAIN = re.compile(r"-?(?:\d{1,3}(?:,\d{3})+|\d*)(?:\.\d+)?%?")  # what may count as supported
 _DASH_MINUS = re.compile(r"[−–—](?=\.?\d)")
+_DASH_SPACE_MINUS = re.compile(r"(?<![\d%] )[−–—] (?=\.?\d)")  # "– 0.1", not "1 – 7"
 _CAUSAL = re.compile(
-    r"\b(cause[sd]?|causing|drive[sn]?|drove|driving|lead(?:s|ing)? to|led to|"
+    r"\b(cause[sd]|(?<!\broot )(?<!\bthe )(?<!\ba )(?<!\bno )cause|causing|"  # not the noun
+    r"drive[sn]?|drove|driving|lead(?:s|ing)? to|led to|"
     r"result(?:s|ed)? in|because of|due to)\b",
     re.IGNORECASE,
 )
-_SHIP = re.compile(r"\b(ship|ships|shipped|shipping|launch|launched|roll(?:ed)? out)\b", re.I)
+_SHIP = re.compile(r"\b(ship|ships|shipping|launch|roll out)\b", re.I)  # not past tense
 _NEGATION = re.compile(r"(?:not|never|no|cannot|\w+n['’]t)", re.I)
 APPROXIMATE = re.compile(
-    r"(?:\b(?:about|around|roughly|approximately|approx\.?|nearly|almost|circa)\s+(?:a\s+)?"
-    r"|~\s*|≈\s*)[-+−–—]?[$€£]?\.?\d",
+    r"(?:\b(?:(?:about|around|roughly|approximately|approx|nearly|almost|circa)\s+"
+    r"|approx\.\s*)(?:an?\s+)?|~\s*|≈\s*)[-+−–—]?[$€£]?\.?\d",
     re.IGNORECASE,
 )
 
@@ -53,7 +55,8 @@ class Problem:
 
 
 def numbers_in(text: str) -> list[str]:
-    cleaned = _DATES.sub(" ", _IDS.sub(" ", _DASH_MINUS.sub("-", text.replace("−", "-"))))
+    text = _DASH_MINUS.sub("-", _DASH_SPACE_MINUS.sub("-", text).replace("−", "-"))
+    cleaned = _DATES.sub(" ", _IDS.sub(" ", text))
     return [m.group(0) for m in _NUMBER.finditer(cleaned)]
 
 
