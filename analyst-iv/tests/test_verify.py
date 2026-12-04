@@ -136,6 +136,12 @@ def test_each_rule_catches_its_violation(rule, sentence, ledger_kwargs):
     assert rule in {p.rule for p in problems}
 
 
+@pytest.mark.parametrize("text", ["Do not ship until SRM is fixed.", "We should not ship yet."])
+def test_negated_ship_wording_is_not_a_ship(text):
+    problems = verify([COVER, rec(text, "E8", action="hold")], make_ledger(**INVALID))
+    assert "V7" not in {p.rule for p in problems}
+
+
 def test_causal_wording_is_fine_when_the_data_is_valid():
     problems = verify([COVER, obs("The variant caused the lift.", "E4")], make_ledger())
     assert "V5" not in {p.rule for p in problems}

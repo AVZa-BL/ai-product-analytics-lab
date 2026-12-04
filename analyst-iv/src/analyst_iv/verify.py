@@ -27,6 +27,7 @@ _CAUSAL = re.compile(
     re.IGNORECASE,
 )
 _SHIP = re.compile(r"\b(ship|ships|shipped|shipping|launch|launched|roll(?:ed)? out)\b", re.I)
+_NEGATION = re.compile(r"(?:not|never|no|cannot|\w+n['’]t)", re.I)
 APPROXIMATE = re.compile(
     r"(?:\b(?:about|around|roughly|approximately|approx\.?|nearly|almost|circa)\s+(?:a\s+)?"
     r"|~\s*|≈\s*)[-+−–—]?[$€£]?\.?\d",
@@ -72,6 +73,15 @@ def _supported(token: str, entries: list[Entry]) -> bool:
             continue
         candidate = value * 100 if percent else value
         if abs(round(candidate, places) - shown) < 1e-9:
+            return True
+    return False
+
+
+def _ships(text: str) -> bool:
+    """Ship wording with no negation among the 3 words before it ("do not ship" is a hold)."""
+    for m in _SHIP.finditer(text):
+        before = re.findall(r"[\w'’]+", text[: m.start()])[-3:]
+        if not any(_NEGATION.fullmatch(w) for w in before):
             return True
     return False
 
@@ -140,7 +150,7 @@ def verify(sentences: list[Sentence], ledger: Ledger, *, alpha: float = 0.05) ->
         if APPROXIMATE.search(s.text):
             bad("V6", "approximate wording cannot carry a number")
 
-        if s.action == "ship" or _SHIP.search(s.text):
+        if s.action == "ship" or _ships(s.text):
             significant = any(
                 e.key.startswith("effect.")
                 and e.key.endswith(".adjusted_p_value")
