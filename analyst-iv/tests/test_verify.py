@@ -161,6 +161,10 @@ def test_negated_ship_wording_is_not_a_ship(text):
         ("The test launched on 2026-11-01.", "E8"),
         ("The variant shipped to half of players.", "E8"),
         ("The variant was rolled out to 2,824 players.", "E3"),
+        ("The variant has been shipped to 10% of players.", "E8"),  # V7 only; 10% not checked
+        ("The variant had been launched before the test.", "E8"),
+        ("It has been launched on 2026-11-01.", "E8"),
+        ("The variant was being rolled out to 2,824 players.", "E3"),
     ],
 )
 def test_launch_history_is_not_a_ship(text, cite):

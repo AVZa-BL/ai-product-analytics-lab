@@ -27,9 +27,9 @@ _CAUSAL = re.compile(
     r"result(?:s|ed)? in|because of|due to)\b",
     re.IGNORECASE,
 )
-# Past tense counts only in the passive ("should be shipped"), not as history ("was rolled out").
+# Past tense counts only after "be" ("should be shipped"), not as history ("has been launched").
 _SHIP = re.compile(
-    r"\b(ship|ships|shipping|launch|roll out|(?:be|been|being) (?:shipped|launched|rolled out))\b",
+    r"\b(ship|ships|shipping|launch|roll out|be (?:shipped|launched|rolled out))\b",
     re.I,
 )
 _NEGATION = re.compile(r"(?:not|never|no|cannot|\w+n['’]t)", re.I)
