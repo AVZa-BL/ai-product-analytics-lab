@@ -1,3 +1,4 @@
+import io
 import zipfile
 from pathlib import Path
 
@@ -20,6 +21,18 @@ def _docx(path: Path) -> Path:
     return path
 
 
+def _corrupt_deflated_docx() -> bytes:
+    # A deflated member whose compressed payload is overwritten with invalid deflate data.
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("word/document.xml", DOCX_BODY)
+    raw = bytearray(buffer.getvalue())
+    info = zipfile.ZipFile(io.BytesIO(bytes(raw))).getinfo("word/document.xml")
+    start = info.header_offset + 30 + len(info.filename.encode())  # fixed local header, no extra
+    raw[start : start + info.compress_size] = b"\xff" * info.compress_size
+    return bytes(raw)
+
+
 def test_text_docx_and_image_are_read(tmp_path):
     (tmp_path / "brief.md").write_text("Allocation is 50/50.", encoding="utf-8")
     text = read_document(tmp_path / "brief.md")
@@ -40,6 +53,7 @@ def test_text_docx_and_image_are_read(tmp_path):
         ("big.txt", b"x" * 200_001, "too large"),
         ("notes.xyz", b"data", "unsupported"),
         ("broken.docx", b"not a zip", "not a readable Word file"),
+        ("corrupt.docx", _corrupt_deflated_docx(), "not a readable Word file"),
         ("latin.txt", b"\xff\xfe\x00bad", "UTF-8"),
         ("missing-file.txt", None, "cannot be read"),
     ],

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import zipfile
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 from xml.etree.ElementTree import Element  # type hint only; parsing is done by defusedxml
@@ -42,7 +43,15 @@ def _docx_text(path: Path) -> str:
     try:
         with zipfile.ZipFile(path) as archive:
             root = SafeElementTree.fromstring(archive.read("word/document.xml"))
-    except (zipfile.BadZipFile, KeyError, SafeElementTree.ParseError, DefusedXmlException) as error:
+    except (
+        zipfile.BadZipFile,
+        KeyError,
+        NotImplementedError,
+        RuntimeError,
+        zlib.error,
+        SafeElementTree.ParseError,
+        DefusedXmlException,
+    ) as error:
         raise ReadError(f"{path.name}: not a readable Word file ({error})") from error
 
     def words(node: Element) -> str:
