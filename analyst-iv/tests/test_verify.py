@@ -132,7 +132,16 @@ def test_a_clean_report_passes():
         # review fix round 3
         ("V6", obs("It was about an 11% gain.", "E5"), {}),
         ("V6", obs("The lift was approx.4.2%.", "E5"), {}),
-        ("V2", obs("The difference was – 0.125.", "E9"), {}),         # dash, space, digit
+        # review fix round 4
+        ("V7", Sentence(section="conclusions", text="The variant should be shipped.",
+                        cites=("E6",)), INVALID),
+        ("V7", Sentence(section="conclusions", text="The variant should be launched.",
+                        cites=("E6",)), INVALID),
+        ("V7", Sentence(section="conclusions", text="It should be rolled out to all players.",
+                        cites=("E6",)), INVALID),
+        ("V5", obs("The cause of the drop was the variant.", "E4"), INVALID),
+        ("V5", obs("The variant is a cause of churn.", "E4"), INVALID),
+        ("V5", obs("The likely cause is a bucketing bug.", "E8"), INVALID),
     ],
 )
 def test_each_rule_catches_its_violation(rule, sentence, ledger_kwargs):
@@ -167,6 +176,25 @@ def test_the_noun_cause_is_not_causal():
 def test_a_dash_between_numbers_is_a_range():
     assert numbers_in("Days 1 – 7") == ["1", "7"]
     assert numbers_in("2,824 – 2,900") == ["2,824", "2,900"]
+
+
+def test_a_hypothesis_may_name_an_untested_cause():
+    hypothesis = Sentence(section="reasons", text="The likely cause is a bucketing bug.",
+                          cites=("E8",), kind="hypothesis", test="Compare assignment by day.")
+    problems = verify([COVER, hypothesis], make_ledger(**INVALID))
+    assert "V5" not in {p.rule for p in problems}
+
+
+@pytest.mark.parametrize(
+    ("text", "cite"),
+    [
+        ("The lift — 4.2% — was small.", "E5"),
+        ("The control arm — 2,824 players — was large.", "E3"),
+    ],
+)
+def test_a_spaced_dash_is_punctuation_not_a_minus(text, cite):
+    problems = verify([COVER, obs(text, cite)], make_ledger())
+    assert "V2" not in {p.rule for p in problems}
 
 
 def test_causal_wording_is_fine_when_the_data_is_valid():
