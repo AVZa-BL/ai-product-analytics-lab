@@ -1,0 +1,68 @@
+{
+  "draft": [
+    {
+      "sentences": [
+        {
+          "section": "observations",
+          "text": "RES-001 flags a sample ratio mismatch between the arms.",
+          "cites": [
+            "E5"
+          ],
+          "kind": null,
+          "test": null,
+          "action": null
+        },
+        {
+          "section": "observations",
+          "text": "Control was assigned 997 players.",
+          "cites": [
+            "E12"
+          ],
+          "kind": null,
+          "test": null,
+          "action": null
+        },
+        {
+          "section": "observations",
+          "text": "RES-002 flags fewer players than the registered sample size.",
+          "cites": [
+            "E6"
+          ],
+          "kind": null,
+          "test": null,
+          "action": null
+        },
+        {
+          "section": "reasons",
+          "text": "The arms are not the size the allocation promised.",
+          "cites": [
+            "E5"
+          ],
+          "kind": "supported",
+          "test": null,
+          "action": null
+        },
+        {
+          "section": "conclusions",
+          "text": "The comparison is invalid, so no effect is reported.",
+          "cites": [
+            "E1"
+          ],
+          "kind": null,
+          "test": null,
+          "action": null
+        },
+        {
+          "section": "recommendations",
+          "text": "Hold the readout until the assignment counts are explained.",
+          "cites": [
+            "E1"
+          ],
+          "kind": null,
+          "test": null,
+          "action": "hold"
+        }
+      ]
+    }
+  ]
+}
