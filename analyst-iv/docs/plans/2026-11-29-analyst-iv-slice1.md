@@ -716,7 +716,8 @@ def test_the_planted_problems_reach_the_ledger_and_no_effect_is_published(fixtur
 
     assert value("referee.verdict") == "invalid"
     assert value("assigned.control") == 997 and value("n_arms") == 3
-    assert ledger.by_key("finding.blocker.RES-001")
+    blockers = {e.key for e in ledger if e.key.startswith("finding.blocker.")}
+    assert blockers == {"finding.blocker.RES-001", "finding.blocker.RES-002"}  # Task 9 cites both
     assert value("effect.readable") is False
     assert not [e for e in ledger if e.key.startswith("effect.") and e.key != "effect.readable"]
     assert {e.trust for e in ledger} == {"computed"}
@@ -1573,6 +1574,8 @@ def good_draft(fixture_dir, spec_path):
         row("observations", "RES-001 flags a sample ratio mismatch between the arms.",
             "finding.blocker.RES-001"),
         row("observations", "Control was assigned 997 players.", "assigned.control"),
+        row("observations", "RES-002 flags fewer players than the registered sample size.",
+            "finding.blocker.RES-002"),
         row("reasons", "The arms are not the size the allocation promised.",
             "finding.blocker.RES-001", kind="supported"),
         row("conclusions", "The comparison is invalid, so no effect is reported.",
