@@ -77,6 +77,14 @@ def test_a_claim_without_its_fields_is_a_question_not_a_crash():
     assert any("required JSON" in q for q in result.questions)
 
 
+@pytest.mark.parametrize("paths", [["[0].x"], ["design", "design.alpha"]])
+def test_an_unusable_path_is_a_question_not_a_crash(paths):
+    claims = [claim(p, 1, "", kind="inferred") for p in paths]
+    replay = ReplayProposer({"mapping": [{"claims": claims, "open_questions": []}]})
+    result = map_spec([BRIEF], replay, repairs=0)
+    assert any("not a usable spec path" in q for q in result.questions)
+
+
 def test_missing_and_image_claims_become_questions_and_are_never_used():
     chart = Document(name="chart.png", text="", image=b"x", media_type="image/png")
     replay = ReplayProposer(

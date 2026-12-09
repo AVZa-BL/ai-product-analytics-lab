@@ -188,6 +188,11 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
                 f"{c['path']}: read from {c['document']} as {c['value']!r}; confirm it in writing"
             )
         else:
+            try:
+                set_path(spec, c["path"], c["value"])
+            except (ValueError, TypeError, AttributeError, KeyError):
+                questions.append(f"{c['path']}: not a usable spec path")
+                continue
             rows.append(
                 {
                     "path": c["path"],
@@ -197,7 +202,6 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
                     "note": c["note"],
                 }
             )
-            set_path(spec, c["path"], c["value"])
     spec.setdefault("referee_spec_version", 1)
     spec_text = yaml.safe_dump(spec, sort_keys=False)
     try:
