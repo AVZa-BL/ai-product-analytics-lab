@@ -53,13 +53,15 @@ def _all_properties(plan: TrackingPlan) -> list[tuple[Event, Property]]:
 
 
 def _event_names(plan: TrackingPlan) -> dict[str, Any] | None:
+    if plan.naming == "free":
+        return None
     pattern = APPMETRICA_EVENT_NAME if plan.naming == "appmetrica" else EVENT_NAME
     bad = [event.name for event in plan.events if not pattern.fullmatch(event.name)]
     return {"events": bad} if bad else None
 
 
 def _property_names(plan: TrackingPlan) -> dict[str, Any] | None:
-    if plan.naming == "appmetrica":
+    if plan.naming in ("appmetrica", "free"):
         return None
     names = {prop.name for _, prop in _all_properties(plan)}
     bad = sorted(name for name in names if not PROPERTY_NAME.fullmatch(name))
@@ -72,7 +74,8 @@ NAM_001 = Rule(
     title="Event name does not follow object_action",
     fires_when=(
         "An event name is not at least two lowercase words joined by underscores; in a plan "
-        "with `naming: appmetrica`, not PascalCase letters and digits."
+        "with `naming: appmetrica`, not PascalCase letters and digits; not checked with "
+        "`naming: free`."
     ),
     why_it_matters=(
         "Names such as 'click' or 'CheckoutStarted' cannot be searched, grouped or governed "
@@ -94,7 +97,7 @@ NAM_002 = Rule(
     title="Property name is not snake_case",
     fires_when=(
         "A property name is not lowercase words joined by underscores; not checked in a plan "
-        "with `naming: appmetrica`."
+        "with `naming: appmetrica` or `naming: free`."
     ),
     why_it_matters=(
         "Warehouses fold case differently, so 'planId' and 'plan_id' can become two columns or "

@@ -22,9 +22,10 @@ VERSION_KEY = "tracewright_plan_version"
 
 EventStatus = Literal["active", "planned", "deprecated"]
 PropertyType = Literal["string", "integer", "number", "boolean", "timestamp", "enum"]
-# The naming convention the NAM rules check. `appmetrica` is for a plan whose names are the ones the
-# app already sends: PascalCase events (PvPShieldStart), property names left as written.
-Naming = Literal["snake_case", "appmetrica"]
+# The naming convention the NAM rules check. `appmetrica` is for a plan whose names are the ones
+# the app already sends: PascalCase events (PvPShieldStart), property names left as written.
+# `free` is for a plan with its own names (short call codes, say): names are not checked at all.
+Naming = Literal["snake_case", "appmetrica", "free"]
 DEFAULT_NAMING: Naming = "snake_case"
 
 class PlanError(ValueError):

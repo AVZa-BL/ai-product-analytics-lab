@@ -45,6 +45,8 @@ def test_gov_001_sees_camel_case_and_joined_spellings(raw_plan, name):
         ("appmetrica", "PvPShieldStart", "ID локации", "NAM-001", False),
         ("appmetrica", "PvPShieldStart", "ID локации", "NAM-002", False),
         ("appmetrica", "pvp_shield_start", "ID локации", "NAM-001", True),
+        ("free", "sor", "ID локации", "NAM-001", False),
+        ("free", "sor", "ID локации", "NAM-002", False),
     ],
 )
 def test_naming_setting(raw_plan, naming, event, prop, rule_id, fires):
