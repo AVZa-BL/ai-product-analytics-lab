@@ -24,7 +24,7 @@ the product actually sends.
 ### NAM-001: Event name does not follow object_action
 
 - **Severity:** warning
-- **Fires when:** An event name is not at least two lowercase words joined by underscores; in a plan with `naming: appmetrica`, not PascalCase letters and digits.
+- **Fires when:** An event name is not at least two lowercase words joined by underscores; in a plan with `naming: appmetrica`, not PascalCase letters and digits; not checked with `naming: free`.
 - **Why it matters:** Names such as 'click' or 'CheckoutStarted' cannot be searched, grouped or governed consistently. A single convention is what lets a query select every event about one object, and keeps two spellings of one event from splitting its counts.
 - **What to do:** Rename the event to object_action in snake_case, for example checkout_started (in a plan with `naming: appmetrica`, to PascalCase, for example CheckoutStarted). Deprecate the old name instead of reusing it.
 
@@ -35,7 +35,7 @@ the product actually sends.
 ### NAM-002: Property name is not snake_case
 
 - **Severity:** warning
-- **Fires when:** A property name is not lowercase words joined by underscores; not checked in a plan with `naming: appmetrica`.
+- **Fires when:** A property name is not lowercase words joined by underscores; not checked in a plan with `naming: appmetrica` or `naming: free`.
 - **Why it matters:** Warehouses fold case differently, so 'planId' and 'plan_id' can become two columns or one, depending on the destination. A fixed style removes the ambiguity.
 - **What to do:** Rename the property to snake_case, for example plan_id.
 

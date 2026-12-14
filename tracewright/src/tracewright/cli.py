@@ -116,7 +116,7 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument(
         "--naming", choices=get_args(Naming),
         help="the plan's naming convention (default snake_case); appmetrica keeps PascalCase "
-        "event names and free-form property names unflagged",
+        "event names and free-form property names unflagged; free does not check names at all",
     )
     imp.add_argument(
         "--map", action="append", default=[], metavar="NAME=HEADER",
