@@ -49,6 +49,13 @@ def test_unsupported_claims_are_sent_back_then_become_questions(bad_claim, expec
     assert any(expected in q for q in result.questions)
 
 
+def test_a_quote_longer_than_500_characters_is_refused_even_if_verbatim():
+    long = Document(name="long.md", text="alpha 0.05 " * 50)
+    bad = claim("design.alpha", 0.05, long.text[:501], doc="long.md")
+    result = map_spec([long], ReplayProposer({"mapping": [_answer(bad)]}), repairs=0)
+    assert not result.rows and any("at most 500" in q for q in result.questions)
+
+
 def test_missing_and_image_claims_become_questions_and_are_never_used():
     chart = Document(name="chart.png", text="", image=b"x", media_type="image/png")
     replay = ReplayProposer({"mapping": [{
@@ -154,6 +161,24 @@ def test_hostile_model_output_ends_as_needs_answers_without_raising(raw):
     assert result.questions and not result.rows
 
 
+# The first path uses a node as a mapping and the second as a list, or the reverse.
+_KIND_CONFLICTS = [
+    ("a.b", "a[1]"),
+    ("a.b", "a[0]"),
+    ("a.b", "a[0][0]"),
+    ("a[0].b", "a[0][1]"),
+    ("a[0]", "a.b.c"),
+]
+
+
+@pytest.mark.parametrize(("first", "second"), _KIND_CONFLICTS)
+def test_set_path_refuses_a_node_of_the_other_kind(first, second):
+    root = {}
+    set_path(root, first, 1)
+    with pytest.raises(ValueError):
+        set_path(root, second, 2)
+
+
 @pytest.mark.parametrize(
     ("first", "second"),
     [
@@ -161,6 +186,10 @@ def test_hostile_model_output_ends_as_needs_answers_without_raising(raw):
         (claim("a[0]", 1, "", kind="inferred"), claim("a[0].x", 2, "", kind="inferred")),
         (claim("a[0].x", 2, "", kind="inferred"), claim("a[0]", 1, "", kind="inferred")),
         (claim("a.b", 1, "", kind="inferred"), claim("a.b", 2, "", kind="inferred")),
+        *(
+            (claim(f, 1, "", kind="inferred"), claim(s, 2, "", kind="inferred"))
+            for f, s in _KIND_CONFLICTS
+        ),
     ],
 )
 def test_colliding_claims_keep_the_first_and_ask(first, second):

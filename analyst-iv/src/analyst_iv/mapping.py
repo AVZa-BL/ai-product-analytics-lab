@@ -81,25 +81,23 @@ def _tokens(path: str) -> list[str | int]:
 
 
 def set_path(root: dict[str, Any], path: str, value: Any) -> None:
+    """Raises ValueError, changing nothing, if a node on the path is not the kind it needs."""
     steps = _tokens(path)
     if not steps or isinstance(steps[0], int):
         raise ValueError(f"bad path {path!r}")
     node: Any = root
-    for here, following in zip(steps, steps[1:], strict=False):
-        default: Any = [] if isinstance(following, int) else {}
-        if isinstance(here, int):
-            while len(node) <= here:
-                node.append(None)
-            if node[here] is None:
-                node[here] = default
-            node = node[here]
+    for here, following in zip(steps, [*steps[1:], None], strict=True):
+        index = isinstance(here, int)
+        if not isinstance(node, list if index else dict):
+            raise ValueError(f"{path!r}: the node before {here!r} is the other kind")
+        if index:
+            node.extend([None] * (here + 1 - len(node)))  # only a missing node needs padding
+        if following is None:
+            node[here] = value
         else:
-            node = node.setdefault(here, default)
-    last = steps[-1]
-    if isinstance(last, int):
-        while len(node) <= last:
-            node.append(None)
-    node[last] = value
+            if (node[here] if index else node.get(here)) is None:
+                node[here] = [] if isinstance(following, int) else {}
+            node = node[here]
 
 
 def _squash(text: str) -> str:
@@ -157,6 +155,8 @@ def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
     quote = claim["quote"]
     if doc is None or doc.image is not None:
         return f"{claim['path']}: no document named {claim['document']!r} with text"
+    if len(quote) > MAX_TEXT:  # every check below is linear in the quote
+        return f"{claim['path']}: a quote must be at most {MAX_TEXT} characters"
     if len(quote.strip()) < 8 or _squash(quote) not in _squash(doc.text):
         return f"{claim['path']}: the quote was not found in {doc.name}"
     value = claim["value"]
@@ -261,13 +261,14 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
             )
         else:
             path = tuple(_tokens(c["path"]))
-            if _collides(path, used, parents):
+            placed = not _collides(path, used, parents)
+            if placed:
+                try:
+                    set_path(spec, c["path"], c["value"])
+                except Exception:  # a node it needs is already the other kind
+                    placed = False
+            if not placed:
                 questions.append(f"{c['path']}: conflicts with another claim for the same field")
-                continue
-            try:
-                set_path(spec, c["path"], c["value"])
-            except (ValueError, TypeError, RecursionError) as error:
-                questions.append(f"{c['path']}: cannot be placed in the spec ({error})")
                 continue
             used.add(path)
             parents.update(path[:n] for n in range(1, len(path)))
