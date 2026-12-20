@@ -118,3 +118,50 @@ def test_malformed_model_output_ends_as_needs_answers_without_raising(answer):
     assert result.status == "needs_answers" and result.spec_text is None
     assert result.questions
     assert all(row["path"] != "design.alpha" or row["value"] == 0.05 for row in result.rows)
+
+
+_RAW_BAD_ANSWERS = [
+    "[" * 100000 + "]" * 100000,
+    '{"claims": ' + '{"a":' * 100000 + "1" + "}" * 100000 + "}",
+    '{"claims": [], "open_questions": [], "x": ' + "9" * 5000 + "}",
+    json.dumps(_answer(claim("design.alpha", 10**400, "alpha 0.05 and power"))),
+    '{"claims": [{"path": "design.alpha", "value": NaN, "kind": "inferred", "document": "",'
+    ' "quote": "", "note": ""}], "open_questions": []}',
+    '{"claims": [{"path": "design.alpha", "value": Infinity, "kind": "inferred", "document": "",'
+    ' "quote": "", "note": ""}], "open_questions": []}',
+    json.dumps(_answer(claim("design.alpha", 1e16, "", kind="inferred"))),
+    json.dumps(_answer(claim("id", "   ", "", kind="inferred"))),
+    json.dumps(_answer(claim("id", "x" * 501, "", kind="inferred"))),
+    json.dumps(_answer(*[claim(f"f{i}", i, "", kind="inferred") for i in range(201)])),
+]
+
+
+@pytest.mark.parametrize("raw", _RAW_BAD_ANSWERS)
+def test_hostile_model_output_ends_as_needs_answers_without_raising(raw):
+    result = map_spec([BRIEF], ReplayProposer({"mapping": [raw]}), repairs=0)
+    assert result.status == "needs_answers" and result.spec_text is None
+    assert result.questions and not result.rows
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        (claim("a.b", 2, "", kind="inferred"), claim("a", 1, "", kind="inferred")),
+        (claim("a[0]", 1, "", kind="inferred"), claim("a[0].x", 2, "", kind="inferred")),
+        (claim("a[0].x", 2, "", kind="inferred"), claim("a[0]", 1, "", kind="inferred")),
+        (claim("a.b", 1, "", kind="inferred"), claim("a.b", 2, "", kind="inferred")),
+    ],
+)
+def test_colliding_claims_keep_the_first_and_ask(first, second):
+    result = map_spec(
+        [BRIEF], ReplayProposer({"mapping": [_answer(first, second)]}), repairs=0
+    )
+    assert [r["path"] for r in result.rows] == [first["path"]]
+    assert any("conflicts" in q for q in result.questions)
+
+
+def test_open_questions_with_a_non_string_item_is_a_question():
+    result = map_spec(
+        [BRIEF], ReplayProposer({"mapping": [_answer(open_questions=[1])]}), repairs=0
+    )
+    assert any("open_questions" in q for q in result.questions)

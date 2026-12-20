@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -106,6 +107,9 @@ def _squash(text: str) -> str:
 
 
 MAX_INDEX = 50
+MAX_CLAIMS = 200
+MAX_NUMBER = 1e15
+MAX_TEXT = 500
 _PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[\d+\])*")
 _SHAPE = {"path": str, "kind": str, "document": str, "quote": str, "note": str}
 _TRUE = re.compile(r"\b(true|yes)\b", re.IGNORECASE)
@@ -119,10 +123,16 @@ def _shape(claim: Any) -> str | None:
     for key, kind in _SHAPE.items():
         if not isinstance(claim.get(key), kind):
             return f"claim {claim.get('path')!r}: {key!r} must be a {kind.__name__}"
-    if "value" not in claim or not (
-        claim["value"] is None or isinstance(claim["value"], str | int | float | bool)
-    ):
+    value = claim.get("value", ...)
+    if not (value is None or isinstance(value, str | int | float | bool)):
         return f"{claim['path']}: value must be a string, number, boolean or null"
+    if isinstance(value, str) and not value.strip():
+        return f"{claim['path']}: a text value must not be blank"
+    if isinstance(value, str) and len(value) > MAX_TEXT:
+        return f"{claim['path']}: a text value must be at most {MAX_TEXT} characters"
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        if not (isinstance(value, int) or math.isfinite(value)) or abs(value) > MAX_NUMBER:
+            return f"{claim['path']}: a number must be finite and at most {MAX_NUMBER:g}"
     if claim["kind"] not in KINDS:
         return f"{claim['path']}: kind {claim['kind']!r} is not one of {', '.join(KINDS)}"
     path = claim["path"]
@@ -186,19 +196,22 @@ def _parse(text: str) -> tuple[list[Any], list[str], list[str]]:
     """The claims, open questions and structural problems of one model answer."""
     try:
         data = json.loads(text)
-    except json.JSONDecodeError as error:
-        return [], [], [f"the answer was not the required JSON ({error})"]
+    except (ValueError, RecursionError) as error:  # JSONDecodeError is a ValueError
+        return [], [], [f"the answer was not valid JSON ({type(error).__name__})"]
     claims = data.get("claims") if isinstance(data, dict) else None
     asked = data.get("open_questions") if isinstance(data, dict) else None
     if not isinstance(claims, list):
         return [], [], ["the answer must be an object with a 'claims' list"]
+    if len(claims) > MAX_CLAIMS:
+        return [], [], [f"too many claims: at most {MAX_CLAIMS} per answer"]
     if not isinstance(asked, list) or not all(isinstance(q, str) for q in asked):
         return claims, [], ["'open_questions' must be a list of strings"]
     return claims, asked, []
 
 
-def _collides(path: tuple[str | int, ...], taken: list[tuple[str | int, ...]]) -> bool:
-    return any(path[: len(t)] == t or t[: len(path)] == path for t in taken)
+def _collides(path: tuple[str | int, ...], used: set, parents: set) -> bool:
+    """True if path equals, extends or is a parent of a path already taken."""
+    return path in used or path in parents or any(path[:n] in used for n in range(1, len(path)))
 
 
 def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2) -> MappingResult:
@@ -226,7 +239,8 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
     questions = list(open_questions) + problems
     rows: list[dict[str, Any]] = []
     spec: dict[str, Any] = {}
-    taken: list[tuple[str | int, ...]] = []
+    used: set[tuple[str | int, ...]] = set()
+    parents: set[tuple[str | int, ...]] = set()
     for i, c in enumerate(claims):
         if i in bad:
             continue  # reported above as a question
@@ -239,7 +253,7 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
             )
         else:
             path = tuple(_tokens(c["path"]))
-            if _collides(path, taken):
+            if _collides(path, used, parents):
                 questions.append(f"{c['path']}: conflicts with another claim for the same field")
                 continue
             try:
@@ -247,7 +261,8 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
             except (ValueError, TypeError) as error:
                 questions.append(f"{c['path']}: cannot be placed in the spec ({error})")
                 continue
-            taken.append(path)
+            used.add(path)
+            parents.update(path[:n] for n in range(1, len(path)))
             rows.append({"path": c["path"], "value": c["value"], "kind": kind,
                          "source": c["document"] or "model judgement", "note": c["note"]})
     spec.setdefault("referee_spec_version", 1)
