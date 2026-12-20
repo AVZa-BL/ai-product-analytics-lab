@@ -108,9 +108,11 @@ def _squash(text: str) -> str:
 
 MAX_INDEX = 50
 MAX_CLAIMS = 200
+MAX_PATH_CHARS = 200
+MAX_PATH_TOKENS = 20
 MAX_NUMBER = 1e15
 MAX_TEXT = 500
-_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[\d+\])*")
+_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[[0-9]{1,2}\])*")
 _SHAPE = {"path": str, "kind": str, "document": str, "quote": str, "note": str}
 _TRUE = re.compile(r"\b(true|yes)\b", re.IGNORECASE)
 _FALSE = re.compile(r"\b(false|no)\b", re.IGNORECASE)
@@ -136,10 +138,16 @@ def _shape(claim: Any) -> str | None:
     if claim["kind"] not in KINDS:
         return f"{claim['path']}: kind {claim['kind']!r} is not one of {', '.join(KINDS)}"
     path = claim["path"]
-    if not _PATH.fullmatch(path) or any(
-        isinstance(t, int) and t > MAX_INDEX for t in _tokens(path)
+    if (
+        len(path) > MAX_PATH_CHARS
+        or not _PATH.fullmatch(path)
+        or len(_tokens(path)) > MAX_PATH_TOKENS
+        or any(isinstance(t, int) and t > MAX_INDEX for t in _tokens(path))
     ):
-        return f"{path!r}: not a valid path (dotted names, list indexes up to {MAX_INDEX})"
+        return (
+            f"{path[:60]!r}: not a valid path (dotted names, list indexes up to {MAX_INDEX}, "
+            f"at most {MAX_PATH_TOKENS} steps and {MAX_PATH_CHARS} characters)"
+        )
     return None
 
 
@@ -258,7 +266,7 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
                 continue
             try:
                 set_path(spec, c["path"], c["value"])
-            except (ValueError, TypeError) as error:
+            except (ValueError, TypeError, RecursionError) as error:
                 questions.append(f"{c['path']}: cannot be placed in the spec ({error})")
                 continue
             used.add(path)
@@ -266,12 +274,15 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
             rows.append({"path": c["path"], "value": c["value"], "kind": kind,
                          "source": c["document"] or "model judgement", "note": c["note"]})
     spec.setdefault("referee_spec_version", 1)
-    spec_text = yaml.safe_dump(spec, sort_keys=False)
+    spec_text = ""
     try:
+        spec_text = yaml.safe_dump(spec, sort_keys=False)
         parse_spec(spec_text, source="mapped spec")
     except (LoadError, SpecError) as error:
         violations = getattr(error, "violations", (str(error),))
         questions += [f"spec: {v}" for v in violations]
+    except (RecursionError, ValueError, yaml.YAMLError) as error:
+        questions.append(f"spec could not be built ({type(error).__name__})")
     if questions:
         return MappingResult(
             status="needs_answers", spec_text=None, rows=tuple(rows), questions=tuple(questions)

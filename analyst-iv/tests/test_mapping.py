@@ -133,6 +133,17 @@ _RAW_BAD_ANSWERS = [
     json.dumps(_answer(claim("id", "   ", "", kind="inferred"))),
     json.dumps(_answer(claim("id", "x" * 501, "", kind="inferred"))),
     json.dumps(_answer(*[claim(f"f{i}", i, "", kind="inferred") for i in range(201)])),
+    *(
+        json.dumps(_answer(claim(path, 1, "", kind="inferred")))
+        for path in (
+            "a[" + "9" * 5000 + "]",
+            "a[" + "\u0663" * 5000 + "]",
+            ".".join(["a"] * 1000),
+            "a" + "[0]" * 1000,
+            "a" * 201,
+            ".".join(["a"] * 21),
+        )
+    ),
 ]
 
 
