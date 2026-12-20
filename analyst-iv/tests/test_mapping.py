@@ -86,3 +86,35 @@ def test_a_complete_mapping_builds_a_spec_referee_accepts(spec_path):
     result = map_spec([BRIEF], replay, repairs=0)
     assert result.status == "ok" and "referee_spec_version" in result.spec_text
     assert {row["kind"] for row in result.rows} == {"inferred"}
+
+
+def _answer(*claims, open_questions=()):
+    return {"claims": list(claims), "open_questions": list(open_questions)}
+
+
+_ALPHA = "alpha 0.05"
+_BAD_ANSWERS = [
+    {"claims": "abc", "open_questions": []},
+    {"claims": [1], "open_questions": []},
+    _answer({"path": "design.alpha", "value": 0.05, "document": "brief.md", "quote": _ALPHA,
+             "note": ""}),  # no kind
+    _answer(claim("..", 1, "", kind="inferred")),
+    _answer(claim("", 1, "", kind="inferred")),
+    _answer(claim("a", 1, "", kind="inferred"), claim("a.b", 2, "", kind="inferred")),
+    _answer(claim("arms[99999999].name", "x", "", kind="inferred")),
+    _answer(claim("design.alpha", 0.05, "", kind="bogus")),
+    _answer(claim("primary_metric.name", "INVENTED_METRIC", "baseline 1.9 with standard")),
+    _answer(claim("design.alpha", True, "We want to detect alpha 0.05 and power")),
+    _answer(claim("design.alpha", "0.9", "We want to detect alpha 0.05 and power")),
+    _answer(claim("design.alpha", 0.05, "alpha 0.05 and power"),
+            claim("design.alpha", 0.01, "alpha 0.05 and power")),
+    {"claims": [], "open_questions": "abc"},
+]
+
+
+@pytest.mark.parametrize("answer", _BAD_ANSWERS)
+def test_malformed_model_output_ends_as_needs_answers_without_raising(answer):
+    result = map_spec([BRIEF], ReplayProposer({"mapping": [answer]}), repairs=0)
+    assert result.status == "needs_answers" and result.spec_text is None
+    assert result.questions
+    assert all(row["path"] != "design.alpha" or row["value"] == 0.05 for row in result.rows)

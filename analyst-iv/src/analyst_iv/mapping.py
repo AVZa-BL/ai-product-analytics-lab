@@ -105,6 +105,34 @@ def _squash(text: str) -> str:
     return " ".join(text.split()).lower()
 
 
+MAX_INDEX = 50
+_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[\d+\])*")
+_SHAPE = {"path": str, "kind": str, "document": str, "quote": str, "note": str}
+_TRUE = re.compile(r"\b(true|yes)\b", re.IGNORECASE)
+_FALSE = re.compile(r"\b(false|no)\b", re.IGNORECASE)
+
+
+def _shape(claim: Any) -> str | None:
+    """Why a claim is malformed, or None."""
+    if not isinstance(claim, dict):
+        return f"a claim must be an object, got {claim!r}"
+    for key, kind in _SHAPE.items():
+        if not isinstance(claim.get(key), kind):
+            return f"claim {claim.get('path')!r}: {key!r} must be a {kind.__name__}"
+    if "value" not in claim or not (
+        claim["value"] is None or isinstance(claim["value"], str | int | float | bool)
+    ):
+        return f"{claim['path']}: value must be a string, number, boolean or null"
+    if claim["kind"] not in KINDS:
+        return f"{claim['path']}: kind {claim['kind']!r} is not one of {', '.join(KINDS)}"
+    path = claim["path"]
+    if not _PATH.fullmatch(path) or any(
+        isinstance(t, int) and t > MAX_INDEX for t in _tokens(path)
+    ):
+        return f"{path!r}: not a valid path (dotted names, list indexes up to {MAX_INDEX})"
+    return None
+
+
 def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
     """Why a 'document' claim cannot be used, or None."""
     doc = docs.get(claim["document"])
@@ -114,7 +142,15 @@ def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
     if len(quote.strip()) < 8 or _squash(quote) not in _squash(doc.text):
         return f"{claim['path']}: the quote was not found in {doc.name}"
     value = claim["value"]
-    if isinstance(value, int | float) and not isinstance(value, bool):
+    if value is None:
+        return f"{claim['path']}: a document claim needs a value"
+    if isinstance(value, bool):
+        if not (_TRUE if value else _FALSE).search(quote):
+            return f"{claim['path']}: the value {value} is not stated in its quote"
+    elif isinstance(value, str):
+        if _squash(value) not in _squash(quote):
+            return f"{claim['path']}: the value {value!r} is not written in its quote"
+    else:
         found = False
         for token in numbers_in(quote):
             raw = token.rstrip("%").replace(",", "")
@@ -146,22 +182,43 @@ def _request(docs: list[Document], previous: str | None, problems: list[str]) ->
     return Request(stage="mapping", system=SPEC_GUIDE, content=tuple(blocks), schema=SCHEMA)
 
 
+def _parse(text: str) -> tuple[list[Any], list[str], list[str]]:
+    """The claims, open questions and structural problems of one model answer."""
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        return [], [], [f"the answer was not the required JSON ({error})"]
+    claims = data.get("claims") if isinstance(data, dict) else None
+    asked = data.get("open_questions") if isinstance(data, dict) else None
+    if not isinstance(claims, list):
+        return [], [], ["the answer must be an object with a 'claims' list"]
+    if not isinstance(asked, list) or not all(isinstance(q, str) for q in asked):
+        return claims, [], ["'open_questions' must be a list of strings"]
+    return claims, asked, []
+
+
+def _collides(path: tuple[str | int, ...], taken: list[tuple[str | int, ...]]) -> bool:
+    return any(path[: len(t)] == t or t[: len(path)] == path for t in taken)
+
+
 def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2) -> MappingResult:
     docs = {d.name: d for d in documents}
     previous: str | None = None
-    problems: list[str] = []
-    claims: list[dict[str, Any]] = []
+    claims: list[Any] = []
     open_questions: list[str] = []
+    bad: dict[int, str] = {}  # claim index -> why it cannot be used
+    problems: list[str] = []
     for attempt in range(repairs + 1):
         response = proposer.propose(_request(documents, previous, problems))
-        try:
-            data = json.loads(response.text)
-            claims, open_questions = list(data["claims"]), list(data["open_questions"])
-        except (json.JSONDecodeError, KeyError, TypeError) as error:
-            claims, open_questions = [], []
-            problems = [f"the answer was not the required JSON ({error})"]
-        else:
-            problems = [p for c in claims if c["kind"] == "document" and (p := _check(c, docs))]
+        claims, open_questions, structural = _parse(response.text)
+        bad = {}
+        for i, c in enumerate(claims):
+            reason = _shape(c)
+            if reason is None and c["kind"] == "document":
+                reason = _check(c, docs)
+            if reason is not None:
+                bad[i] = reason
+        problems = structural + list(bad.values())
         if not problems or attempt == repairs:
             break
         previous = response.text
@@ -169,10 +226,11 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
     questions = list(open_questions) + problems
     rows: list[dict[str, Any]] = []
     spec: dict[str, Any] = {}
-    for c in claims:
-        kind = c["kind"]
-        if kind == "document" and any(c["path"] in p for p in problems):
+    taken: list[tuple[str | int, ...]] = []
+    for i, c in enumerate(claims):
+        if i in bad:
             continue  # reported above as a question
+        kind = c["kind"]
         if kind in ("missing", "ambiguous"):
             questions.append(f"{c['path']}: {kind}. {c['note']}".strip())
         elif kind == "image":
@@ -180,9 +238,18 @@ def map_spec(documents: list[Document], proposer: Proposer, *, repairs: int = 2)
                 f"{c['path']}: read from {c['document']} as {c['value']!r}; confirm it in writing"
             )
         else:
+            path = tuple(_tokens(c["path"]))
+            if _collides(path, taken):
+                questions.append(f"{c['path']}: conflicts with another claim for the same field")
+                continue
+            try:
+                set_path(spec, c["path"], c["value"])
+            except (ValueError, TypeError) as error:
+                questions.append(f"{c['path']}: cannot be placed in the spec ({error})")
+                continue
+            taken.append(path)
             rows.append({"path": c["path"], "value": c["value"], "kind": kind,
                          "source": c["document"] or "model judgement", "note": c["note"]})
-            set_path(spec, c["path"], c["value"])
     spec.setdefault("referee_spec_version", 1)
     spec_text = yaml.safe_dump(spec, sort_keys=False)
     try:
