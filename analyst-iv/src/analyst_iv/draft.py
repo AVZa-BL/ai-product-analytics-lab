@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -14,6 +15,10 @@ MAX_SENTENCES = 200
 MAX_TEXT = 2_000
 MAX_CITES = 50
 MAX_CITE = 20
+MAX_ACTION = 500
+MAX_EXCERPT = 300
+MAX_LISTED = 30
+MAX_NOTES = 12_000
 KINDS = ("supported", "hypothesis")
 
 SCHEMA: dict[str, Any] = {
@@ -79,29 +84,42 @@ def _table(ledger: Ledger) -> str:
     return "\n".join(lines)
 
 
+_FIELDS = ("section", "text", "cites", "kind", "test", "action")
+_BARRED = ("Cc", "Cf", "Cs", "Co")  # controls, format marks, surrogates, private use
+
+
+def _plain(value: str) -> bool:
+    return value == unicodedata.normalize("NFKC", value) and not any(
+        unicodedata.category(ch) in _BARRED for ch in value
+    )
+
+
 def _sentence(row: object) -> Sentence:
     """One model row as a Sentence; anything off its declared shape is a ValueError."""
     if not isinstance(row, dict):
         raise ValueError("a sentence is not an object")
-    text, cites = row.get("text"), row.get("cites")
-    if row.get("section") not in SECTIONS:
+    if missing := [k for k in _FIELDS if k not in row]:
+        raise ValueError(f"a sentence lacks {missing}")
+    cites = row["cites"]
+    if row["section"] not in SECTIONS:
         raise ValueError(f"a section is not one of {list(SECTIONS)}")
-    if not isinstance(text, str) or len(text) > MAX_TEXT:
-        raise ValueError(f"a text is not a string of at most {MAX_TEXT} characters")
     if not (
         isinstance(cites, list)
         and len(cites) <= MAX_CITES
         and all(isinstance(c, str) and len(c) <= MAX_CITE for c in cites)
     ):
         raise ValueError("cites is not a short list of short strings")
-    if row.get("kind") not in (None, *KINDS):
+    if row["kind"] not in (None, *KINDS):
         raise ValueError(f"a kind is not null or one of {list(KINDS)}")
-    if not all(row.get(k) is None or isinstance(row.get(k), str) for k in ("test", "action")):
-        raise ValueError("test and action are each a string or null")
-    if isinstance(row.get("test"), str) and len(row["test"]) > MAX_TEXT:
-        raise ValueError(f"a test is longer than {MAX_TEXT} characters")
+    for key in ("text", "test", "action"):
+        value = row[key]
+        if value is None and key != "text":
+            continue
+        limit = MAX_ACTION if key == "action" else MAX_TEXT
+        if not isinstance(value, str) or len(value) > limit or not _plain(value):
+            raise ValueError(f"{key} is not plain text of at most {limit} characters")
     return Sentence(
-        section=row["section"], text=text, cites=tuple(cites),
+        section=row["section"], text=row["text"], cites=tuple(cites),
         kind=row["kind"], test=row["test"], action=row["action"],
     )  # fmt: skip
 
@@ -123,16 +141,34 @@ def _parse(text: str) -> list[Sentence]:
         raise ValueError(f"the answer was not the required JSON ({error})") from error
 
 
-def _listing(problems: list[Problem]) -> str:
-    return "\n".join(
-        f"- sentence {p.index}: {p.rule} {p.message}"
-        if p.index is not None
-        else f"- report: {p.rule} {p.message}"
-        for p in problems
-    )
+def _check(sentences: list[Sentence], ledger: Ledger) -> list[Problem]:
+    """verify() plus the text rules applied to each hypothesis `test` as if it were a sentence."""
+    problems = verify(sentences, ledger)
+    tests = [(i, s) for i, s in enumerate(sentences) if s.test]
+    as_text = [Sentence(section="observations", text=s.test or "", cites=s.cites) for _, s in tests]
+    for p in verify(as_text, ledger):
+        if p.index is not None and p.rule in ("V2", "V5", "V6", "V7"):
+            message = f"in test: {p.message}"
+            problems.append(Problem(index=tests[p.index][0], rule=p.rule, message=message))
+    return problems
+
+
+def _listing(problems: list[Problem], sentences: list[Sentence]) -> str:
+    lines = []
+    for p in problems[:MAX_LISTED]:
+        if p.index is None:
+            lines.append(f"- report: {p.rule} {p.message}")
+        else:
+            text = sentences[p.index].text[:MAX_EXCERPT]
+            lines.append(f"- sentence {p.index} ({text!r}): {p.rule} {p.message}")
+    if len(problems) > MAX_LISTED:
+        lines.append(f"- and {len(problems) - MAX_LISTED} more")
+    return "\n".join(lines)[:MAX_NOTES]
 
 
 def draft_report(ledger: Ledger, proposer: Proposer, *, repairs: int = 2) -> DraftResult:
+    if repairs < 0:
+        raise ValueError("repairs must be zero or more")
     notes = ""
     sentences: list[Sentence] = []
     problems: list[Problem] = []
@@ -152,13 +188,13 @@ def draft_report(ledger: Ledger, proposer: Proposer, *, repairs: int = 2) -> Dra
             notes = f"\n\nYour last answer was not usable: {error}. Answer again."
             used = attempt + 1
             continue
-        problems = verify(sentences, ledger)
+        problems = _check(sentences, ledger)
         if not problems or attempt == repairs:
             break
         used = attempt + 1
         notes = (
             "\n\nYour last answer broke these rules; fix them and answer again:\n"
-            + _listing(problems)
+            + _listing(problems, sentences)
         )
 
     failing = {p.index for p in problems if p.index is not None}
@@ -168,7 +204,7 @@ def draft_report(ledger: Ledger, proposer: Proposer, *, repairs: int = 2) -> Dra
         for i, s in enumerate(sentences) if i in failing
     )  # fmt: skip
     uncovered = tuple(
-        dict.fromkeys(p.message.split()[1] for p in problems if p.index is None and p.rule == "V8")
+        p.message.split()[1] for p in verify(list(kept), ledger) if p.rule == "V8"
     )
     return DraftResult(kept=kept, dropped=dropped, uncovered=uncovered,
                        repairs_used=used, model=model)  # fmt: skip
