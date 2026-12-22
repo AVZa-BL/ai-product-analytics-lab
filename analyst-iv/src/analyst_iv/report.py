@@ -10,21 +10,20 @@ from analyst_iv.draft import DraftResult
 from analyst_iv.ledger import Ledger
 from analyst_iv.verify import SECTIONS
 
-_MARKDOWN = re.compile(r"[\\`*_\[\]()#!|~]")
-_HTML = {"<": "&lt;", ">": "&gt;", "&": "&amp;"}
+_PUNCTUATION = re.compile(r"[!-/:-@\[-`{-~]")  # every ASCII punctuation mark
 
 
 def esc(value: object) -> str:
     """Text from a model, a document or the data, made inert in Markdown and HTML."""
     text = " ".join(str(value).split())  # one line, so it can never start a block
-    text = "".join(_HTML.get(ch, ch) for ch in text)
-    return _MARKDOWN.sub(lambda m: "\\" + m.group(), text)
+    text = "".join(ch if ch.isprintable() else "?" for ch in text)  # no terminal controls
+    return _PUNCTUATION.sub(lambda m: "\\" + m.group(), text)  # no link, list, math or tag
 
 
 def build_report(*, ledger: Ledger, draft: DraftResult, mapping_rows: tuple[dict[str, Any], ...],
                  referee_verdict: str) -> dict[str, Any]:  # fmt: skip
     return {
-        "status": "ok" if draft.complete else "partial",
+        "status": "ok" if draft.complete and draft.kept else "partial",
         "referee_verdict": referee_verdict,
         "sentences": [asdict(s) for s in draft.kept],
         "dropped": [{**asdict(s), "problems": list(p)} for s, p in draft.dropped],

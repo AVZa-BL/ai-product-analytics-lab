@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from analyst_iv.documents import ReadError, read_document
 from analyst_iv.proposers import DEFAULT_MODEL, AnthropicProposer, ProposerError, ReplayProposer
@@ -33,6 +34,12 @@ def _plain(text: object) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.spec and args.doc:
+        print("analyst-iv: error: give --spec or --doc files, not both", file=sys.stderr)
+        return 2
+    if Path(args.out).exists() and not Path(args.out).is_dir():
+        print("analyst-iv: error: --out is not a folder", file=sys.stderr)
+        return 2
     try:
         documents = tuple(read_document(p) for p in args.doc)
         proposer = (ReplayProposer.from_file(args.replay) if args.replay
@@ -51,6 +58,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             if line:
                 print(f"  - {_plain(line)}", file=sys.stderr)
         if result.status == "partial":
-            print(f"  (the readout was written to {args.out}; read 'Not supported')",
-                  file=sys.stderr)  # fmt: skip
+            report = result.report
+            parts = [("Not supported", report["dropped"]),
+                     ("Referee blockers the text does not cover", report["uncovered_blockers"])]
+            named = " and ".join(f"'{name}'" for name, found in parts if found)
+            print(f"  (the readout was written to {args.out}; "
+                  f"{'read ' + named if named else 'it has no sentences'})", file=sys.stderr)
     return result.exit_code

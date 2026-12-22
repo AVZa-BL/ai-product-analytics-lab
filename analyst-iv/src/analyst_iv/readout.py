@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,12 @@ from analyst_iv.draft import draft_report
 from analyst_iv.ledger import Ledger
 from analyst_iv.mapping import map_spec
 from analyst_iv.proposers import Proposer, ProposerError
-from analyst_iv.referee_bridge import RefereeRefused, ledger_from_report, run_referee
+from analyst_iv.referee_bridge import (
+    RefereeFailed,
+    RefereeRefused,
+    ledger_from_report,
+    run_referee,
+)
 from analyst_iv.report import build_report, render_markdown
 
 EXIT = {"ok": 0, "partial": 1, "needs_answers": 2, "error": 3}
@@ -33,10 +39,29 @@ def _stop(status: str, message: str, questions: tuple[str, ...] = ()) -> Readout
                                                 "questions": list(questions)})  # fmt: skip
 
 
+OUTPUTS = ("readout.md", "readout.json")
+
+
+def _publish(out: Path, texts: tuple[str, str]) -> None:
+    """Both files or neither: write temp files, then move them into place."""
+    temps = [out / f".{name}.tmp" for name in OUTPUTS]
+    try:
+        for temp, text in zip(temps, texts, strict=True):
+            temp.write_text(text, encoding="utf-8")
+        for temp, name in zip(temps, OUTPUTS, strict=True):
+            os.replace(temp, out / name)
+    except BaseException:
+        for path in (*temps, *(out / name for name in OUTPUTS)):
+            path.unlink(missing_ok=True)
+        raise
+
+
 def _pipeline(*, data_dir: str | Path, experiment_id: str, out_dir: str | Path,
               proposer: Proposer, spec_path: str | Path | None,
               documents: tuple[Document, ...], as_of: str | None) -> ReadoutResult:  # fmt: skip
     out = Path(out_dir)
+    for name in OUTPUTS:  # a failed run must never leave the last run's readout behind
+        (out / name).unlink(missing_ok=True)
     mapping_rows: tuple[dict[str, Any], ...] = ()
     if spec_path is None:
         if not documents:
@@ -55,8 +80,7 @@ def _pipeline(*, data_dir: str | Path, experiment_id: str, out_dir: str | Path,
     report = build_report(ledger=ledger, draft=draft, mapping_rows=mapping_rows,
                           referee_verdict=referee["verdict"])  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
-    (out / "readout.md").write_text(render_markdown(report), encoding="utf-8")
-    (out / "readout.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    _publish(out, (render_markdown(report), json.dumps(report, indent=2)))
     return ReadoutResult(status=report["status"], report=report)
 
 
@@ -70,7 +94,9 @@ def run_readout(*, data_dir: str | Path, experiment_id: str, out_dir: str | Path
                          proposer=proposer, spec_path=spec_path, documents=documents,
                          as_of=as_of)  # fmt: skip
     except RefereeRefused as error:
-        return _stop("needs_answers", f"Referee refused the input: {error}")
+        return _stop("needs_answers", "Referee refused the input", error.lines)
+    except RefereeFailed as error:
+        return _stop("error", str(error))
     except ProposerError as error:
         return _stop("error", str(error))
     except Exception as error:  # a proposer or I/O fault; the type only, never the text

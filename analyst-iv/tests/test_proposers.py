@@ -30,6 +30,13 @@ def test_replay_file_must_be_an_object(tmp_path):
         ReplayProposer.from_file(path)
 
 
+def test_a_deeply_nested_replay_file_is_a_proposer_error(tmp_path):
+    path = tmp_path / "deep.json"
+    path.write_text("[" * 200_000, encoding="utf-8")
+    with pytest.raises(ProposerError, match="replay"):
+        ReplayProposer.from_file(path)
+
+
 def test_request_body_has_the_schema_and_image_blocks():
     proposer = AnthropicProposer()
     doc = Document(name="c.png", text="", image=b"abc", media_type="image/png")

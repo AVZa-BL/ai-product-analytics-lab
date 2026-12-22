@@ -63,7 +63,7 @@ class ReplayProposer:
     def from_file(cls, path: str | Path) -> ReplayProposer:
         try:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
             raise ProposerError(f"{path}: cannot be read as a replay file: {error}") from error
         if not isinstance(data, dict) or not all(isinstance(v, list) for v in data.values()):
             raise ProposerError(f"{path}: a replay file is an object of lists, one per stage")

@@ -20,21 +20,33 @@ _UNITS = {"relative_difference": "ratio", "n_treatment": "players", "n_control":
 
 
 class RefereeRefused(RuntimeError):
-    """Referee could not read the spec or the data, or failed inside."""
+    """Referee could not read the spec or the data (its exit status 2)."""
+
+    def __init__(self, lines: tuple[str, ...]) -> None:
+        super().__init__("; ".join(lines))
+        self.lines = lines
+
+
+class RefereeFailed(RuntimeError):
+    """Referee failed inside (any other status). Its output is never repeated."""
 
 
 def run_referee(
     spec_path: str | Path, data_dir: str | Path, experiment_id: str, as_of: str | None = None
 ) -> dict[str, Any]:
-    argv = ["review-results", str(spec_path), str(data_dir)]
-    argv += ["--experiment-id", experiment_id, "--format", "json"]
+    # Absolute paths and `--opt=value` keep a value that starts with "-" from being an option.
+    argv = ["review-results", f"--experiment-id={experiment_id}", "--format=json"]
     if as_of is not None:
-        argv += ["--as-of", as_of]
+        argv.append(f"--as-of={as_of}")
+    argv += ["--", str(Path(spec_path).resolve()), str(Path(data_dir).resolve())]
     out, err = io.StringIO(), io.StringIO()
     with redirect_stdout(out), redirect_stderr(err):
         code = referee_main(argv)
+    if code == 2:
+        lines = tuple(line.strip() for line in err.getvalue().splitlines() if line.strip())
+        raise RefereeRefused(lines or ("referee could not read the input",))
     if code not in (0, 1):  # 1 means Referee found a blocker, which is a result, not a failure
-        raise RefereeRefused(err.getvalue().strip() or f"referee exited with status {code}")
+        raise RefereeFailed("Referee failed internally")
     return json.loads(out.getvalue())
 
 
@@ -59,8 +71,10 @@ def ledger_from_report(report: dict[str, Any], ledger: Ledger) -> None:
     for arm, count in report["population"]["analysed"].items():
         add(f"analysed.{arm}", f"Players analysed in {arm}", count, "players")
     effect = report["effect"]
-    add("effect.readable", "Effect can be read", bool(effect["readable"]))
-    if effect["readable"]:
+    # An invalid verdict publishes no effect size, whatever rule made it invalid.
+    readable = bool(effect["readable"]) and report["verdict"] != "invalid"
+    add("effect.readable", "Effect can be read", readable)
+    if readable:
         for row in effect["arms"]:
             for name in _EFFECT_FIELDS:
                 if row.get(name) is not None:
