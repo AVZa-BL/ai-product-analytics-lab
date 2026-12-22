@@ -49,11 +49,56 @@ def test_unsupported_claims_are_sent_back_then_become_questions(bad_claim, expec
     assert any(expected in q for q in result.questions)
 
 
-def test_a_quote_longer_than_500_characters_is_refused_even_if_verbatim():
+@pytest.mark.parametrize(("length", "accepted"), [(500, True), (501, False)])
+def test_a_verbatim_quote_is_accepted_up_to_500_characters(length, accepted):
     long = Document(name="long.md", text="alpha 0.05 " * 50)
-    bad = claim("design.alpha", 0.05, long.text[:501], doc="long.md")
-    result = map_spec([long], ReplayProposer({"mapping": [_answer(bad)]}), repairs=0)
-    assert not result.rows and any("at most 500" in q for q in result.questions)
+    quoted = claim("design.alpha", 0.05, long.text[:length], doc="long.md")
+    result = map_spec([long], ReplayProposer({"mapping": [_answer(quoted)]}), repairs=0)
+    assert bool(result.rows) == accepted
+    assert any("at most 500" in q for q in result.questions) != accepted
+
+
+_SALT = "hybrid_offer_page_2026_10_results"
+_SALTED = f"The salt is {_SALT}."
+_NOT_DRAFT = "The alpha is not 0.1 as first drafted; it stays 0.05."
+_TOLERANCE = "The guardrail tolerance is 10% relative."
+
+
+@pytest.mark.parametrize(
+    ("text", "path", "value", "quote", "verified"),
+    [
+        # Approximate or negated wording around the quote in the document, not only inside it.
+        ("The test will run for about 21 days in total.", "design.planned_duration_days", 21,
+         "21 days in total", False),
+        (_NOT_DRAFT, "design.alpha", 0.1, "0.1 as first drafted", False),
+        (_NOT_DRAFT, "design.alpha", 0.05, "it stays 0.05", True),
+        (_NOT_DRAFT, "design.alpha", 0.05, "0.1 as first drafted", False),  # near, not in it
+        ("The test runs 21 days in total. " + "Nothing else is planned. " * 4
+         + "Earlier: about 21 days in total.", "design.planned_duration_days", 21,
+         "21 days in total", False),  # every place the quote appears is checked
+        ("Alpha 0.05. " * 21, "design.alpha", 0.05, "Alpha 0.05.", False),  # over 20 places
+        # Text: case-sensitive, on word boundaries, judged against the document's own text.
+        (_SALTED, "procedure.bucketing_salt", _SALT, f"salt is {_SALT}", True),
+        (_SALTED, "procedure.bucketing_salt", "hybrid_offer", f"salt is {_SALT}", False),
+        (_SALTED, "procedure.bucketing_salt", _SALT.upper(), f"salt is {_SALT}", False),
+        (_SALTED, "procedure.bucketing_salt", _SALT.upper(), f"SALT IS {_SALT.upper()}", False),
+        (_SALTED, "procedure.bucketing_salt", _SALT[7:], _SALT[7:], False),
+        (f"Owner a. {_SALTED}", "owner", "a", f"salt is {_SALT}", False),
+        # "İ" lower-cases to two characters; the checked text must not shift.
+        ("İ" * 10 + " salt is x1. Owner is a.", "owner", "Owner", "salt is x1.", False),
+        ("Owner İstanbul team here", "owner", "Owner", "Owner i\u0307stanbul", False),
+        # Numbers: verify's grammar; a percent gives only the /100 reading.
+        ("The relative MDE is 2,5% of baseline.", "design.mde_relative", 0.25,
+         "relative MDE is 2,5%", False),
+        (_TOLERANCE, "guardrails[0].tolerance_relative", 10, "tolerance is 10% relative", False),
+        (_TOLERANCE, "guardrails[0].tolerance_relative", 0.1, "tolerance is 10% relative", True),
+    ],
+)
+def test_a_document_claim_verifies_only_as_written(text, path, value, quote, verified):
+    doc = Document(name="d.md", text=text)
+    answer = _answer(claim(path, value, quote, doc="d.md"))
+    result = map_spec([doc], ReplayProposer({"mapping": [answer]}), repairs=0)
+    assert [row["value"] for row in result.rows] == ([value] if verified else [])
 
 
 def test_missing_and_image_claims_become_questions_and_are_never_used():
@@ -149,6 +194,7 @@ _RAW_BAD_ANSWERS = [
             "a" + "[0]" * 1000,
             "a" * 201,
             ".".join(["a"] * 21),
+            "arms[01].name",  # one spelling per field: no leading zeros
         )
     ),
 ]

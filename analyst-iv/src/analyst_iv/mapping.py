@@ -14,7 +14,7 @@ from referee.spec import SpecError
 
 from analyst_iv.documents import Document
 from analyst_iv.proposers import Proposer, Request, image_block, text_block
-from analyst_iv.verify import APPROXIMATE, numbers_in
+from analyst_iv.verify import _PLAIN, APPROXIMATE, numbers_in
 
 KINDS = ("document", "inferred", "missing", "ambiguous", "image")
 _STEP = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)|\[(\d+)\]")
@@ -59,8 +59,9 @@ guardrails[i].name, .kind, .baseline, .baseline_std, .harmful_direction, .tolera
 design.mde_relative, .alpha, .power, .sided, .planned_duration_days, .min_duration_days,
 procedure.stopping_rule, .srm_check_cadence, .bucketing_salt.
 Each claim has a kind:
- document  - the value is in a document; give the document name and a verbatim quote (8+ chars)
-             that contains the number written in digits. Never quote approximate wording.
+ document  - the value is in a document; give the document name and a verbatim quote
+             (8 to 500 chars) that contains the number written in digits. Never quote
+             approximate wording.
  inferred  - your judgement; a person will confirm it.
  missing   - the documents do not say. value null.
  ambiguous - only approximately given ("about two weeks"). value null.
@@ -110,7 +111,13 @@ MAX_PATH_CHARS = 200
 MAX_PATH_TOKENS = 20
 MAX_NUMBER = 1e15
 MAX_TEXT = 500
-_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[[0-9]{1,2}\])*")
+MAX_OCCURRENCES = 20  # places one quote may appear in a document; each is checked
+CONTEXT = 80  # characters of document text on each side of a quote that the guards read
+_PATH = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*|\[(?:0|[1-9][0-9]?)\])*")
+_NEGATED = re.compile(
+    r"(?:\b(?:not|instead\s+of|rather\s+than)|n['’]t)\s+[+$€£]?([-−–—]?[\d.,]*\d%?)",
+    re.IGNORECASE,
+)
 _SHAPE = {"path": str, "kind": str, "document": str, "quote": str, "note": str}
 _TRUE = re.compile(r"\b(true|yes)\b", re.IGNORECASE)
 _FALSE = re.compile(r"\b(false|no)\b", re.IGNORECASE)
@@ -149,6 +156,22 @@ def _shape(claim: Any) -> str | None:
     return None
 
 
+def _lower(text: str) -> str:
+    """Lower case that keeps every character at its position."""
+    low = text.lower()
+    if len(low) == len(text):
+        return low
+    return "".join(c if len(c.lower()) > 1 else c.lower() for c in text)
+
+
+def _states(token: str, value: float) -> bool:
+    """True if a numbers_in token says value, in verify._supported's grammar (a % is /100)."""
+    if not _PLAIN.fullmatch(token):
+        return False
+    shown = float(token.rstrip("%").replace(",", ""))  # a numbers_in token holds a digit
+    return abs((shown / 100 if token.endswith("%") else shown) - value) < 1e-9
+
+
 def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
     """Why a 'document' claim cannot be used, or None."""
     doc = docs.get(claim["document"])
@@ -157,7 +180,8 @@ def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
         return f"{claim['path']}: no document named {claim['document']!r} with text"
     if len(quote) > MAX_TEXT:  # every check below is linear in the quote
         return f"{claim['path']}: a quote must be at most {MAX_TEXT} characters"
-    if len(quote.strip()) < 8 or _squash(quote) not in _squash(doc.text):
+    flat = " ".join(doc.text.split())
+    if len(quote.strip()) < 8 or _squash(quote) not in flat.lower():
         return f"{claim['path']}: the quote was not found in {doc.name}"
     value = claim["value"]
     if value is None:
@@ -165,23 +189,36 @@ def _check(claim: dict[str, Any], docs: dict[str, Document]) -> str | None:
     if isinstance(value, bool):
         if not (_TRUE if value else _FALSE).search(quote):
             return f"{claim['path']}: the value {value} is not stated in its quote"
-    elif isinstance(value, str):
-        if _squash(value) not in _squash(quote):
-            return f"{claim['path']}: the value {value!r} is not written in its quote"
-    else:
-        found = False
-        for token in numbers_in(quote):
-            raw = token.rstrip("%").replace(",", "")
-            try:
-                number = float(raw)
-            except ValueError:
-                continue
-            candidates = (number, number / 100) if token.endswith("%") else (number,)
-            found = found or any(abs(c - value) < 1e-9 for c in candidates)
-        if not found:
+        return None
+    # The value is read from the document's own text at every place the quote appears.
+    low, needle = _lower(flat), _lower(" ".join(quote.split()))
+    starts: list[int] = []
+    at = low.find(needle)
+    while at != -1 and len(starts) <= MAX_OCCURRENCES:
+        starts.append(at)
+        at = low.find(needle, at + 1)
+    if not starts:
+        return f"{claim['path']}: the quote was not found in {doc.name}"
+    if len(starts) > MAX_OCCURRENCES:
+        return f"{claim['path']}: the quote appears more than {MAX_OCCURRENCES} times in {doc.name}"
+    word = None
+    if isinstance(value, str):  # case-sensitive, and not part of a longer word
+        word = re.compile(rf"(?<![\w-]){re.escape(' '.join(value.split()))}(?![\w-])")
+    for start in starts:
+        end = start + len(needle)
+        if word is not None:
+            found = word.search(flat, start, end + 1)
+            if found is None or found.end() > end:
+                return f"{claim['path']}: the value {value!r} is not written in its quote"
+            continue
+        if not any(_states(token, value) for token in numbers_in(flat[start:end])):
             return f"{claim['path']}: the number {value} is not written in its quote"
-        if APPROXIMATE.search(quote):
+        around = flat[max(0, start - CONTEXT) : end + CONTEXT]
+        if APPROXIMATE.search(around):
             return f"{claim['path']}: approximate wording cannot give a number"
+        for negated in _NEGATED.finditer(around):
+            if any(_states(token, value) for token in numbers_in(negated.group(1))):
+                return f"{claim['path']}: negated wording cannot give a number"
     return None
 
 
