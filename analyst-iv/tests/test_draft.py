@@ -82,10 +82,10 @@ HOSTILE = [
     json.dumps({"sentences": [item("x", "E3", test="t" * 2001)]}),
     json.dumps({"sentences": [item("x", "E3", action="a" * 501)]}),
     json.dumps({"sentences": [item("x", "E3" + "0" * 19)]}),
-    # control, format, surrogate, private-use and non-NFKC characters
+    # anything outside ASCII plus basic typography: controls, invisibles, look-alikes
     *[json.dumps({"sentences": [item(f"Control{c}had 997 players.", "E3")]})
-      for c in ("\n", "\x00", "\u200b", "\u202e", "\ud800", "\ue000")],
-    json.dumps({"sentences": [item("Ｃontrol had 997 players.", "E3")]}),
+      for c in ("\n", "\x00", "\u200b", "\u202e", "\ud800", "\ue000", "\u034f", "\ufe0f",
+                "\u2028", "\u1160", "\xa0", "\xb2", "e\u0301", "\uff23")],
     json.dumps({"sentences": [item("x", "E3", section="reasons", kind="hypothesis", test="a\nb")]}),
     json.dumps({"sentences": [item("x", "E3", action="ship\u200b")]}),
 ]
@@ -136,13 +136,57 @@ def test_a_blocker_mentioned_only_in_a_dropped_sentence_is_uncovered():
     assert result.kept == () and result.uncovered == ("RES-001",)
 
 
+def reason(test, **extra):
+    return item("Why.", "E3", section="reasons", kind="hypothesis", test=test, **extra)
+
+
+def run_with(*sentences, repairs=2):
+    replay = ReplayProposer({"draft": [{"sentences": [*GOOD, *sentences]}] * (repairs + 1)})
+    return draft_report(ledger(), replay, repairs=repairs)
+
+
+@pytest.mark.parametrize("test", ["Ship it.", "About 997 players.", "Roughly 4 days of data."])
+def test_a_hypothesis_test_may_not_say_ship_or_approximate(test):
+    assert [s.text for s, _ in run_with(reason(test)).dropped] == ["Why."]
+
+
 @pytest.mark.parametrize(
-    "test", ["Check 998 players.", "It caused the drop.", "About 997 players.", "Ship it."]
-)
-def test_a_hypothesis_test_is_held_to_the_text_rules(test):
-    reason = item("Why.", "E3", section="reasons", kind="hypothesis", test=test)
-    result = draft_report(ledger(), ReplayProposer({"draft": [{"sentences": [*GOOD, reason]}] * 3}))
-    assert [s.text for s, _ in result.dropped] == ["Why."]
+    "test",
+    ["Compare week-2 retention between arms.", "Check whether the redirect caused the mismatch.",
+     "Check 997 players.", "Wait \u2013 then re-count\u2026"],
+)  # fmt: skip
+def test_a_hypothesis_test_is_a_plan_so_numbers_and_causes_and_typography_are_fine(test):
+    assert run_with(reason(test)).complete
+
+
+def test_the_whole_ascii_range_is_plain_text():
+    drop = {ord(c): None for c in "~0123456789"}  # no numbers, no ~N
+    ascii_text = "".join(map(chr, range(0x20, 0x7F))).translate(drop)
+    assert run_with(item("Control had 997 players. " + ascii_text + " ~ ok", "E3")).complete
+
+
+def test_a_stray_test_on_an_observation_is_not_checked():
+    assert run_with(item("Control had 997 players.", "E3", test="Ship it.")).complete
+
+
+def test_a_parse_failure_names_the_sentence_field_and_character():
+    bad = {"sentences": [*GOOD, item("Control\u034fhad 997 players.", "E3")]}
+    with pytest.raises(ProposerError, match=r"sentence 2: text contains U\+034F"):
+        draft_report(ledger(), ReplayProposer({"draft": [bad]}), repairs=0)
+
+
+def test_blocker_lines_survive_the_listing_cap():
+    many = [item("Control had 998 players.", "E3")] * 40
+    rec = Recorder({"sentences": many}, {"sentences": GOOD})
+    draft_report(ledger(), rec)
+    assert "V8" in rec.requests[1] and "and 11 more" in rec.requests[1]
+
+
+@pytest.mark.parametrize(("sentences", "complete"), [(GOOD, True), ([*GOOD, BAD], False)])
+def test_zero_repairs_means_one_attempt(sentences, complete):
+    replay = ReplayProposer({"draft": [{"sentences": sentences}]})
+    result = draft_report(ledger(), replay, repairs=0)
+    assert result.complete is complete and result.repairs_used == 0
 
 
 def test_a_negative_repair_count_is_refused():

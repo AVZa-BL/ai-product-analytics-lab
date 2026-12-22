@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import unicodedata
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -62,6 +62,9 @@ Rules (code checks every one; a sentence that breaks a rule is removed):
   is readable. No approximate wording before a number (about, roughly, ~).
 - Numbers that come from images are allowed only in observations, and the sentence must say
   '(from image)'. If the verdict is invalid, report no effect size.
+- `test` says what would test a hypothesis; it is a plan, so it may name numbers or causes, but
+  it must not use approximate wording before a number or say to ship.
+- Use plain characters: ASCII plus basic typography (dashes, curly quotes, ellipsis).
 Write plainly, as an analyst would to a product manager."""
 
 
@@ -85,16 +88,16 @@ def _table(ledger: Ledger) -> str:
 
 
 _FIELDS = ("section", "text", "cites", "kind", "test", "action")
-_BARRED = ("Cc", "Cf", "Cs", "Co")  # controls, format marks, surrogates, private use
+_ALLOWED = re.compile(r"[\x20-\x7e…–—‘’“”°×±≥≤→]*")  # ASCII plus basic typography
 
 
-def _plain(value: str) -> bool:
-    return value == unicodedata.normalize("NFKC", value) and not any(
-        unicodedata.category(ch) in _BARRED for ch in value
-    )
+def _odd(value: str) -> str | None:
+    """The first character outside the whitelist, as U+XXXX."""
+    bad = next((ch for ch in value if not _ALLOWED.fullmatch(ch)), None)
+    return None if bad is None else f"U+{ord(bad):04X}"
 
 
-def _sentence(row: object) -> Sentence:
+def _sentence(index: int, row: object) -> Sentence:
     """One model row as a Sentence; anything off its declared shape is a ValueError."""
     if not isinstance(row, dict):
         raise ValueError("a sentence is not an object")
@@ -116,8 +119,13 @@ def _sentence(row: object) -> Sentence:
         if value is None and key != "text":
             continue
         limit = MAX_ACTION if key == "action" else MAX_TEXT
-        if not isinstance(value, str) or len(value) > limit or not _plain(value):
-            raise ValueError(f"{key} is not plain text of at most {limit} characters")
+        where = f"sentence {index}: {key}"
+        if not isinstance(value, str):
+            raise ValueError(f"{where} is not a string")
+        if len(value) > limit:
+            raise ValueError(f"{where} is longer than {limit} characters")
+        if bad := _odd(value):
+            raise ValueError(f"{where} contains {bad}; use plain characters")
     return Sentence(
         section=row["section"], text=row["text"], cites=tuple(cites),
         kind=row["kind"], test=row["test"], action=row["action"],
@@ -136,18 +144,22 @@ def _parse(text: str) -> list[Sentence]:
             " sentences in a list)"
         )
     try:
-        return [_sentence(r) for r in rows]
+        return [_sentence(i, r) for i, r in enumerate(rows)]
     except ValueError as error:
         raise ValueError(f"the answer was not the required JSON ({error})") from error
 
 
 def _check(sentences: list[Sentence], ledger: Ledger) -> list[Problem]:
-    """verify() plus the text rules applied to each hypothesis `test` as if it were a sentence."""
+    """verify() plus V6 and V7 on each hypothesis `test`: a plan, not a claim (no V2 or V5)."""
     problems = verify(sentences, ledger)
-    tests = [(i, s) for i, s in enumerate(sentences) if s.test]
+    tests = [
+        (i, s)
+        for i, s in enumerate(sentences)
+        if s.test and s.section == "reasons" and s.kind == "hypothesis"
+    ]
     as_text = [Sentence(section="observations", text=s.test or "", cites=s.cites) for _, s in tests]
     for p in verify(as_text, ledger):
-        if p.index is not None and p.rule in ("V2", "V5", "V6", "V7"):
+        if p.index is not None and p.rule in ("V6", "V7"):
             message = f"in test: {p.message}"
             problems.append(Problem(index=tests[p.index][0], rule=p.rule, message=message))
     return problems
@@ -155,7 +167,7 @@ def _check(sentences: list[Sentence], ledger: Ledger) -> list[Problem]:
 
 def _listing(problems: list[Problem], sentences: list[Sentence]) -> str:
     lines = []
-    for p in problems[:MAX_LISTED]:
+    for p in sorted(problems, key=lambda p: p.index is not None)[:MAX_LISTED]:  # report-wide first
         if p.index is None:
             lines.append(f"- report: {p.rule} {p.message}")
         else:
