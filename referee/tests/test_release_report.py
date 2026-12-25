@@ -20,7 +20,7 @@ from release_helpers import export
 
 from referee import markdown
 from referee.cli import main
-from referee.release_report import CAVEAT
+from referee.release_report import CAVEAT, _rounded
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "examples" / "season-11-update.yaml"
@@ -50,6 +50,25 @@ def test_the_output_is_the_committed_golden_byte_for_byte(capsys, flags, golden)
 
     assert out == (GOLDEN / golden).read_text(encoding="utf-8") and err == ""
     assert code == (0 if flags[:2] == INTERIM else 1)  # breach exits 1; the interim look is watch
+
+
+@pytest.mark.parametrize(
+    ("value", "text"),
+    [
+        (0.23163565643456435, "0.231635656435"),  # p_value on Linux, and ...444 on macOS (CI)
+        (0.23163565643456444, "0.231635656435"),
+        (0.046296296296296294, "0.0462962962963"),  # per_week on Linux, and ...63 on macOS (CI)
+        (0.0462962962962963, "0.0462962962963"),
+        (-2.0556203828734536, "-2.05562038287"),  # a last-digit move that crosses no boundary
+        (1234567890123.0, "1234567890120.0"),  # the 13th digit goes
+        (123456789012.0, "123456789012.0"),  # a count of 12 digits is kept whole
+        (0.9, "0.9"),
+        (1e-20, "1e-20"),
+        ({"a": [0.1 + 0.2, 3, True, None, "x"]}, '{"a": [0.3, 3, true, null, "x"]}'),
+    ],
+)
+def test_floats_are_written_to_12_significant_digits_so_platforms_agree(value, text) -> None:
+    assert json.dumps(_rounded(value)) == text
 
 
 def test_the_same_inputs_give_the_same_bytes_and_none_of_the_host(capsys) -> None:

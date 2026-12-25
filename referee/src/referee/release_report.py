@@ -3,11 +3,12 @@ section 30).
 
 `release_report` turns a `ReleaseReview` into plain data, and the renderers read that dict and
 nothing else, so the text and the memo cannot say what the JSON does not. No timestamp, host or
-path is in it: the same spec and export reviewed by the same Referee on one machine give the same
-bytes. Every value that came from a spec or an export is written as an escape in the text (it
-cannot make a line), and as a code span or an escaped cell in the memo (it cannot make a heading,
-a list, a link or a tag). Every output carries the sentence that says what a before/after
-comparison cannot do; none says the release caused anything.
+path is in it, and every float is rounded to 12 significant digits: the same spec and export
+reviewed by the same Referee give the same bytes on every platform CI runs. Every value that came
+from a spec or an export is written as an escape in the text (it cannot make a line), and as a
+code span or an escaped cell in the memo (it cannot make a heading, a list, a link or a tag).
+Every output carries the sentence that says what a before/after comparison cannot do; none says
+the release caused anything.
 """
 
 from __future__ import annotations
@@ -61,6 +62,23 @@ _STATE_WORDS = {
     "too_early": "too early (no readable day after the release)",
     "not_readable": "not readable",
 }
+
+
+# Floats are written to 12 significant digits: more than any input carries (counts, and ratios of
+# counts, to about 1e-12 relative) and far less than the 1e-15 relative by which a platform's
+# summation order moves a statistic, so the same inputs give the same bytes on Linux and macOS.
+SIGNIFICANT_DIGITS = 12
+
+
+def _rounded(value: Any) -> Any:
+    """`value` with every float rounded for output; it runs after every decision is made."""
+    if isinstance(value, float):
+        return float(f"{value:.{SIGNIFICANT_DIGITS}g}")
+    if isinstance(value, dict):
+        return {key: _rounded(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_rounded(item) for item in value]
+    return value
 
 
 def _percent(value: float | None) -> str:
@@ -171,7 +189,7 @@ def release_report(
             "scope": row.scope,
             "day0": windows.day0.isoformat(),
         }
-    return {
+    report = {
         "report_version": REPORT_VERSION,
         "kind": "release",
         "referee_version": __version__,
@@ -227,6 +245,7 @@ def release_report(
         "kpis_without_tolerance": [k["kpi"] for k in kpis if k["tolerance"] is None],
         "findings": _finding_dicts(review.findings),
     }
+    return _rounded(report)
 
 
 # --- Text -------------------------------------------------------------------------------------
