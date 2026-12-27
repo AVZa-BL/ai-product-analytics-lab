@@ -1,0 +1,506 @@
+# Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
+# Kept as written there: _INVISIBLE, _MARKS, _LEAD, _escape, escape_prose, _protect.
+# Adapted here: _controls, code_span (was _code).
+"""What code prints: the tables, lines and fixed texts of the report. Pure.
+
+Every table is built from ledger entries read by location, so a table never shows a figure the
+ledger does not hold. The one exception is `split_tables`, which prints the rows beyond the top
+segments from the typed splits. A table returns its lines, with no heading: the report orders them.
+A cell that holds a text from a file or a model is escaped, so that it cannot change the structure
+of the table or of the page.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Iterator, Mapping, Sequence
+from typing import Final
+
+from analyst_iv_diagnose.computed_table import Computed, number_fact, ratio_cells
+from analyst_iv_diagnose.decompose import AdditiveRow, AdditiveSplit
+from analyst_iv_diagnose.gates import REVERSAL_READING, Blocker, Gates, blockers_printed
+from analyst_iv_diagnose.header import HEADER_KEYS, Header
+from analyst_iv_diagnose.ledger import Entry, Ledger
+from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
+from analyst_iv_diagnose.parameters import PARAMETERS
+from analyst_iv_diagnose.periods import DateRange
+from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
+
+MARGINAL: Final[str] = "marginal: the other dimensions are free to shift"
+_CROSSED: Final[str] = "(crossed)"
+_TOTAL: Final[str] = "(total)"
+_WINDOW_WORDS: Final[Mapping[str, str]] = {
+    "W1": "current against base",
+    "W0": "base against the window before it",
+}
+_DAY_PAIR: Final[str] = " (a day against the same weekday a week earlier)"
+# The columns of the movement table: an additive headline's, and a ratio's or a funnel's.
+_MOVEMENT_HEADS: Final[Mapping[str, str]] = {
+    "base": "base",
+    "current": "current",
+    "change": "change",
+    "change_pct": "change %",
+}
+_RATE_HEADS: Final[Mapping[str, str]] = {
+    "base": "base %",
+    "current": "current %",
+    "change_pp": "change (x100 = pp)",
+}
+# The statistics of a segment of a split, in the order of the entries, and of a crossed cell.
+_SPLIT_STATS: Final[Mapping[str, str]] = {
+    "base": "base",
+    "current": "current",
+    "change": "change",
+    "own_change_pct": "own change %",
+    "contribution_pp": "contribution (x100 = pp)",
+    "share_of_change": "share of change %",
+    "share_base": "share of base %",
+    "share_current": "share of current %",
+    "rank": "rank",
+}
+_CROSSED_STATS: Final[tuple[str, ...]] = ("change", "own_change_pct", "share_of_change")
+_WHOLE_STATS: Final[tuple[str, ...]] = ("residual", "cuts", "shares_withheld")
+# The same for a ratio's segment, then what a ratio split or its crossed cells say as a whole.
+_RATIO_STATS: Final[Mapping[str, str]] = {
+    "numerator_base": "numerator base",
+    "numerator_current": "numerator current",
+    "denominator_base": "denominator base",
+    "denominator_current": "denominator current",
+    "denominator_change": "denominator change",
+    "denominator_change_pct": "denominator change %",
+    "rate_base": "rate base %",
+    "rate_current": "rate current %",
+    "rate_change_pp": "rate change (x100 = pp)",
+    "rate_term_pp": "rate term (x100 = pp)",
+    "share_base": "share of base %",
+    "share_current": "share of current %",
+    "rank": "rank",
+}
+_EFFECTS: Final[Mapping[str, str]] = {
+    "rate_effect_pp": "rate effect (x100 = pp)",
+    "mix_effect_pp": "mix effect (x100 = pp)",
+    "reversal": "reversal",
+    "entry_exit": "entry and exit",
+}
+_BEYOND: Final[Mapping[str, str]] = {"cuts": "values beyond the top"}
+_OVERALL: Final[Mapping[str, str]] = {
+    "numerator_effect_pp": "numerator effect (x100 = pp)",
+    "denominator_effect_pp": "denominator effect (x100 = pp)",
+}
+_FUNNEL_HEADS: Final[Mapping[str, str]] = {
+    "rate_base": "rate base %",
+    "rate_current": "rate current %",
+    "contribution_pp": "contribution (x100 = pp)",
+}
+
+# ----------------------------------------------------------------------------- escaping
+
+_INVISIBLE = ("Cc", "Zl", "Zp", "Cs")  # control, line breaks, surrogates
+# Marks that open a link, an image, HTML, a code span, emphasis, a table cell, a quote or a
+# character reference (&#x39; is a 9 to a renderer); an underscore only when it is not inside a
+# word (so variant_b stays readable).
+_MARKS = re.compile(r"[\\`*~\[\]<>|&]|(?<![^\W_])_|_(?![^\W_])")
+# What starts a heading, a list item or a thematic break at the start of a line (CommonMark needs
+# a space or the end of the line after a marker, so -3.5% and 0.5/0.5 are left as they are).
+_LEAD = re.compile(r"^(?:#{1,6}(?=\s|$)|[-+](?=[\s-]|$)|\d{1,9}[.)](?=\s|$))")
+# The characters that draw as nothing or as a blank: the ranges of default-ignorable code points of
+# Unicode that hold a code point outside the format category (the Hangul fillers, which are
+# letters, marks such as the variation selectors, and code points that are reserved), written once
+# as ranges because the standard library has no such property; the format characters (category
+# Cf: the soft hyphen, the zero-width space and joiners, the controls of the direction of text and
+# the musical controls among them); and the Braille blank, a symbol that is drawn as a blank.
+# Slice 1 keeps a longer table next to its reader of figures, which this project does not import:
+# it lists the format characters too.
+_IGNORABLE = frozenset(
+    code
+    for low, high in (
+        (0x034F, 0x034F),  # combining grapheme joiner
+        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers
+        (0x17B4, 0x17B5),  # Khmer inherent vowels
+        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator
+        (0x2060, 0x206F),  # word joiner, invisible operators, isolates, deprecated controls
+        (0x3164, 0x3164),  # Hangul filler
+        (0xFE00, 0xFE0F),  # variation selectors
+        (0xFFA0, 0xFFA0),  # halfwidth Hangul filler
+        (0xFFF0, 0xFFF8),  # unassigned
+        (0xE0000, 0xE0FFF),  # tags and variation selectors supplement
+    )
+    for code in range(low, high + 1)
+)
+_BRAILLE_BLANK = "\N{BRAILLE PATTERN BLANK}"
+
+
+def _is_blank(char: str) -> bool:
+    """True for a character that draws as nothing or as a blank: a code point of the table, a format
+    character (category Cf) or the Braille blank."""
+    return ord(char) in _IGNORABLE or char == _BRAILLE_BLANK or unicodedata.category(char) == "Cf"
+
+
+def _escape(char: str) -> str:
+    """A character that is written by its number: \\uXXXX, and \\UXXXXXXXX above U+FFFF, where
+    four digits after \\u would read as another character and a digit."""
+    code = ord(char)
+    return f"\\u{code:04x}" if code <= 0xFFFF else f"\\U{code:08x}"
+
+
+def _controls(text: str) -> str:
+    """Control, line-break and surrogate characters, and every character that draws as nothing or as
+    a blank (`_is_blank`: zero-width and format characters, the Hangul fillers, variation selectors
+    and the Braille blank), become \\uXXXX (\\UXXXXXXXX above U+FFFF)."""
+    return "".join(
+        _escape(char) if unicodedata.category(char) in _INVISIBLE or _is_blank(char) else char
+        for char in text
+    )
+
+
+def escape_prose(text: str) -> str:
+    """Make model or document text safe inside a Markdown line: it cannot change the structure."""
+    text = _MARKS.sub(lambda found: "\\" + found.group(), text.strip())
+    text = _LEAD.sub(lambda found: _protect(found.group()), text)
+    return _controls(text)
+
+
+def _protect(marker: str) -> str:
+    """A backslash before a marker that would start a block (before the dot of 1.)."""
+    return marker[:-1] + "\\" + marker[-1] if marker[0].isdigit() else "\\" + marker
+
+
+def code_span(text: str) -> str:
+    """A code span that holds the text whatever it contains: nothing inside can close it."""
+    return "`" + _controls(text).replace("`", "'") + "`"
+
+
+# ----------------------------------------------------------------------------- pieces of a table
+
+
+def _table(heads: Sequence[str], rows: Sequence[Sequence[str]]) -> list[str]:
+    """A pipe table: the heads, the rule under them and one line per row."""
+
+    def line(cells: Sequence[str]) -> str:
+        return "| " + " | ".join(cells) + " |"
+
+    return [line(heads), line(["---"] * len(heads)), *(line(cells) for cells in rows)]
+
+
+def _index(ledger: Ledger) -> dict[str, Entry]:
+    return {entry.location: entry for entry in ledger}
+
+
+def _entries_of(ledger: Ledger, family: str) -> Iterator[tuple[Entry, dict[str, str]]]:
+    """The entries of one family with the keys of their locations, in ledger order."""
+    for entry in ledger:
+        if family_of(entry.location) == family:
+            yield entry, parse(entry.location).keys
+
+
+def _held_by(found: Mapping[str, Entry], family: str, win: str | None) -> str:
+    """The short names of the failed checks that withhold the entries of this family and window,
+    joined by commas; empty when no failed check does."""
+    names = []
+    for name in CHECK_NAMES:
+        entry = found.get(make("check", name=name, stat="state"))
+        rule = WITHHOLDS[name]
+        if entry is None or not entry.text.startswith("failed:") or family not in rule.families:
+            continue
+        if rule.windows == "every" or (rule.windows == "W1" and win == "W1"):
+            names.append(SHORT_NAMES[name])
+    return ", ".join(names)
+
+
+def _withheld(held: str, floor: str = "") -> str:
+    """The word `withheld` and why: the failed checks, else the floor, else nothing."""
+    why = f"check failed: {held}" if held else floor
+    return f"withheld ({why})" if why else "withheld"
+
+
+def _show(entry: Entry | None, held: str, floor: str = "") -> str:
+    """The text of an entry as the ledger holds it (a figure, which no file can write); `n/a` when
+    the ledger holds none; and when the entry has no text, `withheld` and why."""
+    if entry is None:
+        return "n/a"
+    return _withheld(held, floor) if entry.withheld else entry.text
+
+
+# ----------------------------------------------------------------------------- the Mapping block
+
+
+def _range_words(window: DateRange) -> str:
+    label = window.week_label()
+    return window.iso() if label is None else f"{window.iso()} ({label})"
+
+
+def mapping_block(header: Header, closed: object | None, *, header_source: str) -> list[str]:
+    """The header as parsed, the windows, the basis. `closed`, the closed sets of the run, is not
+    printed yet: nothing is, for a run that has no draft."""
+    values: dict[str, str | None] = {
+        "metric": header.metric,
+        "headline": header.headline,
+        "definition": header.definition,
+        "current": header.current.iso(),
+        "base": header.base.iso(),
+        "basis": header.basis,
+        "aggregation": header.aggregation,
+        "as_of": header.as_of.isoformat(),
+        "data_through": header.data_through,
+        "time_zone": header.time_zone,
+        "funnel_steps": " > ".join(header.funnel_steps),
+    }
+    if (retention := header.retention) is not None:
+        values |= {
+            "retention.metric": retention.metric,
+            "retention.kind": retention.kind,
+            "retention.return_event": retention.return_event,
+            "retention.anchor_event": retention.anchor_event,
+            "retention.denominator": retention.denominator,
+            "retention.window_model": retention.window_model,
+            "retention.lag_days": str(retention.lag_days),
+            "retention.ages": ", ".join(str(age) for age in retention.ages),
+        }
+    if (players := header.players) is not None:
+        values |= {"players.active": players.active, "players.first_seen": players.first_seen}
+    lines = [f"- header (source: {code_span(header_source)})"]
+    for key in HEADER_KEYS:
+        if value := values.get(key):
+            note = " (a label: nothing is converted)" if key == "time_zone" else ""
+            lines.append(f"  - {key}: {escape_prose(value)}{note}")
+    windows = (
+        ("current", header.current),
+        ("base", header.base),
+        ("the window before it", header.base.shifted(-7)),
+    )
+    lines.append("- windows: " + "; ".join(f"{name} {_range_words(w)}" for name, w in windows))
+    lines.append(
+        f"- basis: {header.basis}{_DAY_PAIR if header.basis == 'day_vs_week_earlier' else ''}"
+    )
+    return lines
+
+
+# ----------------------------------------------------------------------------- checks, parameters
+
+
+def _check_text(text: str) -> tuple[str, str, str]:
+    """The state, the reason and the input of a `check` entry: `passed`, or `<state>: <reason>;
+    checkable with: <input>`."""
+    if text == "passed":
+        return text, "", ""
+    state, _, rest = text.partition(": ")
+    reason, _, needs = rest.rpartition("; checkable with: ")
+    return state, reason, needs
+
+
+def checks_table(ledger: Ledger) -> list[str]:
+    """The `check` entries; each state names the input that would make it checkable."""
+    found = _index(ledger)
+    rows = []
+    for name in CHECK_NAMES:
+        state, reason, needs = _check_text(found[make("check", name=name, stat="state")].text)
+        rows.append([SHORT_NAMES[name], state, escape_prose(reason), needs])
+    passed, failed, unread = (
+        found[make("check", name="(all)", stat=stat)].text
+        for stat in ("n_passed", "n_failed", "n_not_checkable")
+    )
+    return [
+        *_table(["check", "state", "reason", "checkable with"], rows),
+        "",
+        f"{passed} passed, {failed} failed, {unread} not checkable",
+    ]
+
+
+def parameters_table(ledger: Ledger) -> list[str]:
+    """The `parameters` entries."""
+    found = _index(ledger)
+    rows = []
+    for parameter in PARAMETERS:
+        entry = found[make("parameters", name=parameter.name, stat=parameter.stat)]
+        value = entry.text + ("%" if entry.unit == "percent" else "")
+        rows.append([code_span(parameter.name), value, parameter.used_by, parameter.note])
+    return _table(["name", "value", "used by", "note"], rows)
+
+
+# ----------------------------------------------------------------------------- movement, splits
+
+
+def movement_table(ledger: Ledger) -> list[str]:
+    """The `movement` entries: one row for each metric and window, in the columns of a rate (the
+    change in percentage points) when the ledger holds a change in points, else of an additive
+    headline."""
+    found = _index(ledger)
+    rate = any(keys["stat"] == "change_pp" for _, keys in _entries_of(ledger, "movement"))
+    heads = _RATE_HEADS if rate else _MOVEMENT_HEADS
+    rows = []
+    for metric, win in dict.fromkeys(
+        (keys["metric"], keys["win"]) for _, keys in _entries_of(ledger, "movement")
+    ):
+        held = _held_by(found, "movement", win)
+        cells = [
+            _show(found.get(make("movement", metric=metric, win=win, seg="all", stat=stat)), held)
+            for stat in heads
+        ]
+        rows.append([escape_prose(metric), _WINDOW_WORDS[win], *cells])
+    return _table(["metric", "window", *heads.values()], rows)
+
+
+def split_tables(ledger: Ledger, computed: Computed | None) -> list[str]:
+    """Every row of each split, labelled marginal, the crossed cells last; for a ratio, the effects
+    beneath each split (a dimension's end with the number of values beyond the top) and the effects
+    of the numerator and the denominator at the end.
+    A split with more values than the top is printed with each row beyond the top from `computed`
+    in place of the row the ledger folds them into."""
+    found = _index(ledger)
+    splits: dict[str, dict[str, dict[str, Entry]]] = {}
+    for entry, keys in _entries_of(ledger, "split"):
+        splits.setdefault(keys["dim"], {}).setdefault(keys["seg"], {})[keys["stat"]] = entry
+    held = _held_by(found, "split", "W1")
+    typed = {split.dim: split for split in computed.additive} if computed else {}
+    metric = computed.header.metric if computed else ""
+    lines: list[str] = []
+    for dim, segs in splits.items():
+        if lines:
+            lines.append("")
+        if dim == _TOTAL:
+            lines.append(f"no segments: {_effects(segs['all'], _OVERALL, held)}")
+        elif "rate_effect_pp" in segs.get("all", {}):  # a ratio's split: its whole is its effects
+            lines += _ratio_block(dim, segs, computed, held)
+        else:
+            lines += _split_block(dim, segs, typed.get(dim), held, metric)
+    return lines
+
+
+def _effects(whole: Mapping[str, Entry], stats: Mapping[str, str], held: str) -> str:
+    """`<words>: <the text of the entry>; ...` for each statistic of a whole, `withheld` and why
+    in place of the text of an entry that has none. The names of segments, which a file gives,
+    are escaped."""
+    return "; ".join(
+        f"{words}: {escape_prose(_show(whole.get(stat), held))}" for stat, words in stats.items()
+    )
+
+
+def _ratio_block(
+    dim: str,
+    segs: Mapping[str, Mapping[str, Entry]],
+    computed: Computed | None,
+    held: str,
+) -> list[str]:
+    """A ratio split: a row for each segment in rank order, the rows beyond the top in place of the
+    row the ledger folds them into, then the effects of the whole and the number of values beyond
+    the top. The crossed cells have the effects only. The reading rule follows a reversal."""
+    whole = segs["all"]
+    crossed = dim == _CROSSED
+    lines = [MARGINAL, ""]
+    if crossed:
+        lines.append(f"crossed cells (effects only): {_effects(whole, _EFFECTS, held)}")
+    else:
+        beyond = ratio_cells(computed, dim, segs) if computed else {}
+        shown = {
+            seg: [_show(cells.get(stat), held) for stat in _RATIO_STATS]
+            for seg, cells in segs.items()
+            if seg != "all"
+        }
+        if beyond:
+            shown.pop(f"{dim}=(other)", None)
+        for seg, cells in beyond.items():
+            shown[seg] = [
+                _withheld(held) if held else cells.get(stat, "n/a") for stat in _RATIO_STATS
+            ]
+        rows = [[escape_prose(seg.removeprefix(f"{dim}=")), *cells] for seg, cells in shown.items()]
+        heads = [escape_prose(dim), *_RATIO_STATS.values()]
+        lines += [*_table(heads, rows), "", _effects(whole, {**_EFFECTS, **_BEYOND}, held)]
+    if whole["reversal"].text == "yes":
+        lines += ["", REVERSAL_READING]
+    return lines
+
+
+def _split_block(
+    dim: str,
+    segs: Mapping[str, Mapping[str, Entry]],
+    typed: AdditiveSplit | None,
+    held: str,
+    metric: str,
+) -> list[str]:
+    crossed = dim == _CROSSED
+    stats = _CROSSED_STATS if crossed else tuple(_SPLIT_STATS)
+    whole = segs.get("all", {})
+    flag = whole.get("shares_withheld")
+    # a dimension says in its own entries whether the gross floor holds back its shares; the
+    # crossed cells say it in the typed split only, and without it the reason is not known
+    gross = flag.text == "yes" if flag is not None else getattr(typed, "shares_withheld", None)
+    floor = {None: "", True: "gross floor", False: "share floor"}[gross]
+    shown = {
+        seg: {
+            stat: _show(entry, held, floor if stat == "share_of_change" else "")
+            for stat, entry in cells.items()
+        }
+        for seg, cells in segs.items()
+        if seg != "all"
+    }
+    if typed is not None:
+        beyond = [row for row in typed.rows if row.seg not in segs]
+        if beyond:
+            shown.pop("(other)" if crossed else f"{dim}=(other)", None)
+        for row in beyond:
+            shown[row.seg] = _typed_cells(metric, typed, row, held, floor)
+    rows = [
+        [
+            escape_prose(seg if crossed else seg.removeprefix(f"{dim}=")),
+            *(cells.get(stat, "n/a") for stat in stats),
+        ]
+        for seg, cells in shown.items()
+    ]
+    heads = [escape_prose("cell" if crossed else dim), *(_SPLIT_STATS[stat] for stat in stats)]
+    lines = [MARGINAL, "", *_table(heads, rows)]
+    if not crossed:
+        residual, cuts, shares = (_show(whole.get(stat), held) for stat in _WHOLE_STATS)
+        lines += [
+            "",
+            f"residual: {residual}; values beyond the top: {cuts}; shares withheld: {shares}",
+        ]
+    return lines
+
+
+def _typed_cells(
+    metric: str, split: AdditiveSplit, row: AdditiveRow, held: str, floor: str
+) -> dict[str, str]:
+    """The cells of a row that has no entry: its figures written by the writer of the entries, a
+    share under its floor withheld, and every cell withheld when a failed check holds the split."""
+    cells = {}
+    for stat in _SPLIT_STATS:
+        value = getattr(row, stat)
+        if held:
+            cells[stat] = _withheld(held)
+        elif value is None:
+            cells[stat] = _withheld("", floor) if stat == "share_of_change" else "n/a"
+        else:
+            location = make("split", metric=metric, win="W1", dim=split.dim, seg=row.seg, stat=stat)
+            cells[stat] = number_fact(location, stat_class("split", stat), value).text
+    return cells
+
+
+def funnel_table(ledger: Ledger) -> list[str]:
+    """The `funnel` entries: a row for each step but the first. Empty when the run has no funnel."""
+    found = _index(ledger)
+    steps: dict[str, dict[str, Entry]] = {}
+    for entry, keys in _entries_of(ledger, "funnel"):
+        steps.setdefault(keys["step"], {})[keys["stat"]] = entry
+    held = _held_by(found, "funnel", "W1")
+    rows = [
+        [escape_prose(step), *(_show(cells.get(stat), held) for stat in _FUNNEL_HEADS)]
+        for step, cells in steps.items()
+    ]
+    return _table(["step", *_FUNNEL_HEADS.values()], rows) if rows else []
+
+
+# ----------------------------------------------------------------------------- Not shown
+
+
+def blocker_line(blocker: Blocker) -> str:
+    """The line `- <code>: <text> Clears with: <input>.` that the final text must hold. The text
+    ends in a full stop; the clearing input is the code's own words and keeps its code spans."""
+    text = escape_prose(blocker.text)
+    stop = "" if text.endswith(".") else "."
+    return f"- {blocker.code}: {text}{stop} Clears with: {blocker.clears}."
+
+
+def not_shown(gates: Gates) -> list[str]:
+    """Every blocker with its clearing input."""
+    return [blocker_line(blocker) for blocker in blockers_printed(gates)]

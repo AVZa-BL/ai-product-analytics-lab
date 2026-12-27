@@ -1,0 +1,73 @@
+src/verify.py:21 analyst_iv.proposers Proposer
+src/verify.py:22 analyst_iv.verify_claims check_claims
+src/verify.py:23 analyst_iv.verify_evidence check_evidence
+src/verify.py:24 analyst_iv.verify_figures check_figures
+src/verify_claims.py:105 analyst_iv.figures is_blank readings unescaped
+src/verify_figures.py:59 analyst_iv.figures Figure Stamp agrees entry_figures readings scan scan_dates scanned_text spelled_quantities
+tests/test_figures.py:14 analyst_iv.figures NumberFormatError agrees entry_figures is_blank read_figure readings scan scan_dates spelled_quantities unescaped
+tests/test_verify.py:24 analyst_iv verify_figures
+tests/test_verify.py:25 analyst_iv.computed computed_facts
+tests/test_verify.py:26 analyst_iv.proposers Feedback ProposerError ProposerResponse ReplayProposer Request
+tests/test_verify.py:27 analyst_iv.readers.csv read_csv
+tests/test_verify.py:28 analyst_iv.referee_bridge RefereeRun
+tests/test_verify.py:29 analyst_iv.verify DraftOutcome run_draft verify
+tests/test_verify_claims.py:19 analyst_iv.verify_claims CAUSAL_WORDS SHIP_WORDS check_claims ship_wording wording_faults
+tests/test_verify_evidence.py:13 analyst_iv.computed computed_facts
+tests/test_verify_evidence.py:14 analyst_iv.verify_evidence check_evidence
+tests/test_verify_figures.py:21 analyst_iv figures verify_figures
+tests/test_verify_figures.py:22 analyst_iv.computed computed_counts_facts computed_facts
+tests/test_verify_figures.py:23 analyst_iv.figures agrees
+tests/test_verify_figures.py:24 analyst_iv.figures read_figure
+tests/test_verify_figures.py:25 analyst_iv.referee_bridge CountsArm run_counts
+tests/test_verify_figures.py:26 analyst_iv.verify_figures check_figures
+22 imports, 50 problems
+  src/verify.py:22: analyst_iv.verify_claims.check_claims is not in the allowed list
+  src/verify.py:23: analyst_iv.verify_evidence.check_evidence is not in the allowed list
+  src/verify.py:24: analyst_iv.verify_figures.check_figures is not in the allowed list
+  src/verify_claims.py:105: analyst_iv.figures.is_blank is not in the allowed list
+  src/verify_claims.py:105: analyst_iv.figures.readings is not in the allowed list
+  src/verify_claims.py:105: analyst_iv.figures.unescaped is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.Figure is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.Stamp is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.agrees is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.entry_figures is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.readings is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.scan is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.scan_dates is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.scanned_text is not in the allowed list
+  src/verify_figures.py:59: analyst_iv.figures.spelled_quantities is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.NumberFormatError is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.agrees is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.entry_figures is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.is_blank is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.read_figure is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.readings is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.scan is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.scan_dates is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.spelled_quantities is not in the allowed list
+  tests/test_figures.py:14: analyst_iv.figures.unescaped is not in the allowed list
+  tests/test_verify.py:24: analyst_iv.verify_figures is not in the allowed list
+  tests/test_verify.py:25: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify.py:26: analyst_iv.proposers.Feedback is not in the allowed list
+  tests/test_verify.py:26: analyst_iv.proposers.ProposerResponse is not in the allowed list
+  tests/test_verify.py:27: analyst_iv.readers.csv.read_csv is not in the allowed list
+  tests/test_verify.py:28: analyst_iv.referee_bridge.RefereeRun is not in the allowed list
+  tests/test_verify.py:29: analyst_iv.verify.DraftOutcome is not in the allowed list
+  tests/test_verify.py:29: analyst_iv.verify.run_draft is not in the allowed list
+  tests/test_verify.py:29: analyst_iv.verify.verify is not in the allowed list
+  tests/test_verify_claims.py:19: analyst_iv.verify_claims.CAUSAL_WORDS is not in the allowed list
+  tests/test_verify_claims.py:19: analyst_iv.verify_claims.SHIP_WORDS is not in the allowed list
+  tests/test_verify_claims.py:19: analyst_iv.verify_claims.check_claims is not in the allowed list
+  tests/test_verify_claims.py:19: analyst_iv.verify_claims.ship_wording is not in the allowed list
+  tests/test_verify_claims.py:19: analyst_iv.verify_claims.wording_faults is not in the allowed list
+  tests/test_verify_evidence.py:13: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify_evidence.py:14: analyst_iv.verify_evidence.check_evidence is not in the allowed list
+  tests/test_verify_figures.py:21: analyst_iv.figures is not in the allowed list
+  tests/test_verify_figures.py:21: analyst_iv.verify_figures is not in the allowed list
+  tests/test_verify_figures.py:22: analyst_iv.computed.computed_counts_facts is not in the allowed list
+  tests/test_verify_figures.py:22: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify_figures.py:23: analyst_iv.figures.agrees is not in the allowed list
+  tests/test_verify_figures.py:24: analyst_iv.figures.read_figure is not in the allowed list
+  tests/test_verify_figures.py:25: analyst_iv.referee_bridge.CountsArm is not in the allowed list
+  tests/test_verify_figures.py:25: analyst_iv.referee_bridge.run_counts is not in the allowed list
+  tests/test_verify_figures.py:26: analyst_iv.verify_figures.check_figures is not in the allowed list

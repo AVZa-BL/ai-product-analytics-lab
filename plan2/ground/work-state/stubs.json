@@ -1,0 +1,3991 @@
+[
+ {
+  "path": "src/analyst_iv_diagnose/__init__.py",
+  "lines": 3,
+  "doc1": "Analyst's IV Diagnose: where a metric moved, with every figure computed by code.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [],
+  "all": null,
+  "public": []
+ },
+ {
+  "path": "src/analyst_iv_diagnose/__main__.py",
+  "lines": 5,
+  "doc1": "`python -m analyst_iv_diagnose`: the same entry as the `analyst-iv-diagnose` script.",
+  "imports_own": {
+   "analyst_iv_diagnose.cli": [
+    "main"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [],
+  "all": null,
+  "public": []
+ },
+ {
+  "path": "src/analyst_iv_diagnose/cli.py",
+  "lines": 31,
+  "doc1": "`analyst-iv-diagnose diagnose`: one flag per input role, the exit codes and the status line.",
+  "imports_own": {
+   "analyst_iv_diagnose.report": [
+    "Status"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "argparse",
+   "collections",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "EXIT_OK",
+    "line": 11,
+    "annotation": "Final[int]",
+    "value": "0"
+   },
+   {
+    "kind": "constant",
+    "name": "EXIT_TRIMMED",
+    "line": 12,
+    "annotation": "Final[int]",
+    "value": "1"
+   },
+   {
+    "kind": "constant",
+    "name": "EXIT_BAD_INPUT",
+    "line": 13,
+    "annotation": "Final[int]",
+    "value": "2"
+   },
+   {
+    "kind": "constant",
+    "name": "EXIT_INTERNAL",
+    "line": 14,
+    "annotation": "Final[int]",
+    "value": "3"
+   },
+   {
+    "kind": "constant",
+    "name": "EXIT_MODEL",
+    "line": 15,
+    "annotation": "Final[int]",
+    "value": "4"
+   },
+   {
+    "kind": "constant",
+    "name": "EXIT_NEEDS_ANSWERS",
+    "line": 16,
+    "annotation": "Final[int]",
+    "value": "5"
+   },
+   {
+    "kind": "constant",
+    "name": "OUTPUT_EXIT",
+    "line": 17,
+    "annotation": "Final[Mapping[Status, int]]",
+    "value": "{'ok': EXIT_OK, 'trimmed': EXIT_TRIMMED, 'needs_answers': EXIT_NEEDS_ANSWERS}"
+   },
+   {
+    "kind": "function",
+    "name": "build_parser",
+    "line": 24,
+    "sig": "() -> argparse.ArgumentParser",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "main",
+    "line": 29,
+    "sig": "(argv: Sequence[str] | None=None) -> int",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/cohorts.py",
+  "lines": 126,
+  "doc1": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.rank": [
+    "Direction",
+    "OnsetResult",
+    "SeriesRange"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ],
+   "analyst_iv_diagnose.readers.retention": [
+    "Cell",
+    "RetentionTable"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "CellStateName",
+    "line": 18,
+    "annotation": "",
+    "value": "Literal['not_yet_observable', 'provisional', 'observable', 'missing']"
+   },
+   {
+    "kind": "class",
+    "name": "Interval",
+    "line": 22,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "low: float",
+     "high: float",
+     "level: float"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RetentionCell",
+    "line": 31,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "age: int",
+     "win: Literal['W1', 'W0']",
+     "seg: str",
+     "dim: str | None",
+     "state: CellStateName",
+     "cohort_size_base: int",
+     "cohort_size_current: int",
+     "retained_base: int",
+     "retained_current: int",
+     "wilson_base: Interval | None",
+     "wilson_current: Interval | None",
+     "newcombe: Interval | None",
+     "segment_sum: bool | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "ContrastResult",
+    "line": 50,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "ev: str",
+     "age: int",
+     "seg: str",
+     "rate_before: Fraction",
+     "rate_from: Fraction",
+     "change_pp: Fraction",
+     "low: float",
+     "high: float",
+     "level: float",
+     "days_each_side: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "InstallsResult",
+    "line": 66,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "win: Literal['W1']",
+     "dim: str | None",
+     "seg: str",
+     "base: int",
+     "current: int",
+     "change_pct: Fraction",
+     "first_day_below_base: date | Literal['none'] | None",
+     "days_below_base: int | None",
+     "installs_onset: OnsetResult | None",
+     "rise: bool"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "cell_state",
+    "line": 81,
+    "sig": "(cell: Cell, header: Header, as_of: date) -> CellStateName",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "wilson",
+    "line": 86,
+    "sig": "(x: int, n: int, level: float=0.95) -> Interval",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "newcombe",
+    "line": 91,
+    "sig": "(x1: int, n1: int, x0: int, n0: int, level: float=0.95) -> Interval",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "segment_level",
+    "line": 96,
+    "sig": "(m_seg: int) -> float",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "retention_cells",
+    "line": 101,
+    "sig": "(table: RetentionTable, header: Header, windows: Windows) -> tuple[RetentionCell, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "retention_range",
+    "line": 108,
+    "sig": "(table: RetentionTable, header: Header, windows: Windows, age: int) -> SeriesRange",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "event_contrast",
+    "line": 115,
+    "sig": "(table: RetentionTable, header: Header, event: Event, age: int) -> ContrastResult | None",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "installs",
+    "line": 122,
+    "sig": "(table: RetentionTable, header: Header, windows: Windows, direction: Direction) -> tuple[InstallsResult, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/computed_table.py",
+  "lines": 96,
+  "doc1": "Typed results to `Fact`s, in the fixed order of the families, with withholding and top cuts.",
+  "imports_own": {
+   "analyst_iv_diagnose.cohorts": [
+    "ContrastResult",
+    "InstallsResult",
+    "RetentionCell"
+   ],
+   "analyst_iv_diagnose.decompose": [
+    "AdditiveSplit",
+    "FunnelStep",
+    "Movement",
+    "RatioSplit",
+    "TotalEffects"
+   ],
+   "analyst_iv_diagnose.events": [
+    "Candidates",
+    "Coverage",
+    "Relation"
+   ],
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.lifecycle": [
+    "Transition"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "EntryClass"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.premise": [
+    "Premise"
+   ],
+   "analyst_iv_diagnose.quality": [
+    "Check"
+   ],
+   "analyst_iv_diagnose.rank": [
+    "SeriesRange"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Fact",
+    "Ledger"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "FILE",
+    "line": 35,
+    "annotation": "Final[str]",
+    "value": "'analyst-iv-diagnose'"
+   },
+   {
+    "kind": "class",
+    "name": "Computed",
+    "line": 39,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "header: Header",
+     "windows: Windows",
+     "checks: tuple[Check, ...]",
+     "movements: tuple[Movement, ...] = ()",
+     "additive: tuple[AdditiveSplit, ...] = ()",
+     "ratio: tuple[RatioSplit, ...] = ()",
+     "total_effects: TotalEffects | None = None",
+     "funnel: tuple[FunnelStep, ...] = ()",
+     "daily: Mapping[str, Mapping[date, Fraction]] = field(default_factory=dict)",
+     "ranges: tuple[SeriesRange, ...] = ()",
+     "premise: Premise | None = None",
+     "events: tuple[Event, ...] = ()",
+     "relations: tuple[Relation, ...] = ()",
+     "candidates: tuple[Candidates, ...] = ()",
+     "coverage: Coverage | None = None",
+     "lifecycle: tuple[Transition, Transition] | None = None",
+     "retention: tuple[RetentionCell, ...] = ()",
+     "installs: tuple[InstallsResult, ...] = ()",
+     "contrasts: tuple[ContrastResult, ...] = ()"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "number_fact",
+    "line": 64,
+    "sig": "(location: str, klass: EntryClass, value: Fraction | int | float) -> Fact",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "words_fact",
+    "line": 69,
+    "sig": "(location: str, text: str) -> Fact",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "label_of",
+    "line": 74,
+    "sig": "(location: str, *, windows: Windows) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "total_ranges",
+    "line": 79,
+    "sig": "(computed: Computed) -> tuple[SeriesRange, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "facts",
+    "line": 84,
+    "sig": "(computed: Computed) -> tuple[Fact, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "withheld_ids",
+    "line": 89,
+    "sig": "(ledger: Ledger, computed: Computed) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "top_cut",
+    "line": 94,
+    "sig": "(rows: Sequence[T], top: int) -> tuple[tuple[T, ...], int]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/decompose.py",
+  "lines": 185,
+  "doc1": "Contribution and shares (additive), ratio split, effects, reversal, Shapley engine, funnel.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Aggregation",
+    "Header",
+    "HeadlineKind"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "GROSS_FLOOR",
+    "SHARE_FLOOR"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.readers.breakdown": [
+    "Breakdown"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "AdditiveRow",
+    "line": 21,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "seg: str",
+     "base: Fraction",
+     "current: Fraction",
+     "change: Fraction",
+     "own_change_pct: Fraction | None",
+     "contribution_pp: Fraction",
+     "share_of_change: Fraction | None",
+     "share_base: Fraction",
+     "share_current: Fraction",
+     "rank: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "AdditiveSplit",
+    "line": 37,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "dim: str",
+     "rows: tuple[AdditiveRow, ...]",
+     "residual: Fraction | None",
+     "cuts: int",
+     "shares_withheld: bool"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RatioRow",
+    "line": 48,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "seg: str",
+     "numerator_base: Fraction",
+     "numerator_current: Fraction",
+     "denominator_base: Fraction",
+     "denominator_current: Fraction",
+     "rate_base: Fraction",
+     "rate_current: Fraction",
+     "rate_change_pp: Fraction",
+     "rate_term_pp: Fraction",
+     "share_base: Fraction",
+     "share_current: Fraction",
+     "rank: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RatioSplit",
+    "line": 66,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "dim: str",
+     "rows: tuple[RatioRow, ...]",
+     "rate_effect_pp: Fraction",
+     "mix_effect_pp: Fraction",
+     "reversal: bool",
+     "entry_exit: tuple[str, ...]",
+     "age: int | None = None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "TotalEffects",
+    "line": 79,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "numerator_effect_pp: Fraction",
+     "denominator_effect_pp: Fraction"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "FunnelStep",
+    "line": 87,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "step: str",
+     "rate_base: Fraction",
+     "rate_current: Fraction",
+     "contribution_pp: Fraction"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Movement",
+    "line": 97,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "metric: str",
+     "kind: HeadlineKind",
+     "age: int | None",
+     "base: Fraction",
+     "current: Fraction",
+     "change: Fraction | None",
+     "change_pct: Fraction | None",
+     "change_pp: Fraction | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Analysis",
+    "line": 111,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "movement: Movement",
+     "additive: tuple[AdditiveSplit, ...]",
+     "ratio: tuple[RatioSplit, ...]",
+     "effects: TotalEffects | None",
+     "funnel: tuple[FunnelStep, ...]",
+     "daily: Mapping[str, Mapping[date, Fraction]]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "additive_splits",
+    "line": 122,
+    "sig": "(data: Breakdown, windows: Windows, *, aggregation: Aggregation, top: int, share_floor: Fraction=SHARE_FLOOR, gross_floor: Fraction=GROSS_FLOOR) -> tuple[AdditiveSplit, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "ratio_splits",
+    "line": 135,
+    "sig": "(data: Breakdown, windows: Windows) -> tuple[RatioSplit, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "total_effects",
+    "line": 140,
+    "sig": "(numerators: tuple[Fraction, Fraction], denominators: tuple[Fraction, Fraction]) -> TotalEffects",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "two_factor_split",
+    "line": 147,
+    "sig": "(weights: tuple[Fraction, Fraction], rates: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "shapley",
+    "line": 154,
+    "sig": "(base: tuple[Fraction, ...], current: tuple[Fraction, ...]) -> tuple[Fraction, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "funnel",
+    "line": 159,
+    "sig": "(data: Breakdown, windows: Windows, steps: tuple[str, ...]) -> tuple[FunnelStep, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "window_value",
+    "line": 164,
+    "sig": "(data: Breakdown, windows: Windows, *, aggregation: Aggregation | None, which: Literal['W1', 'W0'], seg: str='all') -> Fraction",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "movement",
+    "line": 176,
+    "sig": "(data: Breakdown, windows: Windows, *, metric: str, aggregation: Aggregation | None) -> Movement",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "analyse",
+    "line": 183,
+    "sig": "(data: Breakdown, windows: Windows, header: Header) -> Analysis",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/diagnose.py",
+  "lines": 72,
+  "doc1": "The pipeline: read, premise, compute, gates, draft, verify, report.",
+  "imports_own": {
+   "analyst_iv_diagnose.computed_table": [
+    "Computed"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ],
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.inputs": [
+    "Inputs",
+    "Role"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.premise": [
+    "PremiseQuotes"
+   ],
+   "analyst_iv_diagnose.quality": [
+    "Check"
+   ],
+   "analyst_iv_diagnose.readers.breakdown": [
+    "Breakdown"
+   ],
+   "analyst_iv_diagnose.report": [
+    "Diagnosis",
+    "Status"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Question"
+   ],
+   "analyst_iv.proposers": [
+    "Proposer"
+   ],
+   "analyst_iv.repair": [
+    "Attempt"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "pathlib"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "DiagnoseRequest",
+    "line": 26,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "paths: Mapping[Role, str | Path]",
+     "current: str | None",
+     "base: str | None",
+     "no_model: bool",
+     "max_repairs: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "DiagnoseResult",
+    "line": 37,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "status: Status",
+     "diagnosis: Diagnosis",
+     "questions: tuple[Question, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Prepared",
+    "line": 46,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "inputs: Inputs",
+     "header: Header | None",
+     "windows: Windows | None",
+     "breakdown: Breakdown | None",
+     "checks: tuple[Check, ...]",
+     "computed: Computed | None",
+     "ledger: Ledger",
+     "gates: Gates | None",
+     "questions: tuple[Question, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "prepare",
+    "line": 60,
+    "sig": "(request: DiagnoseRequest, premise: PremiseQuotes | None=None) -> Prepared",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "run_diagnosis",
+    "line": 65,
+    "sig": "(request: DiagnoseRequest, proposer: Proposer | None=None, *, on_attempt: Callable[[Attempt], None] | None=None) -> DiagnoseResult",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/draft.py",
+  "lines": 197,
+  "doc1": "The typed sentence of fourteen fields, per-section caps, the closed sets and the draft prompt.",
+  "imports_own": {
+   "analyst_iv_diagnose.gates": [
+    "Action",
+    "Gates"
+   ],
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.hypotheses": [
+    "CauseKind",
+    "Predicts"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "Section"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.proposers": [
+    "Request"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "SECTIONS",
+    "line": 22,
+    "annotation": "Final[tuple[Section, ...]]",
+    "value": "('premise', 'what_moved', 'range', 'where', 'coincides', 'reasons', 'conclusions', 'recommendations')"
+   },
+   {
+    "kind": "constant",
+    "name": "Kind",
+    "line": 32,
+    "annotation": "",
+    "value": "Literal['describes', 'accounts', 'coincides', 'hypothesis', 'acts']"
+   },
+   {
+    "kind": "constant",
+    "name": "KINDS",
+    "line": 33,
+    "annotation": "Final[tuple[Kind, ...]]",
+    "value": "('describes', 'accounts', 'coincides', 'hypothesis', 'acts')"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_PROBLEM_LINES",
+    "line": 34,
+    "annotation": "Final[int]",
+    "value": "20"
+   },
+   {
+    "kind": "class",
+    "name": "SectionRule",
+    "line": 38,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kinds: tuple[Kind, ...]",
+     "may_cite: tuple[str, ...] | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "SECTION_RULES",
+    "line": 45,
+    "annotation": "Final[Mapping[Section, SectionRule]]",
+    "value": "{'premise': SectionRule(kinds=('describes',), may_cite=('premise', 'movement', 'split', 'event', 'retention', 'parsed')), 'what_moved': SectionRule(kinds=('d..."
+   },
+   {
+    "kind": "class",
+    "name": "Expect",
+    "line": 94,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "metric: str",
+     "segment: str",
+     "relation: Literal['inside_range', 'outside_range', 'none']",
+     "within_days: Literal['7', '14', '28', 'none']",
+     "share_percent: Literal['5', '10', '20', 'none']",
+     "duration_weeks: Literal['1', '2', '4', 'none']"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Sentence",
+    "line": 106,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "id: str",
+     "section: Section",
+     "text: str",
+     "cites: tuple[str, ...]",
+     "kind: Kind",
+     "metric: str | None",
+     "windows: Literal['W1', 'W0'] | None",
+     "segment: str | None",
+     "event: str | None",
+     "age: int | None",
+     "cause_kind: CauseKind | None",
+     "predicts: Predicts | None",
+     "check: str | None",
+     "expect: Expect | None",
+     "action: Action | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "DraftReport",
+    "line": 127,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "sentences: tuple[Sentence, ...]"
+    ],
+    "methods": [
+     {
+      "name": "in_section",
+      "line": 132,
+      "sig": "(self, section: Section) -> tuple[Sentence, ...]",
+      "decorators": []
+     },
+     {
+      "name": "without",
+      "line": 136,
+      "sig": "(self, ids: Collection[str]) -> DraftReport",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Dropped",
+    "line": 142,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "sentence: Sentence",
+     "problems: tuple[Problem, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "ClosedSets",
+    "line": 150,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "sections: tuple[Section, ...]",
+     "metrics: tuple[str, ...]",
+     "segments: tuple[str, ...]",
+     "events: tuple[str, ...]",
+     "offered_events: tuple[str, ...]",
+     "ages: tuple[int, ...]",
+     "dimensions: tuple[str, ...]",
+     "read_sources: tuple[str, ...]",
+     "audit_sources: tuple[str, ...]",
+     "actions: tuple[Action, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "closed_sets",
+    "line": 165,
+    "sig": "(ledger: Ledger, header: Header, gates: Gates, *, has_brief: bool) -> ClosedSets",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "draft_schema",
+    "line": 170,
+    "sig": "(closed: ClosedSets) -> dict[str, Any]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parse_report",
+    "line": 175,
+    "sig": "(text: str, closed: ClosedSets) -> DraftReport",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "check_sizes",
+    "line": 180,
+    "sig": "(report: DraftReport) -> tuple[Problem, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "first_lines",
+    "line": 185,
+    "sig": "(lines: Sequence[str]) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "more_lines",
+    "line": 190,
+    "sig": "(count: int) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "build_request",
+    "line": 195,
+    "sig": "(ledger: Ledger, gates: Gates, closed: ClosedSets) -> Request",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/events.py",
+  "lines": 89,
+  "doc1": "Relations, candidates, the chance count and coverage of the change log.",
+  "imports_own": {
+   "analyst_iv_diagnose.decompose": [
+    "AdditiveSplit"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.rank": [
+    "OnsetResult"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "YesNo",
+    "line": 19,
+    "annotation": "",
+    "value": "Literal['yes', 'no']"
+   },
+   {
+    "kind": "class",
+    "name": "Relation",
+    "line": 23,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "ev: str",
+     "series: str",
+     "onset_series: str",
+     "onset: OnsetResult",
+     "in_window: YesNo",
+     "lag_start: int | None",
+     "lag_end: int | None",
+     "scope_share: Fraction | None",
+     "scope_share_base: Fraction",
+     "scope_moved: Literal['yes', 'no', 'cannot_say']",
+     "overlaps: int | None",
+     "overlaps_in_scope: int | None",
+     "installs_lag: int | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Candidates",
+    "line": 42,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "seg: str",
+     "n_in_L: int",
+     "n_window_scope: int",
+     "n_on_onset_day: int",
+     "n_days_at_least: int",
+     "n_days_checked: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Coverage",
+    "line": 54,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "events_listed: int",
+     "first_date: date",
+     "last_date: date",
+     "caveat: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "relations",
+    "line": 63,
+    "sig": "(events: tuple[Event, ...], windows: Windows, splits: tuple[AdditiveSplit, ...], onsets: Mapping[str, OnsetResult], *, installs: Mapping[str, OnsetResult] | None=None) -> tuple[Relation, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "candidates",
+    "line": 75,
+    "sig": "(events: tuple[Event, ...], windows: Windows, onsets: Mapping[str, OnsetResult]) -> tuple[Candidates, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "coverage",
+    "line": 82,
+    "sig": "(events: tuple[Event, ...]) -> Coverage",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "evidence_level",
+    "line": 87,
+    "sig": "(relation: Relation) -> Literal[0, 1]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/figures.py",
+  "lines": 91,
+  "doc1": "The number scanner of slice 1, copied with three edits: two exemptions and the counted nouns.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.vocab": [
+    "Unit"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "NumberFormatError",
+    "line": 14,
+    "bases": [
+     "ValueError"
+    ],
+    "decorators": [],
+    "fields": [],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Figure",
+    "line": 19,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "text: str",
+     "start: int",
+     "end: int",
+     "value: float",
+     "decimals: int",
+     "unit: Unit | None",
+     "hedge: str | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Stamp",
+    "line": 32,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "text: str",
+     "day: str",
+     "moment: datetime | None"
+    ],
+    "methods": [
+     {
+      "name": "holds",
+      "line": 39,
+      "sig": "(self, stated: Stamp) -> bool",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "is_blank",
+    "line": 44,
+    "sig": "(char: str) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "unescaped",
+    "line": 49,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "readings",
+    "line": 54,
+    "sig": "(text: str) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "scanned_text",
+    "line": 59,
+    "sig": "(text: str, blank: str | None=None) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "scan",
+    "line": 64,
+    "sig": "(text: str, blank: str | None=None) -> tuple[Figure, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "scan_dates",
+    "line": 69,
+    "sig": "(text: str) -> tuple[Stamp, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "read_figure",
+    "line": 74,
+    "sig": "(text: str) -> tuple[float | None, Unit | None]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "entry_figures",
+    "line": 79,
+    "sig": "(text: str, value: float | None, unit: Unit | None) -> tuple[Figure, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "agrees",
+    "line": 84,
+    "sig": "(sentence: Figure, source: Figure) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "spelled_quantities",
+    "line": 89,
+    "sig": "(text: str, blank: str | None=None) -> tuple[str, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/gates.py",
+  "lines": 322,
+  "doc1": "What code decides may be said: checks, ranges, blockers, the premise state, the allowed",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.hypotheses": [
+    "Fit",
+    "Rival"
+   ],
+   "analyst_iv_diagnose.quality": [
+    "Check"
+   ],
+   "analyst_iv_diagnose.rank": [
+    "Position"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Fact",
+    "Ledger"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Action",
+    "line": 22,
+    "annotation": "",
+    "value": "Literal['provide_data', 'rerun_when_complete', 'fix_tracking', 'monitor', 'investigate', 'run_check', 'product_action']"
+   },
+   {
+    "kind": "constant",
+    "name": "ACTIONS",
+    "line": 31,
+    "annotation": "Final[tuple[Action, ...]]",
+    "value": "('provide_data', 'rerun_when_complete', 'fix_tracking', 'monitor', 'investigate', 'run_check', 'product_action')"
+   },
+   {
+    "kind": "constant",
+    "name": "ACTION_RULES",
+    "line": 41,
+    "annotation": "Final[Mapping[Action, str]]",
+    "value": "{'provide_data': '`n` below `n_min`, `p_min` above `p_reference`, or a not_checkable check that an input would clear', 'rerun_when_complete': '`partial_windo..."
+   },
+   {
+    "kind": "constant",
+    "name": "BlockerCode",
+    "line": 64,
+    "annotation": "",
+    "value": "Literal['check_failed', 'check_not_checkable', 'history_short', 'five_percent_unreachable', 'base_window_unusual', 'reversal', 'no_change_log', 'relations_no..."
+   },
+   {
+    "kind": "constant",
+    "name": "BLOCKER_CODES",
+    "line": 89,
+    "annotation": "Final[tuple[BlockerCode, ...]]",
+    "value": "('check_failed', 'check_not_checkable', 'history_short', 'five_percent_unreachable', 'base_window_unusual', 'reversal', 'no_change_log', 'relations_not_compu..."
+   },
+   {
+    "kind": "constant",
+    "name": "TABLE_NOT_SHOWN",
+    "line": 116,
+    "annotation": "Final[Mapping[BlockerCode, tuple[str, str]]]",
+    "value": "{'check_failed': ('the check <short name> failed: <reason>', 'the corrected input'), 'check_not_checkable': ('the check <short name> could not be run: <reaso..."
+   },
+   {
+    "kind": "constant",
+    "name": "CONDITION_TEXTS",
+    "line": 222,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('No data check failed (a not_checkable one is named in the sentence, cited through `gate.unread`)', 'The move is outside the usual range with the history an..."
+   },
+   {
+    "kind": "class",
+    "name": "Blocker",
+    "line": 238,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "code: BlockerCode",
+     "text: str",
+     "clears: str",
+     "where: str = ''"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RangeView",
+    "line": 248,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "position: Position",
+     "n: int",
+     "p_min: Fraction | None",
+     "base_position: Position",
+     "base_window_unusual: bool"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Condition",
+    "line": 259,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "number: int",
+     "state: Literal['pass', 'FAIL', 'sentence', 'order']",
+     "text: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "EventGate",
+    "line": 268,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "ev: str",
+     "conditions: tuple[Condition, ...]",
+     "state: str",
+     "open: bool",
+     "rivals: tuple[Rival, ...]",
+     "fits: tuple[Fit, ...]",
+     "unread: tuple[str, ...]",
+     "line: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Gates",
+    "line": 282,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "checks: tuple[Check, ...]",
+     "range: RangeView",
+     "blockers: tuple[Blocker, ...]",
+     "premise_state: Literal['none', 'no brief', 'read']",
+     "actions: tuple[Action, ...]",
+     "events: tuple[EventGate, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "compute_gates",
+    "line": 293,
+    "sig": "(ledger: Ledger, *, header: Header, events: tuple[Event, ...], has_brief: bool) -> Gates",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "gate_facts",
+    "line": 300,
+    "sig": "(gates: Gates) -> tuple[Fact, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "allowed_actions",
+    "line": 305,
+    "sig": "(gates: Gates) -> tuple[Action, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "offered_events",
+    "line": 310,
+    "sig": "(gates: Gates) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "statement",
+    "line": 315,
+    "sig": "(gates: Gates) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "blockers_printed",
+    "line": 320,
+    "sig": "(gates: Gates) -> tuple[Blocker, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/header.py",
+  "lines": 101,
+  "doc1": "The run header: closed keys, each once; a missing needed key is a Question (exit 5).",
+  "imports_own": {
+   "analyst_iv_diagnose.periods": [
+    "Basis",
+    "DateRange"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Fact"
+   ],
+   "analyst_iv.problems": [
+    "Question"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "datetime",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Aggregation",
+    "line": 15,
+    "annotation": "",
+    "value": "Literal['sum', 'mean', 'as_given']"
+   },
+   {
+    "kind": "constant",
+    "name": "HeadlineKind",
+    "line": 16,
+    "annotation": "",
+    "value": "Literal['additive', 'ratio', 'funnel', 'retention']"
+   },
+   {
+    "kind": "constant",
+    "name": "HEADER_KEYS",
+    "line": 18,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('metric', 'headline', 'definition', 'current', 'base', 'basis', 'aggregation', 'as_of', 'data_through', 'time_zone', 'funnel_steps', 'retention.metric', 're..."
+   },
+   {
+    "kind": "class",
+    "name": "RetentionSpec",
+    "line": 44,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "metric: str",
+     "kind: str",
+     "return_event: str",
+     "anchor_event: str",
+     "denominator: Literal['all_installs', 'opened', 'first_event']",
+     "window_model: Literal['calendar', '24h']",
+     "lag_days: int",
+     "ages: tuple[int, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "PlayersSpec",
+    "line": 58,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "active: str",
+     "first_seen: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Header",
+    "line": 66,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "metric: str",
+     "headline: Literal['breakdown', 'retention']",
+     "definition: str",
+     "current: DateRange",
+     "base: DateRange",
+     "basis: Basis",
+     "aggregation: Aggregation | None",
+     "as_of: date",
+     "data_through: str | None",
+     "time_zone: str",
+     "funnel_steps: tuple[str, ...]",
+     "retention: RetentionSpec | None",
+     "players: PlayersSpec | None",
+     "source: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "HeaderRead",
+    "line": 86,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "header: Header | None",
+     "questions: tuple[Question, ...]",
+     "facts: tuple[Fact, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_header",
+    "line": 94,
+    "sig": "(text: str, *, source: str, flags: Mapping[str, str]) -> HeaderRead",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "leading_header",
+    "line": 99,
+    "sig": "(brief_text: str) -> tuple[str, str]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/hypotheses.py",
+  "lines": 239,
+  "doc1": "The cause table, the fits and the rivals. Reads the entries of the ledger built so far.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "HeadlineKind"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "EventKind"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "CauseKind",
+    "line": 18,
+    "annotation": "",
+    "value": "Literal['release_content', 'acquisition', 'campaign', 'holiday', 'instrumentation', 'other_external']"
+   },
+   {
+    "kind": "constant",
+    "name": "Predicts",
+    "line": 26,
+    "annotation": "",
+    "value": "Literal['segment_holds_movement', 'rate_moves_with_movement', 'new_players_move_with_movement', 'none']"
+   },
+   {
+    "kind": "constant",
+    "name": "FitState",
+    "line": 32,
+    "annotation": "",
+    "value": "Literal['fits', 'same sign, size not read', 'does_not_fit', 'cannot_say']"
+   },
+   {
+    "kind": "constant",
+    "name": "CAUSE_KINDS",
+    "line": 34,
+    "annotation": "Final[tuple[CauseKind, ...]]",
+    "value": "('release_content', 'acquisition', 'campaign', 'holiday', 'instrumentation', 'other_external')"
+   },
+   {
+    "kind": "constant",
+    "name": "PREDICTS",
+    "line": 42,
+    "annotation": "Final[tuple[Predicts, ...]]",
+    "value": "('segment_holds_movement', 'rate_moves_with_movement', 'new_players_move_with_movement', 'none')"
+   },
+   {
+    "kind": "constant",
+    "name": "FIT_STATES",
+    "line": 48,
+    "annotation": "Final[tuple[FitState, ...]]",
+    "value": "('fits', 'same sign, size not read', 'does_not_fit', 'cannot_say')"
+   },
+   {
+    "kind": "constant",
+    "name": "PRODUCT_CHECKS",
+    "line": 55,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('rollback', 'pause', 'holdout', 'ramp', 'experiment')"
+   },
+   {
+    "kind": "constant",
+    "name": "UNREAD_PHRASES",
+    "line": 57,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "(\"the scope's share was not read\", 'retention was not read', 'the retention contrast has too few comparable cohort days', 'the retention contrast does not ex..."
+   },
+   {
+    "kind": "constant",
+    "name": "PAUSE_WORDS",
+    "line": 67,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('pause', 'paused', 'stop', 'stopped', 'halt', 'halted', 'suspend', 'suspended')"
+   },
+   {
+    "kind": "constant",
+    "name": "INSTRUMENTATION_WORDS",
+    "line": 79,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('SDK', 'SDKs', 'tracking change', 'tracking changes', 'logging', 'bug', 'bugs', 'bot', 'bots', 'telemetry', 'definition change', 'definition changes')"
+   },
+   {
+    "kind": "class",
+    "name": "CauseRow",
+    "line": 96,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kind: CauseKind",
+     "event_kinds: tuple[EventKind, ...]",
+     "predicts: tuple[Predicts, ...]",
+     "split_by: bool",
+     "read_sources: tuple[str, ...]",
+     "audit_sources: tuple[str, ...]",
+     "break_location_by_age: bool",
+     "product_checks: Mapping[str, tuple[EventKind, ...]]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "CAUSE_TABLE",
+    "line": 112,
+    "annotation": "Final[Mapping[CauseKind, CauseRow]]",
+    "value": "{'release_content': CauseRow(kind='release_content', event_kinds=('release', 'experiment_ramp'), predicts=('segment_holds_movement', 'rate_moves_with_movemen..."
+   },
+   {
+    "kind": "class",
+    "name": "Fit",
+    "line": 183,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "predicts: Predicts",
+     "state: FitState",
+     "unread: str | None",
+     "reads: tuple[str, ...]",
+     "scope: str",
+     "detail: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Rival",
+    "line": 195,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "ev: str",
+     "cause_kind: CauseKind",
+     "predicts: Predicts",
+     "fit: Fit",
+     "sources: tuple[str, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "cause_kind_of",
+    "line": 205,
+    "sig": "(event: Event) -> CauseKind",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "admits_instrumentation",
+    "line": 210,
+    "sig": "(event: Event) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "fit",
+    "line": 215,
+    "sig": "(ledger: Ledger, predicts: Predicts, *, scope: str, event: str | None, headline_kind: HeadlineKind) -> Fit",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "fits_of_event",
+    "line": 227,
+    "sig": "(ledger: Ledger, event: Event, *, headline_kind: HeadlineKind) -> tuple[Fit, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "rivals",
+    "line": 232,
+    "sig": "(ledger: Ledger, event: Event, events: tuple[Event, ...]) -> tuple[Rival, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "distinguishing",
+    "line": 237,
+    "sig": "(kind: CauseKind) -> tuple[Predicts, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/inputs.py",
+  "lines": 51,
+  "doc1": "The door: every file is checked and read before any model call; all or nothing.",
+  "imports_own": {
+   "analyst_iv_diagnose.readers.table": [
+    "Table"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Fact",
+    "InputRecord",
+    "Ledger"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "pathlib",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Role",
+    "line": 17,
+    "annotation": "",
+    "value": "Literal['header', 'brief', 'breakdown', 'retention', 'changelog', 'players']"
+   },
+   {
+    "kind": "constant",
+    "name": "ROLES",
+    "line": 18,
+    "annotation": "Final[tuple[Role, ...]]",
+    "value": "('header', 'brief', 'breakdown', 'retention', 'changelog', 'players')"
+   },
+   {
+    "kind": "constant",
+    "name": "READER_OF",
+    "line": 27,
+    "annotation": "Final[Mapping[Role, str]]",
+    "value": "{'header': 'text', 'brief': 'text|docx', 'breakdown': 'csv', 'retention': 'csv', 'changelog': 'csv', 'players': 'csv'}"
+   },
+   {
+    "kind": "class",
+    "name": "Inputs",
+    "line": 38,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "records: tuple[InputRecord, ...]",
+     "facts: tuple[Fact, ...]",
+     "ledger: Ledger",
+     "tables: Mapping[Role, Table]",
+     "texts: Mapping[Role, str]",
+     "notes: tuple[str, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_inputs",
+    "line": 49,
+    "sig": "(paths: Mapping[Role, str | Path]) -> Inputs",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/lifecycle.py",
+  "lines": 43,
+  "doc1": "Lifecycle accounting of the players active in a window: flows of two transitions.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Aggregation",
+    "HeadlineKind"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Basis",
+    "Windows"
+   ],
+   "analyst_iv_diagnose.readers.players": [
+    "Players"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "METRIC",
+    "line": 14,
+    "annotation": "Final[str]",
+    "value": "'Active players in the window'"
+   },
+   {
+    "kind": "class",
+    "name": "Transition",
+    "line": 18,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "win: Literal['W1', 'W0']",
+     "active_before: int",
+     "active_after: int",
+     "new: int",
+     "retained: int",
+     "resurrected: int",
+     "churned: int",
+     "identities: bool",
+     "quick_ratio: Fraction | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "lifecycle_offered",
+    "line": 32,
+    "sig": "(basis: Basis, aggregation: Aggregation | None, headline: HeadlineKind) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "transitions",
+    "line": 39,
+    "sig": "(players: Players, first_seen: dict[str, date], windows: Windows) -> tuple[Transition, Transition]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/locations.py",
+  "lines": 329,
+  "doc1": "The location grammar and the 18 entry families as data.",
+  "imports_own": {
+   "analyst_iv_diagnose.parameters": [
+    "EntryClass"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "KEY_ORDER",
+    "line": 18,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('metric', 'win', 'dim', 'seg', 'ev', 'age', 'step', 'name', 'stat')"
+   },
+   {
+    "kind": "constant",
+    "name": "FAMILY_ORDER",
+    "line": 30,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('parameters', 'window', 'check', 'movement', 'split', 'funnel', 'range', 'looks', 'premise', 'event', 'relation', 'candidates', 'coverage', 'lifecycle', 're..."
+   },
+   {
+    "kind": "class",
+    "name": "LocationError",
+    "line": 52,
+    "bases": [
+     "ValueError"
+    ],
+    "decorators": [],
+    "fields": [],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Location",
+    "line": 57,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kind: str",
+     "keys: Mapping[str, str]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "FamilySpec",
+    "line": 65,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "required: tuple[str, ...]",
+     "optional: tuple[str, ...]",
+     "stats: Mapping[str, tuple[EntryClass, ...]]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "FAMILIES",
+    "line": 87,
+    "annotation": "Final[Mapping[str, FamilySpec]]",
+    "value": "{'parameters': FamilySpec(required=('name', 'stat'), optional=(), stats={'value': ('cnt', 'val', 'pct1'), 'list': _W}), 'window': FamilySpec(required=('win',..."
+   },
+   {
+    "kind": "function",
+    "name": "make",
+    "line": 312,
+    "sig": "(kind: str, **keys: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parse",
+    "line": 317,
+    "sig": "(text: str) -> Location",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "family_of",
+    "line": 322,
+    "sig": "(location: str) -> str | None",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "stat_class",
+    "line": 327,
+    "sig": "(kind: str, stat: str, *, rate: bool=False, whole: bool=True) -> EntryClass",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/parameters.py",
+  "lines": 294,
+  "doc1": "Parameters, registered lists and caps as data. A leaf: imports nothing of the package.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "EntryClass",
+    "line": 13,
+    "annotation": "",
+    "value": "Literal['cnt', 'val', 'pct2', 'pct1', 'pp', 'p4', 'ratio2', 'day', 'words']"
+   },
+   {
+    "kind": "constant",
+    "name": "Section",
+    "line": 14,
+    "annotation": "",
+    "value": "Literal['premise', 'what_moved', 'range', 'where', 'coincides', 'reasons', 'conclusions', 'recommendations']"
+   },
+   {
+    "kind": "constant",
+    "name": "EventKind",
+    "line": 24,
+    "annotation": "",
+    "value": "Literal['release', 'campaign', 'incident', 'holiday', 'experiment_ramp', 'definition_change', 'tracking_change']"
+   },
+   {
+    "kind": "class",
+    "name": "Parameter",
+    "line": 36,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "name: str",
+     "value: Fraction | int | str",
+     "klass: EntryClass",
+     "stat: Literal['value', 'list']",
+     "text: str",
+     "used_by: str",
+     "note: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "PARAMETERS",
+    "line": 59,
+    "annotation": "Final[tuple[Parameter, ...]]",
+    "value": "(Parameter(name='n_min', value=4, klass='cnt', stat='value', text='4', used_by='the usual range', note='the rank is refused below it'), Parameter(name='p_min..."
+   },
+   {
+    "kind": "constant",
+    "name": "N_MIN",
+    "line": 244,
+    "annotation": "Final[int]",
+    "value": "4"
+   },
+   {
+    "kind": "constant",
+    "name": "P_MIN_ACT",
+    "line": 245,
+    "annotation": "Final[Fraction]",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "P_REFERENCE",
+    "line": 246,
+    "annotation": "Final[Fraction]",
+    "value": "Fraction(5, 100)"
+   },
+   {
+    "kind": "constant",
+    "name": "K_WEEKS",
+    "line": 247,
+    "annotation": "Final[int]",
+    "value": "4"
+   },
+   {
+    "kind": "constant",
+    "name": "L_DAYS",
+    "line": 248,
+    "annotation": "Final[int]",
+    "value": "14"
+   },
+   {
+    "kind": "constant",
+    "name": "SHARE_FLOOR",
+    "line": 249,
+    "annotation": "Final[Fraction]",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "GROSS_FLOOR",
+    "line": 250,
+    "annotation": "Final[Fraction]",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "MOVE_FLOOR",
+    "line": 251,
+    "annotation": "Final[Fraction]",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "TOP_SEGMENTS",
+    "line": 252,
+    "annotation": "Final[int]",
+    "value": "10"
+   },
+   {
+    "kind": "constant",
+    "name": "CONTRAST_MIN_DAYS",
+    "line": 253,
+    "annotation": "Final[int]",
+    "value": "7"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_CITES",
+    "line": 254,
+    "annotation": "Final[int]",
+    "value": "16"
+   },
+   {
+    "kind": "constant",
+    "name": "FUNNEL_STEPS_MAX",
+    "line": 255,
+    "annotation": "Final[int]",
+    "value": "6"
+   },
+   {
+    "kind": "constant",
+    "name": "CHANGE_LOG_MAX",
+    "line": 256,
+    "annotation": "Final[int]",
+    "value": "30"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_SENTENCES",
+    "line": 257,
+    "annotation": "Final[dict[Section, int]]",
+    "value": "{'premise': 5, 'what_moved': 4, 'range': 4, 'where': 16, 'coincides': 6, 'reasons': 6, 'conclusions': 4, 'recommendations': 6}"
+   },
+   {
+    "kind": "constant",
+    "name": "TEXT_CHARS",
+    "line": 267,
+    "annotation": "Final[int]",
+    "value": "400"
+   },
+   {
+    "kind": "constant",
+    "name": "TEXT_CHARS_F4",
+    "line": 268,
+    "annotation": "Final[int]",
+    "value": "500"
+   },
+   {
+    "kind": "constant",
+    "name": "TEXT_CHARS_ACTION",
+    "line": 269,
+    "annotation": "Final[int]",
+    "value": "650"
+   },
+   {
+    "kind": "constant",
+    "name": "READ_SOURCES",
+    "line": 271,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('acquisition_calendar', 'marketing_calendar', 'holiday_calendar', 'release_notes', 'sdk_changelog', 'store_listing_history', 'incident_log', 'tracking_plan'..."
+   },
+   {
+    "kind": "constant",
+    "name": "AUDIT_SOURCES",
+    "line": 282,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('sdk_changelog', 'server_logs', 'tracking_plan')"
+   },
+   {
+    "kind": "constant",
+    "name": "SHARE_PERCENT",
+    "line": 283,
+    "annotation": "Final[tuple[int, ...]]",
+    "value": "(5, 10, 20)"
+   },
+   {
+    "kind": "constant",
+    "name": "DURATION_WEEKS",
+    "line": 284,
+    "annotation": "Final[tuple[int, ...]]",
+    "value": "(1, 2, 4)"
+   },
+   {
+    "kind": "constant",
+    "name": "WITHIN_DAYS",
+    "line": 285,
+    "annotation": "Final[tuple[int, ...]]",
+    "value": "(7, 14, 28)"
+   },
+   {
+    "kind": "constant",
+    "name": "EVENT_KINDS",
+    "line": 286,
+    "annotation": "Final[tuple[EventKind, ...]]",
+    "value": "('release', 'campaign', 'incident', 'holiday', 'experiment_ramp', 'definition_change', 'tracking_change')"
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/periods.py",
+  "lines": 82,
+  "doc1": "ISO date and week grammar, the windows of a run, weekday composition. A leaf below `header`.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Basis",
+    "line": 9,
+    "annotation": "",
+    "value": "Literal['week_over_week', 'day_vs_week_earlier']"
+   },
+   {
+    "kind": "class",
+    "name": "PeriodError",
+    "line": 12,
+    "bases": [
+     "ValueError"
+    ],
+    "decorators": [],
+    "fields": [],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "DateRange",
+    "line": 17,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "first: date",
+     "last: date"
+    ],
+    "methods": [
+     {
+      "name": "days",
+      "line": 24,
+      "sig": "(self) -> int",
+      "decorators": [
+       "property"
+      ]
+     },
+     {
+      "name": "shifted",
+      "line": 28,
+      "sig": "(self, days: int) -> DateRange",
+      "decorators": []
+     },
+     {
+      "name": "dates",
+      "line": 32,
+      "sig": "(self) -> tuple[date, ...]",
+      "decorators": []
+     },
+     {
+      "name": "iso",
+      "line": 36,
+      "sig": "(self) -> str",
+      "decorators": []
+     },
+     {
+      "name": "week_label",
+      "line": 40,
+      "sig": "(self) -> str | None",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Windows",
+    "line": 46,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "current: DateRange",
+     "base: DateRange",
+     "before: DateRange",
+     "basis: Basis"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "parse_period",
+    "line": 55,
+    "sig": "(text: str) -> DateRange",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parse_day",
+    "line": 60,
+    "sig": "(text: str) -> date",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parse_instant",
+    "line": 65,
+    "sig": "(text: str) -> tuple[date, int]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "build_windows",
+    "line": 70,
+    "sig": "(current: DateRange, base: DateRange, basis: Basis) -> Windows | None",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "weekday_counts",
+    "line": 75,
+    "sig": "(window: DateRange) -> tuple[int, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "earlier_windows",
+    "line": 80,
+    "sig": "(windows: Windows, n: int) -> tuple[DateRange, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/premise.py",
+  "lines": 95,
+  "doc1": "The premise task: request, schema, quote check, premise entries.",
+  "imports_own": {
+   "analyst_iv_diagnose.quotes": [
+    "TEXT_SCHEMA"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Entry",
+    "Ledger"
+   ],
+   "analyst_iv.proposers": [
+    "Proposer",
+    "Request"
+   ],
+   "analyst_iv.repair": [
+    "Attempt",
+    "AttemptLog"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "PREMISE_FIELDS",
+    "line": 19,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('size_quote', 'direction_quote', 'segment_quote', 'cause_quote', 'other_metric_quote')"
+   },
+   {
+    "kind": "constant",
+    "name": "PREMISE_SCHEMA",
+    "line": 27,
+    "annotation": "Final[dict[str, Any]]",
+    "value": "{'type': 'object', 'properties': dict.fromkeys(PREMISE_FIELDS, TEXT_SCHEMA), 'required': list(PREMISE_FIELDS), 'additionalProperties': False}"
+   },
+   {
+    "kind": "class",
+    "name": "PremiseQuotes",
+    "line": 36,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "size: str",
+     "direction: str",
+     "segment: str",
+     "cause: str",
+     "other_metric: str",
+     "paragraph_of: dict[str, int]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Premise",
+    "line": 48,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "size_brief: str",
+     "size_agrees: str",
+     "direction_agrees: str",
+     "cause_text: str",
+     "cause_event: str",
+     "other_metric_text: str",
+     "other_metric_agrees: str",
+     "segment: str | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "premise_request",
+    "line": 61,
+    "sig": "(brief: Ledger, *, metric: str) -> Request",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "accept_quotes",
+    "line": 66,
+    "sig": "(answer: str, brief: tuple[Entry, ...]) -> PremiseQuotes",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "read_premise",
+    "line": 71,
+    "sig": "(quotes: PremiseQuotes, *, metric: str, change_pct: str, change: str, segments: tuple[str, ...], events: tuple[tuple[str, str], ...], retention_metric: str | None, retention_change_pp: float | None) -> Premise",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "run_premise",
+    "line": 86,
+    "sig": "(brief: Ledger, proposer: Proposer, *, metric: str, max_repairs: int, on_attempt: Callable[[Attempt], None] | None=None) -> tuple[PremiseQuotes, AttemptLog]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/quality.py",
+  "lines": 114,
+  "doc1": "The seven data checks and their three states; all seven entries exist from the first run.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ],
+   "analyst_iv_diagnose.readers.breakdown": [
+    "Breakdown"
+   ],
+   "analyst_iv_diagnose.readers.changelog": [
+    "Event"
+   ],
+   "analyst_iv_diagnose.readers.players": [
+    "Players"
+   ],
+   "analyst_iv_diagnose.readers.retention": [
+    "RetentionTable"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.problems": [
+    "Question"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "CheckName",
+    "line": 18,
+    "annotation": "",
+    "value": "Literal['window_shape', 'partial_window', 'rows_complete', 'parts_sum_to_total', 'late_arriving_data', 'definition_or_tracking_change', 'players_tie_out']"
+   },
+   {
+    "kind": "constant",
+    "name": "CHECK_NAMES",
+    "line": 27,
+    "annotation": "Final[tuple[CheckName, ...]]",
+    "value": "('window_shape', 'partial_window', 'rows_complete', 'parts_sum_to_total', 'late_arriving_data', 'definition_or_tracking_change', 'players_tie_out')"
+   },
+   {
+    "kind": "constant",
+    "name": "SHORT_NAMES",
+    "line": 37,
+    "annotation": "Final[Mapping[CheckName, str]]",
+    "value": "{'window_shape': 'window shape', 'partial_window': 'partial window', 'rows_complete': 'missing or duplicate rows', 'parts_sum_to_total': 'parts sum to total'..."
+   },
+   {
+    "kind": "constant",
+    "name": "CheckState",
+    "line": 46,
+    "annotation": "",
+    "value": "Literal['passed', 'failed', 'not_checkable']"
+   },
+   {
+    "kind": "constant",
+    "name": "CheckAction",
+    "line": 47,
+    "annotation": "",
+    "value": "Literal['rerun_when_complete', 'fix_tracking', 'provide_data', 'investigate']"
+   },
+   {
+    "kind": "class",
+    "name": "Check",
+    "line": 51,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "name: CheckName",
+     "state: CheckState",
+     "reason: str",
+     "needs: str",
+     "withholds: tuple[str, ...]",
+     "action: CheckAction | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Withhold",
+    "line": 63,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "windows: Literal['none', 'W1', 'every']",
+     "families: tuple[str, ...]",
+     "action: CheckAction | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "WITHHOLDS",
+    "line": 84,
+    "annotation": "Final[Mapping[CheckName, Withhold]]",
+    "value": "{'window_shape': Withhold(windows='none', families=(), action=None), 'partial_window': Withhold(windows='W1', families=_ENTRY_FAMILIES, action='rerun_when_co..."
+   },
+   {
+    "kind": "function",
+    "name": "run_checks",
+    "line": 99,
+    "sig": "(header: Header, windows: Windows, breakdown: Breakdown | None, *, retention: RetentionTable | None=None, changelog: tuple[Event, ...] | None=None, players: Players | None=None) -> tuple[Check, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "window_shape_questions",
+    "line": 112,
+    "sig": "(header: Header) -> tuple[Question, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/quotes.py",
+  "lines": 32,
+  "doc1": "The quote helpers of slice 1's mapping module: a quotation is found verbatim or not at all.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "re",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "MIN_QUOTE_CHARS",
+    "line": 8,
+    "annotation": "Final[int]",
+    "value": "8"
+   },
+   {
+    "kind": "constant",
+    "name": "TEXT_SCHEMA",
+    "line": 9,
+    "annotation": "Final[dict[str, Any]]",
+    "value": "{'type': 'string'}"
+   },
+   {
+    "kind": "function",
+    "name": "object_schema",
+    "line": 20,
+    "sig": "(properties: dict[str, dict[str, Any]]) -> dict[str, Any]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "quote_in",
+    "line": 30,
+    "sig": "(haystack: str, quote: str) -> bool",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/rank.py",
+  "lines": 114,
+  "doc1": "The usual range: rank entry, onset over the pair of windows, base-window check, looks.",
+  "imports_own": {
+   "analyst_iv_diagnose.parameters": [
+    "K_WEEKS",
+    "N_MIN",
+    "P_REFERENCE"
+   ],
+   "analyst_iv_diagnose.periods": [
+    "Windows"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Position",
+    "line": 14,
+    "annotation": "",
+    "value": "Literal['beyond_all', 'within', 'edge', 'cannot_be_judged']"
+   },
+   {
+    "kind": "constant",
+    "name": "OnsetValue",
+    "line": 15,
+    "annotation": "",
+    "value": "date | Literal['none', 'not_located']"
+   },
+   {
+    "kind": "constant",
+    "name": "Direction",
+    "line": 16,
+    "annotation": "",
+    "value": "Literal['fall', 'rise']"
+   },
+   {
+    "kind": "constant",
+    "name": "Kind",
+    "line": 18,
+    "annotation": "",
+    "value": "Literal['additive', 'rate']"
+   },
+   {
+    "kind": "class",
+    "name": "Rank",
+    "line": 22,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "current: Fraction",
+     "n: int",
+     "p_min: Fraction",
+     "five_percent_n: int",
+     "median: Fraction",
+     "low: Fraction | None",
+     "high: Fraction | None",
+     "position: Position"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "OnsetResult",
+    "line": 36,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "onset: OnsetValue",
+     "onset_days: int | None",
+     "days_checked: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Looks",
+    "line": 45,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "m: int",
+     "k: int",
+     "m_series: int",
+     "m_intervals: int",
+     "m_contrasts: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "SeriesRange",
+    "line": 56,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "metric: str",
+     "win: Literal['W1', 'W0']",
+     "seg: str",
+     "age: int | None",
+     "rank: Rank",
+     "onset: OnsetResult | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "window_change",
+    "line": 67,
+    "sig": "(kind: Kind, newer: Fraction, older: Fraction) -> Fraction",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "rank_changes",
+    "line": 72,
+    "sig": "(current: Fraction, earlier: tuple[Fraction, ...], *, n_min: int=N_MIN) -> Rank",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "find_onset",
+    "line": 77,
+    "sig": "(daily: Mapping[date, Fraction], windows: Windows, *, direction: Direction, k_weeks: int=K_WEEKS) -> OnsetResult",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "count_looks",
+    "line": 88,
+    "sig": "(series_beyond_all: tuple[bool, ...], intervals_exclude_zero: tuple[bool, ...], contrasts_exclude_zero: tuple[bool, ...]) -> Looks",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "reachable_n",
+    "line": 97,
+    "sig": "(m: int, level: Fraction=P_REFERENCE) -> int",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "series_range",
+    "line": 102,
+    "sig": "(metric: str, win: Literal['W1', 'W0'], seg: str, kind: Kind, daily: Mapping[date, Fraction], windows: Windows, *, age: int | None=None, with_onset: bool=True) -> SeriesRange",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/__init__.py",
+  "lines": 1,
+  "doc1": "Readers of the strict input files: rows to typed tables.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [],
+  "all": null,
+  "public": []
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/breakdown.py",
+  "lines": 50,
+  "doc1": "Breakdown rows to a typed table. Gaps and duplicates are KEPT: `rows_complete` judges them.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.readers.table": [
+    "Table"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "fractions",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "RESERVED",
+    "line": 13,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('period', 'value', 'numerator', 'denominator', 'step')"
+   },
+   {
+    "kind": "constant",
+    "name": "TOTAL",
+    "line": 14,
+    "annotation": "Final[str]",
+    "value": "'(total)'"
+   },
+   {
+    "kind": "class",
+    "name": "Row",
+    "line": 18,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "period: date | str",
+     "dims: tuple[str, ...]",
+     "value: Fraction | None",
+     "numerator: Fraction | None",
+     "denominator: Fraction | None",
+     "step: str | None",
+     "line: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Breakdown",
+    "line": 31,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kind: Literal['additive', 'ratio', 'funnel']",
+     "grain: Literal['day', 'week']",
+     "dimensions: tuple[str, ...]",
+     "rows: tuple[Row, ...]"
+    ],
+    "methods": [
+     {
+      "name": "periods",
+      "line": 39,
+      "sig": "(self) -> tuple[date | str, ...]",
+      "decorators": []
+     },
+     {
+      "name": "has_total_row",
+      "line": 43,
+      "sig": "(self) -> bool",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_breakdown",
+    "line": 48,
+    "sig": "(table: Table, header: Header) -> Breakdown",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/changelog.py",
+  "lines": 44,
+  "doc1": "The change log: events enter only through this file, numbered ev1.. in file order.",
+  "imports_own": {
+   "analyst_iv_diagnose.parameters": [
+    "EventKind"
+   ],
+   "analyst_iv_diagnose.readers.table": [
+    "Table"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "Scope",
+    "line": 13,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "pairs: tuple[tuple[str, str], ...]"
+    ],
+    "methods": [
+     {
+      "name": "text",
+      "line": 18,
+      "sig": "(self) -> str",
+      "decorators": []
+     },
+     {
+      "name": "intersects",
+      "line": 22,
+      "sig": "(self, other: Scope) -> bool",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Event",
+    "line": 28,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "id: str",
+     "start: date",
+     "end: date",
+     "end_given: bool",
+     "kind: EventKind",
+     "scope: Scope",
+     "rollout_share: str | None",
+     "text: str",
+     "name: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_changelog",
+    "line": 42,
+    "sig": "(table: Table) -> tuple[Event, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/players.py",
+  "lines": 15,
+  "doc1": "The players file: `player_id,date,first_seen`, one row per player and active day.",
+  "imports_own": {
+   "analyst_iv_diagnose.readers.table": [
+    "Table"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "datetime"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Players",
+    "line": 10,
+    "annotation": "",
+    "value": "dict[date, frozenset[str]]"
+   },
+   {
+    "kind": "function",
+    "name": "read_players",
+    "line": 13,
+    "sig": "(table: Table) -> tuple[Players, dict[str, date]]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/retention.py",
+  "lines": 39,
+  "doc1": "The retention table: counts only; a blank `retained` is a missing cell, never zero.",
+  "imports_own": {
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.readers.table": [
+    "Table"
+   ]
+  },
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "Cell",
+    "line": 14,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "cohort_start: date",
+     "cohort_end: date",
+     "age: int",
+     "age_unit: Literal['day', 'week']",
+     "cohort_size: int",
+     "retained: int | None",
+     "dim: str | None",
+     "seg: str",
+     "line: int"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RetentionTable",
+    "line": 29,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "segment_columns: tuple[str, ...]",
+     "cells: tuple[Cell, ...]",
+     "cohort_grain: Literal['day', 'week']"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_retention",
+    "line": 37,
+    "sig": "(table: Table, header: Header) -> RetentionTable",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/readers/table.py",
+  "lines": 19,
+  "doc1": "Strict rows of a CSV: the typed table every CSV role arrives as.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "dataclasses"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "Table",
+    "line": 9,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "file: str",
+     "header: tuple[str, ...]",
+     "rows: tuple[tuple[str, ...], ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "read_table",
+    "line": 17,
+    "sig": "(name: str, data: bytes) -> Table",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/report.py",
+  "lines": 70,
+  "doc1": "The report: Markdown and JSON from one Diagnosis, with the final-text check and atomic writes.",
+  "imports_own": {
+   "analyst_iv_diagnose.computed_table": [
+    "Computed"
+   ],
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport",
+    "Dropped"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ],
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "Parameter"
+   ],
+   "analyst_iv_diagnose.tables": [
+    "escape_prose as escape_prose"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "InputRecord",
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Question"
+   ],
+   "analyst_iv.repair": [
+    "AttemptLog"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "pathlib",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Status",
+    "line": 24,
+    "annotation": "",
+    "value": "Literal['ok', 'trimmed', 'needs_answers']"
+   },
+   {
+    "kind": "constant",
+    "name": "REPORT_VERSION",
+    "line": 25,
+    "annotation": "Final[int]",
+    "value": "1"
+   },
+   {
+    "kind": "constant",
+    "name": "OUTPUT_NAMES",
+    "line": 26,
+    "annotation": "Final[tuple[str, str]]",
+    "value": "('diagnosis.md', 'diagnosis.json')"
+   },
+   {
+    "kind": "class",
+    "name": "Diagnosis",
+    "line": 30,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "header: Header | None",
+     "records: tuple[InputRecord, ...]",
+     "ledger: Ledger",
+     "computed: Computed | None",
+     "gates: Gates | None",
+     "closed: ClosedSets | None",
+     "kept: DraftReport | None",
+     "dropped: tuple[Dropped, ...]",
+     "questions: tuple[Question, ...]",
+     "logs: tuple[AttemptLog, ...]",
+     "parameters: tuple[Parameter, ...]",
+     "no_model: bool",
+     "replay_origin: str | None = None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "render_markdown",
+    "line": 48,
+    "sig": "(diagnosis: Diagnosis) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "render_json",
+    "line": 53,
+    "sig": "(diagnosis: Diagnosis) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "missing_blockers",
+    "line": 58,
+    "sig": "(text: str, must_hold: tuple[str, ...]) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "write_outputs",
+    "line": 63,
+    "sig": "(diagnosis: Diagnosis, out_dir: str | Path, *, force: bool=False) -> tuple[str, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/tables.py",
+  "lines": 141,
+  "doc1": "What code prints: the tables, lines and fixed texts of the report. Pure.",
+  "imports_own": {
+   "analyst_iv_diagnose.computed_table": [
+    "Computed"
+   ],
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "Dropped",
+    "Sentence"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Blocker",
+    "Gates"
+   ],
+   "analyst_iv_diagnose.header": [
+    "Header"
+   ],
+   "analyst_iv_diagnose.parameters": [
+    "K_WEEKS"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ]
+  },
+  "imports_other": [
+   "__future__"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "escape_prose",
+    "line": 19,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "code_span",
+    "line": 24,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "mapping_block",
+    "line": 29,
+    "sig": "(header: Header, closed: ClosedSets | None, *, header_source: str) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "checks_table",
+    "line": 34,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parameters_table",
+    "line": 39,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "movement_table",
+    "line": 44,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "range_table",
+    "line": 49,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "onset_lines",
+    "line": 54,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "split_tables",
+    "line": 59,
+    "sig": "(ledger: Ledger, computed: Computed | None) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "reversal_lines",
+    "line": 64,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "funnel_table",
+    "line": 69,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "retention_tables",
+    "line": 74,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "installs_table",
+    "line": 79,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "lifecycle_table",
+    "line": 84,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "events_table",
+    "line": 89,
+    "sig": "(ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "looks_line",
+    "line": 94,
+    "sig": "(ledger: Ledger) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "named_cause_row",
+    "line": 99,
+    "sig": "(ledger: Ledger, gates: Gates) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "gate_line",
+    "line": 104,
+    "sig": "(gates: Gates, ev: str, *, final: bool) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "fit_line",
+    "line": 109,
+    "sig": "(ledger: Ledger, gates: Gates, sentence: Sentence) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "support_line",
+    "line": 114,
+    "sig": "(sentence: Sentence, *, fall: bool) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "data_needs_line",
+    "line": 119,
+    "sig": "(check: str, k_weeks: int=K_WEEKS) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "free_text_notice",
+    "line": 124,
+    "sig": "() -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "blocker_line",
+    "line": 129,
+    "sig": "(blocker: Blocker) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "not_shown",
+    "line": 134,
+    "sig": "(gates: Gates) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "not_supported",
+    "line": 139,
+    "sig": "(dropped: tuple[Dropped, ...]) -> list[str]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify.py",
+  "lines": 50,
+  "doc1": "Compose the six checks in order, drop what stays wrong, and run the draft with repairs.",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport",
+    "Dropped"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.proposers": [
+    "Proposer"
+   ],
+   "analyst_iv.repair": [
+    "DEFAULT_MAX_REPAIRS",
+    "Attempt",
+    "AttemptLog"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "DraftOutcome",
+    "line": 18,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kept: DraftReport",
+     "dropped: tuple[Dropped, ...]",
+     "log: AttemptLog"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "verify",
+    "line": 26,
+    "sig": "(report: DraftReport, ledger: Ledger, gates: Gates, closed: ClosedSets) -> tuple[Problem, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "drop_failed",
+    "line": 33,
+    "sig": "(report: DraftReport, problems: tuple[Problem, ...]) -> tuple[DraftReport, tuple[Dropped, ...]]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "run_draft",
+    "line": 40,
+    "sig": "(ledger: Ledger, gates: Gates, closed: ClosedSets, proposer: Proposer, *, max_repairs: int=DEFAULT_MAX_REPAIRS, on_attempt: Callable[[Attempt], None] | None=None) -> DraftOutcome",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_binding.py",
+  "lines": 28,
+  "doc1": "Check 3: binding. The typed fields, the kinds and the cited locations agree with each other.",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport",
+    "Kind"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "KIND_RULES",
+    "line": 14,
+    "annotation": "Final[Mapping[Kind, tuple[str, ...]]]",
+    "value": "{'describes': ('check', 'action'), 'accounts': (), 'coincides': (), 'hypothesis': ('cause_kind', 'predicts', 'check', 'expect', 'action'), 'acts': ('cause_ki..."
+   },
+   {
+    "kind": "function",
+    "name": "check_binding",
+    "line": 26,
+    "sig": "(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_claims.py",
+  "lines": 59,
+  "doc1": "Check 4: the words of a sentence.",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "WordClass",
+    "line": 22,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "rules: tuple[str, ...]",
+     "forms: tuple[str, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "WORD_CLASSES",
+    "line": 34,
+    "annotation": "Final[Mapping[str, WordClass]]",
+    "value": "{'causal': _empty('D14'), 'confidence': _empty('D14'), 'quantifier': _empty('D6'), 'counterfactual': _empty('D6'), 'equivalence': _empty('D6'), 'noise': _emp..."
+   },
+   {
+    "kind": "function",
+    "name": "check_claims",
+    "line": 55,
+    "sig": "(report: DraftReport, ledger: Ledger, closed: ClosedSets, gates: Gates) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_evidence.py",
+  "lines": 13,
+  "doc1": "Check 1: every cite is a real entry and what a section may cite (rule D1).",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "DraftReport"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "check_evidence",
+    "line": 11,
+    "sig": "(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_figures.py",
+  "lines": 13,
+  "doc1": "Check 2: the figures and quotations of a sentence agree with the entries it cites.",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "check_figures",
+    "line": 11,
+    "sig": "(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_gates.py",
+  "lines": 18,
+  "doc1": "Check 5: the gates as the model must keep them: the actions it may name, the premise state.",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "DraftReport"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "check_gates",
+    "line": 16,
+    "sig": "(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv_diagnose/verify_reasons.py",
+  "lines": 60,
+  "doc1": "Check 6: typed hypotheses and the two forms of a product action; conditions 5 and 7 are read",
+  "imports_own": {
+   "analyst_iv_diagnose.draft": [
+    "ClosedSets",
+    "DraftReport"
+   ],
+   "analyst_iv_diagnose.gates": [
+    "Gates"
+   ]
+  },
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "ACT_MARKERS",
+    "line": 15,
+    "annotation": "Final[tuple[str, ...]]",
+    "value": "('that', 'which', 'whose', 'who', 'whom', 'so that', 'in order to', 'make', 'makes', 'made', 'making', 'the problem', 'the issue', 'the culprit', 'behind', '..."
+   },
+   {
+    "kind": "function",
+    "name": "check_reasons",
+    "line": 51,
+    "sig": "(report: DraftReport, ledger: Ledger, closed: ClosedSets, gates: Gates) -> tuple[Problem, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "conditions_on_kept_set",
+    "line": 58,
+    "sig": "(report: DraftReport, gates: Gates) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ }
+]

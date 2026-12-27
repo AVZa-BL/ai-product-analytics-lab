@@ -1,0 +1,766 @@
+[
+ {
+  "path": "tests/conftest.py",
+  "lines": 40,
+  "doc1": "Fixtures shared by the Analyst's IV test modules.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "os",
+   "pytest",
+   "socket"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "isolated_from_real_credentials",
+    "line": 12,
+    "sig": "(monkeypatch, tmp_path_factory)",
+    "decorators": [
+     "pytest.fixture(autouse=True)"
+    ]
+   }
+  ]
+ },
+ {
+  "path": "tests/blanks.py",
+  "lines": 31,
+  "doc1": "The characters that draw as nothing or as a blank, written by number so that no file holds one.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "RANGES",
+    "line": 11,
+    "annotation": "",
+    "value": "((173, 173), (847, 847), (1564, 1564), (4447, 4448), (6068, 6069), (6155, 6159), (8203, 8207), (8234, 8238), (8288, 8303), (12644, 12644), (65024, 65039), (6..."
+   },
+   {
+    "kind": "constant",
+    "name": "BRAILLE_BLANK",
+    "line": 30,
+    "annotation": "",
+    "value": "'⠀'"
+   },
+   {
+    "kind": "constant",
+    "name": "BLANK_CHARACTERS",
+    "line": 31,
+    "annotation": "",
+    "value": "(*(chr(low) for low, _ in RANGES), BRAILLE_BLANK)"
+   }
+  ]
+ },
+ {
+  "path": "tests/schemas.py",
+  "lines": 51,
+  "doc1": "The subset of JSON Schema the API accepts for a structured answer, as one checker.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "KEYWORDS",
+    "line": 14,
+    "annotation": "",
+    "value": "('type', 'properties', 'required', 'items', 'enum', 'additionalProperties')"
+   },
+   {
+    "kind": "constant",
+    "name": "TYPES",
+    "line": 15,
+    "annotation": "",
+    "value": "('object', 'array', 'string', 'integer', 'number', 'boolean')"
+   },
+   {
+    "kind": "constant",
+    "name": "FORBIDDEN_NAMES",
+    "line": 17,
+    "annotation": "",
+    "value": "('reasoning', 'thinking', 'trace')"
+   },
+   {
+    "kind": "function",
+    "name": "api_schema_problems",
+    "line": 20,
+    "sig": "(schema: Any, where: str='schema') -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "assert_api_schema",
+    "line": 48,
+    "sig": "(schema: Any) -> None",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/word.py",
+  "lines": 21,
+  "doc1": "A Word file built by hand, so that no Word library is needed to test the reader.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "io",
+   "zipfile"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "word",
+    "line": 7,
+    "sig": "(*paragraphs: str, cells: tuple[str, ...]=(), pictures: int=0) -> bytes",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/case_data.py",
+  "lines": 94,
+  "doc1": "The files of the Tiny Kingdoms case, written once per test process into a temporary folder.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "atexit",
+   "collections",
+   "functools",
+   "importlib",
+   "pathlib",
+   "shutil",
+   "subprocess",
+   "sys",
+   "tempfile",
+   "unittest"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "SCRIPTS",
+    "line": 25,
+    "annotation": "",
+    "value": "Path(__file__).parent / 'case'"
+   },
+   {
+    "kind": "constant",
+    "name": "CASE_SEED",
+    "line": 26,
+    "annotation": "",
+    "value": "44"
+   },
+   {
+    "kind": "constant",
+    "name": "FILE_SETS",
+    "line": 34,
+    "annotation": "",
+    "value": "{'A': _CORE, 'B': _CORE | {'retention': 'retention.csv', 'players': 'players.csv'}, 'C': _CORE | {'retention': 'retention6w.csv'}, 'day_pair': _CORE | {'play..."
+   },
+   {
+    "kind": "constant",
+    "name": "DAY_PAIR_FLAGS",
+    "line": 41,
+    "annotation": "",
+    "value": "{'current': '2026-11-29', 'base': '2026-11-22'}"
+   },
+   {
+    "kind": "function",
+    "name": "case_files",
+    "line": 44,
+    "sig": "(seed: int=CASE_SEED) -> Path",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "file_set",
+    "line": 49,
+    "sig": "(name: str, seed: int=CASE_SEED) -> dict[str, Path]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "edited",
+    "line": 58,
+    "sig": "(files: dict[str, Path], role: str, edit: Callable[[str], str], folder: Path) -> dict[str, Path]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/case/case_numbers.py",
+  "lines": 375,
+  "doc1": "The computed families of the Tiny Kingdoms case from the generator's files.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "csv",
+   "datetime",
+   "fractions",
+   "math",
+   "os",
+   "pathlib",
+   "statistics"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "HERE",
+    "line": 21,
+    "annotation": "",
+    "value": "pathlib.Path(__file__).parent"
+   },
+   {
+    "kind": "constant",
+    "name": "DATA",
+    "line": 22,
+    "annotation": "",
+    "value": "pathlib.Path(os.environ.get('CASE_DATA', HERE / 'data'))"
+   },
+   {
+    "kind": "constant",
+    "name": "iso",
+    "line": 23,
+    "annotation": "",
+    "value": "dt.date.fromisoformat"
+   },
+   {
+    "kind": "constant",
+    "name": "L",
+    "line": 24,
+    "annotation": "",
+    "value": "14"
+   },
+   {
+    "kind": "constant",
+    "name": "K_WEEKS",
+    "line": 25,
+    "annotation": "",
+    "value": "4"
+   },
+   {
+    "kind": "constant",
+    "name": "N_MIN",
+    "line": 26,
+    "annotation": "",
+    "value": "4"
+   },
+   {
+    "kind": "constant",
+    "name": "FLOOR",
+    "line": 27,
+    "annotation": "",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "MOVE_FLOOR",
+    "line": 28,
+    "annotation": "",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "P_MIN_ACT",
+    "line": 29,
+    "annotation": "",
+    "value": "Fraction(1, 10)"
+   },
+   {
+    "kind": "constant",
+    "name": "CONTRAST_MIN_DAYS",
+    "line": 30,
+    "annotation": "",
+    "value": "7"
+   },
+   {
+    "kind": "constant",
+    "name": "Z95",
+    "line": 31,
+    "annotation": "",
+    "value": "NormalDist().inv_cdf(0.975)"
+   },
+   {
+    "kind": "constant",
+    "name": "bd",
+    "line": 34,
+    "annotation": "",
+    "value": "list(csv.DictReader(open(DATA / 'breakdown.csv', newline='')))"
+   },
+   {
+    "kind": "constant",
+    "name": "DAYS",
+    "line": 35,
+    "annotation": "",
+    "value": "sorted({r['period'] for r in bd})"
+   },
+   {
+    "kind": "constant",
+    "name": "D0",
+    "line": 36,
+    "annotation": "",
+    "value": "iso(DAYS[0])"
+   },
+   {
+    "kind": "constant",
+    "name": "cells",
+    "line": 37,
+    "annotation": "",
+    "value": "{}"
+   },
+   {
+    "kind": "function",
+    "name": "series",
+    "line": 43,
+    "sig": "(filt)",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "S",
+    "line": 47,
+    "annotation": "",
+    "value": "{'all': series(lambda p, c: True), 'platform=iOS': series(lambda p, c: p == 'iOS'), 'platform=Android': series(lambda p, c: p == 'Android'), 'country=US': se..."
+   },
+   {
+    "kind": "function",
+    "name": "wk",
+    "line": 59,
+    "sig": "(x)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "rank",
+    "line": 65,
+    "sig": "(x, back=0)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "onset",
+    "line": 88,
+    "sig": "(x, direction=-1, k=K_WEEKS, d0=D0)",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "EV",
+    "line": 112,
+    "annotation": "",
+    "value": "list(csv.DictReader(open(DATA / 'changelog.csv', newline='')))"
+   },
+   {
+    "kind": "function",
+    "name": "scope_dims",
+    "line": 120,
+    "sig": "(sc)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "intersects",
+    "line": 124,
+    "sig": "(a, b)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "meets",
+    "line": 129,
+    "sig": "(e, lo, hi)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "series_of",
+    "line": 133,
+    "sig": "(scope)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "in_L",
+    "line": 137,
+    "sig": "(onset_date)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "chance",
+    "line": 143,
+    "sig": "(n_in_L_value)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "load_ret",
+    "line": 156,
+    "sig": "(path)",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "RET2",
+    "line": 164,
+    "annotation": "",
+    "value": "load_ret(DATA / 'retention.csv')"
+   },
+   {
+    "kind": "constant",
+    "name": "RET6",
+    "line": 165,
+    "annotation": "",
+    "value": "load_ret(DATA / 'retention6w.csv') if (DATA / 'retention6w.csv').exists() else None"
+   },
+   {
+    "kind": "function",
+    "name": "agg",
+    "line": 168,
+    "sig": "(R, seg, lo, hi)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "wilson",
+    "line": 179,
+    "sig": "(x, n, z)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "newcombe",
+    "line": 187,
+    "sig": "(x1, n1, x0, n0, z)",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "BW",
+    "line": 197,
+    "annotation": "",
+    "value": "(iso('2026-11-16'), iso('2026-11-22'))"
+   },
+   {
+    "kind": "constant",
+    "name": "CW",
+    "line": 198,
+    "annotation": "",
+    "value": "(iso('2026-11-23'), iso('2026-11-29'))"
+   },
+   {
+    "kind": "function",
+    "name": "contrast",
+    "line": 201,
+    "sig": "(R, seg, start, rng)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "installs_timing",
+    "line": 228,
+    "sig": "(R, seg, direction=-1)",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/case/gen_retention.py",
+  "lines": 76,
+  "doc1": "Write the six-week retention table of the Tiny Kingdoms case (seed 44, UA pause 0.50).",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "collections",
+   "csv",
+   "datetime",
+   "pathlib",
+   "sim",
+   "sys"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "HERE",
+    "line": 20,
+    "annotation": "",
+    "value": "pathlib.Path(__file__).parent"
+   },
+   {
+    "kind": "constant",
+    "name": "WS",
+    "line": 21,
+    "annotation": "",
+    "value": "sim.WARM_START"
+   },
+   {
+    "kind": "constant",
+    "name": "COLUMNS",
+    "line": 22,
+    "annotation": "",
+    "value": "('cohort_start', 'cohort_end', 'age', 'age_unit', 'cohort_size', 'retained', 'platform')"
+   },
+   {
+    "kind": "function",
+    "name": "day",
+    "line": 25,
+    "sig": "(d)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "build",
+    "line": 29,
+    "sig": "(seed=44, pause=0.5, first='2026-10-19', last='2026-11-29', tutorial=None)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "write",
+    "line": 57,
+    "sig": "(out, rows)",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/case/make_files.py",
+  "lines": 177,
+  "doc1": "Write the input files of the Tiny Kingdoms case from the generator (seed 44, UA pause 0.50).",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "collections",
+   "csv",
+   "datetime",
+   "pathlib",
+   "sim",
+   "sys"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "HERE",
+    "line": 22,
+    "annotation": "",
+    "value": "pathlib.Path(__file__).parent"
+   },
+   {
+    "kind": "constant",
+    "name": "WS",
+    "line": 24,
+    "annotation": "",
+    "value": "sim.WARM_START"
+   },
+   {
+    "kind": "function",
+    "name": "day",
+    "line": 27,
+    "sig": "(d)",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "BRIEF",
+    "line": 31,
+    "annotation": "",
+    "value": "'# DAU drop in week 48\\n\\nDaily active players (DAU) fell 8% week over week: the dashboard shows the week of 2026-11-23 to 2026-11-29 against the week of 202..."
+   },
+   {
+    "kind": "constant",
+    "name": "HEADER",
+    "line": 39,
+    "annotation": "",
+    "value": "'metric: Daily active players\\ndefinition: distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean of the seven ..."
+   },
+   {
+    "kind": "constant",
+    "name": "CHANGELOG",
+    "line": 60,
+    "annotation": "",
+    "value": "[('2026-09-17', '', 'release', 'platform=Android', '', 'Android 3.1: new character skins'), ('2026-10-08', '', 'release', 'platform=iOS', '', 'iOS 3.2: perfo..."
+   },
+   {
+    "kind": "function",
+    "name": "write_csv",
+    "line": 77,
+    "sig": "(path, header, rows)",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "main",
+    "line": 84,
+    "sig": "(out)",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "tests/case/sim.py",
+  "lines": 153,
+  "doc1": "Agent-based generator for the worked example (synthetic mobile game \"Tiny Kingdoms\").",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "datetime",
+   "math",
+   "random"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "WARM_START",
+    "line": 22,
+    "annotation": "",
+    "value": "dt.date(2026, 4, 26)"
+   },
+   {
+    "kind": "constant",
+    "name": "H0",
+    "line": 23,
+    "annotation": "",
+    "value": "dt.date(2026, 8, 24)"
+   },
+   {
+    "kind": "constant",
+    "name": "H1",
+    "line": 24,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 29)"
+   },
+   {
+    "kind": "constant",
+    "name": "LAST",
+    "line": 25,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 30)"
+   },
+   {
+    "kind": "constant",
+    "name": "UA_PAUSE",
+    "line": 27,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 23)"
+   },
+   {
+    "kind": "constant",
+    "name": "TUTORIAL",
+    "line": 28,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 19)"
+   },
+   {
+    "kind": "constant",
+    "name": "ANDROID_REL",
+    "line": 29,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 17)"
+   },
+   {
+    "kind": "constant",
+    "name": "TUTORIAL_D1",
+    "line": 31,
+    "annotation": "",
+    "value": "1.05"
+   },
+   {
+    "kind": "constant",
+    "name": "ANDROID_D1",
+    "line": 33,
+    "annotation": "",
+    "value": "1.03"
+   },
+   {
+    "kind": "constant",
+    "name": "BUG_FACTOR",
+    "line": 36,
+    "annotation": "",
+    "value": "1.0"
+   },
+   {
+    "kind": "constant",
+    "name": "BUG_DATE",
+    "line": 37,
+    "annotation": "",
+    "value": "dt.date(2026, 11, 19)"
+   },
+   {
+    "kind": "constant",
+    "name": "PLATFORMS",
+    "line": 39,
+    "annotation": "",
+    "value": "('iOS', 'Android')"
+   },
+   {
+    "kind": "constant",
+    "name": "CLASSES",
+    "line": 40,
+    "annotation": "",
+    "value": "(('casual', 0.6, 0.3), ('regular', 0.3, 0.6), ('core', 0.1, 0.95))"
+   },
+   {
+    "kind": "constant",
+    "name": "G",
+    "line": 41,
+    "annotation": "",
+    "value": "{'iOS': 0.94, 'Android': 0.58}"
+   },
+   {
+    "kind": "constant",
+    "name": "INSTALLS",
+    "line": 42,
+    "annotation": "",
+    "value": "{'iOS': 520.0, 'Android': 320.0}"
+   },
+   {
+    "kind": "constant",
+    "name": "US_SHARE",
+    "line": 43,
+    "annotation": "",
+    "value": "{'iOS': 0.62, 'Android': 0.24}"
+   },
+   {
+    "kind": "constant",
+    "name": "DOW",
+    "line": 44,
+    "annotation": "",
+    "value": "(0.975, 0.97, 0.975, 0.98, 1.02, 1.04, 1.04)"
+   },
+   {
+    "kind": "constant",
+    "name": "INSTALL_DOW",
+    "line": 45,
+    "annotation": "",
+    "value": "(0.97, 0.97, 0.98, 0.99, 1.02, 1.04, 1.03)"
+   },
+   {
+    "kind": "constant",
+    "name": "WEEKLY_TREND",
+    "line": 46,
+    "annotation": "",
+    "value": "0.0025"
+   },
+   {
+    "kind": "function",
+    "name": "simulate",
+    "line": 53,
+    "sig": "(seed: int, pause: float=0.5)",
+    "decorators": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+DIFFERS  sections/T00.md: patch .github/workflows/ci.yml
+DIFFERS  sections/T00.md: copy analyst-iv-diagnose/tests/conftest.py from analyst-iv/tests/conftest.py
+MISSING  sections/T02.md: analyst-iv-diagnose/tests/test_copy_drift.py
+MISSING  sections/T09.md: copy analyst-iv-diagnose/tests/blanks.py from analyst-iv/tests/blanks.py (source False, destination True)
+64 file blocks checked, 18 superseded by a later quote, 4 problem(s)

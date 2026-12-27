@@ -1139,3 +1139,44 @@ The generator that wrote this file compared each spliced block with its source b
 - **The typed pipeline sketch** (`flow_check.py`) passes placeholder arguments where a real value needs a run: mypy proves that the output of each stage is what the next one takes, not what the values are.
 - **Slice 1.** Only the nine modules named in section 0.2 are imported, and they load with `referee`, `numpy`, `scipy`, `yaml` and `anthropic` set to `None`. Referee is absent from the check environment, so a slice 1 module that needs it cannot be imported there; none of the nine does.
 - **The model.** No call, no key and no network were used. The live path is exercised by no check.
+
+## 14. Amendments of the re-base onto main's slice 1 (they win over everything above)
+
+This file and the stubs were written against a heavy slice 1 that is not on main. Main's slice 1 is
+the light one (12 modules). The re-base (`rebase/RULES.md`, `rebase/REV8.md`) changed what slice 2
+imports and owns. Where a line above says otherwise, this section wins. T00 to T17 are built: where
+a stub of one of their modules differs from the built file, the built file wins (read it, never the stub).
+
+1. **Imports from `analyst_iv` (section 0.2, rule 1; section 13.2).** Slice 2 imports nine names and no
+   others: `analyst_iv.__version__`, and from `analyst_iv.proposers`: `AnthropicProposer`,
+   `DEFAULT_MODEL`, `Proposer`, `ProposerError`, `ReplayProposer`, `Request`, `Response`, `text_block`.
+   The tool `check_imports.py` refuses any other.
+2. **Eight modules are slice 2's own** (derived from slice 1's plan tree, quoted whole with an origin
+   header): `analyst_iv_diagnose.errors`, `vocab`, `ledger`, `fence`, `problems`, `repair`,
+   `readers.text`, `readers.docx`. Every `analyst_iv.<one of these>` above reads
+   `analyst_iv_diagnose.<same>`: `repair.DEFAULT_MAX_REPAIRS` (sections 1.2, 5.3), `repair` and
+   `repair.run_with_repairs` (1.6, 5.2), `readers.text` and `readers.text.clean_text` (2.1, 2.3),
+   `ledger.build_ledger` (2.1), `errors.InputError` (2.2), `fence.DATA_HANDLING` (5.2), `problems.Problem` (6.3).
+3. **The model layer is main's `Proposer` with slice 2's own repair loop.** The two model calls are the
+   stages `"mapping"` (the premise; section 5.1 and the task name `map` above read `mapping`) and
+   `"draft"`. `Request` is a frozen keyword-only dataclass: `Request(stage="draft", system=..., content=..., schema=...)`
+   (not `task=`). `Response(text=..., model=...)` has no usage and no token count. A repair round is the
+   same request with one more content block (`text_block(feedback_block(previous_text, lines))`),
+   not a `feedback` argument. `run_with_repairs(request, proposer, *, parse, check, max_repairs, on_attempt)`
+   is slice 2's own function (`repair.py`); it returns `RepairResult(parsed, problems, log)`: the parsed answer, the problems left after the last attempt, and the `AttemptLog`.
+4. **The replay file (section 5.5) is main's format**: a JSON object of lists per stage,
+   `{"mapping": [answer, ...], "draft": [answer, ...]}`, read by `ReplayProposer.from_file`. There is no
+   `format`, no `origin`, no `calls`; the keys of a replay file are a subset of `{"mapping", "draft"}`.
+   `replay_origin` is the string `hand-written`, set by the command when `--replay` is given: an assertion
+   of the command, not a fact the file carries. `--replay` is given once (main's reader takes one file).
+5. **`--model` defaults to `analyst_iv.proposers.DEFAULT_MODEL`; the live proposer is
+   `AnthropicProposer(model=args.model)`**, built only when no `--replay` is given and never in a test.
+   `ProposerError` is exit 4 in slice 2's exit table.
+6. **No usage, no token count, no call count of the SDK** anywhere (design: at most 6 calls of `propose()`
+   per run; that bounds calls, not HTTP requests).
+7. **No copy marker, no hash.** A file derived from slice 1's plan tree starts with the `# Origin:` header
+   of `rebase/RULES.md` (c) and is quoted whole by a file block; `copies` is empty for every task.
+   Derived files that remain to be written (T18 to T38) are produced from the heavy tree
+   `base/analyst-iv/src/analyst_iv/<file>` by `tools/repoint.py --siblings`, then the header, then `check_headers.py`.
+8. **The Word reader is light** (zipfile and defusedxml; no python-docx, no lxml): it refuses tracked
+   changes and hidden text; text boxes, headers, footers, comments, equations and pictures are not read.

@@ -19,7 +19,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo=/home/user/ai-product-analytics-lab
-out="$repo/analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-plan.md"
+out="$repo/analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-replayable-plan.md"
 build="$here/assembly/plan.build.md"
 export PLAN_PROJECT=analyst-iv-diagnose
 

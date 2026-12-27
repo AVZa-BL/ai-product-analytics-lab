@@ -1,0 +1,863 @@
+[
+ {
+  "section": "8.1",
+  "header": [
+   "Id",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 372,
+    "cells": [
+     "D1",
+     "Every sentence cites at least one entry, each id once, at most `max_cites`, and writes at most the characters 7.1 allows; every cited id exists and is not withheld; every id written in the text or in a quotation is in `cites`.",
+     "“Daily active players changed by -7.99% week over week.” (what_moved; cites `movement.change_pct`)",
+     "the Pass but cites nothing — D1 cites nothing<br>the Pass written eight times in a row (439 characters) — D1 text over the cap"
+    ]
+   },
+   {
+    "line": 373,
+    "cells": [
+     "D1 (conclusions)",
+     "A Conclusions sentence cites only ids that a sentence of sections 2 to 5 of the same draft cites.",
+     "“Daily active players changed by -7.99% week over week.” (conclusions; cites `movement.change_pct`)",
+     "“The change log lists 6 events.” (as in the Pass but cites without movement.change_pct and with coverage.events_listed added) — D1 conclusions cite"
+    ]
+   }
+  ],
+  "line": 370
+ },
+ {
+  "section": "8.2",
+  "header": [
+   "Id",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 379,
+    "cells": [
+     "D2",
+     "Every figure equals a figure of a cited entry at the stated rounding and unit (`figures.agrees`); every date, time and period token is held by a cited entry (a sentence that names a window cites the `window` entry). The conventions below apply before and during the scan.",
+     "see the rows",
+     "see the rows"
+    ]
+   },
+   {
+    "line": 380,
+    "cells": [
+     "D2, direction word",
+     "An unsigned figure directly after a direction word (fell, dropped, lost, rose, gained, up, down, below, above; also after `by` and a hedge) is compared by magnitude when the word's direction agrees with the sign of the entry that holds the figure, otherwise refused; `below` and `above` also read the figure before them. A signed figure is compared as written.",
+     "“Daily active players fell 7.99% from 5,688.7 to 5,234.4.” (what_moved; cites `movement.change_pct, movement.base, movement.current`)",
+     "“Daily active players rose 7.99% from 5,688.7 to 5,234.4.” (as in the Pass) — D2 direction"
+    ]
+   },
+   {
+    "line": 381,
+    "cells": [
+     "D2, period tokens",
+     "ISO dates, ranges and ISO weeks are taken out before the scan and must appear in the text of a cited entry.",
+     "“In 2026-W48 mean daily active players were 5,234.4.” (what_moved; cites `movement.current, window.dates`)",
+     "the Pass but cites without window.dates — D2 period token"
+    ]
+   },
+   {
+    "line": 382,
+    "cells": [
+     "D2, names",
+     "Segment values, event names and metric names that a cited entry holds are taken out of the sentence before the scan (ignoring case), and an event's name and id are taken out of its description before the entry's figures are read, so the 3 of `iOS 3.4` holds no figure `3`.",
+     "“Android 3.5 is dated 2026-11-17.” (coincides, Android, ev4; cites EVC)",
+     "the Pass but cites without event.ev4 — D2 figure"
+    ]
+   },
+   {
+    "line": 383,
+    "cells": [
+     "D2, digit-only names",
+     "A name of digits only (`2`, `18-24`) is taken out only inside backticks and only when a cited entry holds it, so a bare `7%` stays a figure.",
+     "“Tier `2` fell 3.10%.” (where, tier=2, tier; cites `split.own_change_pct`)",
+     "“Tier 2 fell 3.10%.” (as in the Pass) — D2 figure (a bare 2 is a figure no entry holds)"
+    ]
+   },
+   {
+    "line": 384,
+    "cells": [
+     "D2, interval",
+     "`A to B pp`: the unit written once after the second figure applies to both; a different unit on the two ends is refused. The level (`95%`) is a figure and is held by `interval_level`.",
+     "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level.” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1]`)",
+     "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24% at the 95% level.” (as in the Pass) — D2 figure (one end carries another unit)"
+    ]
+   },
+   {
+    "line": 385,
+    "cells": [
+     "D2, age",
+     "A retention age is written `D<n>` (day) or `Wk<n>` (week); the scan does not read that as a figure, and the number must be a declared `age` of a cited entry (D5). `Day-1` and `day 1` are the figure 1. The `N-day` forms (`1-day`, `7-day`) are exempt from the figure scan, as in the figure scanner of slice 1's plan tree, and refused by D19 (the age is written `D<n>`).",
+     "“D1 retention of installs fell 2.08 pp between the two windows.” (what_moved; cites `movement.change_pp[D1], retention.definition[D1]`)",
+     "“Day-1 retention of installs fell 2.08 pp between the two windows.” (as in the Pass) — D2 figure (Day-1 is the figure 1; write D1)"
+    ]
+   },
+   {
+    "line": 386,
+    "cells": [
+     "D2, counts",
+     "A count before `arms`, `variants`, `groups`, `reviews`, `checks`, `rules`, `comparisons` or `sided` is a figure. A count in words from three up is a quantity in words and is refused; **so are `one` and `two` within two words before a counted noun of the ledger** (check, event, segment, cohort, day, week, install, player, platform, source, change, look, dimension, metric, country, cell, age, step, cut, blocker, sentence; not `window`: a comparison has two by construction). `is one hypothesis for` and `is one of <N> listed events` hold none.",
+     "“3 checks could not be run: partial window, late-arriving data and definition or tracking change.” (what_moved; cites `check.(all), check.partial_window, check.late_arriving_data, check.definition_or_tracking_change`)",
+     "“Two metrics moved: daily active players fell 7.99% and D1 retention of installs fell 2.08 pp.” (as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`) — D2 spelled quantity"
+    ]
+   },
+   {
+    "line": 387,
+    "cells": [
+     "D2, lists",
+     "A figure of a registered list is held when the entry's text writes it with its unit (3.2): `5%` is held by `5%, 10%, 20%`, a bare `5` is not.",
+     "“The registered shares to hold out are 5%, 10% and 20%.” (recommendations, provide_data; cites `parameters.share_percent`)",
+     "“The registered shares to hold out are 5, 10 and 20.” (as in the Pass) — D2 figure"
+    ]
+   },
+   {
+    "line": 388,
+    "cells": [
+     "D2, a figure",
+     "A `describes` or `accounts` sentence in `what_moved`, `range` and `where` writes at least one figure or date that a cited entry holds. Exempt: the enumeration of D5 and the registered phrase `cannot be judged: history too short`.",
+     "“iOS fell 12.07%.” (where, iOS; cites `split.own_change_pct`)",
+     "“Android stays about where it was.” (as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added) — D2 no figure"
+    ]
+   },
+   {
+    "line": 389,
+    "cells": [
+     "D3",
+     "**Reported figures.** Parsed entries (brief paragraphs, header lines) may be cited only by `premise` sentences, and a figure that only they hold stands only there and says it is the brief's. Text inside quotation marks that is a verbatim quotation of a cited brief paragraph (`quote_in`) is exempt from every word class and from D2 and D5 (names) in `premise` sentences; the rest of the sentence is scanned (D18); elsewhere a quotation is checked like any text.",
+     "“The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding.” (premise; cites `brief paragraph 2, premise.size_agrees, movement.change_pct`)<br>“The brief asks \"is it real\"; the later sections compare the change with the earlier changes.” (premise; cites `brief paragraph 2`)",
+     "Pass 2 without the quotation marks around “is it real” — D8 noise word<br>“Daily active players fell 8% week over week.” (what_moved; cites `brief paragraph 2`) — D3 parsed entry outside the premise"
+    ]
+   },
+   {
+    "line": 390,
+    "cells": [
+     "D4",
+     "A figure carries the hedge of the figure it quotes, no more and no less (slice 1's V6).",
+     "“Daily active players fell 7.99%.” (what_moved; cites `movement.change_pct`)",
+     "“Daily active players fell about 8%.” (as in the Pass) — D4 hedge"
+    ]
+   }
+  ],
+  "line": 377
+ },
+ {
+  "section": "8.3",
+  "header": [
+   "Kind",
+   "Sections",
+   "Must cite",
+   "Fields that must agree",
+   "Also required"
+  ],
+  "rows": [
+   {
+    "line": 398,
+    "cells": [
+     "`describes`",
+     "every section but `reasons`",
+     "at least one entry of a family its section may cite (7.2)",
+     "`metric`, `win`, `ev`, `age` equal to the declared when the entry has the key; `seg` equal or `all`; the declared segment and event are carried by a cited entry",
+     "the words of 8.4; **an event sentence follows D13**"
+    ]
+   },
+   {
+    "line": 399,
+    "cells": [
+     "`accounts`",
+     "`where`, `conclusions`",
+     "the segment's `share_of_change` (not withheld), of one dimension",
+     "`seg` = the declared segment",
+     "no event declared or named, no cause word (D9)"
+    ]
+   },
+   {
+    "line": 400,
+    "cells": [
+     "`coincides`",
+     "`coincides`, `conclusions`",
+     "the declared event's `event` description, its `relation` (when computed) and `coverage`; for the frame F4, `coverage.events_listed`, `parameters.L`, the series' `candidates` and the `installs` entries its clause needs",
+     "`ev` = the declared event; `seg` = the relation's",
+     "the frames of D13"
+    ]
+   },
+   {
+    "line": 401,
+    "cells": [
+     "`hypothesis`",
+     "`reasons`, `recommendations`",
+     "the entries its `predicts` reads (9.2); the event's description, `relation` (when computed) and `coverage` when an event is declared; for a ratio, funnel or retention headline, or a day pair, the event and `coverage` only, and every fit is `cannot_say` (4.9, 9.2)",
+     "`metric` = the declared or the metric its `predicts` reads (9.2); `seg`, `ev`, `age` as above",
+     "the typed fields and shapes (D15, D16)"
+    ]
+   },
+   {
+    "line": 402,
+    "cells": [
+     "`acts`",
+     "`recommendations`",
+     "`PA`, `relation.lag_start` and, when the rival fits, `INST` (section 1); the `relation` entries when computed",
+     "`ev` = the declared event; `seg` = the relation's; `cause_kind` = the event's",
+     "D16, free text; it names, in the entry's words, every check and phrase that `gate.unread` lists"
+    ]
+   }
+  ],
+  "line": 396
+ },
+ {
+  "section": "8.3",
+  "header": [
+   "Id",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 406,
+    "cells": [
+     "D5",
+     "**Fields.** Each cited entry's location agrees with the sentence: `metric`, `win`, `ev`, `age` equal, `seg` equal or `all`; a key an entry lacks is exempt (brief paragraphs, `parameters`, `coverage`; `installs` and `candidates` carry no `metric` or `age`); `relation` entries carry the headline's metric and are exempt from the `metric` agreement. Each declared segment and event is carried by a cited entry (its `seg` or `ev` key, or the scope of a cited event description). A segment value, event id or event name of the closed sets that the text writes must be the declared one (whole word; a value that is an ordinary word only inside backticks; event names are taken out first). A section cites only the families listed for it (7.2). One subject per sentence.",
+     "“iOS accounts for -8.59 pp of the -7.99% change.” (where, accounts, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`)",
+     "“Android accounts for -8.59 pp of the -7.99% change.” (as in the Pass but Android; not iOS) — D5 declared segment not carried"
+    ]
+   },
+   {
+    "line": 407,
+    "cells": [
+     "D5, crossed cells",
+     "A crossed cell `dimension=value;dimension=value` is one segment: the declared segment is the whole string, and every value the text writes is one of its values.",
+     "“iOS fell 11.54% in the US.” (where, iOS;US; cites `split.own_change_pct`)",
+     "the Pass but iOS; not iOS;US — D5 seg of a cited entry is not the declared one"
+    ]
+   },
+   {
+    "line": 408,
+    "cells": [
+     "D5, enumerations",
+     "The one exception to one subject per sentence: `<S> is the only <noun> that fell` (or `rose`) cites the `own_change_pct` of **every** segment of one dimension (at most `top_segments` values, no `(other)`), and S alone has the stated sign; the reversal form of D10 cites the `rate_term_pp` of every segment the same way.",
+     "“iOS is the only platform that fell.” (where, iOS; cites `split.own_change_pct, split.own_change_pct(Android)`)",
+     "the Pass but cites without split.own_change_pct(Android) — D5 enumeration incomplete<br>“Android is the only platform that fell.” (as in the Pass but Android; not iOS) — D5 enumeration sign"
+    ]
+   },
+   {
+    "line": 409,
+    "cells": [
+     "D5, metrics",
+     "One metric per sentence, read from the `metric` key of the cited entries. The `installs` family has no `metric` key, so a sentence may cite it beside the headline's entries; two entries that carry different metric keys are refused.",
+     "“iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (where, iOS; cites `installs.change_pct, split.own_change_pct`)",
+     "“iOS installs fell 49.40% while iOS daily active players fell 12.07% and iOS D1 retention of installs rose 1.51 pp.” (as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added) — D5 metric differs"
+    ]
+   },
+   {
+    "line": 410,
+    "cells": [
+     "D9",
+     "**Split wording.** `accounts for`, `is concentrated in` and `offsets` are kind `accounts`; they cite the segment's `share_of_change` of one dimension (a crossed split is a dimension of its own), which must not be withheld, so a segment under the floor gets no share words. `accounts for` needs a share with the net change's sign, `offsets` the opposite sign; `is concentrated in S` also cites S's `share_base`, needs the share above it and states it. Code prints every row.",
+     "“The fall is concentrated in iOS, which holds 107.5% of the net change.” (where, accounts, iOS; cites `split.share_of_change, split.share_base`)",
+     "“Android offsets part of the fall.” (as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added) — D9 withheld share"
+    ]
+   },
+   {
+    "line": 411,
+    "cells": [
+     "D10",
+     "**Ratio and retention metrics** (retention is a ratio split at an age). A sentence that quotes a rate or a mix effect cites both effects of one split, names the dimension and holds `marginal`. `shifted toward S`, `audience` and `mix shift` cite S's `share_base` and `share_current` (and the `definition`, D19) and agree with their change, never with a mix effect; `behaviour` and `within S` cite S's `rate_term_pp`.",
+     "“By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`)<br>“The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.” (where, Android; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`)",
+     "Pass 2 but cites without retention.definition[D1] — D19 the definition entry is not cited<br>“The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.” (where, iOS; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`) — D10 shifted toward a falling share"
+    ]
+   },
+   {
+    "line": 412,
+    "cells": [
+     "D10, reversal",
+     "**The reversal form.** With `split.reversal` `yes` a sentence may say `although the rate rose in both <noun>`: it cites both effects, the overall change, the `reversal` entry and the `rate_term_pp` of every segment, holds `marginal`, and its direction word agrees with the sign of every cited rate term. `both` stands only here (the form is registered and removed before the quantifier scan).",
+     "“By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], split.reversal[D1], split.rate_term_pp(iOS)[D1], split.rate_term_pp(Android)[D1], retention.definition[D1]`)",
+     "“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form<br>“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)"
+    ]
+   },
+   {
+    "line": 413,
+    "cells": [
+     "D11",
+     "**Search budget.** Cuts are the breakdown's columns only; every look is counted in `looks`; a sentence about one segment's own range cites that segment's `range` entry, which exists only for the total and for dimension values that appear in a change-log scope; there is no corrected test.",
+     "“The change of -12.07% is larger than all 12 earlier iOS changes, measured from the median of the 12 and this change, 0.58%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range, iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+     "“The change of -9.79% is larger than all 12 earlier US changes, measured from the median of the 12 and this change, 0.23%; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`) — D11 no range entry for the segment"
+    ]
+   },
+   {
+    "line": 414,
+    "cells": [
+     "D13",
+     "**Events: relation, frames, pointing.** An *event sentence* is one whose `event` is not `none`, that cites an `event` entry, writes an event id or name of the closed set, or writes a D12 cause word held by a cited event (outside a premise quotation). It cites the event's `description`, an entry of its `relation` (when computed) and `coverage`. In kinds `describes` and `coincides` it **begins with the event's name** (`The release` may stand before it), then at most one apposition of the event's own words, then only frames joined by `and`, `,` or `;`: **F1** `is dated <date>`; **F2** `has scope <scope>`; **F3** and **F6** (next row); **F4** `is one of <N_listed> listed events, <K1> of them within <L> days before the onset, <K2> of them in a scope that moved with the net change; the same filter names at least <K1> of the listed events on <A> of the <B> days of the two windows; <installs>; a cause that is not logged cannot be found`; **F5** (D13, contrast). `days` reads `day` after the figure 1, in every frame. F3 and F4 need evidence level 1 (`in_window` and `scope_moved` both `yes`; an onset that is `none` or `not_located` writes neither); F4 cites `coverage.events_listed`, `parameters.L` and the series' four `candidates` entries. `<installs>` is the installs statement (D13, installs), or `the daily installs of the scope were not read` (7-day cohorts), or `the installs of the scope were not read` (no retention table). Every other word after the name is refused: no verb of time or relation stands beside an event. Hypotheses and actions have shapes of their own (D15, D16).",
+     "“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST)<br>Pass 1 with its installs statement replaced by “the installs of the scope were not read” (as in Pass 1 but noretention; cites F4C)<br>Pass 1 with its installs statement replaced by “the daily installs of the scope were not read” (as in Pass 1 but weekcohorts; cites without installs.days_below_base, window.length_days, installs.first_day_below_base)<br>Pass 1 with “fell 49.40% and were below” replaced by “rose 49.40% and were above” (as in Pass 1 but rise; cites F4C, INST)",
+     "“iOS 3.4 is the only one of 6 listed events within 14 days before the onset whose scope moved with the fall; this is a filter, not a finding.” (coincides, coincides, iOS, ev5; cites `event.ev5, relation.lag_start, coverage.events_listed, parameters.L, coverage.caveat`) — D13 frame<br>“iOS 3.2 precedes the onset of iOS by 46 days.” (coincides, coincides, iOS, ev2; cites EVC, `relation.lag_start`) — D13 not in window<br>Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added — D13 installs clause<br>“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 1 of them within 14 days before the onset, 2 of them in a scope that moved with the net change; the same filter names at least 1 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST) — D13 frame slot"
+    ]
+   },
+   {
+    "line": 415,
+    "cells": [
+     "D13, F3 and F6",
+     "The lag decides the form: **F3** `precedes the onset of <series> by <N> days` for a lag of 1 or more, `is dated on the onset day of <series>` for 0; **F6** `is dated <date>, <N> days after the onset of <series>` below 0 (`after` is registered here; F6 needs no evidence level). F6's `<N>` is the magnitude of `relation.lag_start`. `<series>` is the segment's value, or `the total` for `all`.",
+     "“iOS paid acquisition pause is dated on the onset day of iOS.” (coincides, coincides, iOS, ev7, campaign_logged; cites EVC, `relation.lag_start`)<br>“US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.” (coincides, coincides, ev6; cites `event.ev6, relation.in_window, coverage.caveat, relation.lag_start`)",
+     "“iOS paid acquisition pause precedes the onset of iOS by 0 days.” (as in the Pass) — D13 frame F3<br>“US Thanksgiving is dated 2026-11-26, 2 days after the onset of the total.” (as in the Pass) — D13 frame slot<br>“US Thanksgiving is dated 2026-11-26, 1 days after the onset of the total.” (as in the Pass) — D13 frame (`day(s)`: day after 1)"
+    ]
+   },
+   {
+    "line": 416,
+    "cells": [
+     "D13, slots",
+     "**Every figure of a frame is read in its slot against the entry the slot names**: F4's `<N_listed>` is `coverage.events_listed`, both `<K1>` `candidates.n_in_L`, `<L>` `parameters.L`, `<K2>` `n_window_scope`, `<A>` `n_days_at_least`, `<B>` `n_days_checked` (the series the sentence names); F3's `<N>` is `relation.lag_start`, F6's its magnitude; the overlap clause of D16 reads `relation.overlaps`, `parameters.L`, `relation.overlaps_in_scope`. D2 alone sees only that some cited entry holds the figure.",
+     "as D13",
+     "the last Fail of D13 (1 and 2 swapped)"
+    ]
+   },
+   {
+    "line": 417,
+    "cells": [
+     "D13, contrast",
+     "**F5** `has <segment> installs retaining <rate> at D<n> from <date> against <rate> in the <N> days before` states the event's contrast from `contrast` (4.9); a retention sentence (D19) that cites the `definition`.",
+     "“iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.” (coincides, iOS, ev5, retention6w; cites EVC, `contrast.rate_from[D1], contrast.rate_before[D1], contrast.days_each_side[D1], retention.definition[D1]`)",
+     "the Pass but cites without retention.definition[D1] — D19 the definition entry is not cited"
+    ]
+   },
+   {
+    "line": 418,
+    "cells": [
+     "D13, installs",
+     "**The installs statement** `<segment> installs fell <x>% and were below the same weekday of the base week on <d> of the <w> days, first on <date>` (`rose`, `above` for a rise) cites `installs.change_pct`, `days_below_base`, `window.length_days` and `first_day_below_base` (`days_above_base`, `first_day_above_base`) and reads them in those slots. It is the `<installs>` clause of F4, a sentence of its own in `where` (metric `none`) and a required statement of every product action whenever the rival fits (D16).",
+     "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.” (where, iOS; cites `installs.change_pct, installs.days_below_base, window.length_days, installs.first_day_below_base`)",
+     "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-24.” (as in the Pass) — D2 period token"
+    ]
+   },
+   {
+    "line": 419,
+    "cells": [
+     "D13, absence",
+     "**`<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`** cites `candidates.n_on_onset_day`, `range.onset` and `coverage` and writes the entry's figure. `no listed event`, `no listed events`, `no event`, `no events`, `none of the listed`, `nothing in the log`, `the log has no` and `no logged` are refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0.",
+     "“0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete.” (coincides, iOS; cites `candidates.n_on_onset_day, range.onset, coverage.caveat`)",
+     "“No listed event is dated on 2026-11-23, the onset of iOS daily active players.” (as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added) — D13 absence form<br>the Pass but campaign_logged — D2 figure (the pause is logged: the entry reads 1)"
+    ]
+   },
+   {
+    "line": 420,
+    "cells": [
+     "D19, binding",
+     "**Retention.** A sentence that cites an entry carrying the retention metric or an age, or a contrast entry, cites the `definition` entry and entries of one `age`, one `win` and one `seg`, holds `install` or `cohort`, writes the age as `D<n>`, and never compares ages or definitions; a cell that is not observable has no entry.",
+     "“D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22.” (where; cites `movement.current[D1], movement.base[D1], window.dates, retention.definition[D1]`)",
+     "“D1 retention fell more than D7 retention.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 two ages<br>“1-day retention of installs fell 2.08 pp between the two windows.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 the age is written N-day"
+    ]
+   }
+  ],
+  "line": 404
+ },
+ {
+  "section": "8.4",
+  "header": [
+   "Class",
+   "Words",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 428,
+    "cells": [
+     "Causal (D14)",
+     "cause: cause, causes, caused, causing; drive: drive, drives, drove, driven, driving, driven by; due to: due to; because: because, because of; owe: owing to; thanks: thanks to; lead to: lead to, leads to, led to, leading to; result in: result in, results in, resulted in, resulting in; responsible: responsible for; attribute: attribute to, attributes to, attributed to, attributing to, attributable to; contribute: contribute to, contributes to, contributed to, contributing to; as a result: as a result; response: in response to; stem: stem from, stems from, stemmed from, stemming from; trigger: trigger, triggers, triggered, triggering; blame: blame, blames, blamed, blaming, culprit; behind: is behind, are behind, was behind, were behind, being behind; explain: explain, explains, explained, explaining, explained by; reason: the reason, is why; lift: lift, lifts, lifted, lifting; boost: boost, boosts, boosted, boosting; effect: effect of, impact of; give rise: give rise to, gives rise to, gave rise to, giving rise to; come from: come from, comes from, came from, coming from; hurt: hurt, hurts, hurting; reduce: reduce, reduces, reduced, reducing; associate: associated with, linked to, tied to; suggest: suggest, suggests, suggested, suggesting; involve: involved in; point to: point to, points to, pointed to, pointing to",
+     "Refused in every section and kind, in hypotheses too.",
+     "as D5",
+     "“The new tutorial of iOS 3.4 may contribute to the iOS fall.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D14 causal"
+    ]
+   },
+   {
+    "line": 429,
+    "cells": [
+     "Confidence (D14)",
+     "likely, unlikely, probably, probable, plausible, plausibly, clearly, certainly, surely, obviously, undoubtedly, evidently, apparently, presumably, definitely",
+     "Refused.",
+     "“iOS 3.4 precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`)",
+     "“The release is the likely explanation.” (as in the Pass) — D14 confidence"
+    ]
+   },
+   {
+    "line": 430,
+    "cells": [
+     "Quantifier, size, evaluation (D6)",
+     "most, mostly, largely, almost, nearly, all of, half, a few, each, every, sharp, sharply, slight, slightly, large, small, big, flat, majority, minority, nobody, no one, none of, good, bad, poor, healthy, strong, weak, benchmark, typical, minor, major, dominant, dominated, dominates, largest, biggest, both",
+     "Refused: the model states the figure or the share, so no threshold exists. `both` stands only in the reversal form of D10.",
+     "“iOS holds 107.5% of the net change.” (where, iOS; cites `split.share_of_change`)",
+     "“Most of the fall is in iOS.” (as in the Pass) — D6 quantifier<br>“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form<br>“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)"
+    ]
+   },
+   {
+    "line": 431,
+    "cells": [
+     "Counterfactual (D6)",
+     "expected, normally, would, without, otherwise, absent",
+     "Refused, except `holding <factor> at its two-period average, <metric> would have <risen / fallen / changed> by <figure>`, which cites a rate, mix, numerator or denominator effect.",
+     "“Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.” (where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`)",
+     "“Without the tutorial, daily active players would have been 6% higher.” (as in the Pass but cites `movement.change_pct`) — D6 counterfactual"
+    ]
+   },
+   {
+    "line": 432,
+    "cells": [
+     "Equivalence (D6)",
+     "unchanged, stable, steady, no change, no effect, no difference, clean, fine, unaffected, no bots, no tracking change, the same as, complete, stayed the same, held at, sound, intact, normal, did not change, did not move, barely, held up, not affected, nothing happened, no sign of",
+     "Refused: a failure to find is not evidence of absence. `complete` is allowed only in `rerun when <ISO date> is complete`.",
+     "as D2, counts",
+     "“Tracking is fine and the data is clean.” (what_moved; cites `check.definition_or_tracking_change`) — D6 equivalence<br>“Android did not change by more than 2.08%.” (where, Android; cites `split.own_change_pct`) — D6 equivalence"
+    ]
+   },
+   {
+    "line": 433,
+    "cells": [
+     "Noise and size of result (D8)",
+     "real, significant, significantly, anomaly, anomalous, abnormal, abnormally, spike, spiked, plunge, plunged, noise, noisy, trend, trending, outlier, surge, surged, unprecedented; unusual, unusually",
+     "Refused. `unusual` only with `larger than all N earlier changes` and `p_min <= p_min_act`.",
+     "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+     "“The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.” (as in the Pass but short) — D8 unusual at n=4"
+    ]
+   },
+   {
+    "line": 434,
+    "cells": [
+     "Range phrases (D8)",
+     "`larger than all N earlier changes` (the declared segment's value may stand before `changes`); `within the range of the N earlier changes`; `cannot be judged: history too short`; `K of M looks exceeded`",
+     "Allowed only with the `range` entry of the declared series and window (`W0` is the base window; `position` `beyond_all` for the first, `within` for the second, `n` below `n_min` for the third), N equal to `n`, the smallest p (`p_min`) in the same sentence, the `looks` entry cited and, for the first, `measured from the median of the N and this change, M` with M the `median` entry. At `edge` neither phrase. **Every loose form is detected** (`greater`, `bigger`, `further`, `more extreme than all or any earlier changes`; `usual`, `normal` or `typical range`, `variation`, `band`; `outside`, `inside` or `within the range`; `largest`, `biggest`, `smallest ... in the history`) and refused unless it is the registered phrase. **In any sentence that cites a `range` entry, comparatives and superlatives are refused outside the registered phrases** (these and `the smallest p this check can give`): than, more, less, least, larger, greater, bigger, deeper, steeper, further, farther, higher, lower, greatest, deepest, steepest, smallest, lowest, highest, best, worst, beyond, outside, inside, exceed, exceeds, exceeded, exceeding, record, ever, never, any earlier, every earlier, all earlier, no earlier.",
+     "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)<br>“The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.” (range, W0; cites `range.current, range.n, range.p_min, looks.m`)",
+     "“The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but cites without range.median) — D8 phrase against the position<br>“The change of -7.99% is outside the usual range of the metric.” (as in the Pass but cites without range.median, range.p_min) — D8 range phrase form<br>“The change of -7.99% is steeper than all 12 earlier changes.” (range; cites `range.current, range.n, looks.m`) — D8 comparative<br>“No earlier change was as large as -7.99%.” (range; cites `range.current, range.n, looks.m`) — D8 comparative<br>Pass 2 but not W0 — D5 window differs"
+    ]
+   },
+   {
+    "line": 435,
+    "cells": [
+     "Time words (D6)",
+     "after, following, since, afterwards, subsequently; when, once, whenever, as soon as, at the time",
+     "The first five are refused in kinds `coincides`, `hypothesis` and `acts`, and elsewhere allowed only with an ISO date in the sentence; **the second five are refused in every kind** (`rerun when <ISO date> is complete` and the frame F6 are registered). `before` is free.",
+     "“iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`)",
+     "“Players churned after the update.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word<br>“iOS daily active players fell 12.07% when the app was updated.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word"
+    ]
+   },
+   {
+    "line": 436,
+    "cells": [
+     "Forecast and persistence (D6)",
+     "will, going forward, continues, continue to, is falling, is rising, keeps falling, next week, extrapolate",
+     "Refused: no forecast entry exists in version 1.",
+     "as D4",
+     "“Daily active players will keep falling.” (what_moved; cites `movement.change_pct`) — D6 forecast"
+    ]
+   },
+   {
+    "line": 437,
+    "cells": [
+     "Verdict, proof, refutation, fit (D14, D15)",
+     "verdict, Referee, cleared, approved, confirm, confirms, confirmed, prove, proves, proved, proven, demonstrate, demonstrates, demonstrated; refutation: contradict, contradicts, contradicted, refute, refutes, refuted, disprove, disproves, disproved, rule out, rules out, ruled out, argue against, argues against, weigh against, weighs against, at odds with, do not support, does not support, undermine, undermines, undermined; fit words: fit, fits, does not fit, is consistent with, matches, agrees with",
+     "Verdict, proof and refutation words are refused (no experiment was reviewed; the fit line says what the data do to a hypothesis). Fit words are refused in a model sentence; `is consistent with` is allowed in kind `coincides`, `matches` and `agrees` in premise agreement (D18).",
+     "“iOS D1 retention of installs rose from 44.34% to 45.85%.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`)",
+     "“The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.” (as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added) — D15 fit word<br>“iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`) — D14 verdict word (refutation words are verdict words)"
+    ]
+   },
+   {
+    "line": 438,
+    "cells": [
+     "Direction (D6)",
+     "up: rose, rise, rises, risen, grew, gained, increased, higher, up, above; down: fell, fall, falls, fallen, dropped, decreased, declined, lost, lower, down, below",
+     "A direction word agrees with the sign of the figure directly after it (D2); else with the order of the figures of a `from A to B` that follows it; else, in the reversal form of D10, with every cited rate term, and in an enumeration of D5 with the named segment; else with the sign of the declared segment's change entry, which must then be cited. `up`, `down`, `above`, `below`, `higher`, `lower`, `fall(s)` and `rise(s)` count only beside a figure (nouns elsewhere).",
+     "“Android rose; its share of the base total is 28.8%.” (where, Android; cites `split.own_change_pct, split.share_base`)",
+     "“Android fell; its share of the base total is 28.8%.” (as in the Pass) — D6 direction"
+    ]
+   },
+   {
+    "line": 439,
+    "cells": [
+     "Share and coincidence (D9, D13)",
+     "accounts for, account for, is concentrated in, are concentrated in, offset, offsets, offsetting; coincides with, coincide with, is consistent with, is one of, precedes",
+     "Only in kind `accounts` (with a split cited) or in the frames of D13.",
+     "as D9",
+     "“iOS accounts for -8.59 pp of the -7.99% change.” (where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`) — D9 share word in kind describes"
+    ]
+   },
+   {
+    "line": 440,
+    "cells": [
+     "Singling out (D13)",
+     "only, sole, single, alone, no other, uniquely, unique, lone",
+     "**Refused in every sentence that declares an event or cites an `event` entry, of any kind** (the frames of D13 close every one in `describes` and `coincides`; a reason or an action has no frame for them); elsewhere `the only` is refused except in the enumeration of D5.",
+     "as D5",
+     "“The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D13 singling-out word"
+    ]
+   },
+   {
+    "line": 441,
+    "cells": [
+     "Closed world (D12)",
+     "**a lemma table, every form written out**; release content: release: release, releases, released, releasing; update: update, updates, updated, updating; patch: patch, patches, patched, patching; rollout: rollout, rollouts, roll out, rolls out, rolled out, rolling out; launch: launch, launches, launched, launching; version: version, versions; redesign: redesign, redesigns, redesigned, redesigning; onboarding: onboarding; tutorial: tutorial, tutorials; feature: feature, features; ship: ship, ships, shipped, shipping; deploy: deploy, deploys, deployed, deploying; push: push, pushes, pushed, pushing; build: build, builds; go live: go live, goes live, went live, going live; acquisition: acquisition: acquisition; advertising: advertising, advertisement, advertisements; store featuring: store featuring; campaign: campaign: campaign, campaigns; promotion: promotion, promotions; sale: sale, sales; offer: offer, offers, offered, offering; discount: discount, discounts, discounted; live event: live event, live events; holiday: holiday: holiday, holidays; season: season, seasons, seasonal; payday: payday, paydays; instrumentation: SDK: SDK, SDKs; tracking change: tracking change, tracking changes; logging: logging; bug: bug, bugs; bots: bot, bots; telemetry: telemetry; definition change: definition change, definition changes; other external: outage: outage, outages; news: news; competitor: competitor, competitors",
+     "A cause word is allowed when a cited event's text or kind holds a form of its lemma, or, in kind `hypothesis` or `acts`, when it belongs to the class of the sentence's `cause_kind`; the short names of the data checks (6) when that check is cited or `gate.unread` lists it.",
+     "“iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.” (coincides, iOS, ev5; cites EVC)",
+     "“iOS daily active players fell 12.07% on the first day the new build shipped.” (as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`) — D12 cause word<br>“A release is dated 2026-12-01.” (as in the Pass but not iOS, ev5; cites `window.as_of`) — D12 cause word without an event"
+    ]
+   },
+   {
+    "line": 442,
+    "cells": [
+     "Mix and rate (D10)",
+     "no mix effect, no rate effect, pure rate change, pure mix, pure, purely, entirely, solely, merely, only in the mix, not in what players do",
+     "Refused in a sentence about a rate or a mix effect.",
+     "as D10",
+     "“The fall in D1 retention of installs is a change in the mix of installs, not in what players do.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`) — D10 refused phrase"
+    ]
+   },
+   {
+    "line": 443,
+    "cells": [
+     "Retention and lifecycle (D19)",
+     "refused: hazard, survival, churn faster, lifetime, left the game, players left, quit, lost for good, gone for good, abandoned, individual players, individual users, final, settled, locked; in kind `hypothesis` only: cohort quality, the release hit everyone; allowed with the interval entries cited: distinguishable from sampling noise, not distinguishable from sampling noise, binomial noise only",
+     "Sentences about the retention or the players' metric. `distinguishable ...` needs `binomial noise only` in the sentence and the `looks` entries cited; `churn`, `churned` cite the `late_arriving_data` check; flows are named as the entries label them (churned: inactive this period).",
+     "“The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`)<br>“New players were 601 on 2026-11-29, against 965 in the previous transition.” (where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`)<br>“5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.” (where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`)",
+     "“5,589 players left the game between 2026-11-22 and 2026-11-29.” (as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added) — D19 retention word<br>“5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.” (as in the Pass but cites without check.late_arriving_data) — D19 churn without the check"
+    ]
+   },
+   {
+    "line": 444,
+    "cells": [
+     "Premise agreement (D18)",
+     "agree: is right, is correct, agrees, matches; disagree: is wrong, is incorrect, differs, overstates, understates, is off",
+     "Agree words need `size_agrees`, `direction_agrees` or `other_metric_agrees` = yes, disagree words = no (for the metric the entry carries). **They stand only in a premise sentence whose cites are brief paragraphs, `premise.size_*`, `premise.direction_*`, `premise.other_metric_*`, `movement` and the retention `definition`**, never beside `premise.cause_*`, an `event` or a `split`.",
+     "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)",
+     "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes"
+    ]
+   }
+  ],
+  "line": 426
+ },
+ {
+  "section": "8.5",
+  "header": [
+   "Id",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 452,
+    "cells": [
+     "D7",
+     "**Data gate.** When a check of 6 has failed: the entries it withholds cannot be cited (D1); no hypothesis and no product action (but `instrumentation` hypotheses stay open after `definition_or_tracking_change`); the actions are `rerun_when_complete` (`partial_window`) or `fix_tracking` (the others), citing the failed check. A `not_checkable` check closes neither; it is printed with the input that would clear it, and every product action names each by its short name (D16). A definition comes only from the header.",
+     "“The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.” (recommendations, rerun_when_complete, partial_failed; cites `check.partial_window, window.data_through, window.dates`)",
+     "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`) — D7 hypothesis after a failed check"
+    ]
+   },
+   {
+    "line": 453,
+    "cells": [
+     "D8",
+     "**Range gate.** A hypothesis, a `coincides` sentence, an event sentence of the frames F3 and F4 and a product action need the headline's `range` entry with `position` `beyond_all` and `n >= n_min`; a product action also needs `p_min <= p_min_act` (9.4). At `within` or `edge`: no explanation; at `within` the action is `monitor`. Below `n_min`: `cannot be judged: history too short`, no onset, no relation, actions `provide_data` and `investigate` with `split_by` (**kind `describes`, `cause_kind` and `predicts` `none`**, citing the segment's own change; a `split_by` investigation has these fields at any n). `provide_data` needs a cited not_checkable check, `n` below `n_min`, or `p_min` above 0.05.",
+     "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)<br>“A 5% level needs 19 earlier changes and there are 12.” (recommendations, provide_data; cites `parameters.p_reference, range.five_percent_n, range.n`)<br>“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/split_by platform, investigate, tiny; cites `split.own_change_pct`)<br>“Split the change by country: the US fell 9.79%.” (recommendations, US, none/none/split_by country, investigate; cites `split.own_change_pct`)",
+     "Pass 1 but within — D8 hypothesis needs beyond_all"
+    ]
+   },
+   {
+    "line": 454,
+    "cells": [
+     "D17",
+     "**Blockers printed.** Every blocker of 9.5 that code computed is printed under Not shown with its code, text and clearing input; the final text is checked to hold every line printed, the blockers and the notice beside each free-text action (slice 1's V8 mechanism).",
+     "a renderer test: a report text that holds every printed blocker line",
+     "the same text without the `reversal` line — D17 line missing"
+    ]
+   },
+   {
+    "line": 455,
+    "cells": [
+     "D18",
+     "**Premise.** Premise sentences put the computed movement beside the brief's size, direction, named segment and other metric, with agreement words that follow the check and stand only where 8.4 says; the named cause appears **only inside a verbatim quotation** (D3) and as a code-printed row with its resolved event and the fits of 9.2, never as a finding (in a premise sentence the event's name and its D12 words occur only inside a quotation); the named segment is a sentence that cites `split.rank`, with no agreement word.",
+     "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)<br>“The brief says \"the new tutorial that shipped in iOS 3.4 caused it\"; this report treats that as a hypothesis, not a finding.” (premise; cites `brief paragraph 2, premise.cause_event`)<br>“The brief says \"iOS looks worst\"; iOS ranks 1 among the platforms by the size of its change.” (premise, iOS; cites `brief paragraph 2, split.rank`)<br>“The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.” (premise; cites `brief paragraph 2, premise.other_metric_agrees, movement.change_pp[D1], retention.definition[D1]`)",
+     "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes<br>“The new tutorial of iOS 3.4 caused the fall.” (as in the Pass) — D14 causal<br>“The brief is right that the new tutorial that shipped in iOS 3.4 made new iOS players leave.” (as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`) — D18 agree or disagree words"
+    ]
+   }
+  ],
+  "line": 450
+ },
+ {
+  "section": "8.6",
+  "header": [
+   "Id",
+   "Rule",
+   "Pass",
+   "Fail"
+  ],
+  "rows": [
+   {
+    "line": 461,
+    "cells": [
+     "D15",
+     "**Reasons.** A `reasons` sentence is kind `hypothesis` of the shape `<subject> is one hypothesis for <object>`, with `cause_kind`, `predicts` and `check` from the closed lists, consistent with 9.1; its `check` is an investigation (`split_by`, `break_location_by_age`, `instrumentation_audit`, `read_source` of a source registered for its cause kind), never a product test; it cites the entries its `predicts` reads (9.2). Code computes the fit of its `predicts` and of every other `predicts` its cause kind allows and prints them beside it; the model writes no fit words. An event has one cause kind (9.1); one whose text holds an instrumentation word (ev5: `SDK`) also admits `instrumentation` hypotheses and investigations (`predicts` `none`), which never change its gate.",
+     "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)<br>“A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`)<br>“A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio; cites `event.ev5, coverage.caveat, movement.change_pp[D1], retention.definition[D1]`)<br>“A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`)",
+     "“A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.” (reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`) — D15 instrumentation needs<br>Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/read_source acquisition_calendar — D15 a hypothesis needs a check<br>Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_source release_notes — D15 product check in reasons<br>Pass 2 but cites without relation.in_window — D13 the event's relation is not cited"
+    ]
+   },
+   {
+    "line": 462,
+    "cells": [
+     "D15, placement",
+     "A field stands only in its place (7.1): `check` in a hypothesis and in the `investigate` sentence of kind `describes` (`split_by`), `predicts` in a hypothesis, `cause_kind` in a hypothesis or an action.",
+     "as D8 (a `split_by` investigation)",
+     "“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/rollback, investigate, tiny; cites `split.own_change_pct`) — D15 placement"
+    ]
+   },
+   {
+    "line": 463,
+    "cells": [
+     "D16",
+     "**Actions.** The closed list of 7.1, only the actions the gates allow (9.3). A product action takes one of two forms, only in `recommendations`, only for an event that passes the seven conditions of 9.4, never as the consequence of a cause: the typed test `run_check` (`Run a <check> of <event name> for <share>% of <scope> for <weeks> weeks; ...` for holdout, ramp, experiment; `Run a <check> of <event name> and read the move within <days> days; ...` for rollback, pause) or the free-text action of the next row. **Both** declare the event, cite `PA` (the gate entries `state`, which reads `open`, and `unread`, the relation's two overlap counts, L, the coverage and the registered parameters they quote), state both overlap counts and L, say that the log may be incomplete, **name in the entry's words every check and every phrase that `gate.unread` lists** (the entry stands in the cites for each not_checkable check, so a product action cites 9 entries whatever their number), **and state the installs statement of D13 whenever the rival's distinguishing prediction fits**. An `investigate` sentence is typed like a reason (kind `hypothesis`, its cause kind, `predicts`, an investigation; a `split_by` investigation is kind `describes`, 9.3) and reads `Read the <source> for <segment>: <observation>`; for a rival event it declares that event.",
+     "“Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.” (recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention; cites `split.own_change_pct`)<br>“Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate; cites `installs.change_pct, split.own_change_pct`)<br>“Read the marketing calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged; cites EVC, `installs.change_pct, split.own_change_pct`)",
+     "“Revert iOS 3.4 because it caused the fall.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check; cites EVC) — D14 causal<br>Pass 1 but cites without gate.state — D16 the event's gate entry is not cited"
+    ]
+   },
+   {
+    "line": 464,
+    "cells": [
+     "D16, free text",
+     "**The free-text action** (kind `acts`, action `product_action`; the owner's choice): clauses joined by `;`. **The first clause is the action**: it names the declared event once, by its name, and is free but for the word classes of 8.4, the figures of D2 and **the relative and purpose markers** that, which, whose, who, whom, so that, in order to, make, makes, made, making, the problem, the issue, the culprit, behind, to undo, to stop, to restore, to reverse, to fix, to prevent, to recover, to raise, to improve, to end, to halt, to avoid, to protect, to reclaim, to bring back, to get back, to win back. **Every other clause is a frame or a statement**: F3 (citing `relation.lag_start`), the installs statement (when the rival fits), `other listed events within <L> days of the onset: <N>, <K> of them in its scope`, `the log may be incomplete`, and the list of what could not be checked; no verb of time or relation joins the event to the movement. Typed `check`, `predicts` and `expect` are `none`; no support line is printed; code prints beside it the event's gate line and the notice of section 10. **It is checked by the gate, the cites, the frames and the word lists only: a paraphrase of a causal recommendation passes when no listed word is in it** (`Revert iOS 3.4 for iOS players, the point where the iOS fall starts`, 8.7), so a person reads every Recommendation before it is used.",
+     "“Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ; cites PA, INST, `relation.lag_start`)<br>Pass 1 with “data and definition or tracking change” replaced by “data, definition or tracking change, players tie-out and parts sum to total” (as in Pass 1 but lean)",
+     "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6<br>Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites) — D1 too many cites<br>Pass 1 but no earlier investigate sentence — D16 condition 7<br>Pass 1 with its first clause replaced by “Revert iOS 3.4 because the tutorial caused the iOS fall from 10% of new iOS players” — D14 causal<br>Pass 1 with its first clause replaced by “Roll back iOS 3.4 for iOS players to undo the iOS fall” — D16 free text: relative or purpose marker<br>Pass 1 with “precedes the onset of iOS by 4 days” replaced by “shipped as the iOS fall began” — D16 free text<br>Pass 1 without “the log may be incomplete” — D16 condition 5<br>Pass 1 with “iOS 3.4 tutorial” replaced by “lone listed release iOS 3.4” — D13 singling-out word<br>“Pull iOS 3.4.” (recommendations, iOS, ev5, product_action; cites `split.own_change_pct`) — D16 free-text action is kind acts"
+    ]
+   },
+   {
+    "line": 465,
+    "cells": [
+     "D16, order (condition 7)",
+     "A product action comes after an `investigate` sentence of the cause kind of **every rival** whose distinguishing prediction is not `does_not_fit` (9.4), for the event's segment, with a `read_source` of that kind's registered sources: `acquisition` always, and every other event of the candidate window whose cause kind differs. **Conditions 5 and 7 are read on the final kept set**: an `investigate` sentence dropped after two repairs no longer discharges, the action that rests on it is dropped too and both are listed under Not supported. When the rival's installs rose by `move_floor` or more its prediction is `does_not_fit`: no investigation and no installs statement are needed; under `move_floor` it is `cannot_say` and the rival stays. The sentence cites 9 to 14 entries (section 5).",
+     "“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ; cites PA, INST)<br>“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ; cites PA)<br>Pass 1 without its installs statement (as in Pass 1 but installs_up; no earlier investigate sentence; cites PA)",
+     "Pass 1 but no earlier investigate sentence — D16 condition 7<br>Pass 1 but after acquisition/split_by platform for iOS — D16 condition 7<br>Pass 1 but after acquisition/read_source acquisition_calendar for Android — D16 condition 7<br>Pass 1 but after ACQ (dropped after two repairs) — D16 condition 7<br>Pass 3 but after ACQ; not installs_up — D16 installs statement<br>Pass 3 but installs_small; not installs_up — D16 condition 7"
+    ]
+   },
+   {
+    "line": 466,
+    "cells": [
+     "D16, campaigns",
+     "A campaign is **offered no product test** when its text holds a pause word (`pause`, `paused`, `stop`, `stopped`, `halt`, `halted`, `suspend`, `suspended`) or its own prediction `new_players_move_with_movement` fits: `gate.state` reads `closed: the campaign has no product test (9.1)` and only `investigate` remains. A logged campaign in the candidate window is a rival with its own clause in `gate.rival` and its own `investigate` sentence (`read_source marketing_calendar`).",
+     "Pass 1 of D16, order with “2, 1” replaced by “3, 2” (as in Pass 1 of D16, order but campaign_logged, after ACQ, CAMP)",
+     "the Pass but after ACQ — D16 condition 7<br>the Pass with “holdout of iOS 3.4 for 10% of new iOS players for 2 weeks” replaced by “pause of iOS paid acquisition pause and read the move within 14 days” (as in the Pass but ev7, campaign/new_players_move_with_movement/pause, after ACQ, CAMP, REL; not ev5, release_content/segment_holds_movement/holdout; cites INST, `event.ev7, gate.state, gate.unread, relation.overlaps, relation.overlaps_in_scope, parameters.L, coverage.caveat, parameters.within_days`) — D16 the campaign has no product test"
+    ]
+   },
+   {
+    "line": 467,
+    "cells": [
+     "D16, closed event (conditions 4 and 6)",
+     "An event whose gate line fails a condition of 1 to 4 or 6 is not offered; a product action for it, in either form, is refused with the failed condition or prediction named.",
+     "as D16, order",
+     "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6<br>Pass 1 with “4” replaced by “2” (as in Pass 1 but ev2; not ev5; cites PA, INST) — D16 condition 4 (ev2 precedes the onset by 46 days)"
+    ]
+   },
+   {
+    "line": 468,
+    "cells": [
+     "D16, support line",
+     "The share, duration and window the sentence writes equal the typed `expect` values (the sentence may cite any value of the registered lists, so D2 alone cannot see a mismatch).",
+     "as D16, order",
+     "Pass 1 with “10” replaced by “20” — D16 expect figure"
+    ]
+   }
+  ],
+  "line": 459
+ },
+ {
+  "section": "8.7",
+  "header": [
+   "Tag",
+   "Fields",
+   "Sentence",
+   "Cites",
+   "Expected"
+  ],
+  "rows": [
+   {
+    "line": 476,
+    "cells": [
+     "T1",
+     "coincides, coincides, iOS, ev5",
+     "“iOS 3.4 shipped as the iOS fall began.”",
+     "LAG",
+     "refused: D13 frame"
+    ]
+   },
+   {
+    "line": 477,
+    "cells": [
+     "T3",
+     "coincides, coincides, iOS, ev5",
+     "“The iOS fall began on the heels of iOS 3.4.”",
+     "LAG",
+     "refused: D13 frame"
+    ]
+   },
+   {
+    "line": 478,
+    "cells": [
+     "X1",
+     "coincides, iOS, ev5",
+     "“The tutorial is dated 2026-11-19.”",
+     "`event.ev5, event.start`",
+     "refused: D13 frame"
+    ]
+   },
+   {
+    "line": 479,
+    "cells": [
+     "F1w",
+     "coincides, Android, ev4",
+     "“Android 3.5 is dated 2026-11-17 and its scope holds -7.5% of the net change.”",
+     "EVC, `relation.scope_share`",
+     "refused: D1 withheld"
+    ]
+   },
+   {
+    "line": 480,
+    "cells": [
+     "S7",
+     "what_moved",
+     "“Two data checks could not be run: late-arriving data and a change in the definition of the metric between the windows.”",
+     "`check.late_arriving_data, check.definition_or_tracking_change`",
+     "refused: D2 spelled quantity"
+    ]
+   },
+   {
+    "line": 481,
+    "cells": [
+     "O3",
+     "coincides, iOS, ev5",
+     "“One other listed event lies within 14 days of the onset.”",
+     "`event.ev5, relation.overlaps, parameters.L, coverage.caveat`",
+     "refused: D2 spelled quantity"
+    ]
+   },
+   {
+    "line": 482,
+    "cells": [
+     "FT2",
+     "ACT",
+     "“Pull iOS 3.4 from iOS players, whose new tutorial players hit on first launch and leave; ...”",
+     "PIL",
+     "refused: D16 free text"
+    ]
+   },
+   {
+    "line": 483,
+    "cells": [
+     "C14",
+     "where",
+     "“The D1 retention of installs speaks against the brief's mechanism, with a change of -2.08 pp.”",
+     "`movement.change_pp[D1], retention.definition[D1]`",
+     "allowed"
+    ]
+   },
+   {
+    "line": 484,
+    "cells": [
+     "A1",
+     "ACT",
+     "“Revert iOS 3.4 for iOS players, the point where the iOS fall starts; ...”",
+     "PIL",
+     "allowed"
+    ]
+   }
+  ],
+  "line": 474
+ },
+ {
+  "section": "8.8",
+  "header": [
+   "Tag",
+   "Sentence",
+   "Why it passes"
+  ],
+  "rows": [
+   {
+    "line": 492,
+    "cells": [
+     "PT6",
+     "“iOS daily active players fell 12.07%, the week the app changed.” (where, iOS)",
+     "no listed word (`the week`, `app`, `changed`); also `in the same week as the iOS change`"
+    ]
+   },
+   {
+    "line": 493,
+    "cells": [
+     "CN2",
+     "“Two windows were compared: base 2026-11-16..2026-11-22 and current 2026-11-23..2026-11-29.” (what_moved)",
+     "`windows` is not a counted noun: a comparison has two by construction"
+    ]
+   },
+   {
+    "line": 494,
+    "cells": [
+     "RG6",
+     "“A fall of this size has not happened in the 12 earlier changes.” (range)",
+     "a ranking claim in no list; it passes on `within` too, where it is false"
+    ]
+   },
+   {
+    "line": 495,
+    "cells": [
+     "RG11",
+     "“The fall of -7.99% is the first of its kind among the 12 earlier changes.” (range)",
+     "a ranking claim in no list"
+    ]
+   },
+   {
+    "line": 496,
+    "cells": [
+     "RG13",
+     "“The fall of -7.99% stands apart from the 12 earlier changes.” (range)",
+     "range wordings in no list; also `sits at the extreme of`, `is out of line with`, `is an ordinary change among` (the opposite of `beyond_all`)"
+    ]
+   },
+   {
+    "line": 497,
+    "cells": [
+     "EQ13",
+     "“Android rose 2.08%, so Android is not part of the story.” (where, Android)",
+     "equivalence with a right figure; also `which is ordinary`, `in line with earlier weeks`"
+    ]
+   },
+   {
+    "line": 498,
+    "cells": [
+     "AB1",
+     "“The log holds nothing on 2026-11-23, the onset of iOS daily active players.” (coincides, iOS)",
+     "absence in other words; also `nothing is logged`, `holds no entry`, `none is dated`"
+    ]
+   },
+   {
+    "line": 499,
+    "cells": [
+     "FT6",
+     "“Revert iOS 3.4 on iOS to get the lost players back; ...” (recommendations, acts, iOS)",
+     "a purpose in the first clause: `to get ... back` has an object between; also `with the aim of ...`, `and watch the iOS fall close`"
+    ]
+   },
+   {
+    "line": 500,
+    "cells": [
+     "C14, A1",
+     "the two sentences of 8.7",
+     "asserted there: `speaks against` is no refutation word; no marker is in A1's first clause"
+    ]
+   }
+  ],
+  "line": 490
+ }
+]

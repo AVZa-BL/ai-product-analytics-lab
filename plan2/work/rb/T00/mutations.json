@@ -1,0 +1,287 @@
+[
+ {
+  "change": "the lab named in a README.md of the project",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "the lab named in a comment of a source file, in its hyphen spelling",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "the lab named in pyproject.toml",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "the lab named in a test file",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "the lab named in a file of examples/",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "numpy imported inside a function of a source file",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+  "caught": true
+ },
+ {
+  "change": "yaml imported in a test file",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+  "caught": true
+ },
+ {
+  "change": "referee imported in a source file",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+  "caught": true
+ },
+ {
+  "change": "scipy imported with the from form in a source file",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+  "caught": true
+ },
+ {
+  "change": "the source files moved, so that the scans find none",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+  "caught": true
+ },
+ {
+  "change": "a source file sets an attribute of a slice 1 module imported by name",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]",
+  "caught": true
+ },
+ {
+  "change": "a test file patches a slice 1 module with monkeypatch.setattr",
+  "caught_by": "test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]",
+  "caught": true
+ },
+ {
+  "change": "the scan counts a set of an attribute no more, a delete only",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]",
+  "caught": true
+ },
+ {
+  "change": "the scan counts a delete of an attribute no more",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+  "caught": true
+ },
+ {
+  "change": "the scan counts a read of an attribute as an assignment",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-read]",
+  "caught": true
+ },
+ {
+  "change": "the scan forgets the alias of `import a.b as c` and keeps the package name",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[an-alias]",
+  "caught": true
+ },
+ {
+  "change": "the scan reads no from-import, so a module imported by name is not slice 1's",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+  "caught": true
+ },
+ {
+  "change": "the scan counts every from-import as slice 1's, whatever the package",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]",
+  "caught": true
+ },
+ {
+  "change": "the scan compares the whole module of a from-import and not its package",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+  "caught": true
+ },
+ {
+  "change": "the scan forgets the alias of `from a import b as c` and keeps the name",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+  "caught": true
+ },
+ {
+  "change": "the scan follows an attribute chain one step and no further",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]",
+  "caught": true
+ },
+ {
+  "change": "the scan reads the name of a plain call only (setattr(...)), not of a method",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]",
+  "caught": true
+ },
+ {
+  "change": "the scan reads the name of a method only (patch.object(...)), not of a plain call",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+  "caught": true
+ },
+ {
+  "change": "the scan does not follow a dotted string to its package",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]",
+  "caught": true
+ },
+ {
+  "change": "the scan compares the package by its start, so slice 2's own name matches",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]",
+  "caught": true
+ },
+ {
+  "change": "setattr is no longer one of the calls that patch",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+  "caught": true
+ },
+ {
+  "change": "delattr is no longer one of the calls that patch",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]",
+  "caught": true
+ },
+ {
+  "change": "patch is no longer one of the calls that patch",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]",
+  "caught": true
+ },
+ {
+  "change": "patch.object is no longer one of the calls that patch",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]",
+  "caught": true
+ },
+ {
+  "change": "the scan looks at the second argument of a call and not at the first",
+  "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which proposers.py, the module this project imports from it, imports referee at the top (a name set to None in sys.modules is refused whether or not the package is installed)",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which proposers.py imports numpy at the top",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which proposers.py imports scipy at the top",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which proposers.py imports yaml at the top",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which proposers.py imports anthropic at the top, not lazily",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which documents.py, which proposers.py imports, imports numpy",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "a copy of slice 1 in which the __init__.py of the package, which every import runs first, imports numpy",
+  "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py keeps the ANTHROPIC_* variables",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py removes only ANTHROPIC_API_KEY",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py keeps the proxy variables",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py clears the upper-case proxy variables only",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py clears the lower-case proxy variables only",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py does not repoint HOME",
+  "caught_by": "test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py does not repoint USERPROFILE",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py does not repoint XDG_CONFIG_HOME",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets connect through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets connect_ex through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets sendto through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets a name lookup through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets a loopback address through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets a loopback name through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets port 443 through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets a lookup of the API's name through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py does not apply the fixture to every test",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets a unix socket through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py lets an IPv6 socket through",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+  "caught": true
+ },
+ {
+  "change": "the guard of conftest.py refuses datagram sockets only",
+  "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+  "caught": true
+ }
+]

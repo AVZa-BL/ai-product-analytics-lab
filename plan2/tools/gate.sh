@@ -45,6 +45,11 @@ ledger.py ledger.py
 problems.py problems.py
 readers/text.py readers/text.py
 repair.py repair.py
+verify_evidence.py verify_evidence.py
+figures.py figures.py
+verify_figures.py verify_figures.py
+verify_claims.py verify_claims.py
+verify.py verify.py
 PAIRS
 
 if [ -n "$sections" ]; then

@@ -1,0 +1,172 @@
+[
+ {
+  "line": 428,
+  "cells": [
+   "Causal (D14)",
+   "cause: cause, causes, caused, causing; drive: drive, drives, drove, driven, driving, driven by; due to: due to; because: because, because of; owe: owing to; thanks: thanks to; lead to: lead to, leads to, led to, leading to; result in: result in, results in, resulted in, resulting in; responsible: responsible for; attribute: attribute to, attributes to, attributed to, attributing to, attributable to; contribute: contribute to, contributes to, contributed to, contributing to; as a result: as a result; response: in response to; stem: stem from, stems from, stemmed from, stemming from; trigger: trigger, triggers, triggered, triggering; blame: blame, blames, blamed, blaming, culprit; behind: is behind, are behind, was behind, were behind, being behind; explain: explain, explains, explained, explaining, explained by; reason: the reason, is why; lift: lift, lifts, lifted, lifting; boost: boost, boosts, boosted, boosting; effect: effect of, impact of; give rise: give rise to, gives rise to, gave rise to, giving rise to; come from: come from, comes from, came from, coming from; hurt: hurt, hurts, hurting; reduce: reduce, reduces, reduced, reducing; associate: associated with, linked to, tied to; suggest: suggest, suggests, suggested, suggesting; involve: involved in; point to: point to, points to, pointed to, pointing to",
+   "Refused in every section and kind, in hypotheses too.",
+   "as D5",
+   "“The new tutorial of iOS 3.4 may contribute to the iOS fall.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D14 causal"
+  ]
+ },
+ {
+  "line": 429,
+  "cells": [
+   "Confidence (D14)",
+   "likely, unlikely, probably, probable, plausible, plausibly, clearly, certainly, surely, obviously, undoubtedly, evidently, apparently, presumably, definitely",
+   "Refused.",
+   "“iOS 3.4 precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`)",
+   "“The release is the likely explanation.” (as in the Pass) — D14 confidence"
+  ]
+ },
+ {
+  "line": 430,
+  "cells": [
+   "Quantifier, size, evaluation (D6)",
+   "most, mostly, largely, almost, nearly, all of, half, a few, each, every, sharp, sharply, slight, slightly, large, small, big, flat, majority, minority, nobody, no one, none of, good, bad, poor, healthy, strong, weak, benchmark, typical, minor, major, dominant, dominated, dominates, largest, biggest, both",
+   "Refused: the model states the figure or the share, so no threshold exists. `both` stands only in the reversal form of D10.",
+   "“iOS holds 107.5% of the net change.” (where, iOS; cites `split.share_of_change`)",
+   "“Most of the fall is in iOS.” (as in the Pass) — D6 quantifier<br>“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form<br>“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)"
+  ]
+ },
+ {
+  "line": 431,
+  "cells": [
+   "Counterfactual (D6)",
+   "expected, normally, would, without, otherwise, absent",
+   "Refused, except `holding <factor> at its two-period average, <metric> would have <risen / fallen / changed> by <figure>`, which cites a rate, mix, numerator or denominator effect.",
+   "“Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.” (where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`)",
+   "“Without the tutorial, daily active players would have been 6% higher.” (as in the Pass but cites `movement.change_pct`) — D6 counterfactual"
+  ]
+ },
+ {
+  "line": 432,
+  "cells": [
+   "Equivalence (D6)",
+   "unchanged, stable, steady, no change, no effect, no difference, clean, fine, unaffected, no bots, no tracking change, the same as, complete, stayed the same, held at, sound, intact, normal, did not change, did not move, barely, held up, not affected, nothing happened, no sign of",
+   "Refused: a failure to find is not evidence of absence. `complete` is allowed only in `rerun when <ISO date> is complete`.",
+   "as D2, counts",
+   "“Tracking is fine and the data is clean.” (what_moved; cites `check.definition_or_tracking_change`) — D6 equivalence<br>“Android did not change by more than 2.08%.” (where, Android; cites `split.own_change_pct`) — D6 equivalence"
+  ]
+ },
+ {
+  "line": 433,
+  "cells": [
+   "Noise and size of result (D8)",
+   "real, significant, significantly, anomaly, anomalous, abnormal, abnormally, spike, spiked, plunge, plunged, noise, noisy, trend, trending, outlier, surge, surged, unprecedented; unusual, unusually",
+   "Refused. `unusual` only with `larger than all N earlier changes` and `p_min <= p_min_act`.",
+   "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+   "“The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.” (as in the Pass but short) — D8 unusual at n=4"
+  ]
+ },
+ {
+  "line": 434,
+  "cells": [
+   "Range phrases (D8)",
+   "`larger than all N earlier changes` (the declared segment's value may stand before `changes`); `within the range of the N earlier changes`; `cannot be judged: history too short`; `K of M looks exceeded`",
+   "Allowed only with the `range` entry of the declared series and window (`W0` is the base window; `position` `beyond_all` for the first, `within` for the second, `n` below `n_min` for the third), N equal to `n`, the smallest p (`p_min`) in the same sentence, the `looks` entry cited and, for the first, `measured from the median of the N and this change, M` with M the `median` entry. At `edge` neither phrase. **Every loose form is detected** (`greater`, `bigger`, `further`, `more extreme than all or any earlier changes`; `usual`, `normal` or `typical range`, `variation`, `band`; `outside`, `inside` or `within the range`; `largest`, `biggest`, `smallest ... in the history`) and refused unless it is the registered phrase. **In any sentence that cites a `range` entry, comparatives and superlatives are refused outside the registered phrases** (these and `the smallest p this check can give`): than, more, less, least, larger, greater, bigger, deeper, steeper, further, farther, higher, lower, greatest, deepest, steepest, smallest, lowest, highest, best, worst, beyond, outside, inside, exceed, exceeds, exceeded, exceeding, record, ever, never, any earlier, every earlier, all earlier, no earlier.",
+   "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)<br>“The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.” (range, W0; cites `range.current, range.n, range.p_min, looks.m`)",
+   "“The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but cites without range.median) — D8 phrase against the position<br>“The change of -7.99% is outside the usual range of the metric.” (as in the Pass but cites without range.median, range.p_min) — D8 range phrase form<br>“The change of -7.99% is steeper than all 12 earlier changes.” (range; cites `range.current, range.n, looks.m`) — D8 comparative<br>“No earlier change was as large as -7.99%.” (range; cites `range.current, range.n, looks.m`) — D8 comparative<br>Pass 2 but not W0 — D5 window differs"
+  ]
+ },
+ {
+  "line": 435,
+  "cells": [
+   "Time words (D6)",
+   "after, following, since, afterwards, subsequently; when, once, whenever, as soon as, at the time",
+   "The first five are refused in kinds `coincides`, `hypothesis` and `acts`, and elsewhere allowed only with an ISO date in the sentence; **the second five are refused in every kind** (`rerun when <ISO date> is complete` and the frame F6 are registered). `before` is free.",
+   "“iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`)",
+   "“Players churned after the update.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word<br>“iOS daily active players fell 12.07% when the app was updated.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word"
+  ]
+ },
+ {
+  "line": 436,
+  "cells": [
+   "Forecast and persistence (D6)",
+   "will, going forward, continues, continue to, is falling, is rising, keeps falling, next week, extrapolate",
+   "Refused: no forecast entry exists in version 1.",
+   "as D4",
+   "“Daily active players will keep falling.” (what_moved; cites `movement.change_pct`) — D6 forecast"
+  ]
+ },
+ {
+  "line": 437,
+  "cells": [
+   "Verdict, proof, refutation, fit (D14, D15)",
+   "verdict, Referee, cleared, approved, confirm, confirms, confirmed, prove, proves, proved, proven, demonstrate, demonstrates, demonstrated; refutation: contradict, contradicts, contradicted, refute, refutes, refuted, disprove, disproves, disproved, rule out, rules out, ruled out, argue against, argues against, weigh against, weighs against, at odds with, do not support, does not support, undermine, undermines, undermined; fit words: fit, fits, does not fit, is consistent with, matches, agrees with",
+   "Verdict, proof and refutation words are refused (no experiment was reviewed; the fit line says what the data do to a hypothesis). Fit words are refused in a model sentence; `is consistent with` is allowed in kind `coincides`, `matches` and `agrees` in premise agreement (D18).",
+   "“iOS D1 retention of installs rose from 44.34% to 45.85%.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`)",
+   "“The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.” (as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added) — D15 fit word<br>“iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`) — D14 verdict word (refutation words are verdict words)"
+  ]
+ },
+ {
+  "line": 438,
+  "cells": [
+   "Direction (D6)",
+   "up: rose, rise, rises, risen, grew, gained, increased, higher, up, above; down: fell, fall, falls, fallen, dropped, decreased, declined, lost, lower, down, below",
+   "A direction word agrees with the sign of the figure directly after it (D2); else with the order of the figures of a `from A to B` that follows it; else, in the reversal form of D10, with every cited rate term, and in an enumeration of D5 with the named segment; else with the sign of the declared segment's change entry, which must then be cited. `up`, `down`, `above`, `below`, `higher`, `lower`, `fall(s)` and `rise(s)` count only beside a figure (nouns elsewhere).",
+   "“Android rose; its share of the base total is 28.8%.” (where, Android; cites `split.own_change_pct, split.share_base`)",
+   "“Android fell; its share of the base total is 28.8%.” (as in the Pass) — D6 direction"
+  ]
+ },
+ {
+  "line": 439,
+  "cells": [
+   "Share and coincidence (D9, D13)",
+   "accounts for, account for, is concentrated in, are concentrated in, offset, offsets, offsetting; coincides with, coincide with, is consistent with, is one of, precedes",
+   "Only in kind `accounts` (with a split cited) or in the frames of D13.",
+   "as D9",
+   "“iOS accounts for -8.59 pp of the -7.99% change.” (where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`) — D9 share word in kind describes"
+  ]
+ },
+ {
+  "line": 440,
+  "cells": [
+   "Singling out (D13)",
+   "only, sole, single, alone, no other, uniquely, unique, lone",
+   "**Refused in every sentence that declares an event or cites an `event` entry, of any kind** (the frames of D13 close every one in `describes` and `coincides`; a reason or an action has no frame for them); elsewhere `the only` is refused except in the enumeration of D5.",
+   "as D5",
+   "“The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D13 singling-out word"
+  ]
+ },
+ {
+  "line": 441,
+  "cells": [
+   "Closed world (D12)",
+   "**a lemma table, every form written out**; release content: release: release, releases, released, releasing; update: update, updates, updated, updating; patch: patch, patches, patched, patching; rollout: rollout, rollouts, roll out, rolls out, rolled out, rolling out; launch: launch, launches, launched, launching; version: version, versions; redesign: redesign, redesigns, redesigned, redesigning; onboarding: onboarding; tutorial: tutorial, tutorials; feature: feature, features; ship: ship, ships, shipped, shipping; deploy: deploy, deploys, deployed, deploying; push: push, pushes, pushed, pushing; build: build, builds; go live: go live, goes live, went live, going live; acquisition: acquisition: acquisition; advertising: advertising, advertisement, advertisements; store featuring: store featuring; campaign: campaign: campaign, campaigns; promotion: promotion, promotions; sale: sale, sales; offer: offer, offers, offered, offering; discount: discount, discounts, discounted; live event: live event, live events; holiday: holiday: holiday, holidays; season: season, seasons, seasonal; payday: payday, paydays; instrumentation: SDK: SDK, SDKs; tracking change: tracking change, tracking changes; logging: logging; bug: bug, bugs; bots: bot, bots; telemetry: telemetry; definition change: definition change, definition changes; other external: outage: outage, outages; news: news; competitor: competitor, competitors",
+   "A cause word is allowed when a cited event's text or kind holds a form of its lemma, or, in kind `hypothesis` or `acts`, when it belongs to the class of the sentence's `cause_kind`; the short names of the data checks (6) when that check is cited or `gate.unread` lists it.",
+   "“iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.” (coincides, iOS, ev5; cites EVC)",
+   "“iOS daily active players fell 12.07% on the first day the new build shipped.” (as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`) — D12 cause word<br>“A release is dated 2026-12-01.” (as in the Pass but not iOS, ev5; cites `window.as_of`) — D12 cause word without an event"
+  ]
+ },
+ {
+  "line": 442,
+  "cells": [
+   "Mix and rate (D10)",
+   "no mix effect, no rate effect, pure rate change, pure mix, pure, purely, entirely, solely, merely, only in the mix, not in what players do",
+   "Refused in a sentence about a rate or a mix effect.",
+   "as D10",
+   "“The fall in D1 retention of installs is a change in the mix of installs, not in what players do.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`) — D10 refused phrase"
+  ]
+ },
+ {
+  "line": 443,
+  "cells": [
+   "Retention and lifecycle (D19)",
+   "refused: hazard, survival, churn faster, lifetime, left the game, players left, quit, lost for good, gone for good, abandoned, individual players, individual users, final, settled, locked; in kind `hypothesis` only: cohort quality, the release hit everyone; allowed with the interval entries cited: distinguishable from sampling noise, not distinguishable from sampling noise, binomial noise only",
+   "Sentences about the retention or the players' metric. `distinguishable ...` needs `binomial noise only` in the sentence and the `looks` entries cited; `churn`, `churned` cite the `late_arriving_data` check; flows are named as the entries label them (churned: inactive this period).",
+   "“The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`)<br>“New players were 601 on 2026-11-29, against 965 in the previous transition.” (where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`)<br>“5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.” (where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`)",
+   "“5,589 players left the game between 2026-11-22 and 2026-11-29.” (as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added) — D19 retention word<br>“5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.” (as in the Pass but cites without check.late_arriving_data) — D19 churn without the check"
+  ]
+ },
+ {
+  "line": 444,
+  "cells": [
+   "Premise agreement (D18)",
+   "agree: is right, is correct, agrees, matches; disagree: is wrong, is incorrect, differs, overstates, understates, is off",
+   "Agree words need `size_agrees`, `direction_agrees` or `other_metric_agrees` = yes, disagree words = no (for the metric the entry carries). **They stand only in a premise sentence whose cites are brief paragraphs, `premise.size_*`, `premise.direction_*`, `premise.other_metric_*`, `movement` and the retention `definition`**, never beside `premise.cause_*`, an `event` or a `split`.",
+   "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)",
+   "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes"
+  ]
+ }
+]

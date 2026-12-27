@@ -1,0 +1,61 @@
+#00 caught fence: the first surrogate, U+D800, is not replaced -> test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request
+#01 SURVIVED fence: the last surrogate, U+DFFF, is not replaced -> None
+#02 caught fence: a surrogate is deleted, not replaced by U+FFFD -> test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request
+#03 caught fence: the digest is taken before the surrogates are replaced -> test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request
+#04 caught fence: a surrogate is left in the text -> test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request
+#05 caught fence: the digest is a SHA-1, not a SHA-256 -> test_nothing_a_sender_wrote_leaves_its_block[plain]
+#06 caught fence: the end marker carries no digest -> test_nothing_a_sender_wrote_leaves_its_block[plain]
+#07 caught fence: the name is put between quotes as it is, not as a JSON string -> test_nothing_a_sender_wrote_leaves_its_block[a-name-with-a-quote-and-a-line-break]
+#08 SURVIVED fence: the name keeps its non-ASCII characters (and a lone surrogate) as they are -> None
+#09 caught fence: the blank edges of the text are cut -> test_nothing_a_sender_wrote_leaves_its_block[blank-edges-are-kept]
+#10 caught fence: no line break between the opening marker and the text -> test_nothing_a_sender_wrote_leaves_its_block[plain]
+#11 caught fence: the opening marker carries a digest one character short -> test_nothing_a_sender_wrote_leaves_its_block[plain]
+#12 caught feedback_block: the problem lines are joined by spaces, not line breaks -> test_the_repair_block_fences_the_answer_and_the_problem_lines
+#13 caught feedback_block: the problems come before the previous answer -> test_the_repair_block_fences_the_answer_and_the_problem_lines
+#14 caught feedback_block: the problem lines are not fenced -> test_the_repair_block_fences_the_answer_and_the_problem_lines
+#15 caught feedback_block: the previous answer is not fenced -> test_the_repair_block_fences_the_answer_and_the_problem_lines
+#16 caught feedback_block: the previous answer is named like the problems -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#17 SURVIVED feedback_block: the instruction to return the whole corrected answer is cut to one sentence -> None
+#18 SURVIVED DATA_HANDLING: the rule that the end marker must carry the digest of the opening one is left out -> None
+#19 caught repair: one repair is allowed by default -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#20 caught repair: three repairs are allowed by default -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#21 caught repair: 41 problem lines go back before the cut -> test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+#22 caught repair: 39 problem lines go back before the cut -> test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+#23 SURVIVED _feedback_lines: a list of exactly 40 lines is cut as well -> None
+#24 caught _feedback_lines: the count of the lines cut is one too high -> test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+#25 caught _feedback_lines: the cut line is put after the 41st line, not the 40th -> test_a_long_list_of_problems_goes_back_cut_at_forty_lines
+#26 caught _feedback_lines: a problem the model cannot fix is sent back too -> test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[nothing-the-model-can-fix]
+#27 caught _feedback_lines: only the problems the model cannot fix are sent back -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#28 caught run_with_repairs: one repair fewer than allowed is asked for -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#29 caught run_with_repairs: one repair more than allowed is asked for -> test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[no-repair-allowed]
+#30 caught run_with_repairs: the answer is asked for again whether or not a problem was sent back -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#31 caught run_with_repairs: a repair carries the first answer, not the last -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#32 caught run_with_repairs: each repair adds its block to the request of the one before -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#33 caught _with_feedback: the repair block replaces the content of the request -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#34 caught _with_feedback: the repair block comes before the content of the request -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#35 caught _with_feedback: the repair block is added to the system prompt as well -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#36 caught run_with_repairs: an attempt records no feedback sent -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#37 SURVIVED run_with_repairs: an attempt records only the problems the model can fix -> None
+#38 SURVIVED run_with_repairs: attempts are numbered from 0 -> None
+#39 SURVIVED run_with_repairs: on_attempt is never called -> None
+#40 SURVIVED run_with_repairs: a failure of the first call is reported as a failed repair round -> None
+#41 caught run_with_repairs: the failed round is numbered one too high -> test_a_failure_of_the_replay_in_a_repair_round_says_what_was_discarded
+#42 caught run_with_repairs: the count of completed attempts is one too high -> test_a_failure_of_the_replay_in_a_repair_round_says_what_was_discarded
+#43 SURVIVED run_with_repairs: the failure of the proposer is not chained to the error that is raised -> None
+#44 caught run_with_repairs: any exception of the parser is taken for a bad answer -> test_a_bug_in_the_parser_is_not_taken_for_a_bad_answer
+#45 caught run_with_repairs: only the first violation of a bad answer is sent back -> test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+#46 caught run_with_repairs: a violation of the structure has the code MAP, not SCHEMA -> test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+#47 caught run_with_repairs: a violation of the structure is not repairable -> test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+#48 caught run_with_repairs: an answer with the wrong structure after the last attempt is returned, not refused -> test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+#49 caught run_with_repairs: the refusal counts one attempt too few -> test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error
+#50 caught run_with_repairs: the log names the stage draft whatever the request asked -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#51 caught run_with_repairs: the log holds only the last attempt -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#52 caught run_with_repairs: the result holds no problem -> test_at_most_three_calls_and_each_repair_carries_only_the_last_answer
+#53 caught run_with_repairs: the check is never run -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#54 caught run_with_repairs: the default of max_repairs is 0 (a literal) -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#55 SURVIVED Attempt: not frozen -> None
+#56 SURVIVED _with_feedback: only the first problem line is put in the block -> None
+#57 caught _with_feedback: the block is the previous answer, with no problem line and no fence -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#58 caught problems.Problem.line: the line is not made one line (written in T04) -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
+#59 caught problems.Question.line: the line is not made one line (written in T04) -> test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[question]
+#60 caught ledger.one_line: only the line feed breaks a line, not the other breaks str.splitlines knows (written in T02) -> test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[problem]

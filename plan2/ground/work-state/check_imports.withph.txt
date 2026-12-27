@@ -1,0 +1,19 @@
+src/verify.py:21 analyst_iv.proposers Proposer
+tests/test_verify.py:24 analyst_iv.computed computed_facts
+tests/test_verify.py:25 analyst_iv.proposers Feedback ProposerError ProposerResponse ReplayProposer Request
+tests/test_verify.py:26 analyst_iv.readers.csv read_csv
+tests/test_verify.py:27 analyst_iv.referee_bridge RefereeRun
+tests/test_verify_evidence.py:13 analyst_iv.computed computed_facts
+tests/test_verify_figures.py:21 analyst_iv.computed computed_counts_facts computed_facts
+tests/test_verify_figures.py:22 analyst_iv.referee_bridge CountsArm run_counts
+8 imports, 10 problems
+  tests/test_verify.py:24: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify.py:25: analyst_iv.proposers.Feedback is not in the allowed list
+  tests/test_verify.py:25: analyst_iv.proposers.ProposerResponse is not in the allowed list
+  tests/test_verify.py:26: analyst_iv.readers.csv.read_csv is not in the allowed list
+  tests/test_verify.py:27: analyst_iv.referee_bridge.RefereeRun is not in the allowed list
+  tests/test_verify_evidence.py:13: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify_figures.py:21: analyst_iv.computed.computed_counts_facts is not in the allowed list
+  tests/test_verify_figures.py:21: analyst_iv.computed.computed_facts is not in the allowed list
+  tests/test_verify_figures.py:22: analyst_iv.referee_bridge.CountsArm is not in the allowed list
+  tests/test_verify_figures.py:22: analyst_iv.referee_bridge.run_counts is not in the allowed list
