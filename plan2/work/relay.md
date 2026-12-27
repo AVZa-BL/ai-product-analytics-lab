@@ -73,3 +73,42 @@ Where it differs from its task entry:
 
 - Layer 16 broke a T18 test (the gate caught it): test_harness.py took its sentence from the FIRST row of all rule files, and T20's `claims_a.json` sorts before `evidence.json`. It now names its row (`evidence:1:D1-pass`). Rule for every test you write: name the row, file or entry you use; never pick one by position (`next(iter(...))`, `[0]`) or by the count of everything in a directory, because later tasks add files that sort anywhere.
 - A new rule file under tests/data/rules/ must not change what an earlier test sees; the lead runs the whole suite after every layer and a failure in an earlier task's test is fixed in that task's file and block, not by loosening it.
+
+## From T21
+(Check 4, part B: verdict, fit, share, agree words and the lemma tables; 155 tests; contract changes: 0)
+
+For later tasks:
+- The parent must rename this chat to '✅ [done] <original title>' (a subagent has no session-title tool; per CLAUDE.md, use get_session first, then set_session_title).
+- T30 (D13): share_coincidence currently holds the 7 share forms and tests/test_claims_b.py asserts 7; adding coincidence forms means changing that count and the share frame, and 'is consistent with' (kind coincides) is already allowed by the D15 rule only. Frames and rows of D13 and singling out are not here.
+- T36 (mix and rate, retention, lifecycle) and every task that writes event entries: rows of the contract that cite an event or a retention definition (the D12 Pass 'iOS 3.4, a release with ... is dated 2026-11-19.', verdict rows with event or retention cites) are not in claims_b.json yet; add them when the entries exist.
+- Any later test sentence that holds a closed-world word (release, tutorial, sale, build, update, holiday, outage...) needs a cited event holding it, a hypothesis/acts sentence with that cause_kind, or it is refused with 'D12 cause word'; two sentences of T20's tests were changed for this.
+- tests/test_rules.py runs claims_b rows through every check that exists, T22's binding included; at embed time the section's RUN of test_rules.py printed '58 passed' with binding present, so a replay in plan order before T22 shows fewer rows. The red-rules quote says '41 deselected', which also depends on the other rows that exist.
+- The mutation set is reproducible: work/T21/mut_spec.py (72 changes as old/new text) and work/T21/run_mut.py (private copy of the project, PYTHONPATH pointing at it); mutations.json holds the first failing test of each.
+- Messages and codes added: D14 'verdict word', D15 'fit word', D9 'share word in kind <kind>' / 'share word without a split', D12 'cause word' / 'cause word without an event', D6 'direction: ...', D18 'agree word against no' / 'disagree word against yes' / 'agree or disagree words'.
+
+Where it differs from its task entry:
+- tests/test_verify_claims.py (T20's file) is edited in two sentences: 'The _new_ tutorial matched the **iOS** fall.' becomes '... page ...' and 'The page will cause a likely, steady, real rise, most of it, after the sale.' becomes '... after the page.', because the closed world now refuses tutorial and sale where no event is cited. The section re-quotes that file whole and lists it in the commit.
+- The forms file keeps verdict and refutation words in one frame/class 'verdict' (36 records, D14), the six fit words in a class 'fit' (D15, a hypothesis frame), and the closed-world records carry an extra key cause_kind that test_claims_b.py reads (test_each_form.py ignores it). Direction words have no forms records.
+- WORD_CLASSES['share_coincidence'] holds only the 7 share forms (the coincidence words are written where D13 is); the count test asserts 7 and the task that writes D13 must change it.
+- An event's cause words are read from its kind (underscore a space) and its text (fields 2 and 4 on of 'id | date | kind | scope | text'); its id, date and scope are not read.
+- Direction rules where the contract is silent: a change of zero disagrees with both words; words that check 2 reads against figures are left to it; a noun word counts only beside a figure; the change entries of a segment are own_change_pct, change_pct, change_pp, rate_change_pp and change, and one must be cited.
+- test_claims_b.py holds 12 tests and 155 rows (the task text did not give a count); examples_passing counts 46 = 39 (T20 convention) + the 7 rows of claims_b.json.
+- The red outputs were recorded on a private copy of the project holding T20's engine file and the final tests (no binding module), since the shared sandbox is in use by T22; the quoted lines are summary lines only.
+
+## From T22
+(Check 3: binding, kinds and the table of 7.2; 259 tests; contract changes: 0)
+
+For later tasks:
+- The parent renames the chat '✅ [done] <original title>' (a subagent has no session-title tool); no git was run in the sandbox.
+- examples_passing 49 = 39 through T20 + the 10 rows of binding.json; T21's claims_b.json rows (7 so far, still being written) are not counted. The recorded outputs of Step 2 ('48 deselected') and Step 4 ('58 passed' of tests/test_rules.py) include T21's rows and drift with them: re-record at the replay.
+- check_binding reads an event description entry as `id | date | kind | scope | name: text` (5 fields; scope is the 4th, name is the part of the last field before ': '). The change-log task must write descriptions in that form, and an iOS/US 'range' entry once a change-log scope names them; the D11 pair and the D5-metrics examples can then become rows of binding.json.
+- T30 (D13 frames) and T36 (D10/D19, D15/D16) extend verify_binding.py: a hypothesis that declares an event is not asked for its prediction's reads here (it is read through its relation), and no check reads KIND_RULES yet: use it in D15/D16 or delete it at cleanup.
+- verify_binding.py imports the private name _without_quotations from verify_figures; keep them in step if T19's helper is renamed.
+- Mutation tooling (76 changes, private copies, no live-file edit): work/T22/mutate.py with mutations_list.py; 'python3 mutate.py --all' runs every mutation without stopping at the first failure and writes mutation_all.json.
+
+Where it differs from its task entry:
+- binding.json holds 10 rows (4 Pass, 6 Fail), not 13: the Pass that goes with the D8 base-window Fail is already a row of claims_a.json (T20); the D11 Pass and Fail cite the range of iOS and US, which the case's ledger does not hold, so they are two cases of test_verify_binding.py (the Pass is the contract's sentence on put-in range entries; the Fail is the contract's US sentence with the total's range entries cited, declared country=US). The two D5 metrics examples (installs beside the headline; a retention metric beside it) are hand-made cases for the same reason.
+- Depends on gains T19: verify_binding imports _without_quotations from verify_figures (as verify_claims does) to take the quotations of cited brief paragraphs out of a premise sentence before the segment/event name scan; without it claims_a row 20 (D18 Pass) gets 'D5 text names a segment'. The task's dependency list is T15, T16, T18 only; T19 is layer 15, so order is unaffected.
+- KIND_RULES is kept exactly as the scaffold defines it (the typed fields each kind may fill) and nothing reads it; the cite rules by kind live in draft.SECTION_RULES (reused, not retyped) plus _ONLY (retention definition, parameters L) and _READS (what each prediction reads) in verify_binding.py.
+- Rules beyond the task's list, from contract 7.2 and 8.3: kind and family per section (D5 kind not allowed / family not allowed, 8 sections x 20 locations x 5 kinds tested), a hypothesis cites an entry its predicts reads (D5 prediction not read; those entries are of the metric they read), an (other) group in an enumeration is one 'enumeration incomplete' line, and the premise's brief quotations are not read as names.
+- The caps of 7.2 are not checked here: draft.check_sizes already enforces MAX_SENTENCES (5,4,4,16,6,6,4,6 = 51), so no cap check or cap test was added.

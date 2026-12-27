@@ -1,7 +1,0 @@
-15 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-form-that-the-text-does-not-hold]'] 1 failed, 38 passed in 23.42s
-16 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-word-of-the-kind]'] 1 failed, 35 passed in 18.80s
-17 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[another-form-of-a-lemma-of-the-text]'] 1 failed, 36 passed in 18.71s
-18 True ['tests/test_claims_b.py::test_a_cause_word_is_read_in_the_kind_of_a_cited_event_with_its_underscore_a_space'] 1 failed, 43 passed in 20.70s
-19 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[the-scope-of-the-event-is-not-its-text]'] 1 failed, 40 passed in 16.50s
-20 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[another-entry-that-holds-the-word]'] 1 failed, 42 passed in 16.01s
-21 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind[describes-campaign-promotion-True]'] 1 failed, 47 passed in 17.15s

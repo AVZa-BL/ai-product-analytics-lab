@@ -1,4 +1,0 @@
-35 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-word-of-check-2-is-left-to-it]'] 1 failed, 15 passed in 22.36s
-44 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]'] 1 failed, 25 passed in 21.24s
-46 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]'] 1 failed, 25 passed in 19.32s
-48 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-rate-change-of-the-segment-is-its-change]'] 1 failed, 26 passed in 20.32s

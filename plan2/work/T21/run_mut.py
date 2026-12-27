@@ -21,7 +21,7 @@ for i in (ONLY if ONLY is not None else range(start, len(M), step)):
     open(target, "w").write(text)
     t = time.time()
     r = subprocess.run([py, "-m", "pytest", *tests, *([] if os.environ.get("NOX") else ["-x"]), "-q", "--tb=no", "-rf"], cwd=d, env=env, capture_output=True, text=True)
-    failed = re.findall(r"^(?:FAILED|ERROR) (\S+?\]?)(?: - .*)?$", r.stdout, re.M)
+    failed = re.findall(r"^(?:FAILED|ERROR) (.+?)(?: - .*)?$", r.stdout, re.M)
     tail = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-200:]
     results.append({"i": i, "change": change, "caught_by": failed[0] if failed else "", "all_failed": failed, "caught": bool(failed), "tail": tail, "secs": round(time.time() - t)})
     print(i, bool(failed), failed[:1], tail, flush=True)

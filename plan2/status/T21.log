@@ -4,3 +4,6 @@
 2026-12-27T17:37:09Z code written: verify_claims.py (lemma tables, verdict/fit, share, direction, closed world, agreement); running tests
 2026-12-27T17:40:32Z green: 736 passed (claims_b, each_form, verify_claims); ruff, headers, imports clean; T20 test sentences edited (tutorial, sale)
 2026-12-27T18:32:23Z T21 mutations done: 72 changes, all refused (work/T21/mutations.json); 3 rows cut with evidence
+2026-12-27T18:36:10Z T21 template written, expanding
+2026-12-27T18:39:04Z T21 section expanded (sections/T21.md, check_sections 0 problems)
+2026-12-27T18:40:13Z T21 done: result written (155 tests, 72 mutations all refused, section clean)

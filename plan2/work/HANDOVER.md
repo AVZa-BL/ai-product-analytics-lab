@@ -1,13 +1,13 @@
 # Handover (kept current; read first after a container loss)
 
-Updated 2026-12-27 17:45 UTC. LAYER 16 (T20) DONE: 454 new tests, gate PASS 2,485 passed (after fixing T18's test_harness.py: ROW is now the named row evidence:1:D1-pass, in the sandbox and in sections/T18.md), check_sections 94 blocks 0 problems. LAYER 15 (T19) DONE: 784 new tests, gate PASS 2,031 passed, check_sections 89 blocks 0 problems. LAYER 14 (T18) DONE: 59 tests, gate PASS with 1,247 passed, check_sections 0 problems; work/relay.md holds the notes of finished tasks (python3 work/relay_add.py Tnn after each layer); tools/stale_terms.sh sections must print 0 hits after each layer.
+Updated 2026-12-27 18:55 UTC. LAYER 17 (T21+T22) DONE: gate PASS 3,070 passed, check_sections 101 blocks 0 problems; T22 depends_on gained T19 in final.json (work/check_deps.py audits imports against depends_on; its T07/T10 hits are false positives: later tasks modify those files); T21 edited two sentences of T20's tests/test_verify_claims.py. LAYER 16 (T20) DONE: 454 new tests, gate PASS 2,485 passed (after fixing T18's test_harness.py: ROW is now the named row evidence:1:D1-pass, in the sandbox and in sections/T18.md), check_sections 94 blocks 0 problems. LAYER 15 (T19) DONE: 784 new tests, gate PASS 2,031 passed, check_sections 89 blocks 0 problems. LAYER 14 (T18) DONE: 59 tests, gate PASS with 1,247 passed, check_sections 0 problems; work/relay.md holds the notes of finished tasks (python3 work/relay_add.py Tnn after each layer); tools/stale_terms.sh sections must print 0 hits after each layer.
 
 State: R2 done. Sections T00-T17 (sections/T00.md ... T17.md) are re-based onto main's light slice 1 (07c17df) and replayed:
 `bash work/replay_b.sh b T00 ... T17` gave 94 files, 94 commands, 0 output differences, 0 fatal, 1,188 passed; tools/gate.sh PASS;
 the replayed tree equals rebase/reference/tree (apart from docs/). final.json has the editors' patches merged (check_final --contract 0/0,
 check_coverage 0/0 against base2). The oracle exports are rebuilt in ground/oracle-reuse/data (ground/verify.md is the recount).
 
-Next: R3, build the next layer with wf-build3.js: Workflow({scriptPath: P2/wf-build3.js, args: {layers: [17]}}) (layers 14-16 = T18-T20 are done; layer 17 = T21+T22;
+Next: R3, build the next layer with wf-build3.js: Workflow({scriptPath: P2/wf-build3.js, args: {layers: [18]}}) (layers 14-17 = T18-T22 are done; layer 18 = T23+T24;
 layers 14..31 = T18..T38; T38 is manual). After each layer: check_contract, tools/gate.sh sandbox2/analyst-iv-diagnose sections,
 check_sections --latest-per-file, add new derived pairs to tools/gate.sh, bash backup.sh "<label>". Partial replays after T25 and T32.
 Then R4 (assembly, full replay, critique, fixes, mutation run) and R5 (phase F). Rules: rebase/RULES.md + REV8.md; owner decisions:

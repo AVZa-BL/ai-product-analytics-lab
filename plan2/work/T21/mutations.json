@@ -46,7 +46,7 @@
  },
  {
   "change": "fit: `agrees with` allowed in every section",
-  "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[agrees with-fields4-False]",
+  "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[agrees with-fields6-True]",
   "caught": true
  },
  {
