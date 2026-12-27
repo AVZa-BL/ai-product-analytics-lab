@@ -364,5 +364,95 @@
   "caught_by": "test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[problem]",
   "caught": true,
   "file": "src/analyst_iv_diagnose/ledger.py"
+ },
+ {
+  "change": "_attempt_line: the line names the model, not the stage",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempt_line: attempts are counted from 0",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempt_line: the problems counted are the lines sent back",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempt_line: the number of problems is not named",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the stage is written under the key task",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the stage is left out",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the model is left out",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the raw answer is left out",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: a problem is written as its message, not as the line it gave",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the feedback sent is left out",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "_attempts_json: the problems and the feedback sent change places",
+  "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+  "caught": true,
+  "file": "src/analyst_iv_diagnose/report.py"
+ },
+ {
+  "change": "blanks: the soft hyphen is not in the table",
+  "caught_by": "",
+  "caught": false,
+  "file": "tests/blanks.py"
+ },
+ {
+  "change": "blanks: the tags range is not in the table",
+  "caught_by": "",
+  "caught": false,
+  "file": "tests/blanks.py"
+ },
+ {
+  "change": "blanks: the first range starts at a printed character (the registered sign)",
+  "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+  "caught": true,
+  "file": "tests/blanks.py"
+ },
+ {
+  "change": "blanks: the Braille blank is a Braille letter",
+  "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+  "caught": true,
+  "file": "tests/blanks.py"
  }
 ]

@@ -393,7 +393,7 @@ Every item below is parsed from the contract or the design by `tools/check_cover
 | Item | Tasks | What it does |
 | --- | --- | --- |
 | `5: numbers the brief's paragraphs and the header's lines as parsed facts` | T02, T04 | the door (copy) and the header facts |
-| `5: the only model call before the draft, task map; none without a brief` | T17, T25 | premise task; wired in the model steps |
+| `5: the only model call before the draft, stage mapping; none without a brief` | T17, T25 | premise task; wired in the model steps |
 | `5: a failed check withholds the entries it names` | T07 | computed_table withholding |
 | `5: Code decides what may be said` | T07, T15, T28 | checks, ranges, blockers; allowed actions; per-event gates |
 | `5: failed sentences go back with the reason at most twice, then are dropped and listed by code and place, never by text` | T24, T25 | repair loop and Not supported |
@@ -447,11 +447,11 @@ Every item below is parsed from the contract or the design by `tools/check_cover
 | `9: checks, ranges, blockers, the premise state, allowed actions, the gate line and the three gate entries of every event` | T07, T15, T28 | gates.py |
 | `9: the premise task: request, schema, quote check, premise entries` | T17 | quotes.py, premise.py |
 | `9: the number matcher; the typed sentence, strict parse, size checks, prompt` | T16, T19 | figures.py, draft.py |
-| `9: the six checks and their composition (copies for 1, 2, 4 and verify.py; new for 3, 5, 6)` | T18, T19, T20, T22, T23, T25 | the check modules and verify.py |
+| `9: the six checks and their composition (adapted for 1, 2, 4 and verify.py; new for 3, 5, 6)` | T18, T19, T20, T22, T23, T25 | the check modules and verify.py |
 | `9: Markdown and JSON, the tables printed by code, the final-text check` | T08, T09, T24 | tables.py, report.py |
 | `9: the pipeline (step 1: without the model steps)` | T10, T25 | diagnose.py, cli.py |
 | `9: Layering, no cycle` | T03, T04, T05, T10 | the plan builds the layers in this order |
-| `9: The proposer interface (propose(request, feedback)) is slice 1's, imported` | T25 | ReplayProposer in the tests |
+| `9: The proposer interface (propose(request), with Request.stage one of mapping and draft) is slice 1's, imported` | T25 | ReplayProposer in the tests |
 | `9: Output files: diagnosis.md, diagnosis.json` | T09, T10 | report writer; the command |
 | `10: A file that cannot be read as a table or a text` | T02, T05 | refusals, exit 2 |
 | `10: A table that reads but has holes` | T05, T10 | rows_complete fails, fix_tracking offered |
@@ -460,7 +460,7 @@ Every item below is parsed from the contract or the design by `tools/check_cover
 | `10: The model call fails or returns an invalid structure` | T25 | refuse, exit 4 |
 | `10: Verification still failing after two repairs` | T25 | drop and list, exit 1 |
 | `10: The ledger and change-log limits are in contract 3.6` | T10, T26 | 400,000 characters; 30 events |
-| `10: Exit statuses as in slice 1` | T10 | the six codes |
+| `10: Exit statuses (this package's own)` | T10 | the six codes |
 | `11: Reference values` | T06, T11, T13, T14, T31, T33 | literals typed from sources |
 | `11: Location grammar` | T03 | round trip |
 | `11: Readers` | T02, T05, T26, T31, T33 | one malformed fixture per refusal; hole fixtures |
@@ -470,13 +470,12 @@ Every item below is parsed from the contract or the design by `tools/check_cover
 | `11: End to end, offline` | T25, T36 | clean, blockers, retention replays |
 | `11: The gate on generated tables` | T29, T35 | three seeds: the order rule |
 | `11: Case files` | T01, T36 | md5 guard; case_numbers.py deleted at the end |
-| `11: Copy drift` | T02 | hash of each kept definition |
 | `11: Independence and guards` | T00, T16 | the scan; schemas.py |
 | `11: Live run` | T38 | manual |
 | `11: Causal-word refusal is tested by the word rows` | T20 | no scenario |
 | `12: Cut line: after step 4` | T25 | the layers of steps 1 to 4 end here |
 | `12: they are built one after another` | T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36 | steps 5 to 7 are in sequence |
-| `13: 10,100 to 11,200` | T25, T37 | the plan totals about 10,800 (8,064 before the cut line) |
+| `13: 10,700 to 11,800` | T25, T37 | the plan estimates about 11,480 (8,650 before the cut line) |
 | `13: Task sections` | T38 | the plan has 39 tasks; see the refinements |
 | `13: the model layer` | T19, T20, T21 | the riskiest block first |
 | `13: retention (real exports unseen, the headline mode)` | T33, T34 |  |

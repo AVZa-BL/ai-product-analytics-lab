@@ -10,11 +10,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Final
 
-from analyst_iv.ledger import Entry, Ledger
 from analyst_iv.proposers import Proposer, Request
-from analyst_iv.repair import Attempt, AttemptLog
 
+from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.quotes import TEXT_SCHEMA
+from analyst_iv_diagnose.repair import Attempt, AttemptLog
 
 PREMISE_FIELDS: Final[tuple[str, ...]] = (
     "size_quote",

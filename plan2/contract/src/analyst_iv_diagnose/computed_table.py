@@ -12,8 +12,6 @@ from datetime import date
 from fractions import Fraction
 from typing import Final
 
-from analyst_iv.ledger import Fact, Ledger
-
 from analyst_iv_diagnose.cohorts import ContrastResult, InstallsResult, RetentionCell
 from analyst_iv_diagnose.decompose import (
     AdditiveSplit,
@@ -24,6 +22,7 @@ from analyst_iv_diagnose.decompose import (
 )
 from analyst_iv_diagnose.events import Candidates, Coverage, Relation
 from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.ledger import Fact, Ledger
 from analyst_iv_diagnose.lifecycle import Transition
 from analyst_iv_diagnose.parameters import EntryClass
 from analyst_iv_diagnose.periods import Windows

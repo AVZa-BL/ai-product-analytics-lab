@@ -1,0 +1,56 @@
+{
+ "name": "fixtures",
+ "files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/build_case.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/case_ledger.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/case_files.md5",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/fixtures.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/data_recipes_run.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/fixtures.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/fixtures.summary.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/figures_check.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/figures_check.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/run_recipes.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes_run.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/ledger_probe.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/make_fixtures_json.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/casefiles"
+ ],
+ "counts": "Fixtures: 15 named in the contract table (lines 13-28: 14 rows, installs_up and installs_small share line 26; the contract states no number) = 6 data (partial_failed, noretention, tier, daypair, retention6w, campaign_logged) + 9 ledger (short, tiny, within, lean, ratio, weekcohorts, installs_up, installs_small, rise); fixtures.json holds 16 records (the case + 15), 29 puts and 13 removes in machine form (+1 inferred put for tier). Case files: 7, md5 equal to the pinned SUMS (pinning test passes, 23.9 s); players.csv 116,229 rows, 3.5 MB. Case ledger at T17: 148 entries = 20 parsed (2 brief paragraphs + 18 header lines) + 128 computed; by family: parameters 20, window 10, check 10, movement 4, split 54, range 18, looks 5, premise 7; 8 of the 18 families of 3.4 have entries, 10 have none (funnel, event, relation, candidates, coverage, lifecycle, retention, installs, contrast, gate); 0 gate entries; withheld E82, E115, E118. Contract-derived counts of absent families: coverage 4, gate 18 (6 events x 3), event 12 / 13 / 18 depending on open issue 11. Figures checked: 84 (files 40, ledger 36, stand-in 8); 76 agree, 8 differ, all 8 build-stage. Data recipes: 6; run at T17: 4 (partial_failed, noretention as baseline, tier with my one-value assumption, daypair without --players); not run: 2 (retention6w, campaign_logged). Ledger recipes mimicked by real runs: short, tiny, within, lean. Flags at T17: --header --breakdown --current --base --no-model --out --force --help; missing against contract 2.1: --brief --retention --changelog --players.",
+ "differences_from_contract_statements": [
+  "No contract error found: every figure the contract states about the case that could be computed agrees (76 of 84); the 8 that differ are build-stage (T17 lacks the input or family).",
+  "premise.cause_event: contract ev5 (line 264/455 context), T17 ledger none (no change log).",
+  "premise.other_metric_agrees: contract yes: ..., T17 not_computable (no retention table).",
+  "check (all) n_not_checkable: contract line 386 says 3 (with players file), T17 gives 4; n_passed inferred 4 (window_shape, rows_complete, parts_sum_to_total, players_tie_out), T17 gives 3.",
+  "looks: contract case m 7 / k 3 (line 268), noretention m 4 / k 2 (line 19), T17 m 2 / k 1 (iOS and Android series need the log, intervals need retention); the arithmetic of 4.11 (4+3+0=7; exceeded total, iOS, total interval = 3) was checked independently.",
+  "headline change value: the contract writes 454.3 only in the rise recipe (line 27); the case's -454.3 is the ledger value (5234.4 - 5688.7).",
+  "Real code against recipes: tiny and within: the real code builds no onset and no onset_days entry (recipe tiny sets onset none and leaves onset_days 5; recipe within leaves onset 2026-11-25 and onset_days 5); short: real min 0.14 (recipe keeps -1.95).",
+  "partial_failed (line 18): the built withholding also covers funnel, and lifecycle for W1, and premise entries that restate the movement (size_agrees, direction_agrees, other_metric_agrees); the contract's list does not name them (not observable on the case except the premise entries).",
+  "CLI at T17 has no --brief, --retention, --changelog, --players (contract 2.1 lists all four); --out is required.",
+  "Matches worth stating: window dates for the day pair read exactly 'base 2026-11-22; current 2026-11-29 (a day against the same weekday a week earlier)'; gen_retention 0 of 42 differ (line 22); generator line counts 141/102/39/181 (line 11); lean real run gives n_passed 2, n_failed 0, n_not_checkable 5."
+ ],
+ "open_issues": [
+  "1. Fixture count not stated; 15 names in 14 rows (line 26 holds two). Read: 15 + the case.",
+  "2. short/tiny (lines 15-16): 'the total's' names no window; read W1. short leaves median/min/max unchanged (D8 Fail line 433 quotes median 0.49 at n=4); a real 42-day run gives min 0.14, the recipe keeps -1.95.",
+  "3. tiny (line 16): onset_days (case 5; exists only with a date onset, line 137), median/min/max, looks.k, relation/candidates (4.9 lines 138/241: only at beyond_all; D8 line 453: below n_min no onset, no relation) not said; families touched lists range only. Read: only the 4 stated entries change. Real 28-day run: no onset and no onset_days entry at all, looks k 0.",
+  "4. within (line 17): onset 2026-11-25 and onset_days 5 left in place by the recipe, though 4.3 gives onset entries for beyond_all; real code builds neither at within.",
+  "5. lean (line 23): 'five checks in all' read as five not_checkable (n_passed 2, n_failed 0, n_not_checkable 5; real run agrees); no state text given for parts_sum_to_total / players_tie_out (form only, 3.4 line 130); base must be set B (with players); gate.unread of each of the 6 events gains 'parts sum to total' and 'players tie-out', order not stated.",
+  "6. ratio (line 24): base ledger not named (read set C, six-week table, retention headline); effect on movement/split/funnel/range of a retention headline outside the recipe; gate.rival and gate.unread not mentioned; 'every gate.state' read as the 6 events' gate entries; relation and candidates removed by family.",
+  "7. weekcohorts (line 25): installs_onset exists only with 42 days (line 143), so on the two-week case that remove matches nothing (the harness rule 'a remove that matches nothing raises' would fire); relation.installs_lag not mentioned; read: the three stats removed from all, iOS and Android rows.",
+  "8. tier (lines 20, 383): no rule for assigning tier values or their number; D2 row 'Tier `2` fell 3.10%' not reproducible by any natural grouping (probe: -9.78/-7.33/-5.24, -8.34/-7.62, -8.65/-8.37/-6.92, -19.4/+21.2); the one-value run gives -7.99. Inferred minimal form: a ledger override split|dim=tier|seg=tier=2|own_change_pct = -3.10 (in fixtures.json, precision inferred).",
+  "9. installs_up/installs_small/rise (lines 26-27): installs.base/current unchanged?; dim=platform in the segment row's location? (grammar allows dim optional); positive pct2 text read '15.00' (no plus); rise: 'the below entries' read as iOS only whereas the family rule (line 143) gives every row above entries for a rising headline; movement.base/current, split, range, relation of a rising headline not mentioned.",
+  "10. event family (line 137): 'start, end, rollout_share (words; only those the log gives)': is end written when the log leaves it empty (case: 5 of 6 events)? Entry count 12, 13 or 18.",
+  "11. daypair (line 21): base file set not named (read: A + players file as the built day_pair set), header form (keys or --current/--base) open; players tie-out/lifecycle not observable at T17.",
+  "12. tier D2 row is classed 'data' in the table but needs only one split entry; the ledger form above would serve.",
+  "13. campaign_logged row text: appended as file-order 7th row so it is ev7 (line 28); the exact CSV row 2026-11-23,,campaign,platform=iOS,,iOS paid acquisition pause: iOS paid user acquisition paused is derived from the table cell and the case log header (start,end,kind,scope,rollout_share,text)."
+ ],
+ "not_checked": [
+  "Entry texts and ledger order of the 10 families absent at T17 (relation, candidates, coverage, event, lifecycle, retention, installs, contrast, funnel, gate); only the numbers behind them were computed independently (files) or read from the stand-in.",
+  "looks m 10 / k 5 for retention6w (line 268): arithmetic of the contract text only; the retention range of the total and the contrast intervals are not computed by any code.",
+  "The gate line printed at 9.4 for ev5 (no gate entries exist); only its inputs from the ledger (n 12, p_min 0.0769, beyond_all, base window within, share 107.5 vs 71.2) were confirmed.",
+  "retention6w and campaign_logged effects, and ratio, weekcohorts, installs_up, installs_small, rise on real code (no flag, no computation, no family).",
+  "That the contract's 165 example sentences agree with the rules (not part of this task).",
+  "The old oracle's exports were not used or compared (lost).",
+  "One read-only `git status` was run by mistake once in the ref tree (empty output) against the rule 'never run git'; nothing else touched git; no file outside ground/ was written; the ref tree is unchanged by me (another agent edited repair.py at 11:45; case ledger rebuilt after is byte-identical)."
+ ]
+}

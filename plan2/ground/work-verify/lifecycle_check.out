@@ -1,0 +1,5 @@
+player days 2026-11-09 to 2026-11-29 21 days; 116229 rows
+W1 (11-22 -> 11-29): {'new': 601, 'retained': 408, 'resurrected': 4192, 'churned': 5589, 'active_before': 5997, 'active_after': 5201, 'quick': 0.8575773841474325}
+W0 (11-15 -> 11-22): {'new': 965, 'retained': 481, 'resurrected': 4551, 'churned': 5536, 'active_before': 6017, 'active_after': 5997, 'quick': 0.9963872832369942}
+players_tie_out: every day's distinct players equals the table's total: True (21 days)
+contract: new 601 (W1) vs 965 (previous); churned 5,589 of 5,997; -> OK

@@ -1,0 +1,77 @@
+=== /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ref/.venv/bin/python -B oracle-reuse/data/examples.check.py
+records                       169
+printed cells (with a cell)   168   (+2 D17 report-text cells that have no record: 170)
+repeat_of set (skipped)       5
+run sentences (repeat_of null) 164   (incl. 1 not printed)
+Pass                          70
+Fail                          99
+unsettled                     6
+with cites_unresolved         103
+cites / unresolved            786 / 508
+per contract section (records, Pass, Fail):
+  8.1     5    2    3
+  8.2    24   12   12
+  8.3    43   19   24
+  8.4    43   15   28
+  8.5    14    9    5
+  8.6    40   13   27
+OK: all assertions held
+exit=0
+=== /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ref/.venv/bin/python -B oracle-reuse/data/lists.check.py
+forms per class (each_form_lists.json):
+  causal                        97
+  confidence                    15
+  quantifier                    39
+  counterfactual                 6
+  equivalence                   25
+  noise                         19
+  noise_unusual                  2
+  range_comparative             35
+  time_after                     5
+  time_when                      5
+  forecast                       9
+  verdict                       14
+  refutation                    22
+  fit                            6
+  share                          7
+  coincidence                    5
+  singling_out                   8
+  closed_world                  95
+  mix_rate                      11
+  retention_refused             15
+  retention_hypothesis_only      2
+  premise_disagree               6
+  premise_agree                  4
+  absence                        8
+  free_text_marker              32
+total forms 492  (8.4: 452, 8.3 D13 absence: 8, 8.6 D16 markers: 32)
+total less the 5 coincidence forms: 487 (the design's 487)
+battery rows 9: refused 7, passes 2
+known passes: 8 sentences + 1 pointer row to the battery pair; 11 further wordings named as passing
+OK
+exit=0
+=== /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ref/.venv/bin/python -B ex-A.check.py
+OK: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.A.json
+records: 168 | rows: 55 | pass: 69 | fail: 99 | repeats: 5 | cells 1 to 170
+  8.1: rows 2, records 5 (pass 2, fail 3, repeats 0)
+  8.2: rows 11, records 24 (pass 12, fail 12, repeats 0)
+  8.3: rows 14, records 43 (pass 19, fail 24, repeats 0)
+  8.4: rows 17, records 42 (pass 14, fail 28, repeats 2)
+  8.5: rows 3, records 14 (pass 9, fail 5, repeats 2)
+  8.6: rows 8, records 40 (pass 13, fail 27, repeats 1)
+  events cited by a record's `event` field: ['ev1', 'ev2', 'ev4', 'ev5', 'ev6', 'ev7']
+  fixtures used: ['campaign_logged', 'case', 'daypair', 'installs_small', 'installs_up', 'lean', 'noretention', 'partial_failed', 'ratio', 'retention6w', 'rise', 'short', 'tier', 'tiny', 'weekcohorts', 'within']
+  fields the contract does not state, written `?`: 4 metric, 1 expect.relation
+  run_check records with expect: 16 | records with a prior: 22
+exit=0
+=== /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ref/.venv/bin/python -B ex-B.check.py
+records 179 in 56 rows (pass 79, fail 100); repeat_of set on 16
+  section 8.1: 5 records, 2 Pass, 3 Fail, 0 repeat_of
+  section 8.2: 24 records, 12 Pass, 12 Fail, 0 repeat_of
+  section 8.3: 45 records, 20 Pass, 25 Fail, 2 repeat_of
+  section 8.4: 48 records, 20 Pass, 28 Fail, 8 repeat_of
+  section 8.5: 14 records, 9 Pass, 5 Fail, 2 repeat_of
+  section 8.6: 43 records, 16 Pass, 27 Fail, 4 repeat_of
+records over a cap of 7.1 (cell, text length, cites): [(3, 439, 1), (159, 581, 18)]
+OK
+exit=0

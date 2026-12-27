@@ -155,6 +155,8 @@ m("Word reader: hidden text is looked for under another name", DOC, 'root.iter(_
 m("Word reader: a vanish mark switched off by 0 is hidden text", DOC, '("0", "false", "off")', '("false", "off")')
 m("Word reader: a vanish mark switched off by false is hidden text", DOC, '("0", "false", "off")', '("0", "off")')
 m("Word reader: a vanish mark switched off by off is hidden text", DOC, '("0", "false", "off")', '("0", "false")')
+m("Word reader: a vanish mark with no value is not hidden text", DOC, '("0", "false", "off")', '("0", "false", "off", None)')
+m("Word reader: a vanish mark with the value 1 is not hidden text", DOC, '("0", "false", "off")', '("0", "false", "off", "1")')
 m("Word reader: a vanish mark is hidden text only when it is switched off", DOC, 'mark.get(_W + "val") not in ("0", "false", "off")', 'mark.get(_W + "val") in ("0", "false", "off")')
 m("Word reader: the value of a vanish mark is read without its namespace", DOC, 'mark.get(_W + "val")', 'mark.get("val")')
 m("Word reader: a file is refused for hidden text only when every mark hides", DOC, 'any(mark.get(_W + "val") not in', 'all(mark.get(_W + "val") not in')

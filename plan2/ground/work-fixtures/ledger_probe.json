@@ -1,0 +1,196 @@
+{
+ "case (98 days) range": {
+  "questions": [],
+  "range": {
+   "W1.current": "-7.99",
+   "W1.n": "12",
+   "W1.p_min": "0.0769",
+   "W1.five_percent_n": "19",
+   "W1.median": "0.49",
+   "W1.min": "-1.95",
+   "W1.max": "2.36",
+   "W1.position": "beyond_all",
+   "W1.onset": "2026-11-25",
+   "W1.onset_days": "5",
+   "W0.current": "0.14",
+   "W0.n": "11",
+   "W0.p_min": "0.0833",
+   "W0.five_percent_n": "19",
+   "W0.median": "0.86",
+   "W0.min": "-1.95",
+   "W0.max": "2.36",
+   "W0.position": "within"
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; checkable with: data_through in the header",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier export",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given; checkable with: a definition_change or tracking_change row in the change log",
+   "players_tie_out.state": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "looks": {
+   "m": "2",
+   "k": "1",
+   "m_series": "2",
+   "m_intervals": "0",
+   "m_contrasts": "0"
+  },
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "range_view": [
+   "RangeView(position='beyond_all', n=12, p_min=Fraction(769, 10000), base_position='within', base_window_unusual=False)"
+  ]
+ },
+ "short = last 42 days (n 4)": {
+  "questions": [],
+  "range": {
+   "W1.current": "-7.99",
+   "W1.n": "4",
+   "W1.p_min": "0.2000",
+   "W1.five_percent_n": "19",
+   "W1.median": "0.49",
+   "W1.min": "0.14",
+   "W1.max": "2.36",
+   "W1.position": "beyond_all",
+   "W1.onset": "2026-11-25",
+   "W1.onset_days": "5",
+   "W0.current": "0.14",
+   "W0.n": "3",
+   "W0.p_min": "0.2500",
+   "W0.five_percent_n": "19",
+   "W0.median": "0.86",
+   "W0.min": "0.49",
+   "W0.max": "2.36",
+   "W0.position": "cannot_be_judged"
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; checkable with: data_through in the header",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier export",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given; checkable with: a definition_change or tracking_change row in the change log",
+   "players_tie_out.state": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "looks": {
+   "m": "2",
+   "k": "1",
+   "m_series": "2",
+   "m_intervals": "0",
+   "m_contrasts": "0"
+  },
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "range_view": [
+   "RangeView(position='beyond_all', n=4, p_min=Fraction(1, 5), base_position='cannot_be_judged', base_window_unusual=False)"
+  ]
+ },
+ "tiny = last 28 days (n 2)": {
+  "questions": [],
+  "range": {
+   "W1.current": "-7.99",
+   "W1.n": "2",
+   "W1.p_min": "0.3333",
+   "W1.five_percent_n": "19",
+   "W1.median": "0.14",
+   "W1.min": "0.14",
+   "W1.max": "0.49",
+   "W1.position": "cannot_be_judged",
+   "W0.current": "0.14",
+   "W0.n": "1",
+   "W0.p_min": "0.5000",
+   "W0.five_percent_n": "19",
+   "W0.median": "0.31",
+   "W0.min": "0.49",
+   "W0.max": "0.49",
+   "W0.position": "cannot_be_judged"
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; checkable with: data_through in the header",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier export",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given; checkable with: a definition_change or tracking_change row in the change log",
+   "players_tie_out.state": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "looks": {
+   "m": "2",
+   "k": "0",
+   "m_series": "2",
+   "m_intervals": "0",
+   "m_contrasts": "0"
+  },
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "range_view": [
+   "RangeView(position='cannot_be_judged', n=2, p_min=Fraction(3333, 10000), base_position='cannot_be_judged', base_window_unusual=False)"
+  ]
+ },
+ "lean = no (total) rows": {
+  "questions": [],
+  "range": {
+   "W1.current": "-7.99",
+   "W1.n": "12",
+   "W1.p_min": "0.0769",
+   "W1.five_percent_n": "19",
+   "W1.median": "0.49",
+   "W1.min": "-1.95",
+   "W1.max": "2.36",
+   "W1.position": "beyond_all",
+   "W1.onset": "2026-11-25",
+   "W1.onset_days": "5",
+   "W0.current": "0.14",
+   "W0.n": "11",
+   "W0.p_min": "0.0833",
+   "W0.five_percent_n": "19",
+   "W0.median": "0.86",
+   "W0.min": "-1.95",
+   "W0.max": "2.36",
+   "W0.position": "within"
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; checkable with: data_through in the header",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "not_checkable: the breakdown has no (total) row; checkable with: a (total) row in the breakdown",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier export",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given; checkable with: a definition_change or tracking_change row in the change log",
+   "players_tie_out.state": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+   "(all).n_passed": "2",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "5"
+  },
+  "looks": {
+   "m": "2",
+   "k": "1",
+   "m_series": "2",
+   "m_intervals": "0",
+   "m_contrasts": "0"
+  },
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "range_view": [
+   "RangeView(position='beyond_all', n=12, p_min=Fraction(769, 10000), base_position='within', base_window_unusual=False)"
+  ]
+ }
+}

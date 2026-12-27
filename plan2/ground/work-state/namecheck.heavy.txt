@@ -1,0 +1,140 @@
+figures.py:56 analyst_iv_diagnose.vocab Unit ok
+verify.py:23 analyst_iv_diagnose.draft DraftReport ok
+verify.py:23 analyst_iv_diagnose.draft Dropped ok
+verify.py:23 analyst_iv_diagnose.draft build_request ok
+verify.py:23 analyst_iv_diagnose.draft check_sizes ok
+verify.py:23 analyst_iv_diagnose.draft parse_report ok
+verify.py:24 analyst_iv_diagnose.gates Gates ok
+verify.py:25 analyst_iv_diagnose.ledger Ledger ok
+verify.py:26 analyst_iv_diagnose.problems Problem ok
+verify.py:27 analyst_iv_diagnose.repair DEFAULT_MAX_REPAIRS ok
+verify.py:27 analyst_iv_diagnose.repair Attempt ok
+verify.py:27 analyst_iv_diagnose.repair AttemptLog ok
+verify.py:27 analyst_iv_diagnose.repair run_with_repairs ok
+verify.py:28 analyst_iv_diagnose.verify_claims check_claims MODULE NOT BUILT
+verify.py:29 analyst_iv_diagnose.verify_evidence check_evidence MODULE NOT BUILT
+verify.py:30 analyst_iv_diagnose.verify_figures check_figures MODULE NOT BUILT
+verify_claims.py:105 analyst_iv_diagnose.draft MAX_PROBLEM_LINES ok
+verify_claims.py:105 analyst_iv_diagnose.draft DraftReport ok
+verify_claims.py:105 analyst_iv_diagnose.draft Sentence ok
+verify_claims.py:106 analyst_iv_diagnose.figures is_blank MODULE NOT BUILT
+verify_claims.py:106 analyst_iv_diagnose.figures readings MODULE NOT BUILT
+verify_claims.py:106 analyst_iv_diagnose.figures unescaped MODULE NOT BUILT
+verify_claims.py:107 analyst_iv_diagnose.gates REASONS MISSING
+verify_claims.py:107 analyst_iv_diagnose.gates TABLE_NOT_SHOWN ok
+verify_claims.py:107 analyst_iv_diagnose.gates Gates ok
+verify_claims.py:107 analyst_iv_diagnose.gates shown_codes MISSING
+verify_claims.py:107 analyst_iv_diagnose.gates table_not_shown MISSING
+verify_claims.py:108 analyst_iv_diagnose.ledger Ledger ok
+verify_claims.py:109 analyst_iv_diagnose.problems Problem ok
+verify_evidence.py:19 analyst_iv_diagnose.draft MAX_CITES ok
+verify_evidence.py:19 analyst_iv_diagnose.draft MAX_PROBLEM_LINES ok
+verify_evidence.py:19 analyst_iv_diagnose.draft DraftReport ok
+verify_evidence.py:19 analyst_iv_diagnose.draft Sentence ok
+verify_evidence.py:19 analyst_iv_diagnose.draft first_lines ok
+verify_evidence.py:26 analyst_iv_diagnose.ledger ENTRY_ID ok
+verify_evidence.py:26 analyst_iv_diagnose.ledger Ledger ok
+verify_evidence.py:26 analyst_iv_diagnose.ledger is_entry_id ok
+verify_evidence.py:27 analyst_iv_diagnose.problems Problem ok
+verify_figures.py:59 analyst_iv_diagnose.draft MAX_PROBLEM_LINES ok
+verify_figures.py:59 analyst_iv_diagnose.draft DraftReport ok
+verify_figures.py:59 analyst_iv_diagnose.draft more_lines ok
+verify_figures.py:60 analyst_iv_diagnose.figures Figure MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures Stamp MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures agrees MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures entry_figures MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures readings MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures scan MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures scan_dates MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures scanned_text MODULE NOT BUILT
+verify_figures.py:60 analyst_iv_diagnose.figures spelled_quantities MODULE NOT BUILT
+verify_figures.py:71 analyst_iv_diagnose.ledger Entry ok
+verify_figures.py:71 analyst_iv_diagnose.ledger Ledger ok
+verify_figures.py:72 analyst_iv_diagnose.problems Problem ok
+verify_figures.py:73 analyst_iv_diagnose.vocab Unit ok
+recipes.py:26 analyst_iv_diagnose.computed_table FILE ok
+recipes.py:26 analyst_iv_diagnose.computed_table label_of ok
+recipes.py:27 analyst_iv_diagnose.ledger Entry ok
+recipes.py:27 analyst_iv_diagnose.ledger Ledger ok
+recipes.py:28 analyst_iv_diagnose.locations family_of ok
+recipes.py:28 analyst_iv_diagnose.locations make ok
+recipes.py:28 analyst_iv_diagnose.locations parse ok
+recipes.py:29 analyst_iv_diagnose.periods Windows ok
+recipes.py:30 tests.case_data DAY_PAIR_FLAGS ok
+recipes.py:30 tests.case_data edited ok
+recipes.py:30 tests.case_data file_set ok
+test_figures.py:15 analyst_iv_diagnose.figures NumberFormatError MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures agrees MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures entry_figures MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures is_blank MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures read_figure MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures readings MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures scan MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures scan_dates MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures spelled_quantities MODULE NOT BUILT
+test_figures.py:15 analyst_iv_diagnose.figures unescaped MODULE NOT BUILT
+test_figures.py:27 tests.blanks BLANK_CHARACTERS ok
+test_figures.py:27 tests.blanks BRAILLE_BLANK ok
+test_figures.py:27 tests.blanks RANGES ok
+test_verify.py:28 tests.clean_export write_export MODULE NOT BUILT
+test_verify.py:29 tests.referee_runs FIXTURE_DIR MODULE NOT BUILT
+test_verify.py:29 tests.referee_runs clean_run MODULE NOT BUILT
+test_verify.py:29 tests.referee_runs clean_spec MODULE NOT BUILT
+test_verify.py:29 tests.referee_runs committed_run MODULE NOT BUILT
+test_verify.py:31 analyst_iv_diagnose verify_figures MISSING
+test_verify.py:32 analyst_iv_diagnose.draft MAX_CITES ok
+test_verify.py:32 analyst_iv_diagnose.draft MAX_PROBLEM_LINES ok
+test_verify.py:32 analyst_iv_diagnose.draft build_request ok
+test_verify.py:32 analyst_iv_diagnose.draft parse_report ok
+test_verify.py:33 analyst_iv_diagnose.gates Gates ok
+test_verify.py:33 analyst_iv_diagnose.gates compute_gates ok
+test_verify.py:34 analyst_iv_diagnose.ledger Fact ok
+test_verify.py:34 analyst_iv_diagnose.ledger Ledger ok
+test_verify.py:34 analyst_iv_diagnose.ledger build_ledger ok
+test_verify.py:35 analyst_iv_diagnose.readers.text read_text ok
+test_verify.py:36 analyst_iv_diagnose.report Readout MISSING
+test_verify.py:36 analyst_iv_diagnose.report escape_prose ok
+test_verify.py:36 analyst_iv_diagnose.report missing_blockers ok
+test_verify.py:36 analyst_iv_diagnose.report render_markdown ok
+test_verify.py:37 analyst_iv_diagnose.verify DraftOutcome MODULE NOT BUILT
+test_verify.py:37 analyst_iv_diagnose.verify run_draft MODULE NOT BUILT
+test_verify.py:37 analyst_iv_diagnose.verify verify MODULE NOT BUILT
+test_verify_claims.py:20 analyst_iv_diagnose.draft DraftReport ok
+test_verify_claims.py:20 analyst_iv_diagnose.draft Sentence ok
+test_verify_claims.py:21 analyst_iv_diagnose.gates ACTIONS ok
+test_verify_claims.py:21 analyst_iv_diagnose.gates CAUSAL_BLOCKERS MISSING
+test_verify_claims.py:21 analyst_iv_diagnose.gates SHIP_BLOCKERS MISSING
+test_verify_claims.py:21 analyst_iv_diagnose.gates TABLE_NOT_SHOWN ok
+test_verify_claims.py:21 analyst_iv_diagnose.gates Gates ok
+test_verify_claims.py:21 analyst_iv_diagnose.gates GateVerdict MISSING
+test_verify_claims.py:29 analyst_iv_diagnose.ledger Fact ok
+test_verify_claims.py:29 analyst_iv_diagnose.ledger Ledger ok
+test_verify_claims.py:29 analyst_iv_diagnose.ledger build_ledger ok
+test_verify_claims.py:30 analyst_iv_diagnose.verify_claims CAUSAL_WORDS MODULE NOT BUILT
+test_verify_claims.py:30 analyst_iv_diagnose.verify_claims SHIP_WORDS MODULE NOT BUILT
+test_verify_claims.py:30 analyst_iv_diagnose.verify_claims check_claims MODULE NOT BUILT
+test_verify_claims.py:30 analyst_iv_diagnose.verify_claims ship_wording MODULE NOT BUILT
+test_verify_claims.py:30 analyst_iv_diagnose.verify_claims wording_faults MODULE NOT BUILT
+test_verify_evidence.py:14 tests.clean_export COVARIATE MODULE NOT BUILT
+test_verify_evidence.py:15 tests.referee_runs clean_run MODULE NOT BUILT
+test_verify_evidence.py:15 tests.referee_runs clean_spec MODULE NOT BUILT
+test_verify_evidence.py:17 analyst_iv_diagnose.draft DraftReport ok
+test_verify_evidence.py:17 analyst_iv_diagnose.draft Sentence ok
+test_verify_evidence.py:18 analyst_iv_diagnose.ledger Fact ok
+test_verify_evidence.py:18 analyst_iv_diagnose.ledger Ledger ok
+test_verify_evidence.py:18 analyst_iv_diagnose.ledger build_ledger ok
+test_verify_evidence.py:19 analyst_iv_diagnose.verify_evidence check_evidence MODULE NOT BUILT
+test_verify_figures.py:23 tests.referee_runs clean_run MODULE NOT BUILT
+test_verify_figures.py:25 analyst_iv_diagnose figures MISSING
+test_verify_figures.py:25 analyst_iv_diagnose verify_figures MISSING
+test_verify_figures.py:26 analyst_iv_diagnose.draft DraftReport ok
+test_verify_figures.py:26 analyst_iv_diagnose.draft Sentence ok
+test_verify_figures.py:27 analyst_iv_diagnose.figures agrees MODULE NOT BUILT
+test_verify_figures.py:28 analyst_iv_diagnose.figures read_figure MODULE NOT BUILT
+test_verify_figures.py:29 analyst_iv_diagnose.ledger Fact ok
+test_verify_figures.py:29 analyst_iv_diagnose.ledger Ledger ok
+test_verify_figures.py:29 analyst_iv_diagnose.ledger build_ledger ok
+test_verify_figures.py:30 analyst_iv_diagnose.verify_figures check_figures MODULE NOT BUILT
+test_verify_figures.py:31 analyst_iv_diagnose.vocab Unit ok
+test_verify_figures.py:32 tests.blanks BLANK_CHARACTERS ok
+test_verify_figures.py:33 tests.test_draft renamed MISSING

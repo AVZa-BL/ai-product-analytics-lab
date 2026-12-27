@@ -1,0 +1,173 @@
+MISSED  errors: InputError is an Exception and not a ValueError
+MISSED  errors: `problems` is a positional parameter, not keyword-only
+CAUGHT  errors: the problems are dropped -> test_a_file_with_many_bad_rows_lists_twenty_of_them
+MISSED  errors: the problems are kept as a list, not a tuple
+CAUGHT  errors: only the first problem is kept -> test_a_file_with_many_bad_rows_lists_twenty_of_them
+CAUGHT  errors: the problems come back in reverse -> test_a_file_with_many_bad_rows_lists_twenty_of_them
+CAUGHT  errors: the message is not passed on -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 48 more)
+CAUGHT  errors: the message is prefixed -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 34 more)
+MISSED  errors: an error given no problems lists one
+CAUGHT  vocab: read-from-image is not a trust level -> test_json_and_render
+CAUGHT  vocab: parsed is not a trust level -> test_ids_are_stable (and 15 more)
+CAUGHT  vocab: computed is not a trust level -> test_json_and_render
+CAUGHT  vocab: a misspelt trust level is a trust level -> test_fact_validation[unknown-trust]
+MISSED  vocab: the trust levels are in another order
+CAUGHT  vocab: percent is not a unit -> test_fact_validation[unit-without-value] (and 1 more)
+CAUGHT  vocab: fraction is not a unit -> test_json_and_render
+CAUGHT  vocab: pp is not a unit -> test_json_and_render
+CAUGHT  vocab: money is not a unit -> test_json_and_render
+CAUGHT  vocab: a misspelt unit is a unit -> test_fact_validation[unknown-unit]
+MISSED  vocab: percentile and basis_points are units of an entry
+MISSED  vocab: the type of a trust level drops computed (no effect at run time)
+CAUGHT  ledger: an id may have a leading zero (E[0-9]+) -> test_ids_are_stable
+CAUGHT  ledger: an id may end in a non-ASCII digit (\d) -> test_ids_are_stable
+CAUGHT  ledger: an id may be in lower case -> test_ids_are_stable
+CAUGHT  ledger: an id is matched at its start only (match, not fullmatch) -> test_ids_are_stable
+CAUGHT  ledger: an id is looked for anywhere in the text (search) -> test_ids_are_stable
+CAUGHT  ledger: a fact with an unknown trust is made -> test_fact_validation[unknown-trust]
+CAUGHT  ledger: a fact with an unknown unit is made -> test_fact_validation[unknown-unit]
+CAUGHT  ledger: a fact with a unit and no value is made -> test_fact_validation[unit-without-value]
+CAUGHT  ledger: a fact whose value is infinite is made (only NaN is refused) -> test_fact_validation[infinity]
+CAUGHT  ledger: a fact whose value is NaN is made (only infinity is refused) -> test_fact_validation[nan]
+CAUGHT  ledger: a fact with a NaN or infinite value is made -> test_fact_validation[nan] (and 1 more)
+CAUGHT  ledger: the refusal of a trust says another word -> test_fact_validation[unknown-trust]
+MISSED  ledger: a fact is not frozen
+MISSED  ledger: a fact is not keyword-only
+CAUGHT  ledger: an entry is withheld unless said otherwise -> test_json_and_render
+CAUGHT  ledger: `withheld` comes before `trust` in an entry (the order of the JSON keys) -> test_json_and_render
+CAUGHT  ledger: the ids of a ledger are not checked -> test_ids_are_stable
+CAUGHT  ledger: a ledger is numbered from 0 -> test_ids_are_stable (and 4 more)
+MISSED  ledger: the entries of a ledger are kept as a list
+CAUGHT  ledger: the length of a ledger is one too many -> test_ids_are_stable
+CAUGHT  ledger: an id is in the ledger when it is not -> test_ids_are_stable
+CAUGHT  ledger: an unknown id gets the last entry -> test_ids_are_stable
+CAUGHT  ledger: the entries are iterated in reverse -> test_ids_are_stable
+CAUGHT  ledger: extended numbers the new facts from the last id -> test_ids_are_stable (and 4 more)
+CAUGHT  ledger: extended skips an id -> test_ids_are_stable (and 4 more)
+CAUGHT  ledger: extended gives back the ledger it was called on -> test_ids_are_stable (and 2 more)
+CAUGHT  ledger: withhold accepts an id that is not in the ledger -> test_json_and_render
+CAUGHT  ledger: withhold takes the ids that are in the ledger for the unknown ones -> test_json_and_render
+CAUGHT  ledger: withhold keeps the unit -> test_json_and_render
+CAUGHT  ledger: withhold keeps the value -> test_json_and_render
+CAUGHT  ledger: withhold keeps the text -> test_json_and_render
+CAUGHT  ledger: withhold does not mark the entry withheld -> test_json_and_render
+CAUGHT  ledger: withhold takes the entries that were not chosen -> test_json_and_render
+CAUGHT  ledger: render leaves a blank line between entries -> test_json_and_render
+CAUGHT  ledger: the JSON keys of an entry are sorted -> test_json_and_render
+CAUGHT  ledger: the JSON lists the entries in reverse -> test_json_and_render
+CAUGHT  ledger: build_ledger numbers the facts in reverse -> test_ids_are_stable (and 1 more)
+CAUGHT  ledger: one_line breaks only at a newline -> test_json_and_render
+CAUGHT  ledger: one_line breaks only at a newline and a carriage return -> test_json_and_render
+CAUGHT  ledger: one_line closes the gap of a line break -> test_json_and_render
+CAUGHT  ledger: a label may add a line (not made one line) -> test_json_and_render
+CAUGHT  ledger: a cell may add a line (text not made one line) -> test_json_and_render
+CAUGHT  ledger: a file name may add a line (not made one line) -> test_json_and_render
+CAUGHT  ledger: a location may add a line (not made one line) -> test_json_and_render
+CAUGHT  ledger: the line of a withheld entry says another word -> test_json_and_render
+CAUGHT  ledger: an entry with no label gets an empty label and its colon -> test_json_and_render
+CAUGHT  ledger: the line of an entry names its trust as parsed -> test_json_and_render
+CAUGHT  ledger: the file and the location are joined otherwise -> test_json_and_render
+CAUGHT  text reader: the byte-order mark is kept (utf-8, not utf-8-sig) -> test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands] (and 2 more)
+CAUGHT  text reader: bytes that are not UTF-8 are replaced -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)
+CAUGHT  text reader: the offset of the bad byte is its end -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)
+CAUGHT  text reader: a NUL is not refused -> test_a_text_that_cannot_be_read_exactly_is_refused[nul] (and 2 more)
+CAUGHT  text reader: the refusal of bytes that are not UTF-8 leaves out the fix -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)
+CAUGHT  text reader: the refusal of a NUL says another word -> test_a_text_that_cannot_be_read_exactly_is_refused[nul] (and 2 more)
+CAUGHT  text reader: the refusal of bytes that are not UTF-8 does not name the file -> test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)
+CAUGHT  text reader: the no-break space is removed, not made a space -> test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary
+CAUGHT  text reader: the narrow no-break space is kept -> test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary
+CAUGHT  text reader: a tab is removed -> test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary
+CAUGHT  text reader: a line feed is removed -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)
+CAUGHT  text reader: invisible format characters are kept -> test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary (and 2 more)
+CAUGHT  text reader: control characters are kept -> test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary (and 2 more)
+CAUGHT  text reader: only the characters of the two categories are kept -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 24 more)
+CAUGHT  text reader: the ends of a paragraph are not trimmed -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr] (and 4 more)
+CAUGHT  text reader: a line of spaces does not end a paragraph -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+CAUGHT  text reader: a lone carriage return is no line end -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]
+CAUGHT  text reader: a carriage return and line feed is not made one line end -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+CAUGHT  text reader: a carriage return is replaced before a carriage return and line feed -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]
+CAUGHT  text reader: a paragraph is not cleaned -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr] (and 3 more)
+CAUGHT  text reader: paragraphs are numbered from 0 -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)
+CAUGHT  text reader: an empty paragraph is a fact and has a number -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 1 more)
+CAUGHT  text reader: a text with no paragraph is not refused -> test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]
+CAUGHT  text reader: the refusal of an empty text says another word -> test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]
+CAUGHT  text reader: a paragraph has a label -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 1 more)
+CAUGHT  text reader: a paragraph is trusted as computed -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)
+CAUGHT  text reader: a paragraph names no file -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)
+CAUGHT  text reader: a paragraph is located otherwise -> test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)
+CAUGHT  Word reader: a file that does not start with PK is read as a zip -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[not-a-zip] (and 1 more)
+CAUGHT  Word reader: the message for a file that is not a zip leaves out the fix -> test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]
+CAUGHT  Word reader: the text part is read up to the cap, not one byte past it -> test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+MISSED  Word reader: the text part is read up to the cap plus 10 million bytes
+MISSED  Word reader: the text part is read whole, with no cap
+MISSED  Word reader: a text part of exactly the cap is refused
+CAUGHT  Word reader: a text part past the cap is not refused -> test_a_text_part_that_unzips_past_the_cap_is_refused_unread
+MISSED  Word reader: the cap is 2,000,000 bytes
+CAUGHT  Word reader: a text part that is not in the zip is not refused (KeyError let through) -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-document]
+CAUGHT  Word reader: a cut-off zip is not refused (BadZipFile let through) -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]
+MISSED  Word reader: an unsupported compression is not refused (NotImplementedError let through)
+MISSED  Word reader: an encrypted file is not refused (RuntimeError let through)
+CAUGHT  Word reader: broken XML is not refused (ParseError let through) -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]
+CAUGHT  Word reader: an entity expansion is not refused (DefusedXmlException let through) -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]
+CAUGHT  Word reader: the XML is parsed by the standard library, not by defusedxml -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]
+CAUGHT  Word reader: the part read is another one -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 11 more)
+CAUGHT  Word reader: a tracked insertion is not looked for -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]
+CAUGHT  Word reader: a tracked deletion is not looked for -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]
+MISSED  Word reader: a tracked move from is not looked for
+MISSED  Word reader: a tracked move to is not looked for
+CAUGHT  Word reader: a file with tracked changes is refused only when it has every kind -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion] (and 1 more)
+CAUGHT  Word reader: a file with tracked changes is refused when it has none -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 8 more)
+MISSED  Word reader: the refusal of tracked changes leaves out the fix
+CAUGHT  Word reader: hidden text is looked for under another name -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text] (and 1 more)
+CAUGHT  Word reader: a vanish mark switched off by 0 is hidden text -> test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]
+CAUGHT  Word reader: a vanish mark switched off by false is hidden text -> test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]
+CAUGHT  Word reader: a vanish mark switched off by off is hidden text -> test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]
+CAUGHT  Word reader: a vanish mark with no value is not hidden text -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]
+CAUGHT  Word reader: a vanish mark with the value 1 is not hidden text -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]
+CAUGHT  Word reader: a vanish mark is hidden text only when it is switched off -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text] (and 4 more)
+CAUGHT  Word reader: the value of a vanish mark is read without its namespace -> test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0] (and 2 more)
+CAUGHT  Word reader: a file is refused for hidden text only when every mark hides -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 3 more)
+MISSED  Word reader: the refusal of hidden text leaves out the fix
+MISSED  Word reader: the text of a paragraph is not cleaned
+MISSED  Word reader: the runs of a paragraph are joined with a space
+CAUGHT  Word reader: only the direct children of a paragraph are text -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 5 more)
+MISSED  Word reader: the paragraphs of a cell are joined without a line break
+CAUGHT  Word reader: an empty paragraph is not counted -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted
+CAUGHT  Word reader: the rows of a table are numbered from 0 -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: the columns of a table are numbered from 0 -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: the tables are not counted -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: a table is looked for under another name -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: the body is read in reverse -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+MISSED  Word reader: a document with no body is read as a body
+CAUGHT  Word reader: a file with no text is not refused -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]
+CAUGHT  Word reader: the refusal of a file with no text says another word -> test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]
+CAUGHT  Word reader: the pictures are not counted -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: the pictures are looked for under another name -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: a fact is trusted as computed -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  Word reader: a fact names no file -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+MISSED  Word reader: a fact has a label
+CAUGHT  Word reader: the location of a cell is worded otherwise -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  word helper: only one picture is written whatever the count -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  word helper: the cells are written outside a row -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  word helper: a cell has no paragraph -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  word helper: the drawing namespace is another -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)
+CAUGHT  word helper: the text part has another name -> test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 4 more)
+CAUGHT  table reader: a refusal keeps 21 problems -> test_a_file_with_many_bad_rows_lists_twenty_of_them
+CAUGHT  table reader: the semicolon is no delimiter -> test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]
+MISSED  table reader: the tab is no delimiter
+MISSED  table reader: the pipe is no delimiter
+MISSED  table reader: a delimiter in a header of several columns is refused
+CAUGHT  table reader: an unnamed column is named by its number -> test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]
+CAUGHT  table reader: only a row that is too wide is refused -> test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet] (and 1 more)
+CAUGHT  table reader: a refusal quotes the last problem and not the first -> test_a_file_with_many_bad_rows_lists_twenty_of_them
+CAUGHT  table reader: the letters of the columns are one off -> test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]
+CAUGHT  door: the advice of a size refusal is shortened -> test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over] (and 1 more)
+MISSED  door: a less-than sign is allowed in a name
+MISSED  door: a greater-than sign is allowed in a name
+MISSED  door: a backslash is allowed in a name
+CAUGHT  door: a quote is allowed in a name -> test_a_bad_input_refuses_the_whole_run[a-quote]
+CAUGHT  door: a control character is allowed in a name -> test_a_bad_input_refuses_the_whole_run[a-control-character]
+CAUGHT  door: an invisible format character is allowed in a name -> test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]
+CAUGHT  door: a surrogate is allowed in a name -> test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]
+CAUGHT  door: the message of an unreadable file is shortened -> test_a_bad_input_refuses_the_whole_run[not-there] (and 1 more)
+restored; tests pass again; 172 changes, 31 missed

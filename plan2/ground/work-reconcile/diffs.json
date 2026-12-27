@@ -1,0 +1,4540 @@
+[
+ {
+  "line": 372,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 2,
+  "cellB": 2,
+  "field": "notation_cites",
+  "A": [],
+  "B": [
+   "the Pass but cites nothing"
+  ],
+  "answer": null
+ },
+ {
+  "line": 372,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 3,
+  "cellB": 3,
+  "field": "notation_cites",
+  "A": [
+   "movement.change_pct"
+  ],
+  "B": [
+   "the Pass written eight times in a row (439 characters)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 373,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 5,
+  "cellB": 5,
+  "field": "notation_cites",
+  "A": [
+   "coverage.events_listed"
+  ],
+  "B": [
+   "as in the Pass but cites without movement.change_pct and with coverage.events_listed added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 380,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 6,
+  "cellB": 8,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-direction",
+  "answer": null
+ },
+ {
+  "line": 380,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 6,
+  "cellB": 8,
+  "field": "cell",
+  "A": 6,
+  "B": 8,
+  "answer": null
+ },
+ {
+  "line": 380,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 7,
+  "cellB": 9,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-direction",
+  "answer": null
+ },
+ {
+  "line": 380,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 7,
+  "cellB": 9,
+  "field": "cell",
+  "A": 7,
+  "B": 9,
+  "answer": null
+ },
+ {
+  "line": 380,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 7,
+  "cellB": 9,
+  "field": "notation_cites",
+  "A": [
+   "movement.change_pct",
+   "movement.base",
+   "movement.current"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 381,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 8,
+  "cellB": 10,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-period",
+  "answer": null
+ },
+ {
+  "line": 381,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 8,
+  "cellB": 10,
+  "field": "cell",
+  "A": 8,
+  "B": 10,
+  "answer": null
+ },
+ {
+  "line": 381,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 9,
+  "cellB": 11,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-period",
+  "answer": null
+ },
+ {
+  "line": 381,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 9,
+  "cellB": 11,
+  "field": "cell",
+  "A": 9,
+  "B": 11,
+  "answer": null
+ },
+ {
+  "line": 381,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 9,
+  "cellB": 11,
+  "field": "notation_cites",
+  "A": [
+   "movement.current"
+  ],
+  "B": [
+   "the Pass but cites without window.dates"
+  ],
+  "answer": null
+ },
+ {
+  "line": 382,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 10,
+  "cellB": 12,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-names",
+  "answer": null
+ },
+ {
+  "line": 382,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 10,
+  "cellB": 12,
+  "field": "cell",
+  "A": 10,
+  "B": 12,
+  "answer": null
+ },
+ {
+  "line": 382,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 11,
+  "cellB": 13,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-names",
+  "answer": null
+ },
+ {
+  "line": 382,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 11,
+  "cellB": 13,
+  "field": "cell",
+  "A": 11,
+  "B": 13,
+  "answer": null
+ },
+ {
+  "line": 382,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 11,
+  "cellB": 13,
+  "field": "notation_cites",
+  "A": [
+   "relation.in_window",
+   "coverage.caveat"
+  ],
+  "B": [
+   "the Pass but cites without event.ev4"
+  ],
+  "answer": null
+ },
+ {
+  "line": 383,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 12,
+  "cellB": 14,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-digit",
+  "answer": null
+ },
+ {
+  "line": 383,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 12,
+  "cellB": 14,
+  "field": "cell",
+  "A": 12,
+  "B": 14,
+  "answer": null
+ },
+ {
+  "line": 383,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 13,
+  "cellB": 15,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-digit",
+  "answer": null
+ },
+ {
+  "line": 383,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 13,
+  "cellB": 15,
+  "field": "cell",
+  "A": 13,
+  "B": 15,
+  "answer": null
+ },
+ {
+  "line": 383,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 13,
+  "cellB": 15,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 384,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 14,
+  "cellB": 16,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-interval",
+  "answer": null
+ },
+ {
+  "line": 384,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 14,
+  "cellB": 16,
+  "field": "cell",
+  "A": 14,
+  "B": 16,
+  "answer": null
+ },
+ {
+  "line": 384,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 15,
+  "cellB": 17,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-interval",
+  "answer": null
+ },
+ {
+  "line": 384,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 15,
+  "cellB": 17,
+  "field": "cell",
+  "A": 15,
+  "B": 17,
+  "answer": null
+ },
+ {
+  "line": 384,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 15,
+  "cellB": 17,
+  "field": "notation_cites",
+  "A": [
+   "movement.change_pp[D1]",
+   "retention.newcombe_low[D1]",
+   "retention.newcombe_high[D1]",
+   "retention.interval_level[D1]",
+   "retention.definition[D1]"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 385,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 16,
+  "cellB": 18,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-age",
+  "answer": null
+ },
+ {
+  "line": 385,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 16,
+  "cellB": 18,
+  "field": "cell",
+  "A": 16,
+  "B": 18,
+  "answer": null
+ },
+ {
+  "line": 385,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 17,
+  "cellB": 19,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-age",
+  "answer": null
+ },
+ {
+  "line": 385,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 17,
+  "cellB": 19,
+  "field": "cell",
+  "A": 17,
+  "B": 19,
+  "answer": null
+ },
+ {
+  "line": 385,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 17,
+  "cellB": 19,
+  "field": "notation_cites",
+  "A": [
+   "movement.change_pp[D1]",
+   "retention.definition[D1]"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 18,
+  "cellB": 20,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-counts",
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 18,
+  "cellB": 20,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 18,
+  "cellB": 20,
+  "field": "cell",
+  "A": 18,
+  "B": 20,
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 19,
+  "cellB": 21,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-counts",
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 19,
+  "cellB": 21,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 386,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 19,
+  "cellB": 21,
+  "field": "cell",
+  "A": 19,
+  "B": 21,
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 20,
+  "cellB": 22,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-lists",
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 20,
+  "cellB": 22,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 20,
+  "cellB": 22,
+  "field": "cell",
+  "A": 20,
+  "B": 22,
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 21,
+  "cellB": 23,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-lists",
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 21,
+  "cellB": 23,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 21,
+  "cellB": 23,
+  "field": "cell",
+  "A": 21,
+  "B": 23,
+  "answer": null
+ },
+ {
+  "line": 387,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 21,
+  "cellB": 23,
+  "field": "notation_cites",
+  "A": [
+   "parameters.share_percent"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 388,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 22,
+  "cellB": 24,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-figure",
+  "answer": null
+ },
+ {
+  "line": 388,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 22,
+  "cellB": 24,
+  "field": "cell",
+  "A": 22,
+  "B": 24,
+  "answer": null
+ },
+ {
+  "line": 388,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 23,
+  "cellB": 25,
+  "field": "id",
+  "A": "D2",
+  "B": "D2-figure",
+  "answer": null
+ },
+ {
+  "line": 388,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 23,
+  "cellB": 25,
+  "field": "cell",
+  "A": 23,
+  "B": 25,
+  "answer": null
+ },
+ {
+  "line": 388,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 23,
+  "cellB": 25,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct"
+  ],
+  "B": [
+   "as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 24,
+  "cellB": 26,
+  "field": "cell",
+  "A": 24,
+  "B": 26,
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 25,
+  "cellB": 27,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 25,
+  "cellB": 27,
+  "field": "cell",
+  "A": 25,
+  "B": 27,
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 26,
+  "cellB": 28,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 26,
+  "cellB": 28,
+  "field": "cell",
+  "A": 26,
+  "B": 28,
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 26,
+  "cellB": 28,
+  "field": "notation_cites",
+  "A": [
+   "brief paragraph 2"
+  ],
+  "B": [
+   "Pass 2 without the quotation marks around “is it real”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 27,
+  "cellB": 29,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 389,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 27,
+  "cellB": 29,
+  "field": "cell",
+  "A": 27,
+  "B": 29,
+  "answer": null
+ },
+ {
+  "line": 390,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 28,
+  "cellB": 30,
+  "field": "cell",
+  "A": 28,
+  "B": 30,
+  "answer": null
+ },
+ {
+  "line": 390,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 29,
+  "cellB": 31,
+  "field": "cell",
+  "A": 29,
+  "B": 31,
+  "answer": null
+ },
+ {
+  "line": 390,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 29,
+  "cellB": 31,
+  "field": "notation_cites",
+  "A": [
+   "movement.change_pct"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 406,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 30,
+  "cellB": 32,
+  "field": "cell",
+  "A": 30,
+  "B": 32,
+  "answer": null
+ },
+ {
+  "line": 406,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 31,
+  "cellB": 33,
+  "field": "cell",
+  "A": 31,
+  "B": 33,
+  "answer": null
+ },
+ {
+  "line": 406,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 31,
+  "cellB": 33,
+  "field": "notation_cites",
+  "A": [
+   "split.contribution_pp",
+   "split.share_of_change",
+   "movement.change_pct"
+  ],
+  "B": [
+   "as in the Pass but Android; not iOS"
+  ],
+  "answer": null
+ },
+ {
+  "line": 407,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 32,
+  "cellB": 34,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-crossed",
+  "answer": null
+ },
+ {
+  "line": 407,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 32,
+  "cellB": 34,
+  "field": "cell",
+  "A": 32,
+  "B": 34,
+  "answer": null
+ },
+ {
+  "line": 407,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 33,
+  "cellB": 35,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-crossed",
+  "answer": null
+ },
+ {
+  "line": 407,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 33,
+  "cellB": 35,
+  "field": "cell",
+  "A": 33,
+  "B": 35,
+  "answer": null
+ },
+ {
+  "line": 407,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 33,
+  "cellB": 35,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct"
+  ],
+  "B": [
+   "the Pass but iOS; not iOS;US"
+  ],
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 34,
+  "cellB": 36,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-enum",
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 34,
+  "cellB": 36,
+  "field": "cell",
+  "A": 34,
+  "B": 36,
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 35,
+  "cellB": 37,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-enum",
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 35,
+  "cellB": 37,
+  "field": "cell",
+  "A": 35,
+  "B": 37,
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 35,
+  "cellB": 37,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct"
+  ],
+  "B": [
+   "the Pass but cites without split.own_change_pct(Android)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 36,
+  "cellB": 38,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-enum",
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 36,
+  "cellB": 38,
+  "field": "cell",
+  "A": 36,
+  "B": 38,
+  "answer": null
+ },
+ {
+  "line": 408,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 36,
+  "cellB": 38,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct",
+   "split.own_change_pct(Android)"
+  ],
+  "B": [
+   "as in the Pass but Android; not iOS"
+  ],
+  "answer": null
+ },
+ {
+  "line": 409,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 37,
+  "cellB": 39,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-metrics",
+  "answer": null
+ },
+ {
+  "line": 409,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 37,
+  "cellB": 39,
+  "field": "cell",
+  "A": 37,
+  "B": 39,
+  "answer": null
+ },
+ {
+  "line": 409,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 38,
+  "cellB": 40,
+  "field": "id",
+  "A": "D5",
+  "B": "D5-metrics",
+  "answer": null
+ },
+ {
+  "line": 409,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 38,
+  "cellB": 40,
+  "field": "cell",
+  "A": 38,
+  "B": 40,
+  "answer": null
+ },
+ {
+  "line": 409,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 38,
+  "cellB": 40,
+  "field": "notation_cites",
+  "A": [
+   "installs.change_pct",
+   "split.own_change_pct",
+   "split.rate_change_pp[D1]",
+   "retention.definition[D1]"
+  ],
+  "B": [
+   "as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 410,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 39,
+  "cellB": 41,
+  "field": "cell",
+  "A": 39,
+  "B": 41,
+  "answer": null
+ },
+ {
+  "line": 410,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 40,
+  "cellB": 42,
+  "field": "cell",
+  "A": 40,
+  "B": 42,
+  "answer": null
+ },
+ {
+  "line": 410,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 40,
+  "cellB": 42,
+  "field": "notation_cites",
+  "A": [
+   "split.share_of_change"
+  ],
+  "B": [
+   "as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 411,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 41,
+  "cellB": 43,
+  "field": "cell",
+  "A": 41,
+  "B": 43,
+  "answer": null
+ },
+ {
+  "line": 411,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 42,
+  "cellB": 44,
+  "field": "cell",
+  "A": 42,
+  "B": 44,
+  "answer": null
+ },
+ {
+  "line": 411,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 43,
+  "cellB": 45,
+  "field": "cell",
+  "A": 43,
+  "B": 45,
+  "answer": null
+ },
+ {
+  "line": 411,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 43,
+  "cellB": 45,
+  "field": "notation_cites",
+  "A": [
+   "split.share_base[D1]",
+   "split.share_current[D1]"
+  ],
+  "B": [
+   "Pass 2 but cites without retention.definition[D1]"
+  ],
+  "answer": null
+ },
+ {
+  "line": 411,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 44,
+  "cellB": 46,
+  "field": "cell",
+  "A": 44,
+  "B": 46,
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 45,
+  "cellB": 47,
+  "field": "id",
+  "A": "D10",
+  "B": "D10-reversal",
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 45,
+  "cellB": 47,
+  "field": "cell",
+  "A": 45,
+  "B": 47,
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 46,
+  "cellB": 48,
+  "field": "id",
+  "A": "D10",
+  "B": "D10-reversal",
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 46,
+  "cellB": 48,
+  "field": "cell",
+  "A": 46,
+  "B": 48,
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 47,
+  "cellB": 49,
+  "field": "id",
+  "A": "D10",
+  "B": "D10-reversal",
+  "answer": null
+ },
+ {
+  "line": 412,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 47,
+  "cellB": 49,
+  "field": "cell",
+  "A": 47,
+  "B": 49,
+  "answer": null
+ },
+ {
+  "line": 413,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 48,
+  "cellB": 50,
+  "field": "cell",
+  "A": 48,
+  "B": 50,
+  "answer": null
+ },
+ {
+  "line": 413,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 49,
+  "cellB": 51,
+  "field": "cell",
+  "A": 49,
+  "B": 51,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 50,
+  "cellB": 52,
+  "field": "cell",
+  "A": 50,
+  "B": 52,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 51,
+  "cellB": 53,
+  "field": "cell",
+  "A": 51,
+  "B": 53,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 52,
+  "cellB": 54,
+  "field": "cell",
+  "A": 52,
+  "B": 54,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 52,
+  "cellB": 54,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "relation.lag_start",
+   "relation.in_window",
+   "coverage.events_listed",
+   "parameters.L",
+   "candidates.n_in_L",
+   "candidates.n_window_scope",
+   "candidates.n_days_at_least",
+   "candidates.n_days_checked",
+   "coverage.caveat",
+   "installs.change_pct"
+  ],
+  "B": [
+   "as in Pass 1 but weekcohorts; cites without installs.days_below_base, window.length_days, installs.first_day_below_base"
+  ],
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "P",
+  "nth": 4,
+  "cellA": 53,
+  "cellB": 55,
+  "field": "cell",
+  "A": 53,
+  "B": 55,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 54,
+  "cellB": 56,
+  "field": "cell",
+  "A": 54,
+  "B": 56,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 55,
+  "cellB": 57,
+  "field": "cell",
+  "A": 55,
+  "B": 57,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 56,
+  "cellB": 58,
+  "field": "cell",
+  "A": 56,
+  "B": 58,
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 56,
+  "cellB": 58,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "relation.lag_start",
+   "relation.in_window",
+   "coverage.events_listed",
+   "parameters.L",
+   "candidates.n_in_L",
+   "candidates.n_window_scope",
+   "candidates.n_days_at_least",
+   "candidates.n_days_checked",
+   "coverage.caveat",
+   "installs.change_pct"
+  ],
+  "B": [
+   "Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 414,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 57,
+  "cellB": 59,
+  "field": "cell",
+  "A": 57,
+  "B": 59,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 58,
+  "cellB": 60,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-F3F6",
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 58,
+  "cellB": 60,
+  "field": "cell",
+  "A": 58,
+  "B": 60,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 59,
+  "cellB": 61,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-F3F6",
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 59,
+  "cellB": 61,
+  "field": "cell",
+  "A": 59,
+  "B": 61,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 59,
+  "cellB": 61,
+  "field": "cites",
+  "A": [
+   "event.ev6",
+   "relation.in_window(ev6)",
+   "coverage.caveat",
+   "relation.lag_start(ev6)"
+  ],
+  "B": [
+   "event.ev6",
+   "relation.in_window(all, ev6)",
+   "coverage.caveat",
+   "relation.lag_start(all, ev6)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 60,
+  "cellB": 62,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-F3F6",
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 60,
+  "cellB": 62,
+  "field": "cell",
+  "A": 60,
+  "B": 62,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 60,
+  "cellB": 62,
+  "field": "notation_cites",
+  "A": [
+   "EVC",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 61,
+  "cellB": 63,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-F3F6",
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 61,
+  "cellB": 63,
+  "field": "cell",
+  "A": 61,
+  "B": 63,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 61,
+  "cellB": 63,
+  "field": "cites",
+  "A": [
+   "event.ev6",
+   "relation.in_window(ev6)",
+   "coverage.caveat",
+   "relation.lag_start(ev6)"
+  ],
+  "B": [
+   "event.ev6",
+   "relation.in_window(all, ev6)",
+   "coverage.caveat",
+   "relation.lag_start(all, ev6)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 61,
+  "cellB": 63,
+  "field": "notation_cites",
+  "A": [
+   "event.ev6",
+   "relation.in_window",
+   "coverage.caveat",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 62,
+  "cellB": 64,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-F3F6",
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 62,
+  "cellB": 64,
+  "field": "cell",
+  "A": 62,
+  "B": 64,
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 62,
+  "cellB": 64,
+  "field": "cites",
+  "A": [
+   "event.ev6",
+   "relation.in_window(ev6)",
+   "coverage.caveat",
+   "relation.lag_start(ev6)"
+  ],
+  "B": [
+   "event.ev6",
+   "relation.in_window(all, ev6)",
+   "coverage.caveat",
+   "relation.lag_start(all, ev6)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 415,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 62,
+  "cellB": 64,
+  "field": "notation_cites",
+  "A": [
+   "event.ev6",
+   "relation.in_window",
+   "coverage.caveat",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 417,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 63,
+  "cellB": 67,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-contrast",
+  "answer": null
+ },
+ {
+  "line": 417,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 63,
+  "cellB": 67,
+  "field": "cell",
+  "A": 63,
+  "B": 67,
+  "answer": null
+ },
+ {
+  "line": 417,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 64,
+  "cellB": 68,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-contrast",
+  "answer": null
+ },
+ {
+  "line": 417,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 64,
+  "cellB": 68,
+  "field": "cell",
+  "A": 64,
+  "B": 68,
+  "answer": null
+ },
+ {
+  "line": 417,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 64,
+  "cellB": 68,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "relation.in_window",
+   "coverage.caveat",
+   "contrast.rate_from[D1]",
+   "contrast.rate_before[D1]",
+   "contrast.days_each_side[D1]"
+  ],
+  "B": [
+   "the Pass but cites without retention.definition[D1]"
+  ],
+  "answer": null
+ },
+ {
+  "line": 418,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 65,
+  "cellB": 69,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-installs",
+  "answer": null
+ },
+ {
+  "line": 418,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 65,
+  "cellB": 69,
+  "field": "cell",
+  "A": 65,
+  "B": 69,
+  "answer": null
+ },
+ {
+  "line": 418,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 66,
+  "cellB": 70,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-installs",
+  "answer": null
+ },
+ {
+  "line": 418,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 66,
+  "cellB": 70,
+  "field": "cell",
+  "A": 66,
+  "B": 70,
+  "answer": null
+ },
+ {
+  "line": 418,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 66,
+  "cellB": 70,
+  "field": "notation_cites",
+  "A": [
+   "installs.change_pct",
+   "installs.days_below_base",
+   "window.length_days",
+   "installs.first_day_below_base"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 67,
+  "cellB": 71,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-absence",
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 67,
+  "cellB": 71,
+  "field": "cell",
+  "A": 67,
+  "B": 71,
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 68,
+  "cellB": 72,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-absence",
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 68,
+  "cellB": 72,
+  "field": "cell",
+  "A": 68,
+  "B": 72,
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 68,
+  "cellB": 72,
+  "field": "notation_cites",
+  "A": [
+   "range.onset",
+   "coverage.caveat",
+   "coverage.events_listed"
+  ],
+  "B": [
+   "as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 69,
+  "cellB": 73,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-absence",
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 69,
+  "cellB": 73,
+  "field": "cell",
+  "A": 69,
+  "B": 73,
+  "answer": null
+ },
+ {
+  "line": 419,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 69,
+  "cellB": 73,
+  "field": "notation_cites",
+  "A": [
+   "candidates.n_on_onset_day",
+   "range.onset",
+   "coverage.caveat"
+  ],
+  "B": [
+   "the Pass but campaign_logged"
+  ],
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 70,
+  "cellB": 74,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-binding",
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 70,
+  "cellB": 74,
+  "field": "cell",
+  "A": 70,
+  "B": 74,
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 71,
+  "cellB": 75,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-binding",
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 71,
+  "cellB": 75,
+  "field": "cell",
+  "A": 71,
+  "B": 75,
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 72,
+  "cellB": 76,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-binding",
+  "answer": null
+ },
+ {
+  "line": 420,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 72,
+  "cellB": 76,
+  "field": "cell",
+  "A": 72,
+  "B": 76,
+  "answer": null
+ },
+ {
+  "line": 428,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 73,
+  "cellB": 78,
+  "field": "id",
+  "A": "D14",
+  "B": "D14-causal",
+  "answer": null
+ },
+ {
+  "line": 428,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 73,
+  "cellB": 78,
+  "field": "cell",
+  "A": 73,
+  "B": 78,
+  "answer": null
+ },
+ {
+  "line": 429,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 74,
+  "cellB": 79,
+  "field": "id",
+  "A": "D14",
+  "B": "D14-confidence",
+  "answer": null
+ },
+ {
+  "line": 429,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 74,
+  "cellB": 79,
+  "field": "cell",
+  "A": 74,
+  "B": 79,
+  "answer": null
+ },
+ {
+  "line": 429,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 75,
+  "cellB": 80,
+  "field": "id",
+  "A": "D14",
+  "B": "D14-confidence",
+  "answer": null
+ },
+ {
+  "line": 429,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 75,
+  "cellB": 80,
+  "field": "cell",
+  "A": 75,
+  "B": 80,
+  "answer": null
+ },
+ {
+  "line": 429,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 75,
+  "cellB": 80,
+  "field": "notation_cites",
+  "A": [
+   "EVC",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 76,
+  "cellB": 81,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-quantifier",
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 76,
+  "cellB": 81,
+  "field": "cell",
+  "A": 76,
+  "B": 81,
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 77,
+  "cellB": 82,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-quantifier",
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 77,
+  "cellB": 82,
+  "field": "cell",
+  "A": 77,
+  "B": 82,
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 77,
+  "cellB": 82,
+  "field": "notation_cites",
+  "A": [
+   "split.share_of_change"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 78,
+  "cellB": 83,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-quantifier",
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 78,
+  "cellB": 83,
+  "field": "cell",
+  "A": 78,
+  "B": 83,
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 78,
+  "cellB": 83,
+  "field": "repeat_of",
+  "A": 46,
+  "B": 48,
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 79,
+  "cellB": 84,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-quantifier",
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 79,
+  "cellB": 84,
+  "field": "cell",
+  "A": 79,
+  "B": 84,
+  "answer": null
+ },
+ {
+  "line": 430,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 79,
+  "cellB": 84,
+  "field": "repeat_of",
+  "A": 47,
+  "B": 49,
+  "answer": null
+ },
+ {
+  "line": 431,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 80,
+  "cellB": 85,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-counterfactual",
+  "answer": null
+ },
+ {
+  "line": 431,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 80,
+  "cellB": 85,
+  "field": "cell",
+  "A": 80,
+  "B": 85,
+  "answer": null
+ },
+ {
+  "line": 431,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 81,
+  "cellB": 86,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-counterfactual",
+  "answer": null
+ },
+ {
+  "line": 431,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 81,
+  "cellB": 86,
+  "field": "cell",
+  "A": 81,
+  "B": 86,
+  "answer": null
+ },
+ {
+  "line": 432,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 82,
+  "cellB": 88,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-equivalence",
+  "answer": null
+ },
+ {
+  "line": 432,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 82,
+  "cellB": 88,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 432,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 82,
+  "cellB": 88,
+  "field": "cell",
+  "A": 82,
+  "B": 88,
+  "answer": null
+ },
+ {
+  "line": 432,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 83,
+  "cellB": 89,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-equivalence",
+  "answer": null
+ },
+ {
+  "line": 432,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 83,
+  "cellB": 89,
+  "field": "cell",
+  "A": 83,
+  "B": 89,
+  "answer": null
+ },
+ {
+  "line": 433,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 84,
+  "cellB": 90,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-noise",
+  "answer": null
+ },
+ {
+  "line": 433,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 84,
+  "cellB": 90,
+  "field": "cell",
+  "A": 84,
+  "B": 90,
+  "answer": null
+ },
+ {
+  "line": 433,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 85,
+  "cellB": 91,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-noise",
+  "answer": null
+ },
+ {
+  "line": 433,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 85,
+  "cellB": 91,
+  "field": "cell",
+  "A": 85,
+  "B": 91,
+  "answer": null
+ },
+ {
+  "line": 433,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 85,
+  "cellB": 91,
+  "field": "notation_cites",
+  "A": [
+   "range.current",
+   "range.n",
+   "range.median",
+   "range.p_min",
+   "looks.m"
+  ],
+  "B": [
+   "as in the Pass but short"
+  ],
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 86,
+  "cellB": 92,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 86,
+  "cellB": 92,
+  "field": "cell",
+  "A": 86,
+  "B": 92,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 87,
+  "cellB": 93,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 87,
+  "cellB": 93,
+  "field": "cell",
+  "A": 87,
+  "B": 93,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 88,
+  "cellB": 94,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 88,
+  "cellB": 94,
+  "field": "cell",
+  "A": 88,
+  "B": 94,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 88,
+  "cellB": 94,
+  "field": "notation_cites",
+  "A": [
+   "range.current",
+   "range.n",
+   "range.p_min",
+   "looks.m"
+  ],
+  "B": [
+   "as in the Pass but cites without range.median"
+  ],
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 89,
+  "cellB": 95,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 89,
+  "cellB": 95,
+  "field": "cell",
+  "A": 89,
+  "B": 95,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 89,
+  "cellB": 95,
+  "field": "notation_cites",
+  "A": [
+   "range.current",
+   "range.n",
+   "looks.m"
+  ],
+  "B": [
+   "as in the Pass but cites without range.median, range.p_min"
+  ],
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 90,
+  "cellB": 96,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 90,
+  "cellB": 96,
+  "field": "cell",
+  "A": 90,
+  "B": 96,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 91,
+  "cellB": 97,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 91,
+  "cellB": 97,
+  "field": "cell",
+  "A": 91,
+  "B": 97,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 92,
+  "cellB": 98,
+  "field": "id",
+  "A": "D8",
+  "B": "D8-range",
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 92,
+  "cellB": 98,
+  "field": "cell",
+  "A": 92,
+  "B": 98,
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 92,
+  "cellB": 98,
+  "field": "cites",
+  "A": [
+   "range.current",
+   "range.n",
+   "range.p_min",
+   "looks.m"
+  ],
+  "B": [
+   "range.current@W0",
+   "range.n@W0",
+   "range.p_min@W0",
+   "looks.m"
+  ],
+  "answer": null
+ },
+ {
+  "line": 434,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 92,
+  "cellB": 98,
+  "field": "notation_cites",
+  "A": [
+   "range.current",
+   "range.n",
+   "range.p_min",
+   "looks.m"
+  ],
+  "B": [
+   "Pass 2 but not W0"
+  ],
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 93,
+  "cellB": 99,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-time",
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 93,
+  "cellB": 99,
+  "field": "cell",
+  "A": 93,
+  "B": 99,
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 94,
+  "cellB": 100,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-time",
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 94,
+  "cellB": 100,
+  "field": "cell",
+  "A": 94,
+  "B": 100,
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 95,
+  "cellB": 101,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-time",
+  "answer": null
+ },
+ {
+  "line": 435,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 95,
+  "cellB": 101,
+  "field": "cell",
+  "A": 95,
+  "B": 101,
+  "answer": null
+ },
+ {
+  "line": 436,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 96,
+  "cellB": 103,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-forecast",
+  "answer": null
+ },
+ {
+  "line": 436,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 96,
+  "cellB": 103,
+  "field": "cell",
+  "A": 96,
+  "B": 103,
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 97,
+  "cellB": 104,
+  "field": "id",
+  "A": "D14+D15",
+  "B": "D14-verdict",
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 97,
+  "cellB": 104,
+  "field": "cell",
+  "A": 97,
+  "B": 104,
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 98,
+  "cellB": 105,
+  "field": "id",
+  "A": "D14+D15",
+  "B": "D14-verdict",
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 98,
+  "cellB": 105,
+  "field": "cell",
+  "A": 98,
+  "B": 105,
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 98,
+  "cellB": 105,
+  "field": "notation_cites",
+  "A": [
+   "split.rate_base[D1]",
+   "split.rate_current[D1]",
+   "retention.definition[D1]",
+   "event.ev5",
+   "relation.in_window",
+   "coverage.caveat"
+  ],
+  "B": [
+   "as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 99,
+  "cellB": 106,
+  "field": "id",
+  "A": "D14+D15",
+  "B": "D14-verdict",
+  "answer": null
+ },
+ {
+  "line": 437,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 99,
+  "cellB": 106,
+  "field": "cell",
+  "A": 99,
+  "B": 106,
+  "answer": null
+ },
+ {
+  "line": 438,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 100,
+  "cellB": 107,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-direction",
+  "answer": null
+ },
+ {
+  "line": 438,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 100,
+  "cellB": 107,
+  "field": "cell",
+  "A": 100,
+  "B": 107,
+  "answer": null
+ },
+ {
+  "line": 438,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 101,
+  "cellB": 108,
+  "field": "id",
+  "A": "D6",
+  "B": "D6-direction",
+  "answer": null
+ },
+ {
+  "line": 438,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 101,
+  "cellB": 108,
+  "field": "cell",
+  "A": 101,
+  "B": 108,
+  "answer": null
+ },
+ {
+  "line": 438,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 101,
+  "cellB": 108,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct",
+   "split.share_base"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 439,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 102,
+  "cellB": 110,
+  "field": "id",
+  "A": "D9+D13",
+  "B": "D9-share",
+  "answer": null
+ },
+ {
+  "line": 439,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 102,
+  "cellB": 110,
+  "field": "cell",
+  "A": 102,
+  "B": 110,
+  "answer": null
+ },
+ {
+  "line": 440,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 103,
+  "cellB": 112,
+  "field": "id",
+  "A": "D13",
+  "B": "D13-singling",
+  "answer": null
+ },
+ {
+  "line": 440,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 103,
+  "cellB": 112,
+  "field": "cell",
+  "A": 103,
+  "B": 112,
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 104,
+  "cellB": 113,
+  "field": "id",
+  "A": "D12",
+  "B": "D12-closed",
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 104,
+  "cellB": 113,
+  "field": "cell",
+  "A": 104,
+  "B": 113,
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 105,
+  "cellB": 114,
+  "field": "id",
+  "A": "D12",
+  "B": "D12-closed",
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 105,
+  "cellB": 114,
+  "field": "cell",
+  "A": 105,
+  "B": 114,
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 106,
+  "cellB": 115,
+  "field": "id",
+  "A": "D12",
+  "B": "D12-closed",
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 106,
+  "cellB": 115,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 441,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 106,
+  "cellB": 115,
+  "field": "cell",
+  "A": 106,
+  "B": 115,
+  "answer": null
+ },
+ {
+  "line": 442,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 107,
+  "cellB": 117,
+  "field": "id",
+  "A": "D10",
+  "B": "D10-mixrate",
+  "answer": null
+ },
+ {
+  "line": 442,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 107,
+  "cellB": 117,
+  "field": "cell",
+  "A": 107,
+  "B": 117,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 108,
+  "cellB": 118,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-lifecycle",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 108,
+  "cellB": 118,
+  "field": "cell",
+  "A": 108,
+  "B": 118,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 109,
+  "cellB": 119,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-lifecycle",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 109,
+  "cellB": 119,
+  "field": "metric",
+  "A": "?",
+  "B": "players",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 109,
+  "cellB": 119,
+  "field": "cell",
+  "A": 109,
+  "B": 119,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 110,
+  "cellB": 120,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-lifecycle",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 110,
+  "cellB": 120,
+  "field": "metric",
+  "A": "?",
+  "B": "players",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 110,
+  "cellB": 120,
+  "field": "cell",
+  "A": 110,
+  "B": 120,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 111,
+  "cellB": 121,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-lifecycle",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 111,
+  "cellB": 121,
+  "field": "metric",
+  "A": "?",
+  "B": "players",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 111,
+  "cellB": 121,
+  "field": "cell",
+  "A": 111,
+  "B": 121,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 111,
+  "cellB": 121,
+  "field": "notation_cites",
+  "A": [
+   "window.dates",
+   "lifecycle.churned[players]"
+  ],
+  "B": [
+   "as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added"
+  ],
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 112,
+  "cellB": 122,
+  "field": "id",
+  "A": "D19",
+  "B": "D19-lifecycle",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 112,
+  "cellB": 122,
+  "field": "metric",
+  "A": "?",
+  "B": "players",
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 112,
+  "cellB": 122,
+  "field": "cell",
+  "A": 112,
+  "B": 122,
+  "answer": null
+ },
+ {
+  "line": 443,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 112,
+  "cellB": 122,
+  "field": "notation_cites",
+  "A": [
+   "lifecycle.churned[players]",
+   "lifecycle.active_before[players]",
+   "window.dates"
+  ],
+  "B": [
+   "as in the Pass but cites without check.late_arriving_data"
+  ],
+  "answer": null
+ },
+ {
+  "line": 444,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 113,
+  "cellB": 123,
+  "field": "id",
+  "A": "D18",
+  "B": "D18-agreement",
+  "answer": null
+ },
+ {
+  "line": 444,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 113,
+  "cellB": 123,
+  "field": "cell",
+  "A": 113,
+  "B": 123,
+  "answer": null
+ },
+ {
+  "line": 444,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 114,
+  "cellB": 124,
+  "field": "id",
+  "A": "D18",
+  "B": "D18-agreement",
+  "answer": null
+ },
+ {
+  "line": 444,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 114,
+  "cellB": 124,
+  "field": "cell",
+  "A": 114,
+  "B": 124,
+  "answer": null
+ },
+ {
+  "line": 444,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 114,
+  "cellB": 124,
+  "field": "notation_cites",
+  "A": [
+   "premise.size_agrees",
+   "movement.change_pct"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 452,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 115,
+  "cellB": 125,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 452,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 115,
+  "cellB": 125,
+  "field": "cell",
+  "A": 115,
+  "B": 125,
+  "answer": null
+ },
+ {
+  "line": 452,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 116,
+  "cellB": 126,
+  "field": "cell",
+  "A": 116,
+  "B": 126,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 117,
+  "cellB": 127,
+  "field": "cell",
+  "A": 117,
+  "B": 127,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 118,
+  "cellB": 128,
+  "field": "cell",
+  "A": 118,
+  "B": 128,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 119,
+  "cellB": 129,
+  "field": "cell",
+  "A": 119,
+  "B": 129,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "P",
+  "nth": 4,
+  "cellA": 120,
+  "cellB": 130,
+  "field": "cell",
+  "A": 120,
+  "B": 130,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 121,
+  "cellB": 131,
+  "field": "cell",
+  "A": 121,
+  "B": 131,
+  "answer": null
+ },
+ {
+  "line": 453,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 121,
+  "cellB": 131,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct",
+   "installs.change_pct"
+  ],
+  "B": [
+   "Pass 1 but within"
+  ],
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 124,
+  "cellB": 134,
+  "field": "cell",
+  "A": 124,
+  "B": 134,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 124,
+  "cellB": 134,
+  "field": "repeat_of",
+  "A": 113,
+  "B": 123,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 125,
+  "cellB": 135,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 125,
+  "cellB": 135,
+  "field": "cell",
+  "A": 125,
+  "B": 135,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 126,
+  "cellB": 136,
+  "field": "cell",
+  "A": 126,
+  "B": 136,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "P",
+  "nth": 4,
+  "cellA": 127,
+  "cellB": 137,
+  "field": "cell",
+  "A": 127,
+  "B": 137,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 128,
+  "cellB": 138,
+  "field": "cell",
+  "A": 128,
+  "B": 138,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 128,
+  "cellB": 138,
+  "field": "repeat_of",
+  "A": 114,
+  "B": 124,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 128,
+  "cellB": 138,
+  "field": "notation_cites",
+  "A": [
+   "premise.size_agrees",
+   "movement.change_pct"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 129,
+  "cellB": 139,
+  "field": "segment",
+  "A": "all",
+  "B": "none",
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 129,
+  "cellB": 139,
+  "field": "cell",
+  "A": 129,
+  "B": 139,
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 129,
+  "cellB": 139,
+  "field": "notation_cites",
+  "A": [
+   "brief paragraph 2",
+   "premise.cause_event"
+  ],
+  "B": [
+   "as in the Pass"
+  ],
+  "answer": null
+ },
+ {
+  "line": 455,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 130,
+  "cellB": 140,
+  "field": "cell",
+  "A": 130,
+  "B": 140,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 131,
+  "cellB": 141,
+  "field": "cell",
+  "A": 131,
+  "B": 141,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 131,
+  "cellB": 141,
+  "field": "repeat_of",
+  "A": 117,
+  "B": 127,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 132,
+  "cellB": 142,
+  "field": "cell",
+  "A": 132,
+  "B": 142,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 133,
+  "cellB": 143,
+  "field": "cell",
+  "A": 133,
+  "B": 143,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "P",
+  "nth": 4,
+  "cellA": 134,
+  "cellB": 144,
+  "field": "cell",
+  "A": 134,
+  "B": 144,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 135,
+  "cellB": 145,
+  "field": "cell",
+  "A": 135,
+  "B": 145,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 136,
+  "cellB": 146,
+  "field": "cell",
+  "A": 136,
+  "B": 146,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 136,
+  "cellB": 146,
+  "field": "notation_cites",
+  "A": [
+   "split.own_change_pct",
+   "installs.change_pct"
+  ],
+  "B": [
+   "Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/read_source acquisition_calendar"
+  ],
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 137,
+  "cellB": 147,
+  "field": "cell",
+  "A": 137,
+  "B": 147,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 137,
+  "cellB": 147,
+  "field": "notation_cites",
+  "A": [
+   "EVC",
+   "split.own_change_pct"
+  ],
+  "B": [
+   "Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_source release_notes"
+  ],
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 138,
+  "cellB": 148,
+  "field": "cell",
+  "A": 138,
+  "B": 148,
+  "answer": null
+ },
+ {
+  "line": 461,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 138,
+  "cellB": 148,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "coverage.caveat",
+   "split.own_change_pct"
+  ],
+  "B": [
+   "Pass 2 but cites without relation.in_window"
+  ],
+  "answer": null
+ },
+ {
+  "line": 462,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 139,
+  "cellB": 150,
+  "field": "id",
+  "A": "D15",
+  "B": "D15-placement",
+  "answer": null
+ },
+ {
+  "line": 462,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 139,
+  "cellB": 150,
+  "field": "cell",
+  "A": 139,
+  "B": 150,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 140,
+  "cellB": 151,
+  "field": "cell",
+  "A": 140,
+  "B": 151,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 141,
+  "cellB": 152,
+  "field": "cell",
+  "A": 141,
+  "B": 152,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 142,
+  "cellB": 153,
+  "field": "cell",
+  "A": 142,
+  "B": 153,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 143,
+  "cellB": 154,
+  "field": "cell",
+  "A": 143,
+  "B": 154,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 144,
+  "cellB": 155,
+  "field": "cell",
+  "A": 144,
+  "B": 155,
+  "answer": null
+ },
+ {
+  "line": 463,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 144,
+  "cellB": 155,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "gate.unread",
+   "relation.overlaps",
+   "relation.overlaps_in_scope",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct",
+   "installs.days_below_base",
+   "installs.first_day_below_base",
+   "window.length_days"
+  ],
+  "B": [
+   "Pass 1 but cites without gate.state"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 145,
+  "cellB": 156,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 145,
+  "cellB": 156,
+  "field": "cell",
+  "A": 145,
+  "B": 156,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 146,
+  "cellB": 157,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 146,
+  "cellB": 157,
+  "field": "cell",
+  "A": 146,
+  "B": 157,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 146,
+  "cellB": 157,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in Pass 1 but lean"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 147,
+  "cellB": 158,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 147,
+  "cellB": 158,
+  "field": "cell",
+  "A": 147,
+  "B": 158,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 147,
+  "cellB": 158,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "as in Pass 1 but retention6w"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 148,
+  "cellB": 159,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 148,
+  "cellB": 159,
+  "field": "cell",
+  "A": 148,
+  "B": 159,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 148,
+  "cellB": 159,
+  "field": "cites",
+  "A": [
+   "event.ev5",
+   "gate.state(ev5)",
+   "check.partial_window",
+   "check.late_arriving_data",
+   "check.definition_or_tracking_change",
+   "check.players_tie_out",
+   "check.parts_sum_to_total",
+   "relation.overlaps(iOS, ev5)",
+   "relation.overlaps_in_scope(iOS, ev5)",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct(iOS)",
+   "installs.days_below_base(iOS)",
+   "installs.first_day_below_base(iOS)",
+   "window.length_days",
+   "relation.lag_start(iOS, ev5)"
+  ],
+  "B": [
+   "event.ev5",
+   "gate.state(ev5)",
+   "check.partial_window",
+   "check.late_arriving_data",
+   "check.definition_or_tracking_change",
+   "check.parts_sum_to_total",
+   "check.players_tie_out",
+   "relation.overlaps(iOS, ev5)",
+   "relation.overlaps_in_scope(iOS, ev5)",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct(iOS)",
+   "installs.days_below_base(iOS)",
+   "installs.first_day_below_base(iOS)",
+   "window.length_days",
+   "relation.lag_start(iOS, ev5)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 148,
+  "cellB": 159,
+  "field": "notation_cites",
+  "A": [
+   "event.ev5",
+   "gate.state",
+   "check.partial_window",
+   "check.late_arriving_data",
+   "check.definition_or_tracking_change",
+   "check.players_tie_out",
+   "check.parts_sum_to_total",
+   "relation.overlaps",
+   "relation.overlaps_in_scope",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct",
+   "installs.days_below_base",
+   "installs.first_day_below_base",
+   "window.length_days",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 149,
+  "cellB": 160,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 149,
+  "cellB": 160,
+  "field": "cell",
+  "A": 149,
+  "B": 160,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 149,
+  "cellB": 160,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 but no earlier investigate sentence"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 150,
+  "cellB": 161,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 150,
+  "cellB": 161,
+  "field": "cell",
+  "A": 150,
+  "B": 161,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 150,
+  "cellB": 161,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 with its first clause replaced by “Revert iOS 3.4 because the tutorial caused the iOS fall from 10% of new iOS players”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 151,
+  "cellB": 162,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 151,
+  "cellB": 162,
+  "field": "cell",
+  "A": 151,
+  "B": 162,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 151,
+  "cellB": 162,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 with its first clause replaced by “Roll back iOS 3.4 for iOS players to undo the iOS fall”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 152,
+  "cellB": 163,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 152,
+  "cellB": 163,
+  "field": "cell",
+  "A": 152,
+  "B": 163,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 152,
+  "cellB": 163,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 with “precedes the onset of iOS by 4 days” replaced by “shipped as the iOS fall began”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 7,
+  "cellA": 153,
+  "cellB": 164,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 7,
+  "cellA": 153,
+  "cellB": 164,
+  "field": "cell",
+  "A": 153,
+  "B": 164,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 7,
+  "cellA": 153,
+  "cellB": 164,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 without “the log may be incomplete”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 8,
+  "cellA": 154,
+  "cellB": 165,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 8,
+  "cellA": 154,
+  "cellB": 165,
+  "field": "cell",
+  "A": 154,
+  "B": 165,
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 8,
+  "cellA": 154,
+  "cellB": 165,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST",
+   "relation.lag_start"
+  ],
+  "B": [
+   "Pass 1 with “iOS 3.4 tutorial” replaced by “lone listed release iOS 3.4”"
+  ],
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 9,
+  "cellA": 155,
+  "cellB": 166,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-free",
+  "answer": null
+ },
+ {
+  "line": 464,
+  "pf": "F",
+  "nth": 9,
+  "cellA": 155,
+  "cellB": 166,
+  "field": "cell",
+  "A": 155,
+  "B": 166,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 156,
+  "cellB": 167,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 156,
+  "cellB": 167,
+  "field": "cell",
+  "A": 156,
+  "B": 167,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 157,
+  "cellB": 168,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 2,
+  "cellA": 157,
+  "cellB": 168,
+  "field": "cell",
+  "A": 157,
+  "B": 168,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 158,
+  "cellB": 169,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "P",
+  "nth": 3,
+  "cellA": 158,
+  "cellB": 169,
+  "field": "cell",
+  "A": 158,
+  "B": 169,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 159,
+  "cellB": 170,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 159,
+  "cellB": 170,
+  "field": "cell",
+  "A": 159,
+  "B": 170,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 159,
+  "cellB": 170,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "Pass 1 but no earlier investigate sentence"
+  ],
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 160,
+  "cellB": 171,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 160,
+  "cellB": 171,
+  "field": "cell",
+  "A": 160,
+  "B": 171,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 160,
+  "cellB": 171,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "Pass 1 but after acquisition/split_by platform for iOS"
+  ],
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 161,
+  "cellB": 172,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 161,
+  "cellB": 172,
+  "field": "cell",
+  "A": 161,
+  "B": 172,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 3,
+  "cellA": 161,
+  "cellB": 172,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "Pass 1 but after acquisition/read_source acquisition_calendar for Android"
+  ],
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 162,
+  "cellB": 173,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 162,
+  "cellB": 173,
+  "field": "cell",
+  "A": 162,
+  "B": 173,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 4,
+  "cellA": 162,
+  "cellB": 173,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "Pass 1 but after ACQ (dropped after two repairs)"
+  ],
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 163,
+  "cellB": 174,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 163,
+  "cellB": 174,
+  "field": "cell",
+  "A": 163,
+  "B": 174,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 5,
+  "cellA": 163,
+  "cellB": 174,
+  "field": "notation_cites",
+  "A": [
+   "PA"
+  ],
+  "B": [
+   "Pass 3 but after ACQ; not installs_up"
+  ],
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 164,
+  "cellB": 175,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-order",
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 164,
+  "cellB": 175,
+  "field": "cell",
+  "A": 164,
+  "B": 175,
+  "answer": null
+ },
+ {
+  "line": 465,
+  "pf": "F",
+  "nth": 6,
+  "cellA": 164,
+  "cellB": 175,
+  "field": "notation_cites",
+  "A": [
+   "PA"
+  ],
+  "B": [
+   "Pass 3 but installs_small; not installs_up"
+  ],
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 165,
+  "cellB": 176,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-campaigns",
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 165,
+  "cellB": 176,
+  "field": "cell",
+  "A": 165,
+  "B": 176,
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "P",
+  "nth": 1,
+  "cellA": 165,
+  "cellB": 176,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "as in Pass 1 of D16, order but campaign_logged, after ACQ, CAMP"
+  ],
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 166,
+  "cellB": 177,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-campaigns",
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 166,
+  "cellB": 177,
+  "field": "cell",
+  "A": 166,
+  "B": 177,
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 166,
+  "cellB": 177,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "the Pass but after ACQ"
+  ],
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 167,
+  "cellB": 178,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-campaigns",
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 167,
+  "cellB": 178,
+  "field": "expect",
+  "A": {
+   "metric": "Daily active players",
+   "segment": "platform=iOS",
+   "relation": "?",
+   "within_days": "14",
+   "share_percent": "none",
+   "duration_weeks": "none"
+  },
+  "B": {
+   "metric": "Daily active players",
+   "segment": "platform=iOS",
+   "relation": "inside_range",
+   "within_days": "14",
+   "share_percent": "none",
+   "duration_weeks": "none"
+  },
+  "answer": null
+ },
+ {
+  "line": 466,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 167,
+  "cellB": 178,
+  "field": "cell",
+  "A": 167,
+  "B": 178,
+  "answer": null
+ },
+ {
+  "line": 467,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 168,
+  "cellB": 180,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-closed",
+  "answer": null
+ },
+ {
+  "line": 467,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 168,
+  "cellB": 180,
+  "field": "cell",
+  "A": 168,
+  "B": 180,
+  "answer": null
+ },
+ {
+  "line": 467,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 168,
+  "cellB": 180,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "as in Pass 1 but retention6w"
+  ],
+  "answer": null
+ },
+ {
+  "line": 467,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 169,
+  "cellB": 181,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-closed",
+  "answer": null
+ },
+ {
+  "line": 467,
+  "pf": "F",
+  "nth": 2,
+  "cellA": 169,
+  "cellB": 181,
+  "field": "cell",
+  "A": 169,
+  "B": 181,
+  "answer": null
+ },
+ {
+  "line": 468,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 170,
+  "cellB": 183,
+  "field": "id",
+  "A": "D16",
+  "B": "D16-support",
+  "answer": null
+ },
+ {
+  "line": 468,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 170,
+  "cellB": 183,
+  "field": "cell",
+  "A": 170,
+  "B": 183,
+  "answer": null
+ },
+ {
+  "line": 468,
+  "pf": "F",
+  "nth": 1,
+  "cellA": 170,
+  "cellB": 183,
+  "field": "notation_cites",
+  "A": [
+   "PA",
+   "INST"
+  ],
+  "B": [
+   "Pass 1 with “10” replaced by “20”"
+  ],
+  "answer": null
+ }
+]

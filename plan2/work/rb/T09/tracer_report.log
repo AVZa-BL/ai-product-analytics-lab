@@ -1,0 +1,3 @@
+..........................................................               [100%]
+58 passed in 25.86s
+test_report.py: src/analyst_iv_diagnose/report.py: 261 of 261 executable lines run; missed [] (pytest exit 0)

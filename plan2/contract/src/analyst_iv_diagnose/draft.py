@@ -10,14 +10,14 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Problem
 from analyst_iv.proposers import Request
 
 from analyst_iv_diagnose.gates import Action, Gates
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.hypotheses import CauseKind, Predicts
+from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.parameters import Section
+from analyst_iv_diagnose.problems import Problem
 
 SECTIONS: Final[tuple[Section, ...]] = (
     "premise",

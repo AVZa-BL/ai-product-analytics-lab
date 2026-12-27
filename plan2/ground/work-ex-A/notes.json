@@ -1,0 +1,264 @@
+{
+ "by_section": {
+  "8.1": {
+   "rows": 2,
+   "items": 5,
+   "itemsP": 2,
+   "itemsF": 3,
+   "pointers": 0,
+   "report": 0,
+   "records": 5,
+   "recP": 2,
+   "recF": 3,
+   "repeats": 0
+  },
+  "8.2": {
+   "rows": 12,
+   "items": 26,
+   "itemsP": 13,
+   "itemsF": 13,
+   "pointers": 2,
+   "report": 0,
+   "records": 24,
+   "recP": 12,
+   "recF": 12,
+   "repeats": 0
+  },
+  "8.3": {
+   "rows": 15,
+   "items": 45,
+   "itemsP": 20,
+   "itemsF": 25,
+   "pointers": 2,
+   "report": 0,
+   "records": 43,
+   "recP": 19,
+   "recF": 24,
+   "repeats": 0
+  },
+  "8.4": {
+   "rows": 17,
+   "items": 48,
+   "itemsP": 20,
+   "itemsF": 28,
+   "pointers": 6,
+   "report": 0,
+   "records": 42,
+   "recP": 14,
+   "recF": 28,
+   "repeats": 2
+  },
+  "8.5": {
+   "rows": 4,
+   "items": 16,
+   "itemsP": 10,
+   "itemsF": 6,
+   "pointers": 0,
+   "report": 2,
+   "records": 14,
+   "recP": 9,
+   "recF": 5,
+   "repeats": 2
+  },
+  "8.6": {
+   "rows": 8,
+   "items": 43,
+   "itemsP": 16,
+   "itemsF": 27,
+   "pointers": 3,
+   "report": 0,
+   "records": 40,
+   "recP": 13,
+   "recF": 27,
+   "repeats": 1
+  }
+ },
+ "derived_cells": [
+  2,
+  3,
+  5,
+  7,
+  9,
+  11,
+  13,
+  15,
+  17,
+  19,
+  21,
+  23,
+  26,
+  29,
+  31,
+  33,
+  35,
+  36,
+  38,
+  40,
+  43,
+  46,
+  47,
+  49,
+  51,
+  52,
+  53,
+  56,
+  60,
+  61,
+  62,
+  64,
+  66,
+  68,
+  69,
+  71,
+  72,
+  75,
+  77,
+  81,
+  85,
+  88,
+  89,
+  92,
+  94,
+  95,
+  98,
+  101,
+  105,
+  106,
+  111,
+  112,
+  114,
+  116,
+  121,
+  129,
+  130,
+  136,
+  137,
+  138,
+  144,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170
+ ],
+ "repeat_cells": {
+  "78": 46,
+  "79": 47,
+  "124": 113,
+  "128": 114,
+  "131": 117
+ },
+ "kept_fields_disagree": [
+  [
+   19,
+   "Daily active players",
+   "D1 retention of installs",
+   "none",
+   "1"
+  ],
+  [
+   38,
+   "Daily active players",
+   "D1 retention of installs",
+   "none",
+   "1"
+  ],
+  [
+   81,
+   "D1 retention of installs",
+   "Daily active players",
+   "1",
+   "none"
+  ]
+ ],
+ "metric_defaulted": [
+  [
+   2,
+   "Daily active players",
+   []
+  ],
+  [
+   5,
+   "Daily active players",
+   [
+    "coverage"
+   ]
+  ],
+  [
+   18,
+   "Daily active players",
+   [
+    "check"
+   ]
+  ],
+  [
+   20,
+   "Daily active players",
+   [
+    "parameters"
+   ]
+  ],
+  [
+   21,
+   "Daily active players",
+   [
+    "parameters"
+   ]
+  ],
+  [
+   25,
+   "Daily active players",
+   []
+  ],
+  [
+   26,
+   "Daily active players",
+   []
+  ],
+  [
+   27,
+   "Daily active players",
+   []
+  ],
+  [
+   82,
+   "Daily active players",
+   [
+    "check"
+   ]
+  ],
+  [
+   106,
+   "Daily active players",
+   [
+    "window"
+   ]
+  ],
+  [
+   115,
+   "Daily active players",
+   [
+    "check",
+    "window"
+   ]
+  ]
+ ],
+ "records": 168
+}

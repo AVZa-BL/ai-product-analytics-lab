@@ -23,15 +23,7 @@ from pathlib import Path
 
 BLOCKED = ("referee", "numpy", "scipy", "yaml", "anthropic")
 NINE = {
-    "analyst_iv.vocab",
-    "analyst_iv.errors",
-    "analyst_iv.ledger",
-    "analyst_iv.fence",
-    "analyst_iv.problems",
-    "analyst_iv.proposers",
-    "analyst_iv.repair",
-    "analyst_iv.readers.text",
-    "analyst_iv.readers.docx",
+    "analyst_iv.proposers",  # the only module of slice 1 that slice 2 imports from (with __version__ of the package)
 }
 FORBIDDEN_WORDS = re.compile(r"\b(?:analytics_lab|referee|numpy|scipy|yaml)\b", re.IGNORECASE)
 CITES = re.compile(r"\b(?:contract|design|plan|section)\s+\d|§|\bT\d{2}\b|\b(?:KN|CX|CR|RK)\d+\b")

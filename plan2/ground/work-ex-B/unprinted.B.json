@@ -1,0 +1,37 @@
+[
+ {
+  "id": "D8-range",
+  "ok": true,
+  "why": "",
+  "section": "range",
+  "kind": "describes",
+  "text": "The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.",
+  "cites": [
+   "range.current",
+   "range.n",
+   "range.p_min",
+   "looks.m"
+  ],
+  "metric": "Daily active players",
+  "windows": "W1",
+  "segment": "all",
+  "event": "none",
+  "age": "none",
+  "cause_kind": "none",
+  "predicts": "none",
+  "check": "none",
+  "action": "none",
+  "expect": null,
+  "fixture": "within",
+  "others": null,
+  "prior": [],
+  "row": "8.4 Range phrases (D8)",
+  "cell": null,
+  "line": null,
+  "repeat_of": null,
+  "battery": false,
+  "notation_cites": [
+   "not printed: the D8 Pass on a within series (contract line 30); proposed as the F1 sentence of this row on the within fixture"
+  ]
+ }
+]

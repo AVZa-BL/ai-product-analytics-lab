@@ -6,19 +6,19 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Question
 from analyst_iv.proposers import Proposer
-from analyst_iv.repair import Attempt
 
 from analyst_iv_diagnose.computed_table import Computed
 from analyst_iv_diagnose.gates import Gates
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.inputs import Inputs, Role
+from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.periods import Windows
 from analyst_iv_diagnose.premise import PremiseQuotes
+from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.quality import Check
 from analyst_iv_diagnose.readers.breakdown import Breakdown
+from analyst_iv_diagnose.repair import Attempt
 from analyst_iv_diagnose.report import Diagnosis, Status
 
 

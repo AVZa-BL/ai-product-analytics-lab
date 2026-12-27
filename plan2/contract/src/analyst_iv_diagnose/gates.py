@@ -11,10 +11,9 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Final, Literal
 
-from analyst_iv.ledger import Fact, Ledger
-
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.hypotheses import Fit, Rival
+from analyst_iv_diagnose.ledger import Fact, Ledger
 from analyst_iv_diagnose.quality import Check
 from analyst_iv_diagnose.rank import Position
 from analyst_iv_diagnose.readers.changelog import Event

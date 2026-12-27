@@ -63,7 +63,7 @@ for label, edits in SPECS:
             if not ids:
                 print("!! failed with no id:", label, out[-300:])
             extra = len(ids) - 1
-            res = {"change": label, "caught": True, "caught_by": ids[0] + (f" (and {extra} more)" if extra else "")}
+            res = {"change": label, "caught": True, "caught_by": ids[0] + (f" (and {extra} more)" if extra else ""), "failing": ids}
         results.append(res)
         print(("CAUGHT  " if res["caught"] else "MISSED  ") + label + (" -> " + res["caught_by"] if res["caught"] else ""))
     for f in touched:

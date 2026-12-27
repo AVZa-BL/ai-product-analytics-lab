@@ -1,0 +1,1513 @@
+[
+ {
+  "change": "errors: InputError is an Exception and not a ValueError",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "errors: `problems` is a positional parameter, not keyword-only",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "errors: the problems are dropped",
+  "caught": true,
+  "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+  "failing": [
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "errors: the problems are kept as a list, not a tuple",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "errors: only the first problem is kept",
+  "caught": true,
+  "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+  "failing": [
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "errors: the problems come back in reverse",
+  "caught": true,
+  "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+  "failing": [
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "errors: the message is not passed on",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 48 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[not-a-zip]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-document]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]",
+   "test_a_text_part_that_unzips_past_the_cap_is_refused_unread",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[header-only]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[text-after-a-closing-quote-is-reported-by-record]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[repeated-column-name]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[field-over-the-csv-limit]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet]",
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+   "test_a_table_is_read_to_its_end_whatever_its_size",
+   "test_a_bad_input_refuses_the_whole_run[a-directory]",
+   "test_a_bad_input_refuses_the_whole_run[a-control-character]",
+   "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]",
+   "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]",
+   "test_a_bad_input_refuses_the_whole_run[a-quote]",
+   "test_a_bad_input_refuses_the_whole_run[no-extension]",
+   "test_a_bad_input_refuses_the_whole_run[a-header-is-not-read-from-a-word-file]",
+   "test_a_bad_input_refuses_the_whole_run[a-brief-is-not-read-as-a-table]",
+   "test_a_bad_input_refuses_the_whole_run[a-table-is-read-from-a-csv-file-only]",
+   "test_a_bad_input_refuses_the_whole_run[not-there]",
+   "test_a_bad_input_refuses_the_whole_run[a-name-too-long-to-look-up]",
+   "test_a_bad_input_refuses_the_whole_run[empty]",
+   "test_a_bad_input_refuses_the_whole_run[a-link-to-a-file]",
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]",
+   "test_a_bad_input_refuses_the_whole_run[a-table-that-its-reader-refuses]",
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]",
+   "test_a_bad_input_refuses_the_whole_run[two-inputs-with-one-name]",
+   "test_a_path_that_cannot_be_used_is_refused_before_any_file_is_parsed",
+   "test_a_pipe_is_refused_and_not_waited_for",
+   "test_a_file_over_its_limit_is_refused_without_being_read"
+  ]
+ },
+ {
+  "change": "errors: the message is prefixed",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 34 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[header-only]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[text-after-a-closing-quote-is-reported-by-record]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[repeated-column-name]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[field-over-the-csv-limit]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet]",
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+   "test_a_bad_input_refuses_the_whole_run[a-directory]",
+   "test_a_bad_input_refuses_the_whole_run[a-control-character]",
+   "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]",
+   "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]",
+   "test_a_bad_input_refuses_the_whole_run[a-quote]",
+   "test_a_bad_input_refuses_the_whole_run[no-extension]",
+   "test_a_bad_input_refuses_the_whole_run[a-header-is-not-read-from-a-word-file]",
+   "test_a_bad_input_refuses_the_whole_run[a-brief-is-not-read-as-a-table]",
+   "test_a_bad_input_refuses_the_whole_run[a-table-is-read-from-a-csv-file-only]",
+   "test_a_bad_input_refuses_the_whole_run[not-there]",
+   "test_a_bad_input_refuses_the_whole_run[a-name-too-long-to-look-up]",
+   "test_a_bad_input_refuses_the_whole_run[empty]",
+   "test_a_bad_input_refuses_the_whole_run[a-link-to-a-file]",
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]",
+   "test_a_bad_input_refuses_the_whole_run[a-table-that-its-reader-refuses]",
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]",
+   "test_a_bad_input_refuses_the_whole_run[two-inputs-with-one-name]",
+   "test_a_pipe_is_refused_and_not_waited_for"
+  ]
+ },
+ {
+  "change": "errors: an error given no problems lists one",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "vocab: read-from-image is not a trust level",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: parsed is not a trust level",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 15 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_fact_validation[unknown-unit]",
+   "test_fact_validation[unit-without-value]",
+   "test_fact_validation[nan]",
+   "test_fact_validation[infinity]",
+   "test_json_and_render",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "vocab: computed is not a trust level",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: a misspelt trust level is a trust level",
+  "caught": true,
+  "caught_by": "test_fact_validation[unknown-trust]",
+  "failing": [
+   "test_fact_validation[unknown-trust]"
+  ]
+ },
+ {
+  "change": "vocab: the trust levels are in another order",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "vocab: percent is not a unit",
+  "caught": true,
+  "caught_by": "test_fact_validation[unit-without-value] (and 1 more)",
+  "failing": [
+   "test_fact_validation[unit-without-value]",
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: fraction is not a unit",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: pp is not a unit",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: money is not a unit",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "vocab: a misspelt unit is a unit",
+  "caught": true,
+  "caught_by": "test_fact_validation[unknown-unit]",
+  "failing": [
+   "test_fact_validation[unknown-unit]"
+  ]
+ },
+ {
+  "change": "vocab: percentile and basis_points are units of an entry",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "vocab: the type of a trust level drops computed (no effect at run time)",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "ledger: an id may have a leading zero (E[0-9]+)",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an id may end in a non-ASCII digit (\\d)",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an id may be in lower case",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an id is matched at its start only (match, not fullmatch)",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an id is looked for anywhere in the text (search)",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: a fact with an unknown trust is made",
+  "caught": true,
+  "caught_by": "test_fact_validation[unknown-trust]",
+  "failing": [
+   "test_fact_validation[unknown-trust]"
+  ]
+ },
+ {
+  "change": "ledger: a fact with an unknown unit is made",
+  "caught": true,
+  "caught_by": "test_fact_validation[unknown-unit]",
+  "failing": [
+   "test_fact_validation[unknown-unit]"
+  ]
+ },
+ {
+  "change": "ledger: a fact with a unit and no value is made",
+  "caught": true,
+  "caught_by": "test_fact_validation[unit-without-value]",
+  "failing": [
+   "test_fact_validation[unit-without-value]"
+  ]
+ },
+ {
+  "change": "ledger: a fact whose value is infinite is made (only NaN is refused)",
+  "caught": true,
+  "caught_by": "test_fact_validation[infinity]",
+  "failing": [
+   "test_fact_validation[infinity]"
+  ]
+ },
+ {
+  "change": "ledger: a fact whose value is NaN is made (only infinity is refused)",
+  "caught": true,
+  "caught_by": "test_fact_validation[nan]",
+  "failing": [
+   "test_fact_validation[nan]"
+  ]
+ },
+ {
+  "change": "ledger: a fact with a NaN or infinite value is made",
+  "caught": true,
+  "caught_by": "test_fact_validation[nan] (and 1 more)",
+  "failing": [
+   "test_fact_validation[nan]",
+   "test_fact_validation[infinity]"
+  ]
+ },
+ {
+  "change": "ledger: the refusal of a trust says another word",
+  "caught": true,
+  "caught_by": "test_fact_validation[unknown-trust]",
+  "failing": [
+   "test_fact_validation[unknown-trust]"
+  ]
+ },
+ {
+  "change": "ledger: a fact is not frozen",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "ledger: a fact is not keyword-only",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "ledger: an entry is withheld unless said otherwise",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: `withheld` comes before `trust` in an entry (the order of the JSON keys)",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the ids of a ledger are not checked",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: a ledger is numbered from 0",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 4 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_json_and_render",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "ledger: the entries of a ledger are kept as a list",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "ledger: the length of a ledger is one too many",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an id is in the ledger when it is not",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: an unknown id gets the last entry",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: the entries are iterated in reverse",
+  "caught": true,
+  "caught_by": "test_ids_are_stable",
+  "failing": [
+   "test_ids_are_stable"
+  ]
+ },
+ {
+  "change": "ledger: extended numbers the new facts from the last id",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 4 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_json_and_render",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "ledger: extended skips an id",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 4 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_json_and_render",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "ledger: extended gives back the ledger it was called on",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 2 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_json_and_render",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "ledger: withhold accepts an id that is not in the ledger",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold takes the ids that are in the ledger for the unknown ones",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold keeps the unit",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold keeps the value",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold keeps the text",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold does not mark the entry withheld",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: withhold takes the entries that were not chosen",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: render leaves a blank line between entries",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the JSON keys of an entry are sorted",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the JSON lists the entries in reverse",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: build_ledger numbers the facts in reverse",
+  "caught": true,
+  "caught_by": "test_ids_are_stable (and 1 more)",
+  "failing": [
+   "test_ids_are_stable",
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: one_line breaks only at a newline",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: one_line breaks only at a newline and a carriage return",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: one_line closes the gap of a line break",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: a label may add a line (not made one line)",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: a cell may add a line (text not made one line)",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: a file name may add a line (not made one line)",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: a location may add a line (not made one line)",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the line of a withheld entry says another word",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: an entry with no label gets an empty label and its colon",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the line of an entry names its trust as parsed",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "ledger: the file and the location are joined otherwise",
+  "caught": true,
+  "caught_by": "test_json_and_render",
+  "failing": [
+   "test_json_and_render"
+  ]
+ },
+ {
+  "change": "text reader: the byte-order mark is kept (utf-8, not utf-8-sig)",
+  "caught": true,
+  "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands] (and 2 more)",
+  "failing": [
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "text reader: bytes that are not UTF-8 are replaced",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]"
+  ]
+ },
+ {
+  "change": "text reader: the offset of the bad byte is its end",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]"
+  ]
+ },
+ {
+  "change": "text reader: a NUL is not refused",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[nul] (and 2 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]"
+  ]
+ },
+ {
+  "change": "text reader: the refusal of bytes that are not UTF-8 leaves out the fix",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]"
+  ]
+ },
+ {
+  "change": "text reader: the refusal of a NUL says another word",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[nul] (and 2 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nul]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]"
+  ]
+ },
+ {
+  "change": "text reader: the refusal of bytes that are not UTF-8 does not name the file",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 1 more)",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]"
+  ]
+ },
+ {
+  "change": "text reader: the no-break space is removed, not made a space",
+  "caught": true,
+  "caught_by": "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+  "failing": [
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary"
+  ]
+ },
+ {
+  "change": "text reader: the narrow no-break space is kept",
+  "caught": true,
+  "caught_by": "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+  "failing": [
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary"
+  ]
+ },
+ {
+  "change": "text reader: a tab is removed",
+  "caught": true,
+  "caught_by": "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+  "failing": [
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary"
+  ]
+ },
+ {
+  "change": "text reader: a line feed is removed",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[blank-rows-are-left-out-and-a-quoted-line-break-is-kept]"
+  ]
+ },
+ {
+  "change": "text reader: invisible format characters are kept",
+  "caught": true,
+  "caught_by": "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary (and 2 more)",
+  "failing": [
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]"
+  ]
+ },
+ {
+  "change": "text reader: control characters are kept",
+  "caught": true,
+  "caught_by": "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary (and 2 more)",
+  "failing": [
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]"
+  ]
+ },
+ {
+  "change": "text reader: only the characters of the two categories are kept",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 24 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[header-only]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[repeated-column-name]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet]",
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands]",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[lone-cr-and-no-final-newline]",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[blank-rows-are-left-out-and-a-quoted-line-break-is-kept]",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[an-empty-cell-stays-in-its-place]",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[a-decimal-comma-and-an-id-column-are-kept-as-text]",
+   "test_a_table_is_read_to_its_end_whatever_its_size",
+   "test_a_bad_input_refuses_the_whole_run[a-table-that-its-reader-refuses]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "text reader: the ends of a paragraph are not trimmed",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr] (and 4 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_a_normal_export_is_kept_whole_whatever_its_wrapping[a-decimal-comma-and-an-id-column-are-kept-as-text]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a line of spaces does not end a paragraph",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a lone carriage return is no line end",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]"
+  ]
+ },
+ {
+  "change": "text reader: a carriage return and line feed is not made one line end",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a carriage return is replaced before a carriage return and line feed",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a paragraph is not cleaned",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr] (and 3 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_control_and_invisible_characters_are_removed_and_spaces_made_ordinary",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: paragraphs are numbered from 0",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: an empty paragraph is a fact and has a number",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 1 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]"
+  ]
+ },
+ {
+  "change": "text reader: a text with no paragraph is not refused",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]"
+  ]
+ },
+ {
+  "change": "text reader: the refusal of an empty text says another word",
+  "caught": true,
+  "caught_by": "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+  "failing": [
+   "test_a_text_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]"
+  ]
+ },
+ {
+  "change": "text reader: a paragraph has a label",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 1 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]"
+  ]
+ },
+ {
+  "change": "text reader: a paragraph is trusted as computed",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a paragraph names no file",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "text reader: a paragraph is located otherwise",
+  "caught": true,
+  "caught_by": "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown] (and 2 more)",
+  "failing": [
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[markdown]",
+   "test_a_text_gives_one_fact_per_paragraph_and_nothing_is_parsed[lone-cr]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]"
+  ]
+ },
+ {
+  "change": "Word reader: a file that does not start with PK is read as a zip",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[not-a-zip] (and 1 more)",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[not-a-zip]",
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]"
+  ]
+ },
+ {
+  "change": "Word reader: the message for a file that is not a zip leaves out the fix",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]"
+  ]
+ },
+ {
+  "change": "Word reader: the text part is read up to the cap, not one byte past it",
+  "caught": true,
+  "caught_by": "test_a_text_part_that_unzips_past_the_cap_is_refused_unread",
+  "failing": [
+   "test_a_text_part_that_unzips_past_the_cap_is_refused_unread"
+  ]
+ },
+ {
+  "change": "Word reader: the text part is read up to the cap plus 10 million bytes",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: the text part is read whole, with no cap",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a text part of exactly the cap is refused",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a text part past the cap is not refused",
+  "caught": true,
+  "caught_by": "test_a_text_part_that_unzips_past_the_cap_is_refused_unread",
+  "failing": [
+   "test_a_text_part_that_unzips_past_the_cap_is_refused_unread"
+  ]
+ },
+ {
+  "change": "Word reader: the cap is 2,000,000 bytes",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a text part that is not in the zip is not refused (KeyError let through)",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-document]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[no-document]"
+  ]
+ },
+ {
+  "change": "Word reader: a cut-off zip is not refused (BadZipFile let through)",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[cut-off]"
+  ]
+ },
+ {
+  "change": "Word reader: an unsupported compression is not refused (NotImplementedError let through)",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: an encrypted file is not refused (RuntimeError let through)",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: broken XML is not refused (ParseError let through)",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[broken-xml]"
+  ]
+ },
+ {
+  "change": "Word reader: an entity expansion is not refused (DefusedXmlException let through)",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]"
+  ]
+ },
+ {
+  "change": "Word reader: the XML is parsed by the standard library, not by defusedxml",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[entity-expansion]"
+  ]
+ },
+ {
+  "change": "Word reader: the part read is another one",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 11 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+   "test_a_text_part_that_unzips_past_the_cap_is_refused_unread",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "Word reader: a tracked insertion is not looked for",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]"
+  ]
+ },
+ {
+  "change": "Word reader: a tracked deletion is not looked for",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]"
+  ]
+ },
+ {
+  "change": "Word reader: a tracked move from is not looked for",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a tracked move to is not looked for",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a file with tracked changes is refused only when it has every kind",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion] (and 1 more)",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-insertion]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[tracked-deletion]"
+  ]
+ },
+ {
+  "change": "Word reader: a file with tracked changes is refused when it has none",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 8 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "Word reader: the refusal of tracked changes leaves out the fix",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: hidden text is looked for under another name",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text] (and 1 more)",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark switched off by 0 is hidden text",
+  "caught": true,
+  "caught_by": "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+  "failing": [
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark switched off by false is hidden text",
+  "caught": true,
+  "caught_by": "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+  "failing": [
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark switched off by off is hidden text",
+  "caught": true,
+  "caught_by": "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+  "failing": [
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark with no value is not hidden text",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark with the value 1 is not hidden text",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]"
+  ]
+ },
+ {
+  "change": "Word reader: a vanish mark is hidden text only when it is switched off",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text] (and 4 more)",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text]",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[hidden-text-switched-on]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]"
+  ]
+ },
+ {
+  "change": "Word reader: the value of a vanish mark is read without its namespace",
+  "caught": true,
+  "caught_by": "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0] (and 2 more)",
+  "failing": [
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]"
+  ]
+ },
+ {
+  "change": "Word reader: a file is refused for hidden text only when every mark hides",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 3 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "Word reader: the refusal of hidden text leaves out the fix",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: the text of a paragraph is not cleaned",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: the runs of a paragraph are joined with a space",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: only the direct children of a paragraph are text",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 5 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[0]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[false]",
+   "test_a_vanish_mark_that_is_switched_off_is_not_hidden_text[off]",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "Word reader: the paragraphs of a cell are joined without a line break",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: an empty paragraph is not counted",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted"
+  ]
+ },
+ {
+  "change": "Word reader: the rows of a table are numbered from 0",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: the columns of a table are numbered from 0",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: the tables are not counted",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: a table is looked for under another name",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: the body is read in reverse",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: a document with no body is read as a body",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: a file with no text is not refused",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]"
+  ]
+ },
+ {
+  "change": "Word reader: the refusal of a file with no text says another word",
+  "caught": true,
+  "caught_by": "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+  "failing": [
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]"
+  ]
+ },
+ {
+  "change": "Word reader: the pictures are not counted",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: the pictures are looked for under another name",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: a fact is trusted as computed",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: a fact names no file",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "Word reader: a fact has a label",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "Word reader: the location of a cell is worded otherwise",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "word helper: only one picture is written whatever the count",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "word helper: the cells are written outside a row",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "word helper: a cell has no paragraph",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "word helper: the drawing namespace is another",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 1 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]"
+  ]
+ },
+ {
+  "change": "word helper: the text part has another name",
+  "caught": true,
+  "caught_by": "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted (and 4 more)",
+  "failing": [
+   "test_paragraphs_and_table_cells_are_facts_with_their_place_and_pictures_are_counted",
+   "test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[empty]",
+   "test_a_text_part_that_unzips_past_the_cap_is_refused_unread",
+   "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "test_only_the_roles_that_are_given_are_in_the_result"
+  ]
+ },
+ {
+  "change": "table reader: a refusal keeps 21 problems",
+  "caught": true,
+  "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+  "failing": [
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "table reader: the semicolon is no delimiter",
+  "caught": true,
+  "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]",
+  "failing": [
+   "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]"
+  ]
+ },
+ {
+  "change": "table reader: the tab is no delimiter",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "table reader: the pipe is no delimiter",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "table reader: a delimiter in a header of several columns is refused",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "table reader: an unnamed column is named by its number",
+  "caught": true,
+  "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+  "failing": [
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]"
+  ]
+ },
+ {
+  "change": "table reader: only a row that is too wide is refused",
+  "caught": true,
+  "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet] (and 1 more)",
+  "failing": [
+   "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet]",
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "table reader: a refusal quotes the last problem and not the first",
+  "caught": true,
+  "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+  "failing": [
+   "test_a_file_with_many_bad_rows_lists_twenty_of_them"
+  ]
+ },
+ {
+  "change": "table reader: the letters of the columns are one off",
+  "caught": true,
+  "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+  "failing": [
+   "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]"
+  ]
+ },
+ {
+  "change": "door: the advice of a size refusal is shortened",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over] (and 1 more)",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over]",
+   "test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]"
+  ]
+ },
+ {
+  "change": "door: a less-than sign is allowed in a name",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "door: a greater-than sign is allowed in a name",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "door: a backslash is allowed in a name",
+  "caught": false,
+  "caught_by": ""
+ },
+ {
+  "change": "door: a quote is allowed in a name",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[a-quote]",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[a-quote]"
+  ]
+ },
+ {
+  "change": "door: a control character is allowed in a name",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[a-control-character]",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[a-control-character]"
+  ]
+ },
+ {
+  "change": "door: an invisible format character is allowed in a name",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]"
+  ]
+ },
+ {
+  "change": "door: a surrogate is allowed in a name",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]"
+  ]
+ },
+ {
+  "change": "door: the message of an unreadable file is shortened",
+  "caught": true,
+  "caught_by": "test_a_bad_input_refuses_the_whole_run[not-there] (and 1 more)",
+  "failing": [
+   "test_a_bad_input_refuses_the_whole_run[not-there]",
+   "test_a_bad_input_refuses_the_whole_run[a-name-too-long-to-look-up]"
+  ]
+ }
+]

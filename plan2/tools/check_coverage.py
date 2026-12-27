@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 P2 = Path(__file__).resolve().parent.parent
-REPO = Path('/home/user/ai-product-analytics-lab/analyst-iv-diagnose/docs/design')
+REPO = P2 / 'base2' / 'analyst-iv-diagnose' / 'docs' / 'design'  # revision 8 of the design and contract (the repository still holds revision 7)
 CONTRACT = REPO / '2026-12-02-analyst-iv-diagnose-contract.md'
 DESIGN = REPO / '2026-12-02-analyst-iv-diagnose-design.md'
 

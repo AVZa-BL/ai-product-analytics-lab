@@ -6,10 +6,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final, Literal
 
-from analyst_iv.problems import Question
-
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.periods import Windows
+from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.readers.breakdown import Breakdown
 from analyst_iv_diagnose.readers.changelog import Event
 from analyst_iv_diagnose.readers.players import Players

@@ -160,16 +160,6 @@
     "caught": true
   },
   {
-    "change": "_attempt_line: the tokens in and out are swapped",
-    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
-    "caught": true
-  },
-  {
-    "change": "_attempt_line: the tokens are read for an attempt that has no usage",
-    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
-    "caught": true
-  },
-  {
     "change": "_attempt_line: the number of problems is not named",
     "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
     "caught": true
@@ -502,6 +492,361 @@
   {
     "change": "_RUN_WORDS: the headline of a run with no model says that it has a model",
     "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+    "caught": true
+  },
+  {
+    "change": "fence: the first surrogate, U+D800, is not replaced",
+    "caught_by": "test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request",
+    "caught": true
+  },
+  {
+    "change": "fence: the last surrogate, U+DFFF, is not replaced",
+    "caught_by": "a gap: no row holds U+DFFF; the rows use U+D800 and U+D83D, so the lower end of the range is pinned and the upper end is not, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "fence: a surrogate is deleted, not replaced by U+FFFD",
+    "caught_by": "test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request",
+    "caught": true
+  },
+  {
+    "change": "fence: the digest is taken before the surrogates are replaced",
+    "caught_by": "test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request",
+    "caught": true
+  },
+  {
+    "change": "fence: a surrogate is left in the text",
+    "caught_by": "test_a_lone_surrogate_in_the_models_own_answer_never_reaches_the_request",
+    "caught": true
+  },
+  {
+    "change": "fence: the digest is a SHA-1, not a SHA-256",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[plain]",
+    "caught": true
+  },
+  {
+    "change": "fence: the end marker carries no digest",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[plain]",
+    "caught": true
+  },
+  {
+    "change": "fence: the name is put between quotes as it is, not as a JSON string",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[a-name-with-a-quote-and-a-line-break]",
+    "caught": true
+  },
+  {
+    "change": "fence: the name keeps its non-ASCII characters (and a lone surrogate) as they are",
+    "caught_by": "a gap: no row has a name that is not ASCII, so the escape of `json.dumps(name)`, which also keeps a lone surrogate in a file name out of the prompt, is pinned by no test, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "fence: the blank edges of the text are cut",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[blank-edges-are-kept]",
+    "caught": true
+  },
+  {
+    "change": "fence: no line break between the opening marker and the text",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[plain]",
+    "caught": true
+  },
+  {
+    "change": "fence: the opening marker carries a digest one character short",
+    "caught_by": "test_nothing_a_sender_wrote_leaves_its_block[plain]",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the problem lines are joined by spaces, not line breaks",
+    "caught_by": "test_the_repair_block_fences_the_answer_and_the_problem_lines",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the problems come before the previous answer",
+    "caught_by": "test_the_repair_block_fences_the_answer_and_the_problem_lines",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the problem lines are not fenced",
+    "caught_by": "test_the_repair_block_fences_the_answer_and_the_problem_lines",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the previous answer is not fenced",
+    "caught_by": "test_the_repair_block_fences_the_answer_and_the_problem_lines",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the previous answer is named like the problems",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "feedback_block: the instruction to return the whole corrected answer is cut to one sentence",
+    "caught_by": "prose, not behaviour: the words of the instruction to the model are pinned by no test, here or in any later task; whether a model returns the whole corrected answer is what a live call shows",
+    "caught": false
+  },
+  {
+    "change": "DATA_HANDLING: the rule that the end marker must carry the digest of the opening one is left out",
+    "caught_by": "prose, not behaviour: the tests of the draft and of the premise (later tasks) assert that the paragraph is in the system prompt and not what it says; whether a model follows it is what a live call shows",
+    "caught": false
+  },
+  {
+    "change": "repair: one repair is allowed by default",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "repair: three repairs are allowed by default",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "repair: 41 problem lines go back before the cut",
+    "caught_by": "test_a_long_list_of_problems_goes_back_cut_at_forty_lines",
+    "caught": true
+  },
+  {
+    "change": "repair: 39 problem lines go back before the cut",
+    "caught_by": "test_a_long_list_of_problems_goes_back_cut_at_forty_lines",
+    "caught": true
+  },
+  {
+    "change": "_feedback_lines: a list of exactly 40 lines is cut as well",
+    "caught_by": "a gap: the row has 41 problems, so a list of exactly 40 is a boundary that no test holds, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "_feedback_lines: the count of the lines cut is one too high",
+    "caught_by": "test_a_long_list_of_problems_goes_back_cut_at_forty_lines",
+    "caught": true
+  },
+  {
+    "change": "_feedback_lines: the cut line is put after the 41st line, not the 40th",
+    "caught_by": "test_a_long_list_of_problems_goes_back_cut_at_forty_lines",
+    "caught": true
+  },
+  {
+    "change": "_feedback_lines: a problem the model cannot fix is sent back too",
+    "caught_by": "test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[nothing-the-model-can-fix]",
+    "caught": true
+  },
+  {
+    "change": "_feedback_lines: only the problems the model cannot fix are sent back",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: one repair fewer than allowed is asked for",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: one repair more than allowed is asked for",
+    "caught_by": "test_the_loop_asks_again_only_while_a_repair_is_left_and_something_can_be_fixed[no-repair-allowed]",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the answer is asked for again whether or not a problem was sent back",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: a repair carries the first answer, not the last",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: each repair adds its block to the request of the one before",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "_with_feedback: the repair block replaces the content of the request",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "_with_feedback: the repair block comes before the content of the request",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "_with_feedback: the repair block is added to the system prompt as well",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: an attempt records no feedback sent",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: an attempt records only the problems the model can fix",
+    "caught_by": "a gap: no row reads `Attempt.problems` of a loop that has a problem the model cannot fix; the rows read the result and the lines sent, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "run_with_repairs: attempts are numbered from 0",
+    "caught_by": "a gap in this task: no row reads `Attempt.number` of a loop's attempt; `test_premise.py` (a later task) refuses it",
+    "caught": false
+  },
+  {
+    "change": "run_with_repairs: on_attempt is never called",
+    "caught_by": "a gap in this task: no row passes `on_attempt`, so the line that calls it is not run; `test_premise.py` (a later task) refuses it",
+    "caught": false
+  },
+  {
+    "change": "run_with_repairs: a failure of the first call is reported as a failed repair round",
+    "caught_by": "a gap: no row makes the first call fail, so the line that raises that failure as it is is not run, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "run_with_repairs: the failed round is numbered one too high",
+    "caught_by": "test_a_failure_of_the_replay_in_a_repair_round_says_what_was_discarded",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the count of completed attempts is one too high",
+    "caught_by": "test_a_failure_of_the_replay_in_a_repair_round_says_what_was_discarded",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the failure of the proposer is not chained to the error that is raised",
+    "caught_by": "equivalent for every test: the message is the same, and only the `__cause__` of the error differs, which no test reads",
+    "caught": false
+  },
+  {
+    "change": "run_with_repairs: any exception of the parser is taken for a bad answer",
+    "caught_by": "test_a_bug_in_the_parser_is_not_taken_for_a_bad_answer",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: only the first violation of a bad answer is sent back",
+    "caught_by": "test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: a violation of the structure has the code MAP, not SCHEMA",
+    "caught_by": "test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: a violation of the structure is not repairable",
+    "caught_by": "test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: an answer with the wrong structure after the last attempt is returned, not refused",
+    "caught_by": "test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the refusal counts one attempt too few",
+    "caught_by": "test_a_malformed_answer_goes_back_with_every_violation_and_one_that_stays_so_is_an_error",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the log names the stage draft whatever the request asked",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the log holds only the last attempt",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the result holds no problem",
+    "caught_by": "test_at_most_three_calls_and_each_repair_carries_only_the_last_answer",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the check is never run",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "run_with_repairs: the default of max_repairs is 0 (a literal)",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "Attempt: not frozen",
+    "caught_by": "a gap: nothing assigns to an attempt and no row tries, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "_with_feedback: only the first problem line is put in the block",
+    "caught_by": "a gap: the one row that reads the block holds one problem line, and the rows that send many lines read `feedback_sent`, not the block, here or in any later task",
+    "caught": false
+  },
+  {
+    "change": "_with_feedback: the block is the previous answer, with no problem line and no fence",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "problems.Problem.line: the line is not made one line (written in T04)",
+    "caught_by": "test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems",
+    "caught": true
+  },
+  {
+    "change": "problems.Question.line: the line is not made one line (written in T04)",
+    "caught_by": "test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[question]",
+    "caught": true
+  },
+  {
+    "change": "ledger.one_line: only the line feed breaks a line, not the other breaks str.splitlines knows (written in T02)",
+    "caught_by": "test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[problem]",
+    "caught": true
+  },
+  {
+    "change": "_attempt_line: the line names the model, not the stage",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "_attempt_line: attempts are counted from 0",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "_attempt_line: the problems counted are the lines sent back",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "_attempts_json: the stage is written under the key task",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "_attempts_json: the stage is left out",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "_attempts_json: the model is left out",
+    "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+    "caught": true
+  },
+  {
+    "change": "blanks: the soft hyphen is not in the table",
+    "caught_by": "equivalent for the tests: the table is the input of the hostile rows, and a smaller table only makes them weaker, which no test of a test input can see",
+    "caught": false
+  },
+  {
+    "change": "blanks: the tags range is not in the table",
+    "caught_by": "equivalent for the tests: the table is the input of the hostile rows, and a smaller table only makes them weaker, which no test of a test input can see",
+    "caught": false
+  },
+  {
+    "change": "blanks: the first range starts at a printed character (the registered sign)",
+    "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+    "caught": true
+  },
+  {
+    "change": "blanks: the Braille blank is a Braille letter",
+    "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
     "caught": true
   }
 ]

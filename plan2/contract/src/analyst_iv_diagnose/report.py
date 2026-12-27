@@ -10,15 +10,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal
 
-from analyst_iv.ledger import InputRecord, Ledger
-from analyst_iv.problems import Question
-from analyst_iv.repair import AttemptLog
-
 from analyst_iv_diagnose.computed_table import Computed
 from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Dropped
 from analyst_iv_diagnose.gates import Gates
 from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.ledger import InputRecord, Ledger
 from analyst_iv_diagnose.parameters import Parameter
+from analyst_iv_diagnose.problems import Question
+from analyst_iv_diagnose.repair import AttemptLog
 from analyst_iv_diagnose.tables import escape_prose as escape_prose  # re-exported
 
 Status = Literal["ok", "trimmed", "needs_answers"]

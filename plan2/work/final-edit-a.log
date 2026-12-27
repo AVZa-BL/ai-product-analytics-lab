@@ -1,0 +1,54 @@
+T00.copies: RULES c.1 and e: copies[] is [] for every task; conftest.py and test_independence.py stay in test_files as whole file blocks
+T00.contract_refs: REV8 item 8: design 3 no longer has a 'Copied' list (it is 'Newly owned' and 'Adapted from slice 1's plan tree'); heading is 'Independence and reuse'
+T00.assertions: RULES a1 and d1 T00: slice 2 imports 9 names (__version__ and 8 of analyst_iv.proposers); the load test checks the one module, not 'the nine'; R/tree test_independence.py IMPORTED = ('proposers',)
+T00.behaviours_guarded: RULES a1, d1 T00 (the module that loads, not 'the nine') and c.3/REV8 item 11 (the guard is slice 1's plan tree's, written whole here; main's conftest has none, h-3)
+T00.risk_note: RULES c.1, d1 T00 (whole file blocks; ci.patch anchored on main's ci.yml; measured: wc -l base2/.github/workflows/ci.yml = 201, the old base 224)
+T00.writer_notes: RULES a1, b3, c.1-c.3 and d1 T00 (pyproject dependencies and comment; conftest whole file block; the load test of one module; CI job appended after main's last job)
+T02.copies: RULES c.1 and e: copies[] is []; readers/table.py, inputs.py, test_reader_table.py and test_inputs.py stay in source_files/test_files as whole file blocks
+T02.title: RULES d1 T02: title drops 'and the copy-drift scan' (heading of d1 T02 is 'The door: ledger, readers and inputs')
+T02.source_files: RULES a2 and d1 T02: new files errors, vocab, ledger, readers/text, readers/docx (creation order: a module after every module it imports); paths exist in R/tree
+T02.test_files: RULES a2 and d1 T02: new tests test_ledger, test_reader_text, test_reader_docx and the helper word.py; tests/test_copy_drift.py is gone (d1 T02 'Dropped')
+T02.contract_refs: REV8 items 7, 8, 16: design 3 'Copied' became 'Newly owned'; the 'design 10 (the nine imports)' ref goes (T02 imports nothing from analyst_iv: first import is T09, RULES a1)
+T02.assertions: RULES d1 T02 (the copy-drift assertion goes) and a2, b1, b3 (the new modules are what the task now proves)
+T02.behaviours_guarded: RULES e and d1 T02: copy-drift item deleted, 'nine imports' wording replaced (a1); two items added for the new test files test_ledger (7), test_reader_text (6), test_reader_docx (15) by a2/b1/b3, each guarding a behaviour no other item names
+T02.demo: RULES d1 T02: test_copy_drift is gone; the new test files are named (a2)
+T02.risk_note: RULES c, a2, b3, h-4 (drift scan, hashes and 'nine imports' are gone; 370 = 19+24+167+74+86 measured on R/tree)
+T02.writer_notes: RULES a2, b3, c.1-c.4, c.6 and d1 T02 (header grammar replaces the hash header; copy-drift test dropped; module paths re-pointed; the five new modules and their tests described from R/tree; line counts measured with wc -l on R/tree and the old base)
+T02.est_source_lines: RULES d1 'After all tasks': 300 + 370 (errors 19 + vocab 24 + ledger 167 + readers/text 74 + readers/docx 86, wc -l on R/tree)
+T02.est_test_lines: RULES d1 'After all tasks': 650 + 381 (test_ledger 185 + test_reader_text 78 + test_reader_docx 97 + word.py 21) - 120 (tests/test_copy_drift.py, wc -l on the old sandbox; the old 650 = 145 + 380 + 120 within 5)
+T03.writer_notes: RULES c.5 and e: no 'copy' wording; the statement itself (no derived file) stays true
+T04.source_files: RULES a2 and d1 T04: problems.py is created here (50 lines on R/tree)
+T04.depends_on: RULES d1 T04: header.py now imports errors.InputError, ledger.Fact and readers.text.clean_text, which T02 creates (it imported analyst_iv.* before); T02 is layer 1, T04 layer 2
+T04.writer_notes: RULES a2 and d1 T04 (problems.py; header.py and test_header.py re-pointed) and a2 table row 6 (no test of its own)
+T04.est_source_lines: RULES d1 'After all tasks': 210 + 50 (problems.py, wc -l on R/tree)
+T07.writer_notes: RULES d1 T07 (re-pointed to this package's ledger) and a2
+T08.behaviours_guarded: RULES c (the origin is slice 1's plan tree, not main) and d1 T08
+T08.writer_notes: RULES c.2 and d1 T08 (header of tables.py from R/tree names code_span (was _code); imports Entry, Ledger)
+T09.copies: RULES c.1 and e: copies[] is []; report.py, test_report.py and blanks.py stay as whole file blocks
+T09.title: RULES d1 T09: '(report copy)' is false (whole file block with an origin header); fence.py and repair.py are created here
+T09.source_files: RULES a2 and d1 T09: fence.py and repair.py (whole, from R/tree)
+T09.test_files: RULES a2 and d1 T09: test_fence.py and test_repair.py; blanks.py stays (now a whole file block)
+T09.contract_refs: REV8 items 8, 21: design 3 and the Components table say report.py (adapted), fence.py and repair.py (owned)
+T09.assertions: RULES b2 'Report consequences (T09)' and d0 (report.py hand edits): the attempt line and JSON keys
+T09.behaviours_guarded: RULES a2, b2 and d1 T09: behaviours of the two new test files (test_repair 11 cases, test_fence 6), read from R/tree tests; no repeat of an existing item
+T09.demo: RULES d1 T09: the two new test files are part of the task's command (a2)
+T09.risk_note: RULES c and REV8 item 8: the origin is slice 1's plan tree and the file is adapted, not copied; measured: wc -l base/analyst-iv/src/analyst_iv/report.py = 1193
+T09.writer_notes: RULES a2, b2, c.1-c.3, d0 and d1 T09 (header grammar; report.py hand edits; blanks.py whole file block; fence.py and repair.py with their tests; line counts measured on R/tree and the old base)
+T09.est_source_lines: RULES d1 'After all tasks': 600 + 199 (fence 56 + repair 143, wc -l on R/tree)
+T09.est_test_lines: RULES d1 'After all tasks': 860 + 235 (test_fence 92 + test_repair 143, wc -l on R/tree)
+T10.copies: RULES c.1 and e: copies[] is []; cli.py and test_cli.py stay in source_files/test_files as whole file blocks
+T10.writer_notes: RULES b2 (exit statuses are this package's own), c.1-c.3 and d1 T10 (imports re-pointed; header); heavy line counts measured on base/analyst-iv (cli 172, test_cli 498)
+T16.copies: RULES c.1 and e: copies[] is []; draft.py, test_draft.py and schemas.py stay as whole file blocks
+T16.assertions: RULES c.3 and d1 T16: the checker is tests/schemas.py, a whole file block kept whole (3,104 measured: tests/test_draft.py:530 of R/tree)
+T16.behaviours_guarded: RULES e: the copy-drift item is deleted (nothing guards it any more, RULES h-3)
+T16.risk_note: RULES c.1, c.3 and d1 T16
+T16.writer_notes: RULES a1 (Request is main's), b2 (stage draft), c.1-c.3 and d1 T16; the kept/adapted lists are copied from the header of R/tree draft.py
+T17.copies: RULES c.1 and e: copies[] is []; quotes.py and test_quotes.py stay as whole file blocks
+T17.contract_refs: REV8 items 8 and 18 ('quotes.py (adapted)'): design 3 no longer has 'Copied'
+T17.behaviours_guarded: RULES a1 and b2: ReplayProposer is main's; run_with_repairs is repair.py's (T09), not slice 1's
+T17.risk_note: RULES a1 (first import of the proposers names is T09, in repair.py) and b2 (stage mapping)
+T17.writer_notes: RULES a1, b2, c.2 and d1 T17 (stage mapping; imports; header lists copied from R/tree quotes.py; quote_in is 'Adapted here')
+EST NOTE: est_source_lines/est_test_lines follow RULES d1 'After all tasks' as deltas on the old values (T02 +370/+381-120, T04 +50/0, T09 +199/+235); the other tasks of T00..T17 are unchanged because the rules give no change.
+EST NOTE: end-state sums of the reference (source_files / test_files, wc -l on R/tree) for comparison, T00 43/291, T01 0/974, T02 314/502, T03 703/354, T04 475/695, T05 545/789, T06 635/511, T07 1163/1153, T08 594/592, T09 425/961, T10 446/746, T11 0/834, T12 0/815, T13 249/152, T14 0/840, T15 319/690, T16 577/873, T17 357/558 (T02, T04, T09 on the OLD file lists, so they omit the new files); not used.
+EST NOTE: with these edits sum(est_source_lines) over T00..T38 is 11,513 (was 10,894) and sum(est_test_lines) is 20,670 (was 20,174); tools/check_final.py warns outside 10,100..11,200.
+CHECK: patch applied to a copy of final.json (copy deleted): copies empty for T00..T17, no file in two tasks, depends_on strictly lower layer, every T00..T17 source/test path exists in R/tree. check_final.py itself was not run (it calls git).

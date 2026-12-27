@@ -6,11 +6,10 @@ by report.missing_blockers, not here.
 
 from __future__ import annotations
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Problem
-
 from analyst_iv_diagnose.draft import DraftReport
 from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.problems import Problem
 
 
 def check_gates(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Problem, ...]:

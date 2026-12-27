@@ -1,0 +1,4 @@
+.................                                                        [100%]
+17 passed in 0.26s
+test_fence+test_repair: src/analyst_iv_diagnose/fence.py: 21 of 22 executable lines run; missed [0] (pytest exit 0)
+test_fence+test_repair: src/analyst_iv_diagnose/repair.py: 83 of 86 executable lines run; missed [0, 97, 121] (pytest exit 0)

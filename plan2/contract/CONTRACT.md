@@ -1180,3 +1180,13 @@ a stub of one of their modules differs from the built file, the built file wins 
    `base/analyst-iv/src/analyst_iv/<file>` by `tools/repoint.py --siblings`, then the header, then `check_headers.py`.
 8. **The Word reader is light** (zipfile and defusedxml; no python-docx, no lxml): it refuses tracked
    changes and hidden text; text boxes, headers, footers, comments, equations and pictures are not read.
+9. **The counts of section 8 come from the tables, not from the sentence that states them.** Contract
+   section 1 and the design count 169 printed cells, 4 repeated cells and 165 sentences run. The
+   tables of section 8 give 170 cells that carry text (168 sentence cells and the two report texts of
+   D17), 5 cells that repeat the sentence, fields and cites of another cell (D15 Pass 1 of D8
+   Pass 1; D18 Pass 1 and Fail 1 of the two premise-agreement cells; the Quantifier Fails 2 and 3 of
+   the D10 reversal Fails) and so 164 sentences run (163 distinct printed sentences and the D8 Pass
+   on a `within` series, which prints no text of its own). The 487 forms of the each-form test are
+   the 492 listed forms less the five coincidence forms. Tasks count from the data files they
+   write and say so; a count of the contract that a table does not reproduce is a finding for the owner
+   (the plan's list of open questions), not a reason to add or drop a row.

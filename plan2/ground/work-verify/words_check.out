@@ -1,0 +1,39 @@
+class (contract line)                                 in-C  in-W  set= order=   dups
+causal (lemma table, flattened) (428)                   97    97  True   True   0/0   
+causal lemma by lemma (names, order, forms) (428)       30    30  True   True   0/0   
+confidence (429)                                        15    15  True   True   0/0   
+quantifier (430)                                        39    39  True   True   0/0   
+counterfactual (431)                                     6     6  True   True   0/0   
+equivalence (432)                                       25    25  True   True   0/0   
+forecast (436)                                           9     9  True   True   0/0   
+singling_out (440)                                       8     8  True   True   0/0   
+mix_rate (442)                                          11    11  True   True   0/0   
+noise (433)                                             19    19  True   True   0/0   
+noise_unusual (433)                                      2     2  True   True   0/0   
+time_after (435)                                         5     5  True   True   0/0   
+time_when (435)                                          5     5  True   True   0/0   
+verdict (437)                                           14    14  True   True   0/0   
+refutation (437)                                        22    22  True   True   0/0   
+fit (437)                                                6     6  True   True   0/0   
+direction_up (438)                                      10    10  True   True   0/0   
+direction_down (438)                                    11    11  True   True   0/0   
+share (439)                                              7     7  True   True   0/0   
+coincidence (439)                                        5     5  True   True   0/0   
+closed_world (forms, flattened) (441)                   95    95  True   True   0/0   
+closed_world lemma by lemma (names, order, forms) (441)    37    37  True   True   0/0   
+retention_refused (443)                                 15    15  True   True   0/0   
+retention_hypothesis_only (443)                          2     2  True   True   0/0   
+retention_allowed_with_interval (443)                    3     3  True   True   0/0   
+premise_agree (444)                                      4     4  True   True   0/0   
+premise_disagree (444)                                   6     6  True   True   0/0   
+range_comparative (Rule cell tail) (434)                35    35  True   True   0/0   
+absence (8.3 D13 absence) (419)                          8     8  True   True   0/0   
+free_text_marker (8.6 D16 free text) (464)              32    32  True   True   0/0   
+7.4 read_source (355)                                    9     9  True   True   0/0   
+7.4 instrumentation_audit (356)                          3     3  True   True   0/0   
+7.4 share_percent (357)                                  3     3  True   True   0/0   
+7.4 duration_weeks (358)                                 3     3  True   True   0/0   
+7.4 within_days (359)                                    3     3  True   True   0/0   
+7.4 event kinds (360)                                    7     7  True   True   0/0   
+classes compared: 36  with a difference (set, order or duplicate): 0
+each_form_lists.json: 492 records, classes 25; classes whose forms differ from words.py: none | classes in words.py not in each_form_lists.json: ['direction_down', 'direction_up', 'range_loose', 'retention_allowed_with_interval']

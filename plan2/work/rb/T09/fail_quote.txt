@@ -1,0 +1,15 @@
+tests/test_report.py:39: in <module>
+    from analyst_iv_diagnose.repair import Attempt, AttemptLog
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.repair'
+tests/test_fence.py:14: in <module>
+    from analyst_iv_diagnose.fence import feedback_block, fence
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.fence'
+tests/test_repair.py:9: in <module>
+    from analyst_iv_diagnose.fence import fence
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.fence'
+=========================== short test summary info ============================
+ERROR tests/test_report.py
+ERROR tests/test_fence.py
+ERROR tests/test_repair.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.XXs

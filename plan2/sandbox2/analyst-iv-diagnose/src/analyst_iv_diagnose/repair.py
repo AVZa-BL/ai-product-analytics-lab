@@ -21,7 +21,7 @@ from analyst_iv.proposers import Proposer, ProposerError, Request, Response, tex
 from analyst_iv_diagnose.fence import feedback_block
 from analyst_iv_diagnose.problems import Problem
 
-DEFAULT_MAX_REPAIRS = 2  # "at most 2 repairs" (design 5) means 3 calls at most
+DEFAULT_MAX_REPAIRS = 2  # "at most 2 repairs" means 3 calls at most
 MAX_FEEDBACK_LINES = 40
 
 

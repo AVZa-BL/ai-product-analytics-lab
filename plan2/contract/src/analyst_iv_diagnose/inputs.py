@@ -10,8 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal
 
-from analyst_iv.ledger import Fact, InputRecord, Ledger
-
+from analyst_iv_diagnose.ledger import Fact, InputRecord, Ledger
 from analyst_iv_diagnose.readers.table import Table
 
 Role = Literal["header", "brief", "breakdown", "retention", "changelog", "players"]

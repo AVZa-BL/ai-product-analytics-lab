@@ -1,0 +1,42 @@
+src/cli.py:18 analyst_iv __version__
+src/cli.py:19 analyst_iv.proposers DEFAULT_MODEL AnthropicProposer Proposer ProposerError ReplayProposer
+src/cli.py:26 analyst_iv.readout run_readout
+src/cli.py:27 analyst_iv.referee_bridge RefereeRefusal
+src/report.py:36 analyst_iv.computed P_FLOOR
+src/report.py:37 analyst_iv.figures Figure agrees entry_figures is_blank scan scanned_text
+src/report.py:38 analyst_iv.referee_bridge SRM_ALPHA CountsRun RateView RefereeRun
+src/report.py:39 analyst_iv.staging DataMap
+tests/test_cli.py:24 analyst_iv __version__ cli report
+tests/test_cli.py:25 analyst_iv.proposers DEFAULT_MODEL ProposerError
+tests/test_report.py:26 analyst_iv.figures agrees scan
+tests/test_report.py:27 analyst_iv.proposers ProposerResponse
+tests/test_report.py:28 analyst_iv.referee_bridge SRM_ALPHA CountsArm CountsRun FindingView RefereeRun run_counts
+tests/test_report.py:36 analyst_iv.staging DataMap TableSource
+14 imports, 27 problems
+  src/cli.py:26: analyst_iv.readout.run_readout is not in the allowed list
+  src/cli.py:27: analyst_iv.referee_bridge.RefereeRefusal is not in the allowed list
+  src/report.py:36: analyst_iv.computed.P_FLOOR is not in the allowed list
+  src/report.py:37: analyst_iv.figures.Figure is not in the allowed list
+  src/report.py:37: analyst_iv.figures.agrees is not in the allowed list
+  src/report.py:37: analyst_iv.figures.entry_figures is not in the allowed list
+  src/report.py:37: analyst_iv.figures.is_blank is not in the allowed list
+  src/report.py:37: analyst_iv.figures.scan is not in the allowed list
+  src/report.py:37: analyst_iv.figures.scanned_text is not in the allowed list
+  src/report.py:38: analyst_iv.referee_bridge.SRM_ALPHA is not in the allowed list
+  src/report.py:38: analyst_iv.referee_bridge.CountsRun is not in the allowed list
+  src/report.py:38: analyst_iv.referee_bridge.RateView is not in the allowed list
+  src/report.py:38: analyst_iv.referee_bridge.RefereeRun is not in the allowed list
+  src/report.py:39: analyst_iv.staging.DataMap is not in the allowed list
+  tests/test_cli.py:24: analyst_iv.cli is not in the allowed list
+  tests/test_cli.py:24: analyst_iv.report is not in the allowed list
+  tests/test_report.py:26: analyst_iv.figures.agrees is not in the allowed list
+  tests/test_report.py:26: analyst_iv.figures.scan is not in the allowed list
+  tests/test_report.py:27: analyst_iv.proposers.ProposerResponse is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.SRM_ALPHA is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.CountsArm is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.CountsRun is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.FindingView is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.RefereeRun is not in the allowed list
+  tests/test_report.py:28: analyst_iv.referee_bridge.run_counts is not in the allowed list
+  tests/test_report.py:36: analyst_iv.staging.DataMap is not in the allowed list
+  tests/test_report.py:36: analyst_iv.staging.TableSource is not in the allowed list

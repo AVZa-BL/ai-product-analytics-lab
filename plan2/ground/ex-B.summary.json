@@ -1,0 +1,42 @@
+{
+ "name": "ex-B",
+ "files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.B.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.check.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.summary.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-B/unprinted.B.json"
+ ],
+ "counts": "Measured (scripts, ex-B.check.py prints OK): 58 Pass/Fail rows (8.1: 2, 8.2: 12, 8.3: 15, 8.4: 17, 8.5: 4, 8.6: 8; contract 58); 116 physical Pass/Fail table cells; 183 printed example slots (126 own printed sentences, 42 derived by rule with no printed sentence, 11 pointer slots 'as D5' etc., 2 'see the rows' in the D2 row, 2 D17 report-text slots); 168 printed sentence slots (contract implies 165-1+4 = 168); 179 records = 79 Pass + 100 Fail in 56 rows (the D2 and D17 rows hold no record); per section records/Pass/Fail: 8.1 5/2/3, 8.2 24/12/12, 8.3 45/20/25, 8.4 48/20/28, 8.5 14/9/5, 8.6 43/16/27; repeat_of set on 16 records (11 pointers + 5 textual repeats; contract says 4 repeats); sentences run 164 (168 - 5 + 1 unprinted D8 within twin) vs contract 165; printed cells 170 (169 if the D17 pair counts as one report text) vs contract 169; 26 keys on every record; first four records equal the four anchor records of evidence.json after notation normalisation (all 20 fields, cites, others).",
+ "differences_from_contract_statements": [
+  "Section 1 (line 30) says four printed cells repeat another row's cell; I find five textual repeats: D6-quantifier F2 = D10-reversal F1, D6-quantifier F3 = D10-reversal F2, D18 P1 = D18-agreement P1, D18 F1 = D18-agreement F1, and D15 P1 = D8 P1 (the same hypothesis sentence 'Fewer new iOS players is one hypothesis ...', same fields and cites). With four the contract's 165 sentences run is reproduced exactly; with five it is 164. Rev 7 and rev 8 differ in section 8 only by three wording changes, so this is not a rev 8 effect.",
+  "Line 30 'the tables print 169 cells': the contract's cells are printed example slots, not table cells (116). 168 sentence slots + 1 report text = 169 matches only if the D17 Pass and Fail slots count as one report text and the 11 pointer slots and 2 'see the rows' slots are not counted; I count 170 slots with a sentence or report text (168 + 2 D17).",
+  "Eleven slots are back-references to a whole row ('as D5', 'as D13', 'the last Fail of D13 (1 and 2 swapped)', 'as D2, counts', 'as D4', 'as D9', 'as D10', 'as D8 (a split_by investigation)', 'as D16, order' twice, 'as D5' again); line 30 does not mention them. They are exported as one record each copying the first referenced example (repeat_of set).",
+  "Line 30's 'the D8 Pass on a within series' is not printed anywhere; it is not an export record. A proposed record is in work-ex-B/unprinted.B.json (the D8-range F1 sentence with the W0 twin's cites, fixture within, ok true)."
+ ],
+ "open_issues": [
+  "Players' metric string is not in the contract (line 321: 'the players' metric'); I used 'players' from the notation [players] (line 9). Affects cells 119-122.",
+  "metric of a sentence whose cites carry no metric (check, parameters, window, coverage, brief, premise only): line 321 gives none only for installs-only; I use the header's metric (the anchor Fail 'D1 cites nothing' keeps it). If none was meant, 15 records change: cells 2, 5, 20, 22, 23, 27, 28, 29, 87, 88, 115, 125, 135, 139, 140.",
+  "segment of a sentence that prints none: all when a cited family has a segment key, else none (13 records); the contract does not state the default.",
+  "rise fixture, D13 P4 (line 414): INST resolved to days_above_base / first_day_above_base instead of the below names of line 9.",
+  "D11 Fail (line 413, cell 51): cites are range.*(US), entries that do not exist by the row's own rule; kept as such, that is the Fail.",
+  "D8-range F5 (line 434, cell 98) 'Pass 2 but not W0': cites are the W0 entries under a W1 sentence; I wrote '@W0' on the cite ids, a mark that the contract's notation does not have.",
+  "Several 'the Pass' / 'Pass N' references with more than one Pass in the row (D13-F3F6, D19-lifecycle, D18, D8-range, D13 F3): base choices listed in ex-B.md section 4. D16 F2 (line 463, cell 155) 'Pass 1 but cites without gate.state' cannot apply literally (the D16 row's Pass 1 cites no gate.state); I read Pass 1 of the D16-order row.",
+  "D6-quantifier F2/F3 (line 430) print 'as in the Pass but cites X' but equal D10-reversal F1/F2; the row's literal Pass is the iOS-share sentence. I took the D10-reversal Pass's fields (segment all, retention metric, age 1) and counted them as repeats.",
+  "Pointer slots stand for a whole row; one representative record each. 'as D8 (a split_by investigation)' matches D8 P3 and P4; I chose P3.",
+  "prior is 4-element [action, cause_kind, check, segment]; a dropped prior (D16-order F4, cell 173) has a 5th element 'dropped'; the tuple cannot carry the event the earlier sentence declares (CAMP ev7, REL a release event).",
+  "expect is printed in no cell; derived for typed run_check sentences from their text (holdout: share 10, weeks 2; pause: within_days 14, relation inside_range from the 9.4 support line); D16 F1 'Revert iOS 3.4 ...' typed run_check has expect null (its Fail).",
+  "D16-free-text F2 (cell 159) 'cites the five check entries' does not name them; I named the five checks that Pass 2's text lists (partial_window, late_arriving_data, definition_or_tracking_change, players_tie_out, parts_sum_to_total) to reach 18 cites.",
+  "Derived text edits are my reading of 'without X' (clause plus one separator removed) and of 'with A replaced by B'; D16-closed F2 '4' -> '2' read as 'iOS 3.4' -> 'iOS 3.2' (ev2).",
+  "The figures a changed fixture would print (short, within, installs_small, ...) are not in the contract: derived records keep the base text and the printed replacement only.",
+  "No 'rev 8' or 'changed in' marker exists in the contract (grep); the rev 7 -> rev 8 diff of section 8 shows three wording changes and no example change (rev 7 read only for this comparison)."
+ ],
+ "not_checked": [
+  "Nothing was run against an implementation or the figure scanner: the sentences' figures (e.g. 49.40%, 12.07%) are copied from the contract, not recomputed from the case files or fixtures.",
+  "The fixtures' own data (short, within, tiny, ...) was not rebuilt, so figures of derived cells on those fixtures are the base text's.",
+  "Segment/metric/age defaults for unprinted fields are conventions read from 7.1 and the anchor records; no old oracle was available to confirm them.",
+  "ids other than D1 and D1c (e.g. D2-direction, D16-support) are my row codes; the old oracle's ids are unknown. They map 1:1 to the printed row labels in the row field.",
+  "The other reader's files (examples.A.json, ex-A*) were not read, so no agreement between A and B was measured.",
+  "ex-B.check.py validates enums, keys, caps and consistency only; it does not re-parse the contract."
+ ]
+}

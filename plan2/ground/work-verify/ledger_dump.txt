@@ -1,0 +1,148 @@
+E1   p '# DAU drop in week 48' | paragraph 1 |  | None None
+E2   p 'Daily active players (DAU) fell 8% week over week: the dash | paragraph 2 |  | None None
+E3   p 'Daily active players' | line 1 | metric | None None
+E4   p 'distinct players with at least one session on a UTC calenda | line 2 | definition | None None
+E5   p '2026-11-23..2026-11-29' | line 3 | current | None None
+E6   p '2026-11-16..2026-11-22' | line 4 | base | None None
+E7   p 'week_over_week' | line 5 | basis | None None
+E8   p 'mean' | line 6 | aggregation | None None
+E9   p '2026-12-01' | line 7 | as_of | None None
+E10   p 'UTC' | line 8 | time_zone | None None
+E11   p 'D1 retention of installs' | line 9 | retention.metric | None None
+E12   p 'on' | line 10 | retention.kind | None None
+E13   p 'any session' | line 11 | retention.return_event | None None
+E14   p 'install' | line 12 | retention.anchor_event | None None
+E15   p 'all_installs' | line 13 | retention.denominator | None None
+E16   p 'calendar' | line 14 | retention.window_model | None None
+E17   p '0' | line 15 | retention.lag_days | None None
+E18   p '1' | line 16 | retention.ages | None None
+E19   p 'at least one session on the UTC calendar day' | line 17 | players.active | None None
+E20   p 'the UTC date of the first session' | line 18 | players.first_seen | None None
+E21   c '4' | parameters|name="n_min"|stat="value" | n_min, value (number) | None 4.0
+E22   c '0.1' | parameters|name="p_min_act"|stat="value" | p_min_act, value (number) | None 0.1
+E23   c '5.0' | parameters|name="p_reference"|stat="value" | p_reference, value (percent) | percent 5.0
+E24   c '4' | parameters|name="k_weeks"|stat="value" | k_weeks, value (number) | None 4.0
+E25   c '14' | parameters|name="L"|stat="value" | L, value (number) | None 14.0
+E26   c '10.0' | parameters|name="share_floor"|stat="value" | share_floor, value (percent) | percent 10.0
+E27   c '10.0' | parameters|name="gross_floor"|stat="value" | gross_floor, value (percent) | percent 10.0
+E28   c '10.0' | parameters|name="move_floor"|stat="value" | move_floor, value (percent) | percent 10.0
+E29   c '10' | parameters|name="top_segments"|stat="value" | top_segments, value (number) | None 10.0
+E30   c '7' | parameters|name="contrast_min_days"|stat="value" | contrast_min_days, value (number) | None 7.0
+E31   c '16' | parameters|name="max_cites"|stat="value" | max_cites, value (number) | None 16.0
+E32   c 'premise 5, what_moved 4, range 4, where 16, coincides 6, re | parameters|name="max_sentences"|stat="list" | max_sentences, list | None None
+E33   c '6' | parameters|name="funnel_steps_max"|stat="value" | funnel_steps_max, value (number) | None 6.0
+E34   c '30' | parameters|name="change_log_max"|stat="value" | change_log_max, value (number) | None 30.0
+E35   c 'acquisition_calendar, marketing_calendar, holiday_calendar, | parameters|name="read_source"|stat="list" | read_source, list | None None
+E36   c 'sdk_changelog, server_logs, tracking_plan' | parameters|name="instrumentation_audit"|stat="list" | instrumentation_audit, list | None None
+E37   c '5%, 10%, 20%' | parameters|name="share_percent"|stat="list" | share_percent, list | None None
+E38   c '1, 2, 4' | parameters|name="duration_weeks"|stat="list" | duration_weeks, list | None None
+E39   c '7, 14, 28' | parameters|name="within_days"|stat="list" | within_days, list | None None
+E40   c 'release, campaign, incident, holiday, experiment_ramp, defi | parameters|name="event_kinds"|stat="list" | event_kinds, list | None None
+E41   c 'base 2026-11-16..2026-11-22 (2026-W47); current 2026-11-23. | window|win="W1"|stat="dates" | current against base, dates | None None
+E42   c 'week_over_week' | window|win="W1"|stat="basis" | current against base, basis | None None
+E43   c '7' | window|win="W1"|stat="length_days" | current against base, length days (number) | None 7.0
+E44   c '2026-12-01' | window|win="W1"|stat="as_of" | current against base, as of | None None
+E45   c 'UTC' | window|win="W1"|stat="time_zone" | current against base, time zone | None None
+E46   c 'base 2026-11-09..2026-11-15 (2026-W46); current 2026-11-16. | window|win="W0"|stat="dates" | base against the window before it, dates | None None
+E47   c 'week_over_week' | window|win="W0"|stat="basis" | base against the window before it, basis | None None
+E48   c '7' | window|win="W0"|stat="length_days" | base against the window before it, length days (number) | None 7.0
+E49   c '2026-12-01' | window|win="W0"|stat="as_of" | base against the window before it, as of | None None
+E50   c 'UTC' | window|win="W0"|stat="time_zone" | base against the window before it, time zone | None None
+E51   c 'passed' | check|name="window_shape"|stat="state" | window_shape, state | None None
+E52   c 'not_checkable: data_through is not given: date arithmetic a | check|name="partial_window"|stat="state" | partial_window, state | None None
+E53   c 'passed' | check|name="rows_complete"|stat="state" | rows_complete, state | None None
+E54   c 'passed' | check|name="parts_sum_to_total"|stat="state" | parts_sum_to_total, state | None None
+E55   c 'not_checkable: no input of version 1 carries ingestion time | check|name="late_arriving_data"|stat="state" | late_arriving_data, state | None None
+E56   c 'not_checkable: no change log was given; checkable with: a d | check|name="definition_or_tracking_change"|stat="state" | definition_or_tracking_change, state | None None
+E57   c 'not_checkable: no players file was given; checkable with: a | check|name="players_tie_out"|stat="state" | players_tie_out, state | None None
+E58   c '3' | check|name="(all)"|stat="n_passed" | (all), n passed (number) | None 3.0
+E59   c '0' | check|name="(all)"|stat="n_failed" | (all), n failed (number) | None 0.0
+E60   c '4' | check|name="(all)"|stat="n_not_checkable" | (all), n not checkable (number) | None 4.0
+E61   c '5688.7' | movement|metric="Daily active players"|win="W1"|seg="all"|stat="base" | Daily active players, current against base, base (number) | None 5688.7
+E62   c '5234.4' | movement|metric="Daily active players"|win="W1"|seg="all"|stat="current" | Daily active players, current against base, current (number) | None 5234.4
+E63   c '-454.3' | movement|metric="Daily active players"|win="W1"|seg="all"|stat="change" | Daily active players, current against base, change (number) | None -454.3
+E64   c '-7.99' | movement|metric="Daily active players"|win="W1"|seg="all"|stat="change_pct" | Daily active players, current against base, change pct (percent) | percent -7.99
+E65   c '0.0' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="residual" | Daily active players, current against base, platform, residual (number) | None 0.0
+E66   c '0' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="cuts" | Daily active players, current against base, platform, cuts (number) | None 0.0
+E67   c 'no' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="shares_withheld" | Daily active players, current against base, platform, shares withheld | None None
+E68   c '4048.1' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="base" | Daily active players, platform=iOS, current against base, base (number) | None 4048.1
+E69   c '3559.7' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="current" | Daily active players, platform=iOS, current against base, current (number) | None 3559.7
+E70   c '-488.4' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="change" | Daily active players, platform=iOS, current against base, change (number) | None -488.4
+E71   c '-12.07' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="own_change_pct" | Daily active players, platform=iOS, current against base, own change pct (percent) | percent -12.07
+E72   c '-0.085859' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="contribution_pp" | Daily active players, platform=iOS, current against base, contribution pp (percentage points) | pp -0.085859
+E73   c '107.5' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_of_change" | Daily active players, platform=iOS, current against base, share of change (percent) | percent 107.5
+E74   c '71.2' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_base" | Daily active players, platform=iOS, current against base, share base (percent) | percent 71.2
+E75   c '68.0' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_current" | Daily active players, platform=iOS, current against base, share current (percent) | percent 68.0
+E76   c '1' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="rank" | Daily active players, platform=iOS, current against base, rank (number) | None 1.0
+E77   c '1640.6' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="base" | Daily active players, platform=Android, current against base, base (number) | None 1640.6
+E78   c '1674.7' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="current" | Daily active players, platform=Android, current against base, current (number) | None 1674.7
+E79   c '34.1' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="change" | Daily active players, platform=Android, current against base, change (number) | None 34.1
+E80   c '2.08' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="own_change_pct" | Daily active players, platform=Android, current against base, own change pct (percent) | percent 2.08
+E81   c '0.006002' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="contribution_pp" | Daily active players, platform=Android, current against base, contribution pp (percentage points) | pp 0.006002
+E82 W c '' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_of_change" | Daily active players, platform=Android, current against base, share of change (percent) | None None
+E83   c '28.8' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_base" | Daily active players, platform=Android, current against base, share base (percent) | percent 28.8
+E84   c '32.0' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_current" | Daily active players, platform=Android, current against base, share current (percent) | percent 32.0
+E85   c '2' | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="rank" | Daily active players, platform=Android, current against base, rank (number) | None 2.0
+E86   c '0.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="residual" | Daily active players, current against base, country, residual (number) | None 0.0
+E87   c '0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="cuts" | Daily active players, current against base, country, cuts (number) | None 0.0
+E88   c 'no' | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="shares_withheld" | Daily active players, current against base, country, shares withheld | None None
+E89   c '2899.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="base" | Daily active players, country=US, current against base, base (number) | None 2899.0
+E90   c '2615.1' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="current" | Daily active players, country=US, current against base, current (number) | None 2615.1
+E91   c '-283.9' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="change" | Daily active players, country=US, current against base, change (number) | None -283.9
+E92   c '-9.79' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="own_change_pct" | Daily active players, country=US, current against base, own change pct (percent) | percent -9.79
+E93   c '-0.049898' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="contribution_pp" | Daily active players, country=US, current against base, contribution pp (percentage points) | pp -0.049898
+E94   c '62.5' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_of_change" | Daily active players, country=US, current against base, share of change (percent) | percent 62.5
+E95   c '51.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_base" | Daily active players, country=US, current against base, share base (percent) | percent 51.0
+E96   c '50.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_current" | Daily active players, country=US, current against base, share current (percent) | percent 50.0
+E97   c '1' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="rank" | Daily active players, country=US, current against base, rank (number) | None 1.0
+E98   c '2789.7' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="base" | Daily active players, country=ROW, current against base, base (number) | None 2789.7
+E99   c '2619.3' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="current" | Daily active players, country=ROW, current against base, current (number) | None 2619.3
+E100   c '-170.4' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="change" | Daily active players, country=ROW, current against base, change (number) | None -170.4
+E101   c '-6.11' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="own_change_pct" | Daily active players, country=ROW, current against base, own change pct (percent) | percent -6.11
+E102   c '-0.029959' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="contribution_pp" | Daily active players, country=ROW, current against base, contribution pp (percentage points) | pp -0.029959
+E103   c '37.5' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_of_change" | Daily active players, country=ROW, current against base, share of change (percent) | percent 37.5
+E104   c '49.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_base" | Daily active players, country=ROW, current against base, share base (percent) | percent 49.0
+E105   c '50.0' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_current" | Daily active players, country=ROW, current against base, share current (percent) | percent 50.0
+E106   c '2' | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="rank" | Daily active players, country=ROW, current against base, rank (number) | None 2.0
+E107   c '-289.0' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="change" | Daily active players, platform=iOS;country=US, current against base, (crossed), change (number) | None -289.0
+E108   c '-11.54' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="own_change_pct" | Daily active players, platform=iOS;country=US, current against base, (crossed), own change pct (percent) | percent -11.54
+E109   c '63.6' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="share_of_change" | Daily active players, platform=iOS;country=US, current against base, (crossed), share of change (percent) | percent 63.6
+E110   c '-199.4' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="change" | Daily active players, platform=iOS;country=ROW, current against base, (crossed), change (number) | None -199.4
+E111   c '-12.91' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="own_change_pct" | Daily active players, platform=iOS;country=ROW, current against base, (crossed), own change pct (percent) | percent -12.91
+E112   c '43.9' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="share_of_change" | Daily active players, platform=iOS;country=ROW, current against base, (crossed), share of change (percent) | percent 43.9
+E113   c '29.0' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="change" | Daily active players, platform=Android;country=ROW, current against base, (crossed), change (number) | None 29.0
+E114   c '2.33' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="own_change_pct" | Daily active players, platform=Android;country=ROW, current against base, (crossed), own change pct (percent) | percent 2.33
+E115 W c '' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="share_of_change" | Daily active players, platform=Android;country=ROW, current against base, (crossed), share of change (percent) | None None
+E116   c '5.1' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="change" | Daily active players, platform=Android;country=US, current against base, (crossed), change (number) | None 5.1
+E117   c '1.30' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="own_change_pct" | Daily active players, platform=Android;country=US, current against base, (crossed), own change pct (percent) | percent 1.3
+E118 W c '' | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="share_of_change" | Daily active players, platform=Android;country=US, current against base, (crossed), share of change (percent) | None None
+E119   c '-7.99' | range|metric="Daily active players"|win="W1"|seg="all"|stat="current" | Daily active players, current against base, current (percent) | percent -7.99
+E120   c '12' | range|metric="Daily active players"|win="W1"|seg="all"|stat="n" | Daily active players, current against base, n (number) | None 12.0
+E121   c '0.0769' | range|metric="Daily active players"|win="W1"|seg="all"|stat="p_min" | Daily active players, current against base, p min (number) | None 0.0769
+E122   c '19' | range|metric="Daily active players"|win="W1"|seg="all"|stat="five_percent_n" | Daily active players, current against base, five percent n (number) | None 19.0
+E123   c '0.49' | range|metric="Daily active players"|win="W1"|seg="all"|stat="median" | Daily active players, current against base, median (percent) | percent 0.49
+E124   c '-1.95' | range|metric="Daily active players"|win="W1"|seg="all"|stat="min" | Daily active players, current against base, min (percent) | percent -1.95
+E125   c '2.36' | range|metric="Daily active players"|win="W1"|seg="all"|stat="max" | Daily active players, current against base, max (percent) | percent 2.36
+E126   c 'beyond_all' | range|metric="Daily active players"|win="W1"|seg="all"|stat="position" | Daily active players, current against base, position | None None
+E127   c '2026-11-25' | range|metric="Daily active players"|win="W1"|seg="all"|stat="onset" | Daily active players, current against base, onset | None None
+E128   c '5' | range|metric="Daily active players"|win="W1"|seg="all"|stat="onset_days" | Daily active players, current against base, onset days (number) | None 5.0
+E129   c '0.14' | range|metric="Daily active players"|win="W0"|seg="all"|stat="current" | Daily active players, base against the window before it, current (percent) | percent 0.14
+E130   c '11' | range|metric="Daily active players"|win="W0"|seg="all"|stat="n" | Daily active players, base against the window before it, n (number) | None 11.0
+E131   c '0.0833' | range|metric="Daily active players"|win="W0"|seg="all"|stat="p_min" | Daily active players, base against the window before it, p min (number) | None 0.0833
+E132   c '19' | range|metric="Daily active players"|win="W0"|seg="all"|stat="five_percent_n" | Daily active players, base against the window before it, five percent n (number) | None 19.0
+E133   c '0.86' | range|metric="Daily active players"|win="W0"|seg="all"|stat="median" | Daily active players, base against the window before it, median (percent) | percent 0.86
+E134   c '-1.95' | range|metric="Daily active players"|win="W0"|seg="all"|stat="min" | Daily active players, base against the window before it, min (percent) | percent -1.95
+E135   c '2.36' | range|metric="Daily active players"|win="W0"|seg="all"|stat="max" | Daily active players, base against the window before it, max (percent) | percent 2.36
+E136   c 'within' | range|metric="Daily active players"|win="W0"|seg="all"|stat="position" | Daily active players, base against the window before it, position | None None
+E137   c '2' | looks|stat="m" | m (number) | None 2.0
+E138   c '1' | looks|stat="k" | k (number) | None 1.0
+E139   c '2' | looks|stat="m_series" | m series (number) | None 2.0
+E140   c '0' | looks|stat="m_intervals" | m intervals (number) | None 0.0
+E141   c '0' | looks|stat="m_contrasts" | m contrasts (number) | None 0.0
+E142   c '8%' | premise|stat="size_brief" | size brief | None None
+E143   c "yes: the brief's 8% and the computed -7.99% agree at the br | premise|stat="size_agrees" | size agrees | None None
+E144   c 'yes: the brief says fell; the computed change is negative' | premise|stat="direction_agrees" | direction agrees | None None
+E145   c 'the new tutorial that shipped in iOS 3.4 caused it' | premise|stat="cause_text" | cause text | None None
+E146   c 'none' | premise|stat="cause_event" | cause event | None None
+E147   c 'D1 retention also looks down' | premise|stat="other_metric_text" | other metric text | None None
+E148   c 'not_computable' | premise|stat="other_metric_agrees" | other metric agrees | None None

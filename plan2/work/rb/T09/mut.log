@@ -59,3 +59,18 @@
 #58 caught problems.Problem.line: the line is not made one line (written in T04) -> test_a_repair_asks_the_same_request_plus_the_answer_and_its_problems
 #59 caught problems.Question.line: the line is not made one line (written in T04) -> test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[question]
 #60 caught ledger.one_line: only the line feed breaks a line, not the other breaks str.splitlines knows (written in T02) -> test_what_a_sender_wrote_cannot_add_a_line_to_a_problem_or_a_question[problem]
+#61 caught _attempt_line: the line names the model, not the stage -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#62 caught _attempt_line: attempts are counted from 0 -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#63 caught _attempt_line: the problems counted are the lines sent back -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#64 caught _attempt_line: the number of problems is not named -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#65 caught _attempts_json: the stage is written under the key task -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#66 caught _attempts_json: the stage is left out -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#67 caught _attempts_json: the model is left out -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#68 caught _attempts_json: the raw answer is left out -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#69 caught _attempts_json: a problem is written as its message, not as the line it gave -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#70 caught _attempts_json: the feedback sent is left out -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#71 caught _attempts_json: the problems and the feedback sent change places -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json
+#72 SURVIVED blanks: the soft hyphen is not in the table -> None
+#73 SURVIVED blanks: the tags range is not in the table -> None
+#74 caught blanks: the first range starts at a printed character (the registered sign) -> test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]
+#75 caught blanks: the Braille blank is a Braille letter -> test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]

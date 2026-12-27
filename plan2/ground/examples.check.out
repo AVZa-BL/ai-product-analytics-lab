@@ -1,0 +1,17 @@
+records                       169
+printed cells (with a cell)   168   (+2 D17 report-text cells that have no record: 170)
+repeat_of set (skipped)       5
+run sentences (repeat_of null) 164   (incl. 1 not printed)
+Pass                          70
+Fail                          99
+unsettled                     6
+with cites_unresolved         103
+cites / unresolved            786 / 508
+per contract section (records, Pass, Fail):
+  8.1     5    2    3
+  8.2    24   12   12
+  8.3    43   19   24
+  8.4    43   15   28
+  8.5    14    9    5
+  8.6    40   13   27
+OK: all assertions held

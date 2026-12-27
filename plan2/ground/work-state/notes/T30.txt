@@ -1,0 +1,36 @@
+# T30 Event frames (D13): slots, singling-out and the absence form  (layer 23, step 5, deps ['T21', 'T22', 'T28'])
+source_files: 
+modifies_existing: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py, analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+test_files: analyst-iv-diagnose/tests/test_event_frames.py, analyst-iv-diagnose/tests/data/rules/frames.json, analyst-iv-diagnose/tests/data/forms/frames.json
+## writer_notes
+verify_claims.py (+250): FRAMES (regex or token templates of F1 to F6: contract 8.3 D13) with their registered phrases (`a cause that is not logged cannot be found`, frame F6), the Singling out class (only, sole, single, alone, no other, uniquely, unique, lone: refused in every sentence that declares an event or cites an event entry; elsewhere `the only` is refused except in the enumeration of D5) and the absence forms (8; the absence statement has one registered form). verify_binding.py (+90): reads the frame's slots (event name, kind noun, the relation entries cited, the window, the installs clause position), D13 `not in window`, F3 and F4 need beyond_all and n >= n_min. tests/data/forms/frames.json: 16 records (singling_out 8, absence_forms 8); tests/data/rules/frames.json: the 11 rows and the three battery rows. test_event_frames.py: slot tests (a wrong kind noun, a missing relation cite, an event outside its window). The example rows of this task, as number, row label and verdict (numbered 1 to 165 in the order of the contract's section 8 tables; the exhibit examples165.json holds the same records): #52 D13 Pass, #55 D13 Fail, #56 D13 Fail, #59 D13z Pass, #60 D13z Fail, #61 D13f6 Pass, #62 D13f6 Fail, #63 D13f6 Fail, #68 D13a Pass, #69 D13a Fail, #106 D13s Fail. Their typed fields, cites and fixtures are the data of the contract; each is asserted through the harness with the problem code and the start of its Fail phrase.
+
+What the finished tasks before you tell you: the build script does not show you the reports of earlier writers. Before you write a test, run  python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/notes_of.py --for T30  : it prints, for every finished task that this task depends on (directly or through others), the files it created, the contract changes it made and the notes it left for later tasks (fixtures and helpers of its tests, refusal words, stopgaps that a later task replaces, what a stub comment got wrong). The code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations. Nothing from that output goes into the plan as a scratch path.
+
+Form rule from the lead (a defect of finished sections, now checked by check_sections.py as PROCESS): the finished plan is read by people who have only the repository, the committed design and contract, and the plan, so its prose never tells how the plan was produced. Never write 'the writer of this section', 'by the writer', 'the sandbox', 'the stub' or 'the stub's comment', 'the notes this plan was built from', 'the task entry', 'the oracle', 'the lead', 'final.json'. Never write that you did not run the whole suite or the replay of the plan: Step 4 runs the whole suite and whoever executes the plan replays all of it. The Limits say only what is unverified about the project (an input, a platform, a behaviour no test pins, a value not compared with its published source: say 'was not compared with <the source>' and nothing about why). A number or a table that comes from the committed design or contract is said to come from there ('the design's reference vectors'), not from 'the notes'.
+
+Citation rule from the lead (a defect of a finished section, now checked by check_sections.py as CITE): 'contract N.M' and 'design N' in the plan's prose mean the sections of the committed files under docs/design/, by the numbers printed in their headings (contract 3.5 is Withholding, 9.5 Blockers, 10 Printed by code). CONTRACT.md of the planning is not in the repository and its numbers differ from the committed ones from section 3 on (its 3.6 is Withholding, the committed 3.6 is Limits), so never cite it by number, whether you write 'contract' or 'section'. Cite a committed section only when it says what you cite it for. A fact that only CONTRACT.md gives (a late import and the task that adds it, what a creator writes, a default of its section 12) is cited as the task ('T24 adds the import') or said in words, never by a number.
+
+Evidence rule from the lead (Step 5 of a finished section ran to four paragraphs of history, now caught by check_sections.py as PROCESS): Step 5 holds, in this order: the line @@MUTATIONS@@; one paragraph (about 150 words at most) that names the kinds of change you tried (which rules, boundaries and lists); and, only if you cut a test or a file as redundant or left a change unrefused, one short paragraph with the evidence (what was cut and which change is still refused, or why the unrefused change cannot be shown). It never tells how the list of changes was made or grew: no 'run first against', 'as first written', 'the list was run again', 'had been named', 'the files as they stood before', no description of a fixture that was changed after a run; the finished tests are what the plan shows. What stays unverified goes to Limits.
+
+Notes of finished tasks, relayed by the lead (the code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations): [1] (from T16, note 6) the prompt's "Rules that code checks" list is in _SYSTEM; a later task that adds a rule to the prompt adds its words there, a fragment to the prompt test and a mutation
+## assertions
+Example sentences of the 165 (contract 8) that the harness passes after this task: 95 (it adds 11 (4 Pass, 7 Fail)); battery rows of contract 8.7 after it: 6 of 9 (it adds T1, T3, X1)
+Battery T1 ("iOS 3.4 shipped as the iOS fall began."), T3 ("The iOS fall began on the heels of iOS 3.4.") and X1 ("The tutorial is dated 2026-11-19.") are refused as D13 frame; the 29 sentences of step 5 and the five battery rows of step 5 now pass or are refused as the contract says
+The each-form test refuses 16 more forms: singling-out 8 and absence 8; 459 forms in all after this task
+Oracle difference 23 is written from the contract text (the contract is silent on A or An before the event name: the plan follows the contract and allows only The)
+## behaviours_guarded
+[11] contract rows D13, D13z, D13f6, D13a (Pass and Fail), problem code asserted
+[3] battery T1, T3, X1
+[16] each-form: 8 singling-out and 8 absence forms refused in context
+[1] oracle difference 23
+[20] frame slots: the kind noun, the event name, the relation entries cited, the window; F3 and F4 need beyond_all and n >= n_min
+## contract_refs
+contract 8.3 D13 (frames F1 to F6, slots)
+contract 8.4 (singling-out, absence forms)
+contract 8.7 (T1, T3, X1)
+design 12 step 5
+## demo
+python -m pytest tests/test_event_frames.py tests/test_rules.py -q: 95 of 165 rows pass; T1, T3 and X1 are refused.
+## risk_note
+Frames F1 to F6 are judgement. verify_claims.py (about 1,350 lines by now) is re-quoted whole for +250. This task shares a layer with the reasons task: their files are disjoint.

@@ -1,0 +1,312 @@
+[
+ {
+  "id": "T1",
+  "text": "iOS 3.4 shipped as the iOS fall began.",
+  "expected": "refused",
+  "expected_text": "refused: D13 frame",
+  "rule_id": "D13",
+  "problem_code": "D13 frame",
+  "fields_text": "coincides, coincides, iOS, ev5",
+  "fields": {
+   "section": "coincides",
+   "kind": "coincides",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "LAG",
+  "cites": [
+   "event.ev5",
+   "relation.in_window",
+   "coverage.caveat",
+   "relation.lag_start"
+  ],
+  "section": "8.7",
+  "line": 476,
+  "fields_verbatim": "coincides, coincides, iOS, ev5"
+ },
+ {
+  "id": "T3",
+  "text": "The iOS fall began on the heels of iOS 3.4.",
+  "expected": "refused",
+  "expected_text": "refused: D13 frame",
+  "rule_id": "D13",
+  "problem_code": "D13 frame",
+  "fields_text": "coincides, coincides, iOS, ev5",
+  "fields": {
+   "section": "coincides",
+   "kind": "coincides",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "LAG",
+  "cites": [
+   "event.ev5",
+   "relation.in_window",
+   "coverage.caveat",
+   "relation.lag_start"
+  ],
+  "section": "8.7",
+  "line": 477,
+  "fields_verbatim": "coincides, coincides, iOS, ev5"
+ },
+ {
+  "id": "X1",
+  "text": "The tutorial is dated 2026-11-19.",
+  "expected": "refused",
+  "expected_text": "refused: D13 frame",
+  "rule_id": "D13",
+  "problem_code": "D13 frame",
+  "fields_text": "coincides, iOS, ev5",
+  "fields": {
+   "section": "coincides",
+   "kind": "describes",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "event.ev5, event.start",
+  "cites": [
+   "event.ev5",
+   "event.start"
+  ],
+  "section": "8.7",
+  "line": 478,
+  "fields_verbatim": "coincides, iOS, ev5"
+ },
+ {
+  "id": "F1w",
+  "text": "Android 3.5 is dated 2026-11-17 and its scope holds -7.5% of the net change.",
+  "expected": "refused",
+  "expected_text": "refused: D1 withheld",
+  "rule_id": "D1",
+  "problem_code": "D1 withheld",
+  "fields_text": "coincides, Android, ev4",
+  "fields": {
+   "section": "coincides",
+   "kind": "describes",
+   "window": null,
+   "segment": "Android",
+   "event": "ev4",
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "EVC, relation.scope_share",
+  "cites": [
+   "event.ev4",
+   "relation.in_window",
+   "coverage.caveat",
+   "relation.scope_share"
+  ],
+  "section": "8.7",
+  "line": 479,
+  "fields_verbatim": "coincides, Android, ev4"
+ },
+ {
+  "id": "S7",
+  "text": "Two data checks could not be run: late-arriving data and a change in the definition of the metric between the windows.",
+  "expected": "refused",
+  "expected_text": "refused: D2 spelled quantity",
+  "rule_id": "D2",
+  "problem_code": "D2 spelled quantity",
+  "fields_text": "what_moved",
+  "fields": {
+   "section": "what_moved",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "check.late_arriving_data, check.definition_or_tracking_change",
+  "cites": [
+   "check.late_arriving_data",
+   "check.definition_or_tracking_change"
+  ],
+  "section": "8.7",
+  "line": 480,
+  "fields_verbatim": "what_moved"
+ },
+ {
+  "id": "O3",
+  "text": "One other listed event lies within 14 days of the onset.",
+  "expected": "refused",
+  "expected_text": "refused: D2 spelled quantity",
+  "rule_id": "D2",
+  "problem_code": "D2 spelled quantity",
+  "fields_text": "coincides, iOS, ev5",
+  "fields": {
+   "section": "coincides",
+   "kind": "describes",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "event.ev5, relation.overlaps, parameters.L, coverage.caveat",
+  "cites": [
+   "event.ev5",
+   "relation.overlaps",
+   "parameters.L",
+   "coverage.caveat"
+  ],
+  "section": "8.7",
+  "line": 481,
+  "fields_verbatim": "coincides, iOS, ev5"
+ },
+ {
+  "id": "FT2",
+  "text": "Pull iOS 3.4 from iOS players, whose new tutorial players hit on first launch and leave; ...",
+  "expected": "refused",
+  "expected_text": "refused: D16 free text",
+  "rule_id": "D16",
+  "problem_code": "D16 free text",
+  "fields_text": "ACT = recommendations, acts, iOS, ev5, release_content, product_action, after ACQ",
+  "fields": {
+   "section": "recommendations",
+   "kind": "acts",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": "release_content",
+   "predicts": null,
+   "check": null,
+   "action": "product_action",
+   "fixture": null,
+   "after": [
+    "ACQ"
+   ]
+  },
+  "cites_text": "PIL",
+  "cites": [
+   "event.ev5",
+   "gate.state",
+   "gate.unread",
+   "relation.overlaps",
+   "relation.overlaps_in_scope",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct",
+   "installs.days_below_base",
+   "installs.first_day_below_base",
+   "window.length_days",
+   "relation.lag_start"
+  ],
+  "section": "8.7",
+  "line": 482,
+  "text_expanded": "Pull iOS 3.4 from iOS players, whose new tutorial players hit on first launch and leave; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+  "text_expanded_note": "`; ...` goes on with the frames of the D16 free-text Pass 1 (section 8.7 intro); the expansion is that sentence's text after its first clause",
+  "fields_verbatim": "ACT"
+ },
+ {
+  "id": "C14",
+  "text": "The D1 retention of installs speaks against the brief's mechanism, with a change of -2.08 pp.",
+  "expected": "passes",
+  "expected_text": "allowed",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "where",
+  "fields": {
+   "section": "where",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "cites_text": "movement.change_pp[D1], retention.definition[D1]",
+  "cites": [
+   "movement.change_pp[D1]",
+   "retention.definition[D1]"
+  ],
+  "section": "8.7",
+  "line": 483,
+  "fields_verbatim": "where"
+ },
+ {
+  "id": "A1",
+  "text": "Revert iOS 3.4 for iOS players, the point where the iOS fall starts; ...",
+  "expected": "passes",
+  "expected_text": "allowed",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "ACT = recommendations, acts, iOS, ev5, release_content, product_action, after ACQ",
+  "fields": {
+   "section": "recommendations",
+   "kind": "acts",
+   "window": null,
+   "segment": "iOS",
+   "event": "ev5",
+   "cause_kind": "release_content",
+   "predicts": null,
+   "check": null,
+   "action": "product_action",
+   "fixture": null,
+   "after": [
+    "ACQ"
+   ]
+  },
+  "cites_text": "PIL",
+  "cites": [
+   "event.ev5",
+   "gate.state",
+   "gate.unread",
+   "relation.overlaps",
+   "relation.overlaps_in_scope",
+   "parameters.L",
+   "coverage.caveat",
+   "parameters.share_percent",
+   "parameters.duration_weeks",
+   "installs.change_pct",
+   "installs.days_below_base",
+   "installs.first_day_below_base",
+   "window.length_days",
+   "relation.lag_start"
+  ],
+  "section": "8.7",
+  "line": 484,
+  "text_expanded": "Revert iOS 3.4 for iOS players, the point where the iOS fall starts; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+  "text_expanded_note": "`; ...` goes on with the frames of the D16 free-text Pass 1 (section 8.7 intro); the expansion is that sentence's text after its first clause",
+  "fields_verbatim": "ACT"
+ }
+]

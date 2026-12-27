@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 
-from analyst_iv.vocab import Unit
+from analyst_iv_diagnose.vocab import Unit
 
 
 class NumberFormatError(ValueError):

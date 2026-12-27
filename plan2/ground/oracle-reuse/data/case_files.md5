@@ -1,0 +1,15 @@
+# md5 of the seven files the case generator writes for seed 44, in the form `md5sum` prints (md5, two spaces, name).
+# Pinned by: tests/test_case_files.py::test_the_generator_writes_the_seven_files_with_the_sums_of_the_case (constant SUMS)
+#   in the built tree ground/ref/analyst-iv-diagnose; run on 2026-12-27: `python -B -m pytest -q <that test>` -> 1 passed in 23.90s.
+# The same sums were also measured on a regeneration by oracle-reuse/build_case.py (tests/case/make_files.py, gen_retention.py,
+#   run into a temporary folder; they equal SUMS, build_case.py exits otherwise).
+# players.csv: 116,229 data rows (116,230 lines with the header), 3,486,896 bytes (contract line 11: 116,229 rows, 3.5 MB).
+12d8cbc24c030d96c4d0f8f0e64b95a8  breakdown.csv
+f8e42482d98fe16eee7efef0c3f85063  brief.md
+3549d3595c829879b3857f05db09f8cf  changelog.csv
+3d3b68cbb3688d27e3e3da68359f332a  header.md
+d1349729fa45f51d284310b9ed180bb2  players.csv
+3e385243659fa6ccbafc4ee2eada207b  retention.csv
+c53522baa00b19423dbc0020c3339d19  retention6w.csv
+# File sets the same test file names (SETS): A = header, brief, breakdown, changelog; B = A + retention.csv + players.csv;
+#   C = A + retention6w.csv; day_pair = A + players.csv (header minus current:/base:, basis day_vs_week_earlier, flags DAY_PAIR_FLAGS).

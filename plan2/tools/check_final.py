@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 P2 = Path(__file__).resolve().parent.parent
-BASE = P2 / "base"  # the repository the plan starts from (git repo, one commit)
+BASE = P2 / "base2"  # the repository the plan starts from: main plus the design and contract (git repo)
 PROJECT = "analyst-iv-diagnose/"
 SRC = PROJECT + "src/analyst_iv_diagnose/"
 
@@ -183,8 +183,8 @@ def main() -> int:
     # 8. sizes (warnings: the design's own ranges)
     total_src = sum(t["est_source_lines"] for t in tasks)
     total_test = sum(t["est_test_lines"] for t in tasks)
-    if not 10100 <= total_src <= 11200:
-        (err if not 9300 <= total_src <= 12000 else warn)(f"estimated source lines {total_src:,} (design section 13: 10,100 to 11,200)")
+    if not 10700 <= total_src <= 11800:
+        (err if not 9900 <= total_src <= 12600 else warn)(f"estimated source lines {total_src:,} (design section 13: 10,700 to 11,800)")
     if not 28 <= len(tasks) <= 40:
         warn(f"{len(tasks)} tasks (design: 30 to 34, planners aim for 28 to 40)")
     per_step: dict[int, list[int]] = {}

@@ -1,0 +1,52 @@
+{
+  "name": "verify",
+  "files": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/verify.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/verify.summary.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/count_contract.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/items.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/show.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/bytes_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/cites_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/cites_ten.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/words_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/bracket_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/groups_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/other_files_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/case_recompute.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/case_recompute.out",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/lifecycle_check.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/lifecycle_check.out",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/ledger_dump.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/casedata/"
+  ],
+  "counts": "section-8 rows with Pass/Fail: 58 measured (contract 58). Pass/Fail items: 183 measured = 116 cells + 67 <br> (grep -o count 67). Pointer cells 13; D17 report-text cells 2; sentence cells printed 168 measured (contract line 30: 169); content cells 170. Full curly-quoted sentences 126, derived cells 42. Records in examples.json 169 = 168 with a cell + 1 hidden D8 within Pass; Pass 70, Fail 99 (printed 69 / 99). Repeats 5 measured (contract: 4). Run sentences 164 measured (contract: 165). Sentence text equal byte for byte 126 of 126. Cites 786, not found in case_ledger.json 513 (examples.check.py: 508). Ledger entries 148, withheld 3 (E82, E115, E118). Word classes equal 36 of 36; forms 492 = 452 + 8 + 32 (design 487 = 492 less 5 coincidence forms). Battery rows 9 (contract 9). Known passes 9 (8 sentences + 1 pointer). Fixtures 15 + case (contract table 15 names in 14 rows). Case files regenerated: 7, md5 equal; players.csv 116,229 rows (contract 116,229); retention6w 0 of 42 differ (contract 0 of 42). Lifecycle 601 / 965 / 5,589 / 5,997 equal the contract. Tests collected 1,188; modules 31, 7,425 lines.",
+  "differences_from_contract_statements": [
+    "Contract line 30 (and design line 157, '165 sentences in 58 rows'): 169 printed cells, 4 repeats, 1 report text, 165 run. Measured from the tables: 170 content cells (168 sentence cells + 2 D17 report-text cells, cells 132 and 133, line 454), 5 exact repeats (cells 83, 84, 134, 138, 141), 164 run sentences, plus 1 hidden D8 within example (line 434). 165 is reached only if cell 141 (D15 P1, line 461, same as D8 P1 cell 127) is run on its own and the D17 pair counts as one report text.",
+    "examples.check.py prints cites/unresolved 786/508; I count 513 not found in case_ledger.json. The 5 not flagged: cells 14 and 15 (dim=tier split cite, line 383, fixture tier) and cell 55 (3 installs cites, line 414, fixture rise).",
+    "case_ledger.json (roles header, brief, breakdown only) differs from the contract where later families are missing: looks m=2, k=1 (E137, E138) vs contract 4.11 / line 268 m=7, k=3; check.(all).n_not_checkable 4 (E60) vs 3 in the D2-counts Pass (cell 20, line 386); premise.other_metric_agrees not_computable (E148) vs yes in contract 4.10. These are build-stage gaps, not export errors.",
+    "Battery FT2 and A1: fields_text differs from the contract cell only by the expansion of the shorthand ACT (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ); text and expected equal."
+  ],
+  "open_issues": [
+    "Contract line 30 / design line 157 counts disagree with the section-8 tables (170 / 5 / 2 / 164, see differences). examples.json cells 83, 84, 134, 138, 141; cells 132, 133 have no record. My reading: exports follow the tables (164); the contract text and design should be corrected or must name which repeat is not one.",
+    "examples.check.py undercounts cites not in the ledger (508 vs my 513): examples.json cells 14, 15, 55 lack cites_unresolved for their fixture-only cites. Fix the flag or document the exclusion.",
+    "case_ledger.json is a partial ledger: 513 of 786 cites do not resolve (families relation 107, installs 92, coverage 70, event 59, gate 50, retention 35, split 32, candidates 26, movement 17, range 11, lifecycle 7, contrast 6, window 1); 103 records carry cites_unresolved. They can be checked against the code only after T18+ build those families. The contract's iOS W1 median 0.58 and US 0.23 are verified only by my own recompute (case_recompute.out).",
+    "Hidden D8 within Pass (examples.json record D8-range, cell null, contract line 434, unsettled): the sentence is inferred, not printed. reconcile.md issue 5: the real T17 within run reads n 11 / p_min 0.0833 (my recompute agrees), differing from the ledger recipe at line 17.",
+    "Unstated defaults (contract lines 368-469): segment of a bracket with no segment token (all in 27 records, none in 7; rule 'all iff a cited entry has seg=all' holds 34 of 34; reconcile.md issue 2 says the readers disagreed on 12); windows default W1 (13 records have W1 with no cited win=W1: cells 2, 5, 20, 22, 23, 27, 28, 29, 88, 98, 135, 139, 140); metric of derived Fails cells 21, 38, 86; age of derived Fails; retention.definition[D1] cites use seg=all even in iOS sentences (cell 67, line 417, and D19); D18 '(as in the Pass)' Fails cells 138, 139 (line 455) base on Pass 1 and Pass 2 without saying so.",
+    "Players metric string is not given (contract lines 9, 141, 321): examples.json cells 119-122 (D19 lifecycle, line 443) use 'players' and are unsettled.",
+    "Cell 159 (D16-free Fail 2, line 464): order of the five check cites unstated; record unsettled; 18 cites (over the 7.1 cap, as ex-B.check.py notes).",
+    "Cell 155 (D16 Fail 2, line 463, 'Pass 1 but cites without gate.state'): Pass 1 of the row (cell 151) cites no gate.state; record built from the D16-order holdout Pass (line 465). My reading: the order Pass is meant.",
+    "Cell 181 (D16 closed Fail 2, line 467): '4 replaced by 2' read as event name iOS 3.4 -> iOS 3.2 (ev2); could also mean any digit 4 in the sentence.",
+    "Cell 178 (D16 campaigns Fail 2, line 466): expect.relation inside_range derived from the support line (line 575); other expect values for 'none' unstated.",
+    "Cell 20 (D2-counts Pass, line 386): the statistic of check.(all) is not stated; record reads n_not_checkable.",
+    "fixtures.md (not verified by me): weekcohorts removes match nothing at T17; tier -3.10 (contract line 383) was inferred."
+  ],
+  "not_checked": [
+    "Contract null rates and seed scans (4.3, 9.4: 80 of 200 seeds and the like) and the sim.py world scans.",
+    "The arithmetic of figures changed by the ledger-recipe fixtures (rise, installs_up, installs_small, ratio, lean, short, tiny, weekcohorts) and the text of derived records on those fixtures where the contract gives no new text.",
+    "The cite strings of the 508 unresolved records beyond the 13 I translated (their numbers were checked by regenerating the case, not their location strings).",
+    "Wilson and Newcombe intervals of the segment-level retention cells; the D17 renderer texts.",
+    "ex-A.md, ex-B.md, lists.md; state.md and t17-state.md beyond 2 claims (1,188 tests; 31 modules / 7,425 lines); reconcile.md sections 1 to 3.",
+    "Whether the real code accepts or refuses any record (T18 and later are not built)."
+  ]
+}

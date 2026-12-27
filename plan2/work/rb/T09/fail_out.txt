@@ -1,0 +1,38 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_report.py _____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/rb/T09/failtree/tests/test_report.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_report.py:39: in <module>
+    from analyst_iv_diagnose.repair import Attempt, AttemptLog
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.repair'
+_____________________ ERROR collecting tests/test_fence.py _____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/rb/T09/failtree/tests/test_fence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fence.py:14: in <module>
+    from analyst_iv_diagnose.fence import feedback_block, fence
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.fence'
+____________________ ERROR collecting tests/test_repair.py _____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/rb/T09/failtree/tests/test_repair.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_repair.py:9: in <module>
+    from analyst_iv_diagnose.fence import fence
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.fence'
+=========================== short test summary info ============================
+ERROR tests/test_report.py
+ERROR tests/test_fence.py
+ERROR tests/test_repair.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.15s

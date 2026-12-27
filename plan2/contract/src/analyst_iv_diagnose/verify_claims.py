@@ -11,11 +11,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Problem
-
 from analyst_iv_diagnose.draft import ClosedSets, DraftReport
 from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.problems import Problem
 
 
 @dataclass(frozen=True, kw_only=True)

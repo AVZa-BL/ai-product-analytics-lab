@@ -1,0 +1,43 @@
+{
+ "name": "lists",
+ "files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/words.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/each_form_lists.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/battery.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/known_passes.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/lists.check.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/lists.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/lists.summary.json"
+ ],
+ "counts": "each_form_lists.json holds 492 forms (a form is one comma-separated list item; every form of every lemma counts; `driven by` is a form beside `driven`): 8.4 = 452, 8.3 D13 absence = 8, 8.6 D16 markers = 32. Less the 5 coincidence words that the old count did not carry = 487 (design line 200). Per class: causal 97 (30 lemmas), confidence 15, quantifier 39, counterfactual 6, equivalence 25, noise 19, noise_unusual 2, range_comparative 35, time_after 5, time_when 5, forecast 9, verdict 14, refutation 22, fit 6, share 7, coincidence 5, singling_out 8, closed_world 95 (37 lemmas, 6 classes), mix_rate 11, retention_refused 15, retention_hypothesis_only 2, premise_disagree 6, premise_agree 4, absence 8, free_text_marker 32. Transcribed in words.py but not in the each-form file: direction up 10 / down 11, retention allowed-with-interval 3, loose range forms 16 (judgment), check short names 7; 7.4: read_source 9, instrumentation_audit 3, share_percent 3, duration_weeks 3, within_days 3, event kinds 7. battery.json 9 rows (7 refused, 2 allowed); known_passes.json 8 sentences + 1 pointer row (C14, A1) + 11 'also' wordings. lists.check.py ran: OK.",
+ "differences_from_contract_statements": [
+  "The figure 487 is not in contract section 1 (grep gives no match); it is design line 200. My file has 492 records: 487 plus the 5 coincidence words (contract line 439) that the old count did not carry. 487 = 452 (8.4) - 5 + 8 (D13 absence, line 419) + 32 (D16 markers, line 464).",
+  "Contract line 424 says the each-form test covers 'every refusal list of this section' (8.4); the 487 also holds the 8.3 absence list and the 8.6 marker list, which I transcribed and tagged by section.",
+  "Contract line 424 says every form is written out; the lemma tables are not fully inflected (involve has only 'involved in', owe only 'owing to', effect has no plural, build/builds lack built/building, logging stands alone). Counted as written.",
+  "Known passes 8.8 have no Cites column (the contract says nothing); cites is null in known_passes.json.",
+  "The design says 8.8 lists '8 classes'; 8.8 has 8 tagged rows plus a ninth pointer row (C14, A1) that refers to the battery.",
+  "The '17 of them' sentences of 8.7 (line 472) and the design's 'those 17 words' (line 157) are listed nowhere in the contract and are not reproducible."
+ ],
+ "open_issues": [
+  "Line 424 '(8.7)': 'context its row names' undefined; read as the row's Fail sentence with its field notation.",
+  "`agrees with` (Fit word, line 437) is verbatim in Pass sentences at lines 389, 444, 455; the exceptions name only bare `agrees` and `matches` (premise agreement, line 444). Read as covered by containment of `agrees`.",
+  "D19 allowed phrases (line 443: `distinguishable from sampling noise`, `not distinguishable from sampling noise`, `binomial noise only`) hold Noise-list `noise` (line 433, no exception) and Singling-out `only` (line 440); they are not in the registered phrases (line 424), so the D19 Pass at line 443 breaks Noise as worded.",
+  "D13 absence form `none of the listed` (line 419) holds Quantifier `none of` (line 430, no exception): its 'allowed when n_on_onset_day reads 0' exception is vacuous for that form.",
+  "A form in two lists: `is consistent with` (Fit line 437, Share and coincidence line 439), `matches` (Fit line 437, Premise agree line 444), `higher` and `lower` (Range comparatives line 434, Direction line 438), `largest` and `biggest` (Quantifier line 430, loose range forms line 434), `bigger`/`further`/`greater` (comparatives and loose forms of line 434). No form is written twice within a list.",
+  "Coincidence words `coincides with`, `coincide with`, `is consistent with` appear in no D13 frame F1-F6 (only `precedes` F3 and `is one of` F4 do); the contract names no problem code for the five; I used `D13 frame` (judgment). The Verdict row (line 437) allows `is consistent with` in kind coincides while line 439 says only the D13 frames.",
+  "Known pass FT6 (line 499) holds Direction word `lost` with no figure after it; the rule then needs the declared segment's change entry cited, PIL holds only installs.change_pct, and known passes state no cites.",
+  "Battery T1 (line 476) is also refused by D12 (`shipped`), so 'no word list replaces the shape' (line 472) is only approximate; the asserted code is D13 frame.",
+  "Whether a test asserts the rule id alone or id plus tag is not stated; records carry both (rule_id, problem_code). The 19 Noise words have no Fail of their own (the only Fail of line 433 is `D8 unusual at n=4`); I used `D8 noise word` (the tag of line 389).",
+  "Within-class containments make some forms indistinguishable by a test of the longer form: driven by/driven, because of/because, explained by/explained, does not fit/fit, pure rate change/pure, pure mix/pure, so that/that; `the culprit` (marker) holds Causal `culprit`; `every earlier` holds `every`; five Causal 'X behind' forms hold the marker `behind`; `lost for good`/`gone for good` hold Quantifier `good`; `no bots`/`no tracking change` hold closed-world forms.",
+  "Noise-class frame holds comparatives (`larger`, `than`, `smallest`) because a sentence citing a range entry refuses them outside registered phrases (line 434); the 19 noise words cannot be tested alone in the row's only context.",
+  "Event nouns (line 424, 8) against event kinds (7.4, 7): experiment_ramp is split; incident, experiment, ramp are in no closed-world table.",
+  "Time words: first five refused only without an ISO date outside kinds coincides/hypothesis/acts (line 435), so the each-form context (where, no ISO date) is a choice."
+ ],
+ "not_checked": [
+  "No sentence was run through a verifier (verify_claims.py is built in T18+): whether each of the 492 forms is refused in its frame is unverified. Frames marked basis 'edited' or 'judgment' (counterfactual, range comparative, time, forecast, closed world, retention refused, retention hypothesis-only, premise agree, coincidence) are the least certain.",
+  "The problem codes of the 5 coincidence words (judgment) and the 19 noise words (tag of line 389) are not given by the contract for those words.",
+  "The 16 loose range forms and the `; ...` expansions of FT2, A1 and FT6 are my reading of prose.",
+  "The old oracle was lost, so agreement with its exports is untested; the 487 partition was matched class by class to the old task notes (T20, T21, T29, T30, T32, T36), not to the oracle.",
+  "Hand-typed words.py was compared with an independent parse of the contract (102 comparisons, ALL OK), not with the lost oracle."
+ ]
+}

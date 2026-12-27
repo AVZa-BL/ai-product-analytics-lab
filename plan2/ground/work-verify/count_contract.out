@@ -1,0 +1,54 @@
+table sec 8.1 line 370 hdr ['Id', 'Rule', 'Pass', 'Fail'] rows 2 pass/fail=True
+table sec 8.2 line 377 hdr ['Id', 'Rule', 'Pass', 'Fail'] rows 12 pass/fail=True
+table sec 8.3 line 396 hdr ['Kind', 'Sections', 'Must cite', 'Fields that must agree', 'Also required'] rows 5 pass/fail=False
+table sec 8.3 line 404 hdr ['Id', 'Rule', 'Pass', 'Fail'] rows 15 pass/fail=True
+table sec 8.4 line 426 hdr ['Class', 'Words', 'Rule', 'Pass', 'Fail'] rows 17 pass/fail=True
+table sec 8.5 line 450 hdr ['Id', 'Rule', 'Pass', 'Fail'] rows 4 pass/fail=True
+table sec 8.6 line 459 hdr ['Id', 'Rule', 'Pass', 'Fail'] rows 8 pass/fail=True
+table sec 8.7 line 474 hdr ['Tag', 'Fields', 'Sentence', 'Cites', 'Expected'] rows 9 pass/fail=False
+table sec 8.8 line 490 hdr ['Tag', 'Sentence', 'Why it passes'] rows 9 pass/fail=False
+section-8 rows with a Pass and a Fail column (8.1 to 8.6): 58
+Counter({'8.4': 17, '8.3': 15, '8.2': 12, '8.6': 8, '8.5': 4, '8.1': 2})
+br-separated items (Pass and Fail cells): 183
+  OTHER 8.1 372 D1 fail 1 | the Pass but cites nothing — D1 cites nothing
+  OTHER 8.1 372 D1 fail 2 | the Pass written eight times in a row (439 characters) — D1 text over the cap
+  OTHER 8.2 379 D2 pass 1 | see the rows
+  OTHER 8.2 379 D2 fail 1 | see the rows
+  OTHER 8.2 381 D2, period tokens fail 1 | the Pass but cites without window.dates — D2 period token
+  OTHER 8.2 382 D2, names fail 1 | the Pass but cites without event.ev4 — D2 figure
+  OTHER 8.3 407 D5, crossed cells fail 1 | the Pass but iOS; not iOS;US — D5 seg of a cited entry is not the declared one
+  OTHER 8.3 408 D5, enumerations fail 1 | the Pass but cites without split.own_change_pct(Android) — D5 enumeration incomplete
+  OTHER 8.3 411 D10 fail 1 | Pass 2 but cites without retention.definition[D1] — D19 the definition entry is not cited
+  OTHER 8.3 414 D13 fail 3 | Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added — D13 installs clause
+  OTHER 8.3 416 D13, slots pass 1 | as D13
+  OTHER 8.3 416 D13, slots fail 1 | the last Fail of D13 (1 and 2 swapped)
+  OTHER 8.3 417 D13, contrast fail 1 | the Pass but cites without retention.definition[D1] — D19 the definition entry is not cited
+  OTHER 8.3 419 D13, absence fail 2 | the Pass but campaign_logged — D2 figure (the pause is logged: the entry reads 1)
+  OTHER 8.4 428 Causal (D14) pass 1 | as D5
+  OTHER 8.4 432 Equivalence (D6) pass 1 | as D2, counts
+  OTHER 8.4 434 Range phrases (D8) fail 5 | Pass 2 but not W0 — D5 window differs
+  OTHER 8.4 436 Forecast and persistence (D6) pass 1 | as D4
+  OTHER 8.4 439 Share and coincidence (D9, D13) pass 1 | as D9
+  OTHER 8.4 440 Singling out (D13) pass 1 | as D5
+  OTHER 8.4 442 Mix and rate (D10) pass 1 | as D10
+  OTHER 8.5 453 D8 fail 1 | Pass 1 but within — D8 hypothesis needs beyond_all
+  OTHER 8.5 454 D17 pass 1 | a renderer test: a report text that holds every printed blocker line
+  OTHER 8.5 454 D17 fail 1 | the same text without the `reversal` line — D17 line missing
+  OTHER 8.6 461 D15 fail 2 | Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/rea
+  OTHER 8.6 461 D15 fail 3 | Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_sou
+  OTHER 8.6 461 D15 fail 4 | Pass 2 but cites without relation.in_window — D13 the event's relation is not cited
+  OTHER 8.6 462 D15, placement pass 1 | as D8 (a `split_by` investigation)
+  OTHER 8.6 463 D16 fail 2 | Pass 1 but cites without gate.state — D16 the event's gate entry is not cited
+  OTHER 8.6 464 D16, free text fail 2 | Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites) — D1 too many cites
+  OTHER 8.6 464 D16, free text fail 3 | Pass 1 but no earlier investigate sentence — D16 condition 7
+  OTHER 8.6 465 D16, order (condition 7) pass 3 | Pass 1 without its installs statement (as in Pass 1 but installs_up; no earlier investigate sentence; cites PA
+  OTHER 8.6 465 D16, order (condition 7) fail 1 | Pass 1 but no earlier investigate sentence — D16 condition 7
+  OTHER 8.6 465 D16, order (condition 7) fail 2 | Pass 1 but after acquisition/split_by platform for iOS — D16 condition 7
+  OTHER 8.6 465 D16, order (condition 7) fail 3 | Pass 1 but after acquisition/read_source acquisition_calendar for Android — D16 condition 7
+  OTHER 8.6 465 D16, order (condition 7) fail 4 | Pass 1 but after ACQ (dropped after two repairs) — D16 condition 7
+  OTHER 8.6 465 D16, order (condition 7) fail 5 | Pass 3 but after ACQ; not installs_up — D16 installs statement
+  OTHER 8.6 465 D16, order (condition 7) fail 6 | Pass 3 but installs_small; not installs_up — D16 condition 7
+  OTHER 8.6 466 D16, campaigns fail 1 | the Pass but after ACQ — D16 condition 7
+  OTHER 8.6 467 D16, closed event (conditions 4 and 6) pass 1 | as D16, order
+  OTHER 8.6 468 D16, support line pass 1 | as D16, order
+items with a curly-quoted sentence: 142

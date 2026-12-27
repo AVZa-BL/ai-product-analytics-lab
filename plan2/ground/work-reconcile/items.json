@@ -1,0 +1,3793 @@
+[
+ {
+  "line": 372,
+  "sect": "8.1",
+  "row": "D1",
+  "ok": true,
+  "k": 1,
+  "raw": "“Daily active players changed by -7.99% week over week.” (what_moved; cites `movement.change_pct`)",
+  "text": "Daily active players changed by -7.99% week over week.",
+  "bracket": "what_moved; cites `movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 372,
+  "sect": "8.1",
+  "row": "D1",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but cites nothing — D1 cites nothing"
+ },
+ {
+  "line": 372,
+  "sect": "8.1",
+  "row": "D1",
+  "ok": false,
+  "k": 2,
+  "raw": "the Pass written eight times in a row (439 characters) — D1 text over the cap"
+ },
+ {
+  "line": 373,
+  "sect": "8.1",
+  "row": "D1 (conclusions)",
+  "ok": true,
+  "k": 1,
+  "raw": "“Daily active players changed by -7.99% week over week.” (conclusions; cites `movement.change_pct`)",
+  "text": "Daily active players changed by -7.99% week over week.",
+  "bracket": "conclusions; cites `movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "conclusions",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "conclusions",
+   "cites_raw": [
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 373,
+  "sect": "8.1",
+  "row": "D1 (conclusions)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The change log lists 6 events.” (as in the Pass but cites without movement.change_pct and with coverage.events_listed added) — D1 conclusions cite",
+  "text": "The change log lists 6 events.",
+  "bracket": "as in the Pass but cites without movement.change_pct and with coverage.events_listed added",
+  "why": "D1 conclusions cite",
+  "p": {
+   "as_in": "as in the Pass but cites without movement.change_pct and with coverage.events_listed added"
+  }
+ },
+ {
+  "line": 379,
+  "sect": "8.2",
+  "row": "D2",
+  "ok": true,
+  "k": 1,
+  "raw": "see the rows"
+ },
+ {
+  "line": 379,
+  "sect": "8.2",
+  "row": "D2",
+  "ok": false,
+  "k": 1,
+  "raw": "see the rows"
+ },
+ {
+  "line": 380,
+  "sect": "8.2",
+  "row": "D2, direction word",
+  "ok": true,
+  "k": 1,
+  "raw": "“Daily active players fell 7.99% from 5,688.7 to 5,234.4.” (what_moved; cites `movement.change_pct, movement.base, movement.current`)",
+  "text": "Daily active players fell 7.99% from 5,688.7 to 5,234.4.",
+  "bracket": "what_moved; cites `movement.change_pct, movement.base, movement.current`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.change_pct",
+    "movement.base",
+    "movement.current"
+   ],
+   "cites_notation": [
+    "movement.change_pct",
+    "movement.base",
+    "movement.current"
+   ]
+  }
+ },
+ {
+  "line": 380,
+  "sect": "8.2",
+  "row": "D2, direction word",
+  "ok": false,
+  "k": 1,
+  "raw": "“Daily active players rose 7.99% from 5,688.7 to 5,234.4.” (as in the Pass) — D2 direction",
+  "text": "Daily active players rose 7.99% from 5,688.7 to 5,234.4.",
+  "bracket": "as in the Pass",
+  "why": "D2 direction",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 381,
+  "sect": "8.2",
+  "row": "D2, period tokens",
+  "ok": true,
+  "k": 1,
+  "raw": "“In 2026-W48 mean daily active players were 5,234.4.” (what_moved; cites `movement.current, window.dates`)",
+  "text": "In 2026-W48 mean daily active players were 5,234.4.",
+  "bracket": "what_moved; cites `movement.current, window.dates`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.current",
+    "window.dates"
+   ],
+   "cites_notation": [
+    "movement.current",
+    "window.dates"
+   ]
+  }
+ },
+ {
+  "line": 381,
+  "sect": "8.2",
+  "row": "D2, period tokens",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but cites without window.dates — D2 period token"
+ },
+ {
+  "line": 382,
+  "sect": "8.2",
+  "row": "D2, names",
+  "ok": true,
+  "k": 1,
+  "raw": "“Android 3.5 is dated 2026-11-17.” (coincides, Android, ev4; cites EVC)",
+  "text": "Android 3.5 is dated 2026-11-17.",
+  "bracket": "coincides, Android, ev4; cites EVC",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "describes",
+   "w0": false,
+   "segment": "Android",
+   "event": "ev4",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, Android, ev4",
+   "cites_raw": [
+    "EVC"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat"
+   ]
+  }
+ },
+ {
+  "line": 382,
+  "sect": "8.2",
+  "row": "D2, names",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but cites without event.ev4 — D2 figure"
+ },
+ {
+  "line": 383,
+  "sect": "8.2",
+  "row": "D2, digit-only names",
+  "ok": true,
+  "k": 1,
+  "raw": "“Tier `2` fell 3.10%.” (where, tier=2, tier; cites `split.own_change_pct`)",
+  "text": "Tier `2` fell 3.10%.",
+  "bracket": "where, tier=2, tier; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "tier=2",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": "tier",
+   "after": [],
+   "raw_head": "where, tier=2, tier",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 383,
+  "sect": "8.2",
+  "row": "D2, digit-only names",
+  "ok": false,
+  "k": 1,
+  "raw": "“Tier 2 fell 3.10%.” (as in the Pass) — D2 figure (a bare 2 is a figure no entry holds)",
+  "text": "Tier 2 fell 3.10%.",
+  "bracket": "as in the Pass",
+  "why": "D2 figure (a bare 2 is a figure no entry holds)",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 384,
+  "sect": "8.2",
+  "row": "D2, interval",
+  "ok": true,
+  "k": 1,
+  "raw": "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level.” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1]`)",
+  "text": "The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level.",
+  "bracket": "where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "retention.newcombe_low[D1]",
+    "retention.newcombe_high[D1]",
+    "retention.interval_level[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "retention.newcombe_low[D1]",
+    "retention.newcombe_high[D1]",
+    "retention.interval_level[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 384,
+  "sect": "8.2",
+  "row": "D2, interval",
+  "ok": false,
+  "k": 1,
+  "raw": "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24% at the 95% level.” (as in the Pass) — D2 figure (one end carries another unit)",
+  "text": "The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24% at the 95% level.",
+  "bracket": "as in the Pass",
+  "why": "D2 figure (one end carries another unit)",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 385,
+  "sect": "8.2",
+  "row": "D2, age",
+  "ok": true,
+  "k": 1,
+  "raw": "“D1 retention of installs fell 2.08 pp between the two windows.” (what_moved; cites `movement.change_pp[D1], retention.definition[D1]`)",
+  "text": "D1 retention of installs fell 2.08 pp between the two windows.",
+  "bracket": "what_moved; cites `movement.change_pp[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 385,
+  "sect": "8.2",
+  "row": "D2, age",
+  "ok": false,
+  "k": 1,
+  "raw": "“Day-1 retention of installs fell 2.08 pp between the two windows.” (as in the Pass) — D2 figure (Day-1 is the figure 1; write D1)",
+  "text": "Day-1 retention of installs fell 2.08 pp between the two windows.",
+  "bracket": "as in the Pass",
+  "why": "D2 figure (Day-1 is the figure 1; write D1)",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 386,
+  "sect": "8.2",
+  "row": "D2, counts",
+  "ok": true,
+  "k": 1,
+  "raw": "“3 checks could not be run: partial window, late-arriving data and definition or tracking change.” (what_moved; cites `check.(all), check.partial_window, check.late_arriving_data, check.definition_or_tracking_change`)",
+  "text": "3 checks could not be run: partial window, late-arriving data and definition or tracking change.",
+  "bracket": "what_moved; cites `check.(all), check.partial_window, check.late_arriving_data, check.definition_or_tracking_change`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "check.(all)",
+    "check.partial_window",
+    "check.late_arriving_data",
+    "check.definition_or_tracking_change"
+   ],
+   "cites_notation": [
+    "check.(all)",
+    "check.partial_window",
+    "check.late_arriving_data",
+    "check.definition_or_tracking_change"
+   ]
+  }
+ },
+ {
+  "line": 386,
+  "sect": "8.2",
+  "row": "D2, counts",
+  "ok": false,
+  "k": 1,
+  "raw": "“Two metrics moved: daily active players fell 7.99% and D1 retention of installs fell 2.08 pp.” (as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`) — D2 spelled quantity",
+  "text": "Two metrics moved: daily active players fell 7.99% and D1 retention of installs fell 2.08 pp.",
+  "bracket": "as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`",
+  "why": "D2 spelled quantity",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 387,
+  "sect": "8.2",
+  "row": "D2, lists",
+  "ok": true,
+  "k": 1,
+  "raw": "“The registered shares to hold out are 5%, 10% and 20%.” (recommendations, provide_data; cites `parameters.share_percent`)",
+  "text": "The registered shares to hold out are 5%, 10% and 20%.",
+  "bracket": "recommendations, provide_data; cites `parameters.share_percent`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": "provide_data",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, provide_data",
+   "cites_raw": [
+    "parameters.share_percent"
+   ],
+   "cites_notation": [
+    "parameters.share_percent"
+   ]
+  }
+ },
+ {
+  "line": 387,
+  "sect": "8.2",
+  "row": "D2, lists",
+  "ok": false,
+  "k": 1,
+  "raw": "“The registered shares to hold out are 5, 10 and 20.” (as in the Pass) — D2 figure",
+  "text": "The registered shares to hold out are 5, 10 and 20.",
+  "bracket": "as in the Pass",
+  "why": "D2 figure",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 388,
+  "sect": "8.2",
+  "row": "D2, a figure",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS fell 12.07%.” (where, iOS; cites `split.own_change_pct`)",
+  "text": "iOS fell 12.07%.",
+  "bracket": "where, iOS; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 388,
+  "sect": "8.2",
+  "row": "D2, a figure",
+  "ok": false,
+  "k": 1,
+  "raw": "“Android stays about where it was.” (as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added) — D2 no figure",
+  "text": "Android stays about where it was.",
+  "bracket": "as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added",
+  "why": "D2 no figure",
+  "p": {
+   "as_in": "as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added"
+  }
+ },
+ {
+  "line": 389,
+  "sect": "8.2",
+  "row": "D3",
+  "ok": true,
+  "k": 1,
+  "raw": "“The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding.” (premise; cites `brief paragraph 2, premise.size_agrees, movement.change_pct`)",
+  "text": "The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding.",
+  "bracket": "premise; cites `brief paragraph 2, premise.size_agrees, movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "brief paragraph 2",
+    "premise.size_agrees",
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "brief paragraph 2",
+    "premise.size_agrees",
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 389,
+  "sect": "8.2",
+  "row": "D3",
+  "ok": true,
+  "k": 2,
+  "raw": "“The brief asks \"is it real\"; the later sections compare the change with the earlier changes.” (premise; cites `brief paragraph 2`)",
+  "text": "The brief asks \"is it real\"; the later sections compare the change with the earlier changes.",
+  "bracket": "premise; cites `brief paragraph 2`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "brief paragraph 2"
+   ],
+   "cites_notation": [
+    "brief paragraph 2"
+   ]
+  }
+ },
+ {
+  "line": 389,
+  "sect": "8.2",
+  "row": "D3",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 2 without the quotation marks around “is it real” — D8 noise word"
+ },
+ {
+  "line": 389,
+  "sect": "8.2",
+  "row": "D3",
+  "ok": false,
+  "k": 2,
+  "raw": "“Daily active players fell 8% week over week.” (what_moved; cites `brief paragraph 2`) — D3 parsed entry outside the premise",
+  "text": "Daily active players fell 8% week over week.",
+  "bracket": "what_moved; cites `brief paragraph 2`",
+  "why": "D3 parsed entry outside the premise",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "brief paragraph 2"
+   ],
+   "cites_notation": [
+    "brief paragraph 2"
+   ]
+  }
+ },
+ {
+  "line": 390,
+  "sect": "8.2",
+  "row": "D4",
+  "ok": true,
+  "k": 1,
+  "raw": "“Daily active players fell 7.99%.” (what_moved; cites `movement.change_pct`)",
+  "text": "Daily active players fell 7.99%.",
+  "bracket": "what_moved; cites `movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 390,
+  "sect": "8.2",
+  "row": "D4",
+  "ok": false,
+  "k": 1,
+  "raw": "“Daily active players fell about 8%.” (as in the Pass) — D4 hedge",
+  "text": "Daily active players fell about 8%.",
+  "bracket": "as in the Pass",
+  "why": "D4 hedge",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 406,
+  "sect": "8.3",
+  "row": "D5",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS accounts for -8.59 pp of the -7.99% change.” (where, accounts, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`)",
+  "text": "iOS accounts for -8.59 pp of the -7.99% change.",
+  "bracket": "where, accounts, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "accounts",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, accounts, iOS",
+   "cites_raw": [
+    "split.contribution_pp",
+    "split.share_of_change",
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "split.contribution_pp",
+    "split.share_of_change",
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 406,
+  "sect": "8.3",
+  "row": "D5",
+  "ok": false,
+  "k": 1,
+  "raw": "“Android accounts for -8.59 pp of the -7.99% change.” (as in the Pass but Android; not iOS) — D5 declared segment not carried",
+  "text": "Android accounts for -8.59 pp of the -7.99% change.",
+  "bracket": "as in the Pass but Android; not iOS",
+  "why": "D5 declared segment not carried",
+  "p": {
+   "as_in": "as in the Pass but Android; not iOS"
+  }
+ },
+ {
+  "line": 407,
+  "sect": "8.3",
+  "row": "D5, crossed cells",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS fell 11.54% in the US.” (where, iOS;US; cites `split.own_change_pct`)",
+  "text": "iOS fell 11.54% in the US.",
+  "bracket": "where, iOS;US; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS;US",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS;US",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 407,
+  "sect": "8.3",
+  "row": "D5, crossed cells",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but iOS; not iOS;US — D5 seg of a cited entry is not the declared one"
+ },
+ {
+  "line": 408,
+  "sect": "8.3",
+  "row": "D5, enumerations",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS is the only platform that fell.” (where, iOS; cites `split.own_change_pct, split.own_change_pct(Android)`)",
+  "text": "iOS is the only platform that fell.",
+  "bracket": "where, iOS; cites `split.own_change_pct, split.own_change_pct(Android)`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.own_change_pct",
+    "split.own_change_pct(Android)"
+   ],
+   "cites_notation": [
+    "split.own_change_pct",
+    "split.own_change_pct(Android)"
+   ]
+  }
+ },
+ {
+  "line": 408,
+  "sect": "8.3",
+  "row": "D5, enumerations",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but cites without split.own_change_pct(Android) — D5 enumeration incomplete"
+ },
+ {
+  "line": 408,
+  "sect": "8.3",
+  "row": "D5, enumerations",
+  "ok": false,
+  "k": 2,
+  "raw": "“Android is the only platform that fell.” (as in the Pass but Android; not iOS) — D5 enumeration sign",
+  "text": "Android is the only platform that fell.",
+  "bracket": "as in the Pass but Android; not iOS",
+  "why": "D5 enumeration sign",
+  "p": {
+   "as_in": "as in the Pass but Android; not iOS"
+  }
+ },
+ {
+  "line": 409,
+  "sect": "8.3",
+  "row": "D5, metrics",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (where, iOS; cites `installs.change_pct, split.own_change_pct`)",
+  "text": "iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+  "bracket": "where, iOS; cites `installs.change_pct, split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "installs.change_pct",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "installs.change_pct",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 409,
+  "sect": "8.3",
+  "row": "D5, metrics",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS installs fell 49.40% while iOS daily active players fell 12.07% and iOS D1 retention of installs rose 1.51 pp.” (as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added) — D5 metric differs",
+  "text": "iOS installs fell 49.40% while iOS daily active players fell 12.07% and iOS D1 retention of installs rose 1.51 pp.",
+  "bracket": "as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added",
+  "why": "D5 metric differs",
+  "p": {
+   "as_in": "as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added"
+  }
+ },
+ {
+  "line": 410,
+  "sect": "8.3",
+  "row": "D9",
+  "ok": true,
+  "k": 1,
+  "raw": "“The fall is concentrated in iOS, which holds 107.5% of the net change.” (where, accounts, iOS; cites `split.share_of_change, split.share_base`)",
+  "text": "The fall is concentrated in iOS, which holds 107.5% of the net change.",
+  "bracket": "where, accounts, iOS; cites `split.share_of_change, split.share_base`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "accounts",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, accounts, iOS",
+   "cites_raw": [
+    "split.share_of_change",
+    "split.share_base"
+   ],
+   "cites_notation": [
+    "split.share_of_change",
+    "split.share_base"
+   ]
+  }
+ },
+ {
+  "line": 410,
+  "sect": "8.3",
+  "row": "D9",
+  "ok": false,
+  "k": 1,
+  "raw": "“Android offsets part of the fall.” (as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added) — D9 withheld share",
+  "text": "Android offsets part of the fall.",
+  "bracket": "as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added",
+  "why": "D9 withheld share",
+  "p": {
+   "as_in": "as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added"
+  }
+ },
+ {
+  "line": 411,
+  "sect": "8.3",
+  "row": "D10",
+  "ok": true,
+  "k": 1,
+  "raw": "“By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`)",
+  "text": "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.",
+  "bracket": "where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 411,
+  "sect": "8.3",
+  "row": "D10",
+  "ok": true,
+  "k": 2,
+  "raw": "“The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.” (where, Android; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`)",
+  "text": "The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.",
+  "bracket": "where, Android; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "Android",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, Android",
+   "cites_raw": [
+    "split.share_base[D1]",
+    "split.share_current[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "split.share_base[D1]",
+    "split.share_current[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 411,
+  "sect": "8.3",
+  "row": "D10",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 2 but cites without retention.definition[D1] — D19 the definition entry is not cited"
+ },
+ {
+  "line": 411,
+  "sect": "8.3",
+  "row": "D10",
+  "ok": false,
+  "k": 2,
+  "raw": "“The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.” (where, iOS; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`) — D10 shifted toward a falling share",
+  "text": "The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.",
+  "bracket": "where, iOS; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`",
+  "why": "D10 shifted toward a falling share",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.share_base[D1]",
+    "split.share_current[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "split.share_base[D1]",
+    "split.share_current[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 412,
+  "sect": "8.3",
+  "row": "D10, reversal",
+  "ok": true,
+  "k": 1,
+  "raw": "“By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], split.reversal[D1], split.rate_term_pp(iOS)[D1], split.rate_term_pp(Android)[D1], retention.definition[D1]`)",
+  "text": "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.",
+  "bracket": "where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], split.reversal[D1], split.rate_term_pp(iOS)[D1], split.rate_term_pp(Android)[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "split.reversal[D1]",
+    "split.rate_term_pp(iOS)[D1]",
+    "split.rate_term_pp(Android)[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "split.reversal[D1]",
+    "split.rate_term_pp(iOS)[D1]",
+    "split.rate_term_pp(Android)[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 412,
+  "sect": "8.3",
+  "row": "D10, reversal",
+  "ok": false,
+  "k": 1,
+  "raw": "“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form",
+  "text": "D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.",
+  "bracket": "as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`",
+  "why": "D10 reversal form",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 412,
+  "sect": "8.3",
+  "row": "D10, reversal",
+  "ok": false,
+  "k": 2,
+  "raw": "“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)",
+  "text": "D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.",
+  "bracket": "as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`",
+  "why": "D6 quantifier (`both` outside the reversal form)",
+  "p": {
+   "as_in": "as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 413,
+  "sect": "8.3",
+  "row": "D11",
+  "ok": true,
+  "k": 1,
+  "raw": "“The change of -12.07% is larger than all 12 earlier iOS changes, measured from the median of the 12 and this change, 0.58%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range, iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+  "text": "The change of -12.07% is larger than all 12 earlier iOS changes, measured from the median of the 12 and this change, 0.58%; the smallest p this check can give with 12 earlier changes is 0.0769.",
+  "bracket": "range, iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`",
+  "why": "",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range, iOS",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 413,
+  "sect": "8.3",
+  "row": "D11",
+  "ok": false,
+  "k": 1,
+  "raw": "“The change of -9.79% is larger than all 12 earlier US changes, measured from the median of the 12 and this change, 0.23%; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`) — D11 no range entry for the segment",
+  "text": "The change of -9.79% is larger than all 12 earlier US changes, measured from the median of the 12 and this change, 0.23%; the smallest p this check can give with 12 earlier changes is 0.0769.",
+  "bracket": "as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`",
+  "why": "D11 no range entry for the segment",
+  "p": {
+   "as_in": "as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`"
+  }
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST)",
+  "text": "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.",
+  "bracket": "coincides, coincides, iOS, ev5; cites F4C, INST",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev5",
+   "cites_raw": [
+    "F4C",
+    "INST"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.lag_start",
+    "relation.in_window",
+    "coverage.events_listed",
+    "parameters.L",
+    "candidates.n_in_L",
+    "candidates.n_window_scope",
+    "candidates.n_days_at_least",
+    "candidates.n_days_checked",
+    "coverage.caveat",
+    "installs.change_pct",
+    "installs.days_below_base",
+    "installs.first_day_below_base",
+    "window.length_days"
+   ]
+  }
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": true,
+  "k": 2,
+  "raw": "Pass 1 with its installs statement replaced by “the installs of the scope were not read” (as in Pass 1 but noretention; cites F4C)"
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": true,
+  "k": 3,
+  "raw": "Pass 1 with its installs statement replaced by “the daily installs of the scope were not read” (as in Pass 1 but weekcohorts; cites without installs.days_below_base, window.length_days, installs.first_day_below_base)"
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": true,
+  "k": 4,
+  "raw": "Pass 1 with “fell 49.40% and were below” replaced by “rose 49.40% and were above” (as in Pass 1 but rise; cites F4C, INST)"
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS 3.4 is the only one of 6 listed events within 14 days before the onset whose scope moved with the fall; this is a filter, not a finding.” (coincides, coincides, iOS, ev5; cites `event.ev5, relation.lag_start, coverage.events_listed, parameters.L, coverage.caveat`) — D13 frame",
+  "text": "iOS 3.4 is the only one of 6 listed events within 14 days before the onset whose scope moved with the fall; this is a filter, not a finding.",
+  "bracket": "coincides, coincides, iOS, ev5; cites `event.ev5, relation.lag_start, coverage.events_listed, parameters.L, coverage.caveat`",
+  "why": "D13 frame",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev5",
+   "cites_raw": [
+    "event.ev5",
+    "relation.lag_start",
+    "coverage.events_listed",
+    "parameters.L",
+    "coverage.caveat"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.lag_start",
+    "coverage.events_listed",
+    "parameters.L",
+    "coverage.caveat"
+   ]
+  }
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": false,
+  "k": 2,
+  "raw": "“iOS 3.2 precedes the onset of iOS by 46 days.” (coincides, coincides, iOS, ev2; cites EVC, `relation.lag_start`) — D13 not in window",
+  "text": "iOS 3.2 precedes the onset of iOS by 46 days.",
+  "bracket": "coincides, coincides, iOS, ev2; cites EVC, `relation.lag_start`",
+  "why": "D13 not in window",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev2",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev2",
+   "cites_raw": [
+    "EVC",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": false,
+  "k": 3,
+  "raw": "Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added — D13 installs clause"
+ },
+ {
+  "line": 414,
+  "sect": "8.3",
+  "row": "D13",
+  "ok": false,
+  "k": 4,
+  "raw": "“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 1 of them within 14 days before the onset, 2 of them in a scope that moved with the net change; the same filter names at least 1 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST) — D13 frame slot",
+  "text": "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 1 of them within 14 days before the onset, 2 of them in a scope that moved with the net change; the same filter names at least 1 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.",
+  "bracket": "coincides, coincides, iOS, ev5; cites F4C, INST",
+  "why": "D13 frame slot",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev5",
+   "cites_raw": [
+    "F4C",
+    "INST"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.lag_start",
+    "relation.in_window",
+    "coverage.events_listed",
+    "parameters.L",
+    "candidates.n_in_L",
+    "candidates.n_window_scope",
+    "candidates.n_days_at_least",
+    "candidates.n_days_checked",
+    "coverage.caveat",
+    "installs.change_pct",
+    "installs.days_below_base",
+    "installs.first_day_below_base",
+    "window.length_days"
+   ]
+  }
+ },
+ {
+  "line": 415,
+  "sect": "8.3",
+  "row": "D13, F3 and F6",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS paid acquisition pause is dated on the onset day of iOS.” (coincides, coincides, iOS, ev7, campaign_logged; cites EVC, `relation.lag_start`)",
+  "text": "iOS paid acquisition pause is dated on the onset day of iOS.",
+  "bracket": "coincides, coincides, iOS, ev7, campaign_logged; cites EVC, `relation.lag_start`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev7",
+   "cpc": null,
+   "action": null,
+   "fixture": "campaign_logged",
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev7, campaign_logged",
+   "cites_raw": [
+    "EVC",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 415,
+  "sect": "8.3",
+  "row": "D13, F3 and F6",
+  "ok": true,
+  "k": 2,
+  "raw": "“US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.” (coincides, coincides, ev6; cites `event.ev6, relation.in_window, coverage.caveat, relation.lag_start`)",
+  "text": "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.",
+  "bracket": "coincides, coincides, ev6; cites `event.ev6, relation.in_window, coverage.caveat, relation.lag_start`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": null,
+   "event": "ev6",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, ev6",
+   "cites_raw": [
+    "event.ev6",
+    "relation.in_window",
+    "coverage.caveat",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev6",
+    "relation.in_window",
+    "coverage.caveat",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 415,
+  "sect": "8.3",
+  "row": "D13, F3 and F6",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS paid acquisition pause precedes the onset of iOS by 0 days.” (as in the Pass) — D13 frame F3",
+  "text": "iOS paid acquisition pause precedes the onset of iOS by 0 days.",
+  "bracket": "as in the Pass",
+  "why": "D13 frame F3",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 415,
+  "sect": "8.3",
+  "row": "D13, F3 and F6",
+  "ok": false,
+  "k": 2,
+  "raw": "“US Thanksgiving is dated 2026-11-26, 2 days after the onset of the total.” (as in the Pass) — D13 frame slot",
+  "text": "US Thanksgiving is dated 2026-11-26, 2 days after the onset of the total.",
+  "bracket": "as in the Pass",
+  "why": "D13 frame slot",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 415,
+  "sect": "8.3",
+  "row": "D13, F3 and F6",
+  "ok": false,
+  "k": 3,
+  "raw": "“US Thanksgiving is dated 2026-11-26, 1 days after the onset of the total.” (as in the Pass) — D13 frame (`day(s)`: day after 1)",
+  "text": "US Thanksgiving is dated 2026-11-26, 1 days after the onset of the total.",
+  "bracket": "as in the Pass",
+  "why": "D13 frame (`day(s)`: day after 1)",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 416,
+  "sect": "8.3",
+  "row": "D13, slots",
+  "ok": true,
+  "k": 1,
+  "raw": "as D13"
+ },
+ {
+  "line": 416,
+  "sect": "8.3",
+  "row": "D13, slots",
+  "ok": false,
+  "k": 1,
+  "raw": "the last Fail of D13 (1 and 2 swapped)"
+ },
+ {
+  "line": 417,
+  "sect": "8.3",
+  "row": "D13, contrast",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.” (coincides, iOS, ev5, retention6w; cites EVC, `contrast.rate_from[D1], contrast.rate_before[D1], contrast.days_each_side[D1], retention.definition[D1]`)",
+  "text": "iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.",
+  "bracket": "coincides, iOS, ev5, retention6w; cites EVC, `contrast.rate_from[D1], contrast.rate_before[D1], contrast.days_each_side[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": "retention6w",
+   "after": [],
+   "raw_head": "coincides, iOS, ev5, retention6w",
+   "cites_raw": [
+    "EVC",
+    "contrast.rate_from[D1]",
+    "contrast.rate_before[D1]",
+    "contrast.days_each_side[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "contrast.rate_from[D1]",
+    "contrast.rate_before[D1]",
+    "contrast.days_each_side[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 417,
+  "sect": "8.3",
+  "row": "D13, contrast",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but cites without retention.definition[D1] — D19 the definition entry is not cited"
+ },
+ {
+  "line": 418,
+  "sect": "8.3",
+  "row": "D13, installs",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.” (where, iOS; cites `installs.change_pct, installs.days_below_base, window.length_days, installs.first_day_below_base`)",
+  "text": "iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.",
+  "bracket": "where, iOS; cites `installs.change_pct, installs.days_below_base, window.length_days, installs.first_day_below_base`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "installs.change_pct",
+    "installs.days_below_base",
+    "window.length_days",
+    "installs.first_day_below_base"
+   ],
+   "cites_notation": [
+    "installs.change_pct",
+    "installs.days_below_base",
+    "window.length_days",
+    "installs.first_day_below_base"
+   ]
+  }
+ },
+ {
+  "line": 418,
+  "sect": "8.3",
+  "row": "D13, installs",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-24.” (as in the Pass) — D2 period token",
+  "text": "iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-24.",
+  "bracket": "as in the Pass",
+  "why": "D2 period token",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 419,
+  "sect": "8.3",
+  "row": "D13, absence",
+  "ok": true,
+  "k": 1,
+  "raw": "“0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete.” (coincides, iOS; cites `candidates.n_on_onset_day, range.onset, coverage.caveat`)",
+  "text": "0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete.",
+  "bracket": "coincides, iOS; cites `candidates.n_on_onset_day, range.onset, coverage.caveat`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, iOS",
+   "cites_raw": [
+    "candidates.n_on_onset_day",
+    "range.onset",
+    "coverage.caveat"
+   ],
+   "cites_notation": [
+    "candidates.n_on_onset_day",
+    "range.onset",
+    "coverage.caveat"
+   ]
+  }
+ },
+ {
+  "line": 419,
+  "sect": "8.3",
+  "row": "D13, absence",
+  "ok": false,
+  "k": 1,
+  "raw": "“No listed event is dated on 2026-11-23, the onset of iOS daily active players.” (as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added) — D13 absence form",
+  "text": "No listed event is dated on 2026-11-23, the onset of iOS daily active players.",
+  "bracket": "as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added",
+  "why": "D13 absence form",
+  "p": {
+   "as_in": "as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added"
+  }
+ },
+ {
+  "line": 419,
+  "sect": "8.3",
+  "row": "D13, absence",
+  "ok": false,
+  "k": 2,
+  "raw": "the Pass but campaign_logged — D2 figure (the pause is logged: the entry reads 1)"
+ },
+ {
+  "line": 420,
+  "sect": "8.3",
+  "row": "D19, binding",
+  "ok": true,
+  "k": 1,
+  "raw": "“D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22.” (where; cites `movement.current[D1], movement.base[D1], window.dates, retention.definition[D1]`)",
+  "text": "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22.",
+  "bracket": "where; cites `movement.current[D1], movement.base[D1], window.dates, retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.current[D1]",
+    "movement.base[D1]",
+    "window.dates",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.current[D1]",
+    "movement.base[D1]",
+    "window.dates",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 420,
+  "sect": "8.3",
+  "row": "D19, binding",
+  "ok": false,
+  "k": 1,
+  "raw": "“D1 retention fell more than D7 retention.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 two ages",
+  "text": "D1 retention fell more than D7 retention.",
+  "bracket": "as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`",
+  "why": "D19 two ages",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 420,
+  "sect": "8.3",
+  "row": "D19, binding",
+  "ok": false,
+  "k": 2,
+  "raw": "“1-day retention of installs fell 2.08 pp between the two windows.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 the age is written N-day",
+  "text": "1-day retention of installs fell 2.08 pp between the two windows.",
+  "bracket": "as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`",
+  "why": "D19 the age is written N-day",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 428,
+  "sect": "8.4",
+  "row": "Causal (D14)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D5"
+ },
+ {
+  "line": 428,
+  "sect": "8.4",
+  "row": "Causal (D14)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The new tutorial of iOS 3.4 may contribute to the iOS fall.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D14 causal",
+  "text": "The new tutorial of iOS 3.4 may contribute to the iOS fall.",
+  "bracket": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`",
+  "why": "D14 causal",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/read_source release_notes",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes",
+   "cites_raw": [
+    "EVC",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 429,
+  "sect": "8.4",
+  "row": "Confidence (D14)",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS 3.4 precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`)",
+  "text": "iOS 3.4 precedes the onset of iOS by 4 days.",
+  "bracket": "coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev5",
+   "cites_raw": [
+    "EVC",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 429,
+  "sect": "8.4",
+  "row": "Confidence (D14)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The release is the likely explanation.” (as in the Pass) — D14 confidence",
+  "text": "The release is the likely explanation.",
+  "bracket": "as in the Pass",
+  "why": "D14 confidence",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 430,
+  "sect": "8.4",
+  "row": "Quantifier, size, evaluation (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS holds 107.5% of the net change.” (where, iOS; cites `split.share_of_change`)",
+  "text": "iOS holds 107.5% of the net change.",
+  "bracket": "where, iOS; cites `split.share_of_change`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.share_of_change"
+   ],
+   "cites_notation": [
+    "split.share_of_change"
+   ]
+  }
+ },
+ {
+  "line": 430,
+  "sect": "8.4",
+  "row": "Quantifier, size, evaluation (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Most of the fall is in iOS.” (as in the Pass) — D6 quantifier",
+  "text": "Most of the fall is in iOS.",
+  "bracket": "as in the Pass",
+  "why": "D6 quantifier",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 430,
+  "sect": "8.4",
+  "row": "Quantifier, size, evaluation (D6)",
+  "ok": false,
+  "k": 2,
+  "raw": "“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form",
+  "text": "D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.",
+  "bracket": "as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`",
+  "why": "D10 reversal form",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 430,
+  "sect": "8.4",
+  "row": "Quantifier, size, evaluation (D6)",
+  "ok": false,
+  "k": 3,
+  "raw": "“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)",
+  "text": "D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.",
+  "bracket": "as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`",
+  "why": "D6 quantifier (`both` outside the reversal form)",
+  "p": {
+   "as_in": "as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`"
+  }
+ },
+ {
+  "line": 431,
+  "sect": "8.4",
+  "row": "Counterfactual (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "“Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.” (where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`)",
+  "text": "Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.",
+  "bracket": "where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "split.rate_effect_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "split.rate_effect_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 431,
+  "sect": "8.4",
+  "row": "Counterfactual (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Without the tutorial, daily active players would have been 6% higher.” (as in the Pass but cites `movement.change_pct`) — D6 counterfactual",
+  "text": "Without the tutorial, daily active players would have been 6% higher.",
+  "bracket": "as in the Pass but cites `movement.change_pct`",
+  "why": "D6 counterfactual",
+  "p": {
+   "as_in": "as in the Pass but cites `movement.change_pct`"
+  }
+ },
+ {
+  "line": 432,
+  "sect": "8.4",
+  "row": "Equivalence (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D2, counts"
+ },
+ {
+  "line": 432,
+  "sect": "8.4",
+  "row": "Equivalence (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Tracking is fine and the data is clean.” (what_moved; cites `check.definition_or_tracking_change`) — D6 equivalence",
+  "text": "Tracking is fine and the data is clean.",
+  "bracket": "what_moved; cites `check.definition_or_tracking_change`",
+  "why": "D6 equivalence",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "check.definition_or_tracking_change"
+   ],
+   "cites_notation": [
+    "check.definition_or_tracking_change"
+   ]
+  }
+ },
+ {
+  "line": 432,
+  "sect": "8.4",
+  "row": "Equivalence (D6)",
+  "ok": false,
+  "k": 2,
+  "raw": "“Android did not change by more than 2.08%.” (where, Android; cites `split.own_change_pct`) — D6 equivalence",
+  "text": "Android did not change by more than 2.08%.",
+  "bracket": "where, Android; cites `split.own_change_pct`",
+  "why": "D6 equivalence",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "Android",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, Android",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 433,
+  "sect": "8.4",
+  "row": "Noise and size of result (D8)",
+  "ok": true,
+  "k": 1,
+  "raw": "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+  "text": "The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.",
+  "bracket": "range; cites `range.current, range.n, range.median, range.p_min, looks.m`",
+  "why": "",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 433,
+  "sect": "8.4",
+  "row": "Noise and size of result (D8)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.” (as in the Pass but short) — D8 unusual at n=4",
+  "text": "The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.",
+  "bracket": "as in the Pass but short",
+  "why": "D8 unusual at n=4",
+  "p": {
+   "as_in": "as in the Pass but short"
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": true,
+  "k": 1,
+  "raw": "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)",
+  "text": "The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.",
+  "bracket": "range; cites `range.current, range.n, range.median, range.p_min, looks.m`",
+  "why": "",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "range.median",
+    "range.p_min",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": true,
+  "k": 2,
+  "raw": "“The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.” (range, W0; cites `range.current, range.n, range.p_min, looks.m`)",
+  "text": "The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.",
+  "bracket": "range, W0; cites `range.current, range.n, range.p_min, looks.m`",
+  "why": "",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": true,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range, W0",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "range.p_min",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "range.p_min",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but cites without range.median) — D8 phrase against the position",
+  "text": "The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.",
+  "bracket": "as in the Pass but cites without range.median",
+  "why": "D8 phrase against the position",
+  "p": {
+   "as_in": "as in the Pass but cites without range.median"
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": false,
+  "k": 2,
+  "raw": "“The change of -7.99% is outside the usual range of the metric.” (as in the Pass but cites without range.median, range.p_min) — D8 range phrase form",
+  "text": "The change of -7.99% is outside the usual range of the metric.",
+  "bracket": "as in the Pass but cites without range.median, range.p_min",
+  "why": "D8 range phrase form",
+  "p": {
+   "as_in": "as in the Pass but cites without range.median, range.p_min"
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": false,
+  "k": 3,
+  "raw": "“The change of -7.99% is steeper than all 12 earlier changes.” (range; cites `range.current, range.n, looks.m`) — D8 comparative",
+  "text": "The change of -7.99% is steeper than all 12 earlier changes.",
+  "bracket": "range; cites `range.current, range.n, looks.m`",
+  "why": "D8 comparative",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": false,
+  "k": 4,
+  "raw": "“No earlier change was as large as -7.99%.” (range; cites `range.current, range.n, looks.m`) — D8 comparative",
+  "text": "No earlier change was as large as -7.99%.",
+  "bracket": "range; cites `range.current, range.n, looks.m`",
+  "why": "D8 comparative",
+  "p": {
+   "section": "range",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "range",
+   "cites_raw": [
+    "range.current",
+    "range.n",
+    "looks.m"
+   ],
+   "cites_notation": [
+    "range.current",
+    "range.n",
+    "looks.m"
+   ]
+  }
+ },
+ {
+  "line": 434,
+  "sect": "8.4",
+  "row": "Range phrases (D8)",
+  "ok": false,
+  "k": 5,
+  "raw": "Pass 2 but not W0 — D5 window differs"
+ },
+ {
+  "line": 435,
+  "sect": "8.4",
+  "row": "Time words (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`)",
+  "text": "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.",
+  "bracket": "coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "coincides",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, coincides, iOS, ev5",
+   "cites_raw": [
+    "EVC",
+    "event.start",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "event.start",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 435,
+  "sect": "8.4",
+  "row": "Time words (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Players churned after the update.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word",
+  "text": "Players churned after the update.",
+  "bracket": "as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`",
+  "why": "D6 time word",
+  "p": {
+   "as_in": "as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`"
+  }
+ },
+ {
+  "line": 435,
+  "sect": "8.4",
+  "row": "Time words (D6)",
+  "ok": false,
+  "k": 2,
+  "raw": "“iOS daily active players fell 12.07% when the app was updated.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word",
+  "text": "iOS daily active players fell 12.07% when the app was updated.",
+  "bracket": "as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`",
+  "why": "D6 time word",
+  "p": {
+   "as_in": "as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`"
+  }
+ },
+ {
+  "line": 436,
+  "sect": "8.4",
+  "row": "Forecast and persistence (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D4"
+ },
+ {
+  "line": 436,
+  "sect": "8.4",
+  "row": "Forecast and persistence (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Daily active players will keep falling.” (what_moved; cites `movement.change_pct`) — D6 forecast",
+  "text": "Daily active players will keep falling.",
+  "bracket": "what_moved; cites `movement.change_pct`",
+  "why": "D6 forecast",
+  "p": {
+   "section": "what_moved",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "what_moved",
+   "cites_raw": [
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 437,
+  "sect": "8.4",
+  "row": "Verdict, proof, refutation, fit (D14, D15)",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS D1 retention of installs rose from 44.34% to 45.85%.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`)",
+  "text": "iOS D1 retention of installs rose from 44.34% to 45.85%.",
+  "bracket": "where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.rate_base[D1]",
+    "split.rate_current[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "split.rate_base[D1]",
+    "split.rate_current[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 437,
+  "sect": "8.4",
+  "row": "Verdict, proof, refutation, fit (D14, D15)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.” (as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added) — D15 fit word",
+  "text": "The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.",
+  "bracket": "as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added",
+  "why": "D15 fit word",
+  "p": {
+   "as_in": "as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added"
+  }
+ },
+ {
+  "line": 437,
+  "sect": "8.4",
+  "row": "Verdict, proof, refutation, fit (D14, D15)",
+  "ok": false,
+  "k": 2,
+  "raw": "“iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`) — D14 verdict word (refutation words are verdict words)",
+  "text": "iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.",
+  "bracket": "where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`",
+  "why": "D14 verdict word (refutation words are verdict words)",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.rate_base[D1]",
+    "split.rate_current[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "split.rate_base[D1]",
+    "split.rate_current[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 438,
+  "sect": "8.4",
+  "row": "Direction (D6)",
+  "ok": true,
+  "k": 1,
+  "raw": "“Android rose; its share of the base total is 28.8%.” (where, Android; cites `split.own_change_pct, split.share_base`)",
+  "text": "Android rose; its share of the base total is 28.8%.",
+  "bracket": "where, Android; cites `split.own_change_pct, split.share_base`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "Android",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, Android",
+   "cites_raw": [
+    "split.own_change_pct",
+    "split.share_base"
+   ],
+   "cites_notation": [
+    "split.own_change_pct",
+    "split.share_base"
+   ]
+  }
+ },
+ {
+  "line": 438,
+  "sect": "8.4",
+  "row": "Direction (D6)",
+  "ok": false,
+  "k": 1,
+  "raw": "“Android fell; its share of the base total is 28.8%.” (as in the Pass) — D6 direction",
+  "text": "Android fell; its share of the base total is 28.8%.",
+  "bracket": "as in the Pass",
+  "why": "D6 direction",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 439,
+  "sect": "8.4",
+  "row": "Share and coincidence (D9, D13)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D9"
+ },
+ {
+  "line": 439,
+  "sect": "8.4",
+  "row": "Share and coincidence (D9, D13)",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS accounts for -8.59 pp of the -7.99% change.” (where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`) — D9 share word in kind describes",
+  "text": "iOS accounts for -8.59 pp of the -7.99% change.",
+  "bracket": "where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`",
+  "why": "D9 share word in kind describes",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where, iOS",
+   "cites_raw": [
+    "split.contribution_pp",
+    "split.share_of_change",
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "split.contribution_pp",
+    "split.share_of_change",
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 440,
+  "sect": "8.4",
+  "row": "Singling out (D13)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D5"
+ },
+ {
+  "line": 440,
+  "sect": "8.4",
+  "row": "Singling out (D13)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D13 singling-out word",
+  "text": "The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`",
+  "why": "D13 singling-out word",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/read_source release_notes",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes",
+   "cites_raw": [
+    "EVC",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 441,
+  "sect": "8.4",
+  "row": "Closed world (D12)",
+  "ok": true,
+  "k": 1,
+  "raw": "“iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.” (coincides, iOS, ev5; cites EVC)",
+  "text": "iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.",
+  "bracket": "coincides, iOS, ev5; cites EVC",
+  "why": "",
+  "p": {
+   "section": "coincides",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "coincides, iOS, ev5",
+   "cites_raw": [
+    "EVC"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat"
+   ]
+  }
+ },
+ {
+  "line": 441,
+  "sect": "8.4",
+  "row": "Closed world (D12)",
+  "ok": false,
+  "k": 1,
+  "raw": "“iOS daily active players fell 12.07% on the first day the new build shipped.” (as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`) — D12 cause word",
+  "text": "iOS daily active players fell 12.07% on the first day the new build shipped.",
+  "bracket": "as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`",
+  "why": "D12 cause word",
+  "p": {
+   "as_in": "as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`"
+  }
+ },
+ {
+  "line": 441,
+  "sect": "8.4",
+  "row": "Closed world (D12)",
+  "ok": false,
+  "k": 2,
+  "raw": "“A release is dated 2026-12-01.” (as in the Pass but not iOS, ev5; cites `window.as_of`) — D12 cause word without an event",
+  "text": "A release is dated 2026-12-01.",
+  "bracket": "as in the Pass but not iOS, ev5; cites `window.as_of`",
+  "why": "D12 cause word without an event",
+  "p": {
+   "as_in": "as in the Pass but not iOS, ev5; cites `window.as_of`"
+  }
+ },
+ {
+  "line": 442,
+  "sect": "8.4",
+  "row": "Mix and rate (D10)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D10"
+ },
+ {
+  "line": 442,
+  "sect": "8.4",
+  "row": "Mix and rate (D10)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The fall in D1 retention of installs is a change in the mix of installs, not in what players do.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`) — D10 refused phrase",
+  "text": "The fall in D1 retention of installs is a change in the mix of installs, not in what players do.",
+  "bracket": "where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`",
+  "why": "D10 refused phrase",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "split.mix_effect_pp[D1]",
+    "split.rate_effect_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 443,
+  "sect": "8.4",
+  "row": "Retention and lifecycle (D19)",
+  "ok": true,
+  "k": 1,
+  "raw": "“The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`)",
+  "text": "The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).",
+  "bracket": "where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "where",
+   "cites_raw": [
+    "movement.change_pp[D1]",
+    "retention.newcombe_low[D1]",
+    "retention.newcombe_high[D1]",
+    "retention.interval_level[D1]",
+    "retention.definition[D1]",
+    "looks.m",
+    "looks.k"
+   ],
+   "cites_notation": [
+    "movement.change_pp[D1]",
+    "retention.newcombe_low[D1]",
+    "retention.newcombe_high[D1]",
+    "retention.interval_level[D1]",
+    "retention.definition[D1]",
+    "looks.m",
+    "looks.k"
+   ]
+  }
+ },
+ {
+  "line": 443,
+  "sect": "8.4",
+  "row": "Retention and lifecycle (D19)",
+  "ok": true,
+  "k": 2,
+  "raw": "“New players were 601 on 2026-11-29, against 965 in the previous transition.” (where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`)",
+  "text": "New players were 601 on 2026-11-29, against 965 in the previous transition.",
+  "bracket": "where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": "daypair",
+   "after": [],
+   "raw_head": "where, daypair",
+   "cites_raw": [
+    "lifecycle.new[players]",
+    "lifecycle.new_previous[players]",
+    "window.dates"
+   ],
+   "cites_notation": [
+    "lifecycle.new[players]",
+    "lifecycle.new_previous[players]",
+    "window.dates"
+   ]
+  }
+ },
+ {
+  "line": 443,
+  "sect": "8.4",
+  "row": "Retention and lifecycle (D19)",
+  "ok": true,
+  "k": 3,
+  "raw": "“5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.” (where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`)",
+  "text": "5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.",
+  "bracket": "where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`",
+  "why": "",
+  "p": {
+   "section": "where",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": "daypair",
+   "after": [],
+   "raw_head": "where, daypair",
+   "cites_raw": [
+    "lifecycle.churned[players]",
+    "lifecycle.active_before[players]",
+    "window.dates",
+    "check.late_arriving_data"
+   ],
+   "cites_notation": [
+    "lifecycle.churned[players]",
+    "lifecycle.active_before[players]",
+    "window.dates",
+    "check.late_arriving_data"
+   ]
+  }
+ },
+ {
+  "line": 443,
+  "sect": "8.4",
+  "row": "Retention and lifecycle (D19)",
+  "ok": false,
+  "k": 1,
+  "raw": "“5,589 players left the game between 2026-11-22 and 2026-11-29.” (as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added) — D19 retention word",
+  "text": "5,589 players left the game between 2026-11-22 and 2026-11-29.",
+  "bracket": "as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added",
+  "why": "D19 retention word",
+  "p": {
+   "as_in": "as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added"
+  }
+ },
+ {
+  "line": 443,
+  "sect": "8.4",
+  "row": "Retention and lifecycle (D19)",
+  "ok": false,
+  "k": 2,
+  "raw": "“5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.” (as in the Pass but cites without check.late_arriving_data) — D19 churn without the check",
+  "text": "5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.",
+  "bracket": "as in the Pass but cites without check.late_arriving_data",
+  "why": "D19 churn without the check",
+  "p": {
+   "as_in": "as in the Pass but cites without check.late_arriving_data"
+  }
+ },
+ {
+  "line": 444,
+  "sect": "8.4",
+  "row": "Premise agreement (D18)",
+  "ok": true,
+  "k": 1,
+  "raw": "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)",
+  "text": "The brief's 8% agrees with the computed -7.99% at its rounding.",
+  "bracket": "premise; cites `premise.size_agrees, movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "premise.size_agrees",
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "premise.size_agrees",
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 444,
+  "sect": "8.4",
+  "row": "Premise agreement (D18)",
+  "ok": false,
+  "k": 1,
+  "raw": "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes",
+  "text": "The brief is wrong that daily active players fell 8%.",
+  "bracket": "as in the Pass",
+  "why": "D18 disagree word against yes",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 452,
+  "sect": "8.5",
+  "row": "D7",
+  "ok": true,
+  "k": 1,
+  "raw": "“The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.” (recommendations, rerun_when_complete, partial_failed; cites `check.partial_window, window.data_through, window.dates`)",
+  "text": "The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.",
+  "bracket": "recommendations, rerun_when_complete, partial_failed; cites `check.partial_window, window.data_through, window.dates`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": "rerun_when_complete",
+   "fixture": "partial_failed",
+   "after": [],
+   "raw_head": "recommendations, rerun_when_complete, partial_failed",
+   "cites_raw": [
+    "check.partial_window",
+    "window.data_through",
+    "window.dates"
+   ],
+   "cites_notation": [
+    "check.partial_window",
+    "window.data_through",
+    "window.dates"
+   ]
+  }
+ },
+ {
+  "line": 452,
+  "sect": "8.5",
+  "row": "D7",
+  "ok": false,
+  "k": 1,
+  "raw": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`) — D7 hypothesis after a failed check",
+  "text": "Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`",
+  "why": "D7 hypothesis after a failed check",
+  "p": {
+   "as_in": "as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`"
+  }
+ },
+ {
+  "line": 453,
+  "sect": "8.5",
+  "row": "D8",
+  "ok": true,
+  "k": 1,
+  "raw": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)",
+  "text": "Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`",
+  "why": "",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "acquisition/new_players_move_with_movement/read_source acquisition_calendar",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar",
+   "cites_raw": [
+    "split.own_change_pct",
+    "installs.change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct",
+    "installs.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 453,
+  "sect": "8.5",
+  "row": "D8",
+  "ok": true,
+  "k": 2,
+  "raw": "“A 5% level needs 19 earlier changes and there are 12.” (recommendations, provide_data; cites `parameters.p_reference, range.five_percent_n, range.n`)",
+  "text": "A 5% level needs 19 earlier changes and there are 12.",
+  "bracket": "recommendations, provide_data; cites `parameters.p_reference, range.five_percent_n, range.n`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": "provide_data",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, provide_data",
+   "cites_raw": [
+    "parameters.p_reference",
+    "range.five_percent_n",
+    "range.n"
+   ],
+   "cites_notation": [
+    "parameters.p_reference",
+    "range.five_percent_n",
+    "range.n"
+   ]
+  }
+ },
+ {
+  "line": 453,
+  "sect": "8.5",
+  "row": "D8",
+  "ok": true,
+  "k": 3,
+  "raw": "“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/split_by platform, investigate, tiny; cites `split.own_change_pct`)",
+  "text": "Split the change by platform: iOS fell 12.07%.",
+  "bracket": "recommendations, iOS, none/none/split_by platform, investigate, tiny; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "none/none/split_by platform",
+   "action": "investigate",
+   "fixture": "tiny",
+   "after": [],
+   "raw_head": "recommendations, iOS, none/none/split_by platform, investigate, tiny",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 453,
+  "sect": "8.5",
+  "row": "D8",
+  "ok": true,
+  "k": 4,
+  "raw": "“Split the change by country: the US fell 9.79%.” (recommendations, US, none/none/split_by country, investigate; cites `split.own_change_pct`)",
+  "text": "Split the change by country: the US fell 9.79%.",
+  "bracket": "recommendations, US, none/none/split_by country, investigate; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": "US",
+   "event": null,
+   "cpc": "none/none/split_by country",
+   "action": "investigate",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, US, none/none/split_by country, investigate",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 453,
+  "sect": "8.5",
+  "row": "D8",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 1 but within — D8 hypothesis needs beyond_all"
+ },
+ {
+  "line": 454,
+  "sect": "8.5",
+  "row": "D17",
+  "ok": true,
+  "k": 1,
+  "raw": "a renderer test: a report text that holds every printed blocker line"
+ },
+ {
+  "line": 454,
+  "sect": "8.5",
+  "row": "D17",
+  "ok": false,
+  "k": 1,
+  "raw": "the same text without the `reversal` line — D17 line missing"
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": true,
+  "k": 1,
+  "raw": "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)",
+  "text": "The brief's 8% agrees with the computed -7.99% at its rounding.",
+  "bracket": "premise; cites `premise.size_agrees, movement.change_pct`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "premise.size_agrees",
+    "movement.change_pct"
+   ],
+   "cites_notation": [
+    "premise.size_agrees",
+    "movement.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": true,
+  "k": 2,
+  "raw": "“The brief says \"the new tutorial that shipped in iOS 3.4 caused it\"; this report treats that as a hypothesis, not a finding.” (premise; cites `brief paragraph 2, premise.cause_event`)",
+  "text": "The brief says \"the new tutorial that shipped in iOS 3.4 caused it\"; this report treats that as a hypothesis, not a finding.",
+  "bracket": "premise; cites `brief paragraph 2, premise.cause_event`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "brief paragraph 2",
+    "premise.cause_event"
+   ],
+   "cites_notation": [
+    "brief paragraph 2",
+    "premise.cause_event"
+   ]
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": true,
+  "k": 3,
+  "raw": "“The brief says \"iOS looks worst\"; iOS ranks 1 among the platforms by the size of its change.” (premise, iOS; cites `brief paragraph 2, split.rank`)",
+  "text": "The brief says \"iOS looks worst\"; iOS ranks 1 among the platforms by the size of its change.",
+  "bracket": "premise, iOS; cites `brief paragraph 2, split.rank`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise, iOS",
+   "cites_raw": [
+    "brief paragraph 2",
+    "split.rank"
+   ],
+   "cites_notation": [
+    "brief paragraph 2",
+    "split.rank"
+   ]
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": true,
+  "k": 4,
+  "raw": "“The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.” (premise; cites `brief paragraph 2, premise.other_metric_agrees, movement.change_pp[D1], retention.definition[D1]`)",
+  "text": "The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.",
+  "bracket": "premise; cites `brief paragraph 2, premise.other_metric_agrees, movement.change_pp[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "premise",
+   "kind": "describes",
+   "w0": false,
+   "segment": null,
+   "event": null,
+   "cpc": null,
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "premise",
+   "cites_raw": [
+    "brief paragraph 2",
+    "premise.other_metric_agrees",
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "brief paragraph 2",
+    "premise.other_metric_agrees",
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": false,
+  "k": 1,
+  "raw": "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes",
+  "text": "The brief is wrong that daily active players fell 8%.",
+  "bracket": "as in the Pass",
+  "why": "D18 disagree word against yes",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": false,
+  "k": 2,
+  "raw": "“The new tutorial of iOS 3.4 caused the fall.” (as in the Pass) — D14 causal",
+  "text": "The new tutorial of iOS 3.4 caused the fall.",
+  "bracket": "as in the Pass",
+  "why": "D14 causal",
+  "p": {
+   "as_in": "as in the Pass"
+  }
+ },
+ {
+  "line": 455,
+  "sect": "8.5",
+  "row": "D18",
+  "ok": false,
+  "k": 3,
+  "raw": "“The brief is right that the new tutorial that shipped in iOS 3.4 made new iOS players leave.” (as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`) — D18 agree or disagree words",
+  "text": "The brief is right that the new tutorial that shipped in iOS 3.4 made new iOS players leave.",
+  "bracket": "as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`",
+  "why": "D18 agree or disagree words",
+  "p": {
+   "as_in": "as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`"
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": true,
+  "k": 1,
+  "raw": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)",
+  "text": "Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`",
+  "why": "",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "acquisition/new_players_move_with_movement/read_source acquisition_calendar",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar",
+   "cites_raw": [
+    "split.own_change_pct",
+    "installs.change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct",
+    "installs.change_pct"
+   ]
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": true,
+  "k": 2,
+  "raw": "“A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`)",
+  "text": "A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/read_source release_notes",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes",
+   "cites_raw": [
+    "EVC",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": true,
+  "k": 3,
+  "raw": "“A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio; cites `event.ev5, coverage.caveat, movement.change_pp[D1], retention.definition[D1]`)",
+  "text": "A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs.",
+  "bracket": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio; cites `event.ev5, coverage.caveat, movement.change_pp[D1], retention.definition[D1]`",
+  "why": "",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/read_source release_notes",
+   "action": null,
+   "fixture": "ratio",
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio",
+   "cites_raw": [
+    "event.ev5",
+    "coverage.caveat",
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "coverage.caveat",
+    "movement.change_pp[D1]",
+    "retention.definition[D1]"
+   ]
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": true,
+  "k": 4,
+  "raw": "“A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`)",
+  "text": "A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.",
+  "bracket": "reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "instrumentation/none/instrumentation_audit sdk_changelog",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog",
+   "cites_raw": [
+    "EVC",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": false,
+  "k": 1,
+  "raw": "“A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.” (reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`) — D15 instrumentation needs",
+  "text": "A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.",
+  "bracket": "reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`",
+  "why": "D15 instrumentation needs",
+  "p": {
+   "section": "reasons",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "Android",
+   "event": "ev1",
+   "cpc": "instrumentation/none/instrumentation_audit sdk_changelog",
+   "action": null,
+   "fixture": null,
+   "after": [],
+   "raw_head": "reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog",
+   "cites_raw": [
+    "EVC",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": false,
+  "k": 2,
+  "raw": "Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/read_source acquisition_calendar — D15 a hypothesis needs a check"
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": false,
+  "k": 3,
+  "raw": "Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_source release_notes — D15 product check in reasons"
+ },
+ {
+  "line": 461,
+  "sect": "8.6",
+  "row": "D15",
+  "ok": false,
+  "k": 4,
+  "raw": "Pass 2 but cites without relation.in_window — D13 the event's relation is not cited"
+ },
+ {
+  "line": 462,
+  "sect": "8.6",
+  "row": "D15, placement",
+  "ok": true,
+  "k": 1,
+  "raw": "as D8 (a `split_by` investigation)"
+ },
+ {
+  "line": 462,
+  "sect": "8.6",
+  "row": "D15, placement",
+  "ok": false,
+  "k": 1,
+  "raw": "“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/rollback, investigate, tiny; cites `split.own_change_pct`) — D15 placement",
+  "text": "Split the change by platform: iOS fell 12.07%.",
+  "bracket": "recommendations, iOS, none/none/rollback, investigate, tiny; cites `split.own_change_pct`",
+  "why": "D15 placement",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "none/none/rollback",
+   "action": "investigate",
+   "fixture": "tiny",
+   "after": [],
+   "raw_head": "recommendations, iOS, none/none/rollback, investigate, tiny",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 463,
+  "sect": "8.6",
+  "row": "D16",
+  "ok": true,
+  "k": 1,
+  "raw": "“Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.” (recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention; cites `split.own_change_pct`)",
+  "text": "Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.",
+  "bracket": "recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention; cites `split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "acquisition/none/read_source acquisition_calendar",
+   "action": "investigate",
+   "fixture": "noretention",
+   "after": [],
+   "raw_head": "recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 463,
+  "sect": "8.6",
+  "row": "D16",
+  "ok": true,
+  "k": 2,
+  "raw": "“Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate; cites `installs.change_pct, split.own_change_pct`)",
+  "text": "Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+  "bracket": "recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate; cites `installs.change_pct, split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": null,
+   "cpc": "acquisition/new_players_move_with_movement/read_source acquisition_calendar",
+   "action": "investigate",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate",
+   "cites_raw": [
+    "installs.change_pct",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "installs.change_pct",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 463,
+  "sect": "8.6",
+  "row": "D16",
+  "ok": true,
+  "k": 3,
+  "raw": "“Read the marketing calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged; cites EVC, `installs.change_pct, split.own_change_pct`)",
+  "text": "Read the marketing calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+  "bracket": "recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged; cites EVC, `installs.change_pct, split.own_change_pct`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev7",
+   "cpc": "campaign/new_players_move_with_movement/read_source marketing_calendar",
+   "action": "investigate",
+   "fixture": "campaign_logged",
+   "after": [],
+   "raw_head": "recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged",
+   "cites_raw": [
+    "EVC",
+    "installs.change_pct",
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat",
+    "installs.change_pct",
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 463,
+  "sect": "8.6",
+  "row": "D16",
+  "ok": false,
+  "k": 1,
+  "raw": "“Revert iOS 3.4 because it caused the fall.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check; cites EVC) — D14 causal",
+  "text": "Revert iOS 3.4 because it caused the fall.",
+  "bracket": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check; cites EVC",
+  "why": "D14 causal",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/rollback",
+   "action": "run_check",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check",
+   "cites_raw": [
+    "EVC"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "relation.in_window",
+    "coverage.caveat"
+   ]
+  }
+ },
+ {
+  "line": 463,
+  "sect": "8.6",
+  "row": "D16",
+  "ok": false,
+  "k": 2,
+  "raw": "Pass 1 but cites without gate.state — D16 the event's gate entry is not cited"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": true,
+  "k": 1,
+  "raw": "“Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ; cites PA, INST, `relation.lag_start`)",
+  "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+  "bracket": "recommendations, acts, iOS, ev5, release_content, product_action, after ACQ; cites PA, INST, `relation.lag_start`",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "acts",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": "product_action",
+   "fixture": null,
+   "after": [
+    "ACQ"
+   ],
+   "raw_head": "recommendations, acts, iOS, ev5, release_content, product_action, after ACQ",
+   "cause_bare": "release_content",
+   "cites_raw": [
+    "PA",
+    "INST",
+    "relation.lag_start"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "gate.state",
+    "gate.unread",
+    "relation.overlaps",
+    "relation.overlaps_in_scope",
+    "parameters.L",
+    "coverage.caveat",
+    "parameters.share_percent",
+    "parameters.duration_weeks",
+    "installs.change_pct",
+    "installs.days_below_base",
+    "installs.first_day_below_base",
+    "window.length_days",
+    "relation.lag_start"
+   ]
+  }
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": true,
+  "k": 2,
+  "raw": "Pass 1 with “data and definition or tracking change” replaced by “data, definition or tracking change, players tie-out and parts sum to total” (as in Pass 1 but lean)"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 2,
+  "raw": "Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites) — D1 too many cites"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 3,
+  "raw": "Pass 1 but no earlier investigate sentence — D16 condition 7"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 4,
+  "raw": "Pass 1 with its first clause replaced by “Revert iOS 3.4 because the tutorial caused the iOS fall from 10% of new iOS players” — D14 causal"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 5,
+  "raw": "Pass 1 with its first clause replaced by “Roll back iOS 3.4 for iOS players to undo the iOS fall” — D16 free text: relative or purpose marker"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 6,
+  "raw": "Pass 1 with “precedes the onset of iOS by 4 days” replaced by “shipped as the iOS fall began” — D16 free text"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 7,
+  "raw": "Pass 1 without “the log may be incomplete” — D16 condition 5"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 8,
+  "raw": "Pass 1 with “iOS 3.4 tutorial” replaced by “lone listed release iOS 3.4” — D13 singling-out word"
+ },
+ {
+  "line": 464,
+  "sect": "8.6",
+  "row": "D16, free text",
+  "ok": false,
+  "k": 9,
+  "raw": "“Pull iOS 3.4.” (recommendations, iOS, ev5, product_action; cites `split.own_change_pct`) — D16 free-text action is kind acts",
+  "text": "Pull iOS 3.4.",
+  "bracket": "recommendations, iOS, ev5, product_action; cites `split.own_change_pct`",
+  "why": "D16 free-text action is kind acts",
+  "p": {
+   "section": "recommendations",
+   "kind": "describes",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": null,
+   "action": "product_action",
+   "fixture": null,
+   "after": [],
+   "raw_head": "recommendations, iOS, ev5, product_action",
+   "cites_raw": [
+    "split.own_change_pct"
+   ],
+   "cites_notation": [
+    "split.own_change_pct"
+   ]
+  }
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": true,
+  "k": 1,
+  "raw": "“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ; cites PA, INST)",
+  "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+  "bracket": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ; cites PA, INST",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/holdout",
+   "action": "run_check",
+   "fixture": null,
+   "after": [
+    "ACQ"
+   ],
+   "raw_head": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ",
+   "cites_raw": [
+    "PA",
+    "INST"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "gate.state",
+    "gate.unread",
+    "relation.overlaps",
+    "relation.overlaps_in_scope",
+    "parameters.L",
+    "coverage.caveat",
+    "parameters.share_percent",
+    "parameters.duration_weeks",
+    "installs.change_pct",
+    "installs.days_below_base",
+    "installs.first_day_below_base",
+    "window.length_days"
+   ]
+  }
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": true,
+  "k": 2,
+  "raw": "“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ; cites PA)",
+  "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+  "bracket": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ; cites PA",
+  "why": "",
+  "p": {
+   "section": "recommendations",
+   "kind": "hypothesis",
+   "w0": false,
+   "segment": "iOS",
+   "event": "ev5",
+   "cpc": "release_content/segment_holds_movement/holdout",
+   "action": "run_check",
+   "fixture": "noretention",
+   "after": [
+    "ACQ"
+   ],
+   "raw_head": "recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ",
+   "cites_raw": [
+    "PA"
+   ],
+   "cites_notation": [
+    "event.ev5",
+    "gate.state",
+    "gate.unread",
+    "relation.overlaps",
+    "relation.overlaps_in_scope",
+    "parameters.L",
+    "coverage.caveat",
+    "parameters.share_percent",
+    "parameters.duration_weeks"
+   ]
+  }
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": true,
+  "k": 3,
+  "raw": "Pass 1 without its installs statement (as in Pass 1 but installs_up; no earlier investigate sentence; cites PA)"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 1 but no earlier investigate sentence — D16 condition 7"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 2,
+  "raw": "Pass 1 but after acquisition/split_by platform for iOS — D16 condition 7"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 3,
+  "raw": "Pass 1 but after acquisition/read_source acquisition_calendar for Android — D16 condition 7"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 4,
+  "raw": "Pass 1 but after ACQ (dropped after two repairs) — D16 condition 7"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 5,
+  "raw": "Pass 3 but after ACQ; not installs_up — D16 installs statement"
+ },
+ {
+  "line": 465,
+  "sect": "8.6",
+  "row": "D16, order (condition 7)",
+  "ok": false,
+  "k": 6,
+  "raw": "Pass 3 but installs_small; not installs_up — D16 condition 7"
+ },
+ {
+  "line": 466,
+  "sect": "8.6",
+  "row": "D16, campaigns",
+  "ok": true,
+  "k": 1,
+  "raw": "Pass 1 of D16, order with “2, 1” replaced by “3, 2” (as in Pass 1 of D16, order but campaign_logged, after ACQ, CAMP)"
+ },
+ {
+  "line": 466,
+  "sect": "8.6",
+  "row": "D16, campaigns",
+  "ok": false,
+  "k": 1,
+  "raw": "the Pass but after ACQ — D16 condition 7"
+ },
+ {
+  "line": 466,
+  "sect": "8.6",
+  "row": "D16, campaigns",
+  "ok": false,
+  "k": 2,
+  "raw": "the Pass with “holdout of iOS 3.4 for 10% of new iOS players for 2 weeks” replaced by “pause of iOS paid acquisition pause and read the move within 14 days” (as in the Pass but ev7, campaign/new_players_move_with_movement/pause, after ACQ, CAMP, REL; not ev5, release_content/segment_holds_movement/holdout; cites INST, `event.ev7, gate.state, gate.unread, relation.overlaps, relation.overlaps_in_scope, parameters.L, coverage.caveat, parameters.within_days`) — D16 the campaign has no product test"
+ },
+ {
+  "line": 467,
+  "sect": "8.6",
+  "row": "D16, closed event (conditions 4 and 6)",
+  "ok": true,
+  "k": 1,
+  "raw": "as D16, order"
+ },
+ {
+  "line": 467,
+  "sect": "8.6",
+  "row": "D16, closed event (conditions 4 and 6)",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6"
+ },
+ {
+  "line": 467,
+  "sect": "8.6",
+  "row": "D16, closed event (conditions 4 and 6)",
+  "ok": false,
+  "k": 2,
+  "raw": "Pass 1 with “4” replaced by “2” (as in Pass 1 but ev2; not ev5; cites PA, INST) — D16 condition 4 (ev2 precedes the onset by 46 days)"
+ },
+ {
+  "line": 468,
+  "sect": "8.6",
+  "row": "D16, support line",
+  "ok": true,
+  "k": 1,
+  "raw": "as D16, order"
+ },
+ {
+  "line": 468,
+  "sect": "8.6",
+  "row": "D16, support line",
+  "ok": false,
+  "k": 1,
+  "raw": "Pass 1 with “10” replaced by “20” — D16 expect figure"
+ }
+]

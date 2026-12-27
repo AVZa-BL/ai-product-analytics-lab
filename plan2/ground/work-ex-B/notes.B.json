@@ -1,0 +1,32 @@
+[
+ [
+  "D11",
+  "F1",
+  "the cites are the US entries, which do not exist (line 413: a segment's range entry exists only for the total and for dimension values of a change-log scope); that is the Fail"
+ ],
+ [
+  "D13",
+  "P4",
+  "INST resolved to the rise form (days_above_base, first_day_above_base) because the rise fixture has no below entries (3.4, D13 installs)"
+ ],
+ [
+  "Range phrases (D8)",
+  "F5",
+  "the cites are the W0 entries while the declared window is W1; '@W0' is a mark added by this export (the contract's notation has no window mark in a cite)"
+ ],
+ [
+  "D16, order (condition 7)",
+  "F4",
+  "prior entry carries a fifth element 'dropped' (a prior that is dropped after two repairs); the other prior entries have the four elements action, cause_kind, check, segment"
+ ],
+ [
+  "D16",
+  "F2",
+  "'Pass 1' read as Pass 1 of 'D16, order (condition 7)' (the typed holdout that cites PA): the D16 row's own Pass 1 cites no gate.state"
+ ],
+ [
+  "D16, campaigns",
+  "F2",
+  "expect.relation 'inside_range' for a pause is read from the support line of 9.4 ('back inside its usual range'); the cell does not type expect"
+ ]
+]

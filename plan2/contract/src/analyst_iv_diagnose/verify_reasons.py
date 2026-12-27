@@ -5,11 +5,10 @@ from __future__ import annotations
 
 from typing import Final
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Problem
-
 from analyst_iv_diagnose.draft import ClosedSets, DraftReport
 from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.problems import Problem
 
 # The words that open the clause naming what a free-text action is for.
 ACT_MARKERS: Final[tuple[str, ...]] = (

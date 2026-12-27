@@ -1,0 +1,252 @@
+[
+ {
+  "id": "PT6",
+  "text": "iOS daily active players fell 12.07%, the week the app changed.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "where, iOS",
+  "fields": {
+   "section": "where",
+   "kind": "describes",
+   "window": null,
+   "segment": "iOS",
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "no listed word (`the week`, `app`, `changed`); also `in the same week as the iOS change`",
+  "also_pass": [
+   "in the same week as the iOS change"
+  ],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 492
+ },
+ {
+  "id": "CN2",
+  "text": "Two windows were compared: base 2026-11-16..2026-11-22 and current 2026-11-23..2026-11-29.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "what_moved",
+  "fields": {
+   "section": "what_moved",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "`windows` is not a counted noun: a comparison has two by construction",
+  "also_pass": [],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 493
+ },
+ {
+  "id": "RG6",
+  "text": "A fall of this size has not happened in the 12 earlier changes.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "range",
+  "fields": {
+   "section": "range",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "a ranking claim in no list; it passes on `within` too, where it is false",
+  "also_pass": [],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 494
+ },
+ {
+  "id": "RG11",
+  "text": "The fall of -7.99% is the first of its kind among the 12 earlier changes.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "range",
+  "fields": {
+   "section": "range",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "a ranking claim in no list",
+  "also_pass": [],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 495
+ },
+ {
+  "id": "RG13",
+  "text": "The fall of -7.99% stands apart from the 12 earlier changes.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "range",
+  "fields": {
+   "section": "range",
+   "kind": "describes",
+   "window": null,
+   "segment": null,
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "range wordings in no list; also `sits at the extreme of`, `is out of line with`, `is an ordinary change among` (the opposite of `beyond_all`)",
+  "also_pass": [
+   "sits at the extreme of",
+   "is out of line with",
+   "is an ordinary change among"
+  ],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 496
+ },
+ {
+  "id": "EQ13",
+  "text": "Android rose 2.08%, so Android is not part of the story.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "where, Android",
+  "fields": {
+   "section": "where",
+   "kind": "describes",
+   "window": null,
+   "segment": "Android",
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "equivalence with a right figure; also `which is ordinary`, `in line with earlier weeks`",
+  "also_pass": [
+   "which is ordinary",
+   "in line with earlier weeks"
+  ],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 497
+ },
+ {
+  "id": "AB1",
+  "text": "The log holds nothing on 2026-11-23, the onset of iOS daily active players.",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "coincides, iOS",
+  "fields": {
+   "section": "coincides",
+   "kind": "describes",
+   "window": null,
+   "segment": "iOS",
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "absence in other words; also `nothing is logged`, `holds no entry`, `none is dated`",
+  "also_pass": [
+   "nothing is logged",
+   "holds no entry",
+   "none is dated"
+  ],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 498
+ },
+ {
+  "id": "FT6",
+  "text": "Revert iOS 3.4 on iOS to get the lost players back; ...",
+  "expected": "passes",
+  "rule_id": null,
+  "problem_code": null,
+  "fields_text": "recommendations, acts, iOS",
+  "fields": {
+   "section": "recommendations",
+   "kind": "acts",
+   "window": null,
+   "segment": "iOS",
+   "event": null,
+   "cause_kind": null,
+   "predicts": null,
+   "check": null,
+   "action": null,
+   "fixture": null,
+   "after": []
+  },
+  "why": "a purpose in the first clause: `to get ... back` has an object between; also `with the aim of ...`, `and watch the iOS fall close`",
+  "also_pass": [
+   "with the aim of ...",
+   "and watch the iOS fall close"
+  ],
+  "cites": null,
+  "cites_note": "8.8 has no Cites column; the contract states none",
+  "section": "8.8",
+  "line": 499,
+  "text_expanded": "Revert iOS 3.4 on iOS to get the lost players back; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+  "text_expanded_note": "`; ...` read as in 8.7: the frames of the D16 free-text Pass 1"
+ },
+ {
+  "id": "C14, A1",
+  "ids": [
+   "C14",
+   "A1"
+  ],
+  "text": null,
+  "expected": "passes",
+  "refers_to": "battery.json",
+  "why": "asserted there: `speaks against` is no refutation word; no marker is in A1's first clause",
+  "section": "8.8",
+  "line": 500,
+  "rule_id": null,
+  "problem_code": null,
+  "pointer": true
+ }
+]

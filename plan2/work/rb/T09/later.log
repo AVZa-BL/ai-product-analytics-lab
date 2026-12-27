@@ -1,0 +1,12 @@
+SURVIVES | fence: the last surrogate, U+DFFF, is not replaced | None
+SURVIVES | fence: the name keeps its non-ASCII characters (and a lone surrogate) as they are | None
+SURVIVES | feedback_block: the instruction to return the whole corrected answer is cut to one sentence | None
+SURVIVES | DATA_HANDLING: the rule that the end marker must carry the digest of the opening one is left out | None
+SURVIVES | _feedback_lines: a list of exactly 40 lines is cut as well | None
+SURVIVES | run_with_repairs: an attempt records only the problems the model can fix | None
+refused by | run_with_repairs: attempts are numbered from 0 | tests/test_premise.py::test_a_bad_first_answer_is_repaired_by_the_second
+refused by | run_with_repairs: on_attempt is never called | tests/test_premise.py::test_a_bad_first_answer_is_repaired_by_the_second
+SURVIVES | run_with_repairs: a failure of the first call is reported as a failed repair round | None
+SURVIVES | run_with_repairs: the failure of the proposer is not chained to the error that is raised | None
+SURVIVES | Attempt: not frozen | None
+SURVIVES | _with_feedback: only the first problem line is put in the block | None

@@ -1,0 +1,373 @@
+{
+ "baseline (the T17 case: header, brief, breakdown)": {
+  "entries": 141,
+  "families": {
+   "parsed": 20,
+   "parameters": 20,
+   "window": 10,
+   "check": 10,
+   "movement": 4,
+   "split": 54,
+   "range": 18,
+   "looks": 5
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given",
+   "players_tie_out.state": "not_checkable: no players file was given",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "withheld": [
+   [
+    "split",
+    "W1"
+   ]
+  ],
+  "questions": [],
+  "premise_state": "none",
+  "actions": [
+   "provide_data",
+   "investigate"
+  ]
+ },
+ "partial_failed": {
+  "entries": 144,
+  "families": {
+   "parsed": 21,
+   "parameters": 20,
+   "window": 12,
+   "check": 10,
+   "movement": 4,
+   "split": 54,
+   "range": 18,
+   "looks": 5
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "failed: data_through 2026-11-29 14:00 is before the end of the last day 2026-11-29",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given",
+   "players_tie_out.state": "not_checkable: no players file was given",
+   "(all).n_passed": "3",
+   "(all).n_failed": "1",
+   "(all).n_not_checkable": "3"
+  },
+  "withheld": [
+   [
+    "movement",
+    "W1"
+   ],
+   [
+    "range",
+    "W1"
+   ],
+   [
+    "split",
+    "W1"
+   ]
+  ],
+  "questions": [],
+  "premise_state": "none",
+  "actions": [
+   "provide_data",
+   "rerun_when_complete"
+  ],
+  "added": [
+   [
+    "parsed",
+    "line 19"
+   ],
+   [
+    "window",
+    "data_through"
+   ],
+   [
+    "window",
+    "data_through"
+   ]
+  ],
+  "removed": 0,
+  "changed": 68,
+  "withheld_in_detail": {
+   "movement|W1": 4,
+   "split|W1": 54,
+   "range|W1": 10
+  },
+  "withheld_gained_vs_baseline": {
+   "movement|W1": 4,
+   "split|W1": 51,
+   "range|W1": 10
+  },
+  "cli": {
+   "exit": 0,
+   "stderr": [
+    "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes/partial_failed-out"
+   ],
+   "files": [
+    "diagnosis.json",
+    "diagnosis.md"
+   ]
+  }
+ },
+ "noretention": {
+  "entries": 141,
+  "families": {
+   "parsed": 20,
+   "parameters": 20,
+   "window": 10,
+   "check": 10,
+   "movement": 4,
+   "split": 54,
+   "range": 18,
+   "looks": 5
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given",
+   "players_tie_out.state": "not_checkable: no players file was given",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "withheld": [
+   [
+    "split",
+    "W1"
+   ]
+  ],
+  "questions": [],
+  "premise_state": "none",
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "cli": {
+   "exit": 0,
+   "stderr": [
+    "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes/noretention-out"
+   ],
+   "files": [
+    "diagnosis.json",
+    "diagnosis.md"
+   ]
+  },
+  "same_as_baseline": true
+ },
+ "tier (one value, `2`)": {
+  "entries": 153,
+  "families": {
+   "parsed": 20,
+   "parameters": 20,
+   "window": 10,
+   "check": 10,
+   "movement": 4,
+   "split": 66,
+   "range": 18,
+   "looks": 5
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given",
+   "players_tie_out.state": "not_checkable: no players file was given",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "withheld": [
+   [
+    "split",
+    "W1"
+   ]
+  ],
+  "questions": [],
+  "premise_state": "none",
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "added_entries": 24,
+  "tier_equal_2_split_entries": {
+   "base": "5688.7",
+   "current": "5234.4",
+   "change": "-454.3",
+   "own_change_pct": "-7.99",
+   "contribution_pp": "-0.079857",
+   "share_of_change": "100.0",
+   "share_base": "100.0",
+   "share_current": "100.0",
+   "rank": "1"
+  },
+  "cli": {
+   "exit": 0,
+   "stderr": [
+    "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes/tier-out"
+   ],
+   "files": [
+    "diagnosis.json",
+    "diagnosis.md"
+   ]
+  }
+ },
+ "daypair (without --players)": {
+  "entries": 137,
+  "families": {
+   "parsed": 18,
+   "parameters": 20,
+   "window": 10,
+   "check": 10,
+   "movement": 4,
+   "split": 54,
+   "range": 16,
+   "looks": 5
+  },
+  "checks": {
+   "window_shape.state": "passed",
+   "partial_window.state": "not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete",
+   "rows_complete.state": "passed",
+   "parts_sum_to_total.state": "passed",
+   "late_arriving_data.state": "not_checkable: no input of version 1 carries ingestion times",
+   "definition_or_tracking_change.state": "not_checkable: no change log was given",
+   "players_tie_out.state": "not_checkable: no players file was given",
+   "(all).n_passed": "3",
+   "(all).n_failed": "0",
+   "(all).n_not_checkable": "4"
+  },
+  "withheld": [
+   [
+    "split",
+    "W1"
+   ]
+  ],
+  "questions": [],
+  "premise_state": "none",
+  "actions": [
+   "provide_data",
+   "investigate"
+  ],
+  "families_gone_vs_baseline": [
+   "range"
+  ],
+  "window_dates": [
+   "base 2026-11-22; current 2026-11-29 (a day against the same weekday a week earlier)"
+  ],
+  "range_W1": [
+   [
+    "current",
+    "-13.27"
+   ],
+   [
+    "n",
+    "12"
+   ],
+   [
+    "p_min",
+    "0.0769"
+   ],
+   [
+    "five_percent_n",
+    "19"
+   ],
+   [
+    "median",
+    "1.01"
+   ],
+   [
+    "min",
+    "-4.27"
+   ],
+   [
+    "max",
+    "3.89"
+   ],
+   [
+    "position",
+    "beyond_all"
+   ]
+  ],
+  "cli": {
+   "exit": 0,
+   "stderr": [
+    "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes/daypair-out"
+   ],
+   "files": [
+    "diagnosis.json",
+    "diagnosis.md"
+   ]
+  }
+ },
+ "retention6w (file given to the door only)": {
+  "records": [
+   [
+    "header.md",
+    "text",
+    656
+   ],
+   [
+    "brief.md",
+    "text",
+    382
+   ],
+   [
+    "breakdown.csv",
+    "csv",
+    13064
+   ],
+   [
+    "retention6w.csv",
+    "csv",
+    5241
+   ]
+  ],
+  "entries": 141,
+  "ledger_differs_from_baseline": false,
+  "cli_flag_exists": 0
+ },
+ "campaign_logged (file given to the door only)": {
+  "records": [
+   [
+    "header.md",
+    "text",
+    656
+   ],
+   [
+    "brief.md",
+    "text",
+    382
+   ],
+   [
+    "breakdown.csv",
+    "csv",
+    13064
+   ],
+   [
+    "retention.csv",
+    "csv",
+    3453
+   ],
+   [
+    "changelog.csv",
+    "csv",
+    524
+   ]
+  ],
+  "entries": 141,
+  "ledger_differs_from_baseline": false,
+  "cli_flag_exists": 0
+ }
+}

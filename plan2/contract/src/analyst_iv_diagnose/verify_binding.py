@@ -5,10 +5,9 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Final
 
-from analyst_iv.ledger import Ledger
-from analyst_iv.problems import Problem
-
 from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Kind
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.problems import Problem
 
 # The typed fields each kind may fill; every other restricted field must be `none`.
 KIND_RULES: Final[Mapping[Kind, tuple[str, ...]]] = {

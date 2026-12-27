@@ -1,0 +1,359 @@
+[
+ {
+  "name": "ex-A",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.A.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/build.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/items.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/meta.json"
+  ],
+  "counts": "Section 8 has 58 rows (8.1: 2, 8.2: 12, 8.3: 15, 8.4: 17, 8.5: 4, 8.6: 8) and 183 printed Pass/Fail items (81 Pass, 102 Fail). 13 items print only a pointer and 2 (D17) are report texts, so 170 printed cells carry their own text. examples.A.json holds 168 records (69 Pass, 99 Fail), cell numbers 1 to 170 (122 and 123, the D17 cells, have no record); 55 of the 58 rows have records. Records per section (Pass/Fail): 8.1 5 (2/3), 8.2 24 (12/12), 8.3 43 (19/24), 8.4 42 (14/28), 8.5 14 (9/5), 8.6 40 (13/27). Pointer-only cells per section: 8.2 2, 8.3 2, 8.4 6, 8.6 3. 5 records are textual repeats (repeat_of): 78 of 46, 79 of 47, 124 of 113, 128 of 114, 131 of 117; 163 distinct sentences, of which 80 are printed in full and 83 derived by the as-in-Pass-N-but-X rule (41 print the sentence, 42 also derive the text). 4 records have metric ? (cells 109 to 112) and 1 has expect.relation ? (cell 167). 16 run_check records carry expect; 22 records carry a prior. ex-A.check.py ran: OK. verify.py (printed text equals record text; ok, why, line and row equal the table): 0 differences.",
+  "differences_from_contract_statements": [
+   "Line 30 says the tables print 169 cells; I count 170 printed cells with their own text (183 printed Pass/Fail items minus 13 pointer-only cells), the two D17 cells included.",
+   "Line 30 says four cells repeat another row's cell; I find five (D15 Pass 1 = D8 Pass 1; D18 Pass 1 and Fail 1 = the two Premise agreement cells; Quantifier Fail 2 and Fail 3 = D10 reversal Fail 1 and Fail 2).",
+   "Line 30 says one cell is a report text; D17 has two (Pass: a report text; Fail: the same text without the reversal line). The total of 165 is reproduced (170 - 5 - 1 + 1) only if the D17 Fail counts as a run sentence; with both D17 cells excluded it is 164. Rev 7 is not available, so I cannot say which cell rev 8 added.",
+   "The 58 rows of line 30 and the hidden D8 within Pass (run, printed only by its W0 twin, cell 87) agree with my count; the hidden example is not exported and is reconstructed in ex-A.md section 4 as the text of cell 88 on fixture within.",
+   "Line 9 says an as-in-Pass-N-but-X cell keeps the typed fields and cites of that Pass; 83 of my 163 distinct records are built that way (list in ex-A.md section 5); 3 of them (cells 19, 38, 81) keep a metric/age that differs from what their new cites alone would give."
+  ],
+  "open_issues": [
+   "The players' metric has no name in the contract (line 9 token [players], line 321 'the players' metric'): metric written ? in cells 109 to 112 (line 443).",
+   "expect.relation of the pause sentence (cell 167, line 466) is not stated by the sentence or the contract: written ?. In holdout cells relation is none (my reading of 'none when unused', line 314).",
+   "age for [D1]: line 9 says age=\"1\"; I wrote the string 1 (line 325 gives no spelling).",
+   "check.(all) in cell 18 (line 386) names no stat (line 130 lists n_passed, n_failed, n_not_checkable); kept as printed.",
+   "Metric of sentences that cite no metric-carrying entry (cells 2, 5, 18, 20, 21, 25, 26, 27, 82, 106, 115): header metric used, as old anchor 2 does; the contract is silent.",
+   "D1 ids repeat inside a row (the anchors are D1, D1, D1, D1c): the check asserts unique (row, cell) and one id per row; two-id rows are joined with + (D14+D15 line 437, D9+D13 line 439).",
+   "D16 Fail 2 'Pass 1 but cites without gate.state' (line 463): Pass 1 of that row never cites gate.state; built from D16-order Pass 1 (cell 156) minus gate.state (cell 144).",
+   "D16 closed-event Fail 2 'Pass 1 with 4 replaced by 2' (line 467): read as event name iOS 3.4 to iOS 3.2 (ev2), not as every digit 4 (14 days stays); Pass 1 is the Pass of D16 order because the row's own Pass is the pointer 'as D16, order'.",
+   "D16 free-text Fail 1 and closed-event Fail 1 (lines 464, 467): the removed clause includes its leading comma.",
+   "D18 Fail 2 and Fail 3 'as in the Pass' (line 455): the row has several Passes; Pass 1 taken as base.",
+   "Quantifier row (line 430) 'as in the Pass but cites ...' read literally gives segment iOS and the headline metric; the two Fails are word for word the D10 reversal Fails (line 412), so treated as textual repeats (segment all, retention metric, age 1).",
+   "Derived records keep the base's metric, age and others even where new cites disagree (cells 19, 38, 81).",
+   "retention.definition[D1] kept bare (no segment) in iOS and Android sentences (cells 38, 42, 44, 63, 97-99, 133); the contract does not say whether the segment default applies.",
+   "expect is derived from the sentence text for run_check cells only; the rollback Fail (cell 143) has null.",
+   "A dropped prior is a fifth element 'dropped' (cell 162): my representation, the 4-tuple of the old plan has none.",
+   "others of the D1c Fail (cell 5) is inherited from the D1c Pass.",
+   "13 pointer-only cells (line 379 x2, 416 x2, six in 8.4 at lines 428 to 442, 462, 467, 468) and the 2 D17 report texts (line 454) have no record.",
+   "No dim field: the notation carries no dimension for a sentence.",
+   "Pass N referents of D13 F3/F6 and D19 rows (lines 415, 443) are taken as the Nth Pass cell in the row's printed order.",
+   "The 169/4/165 counts of line 30 do not match my 170/5 (see differences); rev 7 is unavailable, so a rev 7 to rev 8 diff cannot be done."
+  ],
+  "not_checked": [
+   "No sentence was run through any checker, scanner or implementation; this export is data only.",
+   "Figures inside the sentences (percentages, dates, counts) were not recomputed from the case files.",
+   "The text of the 42 derived-text sentences (Pass N with A replaced by B, the Pass but ...) cannot be compared with a printed sentence; only the 121 cells that print their sentence were compared (0 differences).",
+   "Cites were not compared with a ledger of the package or with the old oracle's ledger ids.",
+   "ex-B and the other export were not opened (independence rule), so no comparison with them was made.",
+   "Rev 7 of the design contract is not available, so no rev 7 to rev 8 diff of section 8 was made.",
+   "The hidden D8 within Pass is a reconstruction and is not in examples.A.json."
+  ]
+ },
+ {
+  "name": "lists",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/words.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/each_form_lists.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/battery.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/known_passes.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/lists.check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/lists.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/lists.summary.json"
+  ],
+  "counts": "each_form_lists.json holds 492 forms (a form is one comma-separated list item; every form of every lemma counts; `driven by` is a form beside `driven`): 8.4 = 452, 8.3 D13 absence = 8, 8.6 D16 markers = 32. Less the 5 coincidence words that the old count did not carry = 487 (design line 200). Per class: causal 97 (30 lemmas), confidence 15, quantifier 39, counterfactual 6, equivalence 25, noise 19, noise_unusual 2, range_comparative 35, time_after 5, time_when 5, forecast 9, verdict 14, refutation 22, fit 6, share 7, coincidence 5, singling_out 8, closed_world 95 (37 lemmas, 6 classes), mix_rate 11, retention_refused 15, retention_hypothesis_only 2, premise_disagree 6, premise_agree 4, absence 8, free_text_marker 32. Transcribed in words.py but not in the each-form file: direction up 10 / down 11, retention allowed-with-interval 3, loose range forms 16 (judgment), check short names 7; 7.4: read_source 9, instrumentation_audit 3, share_percent 3, duration_weeks 3, within_days 3, event kinds 7. battery.json 9 rows (7 refused, 2 allowed); known_passes.json 8 sentences + 1 pointer row (C14, A1) + 11 'also' wordings. lists.check.py ran: OK.",
+  "differences_from_contract_statements": [
+   "The figure 487 is not in contract section 1 (grep gives no match); it is design line 200. My file has 492 records: 487 plus the 5 coincidence words (contract line 439) that the old count did not carry. 487 = 452 (8.4) - 5 + 8 (D13 absence, line 419) + 32 (D16 markers, line 464).",
+   "Contract line 424 says the each-form test covers 'every refusal list of this section' (8.4); the 487 also holds the 8.3 absence list and the 8.6 marker list, which I transcribed and tagged by section.",
+   "Contract line 424 says every form is written out; the lemma tables are not fully inflected (involve has only 'involved in', owe only 'owing to', effect has no plural, build/builds lack built/building, logging stands alone). Counted as written.",
+   "Known passes 8.8 have no Cites column (the contract says nothing); cites is null in known_passes.json.",
+   "The design says 8.8 lists '8 classes'; 8.8 has 8 tagged rows plus a ninth pointer row (C14, A1) that refers to the battery.",
+   "The '17 of them' sentences of 8.7 (line 472) and the design's 'those 17 words' (line 157) are listed nowhere in the contract and are not reproducible."
+  ],
+  "open_issues": [
+   "Line 424 '(8.7)': 'context its row names' undefined; read as the row's Fail sentence with its field notation.",
+   "`agrees with` (Fit word, line 437) is verbatim in Pass sentences at lines 389, 444, 455; the exceptions name only bare `agrees` and `matches` (premise agreement, line 444). Read as covered by containment of `agrees`.",
+   "D19 allowed phrases (line 443: `distinguishable from sampling noise`, `not distinguishable from sampling noise`, `binomial noise only`) hold Noise-list `noise` (line 433, no exception) and Singling-out `only` (line 440); they are not in the registered phrases (line 424), so the D19 Pass at line 443 breaks Noise as worded.",
+   "D13 absence form `none of the listed` (line 419) holds Quantifier `none of` (line 430, no exception): its 'allowed when n_on_onset_day reads 0' exception is vacuous for that form.",
+   "A form in two lists: `is consistent with` (Fit line 437, Share and coincidence line 439), `matches` (Fit line 437, Premise agree line 444), `higher` and `lower` (Range comparatives line 434, Direction line 438), `largest` and `biggest` (Quantifier line 430, loose range forms line 434), `bigger`/`further`/`greater` (comparatives and loose forms of line 434). No form is written twice within a list.",
+   "Coincidence words `coincides with`, `coincide with`, `is consistent with` appear in no D13 frame F1-F6 (only `precedes` F3 and `is one of` F4 do); the contract names no problem code for the five; I used `D13 frame` (judgment). The Verdict row (line 437) allows `is consistent with` in kind coincides while line 439 says only the D13 frames.",
+   "Known pass FT6 (line 499) holds Direction word `lost` with no figure after it; the rule then needs the declared segment's change entry cited, PIL holds only installs.change_pct, and known passes state no cites.",
+   "Battery T1 (line 476) is also refused by D12 (`shipped`), so 'no word list replaces the shape' (line 472) is only approximate; the asserted code is D13 frame.",
+   "Whether a test asserts the rule id alone or id plus tag is not stated; records carry both (rule_id, problem_code). The 19 Noise words have no Fail of their own (the only Fail of line 433 is `D8 unusual at n=4`); I used `D8 noise word` (the tag of line 389).",
+   "Within-class containments make some forms indistinguishable by a test of the longer form: driven by/driven, because of/because, explained by/explained, does not fit/fit, pure rate change/pure, pure mix/pure, so that/that; `the culprit` (marker) holds Causal `culprit`; `every earlier` holds `every`; five Causal 'X behind' forms hold the marker `behind`; `lost for good`/`gone for good` hold Quantifier `good`; `no bots`/`no tracking change` hold closed-world forms.",
+   "Noise-class frame holds comparatives (`larger`, `than`, `smallest`) because a sentence citing a range entry refuses them outside registered phrases (line 434); the 19 noise words cannot be tested alone in the row's only context.",
+   "Event nouns (line 424, 8) against event kinds (7.4, 7): experiment_ramp is split; incident, experiment, ramp are in no closed-world table.",
+   "Time words: first five refused only without an ISO date outside kinds coincides/hypothesis/acts (line 435), so the each-form context (where, no ISO date) is a choice."
+  ],
+  "not_checked": [
+   "No sentence was run through a verifier (verify_claims.py is built in T18+): whether each of the 492 forms is refused in its frame is unverified. Frames marked basis 'edited' or 'judgment' (counterfactual, range comparative, time, forecast, closed world, retention refused, retention hypothesis-only, premise agree, coincidence) are the least certain.",
+   "The problem codes of the 5 coincidence words (judgment) and the 19 noise words (tag of line 389) are not given by the contract for those words.",
+   "The 16 loose range forms and the `; ...` expansions of FT2, A1 and FT6 are my reading of prose.",
+   "The old oracle was lost, so agreement with its exports is untested; the 487 partition was matched class by class to the old task notes (T20, T21, T29, T30, T32, T36), not to the oracle.",
+   "Hand-typed words.py was compared with an independent parse of the contract (102 comparisons, ALL OK), not with the lost oracle."
+  ]
+ },
+ {
+  "name": "fixtures",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/build_case.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/case_ledger.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/case_files.md5",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/fixtures.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/data_recipes_run.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/fixtures.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/fixtures.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/figures_check.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/figures_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/run_recipes.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/recipes_run.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/ledger_probe.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/make_fixtures_json.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-fixtures/casefiles"
+  ],
+  "counts": "Fixtures: 15 named in the contract table (lines 13-28: 14 rows, installs_up and installs_small share line 26; the contract states no number) = 6 data (partial_failed, noretention, tier, daypair, retention6w, campaign_logged) + 9 ledger (short, tiny, within, lean, ratio, weekcohorts, installs_up, installs_small, rise). fixtures.json holds 16 records (the case + 15), 29 puts and 13 removes in machine form (+1 inferred put for tier). Case files: 7, md5 equal to the pinned SUMS (pinning test passes, 23.9 s); players.csv 116,229 rows, 3.5 MB. Case ledger at T17: 148 entries = 20 parsed (2 brief paragraphs + 18 header lines) + 128 computed; by family: parameters 20, window 10, check 10, movement 4, split 54, range 18, looks 5, premise 7. 8 of the 18 families of 3.4 have entries; 10 have none (funnel, event, relation, candidates, coverage, lifecycle, retention, installs, contrast, gate); 0 gate entries; withheld E82, E115, E118. Contract-derived counts of absent families: coverage 4, gate 18 (6 events x 3), event 12/13/18 depending on open issue 10. Figures checked: 84 (files 40, ledger 36, stand-in 8); 76 agree, 8 differ, all 8 build-stage. Data recipes: 6; run at T17: 4 (partial_failed, noretention as baseline, tier with my one-value assumption, daypair without --players); not run: 2 (retention6w, campaign_logged). Ledger recipes mimicked by real runs: short, tiny, within, lean. Flags at T17: --header --breakdown --current --base --no-model --out --force --help; missing against contract 2.1: --brief --retention --changelog --players.",
+  "differences_from_contract_statements": [
+   "No contract error found: every figure the contract states about the case that could be computed agrees (76 of 84); the 8 that differ are build-stage (T17 lacks the input or family).",
+   "premise.cause_event: contract ev5, T17 ledger none (no change log).",
+   "premise.other_metric_agrees: contract yes: ..., T17 not_computable (no retention table).",
+   "check (all) n_not_checkable: contract line 386 says 3 (with players file), T17 gives 4; n_passed inferred 4 (window_shape, rows_complete, parts_sum_to_total, players_tie_out), T17 gives 3.",
+   "looks: contract case m 7 / k 3 (line 268), noretention m 4 / k 2 (line 19), T17 m 2 / k 1 (iOS and Android series need the log, intervals need retention); the arithmetic of 4.11 (4+3+0=7; exceeded total, iOS, total interval = 3) was checked independently.",
+   "headline change value: the contract writes 454.3 only in the rise recipe (line 27); the case's -454.3 is the ledger value (5234.4 - 5688.7).",
+   "Real code against recipes: tiny and within: the real code builds no onset and no onset_days entry (recipe tiny sets onset none and leaves onset_days 5; recipe within leaves onset 2026-11-25 and onset_days 5); short: real min 0.14 (recipe keeps -1.95).",
+   "partial_failed (line 18): the built withholding also covers funnel, lifecycle for W1, and premise entries that restate the movement (size_agrees, direction_agrees, other_metric_agrees); the contract's list does not name them (only the premise entries are observable on the case).",
+   "CLI at T17 has no --brief, --retention, --changelog, --players (contract 2.1 lists all four); --out is required.",
+   "Matches worth stating: day-pair window dates read exactly 'base 2026-11-22; current 2026-11-29 (a day against the same weekday a week earlier)'; gen_retention 0 of 42 differ (line 22); generator line counts 141/102/39/181 (line 11); lean real run gives n_passed 2, n_failed 0, n_not_checkable 5."
+  ],
+  "open_issues": [
+   "1. Fixture count not stated; 15 names in 14 rows (line 26 holds two). Read: 15 + the case.",
+   "2. short/tiny (lines 15-16): 'the total's' names no window; read W1. short leaves median/min/max unchanged (D8 Fail line 433 quotes median 0.49 at n=4); a real 42-day run gives min 0.14, the recipe keeps -1.95.",
+   "3. tiny (line 16): onset_days (case 5; exists only with a date onset, line 137), median/min/max, looks.k, relation/candidates (4.9 lines 138/241: only at beyond_all; D8 line 453: below n_min no onset, no relation) not said; families touched lists range only. Read: only the 4 stated entries change. Real 28-day run: no onset and no onset_days entry at all, looks k 0.",
+   "4. within (line 17): onset 2026-11-25 and onset_days 5 left in place by the recipe, though 4.3 gives onset entries for beyond_all; real code builds neither at within.",
+   "5. lean (line 23): 'five checks in all' read as five not_checkable (n_passed 2, n_failed 0, n_not_checkable 5; real run agrees); no state text given for parts_sum_to_total / players_tie_out (form only, 3.4 line 130); base must be set B (with players); gate.unread of each of the 6 events gains 'parts sum to total' and 'players tie-out', order not stated.",
+   "6. ratio (line 24): base ledger not named (read set C, six-week table, retention headline); effect on movement/split/funnel/range of a retention headline outside the recipe; gate.rival and gate.unread not mentioned; 'every gate.state' read as the 6 events' gate entries; relation and candidates removed by family.",
+   "7. weekcohorts (line 25): installs_onset exists only with 42 days (line 143), so on the two-week case that remove matches nothing (the harness rule 'a remove that matches nothing raises' would fire); relation.installs_lag not mentioned; read: the three stats removed from all, iOS and Android rows.",
+   "8. tier (lines 20, 383): no rule for assigning tier values or their number; the D2 row 'Tier `2` fell 3.10%' is not reproducible by any natural grouping (probe: -9.78/-7.33/-5.24, -8.34/-7.62, -8.65/-8.37/-6.92, -19.4/+21.2); the one-value run gives -7.99. Inferred minimal form: a ledger override split|dim=tier|seg=tier=2|own_change_pct = -3.10 (in fixtures.json, precision inferred). The table classes tier as data but the one row that uses it needs only that split entry.",
+   "9. installs_up/installs_small/rise (lines 26-27): installs.base/current unchanged?; dim=platform in the segment row's location? (grammar allows dim optional); positive pct2 text read '15.00' (no plus); rise: 'the below entries' read as iOS only whereas the family rule (line 143) gives every row above entries for a rising headline; movement.base/current, split, range, relation of a rising headline not mentioned.",
+   "10. event family (line 137): 'start, end, rollout_share (words; only those the log gives)': is end written when the log leaves it empty (case: 5 of 6 events)? Entry count 12, 13 or 18.",
+   "11. daypair (line 21): base file set not named (read: A + players file as the built day_pair set), header form (keys or --current/--base) open; players tie-out/lifecycle not observable at T17.",
+   "12. campaign_logged row text: appended as the file-order 7th row so it is ev7 (line 28); the CSV row 2026-11-23,,campaign,platform=iOS,,iOS paid acquisition pause: iOS paid user acquisition paused is derived from the table cell and the case log header (start,end,kind,scope,rollout_share,text).",
+   "13. Gate and unread text: the contract gives gate.unread only as a list form (3.4 line 145) and the printed gate line for ev5 (9.4); the exact stored text of gate.state/rival/unread for the case is not fixed."
+  ],
+  "not_checked": [
+   "Entry texts and ledger order of the 10 families absent at T17 (relation, candidates, coverage, event, lifecycle, retention, installs, contrast, funnel, gate); only the numbers behind them were computed independently (files) or read from the stand-in.",
+   "looks m 10 / k 5 for retention6w (line 268): arithmetic of the contract text only; the retention range of the total and the contrast intervals are not computed by any code.",
+   "The gate line printed at 9.4 for ev5 (no gate entries exist); only its inputs from the ledger (n 12, p_min 0.0769, beyond_all, base window within, share 107.5 vs 71.2) were confirmed.",
+   "retention6w and campaign_logged effects, and ratio, weekcohorts, installs_up, installs_small, rise on real code (no flag, no computation, no family).",
+   "That the contract's 165 example sentences agree with the rules (not part of this task).",
+   "The old oracle's exports were not used or compared (lost).",
+   "One read-only `git status` was run by mistake once in the ref tree (empty output) against the rule 'never run git'; nothing else touched git; no file outside ground/ was written; the ref tree is unchanged by me (another agent edited repair.py at 11:45; the case ledger rebuilt after is byte-identical)."
+  ]
+ },
+ {
+  "name": "state",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/state.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/t17-state.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/t17-api.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/t18-seam.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/t18-seam.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/state.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/stub_vs_built.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/stubcheck.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/check_imports.built.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/check_imports.strict.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/check_imports.withph.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/check_imports.extra.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/namecheck.heavy.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/seam.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/gen_final.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-state/notes (T18.txt to T38.txt: the writer notes of each task as dumped from final.json)"
+  ],
+  "counts": "Built tree (T00-T17): 31 source modules, 7,425 source lines; 9 test-support files, 1,018 lines; pytest --collect-only: 1,188 tests in 33 files (per-file counts equal RULES 0.2). check_imports on the built tree: 8 imports, 0 problems (src uses 6 of the 9 allowed names; tests add ReplayProposer). Stubs: 37 files; 23 built (13 differ: 55 differences = 21 only-in-built, 16 missing-in-built, 7 constants, 7 signatures, 3 field lists, 1 method), 14 not built (cohorts, events, figures, lifecycle, readers/changelog, readers/players, readers/retention, verify, verify_binding, verify_claims, verify_evidence, verify_figures, verify_gates, verify_reasons). Stub imports of slice-2 modules: 170; 152 ok, 18 late (names the stub of an unbuilt module defines), 0 missing; the 16 late-import rows of CONTRACT.md 10.2 (lines 1010-1025) all checked. Seam table T18-T38: 156 rows (98 curated from notes, RULES and runs; 58 computed from stub imports of the 14 unbuilt modules): ok 110, differs 26, missing 20. Blocker codes 23, check names 7, MAX_SENTENCES in section order [5,4,4,16,6,6,4,6]. Heavy tree (read only): whole-file sources verify_evidence 181, figures 694, verify_figures 347, verify_claims 800, verify 87 (2,109 lines) with tests 513, 1,080, 1,079, 1,850, 608 (5,130 lines); adapted-parts sources report 1,193, cli 172 with tests 2,445, 498. repoint --siblings + check_imports: strict (built siblings) 22 imports / 50 problems (40 modules or names that T18-T25 create, 10 heavy-only); with placeholders for the unbuilt stubs 8 imports / 10 problems (all in tests, all heavy-only names); report/cli/tests 14 imports / 27 problems. state.md: headline 74 lines (limit 120), 386 lines in all.",
+  "differences_from_contract_statements": [
+   "CONTRACT.md:531 `max_repairs=request.max_repairs`: main's Request (analyst_iv/proposers.py:25-29) has stage, system, content, schema only; max_repairs is a keyword of run_draft (default repair.DEFAULT_MAX_REPAIRS, repair.py:24).",
+   "CONTRACT.md:117, :125, :458, :511, :515, :576-590 and 11.2 row 5 (:1069) say task=, `map`, `calls`, `origin`; section 14.3-14.4 (:1160-1171) says stage=, `mapping`, {\"mapping\": [...], \"draft\": [...]}. Section 14 wins by its own words (:1143).",
+   "CONTRACT.md:1025 (10.2) writes fit_line(sentence) and support_line(sentence); the stubs and CONTRACT 10.3 item 1 (the stub is the final shape) say fit_line(ledger, gates, sentence) and support_line(sentence, *, fall).",
+   "CONTRACT.md:3 and 13.1 count 37 modules; the built tree has 31 (23 of the 37 stub files plus the 8 own modules of section 14.2); 14 stub files are not built.",
+   "Stub against built (the built file wins, CONTRACT.md:1147-1148), 13 of 23 built stubs differ: draft.MAX_PROBLEM_LINES has no Final[int] (draft.py:73) and Sentence.distinct_cites is built-only (:205); tables.py has 13 of the 25 stub names (12 missing: reversal_lines, retention_tables, installs_table, lifecycle_table, events_table, named_cause_row, gate_line, fit_line, support_line, data_needs_line, free_text_notice, not_supported) and looks_line returns list[str]; gates.CONDITION_TEXTS is missing; hypotheses lacks fits_of_event, rivals, distinguishing; Computed, compute_gates, run_checks, Diagnosis, mapping_block and cause_kind_of/admits_instrumentation carry loose late types; built-only extras Computed.denominators, Diagnosis.notes, decompose.Analysis.denominators, rank.series_range(denominators=), premise NOT_STATED/NOT_COMPUTABLE/NO_EVENT/UP_WORDS/DOWN_WORDS.",
+   "RULES (e) T25 writes build_request(ledger, gates) and parse=parse_report; the stub (draft.py:195), the built function (draft.py:566) and CONTRACT.md:515, :531 take (ledger, gates, closed) and a lambda over (text, closed).",
+   "T18 note: diagnose.prepare(request, quotes): the built parameter is `premise` (diagnose.py:97). T18 note: flag lookup in build_parser()'s option strings: RUN shows only --help/--version at the top; the role flags are on the `diagnose` subparser, and --brief/--replay/--model/--changelog/--players/--retention do not exist yet.",
+   "T23 note: allowed-when column read from gates.ACTION_RULES: built ACTION_RULES (gates.py:49) is Mapping[Action, str] of prose; the logic is gates.allowed_actions (gates.py:325).",
+   "T28 note: adds Condition, EventGate, gate_facts to gates.py: all three exist since T07 (gates.py:255, :264, :320); only CONDITION_TEXTS is missing.",
+   "T22 note: KIND_RULES = what each kind must cite; stub verify_binding.KIND_RULES = the typed fields each kind may fill.",
+   "needs.md section 1 (T24 re-quotes heavy report.py 1,193 whole) against final.json T24 (source_files [], modifies_existing report.py, tables.py, test_report.py) and the built report.py (425 lines, Origin header, written by T09).",
+   "T28 and T35 notes cite the design's section numbers (9.1, 9.4, 9.5, 4.9); CONTRACT.md has the seven conditions in 7.1 (:660), the gate line in 7.5 (:722), the blockers in 7.6 (:767); :824 and :846 still say '(contract 9.4)'.",
+   "Heavy signatures against stubs (stub wins): check_figures(report, ledger, arms) vs (report, ledger, closed); check_claims(report, ledger, gates) vs (report, ledger, closed, gates); verify(..., arms) vs (report, ledger, gates, closed); run_draft(ledger, gates, proposer, *, arms) vs (ledger, gates, closed, proposer, *, max_repairs, on_attempt)."
+  ],
+  "open_issues": [
+   "support_line, data_needs_line, fit_line, not_supported: CONTRACT.md:1025 and :1035 give T24 fit_line, support_line and not_supported; the T24 writer note says both 'support_line and data_needs_line stubs are NOT added now' and 'Write the functions fit_line, support_line, not_supported'; the T29 note adds support_line(sentence) and data_needs_line(check). data_needs_line is in no row of 10.2. My reading: T24 writes fit_line, support_line, not_supported with the stub signatures; T29 writes data_needs_line and fills support_line; the lead should confirm and fix the T24 note.",
+   "tables.reversal_lines (stub tables.py:64): no task note, no contract line names it; built split_tables prints REVERSAL_READING itself (tables.py:491-492; gates.py:123). My reading: an obsolete stub name that nobody writes.",
+   "tables.looks_line: stub returns str, built returns list[str] (tables.py:575). My reading: built wins (CONTRACT.md:1147-1148); no note says otherwise.",
+   "T28 cites 'notes G.3' for the gate-line text and the grounding notes are lost: the texts must come from CONTRACT.md 7.5 (:722-765) and section 8; the notes' '9.x' numbers are the design's, not the contract's (7.x).",
+   "ACTION_RULES is prose: T23 must encode the allowed-when conditions in code; the contract text for them is section 7.2 (:676); I did not compare the prose with allowed_actions line by line.",
+   "KIND_RULES in the T22 note and the stub disagree (cites required vs fields allowed). My reading: keep the stub's mapping (10.3 item 1) and put the cite rules under another name.",
+   "CONTRACT.md:531 request.max_repairs does not exist on main's Request; section 14.3 does not say so. My reading: max_repairs is run_draft's keyword and DiagnoseRequest.max_repairs.",
+   "T18 flag lookup needs the diagnose subparser; the roles brief, changelog, players, retention have no flag until T25, T27, T32, T34, so a harness that loops over all file roles fails today. My reading: look the flag up per role and skip a role without one until its task adds it.",
+   "vocab.Unit has 6 values (percent, fraction, pp, money, percentile, basis_points) and vocab.UNITS lists 4 (vocab.py:22-24); not a seam, not compared with the contract; T19 figures reads Unit.",
+   "G/ref/analyst-iv-diagnose/src/analyst_iv_diagnose/repair.py has an mtime of 11:45:07, after my map was written (11:38:50); I did not write it (another job); its names and line numbers still equal the map and it still has 143 lines; no content diff was possible (no git, no baseline). Importing the editable install also wrote .pyc files under G/ref/*/src/**/__pycache__ (bytecode only; I edited no source, test or config file there).",
+   "The heavy tests tests/recipes.py (308 lines) and tests/data/rules/evidence.json (98 lines) exist only in P/sandbox/analyst-iv-diagnose; the built tree lacks them; T18 copies them (RULES (e) T18).",
+   "Constraint slip, repaired: one command wrote a copy of this summary to /tmp/claude-0/state_summary_echo.txt (outside G) at 11:57 and I deleted it at once; nothing else was written outside G."
+  ],
+  "not_checked": [
+   "No T18-T38 code exists, so no seam was exercised by running a consumer; verdicts are by name, signature and file:line, plus the runs listed in state.md Evidence 1 (option strings of build_parser, BLOCKER_CODES, CHECK_NAMES, MAX_SENTENCES, check_imports, pytest --collect-only).",
+   "pytest was only collected (1,188 tests), not run; ruff and mypy were not run.",
+   "The writer notes were read in full for T18-T38, but a name that a note only implies (a field read inside a sentence) can be missing from the curated rows; work-state/classified.json (token classification) is noisy and was used for guidance only.",
+   "CONTRACT.md sections 0.2, 10, 11, 12, 13 and 14 were read in full; sections 1, 2, 3, 4, 5, 6, 7, 8 and 9 were read only where a name needed them (not line by line); the fixed texts of section 8 were not compared with the built tree.",
+   "The repointed heavy files were checked for import resolution only (check_imports, name check against the built and stub trees); they were not run, and their behaviour after repointing is unknown.",
+   "The 8 own modules (errors, vocab, ledger, fence, problems, repair, readers.text, readers.docx) were mapped but not compared with the heavy originals beyond problems.py (Registered dropped) and the names that the heavy files import.",
+   "No git command, no network, no write outside G (one transient slip, listed under open_issues); the heavy tree P/base and the contract P/contract were read only."
+  ]
+ },
+ {
+  "name": "ex-B",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.B.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-B.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-B/unprinted.B.json"
+  ],
+  "counts": "Measured (scripts; ex-B.check.py prints OK): 58 Pass/Fail rows (8.1: 2, 8.2: 12, 8.3: 15, 8.4: 17, 8.5: 4, 8.6: 8; contract 58); 116 physical Pass/Fail table cells; 183 printed example slots (126 own printed sentences, 42 derived by rule with no printed sentence, 11 pointer slots, 2 'see the rows' in the D2 row, 2 D17 report-text slots); 168 printed sentence slots (contract implies 165-1+4 = 168); 179 records = 79 Pass + 100 Fail in 56 rows (D2 and D17 rows hold no record); per section records/Pass/Fail: 8.1 5/2/3, 8.2 24/12/12, 8.3 45/20/25, 8.4 48/20/28, 8.5 14/9/5, 8.6 43/16/27; repeat_of set on 16 records (11 pointers + 5 textual repeats; contract says 4 repeats); sentences run 164 (168 - 5 + 1 unprinted D8 within twin) vs contract 165; printed cells 170 (169 if the D17 pair counts as one report text) vs contract 169; 26 keys on every record; first four records equal the four anchor records of evidence.json after notation normalisation (all 20 fields, cites, others). Only two records exceed a 7.1 cap (cell 3: 439 chars; cell 159: 18 cites), both D1 Fails by design.",
+  "differences_from_contract_statements": [
+   "Section 1 (line 30) says four printed cells repeat another row's cell; I find five textual repeats: D6-quantifier F2 = D10-reversal F1, D6-quantifier F3 = D10-reversal F2, D18 P1 = D18-agreement P1, D18 F1 = D18-agreement F1, and D15 P1 = D8 P1 (same hypothesis sentence 'Fewer new iOS players is one hypothesis ...', same fields and cites). With four, the contract's 165 sentences run is reproduced exactly; with five it is 164. Rev 7 and rev 8 differ in section 8 only by three wording changes, so this is not a rev 8 effect.",
+   "Line 30 'the tables print 169 cells': the contract's cells are printed example slots, not table cells (116). 168 sentence slots + 1 report text = 169 holds only if the D17 Pass and Fail slots count as one report text and the 11 pointer slots and 2 'see the rows' slots are not counted; I count 170 slots with a sentence or report text (168 + 2 D17).",
+   "Eleven slots are back-references to a whole row ('as D5', 'as D13', 'the last Fail of D13 (1 and 2 swapped)', 'as D2, counts', 'as D4', 'as D9', 'as D10', 'as D8 (a split_by investigation)', 'as D16, order' twice, 'as D5' again); line 30 does not mention them. Exported as one record each copying the first referenced example (repeat_of set).",
+   "Line 30's 'the D8 Pass on a within series' is not printed anywhere, so it is not an export record. A proposed record is in work-ex-B/unprinted.B.json (the D8-range F1 sentence with the W0 twin's cites, fixture within, ok true)."
+  ],
+  "open_issues": [
+   "Players' metric string is not in the contract (line 321: 'the players' metric'); I used 'players' from the notation [players] (line 9). Affects cells 119-122.",
+   "metric of a sentence whose cites carry no metric (check, parameters, window, coverage, brief, premise only): line 321 gives none only for installs-only; I use the header's metric (the anchor Fail 'D1 cites nothing' keeps it). If none was meant, 15 records change: cells 2, 5, 20, 22, 23, 27, 28, 29, 87, 88, 115, 125, 135, 139, 140.",
+   "segment of a sentence that prints none: all when a cited family has a segment key, else none (13 records); the contract does not state the default.",
+   "rise fixture, D13 P4 (line 414): INST resolved to days_above_base / first_day_above_base instead of the below names of line 9.",
+   "D11 Fail (line 413, cell 51): cites are range.*(US), entries that do not exist by the row's own rule; kept as such, that is the Fail.",
+   "D8-range F5 (line 434, cell 98) 'Pass 2 but not W0': cites are the W0 entries under a W1 sentence; I wrote '@W0' on the cite ids, a mark the contract's notation does not have.",
+   "Several 'the Pass' / 'Pass N' references with more than one Pass in the row (D13-F3F6, D19-lifecycle, D18, D8-range, D13 F3): base choices listed in ex-B.md section 4. D16 F2 (line 463, cell 155) 'Pass 1 but cites without gate.state' cannot apply literally (the D16 row's Pass 1 cites no gate.state); I read Pass 1 of the D16-order row.",
+   "D6-quantifier F2/F3 (line 430) print 'as in the Pass but cites X' but equal D10-reversal F1/F2; the row's literal Pass is the iOS-share sentence. I took the D10-reversal Pass's fields (segment all, retention metric, age 1) and counted them as repeats.",
+   "Pointer slots stand for a whole row; one representative record each. 'as D8 (a split_by investigation)' matches D8 P3 and P4; I chose P3.",
+   "prior is 4-element [action, cause_kind, check, segment]; a dropped prior (D16-order F4, cell 173) has a 5th element 'dropped'; the tuple cannot carry the event the earlier sentence declares (CAMP ev7, REL a release event).",
+   "expect is printed in no cell; derived for typed run_check sentences from their text (holdout: share 10, weeks 2; pause: within_days 14, relation inside_range from the 9.4 support line); D16 F1 'Revert iOS 3.4 ...' typed run_check has expect null (its Fail).",
+   "D16-free-text F2 (cell 159) 'cites the five check entries' does not name them; I named the five checks that Pass 2's text lists (partial_window, late_arriving_data, definition_or_tracking_change, players_tie_out, parts_sum_to_total) to reach 18 cites.",
+   "Derived text edits are my reading of 'without X' (clause plus one separator removed) and of 'with A replaced by B'; D16-closed F2 '4' -> '2' read as 'iOS 3.4' -> 'iOS 3.2' (ev2).",
+   "The figures a changed fixture would print (short, within, installs_small, ...) are not in the contract: derived records keep the base text and the printed replacement only.",
+   "No 'rev 8' or 'changed in' marker exists in the contract (grep); the rev 7 -> rev 8 diff of section 8 shows three wording changes and no example change (rev 7 read only for this comparison)."
+  ],
+  "not_checked": [
+   "Nothing was run against an implementation or the figure scanner: the sentences' figures (e.g. 49.40%, 12.07%) are copied from the contract, not recomputed from the case files or fixtures.",
+   "The fixtures' own data (short, within, tiny, ...) was not rebuilt, so figures of derived cells on those fixtures are the base text's.",
+   "Segment/metric/age defaults for unprinted fields are conventions read from 7.1 and the anchor records; no old oracle was available to confirm them.",
+   "ids other than D1 and D1c (e.g. D2-direction, D16-support) are my row codes; the old oracle's ids are unknown. They map 1:1 to the printed row labels in the row field.",
+   "The other reader's files (examples.A.json, ex-A*) were not read, so no agreement between A and B was measured.",
+   "ex-B.check.py validates enums, keys, caps and consistency only; it does not re-parse the contract."
+  ]
+ },
+ {
+  "name": "reconcile",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/reconcile.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/examples.check.out",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/unresolved_cites.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/reconcile.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-reconcile/build_final.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-reconcile/write_reconcile.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-reconcile/diffs.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-reconcile/open_issues.json"
+  ],
+  "counts": "examples.json: 169 records = 168 printed sentence cells + 1 not printed (the hidden D8 Pass on a within series, cell null, unsettled). Pass 70 / Fail 99 (168 printed: 69 / 99). Per contract section, records (Pass/Fail): 8.1 5 (2/3); 8.2 24 (12/12); 8.3 43 (19/24); 8.4 43 (15/28, incl. the hidden Pass); 8.5 14 (9/5); 8.6 40 (13/27). 58 rows of section 8 and 183 Pass/Fail items (81 P, 102 F): 168 records + 11 pointer cells + 2 'see the rows' cells + 2 D17 report-text cells, 0 other. Printed text cells 170 (168 + 2 D17), contract says 169. repeat_of set on 5 records (contract says 4), so run sentences = 164 (163 + 1 hidden), contract says 165. A/B on the 168 aligned records: 168 keys on both sides, no key on one side only; differences per field: id 112, cell 163, notation_cites 66, segment 12, repeat_of 5, cites 5, metric 4, expect 1; all other fields equal in all 168. Unsettled 6 (4 lifecycle metric, 1 D16 free-text F2 cite order, 1 hidden D8 within Pass). Cites: 786 in the 169 records (120 distinct); 278 resolve, 508 do not (76 distinct locations; 449 family absent at T17, 47 retention-metric entries absent, 11 range for a segment series, 1 window.data_through); 103 records carry cites_unresolved; 65 records resolve fully, 1 has no cites. 1 cite resolves to a withheld entry (D9 F1 cell 42, E82). Anchor check: first 4 records equal evidence.json on the 20 keys (0 differences). examples.check.py: all assertions held (output in examples.check.out).",
+  "differences_from_contract_statements": [
+   "Line 30 says 169 printed cells, 4 repeats of another row's cell, 165 sentences run. The tables give 170 text cells (168 sentence cells + 2 D17 report-text cells), 5 textual repeats (the fifth is D15 P1 = D8 P1, same sentence, fields and cites) and 164 run (163 + the hidden Pass). The contract numbers come out only if D15 P1 is counted as its own cell and the D17 pair as one report text.",
+   "Line 30 says the D8 within Pass is 'run but printed only by its W0 twin': no text is printed; the record is the readers' proposal (F1 sentence of line 434 on the within fixture) and is unsettled.",
+   "Line 386 (D2 counts) says '3 checks could not be run'; the T17 case ledger reads check.(all).n_not_checkable = 4.0 (no players file at T17), so that cite resolves to a value of 4, not 3.",
+   "Line 413 says a segment's range entry exists for the total and for dimension values of a change-log scope (iOS exists, US does not); the T17 case ledger holds the total series only (18 range entries), so range.*(iOS) does not resolve at T17 either.",
+   "The case ledger holds 8 of the 18 families (148 entries): 508 of 786 cites cannot resolve at T17 (families event, relation, candidates, coverage, lifecycle, retention, installs, contrast, gate absent; no retention-metric movement/split entries).",
+   "The within fixture (line 17) changes only range.position, so n 12 and p_min 0.0769 stay, while the real T17 run of a window moved back a week reads n 11 and p_min 0.0833 (fixtures.md)."
+  ],
+  "open_issues": [
+   "Contract line 30 counts do not reproduce from the tables as printed. Line 30 says 169 printed cells, 4 repeats and 165 run. The tables give 168 sentence cells + 2 D17 report-text cells (170 text cells) and 5 textual repeats, so 164 run (163 + the hidden `within` Pass). Both numbers come out if the contract counted D15 P1 as its own cell (it is the same sentence, fields and cites as D8 P1, line 461 against line 453) and the D17 pair as one report text. All five repeats carry `repeat_of`; a harness that wants 165 runs D15 P1 too (set its `repeat_of` to null).",
+   "The default `segment` of a bracket that names none is not stated (line 9 names the fields, line 323 gives the enum `all`, each `dimension=value`, none). Reading: a Pass that cites no entry with a `seg` key cannot declare `all` (D5, line 406: a declared segment must be carried by a cited entry), so `none`; a derived Fail keeps the Pass's field (line 9: \"keeps the typed fields ... but for the changes X\"; `not F` drops a field). 12 records (A wrote `all`, B `none`); I took `none`.",
+   "The string of the players' metric is not given (line 9 `[players]` \"the players' metric\", line 141 \"the players' own name\", line 321 \"the players' metric\"). 4 records (line 443) carry `unsettled`; the working value is `players`, also in the `metric` key of the built `lifecycle` locations.",
+   "The order of the five `check` cites of the D16 free-text F2 (line 464) is not given: A writes players_tie_out before parts_sum_to_total (the order of the words of Pass 2), B the order of the checks in section 6 (lines 303 and 306). Record unsettled (order only).",
+   "The hidden D8 Pass on a `within` series (line 30) prints no text. Both readers proposed the F1 sentence of line 434 on the `within` fixture (position within; n 12, p_min 0.0769 unchanged by the recipe of line 17). The record is in `examples.json` as the last record (`cell` null, `unsettled`). Note: the real T17 run of `within` (fixtures.md) reads n 11, p_min 0.0833 on a window moved back a week, which is not what the ledger recipe says.",
+   "`expect.relation` of the pause Fail (line 466 F2): the sentence names no relation. Reading: `inside_range`, from the support line of a pause, \"is back inside its usual range within <within_days> days\" (line 575), against the enum of line 329. A wrote `?`.",
+   "`check.(all)` in the D2 counts sentence (line 386, \"3 checks could not be run\"): line 9 names no statistic for `(all)`. Built as `check|name=\"(all)\"|stat=\"n_not_checkable\"`. The T17 case ledger reads 4.0 for it (no players file at T17, so `players_tie_out` is also not checkable), the contract's 3.",
+   "`metric` (line 321): `none` only for a sentence that cites only `installs` entries (2 records: B cells 69 and 70, line 418); the header metric otherwise, also when no cited entry carries a metric (14 records cite only check, parameters, window, coverage, event, gate, brief or premise entries; the anchor Fail \"D1 cites nothing\" keeps the header metric). If `none` was meant for those, 14 records change.",
+   "A derived Fail keeps the Pass's typed fields (line 9) even where its new cites carry another metric: cell 86 (line 431, Counterfactual F1: text about daily active players, cites `movement.change_pct`) keeps `D1 retention of installs` and `age` `1` of its Pass; cell 21 (line 386 F1, two metrics) keeps the header metric and `age` `none`. Both readers read it the same way; the alternative is the metric of the cites.",
+   "`retention.definition[D1]` and the other `retention` cites are built with `seg=\"all\"` (line 142: `seg` is a required key of `retention`; line 406: \"`seg` equal or `all`\"). In the iOS sentences (D13 contrast, D19) the contract does not say whether the iOS cell is meant; A kept the cite bare. None of them resolves at T17 (no retention family), so this is not yet visible.",
+   "D16 Fail \"Pass 1 but cites without gate.state\" (line 463): Pass 1 of that row is the `investigate` sentence of cell 151, which cites no `gate.state`. Both readers built the Fail from the first product-action Pass of the D16 order rows (a holdout sentence with the PA group). The record is B cell 155.",
+   "D16 closed-event F2 (line 467): \"Pass 1 with `4` replaced by `2` (as in Pass 1 but ev2; not ev5 ...)\": read as the event name `iOS 3.4` to `iOS 3.2` (ev2), not every `4` of the text (`14 days` is untouched). B cell 181.",
+   "`prior` is a list of lists `[action, cause_kind, check, segment]` of the earlier `investigate` sentences (the anchor holds only empty lists; line 9: \"the earlier `investigate` sentences the rule reads, each by its name\"); a dropped earlier sentence has a fifth element `dropped` (D16 order F4, B cell 173). The shape is the readers' convention, not printed.",
+   "Typed `expect` of the support-line Fail (line 468): `share_percent` 10 and `duration_weeks` 2 stay while the sentence says 20% (the rule: \"the sentence writes equal the typed expect values\"); the Fail is the mismatch.",
+   "The fixtures `rise`, `weekcohorts`, `installs_up`, `installs_small`, `ratio` and `tiny` change figures that a sentence on them would print; the contract prints the sentence of each example, and the records hold exactly those texts. Where a derived example is on such a fixture and the contract gives no new text, the record keeps the text of its Pass (I read the 42 derived texts against their rules; the arithmetic behind each changed figure was not recomputed).",
+   "`weekcohorts` (line 25) removes three installs entries that the two-week case ledger does not hold (fixtures.md): the removes match nothing and are ignored; `tier` (line 20) gives no figure, the `-3.10` of the Pass is the contract's text and my put of it in the tier ledger is inferred (fixtures.md: no natural grouping of the case gives -3.10).",
+   "`@W0` in B's cite list of line 434 F5 is not contract notation; the three `range` cites are built with `win=\"W0\"` (D5 window differs, section 2.5).",
+   "Cites that resolve to nothing at T17 are kept in `cites` as built and also listed in `cites_unresolved` and `unresolved_cites.json`; the task text says a cite that does not resolve must not be dropped and that its notation is kept as `cites_unresolved`; I read that as both. A harness that runs the records at T17 must skip or expect a failure on the 103 records that have `cites_unresolved`."
+  ],
+  "not_checked": [
+   "No example was run through any scanner, word list or implementation: the 42 derived texts were read against their rules, the arithmetic behind figures changed by a fixture (rise, installs_up, installs_small, weekcohorts, ratio, tiny) was not recomputed.",
+   "The built location strings of the 508 unresolved cites satisfy the grammar (locations.make accepts them) but their existence in a later ledger (T18 and on) is unverified; dim, seg and age choices for per-dimension statistics, crossed cells and tier are my rules (reconcile.md section 3).",
+   "Typed fields of the 44 'as in the Pass but ...' printed cells were checked by a diff against the base Pass and A/B agreement, not by a second independent parser; the 82 full brackets were parsed independently (0 differences).",
+   "No harness, pytest or package test was run against examples.json; the only runs are the A/B alignment, my parsers, build_final.py, examples.check.py and the anchor comparison.",
+   "Whether a harness may run records whose cites_unresolved is non-empty at T17 (103 records) was not decided or tried.",
+   "The run ledgers in work-fixtures/recipes (partial_failed, tier, daypair, noretention) were used only for one note (window.data_through of partial_failed); no cite was resolved against them.",
+   "No mutation or coverage evidence: nothing under test; the cut rule of CLAUDE.md was applied to the deliverables (one check script, no extra tests)."
+  ]
+ },
+ {
+  "name": "verify",
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/verify.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/verify.summary.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/count_contract.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/items.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/show.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/bytes_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/cites_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/cites_ten.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/words_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/bracket_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/groups_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/other_files_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/case_recompute.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/case_recompute.out",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/lifecycle_check.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/lifecycle_check.out",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/ledger_dump.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-verify/casedata/"
+  ],
+  "counts": "Section-8 rows with Pass/Fail: 58 measured (contract 58). Pass/Fail items: 183 = 116 cells + 67 <br> (grep -o count 67). Pointer cells 13; D17 report-text cells 2; printed sentence cells 168 measured (contract line 30 says 169); content cells 170. Full curly-quoted sentences 126, derived cells 42. examples.json records 169 = 168 with a cell + 1 hidden D8 within Pass; Pass 70, Fail 99 (printed 69 / 99). Repeats 5 measured (contract 4). Run sentences 164 measured (contract 165). Sentence text equal byte for byte 126 of 126. Cites 786; not found in case_ledger.json 513 (examples.check.py says 508). Ledger entries 148, withheld 3 (E82, E115, E118). Word classes equal 36 of 36; forms 492 = 452 + 8 + 32 (design 487 = 492 less 5 coincidence forms). Battery rows 9 (contract 9). Known passes 9 (8 sentences + 1 pointer). Fixtures 15 + case (contract table 15 names in 14 rows). Case files regenerated 7, md5 equal; players.csv 116,229 rows (contract 116,229); retention6w 0 of 42 differ (contract 0 of 42). Lifecycle 601 / 965 / 5,589 / 5,997 equal the contract. Tests collected 1,188; modules 31, 7,425 lines.",
+  "differences_from_contract_statements": [
+   "Contract line 30 (and design line 157, '165 sentences in 58 rows') says 169 printed cells, 4 repeats, 1 report text, 165 run. Measured from the tables: 170 content cells (168 sentence cells + 2 D17 report-text cells, cells 132 and 133, line 454), 5 exact repeats (cells 83, 84, 134, 138, 141), 164 run sentences, plus 1 hidden D8 within example (line 434). 165 is reached only if cell 141 (D15 P1, line 461, same as D8 P1 cell 127) is run on its own and the D17 pair counts as one report text.",
+   "examples.check.py prints cites/unresolved 786/508; I count 513 not found in case_ledger.json. The 5 not flagged: cells 14 and 15 (dim=tier split cite, line 383, fixture tier) and cell 55 (3 installs cites, line 414, fixture rise).",
+   "case_ledger.json (roles header, brief, breakdown only) differs from the contract where later families are missing: looks m=2, k=1 (E137, E138) vs contract 4.11 / line 268 m=7, k=3; check.(all).n_not_checkable 4 (E60) vs 3 in the D2-counts Pass (cell 20, line 386); premise.other_metric_agrees not_computable (E148) vs yes in contract 4.10. These are build-stage gaps, not export errors.",
+   "Battery FT2 and A1: fields_text differs from the contract cell only by the expansion of the shorthand ACT (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ); text and expected equal."
+  ],
+  "open_issues": [
+   "Contract line 30 / design line 157 counts disagree with the section-8 tables (170 / 5 / 2 / 164, see differences). examples.json cells 83, 84, 134, 138, 141; cells 132, 133 have no record. My reading: the exports follow the tables (164); the contract text and design should be corrected or must name which repeat is not one.",
+   "examples.check.py undercounts cites not in the ledger (508 vs my 513): examples.json cells 14, 15, 55 lack cites_unresolved for their fixture-only cites. Fix the flag or document the exclusion.",
+   "case_ledger.json is a partial ledger: 513 of 786 cites do not resolve (relation 107, installs 92, coverage 70, event 59, gate 50, retention 35, split 32, candidates 26, movement 17, range 11, lifecycle 7, contrast 6, window 1); 103 records carry cites_unresolved. They can be checked against the code only after T18+ build those families. The contract's iOS W1 median 0.58 and US 0.23 are verified only by my own recompute (case_recompute.out).",
+   "Hidden D8 within Pass (examples.json record D8-range, cell null, contract line 434, unsettled): the sentence is inferred, not printed. reconcile.md issue 5: the real T17 within run reads n 11 / p_min 0.0833 (my recompute agrees), differing from the ledger recipe at line 17.",
+   "Unstated defaults (contract lines 368-469): segment of a bracket with no segment token (all in 27 records, none in 7; rule 'all iff a cited entry has seg=all' holds 34 of 34; reconcile.md issue 2 says the readers disagreed on 12); windows default W1 (13 records have W1 with no cited win=W1: cells 2, 5, 20, 22, 23, 27, 28, 29, 88, 98, 135, 139, 140); metric of derived Fails cells 21, 38, 86; age of derived Fails; retention.definition[D1] cites use seg=all even in iOS sentences (cell 67, line 417, and D19); D18 '(as in the Pass)' Fails cells 138, 139 (line 455) base on Pass 1 and Pass 2 without saying so.",
+   "Players metric string is not given (contract lines 9, 141, 321): examples.json cells 119-122 (D19 lifecycle, line 443) use 'players' and are unsettled.",
+   "Cell 159 (D16-free Fail 2, line 464): order of the five check cites unstated; record unsettled; 18 cites (over the 7.1 cap, as ex-B.check.py notes).",
+   "Cell 155 (D16 Fail 2, line 463, 'Pass 1 but cites without gate.state'): Pass 1 of the row (cell 151) cites no gate.state; the record is built from the D16-order holdout Pass (line 465). My reading: the order Pass is meant.",
+   "Cell 181 (D16 closed Fail 2, line 467): '4 replaced by 2' read as event name iOS 3.4 -> iOS 3.2 (ev2); could also mean any digit 4 in the sentence.",
+   "Cell 178 (D16 campaigns Fail 2, line 466): expect.relation inside_range derived from the support line (line 575); other expect values for 'none' unstated.",
+   "Cell 20 (D2-counts Pass, line 386): the statistic of check.(all) is not stated; the record reads n_not_checkable.",
+   "fixtures.md (not verified by me): weekcohorts removes match nothing at T17; tier -3.10 (contract line 383) was inferred."
+  ],
+  "not_checked": [
+   "Contract null rates and seed scans (4.3, 9.4: 80 of 200 seeds and the like) and the sim.py world scans.",
+   "The arithmetic of figures changed by the ledger-recipe fixtures (rise, installs_up, installs_small, ratio, lean, short, tiny, weekcohorts) and the text of derived records on those fixtures where the contract gives no new text.",
+   "The cite strings of the 508 unresolved records beyond the 13 I translated (their numbers were checked by regenerating the case, not their location strings).",
+   "Wilson and Newcombe intervals of the segment-level retention cells; the D17 renderer texts.",
+   "ex-A.md, ex-B.md, lists.md; state.md and t17-state.md beyond 2 claims (1,188 tests; 31 modules / 7,425 lines); reconcile.md sections 1 to 3.",
+   "Whether the real code accepts or refuses any record (T18 and later are not built)."
+  ]
+ }
+]

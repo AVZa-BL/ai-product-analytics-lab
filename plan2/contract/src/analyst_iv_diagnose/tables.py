@@ -7,12 +7,11 @@ segments from the typed splits.
 
 from __future__ import annotations
 
-from analyst_iv.ledger import Ledger
-
 from analyst_iv_diagnose.computed_table import Computed
 from analyst_iv_diagnose.draft import ClosedSets, Dropped, Sentence
 from analyst_iv_diagnose.gates import Blocker, Gates
 from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.parameters import K_WEEKS
 
 

@@ -1,0 +1,35 @@
+# T31 Players reader and lifecycle flows  (layer 24, step 6, deps ['T02', 'T04', 'T05'])
+source_files: analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py, analyst-iv-diagnose/src/analyst_iv_diagnose/lifecycle.py
+modifies_existing: 
+test_files: analyst-iv-diagnose/tests/test_players.py, analyst-iv-diagnose/tests/test_lifecycle.py
+## writer_notes
+readers/players.py (new, about 90 lines): Players = dict[date, frozenset[str]] and read_players(table) -> (Players, first_seen) as contract 2.7 (one row per player and day; strict). lifecycle.py (new, about 90 lines): Transition(win, active_before, active_after, new, retained, resurrected, churned, identities, quick_ratio), lifecycle_offered(basis, aggregation, headline), transitions(players, first_seen, windows) returning the W1 transition (the day pair) and the W0 one; exact integers and fractions, never floats, for the identities and the quick ratio ((new + resurrected) / churned). Fixtures: the case's players.csv from tests/case_data.py (set B); the day pair is the case with the window edited by the test (no header edit needed at function level). Tests: reader refusals (a duplicate player-day, a bad date), the case flows above, the identities as exact checks, the golden example, lifecycle_offered on each basis. No sentence cites these entries before the next task.
+
+What the finished tasks before you tell you: the build script does not show you the reports of earlier writers. Before you write a test, run  python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/notes_of.py --for T31  : it prints, for every finished task that this task depends on (directly or through others), the files it created, the contract changes it made and the notes it left for later tasks (fixtures and helpers of its tests, refusal words, stopgaps that a later task replaces, what a stub comment got wrong). The code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations. Nothing from that output goes into the plan as a scratch path.
+
+Form rule from the lead (a defect of finished sections, now checked by check_sections.py as PROCESS): the finished plan is read by people who have only the repository, the committed design and contract, and the plan, so its prose never tells how the plan was produced. Never write 'the writer of this section', 'by the writer', 'the sandbox', 'the stub' or 'the stub's comment', 'the notes this plan was built from', 'the task entry', 'the oracle', 'the lead', 'final.json'. Never write that you did not run the whole suite or the replay of the plan: Step 4 runs the whole suite and whoever executes the plan replays all of it. The Limits say only what is unverified about the project (an input, a platform, a behaviour no test pins, a value not compared with its published source: say 'was not compared with <the source>' and nothing about why). A number or a table that comes from the committed design or contract is said to come from there ('the design's reference vectors'), not from 'the notes'.
+
+Citation rule from the lead (a defect of a finished section, now checked by check_sections.py as CITE): 'contract N.M' and 'design N' in the plan's prose mean the sections of the committed files under docs/design/, by the numbers printed in their headings (contract 3.5 is Withholding, 9.5 Blockers, 10 Printed by code). CONTRACT.md of the planning is not in the repository and its numbers differ from the committed ones from section 3 on (its 3.6 is Withholding, the committed 3.6 is Limits), so never cite it by number, whether you write 'contract' or 'section'. Cite a committed section only when it says what you cite it for. A fact that only CONTRACT.md gives (a late import and the task that adds it, what a creator writes, a default of its section 12) is cited as the task ('T24 adds the import') or said in words, never by a number.
+
+Notes of finished tasks, relayed by the lead (the code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations): [1] (from T09, note 5) T31 to T34 must keep the unused-key criterion true: Computed.retention non-empty once the retention table is read and Computed.lifecycle not None once the players file is read, or Mapping says the key was not used.
+
+Evidence rule from the lead (Step 5 of a finished section ran to four paragraphs of history, now caught by check_sections.py as PROCESS): Step 5 holds, in this order: the line @@MUTATIONS@@; one paragraph (about 150 words at most) that names the kinds of change you tried (which rules, boundaries and lists); and, only if you cut a test or a file as redundant or left a change unrefused, one short paragraph with the evidence (what was cut and which change is still refused, or why the unrefused change cannot be shown). It never tells how the list of changes was made or grew: no 'run first against', 'as first written', 'the list was run again', 'had been named', 'the files as they stood before', no description of a fixture that was changed after a run; the finished tests are what the plan shows. What stays unverified goes to Limits.
+## assertions
+Example sentences of the 165 (contract 8) that the harness passes after this task: 95 (it adds none); battery rows of contract 8.7 after it: 6 of 9
+The day pair 2026-11-22 to 2026-11-29: before 5,997, after 5,201; new 601, retained 408, resurrected 4,192, churned 5,589; identities 5,201 = 601 + 408 + 4,192 and 5,997 = 408 + 5,589
+The previous transition (2026-11-15 to 2026-11-22): before 6,017, after 5,997; new 965, retained 481, resurrected 4,551, churned 5,536; new_change_pct -37.72; quick ratio 0.86 (W1) and 1.00 (W0)
+A hand-built golden example: new 2, retained 3, resurrected 1, churned 2, change +1
+## behaviours_guarded
+[6] the players reader on the case's 21 days (116,229 rows read quickly); missed otherwise: a reader that guesses or is too slow
+[12] flows of two transitions on the day pair and the earlier one with their identities
+[6] exact-fraction identities on hand-built players sets
+[2] lifecycle_offered: not offered on a week-over-week basis or a weekly distinct headline
+## contract_refs
+contract 2.7 (the players file)
+contract 4.8 (lifecycle flows, identities, quick ratio)
+design 11 (exact-fraction identities)
+design 12 step 6
+## demo
+python -m pytest tests/test_players.py tests/test_lifecycle.py -q: the flows 601, 408, 4,192 and 5,589 on the case's day pair.
+## risk_note
+Grain and file size: 116,229 rows must read in about a second. No pipeline wiring here.

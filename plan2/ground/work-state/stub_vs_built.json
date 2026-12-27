@@ -1,0 +1,637 @@
+{
+ "__init__.py": {
+  "status": "built",
+  "lines": 3,
+  "diffs": [],
+  "stub_public": 0,
+  "built_public": 0
+ },
+ "__main__.py": {
+  "status": "built",
+  "lines": 5,
+  "diffs": [],
+  "stub_public": 0,
+  "built_public": 0
+ },
+ "cli.py": {
+  "status": "built",
+  "lines": 176,
+  "diffs": [],
+  "stub_public": 9,
+  "built_public": 9
+ },
+ "cohorts.py": {
+  "status": "not built",
+  "public": [
+   "CellStateName",
+   "Interval",
+   "RetentionCell",
+   "ContrastResult",
+   "InstallsResult",
+   "cell_state",
+   "wilson",
+   "newcombe",
+   "segment_level",
+   "retention_cells",
+   "retention_range",
+   "event_contrast",
+   "installs"
+  ]
+ },
+ "computed_table.py": {
+  "status": "built",
+  "lines": 642,
+  "diffs": [
+   [
+    "Computed",
+    "fields",
+    "stub-only ['events: tuple[Event, ...] = ()', 'relations: tuple[Relation, ...] = ()', 'candidates: tuple[Candidates, ...] = ()', 'coverage: Coverage | None = None', 'lifecycle: tuple[Transition, Transition] | None = None', 'retention: tuple[RetentionCell, ...] = ()', 'installs: tuple[InstallsResult, ...] = ()', 'contrasts: tuple[ContrastResult, ...] = ()'] | built-only ['denominators: Mapping[str, Mapping[date, Fraction]] = field(default_factory=dict)', 'events: tuple[object, ...] = ()', 'relations: tuple[object, ...] = ()', 'candidates: tuple[object, ...] = ()', 'coverage: object | None = None', 'lifecycle: tuple[object, ...] | None = None', 'retention: tuple[object, ...] = ()', 'installs: tuple[object, ...] = ()', 'contrasts: tuple[object, ...] = ()']",
+    47
+   ],
+   [
+    "NOT_YET",
+    "only in built",
+    "constant",
+    78
+   ],
+   [
+    "segment_names",
+    "only in built",
+    "function",
+    221
+   ],
+   [
+    "change_texts",
+    "only in built",
+    "function",
+    372
+   ],
+   [
+    "ratio_cells",
+    "only in built",
+    "function",
+    530
+   ]
+  ],
+  "stub_public": 9,
+  "built_public": 13
+ },
+ "decompose.py": {
+  "status": "built",
+  "lines": 635,
+  "diffs": [
+   [
+    "Analysis",
+    "fields",
+    "stub-only [] | built-only ['denominators: Mapping[str, Mapping[date, Fraction]]']",
+    126
+   ],
+   [
+    "Cell",
+    "only in built",
+    "constant",
+    31
+   ],
+   [
+    "Measure",
+    "only in built",
+    "constant",
+    32
+   ]
+  ],
+  "stub_public": 17,
+  "built_public": 19
+ },
+ "diagnose.py": {
+  "status": "built",
+  "lines": 265,
+  "diffs": [
+   [
+    "LEDGER_CHARACTERS",
+    "only in built",
+    "constant",
+    44
+   ]
+  ],
+  "stub_public": 5,
+  "built_public": 6
+ },
+ "draft.py": {
+  "status": "built",
+  "lines": 577,
+  "diffs": [
+   [
+    "MAX_PROBLEM_LINES",
+    "constant",
+    "stub Final[int] = 20  |  built  = 20",
+    73
+   ],
+   [
+    "Sentence.distinct_cites",
+    "method only in built",
+    "",
+    205
+   ]
+  ],
+  "stub_public": 18,
+  "built_public": 18
+ },
+ "events.py": {
+  "status": "not built",
+  "public": [
+   "YesNo",
+   "Relation",
+   "Candidates",
+   "Coverage",
+   "relations",
+   "candidates",
+   "coverage",
+   "evidence_level"
+  ]
+ },
+ "figures.py": {
+  "status": "not built",
+  "public": [
+   "NumberFormatError",
+   "Figure",
+   "Stamp",
+   "is_blank",
+   "unescaped",
+   "readings",
+   "scanned_text",
+   "scan",
+   "scan_dates",
+   "read_figure",
+   "entry_figures",
+   "agrees",
+   "spelled_quantities"
+  ]
+ },
+ "gates.py": {
+  "status": "built",
+  "lines": 521,
+  "diffs": [
+   [
+    "CONDITION_TEXTS",
+    "missing in built",
+    "constant",
+    222
+   ],
+   [
+    "compute_gates",
+    "signature",
+    "stub (ledger: Ledger, *, header: Header, events: tuple[Event, ...], has_brief: bool) -> Gates  |  built (ledger: Ledger, *, header: Header, events: tuple[object, ...], has_brief: bool) -> Gates",
+    296
+   ],
+   [
+    "REVERSAL_READING",
+    "only in built",
+    "constant",
+    123
+   ]
+  ],
+  "stub_public": 18,
+  "built_public": 18
+ },
+ "header.py": {
+  "status": "built",
+  "lines": 342,
+  "diffs": [],
+  "stub_public": 9,
+  "built_public": 9
+ },
+ "hypotheses.py": {
+  "status": "built",
+  "lines": 319,
+  "diffs": [
+   [
+    "UNREAD_PHRASES",
+    "constant",
+    "stub Final[tuple[str, ...]] = (\"the scope's share was not read\", 'retention was not read', 'the retention contrast has too few com  |  built Final[tuple[str, ...]] = (SHARE_NOT_READ, RETENTION_NOT_READ, 'the retention contrast has too few comparable cohort days', 't",
+    63
+   ],
+   [
+    "cause_kind_of",
+    "signature",
+    "stub (event: Event) -> CauseKind  |  built (event: _Event) -> CauseKind",
+    235
+   ],
+   [
+    "admits_instrumentation",
+    "signature",
+    "stub (event: Event) -> bool  |  built (event: _Event) -> bool",
+    240
+   ],
+   [
+    "fits_of_event",
+    "missing in built",
+    "function",
+    227
+   ],
+   [
+    "rivals",
+    "missing in built",
+    "function",
+    232
+   ],
+   [
+    "distinguishing",
+    "missing in built",
+    "function",
+    237
+   ],
+   [
+    "SHARE_NOT_READ",
+    "only in built",
+    "constant",
+    59
+   ],
+   [
+    "RETENTION_NOT_READ",
+    "only in built",
+    "constant",
+    60
+   ],
+   [
+    "NEW_PLAYERS_NOT_READ",
+    "only in built",
+    "constant",
+    61
+   ]
+  ],
+  "stub_public": 20,
+  "built_public": 20
+ },
+ "inputs.py": {
+  "status": "built",
+  "lines": 198,
+  "diffs": [
+   [
+    "Kind",
+    "only in built",
+    "constant",
+    56
+   ],
+   [
+    "SUFFIX_KINDS",
+    "only in built",
+    "constant",
+    58
+   ]
+  ],
+  "stub_public": 5,
+  "built_public": 7
+ },
+ "lifecycle.py": {
+  "status": "not built",
+  "public": [
+   "METRIC",
+   "Transition",
+   "lifecycle_offered",
+   "transitions"
+  ]
+ },
+ "locations.py": {
+  "status": "built",
+  "lines": 406,
+  "diffs": [],
+  "stub_public": 10,
+  "built_public": 10
+ },
+ "parameters.py": {
+  "status": "built",
+  "lines": 297,
+  "diffs": [],
+  "stub_public": 28,
+  "built_public": 28
+ },
+ "periods.py": {
+  "status": "built",
+  "lines": 133,
+  "diffs": [],
+  "stub_public": 10,
+  "built_public": 10
+ },
+ "premise.py": {
+  "status": "built",
+  "lines": 293,
+  "diffs": [
+   [
+    "PREMISE_FIELDS",
+    "constant",
+    "stub Final[tuple[str, ...]] = ('size_quote', 'direction_quote', 'segment_quote', 'cause_quote', 'other_metric_quote')  |  built Final[tuple[str, ...]] = tuple(_ASKS)",
+    41
+   ],
+   [
+    "PREMISE_SCHEMA",
+    "constant",
+    "stub Final[dict[str, Any]] = {'type': 'object', 'properties': dict.fromkeys(PREMISE_FIELDS, TEXT_SCHEMA), 'required': list(PREMIS  |  built Final[dict[str, Any]] = object_schema(dict.fromkeys(PREMISE_FIELDS, TEXT_SCHEMA))",
+    42
+   ],
+   [
+    "NOT_STATED",
+    "only in built",
+    "constant",
+    62
+   ],
+   [
+    "NOT_COMPUTABLE",
+    "only in built",
+    "constant",
+    63
+   ],
+   [
+    "NO_EVENT",
+    "only in built",
+    "constant",
+    64
+   ],
+   [
+    "UP_WORDS",
+    "only in built",
+    "constant",
+    67
+   ],
+   [
+    "DOWN_WORDS",
+    "only in built",
+    "constant",
+    70
+   ]
+  ],
+  "stub_public": 8,
+  "built_public": 13
+ },
+ "quality.py": {
+  "status": "built",
+  "lines": 362,
+  "diffs": [
+   [
+    "WITHHOLDS",
+    "constant",
+    "stub Final[Mapping[CheckName, Withhold]] = {'window_shape': Withhold(windows='none', families=(), action=None), 'partial_window': Withhold(wind  |  built Final[Mapping[CheckName, Withhold]] = {'window_shape': Withhold(windows='none', families=(), action=None), 'partial_window': Withhold(wind",
+    89
+   ],
+   [
+    "run_checks",
+    "signature",
+    "stub (header: Header, windows: Windows, breakdown: Breakdown | None, *, retention: RetentionTable | None=None, changelog: tuple[Event, ...] | None=None, players: Players | None=None) -> tuple[Check, ...]  |  built (header: Header, windows: Windows, breakdown: Breakdown | None, *, retention: object | None=None, changelog: object | None=None, players: object | None=None) -> tuple[Check, ...]",
+    119
+   ]
+  ],
+  "stub_public": 10,
+  "built_public": 10
+ },
+ "quotes.py": {
+  "status": "built",
+  "lines": 64,
+  "diffs": [
+   [
+    "MIN_QUOTE_CHARS",
+    "constant",
+    "stub Final[int] = 8  |  built  = 8",
+    16
+   ],
+   [
+    "TEXT_SCHEMA",
+    "constant",
+    "stub Final[dict[str, Any]] = {'type': 'string'}  |  built dict[str, Any] = {'type': 'string'}",
+    29
+   ]
+  ],
+  "stub_public": 4,
+  "built_public": 4
+ },
+ "rank.py": {
+  "status": "built",
+  "lines": 249,
+  "diffs": [
+   [
+    "series_range",
+    "signature",
+    "stub (metric: str, win: Literal['W1', 'W0'], seg: str, kind: Kind, daily: Mapping[date, Fraction], windows: Windows, *, age: int | None=None, with_onset: bool=True) -> SeriesRange  |  built (metric: str, win: Literal['W1', 'W0'], seg: str, kind: Kind, daily: Mapping[date, Fraction], windows: Windows, *, denominators: Mapping[date, Fraction] | None=None, age: int | None=None, with_onset: bool=True) -> SeriesRange",
+    180
+   ]
+  ],
+  "stub_public": 14,
+  "built_public": 14
+ },
+ "readers/__init__.py": {
+  "status": "built",
+  "lines": 1,
+  "diffs": [],
+  "stub_public": 0,
+  "built_public": 0
+ },
+ "readers/breakdown.py": {
+  "status": "built",
+  "lines": 183,
+  "diffs": [],
+  "stub_public": 5,
+  "built_public": 5
+ },
+ "readers/changelog.py": {
+  "status": "not built",
+  "public": [
+   "Scope",
+   "Event",
+   "read_changelog"
+  ]
+ },
+ "readers/players.py": {
+  "status": "not built",
+  "public": [
+   "Players",
+   "read_players"
+  ]
+ },
+ "readers/retention.py": {
+  "status": "not built",
+  "public": [
+   "Cell",
+   "RetentionTable",
+   "read_retention"
+  ]
+ },
+ "readers/table.py": {
+  "status": "built",
+  "lines": 116,
+  "diffs": [],
+  "stub_public": 2,
+  "built_public": 2
+ },
+ "report.py": {
+  "status": "built",
+  "lines": 425,
+  "diffs": [
+   [
+    "Diagnosis",
+    "fields",
+    "stub-only ['closed: ClosedSets | None', 'kept: DraftReport | None', 'dropped: tuple[Dropped, ...]'] | built-only ['closed: object | None', 'kept: object | None', 'dropped: tuple[object, ...]', 'notes: tuple[str, ...] = ()']",
+    77
+   ]
+  ],
+  "stub_public": 8,
+  "built_public": 8
+ },
+ "tables.py": {
+  "status": "built",
+  "lines": 594,
+  "diffs": [
+   [
+    "mapping_block",
+    "signature",
+    "stub (header: Header, closed: ClosedSets | None, *, header_source: str) -> list[str]  |  built (header: Header, closed: object | None, *, header_source: str) -> list[str]",
+    273
+   ],
+   [
+    "reversal_lines",
+    "missing in built",
+    "function",
+    64
+   ],
+   [
+    "retention_tables",
+    "missing in built",
+    "function",
+    74
+   ],
+   [
+    "installs_table",
+    "missing in built",
+    "function",
+    79
+   ],
+   [
+    "lifecycle_table",
+    "missing in built",
+    "function",
+    84
+   ],
+   [
+    "events_table",
+    "missing in built",
+    "function",
+    89
+   ],
+   [
+    "looks_line",
+    "signature",
+    "stub (ledger: Ledger) -> str  |  built (ledger: Ledger) -> list[str]",
+    575
+   ],
+   [
+    "named_cause_row",
+    "missing in built",
+    "function",
+    99
+   ],
+   [
+    "gate_line",
+    "missing in built",
+    "function",
+    104
+   ],
+   [
+    "fit_line",
+    "missing in built",
+    "function",
+    109
+   ],
+   [
+    "support_line",
+    "missing in built",
+    "function",
+    114
+   ],
+   [
+    "data_needs_line",
+    "missing in built",
+    "function",
+    119
+   ],
+   [
+    "free_text_notice",
+    "missing in built",
+    "function",
+    124
+   ],
+   [
+    "not_supported",
+    "missing in built",
+    "function",
+    139
+   ],
+   [
+    "MARGINAL",
+    "only in built",
+    "constant",
+    30
+   ],
+   [
+    "RANGE_NOTE",
+    "only in built",
+    "constant",
+    115
+   ],
+   [
+    "ONSET_SENTENCE",
+    "only in built",
+    "constant",
+    135
+   ]
+  ],
+  "stub_public": 25,
+  "built_public": 16
+ },
+ "verify.py": {
+  "status": "not built",
+  "public": [
+   "DraftOutcome",
+   "verify",
+   "drop_failed",
+   "run_draft"
+  ]
+ },
+ "verify_binding.py": {
+  "status": "not built",
+  "public": [
+   "KIND_RULES",
+   "check_binding"
+  ]
+ },
+ "verify_claims.py": {
+  "status": "not built",
+  "public": [
+   "WordClass",
+   "WORD_CLASSES",
+   "check_claims"
+  ]
+ },
+ "verify_evidence.py": {
+  "status": "not built",
+  "public": [
+   "check_evidence"
+  ]
+ },
+ "verify_figures.py": {
+  "status": "not built",
+  "public": [
+   "check_figures"
+  ]
+ },
+ "verify_gates.py": {
+  "status": "not built",
+  "public": [
+   "check_gates"
+  ]
+ },
+ "verify_reasons.py": {
+  "status": "not built",
+  "public": [
+   "ACT_MARKERS",
+   "check_reasons",
+   "conditions_on_kept_set"
+  ]
+ }
+}

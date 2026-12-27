@@ -1,0 +1,51 @@
+{
+ "name": "ex-A",
+ "files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/oracle-reuse/data/examples.A.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.check.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/ex-A.summary.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/build.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/items.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/ground/work-ex-A/meta.json"
+ ],
+ "counts": "Section 8 has 58 rows (8.1: 2, 8.2: 12, 8.3: 15, 8.4: 17, 8.5: 4, 8.6: 8) and 183 printed Pass/Fail items (81 Pass, 102 Fail). 13 items print only a pointer and 2 (D17) are report texts, so 170 printed cells carry their own text. examples.A.json holds 168 records (69 Pass, 99 Fail), cell numbers 1 to 170 (122 and 123, the D17 cells, have no record); 55 of the 58 rows have records. Records per section (Pass/Fail): 8.1 5 (2/3), 8.2 24 (12/12), 8.3 43 (19/24), 8.4 42 (14/28), 8.5 14 (9/5), 8.6 40 (13/27). Pointer-only cells per section: 8.2 2, 8.3 2, 8.4 6, 8.6 3. 5 records are textual repeats (repeat_of): 78 of 46, 79 of 47, 124 of 113, 128 of 114, 131 of 117; 163 distinct sentences, of which 80 are printed in full and 83 derived by the as-in-Pass-N-but-X rule (41 print the sentence, 42 also derive the text). 4 records have metric ? (cells 109 to 112) and 1 has expect.relation ? (cell 167). 16 run_check records carry expect; 22 records carry a prior. ex-A.check.py ran: OK. verify.py (printed text equals record text, ok/why/line/row equal the table): 0 differences.",
+ "differences_from_contract_statements": [
+  "Line 30 says the tables print 169 cells; I count 170 printed cells with their own text (183 printed Pass/Fail items minus 13 pointer-only cells), the two D17 cells included.",
+  "Line 30 says four cells repeat another row's cell; I find five (D15 Pass 1 = D8 Pass 1; D18 Pass 1 and Fail 1 = the two Premise agreement cells; Quantifier Fail 2 and Fail 3 = D10 reversal Fail 1 and Fail 2).",
+  "Line 30 says one cell is a report text; D17 has two (Pass: a report text; Fail: the same text without the reversal line). The total of 165 is reproduced (170 - 5 - 1 + 1) only if the D17 Fail counts as a run sentence; with both D17 cells excluded it is 164. Rev 7 is not available, so I cannot say which cell rev 8 added.",
+  "The 58 rows of line 30 and the hidden D8 within Pass (run, printed only by its W0 twin, cell 87) agree with my count; the hidden example is not exported and is reconstructed in ex-A.md section 4 as the text of cell 88 on fixture within.",
+  "Line 9 says an as-in-Pass-N-but-X cell keeps the typed fields and cites of that Pass; 83 of my 163 distinct records are built that way (list in ex-A.md section 5); 3 of them (cells 19, 38, 81) keep a metric/age that differs from what their new cites alone would give."
+ ],
+ "open_issues": [
+  "The players' metric has no name in the contract (line 9 token [players], line 321 'the players' metric'): metric written ? in cells 109 to 112 (line 443).",
+  "expect.relation of the pause sentence (cell 167, line 466) is not stated by the sentence or the contract: written ?. In holdout cells relation is none (my reading of 'none when unused', line 314).",
+  "age for [D1]: line 9 says age=\"1\"; I wrote the string 1 (line 325 gives no spelling).",
+  "check.(all) in cell 18 (line 386) names no stat (line 130 lists n_passed, n_failed, n_not_checkable); kept as printed.",
+  "Metric of sentences that cite no metric-carrying entry (cells 2, 5, 18, 20, 21, 25, 26, 27, 82, 106, 115): header metric used, as old anchor 2 does; the contract is silent.",
+  "D1 ids repeat inside a row (the anchors are D1, D1, D1, D1c): the check asserts unique (row, cell) and one id per row; two-id rows are joined with + (D14+D15 line 437, D9+D13 line 439).",
+  "D16 Fail 2 'Pass 1 but cites without gate.state' (line 463): Pass 1 of that row never cites gate.state; built from D16-order Pass 1 (cell 156) minus gate.state (cell 144).",
+  "D16 closed-event Fail 2 'Pass 1 with 4 replaced by 2' (line 467): read as event name iOS 3.4 to iOS 3.2 (ev2), not as every digit 4 (14 days stays); Pass 1 is the Pass of D16 order because the row's own Pass is the pointer 'as D16, order'.",
+  "D16 free-text Fail 1 and closed-event Fail 1 (lines 464, 467): the removed clause includes its leading comma.",
+  "D18 Fail 2 and Fail 3 'as in the Pass' (line 455): the row has several Passes; Pass 1 taken as base.",
+  "Quantifier row (line 430) 'as in the Pass but cites ...' read literally gives segment iOS and the headline metric; the two Fails are word for word the D10 reversal Fails (line 412), so treated as textual repeats (segment all, retention metric, age 1).",
+  "Derived records keep the base's metric, age and others even where new cites disagree (cells 19, 38, 81).",
+  "retention.definition[D1] kept bare (no segment) in iOS and Android sentences (cells 38, 42, 44, 63, 97-99, 133); the contract does not say whether the segment default applies.",
+  "expect is derived from the sentence text for run_check cells only; the rollback Fail (cell 143) has null.",
+  "A dropped prior is a fifth element 'dropped' (cell 162): my representation, the 4-tuple of the old plan has none.",
+  "others of the D1c Fail (cell 5) is inherited from the D1c Pass.",
+  "13 pointer-only cells (lines 379 x2, 416 x2, 428-440 six, 462, 467, 468) and the 2 D17 report texts (line 454) have no record.",
+  "No dim field: the notation carries no dimension for a sentence.",
+  "Pass N referents of D13 F3/F6 and D19 rows (lines 415, 443) are taken as the Nth Pass cell in the row's printed order.",
+  "The 169/4/165 counts of line 30 do not match my 170/5 (see differences); rev 7 is unavailable, so a rev 7 to rev 8 diff cannot be done."
+ ],
+ "not_checked": [
+  "No sentence was run through any checker, scanner or implementation; this export is data only.",
+  "Figures inside the sentences (percentages, dates, counts) were not recomputed from the case files.",
+  "The text of the 42 derived-text sentences (Pass N with A replaced by B, the Pass but ...) cannot be compared with a printed sentence; only the 80+41 cells that print their sentence were compared (0 differences).",
+  "Cites were not compared with a ledger of the package or with the old oracle's ledger ids.",
+  "ex-B and the other export were not opened (independence rule), so no comparison with them was made.",
+  "Rev 7 of the design contract is not available, so no rev 7 to rev 8 diff of section 8 was made.",
+  "The hidden D8 within Pass is a reconstruction and is not in examples.A.json."
+ ]
+}

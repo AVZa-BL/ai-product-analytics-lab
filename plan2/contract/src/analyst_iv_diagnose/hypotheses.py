@@ -9,9 +9,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final, Literal
 
-from analyst_iv.ledger import Ledger
-
 from analyst_iv_diagnose.header import HeadlineKind
+from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.parameters import EventKind
 from analyst_iv_diagnose.readers.changelog import Event
 

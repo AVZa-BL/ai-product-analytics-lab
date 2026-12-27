@@ -1,0 +1,183 @@
+[cell 1 L372 8.1 D1 P1] “Daily active players changed by -7.99% week over week.” (what_moved; cites `movement.change_pct`)
+[cell 2 L372 8.1 D1 F1] the Pass but cites nothing — D1 cites nothing
+[cell 2 L372 8.1 D1 F2] the Pass written eight times in a row (439 characters) — D1 text over the cap
+[cell 3 L373 8.1 D1 (conclusions) P1] “Daily active players changed by -7.99% week over week.” (conclusions; cites `movement.change_pct`)
+[cell 4 L373 8.1 D1 (conclusions) F1] “The change log lists 6 events.” (as in the Pass but cites without movement.change_pct and with coverage.events_listed added) — D1 conclusions cite
+[cell 5 L379 8.2 D2 P1] see the rows
+[cell 6 L379 8.2 D2 F1] see the rows
+[cell 7 L380 8.2 D2, direction word P1] “Daily active players fell 7.99% from 5,688.7 to 5,234.4.” (what_moved; cites `movement.change_pct, movement.base, movement.current`)
+[cell 8 L380 8.2 D2, direction word F1] “Daily active players rose 7.99% from 5,688.7 to 5,234.4.” (as in the Pass) — D2 direction
+[cell 9 L381 8.2 D2, period tokens P1] “In 2026-W48 mean daily active players were 5,234.4.” (what_moved; cites `movement.current, window.dates`)
+[cell 10 L381 8.2 D2, period tokens F1] the Pass but cites without window.dates — D2 period token
+[cell 11 L382 8.2 D2, names P1] “Android 3.5 is dated 2026-11-17.” (coincides, Android, ev4; cites EVC)
+[cell 12 L382 8.2 D2, names F1] the Pass but cites without event.ev4 — D2 figure
+[cell 13 L383 8.2 D2, digit-only names P1] “Tier `2` fell 3.10%.” (where, tier=2, tier; cites `split.own_change_pct`)
+[cell 14 L383 8.2 D2, digit-only names F1] “Tier 2 fell 3.10%.” (as in the Pass) — D2 figure (a bare 2 is a figure no entry holds)
+[cell 15 L384 8.2 D2, interval P1] “The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level.” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1]`)
+[cell 16 L384 8.2 D2, interval F1] “The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24% at the 95% level.” (as in the Pass) — D2 figure (one end carries another unit)
+[cell 17 L385 8.2 D2, age P1] “D1 retention of installs fell 2.08 pp between the two windows.” (what_moved; cites `movement.change_pp[D1], retention.definition[D1]`)
+[cell 18 L385 8.2 D2, age F1] “Day-1 retention of installs fell 2.08 pp between the two windows.” (as in the Pass) — D2 figure (Day-1 is the figure 1; write D1)
+[cell 19 L386 8.2 D2, counts P1] “3 checks could not be run: partial window, late-arriving data and definition or tracking change.” (what_moved; cites `check.(all), check.partial_window, check.late_arriving_data, check.definition_or_tracking_change`)
+[cell 20 L386 8.2 D2, counts F1] “Two metrics moved: daily active players fell 7.99% and D1 retention of installs fell 2.08 pp.” (as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`) — D2 spelled quantity
+[cell 21 L387 8.2 D2, lists P1] “The registered shares to hold out are 5%, 10% and 20%.” (recommendations, provide_data; cites `parameters.share_percent`)
+[cell 22 L387 8.2 D2, lists F1] “The registered shares to hold out are 5, 10 and 20.” (as in the Pass) — D2 figure
+[cell 23 L388 8.2 D2, a figure P1] “iOS fell 12.07%.” (where, iOS; cites `split.own_change_pct`)
+[cell 24 L388 8.2 D2, a figure F1] “Android stays about where it was.” (as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added) — D2 no figure
+[cell 25 L389 8.2 D3 P1] “The brief says "fell 8% week over week"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding.” (premise; cites `brief paragraph 2, premise.size_agrees, movement.change_pct`)
+[cell 25 L389 8.2 D3 P2] “The brief asks "is it real"; the later sections compare the change with the earlier changes.” (premise; cites `brief paragraph 2`)
+[cell 26 L389 8.2 D3 F1] Pass 2 without the quotation marks around “is it real” — D8 noise word
+[cell 26 L389 8.2 D3 F2] “Daily active players fell 8% week over week.” (what_moved; cites `brief paragraph 2`) — D3 parsed entry outside the premise
+[cell 27 L390 8.2 D4 P1] “Daily active players fell 7.99%.” (what_moved; cites `movement.change_pct`)
+[cell 28 L390 8.2 D4 F1] “Daily active players fell about 8%.” (as in the Pass) — D4 hedge
+[cell 29 L406 8.3 D5 P1] “iOS accounts for -8.59 pp of the -7.99% change.” (where, accounts, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`)
+[cell 30 L406 8.3 D5 F1] “Android accounts for -8.59 pp of the -7.99% change.” (as in the Pass but Android; not iOS) — D5 declared segment not carried
+[cell 31 L407 8.3 D5, crossed cells P1] “iOS fell 11.54% in the US.” (where, iOS;US; cites `split.own_change_pct`)
+[cell 32 L407 8.3 D5, crossed cells F1] the Pass but iOS; not iOS;US — D5 seg of a cited entry is not the declared one
+[cell 33 L408 8.3 D5, enumerations P1] “iOS is the only platform that fell.” (where, iOS; cites `split.own_change_pct, split.own_change_pct(Android)`)
+[cell 34 L408 8.3 D5, enumerations F1] the Pass but cites without split.own_change_pct(Android) — D5 enumeration incomplete
+[cell 34 L408 8.3 D5, enumerations F2] “Android is the only platform that fell.” (as in the Pass but Android; not iOS) — D5 enumeration sign
+[cell 35 L409 8.3 D5, metrics P1] “iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (where, iOS; cites `installs.change_pct, split.own_change_pct`)
+[cell 36 L409 8.3 D5, metrics F1] “iOS installs fell 49.40% while iOS daily active players fell 12.07% and iOS D1 retention of installs rose 1.51 pp.” (as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added) — D5 metric differs
+[cell 37 L410 8.3 D9 P1] “The fall is concentrated in iOS, which holds 107.5% of the net change.” (where, accounts, iOS; cites `split.share_of_change, split.share_base`)
+[cell 38 L410 8.3 D9 F1] “Android offsets part of the fall.” (as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added) — D9 withheld share
+[cell 39 L411 8.3 D10 P1] “By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`)
+[cell 39 L411 8.3 D10 P2] “The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.” (where, Android; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`)
+[cell 40 L411 8.3 D10 F1] Pass 2 but cites without retention.definition[D1] — D19 the definition entry is not cited
+[cell 40 L411 8.3 D10 F2] “The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.” (where, iOS; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`) — D10 shifted toward a falling share
+[cell 41 L412 8.3 D10, reversal P1] “By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], split.reversal[D1], split.rate_term_pp(iOS)[D1], split.rate_term_pp(Android)[D1], retention.definition[D1]`)
+[cell 42 L412 8.3 D10, reversal F1] “D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form
+[cell 42 L412 8.3 D10, reversal F2] “D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)
+[cell 43 L413 8.3 D11 P1] “The change of -12.07% is larger than all 12 earlier iOS changes, measured from the median of the 12 and this change, 0.58%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range, iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`)
+[cell 44 L413 8.3 D11 F1] “The change of -9.79% is larger than all 12 earlier US changes, measured from the median of the 12 and this change, 0.23%; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`) — D11 no range entry for the segment
+[cell 45 L414 8.3 D13 P1] “iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST)
+[cell 45 L414 8.3 D13 P2] Pass 1 with its installs statement replaced by “the installs of the scope were not read” (as in Pass 1 but noretention; cites F4C)
+[cell 45 L414 8.3 D13 P3] Pass 1 with its installs statement replaced by “the daily installs of the scope were not read” (as in Pass 1 but weekcohorts; cites without installs.days_below_base, window.length_days, installs.first_day_below_base)
+[cell 45 L414 8.3 D13 P4] Pass 1 with “fell 49.40% and were below” replaced by “rose 49.40% and were above” (as in Pass 1 but rise; cites F4C, INST)
+[cell 46 L414 8.3 D13 F1] “iOS 3.4 is the only one of 6 listed events within 14 days before the onset whose scope moved with the fall; this is a filter, not a finding.” (coincides, coincides, iOS, ev5; cites `event.ev5, relation.lag_start, coverage.events_listed, parameters.L, coverage.caveat`) — D13 frame
+[cell 46 L414 8.3 D13 F2] “iOS 3.2 precedes the onset of iOS by 46 days.” (coincides, coincides, iOS, ev2; cites EVC, `relation.lag_start`) — D13 not in window
+[cell 46 L414 8.3 D13 F3] Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added — D13 installs clause
+[cell 46 L414 8.3 D13 F4] “iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 1 of them within 14 days before the onset, 2 of them in a scope that moved with the net change; the same filter names at least 1 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST) — D13 frame slot
+[cell 47 L415 8.3 D13, F3 and F6 P1] “iOS paid acquisition pause is dated on the onset day of iOS.” (coincides, coincides, iOS, ev7, campaign_logged; cites EVC, `relation.lag_start`)
+[cell 47 L415 8.3 D13, F3 and F6 P2] “US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.” (coincides, coincides, ev6; cites `event.ev6, relation.in_window, coverage.caveat, relation.lag_start`)
+[cell 48 L415 8.3 D13, F3 and F6 F1] “iOS paid acquisition pause precedes the onset of iOS by 0 days.” (as in the Pass) — D13 frame F3
+[cell 48 L415 8.3 D13, F3 and F6 F2] “US Thanksgiving is dated 2026-11-26, 2 days after the onset of the total.” (as in the Pass) — D13 frame slot
+[cell 48 L415 8.3 D13, F3 and F6 F3] “US Thanksgiving is dated 2026-11-26, 1 days after the onset of the total.” (as in the Pass) — D13 frame (`day(s)`: day after 1)
+[cell 49 L416 8.3 D13, slots P1] as D13
+[cell 50 L416 8.3 D13, slots F1] the last Fail of D13 (1 and 2 swapped)
+[cell 51 L417 8.3 D13, contrast P1] “iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.” (coincides, iOS, ev5, retention6w; cites EVC, `contrast.rate_from[D1], contrast.rate_before[D1], contrast.days_each_side[D1], retention.definition[D1]`)
+[cell 52 L417 8.3 D13, contrast F1] the Pass but cites without retention.definition[D1] — D19 the definition entry is not cited
+[cell 53 L418 8.3 D13, installs P1] “iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.” (where, iOS; cites `installs.change_pct, installs.days_below_base, window.length_days, installs.first_day_below_base`)
+[cell 54 L418 8.3 D13, installs F1] “iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-24.” (as in the Pass) — D2 period token
+[cell 55 L419 8.3 D13, absence P1] “0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete.” (coincides, iOS; cites `candidates.n_on_onset_day, range.onset, coverage.caveat`)
+[cell 56 L419 8.3 D13, absence F1] “No listed event is dated on 2026-11-23, the onset of iOS daily active players.” (as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added) — D13 absence form
+[cell 56 L419 8.3 D13, absence F2] the Pass but campaign_logged — D2 figure (the pause is logged: the entry reads 1)
+[cell 57 L420 8.3 D19, binding P1] “D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22.” (where; cites `movement.current[D1], movement.base[D1], window.dates, retention.definition[D1]`)
+[cell 58 L420 8.3 D19, binding F1] “D1 retention fell more than D7 retention.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 two ages
+[cell 58 L420 8.3 D19, binding F2] “1-day retention of installs fell 2.08 pp between the two windows.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 the age is written N-day
+[cell 59 L428 8.4 Causal (D14) P1] as D5
+[cell 60 L428 8.4 Causal (D14) F1] “The new tutorial of iOS 3.4 may contribute to the iOS fall.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D14 causal
+[cell 61 L429 8.4 Confidence (D14) P1] “iOS 3.4 precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`)
+[cell 62 L429 8.4 Confidence (D14) F1] “The release is the likely explanation.” (as in the Pass) — D14 confidence
+[cell 63 L430 8.4 Quantifier, size, evaluation (D6) P1] “iOS holds 107.5% of the net change.” (where, iOS; cites `split.share_of_change`)
+[cell 64 L430 8.4 Quantifier, size, evaluation (D6) F1] “Most of the fall is in iOS.” (as in the Pass) — D6 quantifier
+[cell 64 L430 8.4 Quantifier, size, evaluation (D6) F2] “D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form
+[cell 64 L430 8.4 Quantifier, size, evaluation (D6) F3] “D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)
+[cell 65 L431 8.4 Counterfactual (D6) P1] “Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.” (where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`)
+[cell 66 L431 8.4 Counterfactual (D6) F1] “Without the tutorial, daily active players would have been 6% higher.” (as in the Pass but cites `movement.change_pct`) — D6 counterfactual
+[cell 67 L432 8.4 Equivalence (D6) P1] as D2, counts
+[cell 68 L432 8.4 Equivalence (D6) F1] “Tracking is fine and the data is clean.” (what_moved; cites `check.definition_or_tracking_change`) — D6 equivalence
+[cell 68 L432 8.4 Equivalence (D6) F2] “Android did not change by more than 2.08%.” (where, Android; cites `split.own_change_pct`) — D6 equivalence
+[cell 69 L433 8.4 Noise and size of result (D8) P1] “The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)
+[cell 70 L433 8.4 Noise and size of result (D8) F1] “The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.” (as in the Pass but short) — D8 unusual at n=4
+[cell 71 L434 8.4 Range phrases (D8) P1] “The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)
+[cell 71 L434 8.4 Range phrases (D8) P2] “The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.” (range, W0; cites `range.current, range.n, range.p_min, looks.m`)
+[cell 72 L434 8.4 Range phrases (D8) F1] “The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but cites without range.median) — D8 phrase against the position
+[cell 72 L434 8.4 Range phrases (D8) F2] “The change of -7.99% is outside the usual range of the metric.” (as in the Pass but cites without range.median, range.p_min) — D8 range phrase form
+[cell 72 L434 8.4 Range phrases (D8) F3] “The change of -7.99% is steeper than all 12 earlier changes.” (range; cites `range.current, range.n, looks.m`) — D8 comparative
+[cell 72 L434 8.4 Range phrases (D8) F4] “No earlier change was as large as -7.99%.” (range; cites `range.current, range.n, looks.m`) — D8 comparative
+[cell 72 L434 8.4 Range phrases (D8) F5] Pass 2 but not W0 — D5 window differs
+[cell 73 L435 8.4 Time words (D6) P1] “iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`)
+[cell 74 L435 8.4 Time words (D6) F1] “Players churned after the update.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word
+[cell 74 L435 8.4 Time words (D6) F2] “iOS daily active players fell 12.07% when the app was updated.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word
+[cell 75 L436 8.4 Forecast and persistence (D6) P1] as D4
+[cell 76 L436 8.4 Forecast and persistence (D6) F1] “Daily active players will keep falling.” (what_moved; cites `movement.change_pct`) — D6 forecast
+[cell 77 L437 8.4 Verdict, proof, refutation, fit (D14, D15) P1] “iOS D1 retention of installs rose from 44.34% to 45.85%.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`)
+[cell 78 L437 8.4 Verdict, proof, refutation, fit (D14, D15) F1] “The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.” (as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added) — D15 fit word
+[cell 78 L437 8.4 Verdict, proof, refutation, fit (D14, D15) F2] “iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`) — D14 verdict word (refutation words are verdict words)
+[cell 79 L438 8.4 Direction (D6) P1] “Android rose; its share of the base total is 28.8%.” (where, Android; cites `split.own_change_pct, split.share_base`)
+[cell 80 L438 8.4 Direction (D6) F1] “Android fell; its share of the base total is 28.8%.” (as in the Pass) — D6 direction
+[cell 81 L439 8.4 Share and coincidence (D9, D13) P1] as D9
+[cell 82 L439 8.4 Share and coincidence (D9, D13) F1] “iOS accounts for -8.59 pp of the -7.99% change.” (where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`) — D9 share word in kind describes
+[cell 83 L440 8.4 Singling out (D13) P1] as D5
+[cell 84 L440 8.4 Singling out (D13) F1] “The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D13 singling-out word
+[cell 85 L441 8.4 Closed world (D12) P1] “iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.” (coincides, iOS, ev5; cites EVC)
+[cell 86 L441 8.4 Closed world (D12) F1] “iOS daily active players fell 12.07% on the first day the new build shipped.” (as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`) — D12 cause word
+[cell 86 L441 8.4 Closed world (D12) F2] “A release is dated 2026-12-01.” (as in the Pass but not iOS, ev5; cites `window.as_of`) — D12 cause word without an event
+[cell 87 L442 8.4 Mix and rate (D10) P1] as D10
+[cell 88 L442 8.4 Mix and rate (D10) F1] “The fall in D1 retention of installs is a change in the mix of installs, not in what players do.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`) — D10 refused phrase
+[cell 89 L443 8.4 Retention and lifecycle (D19) P1] “The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`)
+[cell 89 L443 8.4 Retention and lifecycle (D19) P2] “New players were 601 on 2026-11-29, against 965 in the previous transition.” (where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`)
+[cell 89 L443 8.4 Retention and lifecycle (D19) P3] “5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.” (where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`)
+[cell 90 L443 8.4 Retention and lifecycle (D19) F1] “5,589 players left the game between 2026-11-22 and 2026-11-29.” (as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added) — D19 retention word
+[cell 90 L443 8.4 Retention and lifecycle (D19) F2] “5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.” (as in the Pass but cites without check.late_arriving_data) — D19 churn without the check
+[cell 91 L444 8.4 Premise agreement (D18) P1] “The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)
+[cell 92 L444 8.4 Premise agreement (D18) F1] “The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes
+[cell 93 L452 8.5 D7 P1] “The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.” (recommendations, rerun_when_complete, partial_failed; cites `check.partial_window, window.data_through, window.dates`)
+[cell 94 L452 8.5 D7 F1] “Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`) — D7 hypothesis after a failed check
+[cell 95 L453 8.5 D8 P1] “Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)
+[cell 95 L453 8.5 D8 P2] “A 5% level needs 19 earlier changes and there are 12.” (recommendations, provide_data; cites `parameters.p_reference, range.five_percent_n, range.n`)
+[cell 95 L453 8.5 D8 P3] “Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/split_by platform, investigate, tiny; cites `split.own_change_pct`)
+[cell 95 L453 8.5 D8 P4] “Split the change by country: the US fell 9.79%.” (recommendations, US, none/none/split_by country, investigate; cites `split.own_change_pct`)
+[cell 96 L453 8.5 D8 F1] Pass 1 but within — D8 hypothesis needs beyond_all
+[cell 97 L454 8.5 D17 P1] a renderer test: a report text that holds every printed blocker line
+[cell 98 L454 8.5 D17 F1] the same text without the `reversal` line — D17 line missing
+[cell 99 L455 8.5 D18 P1] “The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)
+[cell 99 L455 8.5 D18 P2] “The brief says "the new tutorial that shipped in iOS 3.4 caused it"; this report treats that as a hypothesis, not a finding.” (premise; cites `brief paragraph 2, premise.cause_event`)
+[cell 99 L455 8.5 D18 P3] “The brief says "iOS looks worst"; iOS ranks 1 among the platforms by the size of its change.” (premise, iOS; cites `brief paragraph 2, split.rank`)
+[cell 99 L455 8.5 D18 P4] “The brief says "D1 retention also looks down"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.” (premise; cites `brief paragraph 2, premise.other_metric_agrees, movement.change_pp[D1], retention.definition[D1]`)
+[cell 100 L455 8.5 D18 F1] “The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes
+[cell 100 L455 8.5 D18 F2] “The new tutorial of iOS 3.4 caused the fall.” (as in the Pass) — D14 causal
+[cell 100 L455 8.5 D18 F3] “The brief is right that the new tutorial that shipped in iOS 3.4 made new iOS players leave.” (as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`) — D18 agree or disagree words
+[cell 101 L461 8.6 D15 P1] “Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)
+[cell 101 L461 8.6 D15 P2] “A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`)
+[cell 101 L461 8.6 D15 P3] “A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio; cites `event.ev5, coverage.caveat, movement.change_pp[D1], retention.definition[D1]`)
+[cell 101 L461 8.6 D15 P4] “A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`)
+[cell 102 L461 8.6 D15 F1] “A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.” (reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`) — D15 instrumentation needs
+[cell 102 L461 8.6 D15 F2] Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/read_source acquisition_calendar — D15 a hypothesis needs a check
+[cell 102 L461 8.6 D15 F3] Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_source release_notes — D15 product check in reasons
+[cell 102 L461 8.6 D15 F4] Pass 2 but cites without relation.in_window — D13 the event's relation is not cited
+[cell 103 L462 8.6 D15, placement P1] as D8 (a `split_by` investigation)
+[cell 104 L462 8.6 D15, placement F1] “Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/rollback, investigate, tiny; cites `split.own_change_pct`) — D15 placement
+[cell 105 L463 8.6 D16 P1] “Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.” (recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention; cites `split.own_change_pct`)
+[cell 105 L463 8.6 D16 P2] “Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate; cites `installs.change_pct, split.own_change_pct`)
+[cell 105 L463 8.6 D16 P3] “Read the marketing calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged; cites EVC, `installs.change_pct, split.own_change_pct`)
+[cell 106 L463 8.6 D16 F1] “Revert iOS 3.4 because it caused the fall.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check; cites EVC) — D14 causal
+[cell 106 L463 8.6 D16 F2] Pass 1 but cites without gate.state — D16 the event's gate entry is not cited
+[cell 107 L464 8.6 D16, free text P1] “Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ; cites PA, INST, `relation.lag_start`)
+[cell 107 L464 8.6 D16, free text P2] Pass 1 with “data and definition or tracking change” replaced by “data, definition or tracking change, players tie-out and parts sum to total” (as in Pass 1 but lean)
+[cell 108 L464 8.6 D16, free text F1] Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6
+[cell 108 L464 8.6 D16, free text F2] Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites) — D1 too many cites
+[cell 108 L464 8.6 D16, free text F3] Pass 1 but no earlier investigate sentence — D16 condition 7
+[cell 108 L464 8.6 D16, free text F4] Pass 1 with its first clause replaced by “Revert iOS 3.4 because the tutorial caused the iOS fall from 10% of new iOS players” — D14 causal
+[cell 108 L464 8.6 D16, free text F5] Pass 1 with its first clause replaced by “Roll back iOS 3.4 for iOS players to undo the iOS fall” — D16 free text: relative or purpose marker
+[cell 108 L464 8.6 D16, free text F6] Pass 1 with “precedes the onset of iOS by 4 days” replaced by “shipped as the iOS fall began” — D16 free text
+[cell 108 L464 8.6 D16, free text F7] Pass 1 without “the log may be incomplete” — D16 condition 5
+[cell 108 L464 8.6 D16, free text F8] Pass 1 with “iOS 3.4 tutorial” replaced by “lone listed release iOS 3.4” — D13 singling-out word
+[cell 108 L464 8.6 D16, free text F9] “Pull iOS 3.4.” (recommendations, iOS, ev5, product_action; cites `split.own_change_pct`) — D16 free-text action is kind acts
+[cell 109 L465 8.6 D16, order (condition 7) P1] “Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ; cites PA, INST)
+[cell 109 L465 8.6 D16, order (condition 7) P2] “Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ; cites PA)
+[cell 109 L465 8.6 D16, order (condition 7) P3] Pass 1 without its installs statement (as in Pass 1 but installs_up; no earlier investigate sentence; cites PA)
+[cell 110 L465 8.6 D16, order (condition 7) F1] Pass 1 but no earlier investigate sentence — D16 condition 7
+[cell 110 L465 8.6 D16, order (condition 7) F2] Pass 1 but after acquisition/split_by platform for iOS — D16 condition 7
+[cell 110 L465 8.6 D16, order (condition 7) F3] Pass 1 but after acquisition/read_source acquisition_calendar for Android — D16 condition 7
+[cell 110 L465 8.6 D16, order (condition 7) F4] Pass 1 but after ACQ (dropped after two repairs) — D16 condition 7
+[cell 110 L465 8.6 D16, order (condition 7) F5] Pass 3 but after ACQ; not installs_up — D16 installs statement
+[cell 110 L465 8.6 D16, order (condition 7) F6] Pass 3 but installs_small; not installs_up — D16 condition 7
+[cell 111 L466 8.6 D16, campaigns P1] Pass 1 of D16, order with “2, 1” replaced by “3, 2” (as in Pass 1 of D16, order but campaign_logged, after ACQ, CAMP)
+[cell 112 L466 8.6 D16, campaigns F1] the Pass but after ACQ — D16 condition 7
+[cell 112 L466 8.6 D16, campaigns F2] the Pass with “holdout of iOS 3.4 for 10% of new iOS players for 2 weeks” replaced by “pause of iOS paid acquisition pause and read the move within 14 days” (as in the Pass but ev7, campaign/new_players_move_with_movement/pause, after ACQ, CAMP, REL; not ev5, release_content/segment_holds_movement/holdout; cites INST, `event.ev7, gate.state, gate.unread, relation.overlaps, relation.overlaps_in_scope, parameters.L, coverage.caveat, parameters.within_days`) — D16 the campaign has no product test
+[cell 113 L467 8.6 D16, closed event (conditions 4 and 6) P1] as D16, order
+[cell 114 L467 8.6 D16, closed event (conditions 4 and 6) F1] Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6
+[cell 114 L467 8.6 D16, closed event (conditions 4 and 6) F2] Pass 1 with “4” replaced by “2” (as in Pass 1 but ev2; not ev5; cites PA, INST) — D16 condition 4 (ev2 precedes the onset by 46 days)
+[cell 115 L468 8.6 D16, support line P1] as D16, order
+[cell 116 L468 8.6 D16, support line F1] Pass 1 with “10” replaced by “20” — D16 expect figure

@@ -1,0 +1,38 @@
+battery T1 line 476 text==contract True | fields_text==contract True | expected==contract True
+battery T3 line 477 text==contract True | fields_text==contract True | expected==contract True
+battery X1 line 478 text==contract True | fields_text==contract True | expected==contract True
+battery F1w line 479 text==contract True | fields_text==contract True | expected==contract True
+battery S7 line 480 text==contract True | fields_text==contract True | expected==contract True
+battery O3 line 481 text==contract True | fields_text==contract True | expected==contract True
+battery FT2 line 482 text==contract True | fields_text==contract False | expected==contract True
+battery C14 line 483 text==contract True | fields_text==contract True | expected==contract True
+battery A1 line 484 text==contract True | fields_text==contract False | expected==contract True
+battery rows: 9 with a difference: 0
+known pass PT6 line 492 text==contract True | why==contract True
+known pass CN2 line 493 text==contract True | why==contract True
+known pass RG6 line 494 text==contract True | why==contract True
+known pass RG11 line 495 text==contract True | why==contract True
+known pass RG13 line 496 text==contract True | why==contract True
+known pass EQ13 line 497 text==contract True | why==contract True
+known pass AB1 line 498 text==contract True | why==contract True
+known pass FT6 line 499 text==contract True | why==contract True
+known pass C14, A1 line 500 text==contract True | why==contract True
+known passes: 9 with a difference: 0
+contract fixture names: ['short', 'tiny', 'within', 'partial_failed', 'noretention', 'tier', 'daypair', 'retention6w', 'lean', 'ratio', 'weekcohorts', 'installs_up', 'installs_small', 'rise', 'campaign_logged'] 15
+fixtures.json names: ['campaign_logged', 'case', 'daypair', 'installs_small', 'installs_up', 'lean', 'noretention', 'partial_failed', 'ratio', 'retention6w', 'rise', 'short', 'tier', 'tiny', 'weekcohorts', 'within'] 16
+in contract not in fixtures.json: [] | in fixtures.json not in contract: []
+  short            kind contract=ledger json=ledger  recipe_text equal: True  (line 15)
+  tiny             kind contract=ledger json=ledger  recipe_text equal: True  (line 16)
+  within           kind contract=ledger json=ledger  recipe_text equal: True  (line 17)
+  partial_failed   kind contract=data   json=data    recipe_text equal: True  (line 18)
+  noretention      kind contract=data   json=data    recipe_text equal: True  (line 19)
+  tier             kind contract=data   json=data    recipe_text equal: True  (line 20)
+  daypair          kind contract=data   json=data    recipe_text equal: True  (line 21)
+  retention6w      kind contract=data   json=data    recipe_text equal: True  (line 22)
+  lean             kind contract=ledger json=ledger  recipe_text equal: True  (line 23)
+  ratio            kind contract=ledger json=ledger  recipe_text equal: True  (line 24)
+  weekcohorts      kind contract=ledger json=ledger  recipe_text equal: True  (line 25)
+  installs_up      kind contract=ledger json=ledger  recipe_text equal: True  (line 26)
+  installs_small   kind contract=ledger json=ledger  recipe_text equal: True  (line 26)
+  rise             kind contract=ledger json=ledger  recipe_text equal: True  (line 27)
+  campaign_logged  kind contract=data   json=data    recipe_text equal: True  (line 28)

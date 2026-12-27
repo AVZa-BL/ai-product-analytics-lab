@@ -1,0 +1,994 @@
+{
+ "about": "one record per contract section 1 fixture (15) plus the case; puts/removes in machine form, locations written by locations.make of the built T17 package; 'precision' says how exactly the contract fixes a value (exact: written; inferred: derived by me; form_only: the contract gives a form but no text)",
+ "contract": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/base2/analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md",
+ "fixtures": [
+  {
+   "name": "case",
+   "kind": "data",
+   "is_case": true,
+   "contract_line": 11,
+   "recipe_text": "Tiny Kingdoms: sim.py seed 44, make_files.py, gen_retention.py (contract lines 9 to 11)",
+   "families_touched": [
+    "all"
+   ],
+   "flags_needed": [
+    "--header",
+    "--brief",
+    "--breakdown",
+    "--retention",
+    "--changelog",
+    "--players"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "what_changes": "The base: the seven committed generator files (file set B uses header, brief, breakdown, retention, changelog, players); the ledger of the ledger recipes is the case ledger of set B.",
+   "t17_ledger_entries": 148,
+   "t17_entries_by_family": {
+    "paragraph": 2,
+    "line": 18,
+    "parameters": 20,
+    "window": 10,
+    "check": 10,
+    "movement": 4,
+    "split": 54,
+    "range": 18,
+    "looks": 5,
+    "premise": 7
+   }
+  },
+  {
+   "name": "short",
+   "kind": "ledger",
+   "contract_line": 15,
+   "recipe_text": "the total's `range.n` is 4 and `range.p_min` 0.2000",
+   "families_touched": [
+    "range"
+   ],
+   "puts": [
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"n\"",
+     "notation": "range.n (total, W1)",
+     "field": "text",
+     "value": "4",
+     "class": "cnt",
+     "contract_line": 15,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E120",
+      "text": "12"
+     },
+     "note": ""
+    },
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"p_min\"",
+     "notation": "range.p_min (total, W1)",
+     "field": "text",
+     "value": "0.2000",
+     "class": "p4",
+     "contract_line": 15,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E121",
+      "text": "0.0769"
+     },
+     "note": ""
+    }
+   ],
+   "removes": [],
+   "not_stated_by_the_contract": [
+    "median, min, max, position, onset, onset_days, five_percent_n and every W0 entry: read as unchanged (the D8 Fail at line 433 quotes median 0.49 at n=4)",
+    "which window: 'the total' read as W1, the headline"
+   ],
+   "what_changes": "The total's history is cut to 4 earlier changes, so range.n reads 4 and p_min 0.2000 (the smallest p a check on 4 earlier changes can give).",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    433
+   ],
+   "real_run_t17": {
+    "how": "breakdown cut to the last 42 days",
+    "range_W1": {
+     "W1.current": "-7.99",
+     "W1.n": "4",
+     "W1.p_min": "0.2000",
+     "W1.five_percent_n": "19",
+     "W1.median": "0.49",
+     "W1.min": "0.14",
+     "W1.max": "2.36",
+     "W1.position": "beyond_all",
+     "W1.onset": "2026-11-25",
+     "W1.onset_days": "5"
+    }
+   }
+  },
+  {
+   "name": "tiny",
+   "kind": "ledger",
+   "contract_line": 16,
+   "recipe_text": "the total's `range.n` is 2, `range.p_min` 0.3333, `position` `cannot_be_judged`, `onset` `none`",
+   "families_touched": [
+    "range"
+   ],
+   "puts": [
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"n\"",
+     "notation": "range.n (total, W1)",
+     "field": "text",
+     "value": "2",
+     "class": "cnt",
+     "contract_line": 16,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E120",
+      "text": "12"
+     },
+     "note": ""
+    },
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"p_min\"",
+     "notation": "range.p_min (total, W1)",
+     "field": "text",
+     "value": "0.3333",
+     "class": "p4",
+     "contract_line": 16,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E121",
+      "text": "0.0769"
+     },
+     "note": ""
+    },
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"position\"",
+     "notation": "range.position (total, W1)",
+     "field": "text",
+     "value": "cannot_be_judged",
+     "class": "words",
+     "contract_line": 16,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E126",
+      "text": "beyond_all"
+     },
+     "note": ""
+    },
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"onset\"",
+     "notation": "range.onset (total, W1)",
+     "field": "text",
+     "value": "none",
+     "class": "words",
+     "contract_line": 16,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E127",
+      "text": "2026-11-25"
+     },
+     "note": ""
+    }
+   ],
+   "removes": [],
+   "not_stated_by_the_contract": [
+    "onset_days: the case holds 5; the contract (3.4) says onset_days is 1 to 13 and exists with an onset date; with onset none it should not exist: recipe silent",
+    "median, min, max, looks.k, and the relation and candidates entries (4.9 says the family exists only at beyond_all; D8 says 'below n_min: no onset, no relation'): recipe silent, families touched lists range only"
+   ],
+   "what_changes": "The total's history is 2 earlier changes, so range.n is 2, p_min 0.3333, position cannot_be_judged and onset none.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    453,
+    462
+   ],
+   "real_run_t17": {
+    "how": "breakdown cut to the last 28 days",
+    "range_W1": {
+     "W1.current": "-7.99",
+     "W1.n": "2",
+     "W1.p_min": "0.3333",
+     "W1.five_percent_n": "19",
+     "W1.median": "0.14",
+     "W1.min": "0.14",
+     "W1.max": "0.49",
+     "W1.position": "cannot_be_judged"
+    },
+    "looks": {
+     "m": "2",
+     "k": "0",
+     "m_series": "2",
+     "m_intervals": "0",
+     "m_contrasts": "0"
+    }
+   }
+  },
+  {
+   "name": "within",
+   "kind": "ledger",
+   "contract_line": 17,
+   "recipe_text": "the total's `range.position` is `within`",
+   "families_touched": [
+    "range"
+   ],
+   "puts": [
+    {
+     "location": "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"position\"",
+     "notation": "range.position (total, W1)",
+     "field": "text",
+     "value": "within",
+     "class": "words",
+     "contract_line": 17,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E126",
+      "text": "beyond_all"
+     },
+     "note": ""
+    }
+   ],
+   "removes": [],
+   "not_stated_by_the_contract": [
+    "onset (2026-11-25) and onset_days (5): the recipe leaves them; 4.3 gives onset entries for beyond_all only; the real T17 code builds neither at within (run: current 2026-11-16..2026-11-22 against 2026-11-09..2026-11-15 gave position within and no onset entry)",
+    "relation, candidates: same remark as tiny"
+   ],
+   "what_changes": "The total's current change sits inside the earlier ones, so range.position reads within.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    453,
+    494
+   ],
+   "real_run_t17": {
+    "how": "windows moved back a week (current 2026-11-16..2026-11-22)",
+    "range_W1": {
+     "current": "0.14",
+     "n": "11",
+     "p_min": "0.0833",
+     "position": "within",
+     "onset": "(no entry)",
+     "onset_days": "(no entry)"
+    },
+    "actions": [
+     "provide_data",
+     "monitor"
+    ]
+   }
+  },
+  {
+   "name": "partial_failed",
+   "kind": "data",
+   "contract_line": 18,
+   "recipe_text": "`data_through` 2026-11-29 14:00; `partial_window` `failed`; the `W1` entries of `movement`, `split`, `range`, `relation`, `candidates`, `installs`, `retention`, `contrast` withheld",
+   "families_touched": [
+    "window",
+    "check` and those"
+   ],
+   "flags_needed": [
+    "--header (data_through: 2026-11-29 14:00)",
+    "--breakdown",
+    "--brief",
+    "--changelog",
+    "--retention",
+    "--players"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "yes (header edit only): check partial_window 'failed: data_through 2026-11-29 14:00 is before the end of the last day 2026-11-29', W1 movement/range/split withheld; relation, candidates, installs, retention, contrast do not exist at T17",
+   "file_edit": "header line `data_through: 2026-11-29 14:00` added (2.2: ISO timestamp in time_zone)",
+   "what_changes": "The header gives data_through 2026-11-29 14:00, so partial_window fails and the W1 entries of movement, split, range, relation, candidates, installs, retention and contrast are withheld.",
+   "used_in_contract_lines": [
+    452
+   ]
+  },
+  {
+   "name": "noretention",
+   "kind": "data",
+   "contract_line": 19,
+   "recipe_text": "no `--retention`, no `--players`: no entries of the retention metric, `installs`, `contrast`, `lifecycle`; `players_tie_out` `not_checkable`; `looks` m 4, k 2",
+   "families_touched": [
+    "check",
+    "looks"
+   ],
+   "flags_needed": [
+    "--header",
+    "--breakdown",
+    "--brief",
+    "--changelog"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "yes as T17 baseline: the T17 run reads neither file (no flag); entries 141 (T17 baseline); looks m 2 k 1 (contract: m 4 k 2 needs the relation and premise looks that T17 lacks)",
+   "file_edit": "no --retention and no --players flag",
+   "what_changes": "The run is given no retention table and no players file, so the retention metric, installs, contrast and lifecycle entries are absent, players_tie_out is not_checkable and looks reads m 4, k 2.",
+   "used_in_contract_lines": [
+    414,
+    463,
+    465
+   ]
+  },
+  {
+   "name": "tier",
+   "kind": "data",
+   "contract_line": 20,
+   "recipe_text": "a third dimension `tier` whose value is the digit-only name `2`",
+   "families_touched": [
+    "split"
+   ],
+   "flags_needed": [
+    "--header",
+    "--breakdown (with a third dimension column tier)"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "yes with a labelled assumption (one value, 2): 153 entries (24 more split entries); the tier=2 own_change_pct is -7.99, not -3.10",
+   "file_edit": "a column `tier` whose value is the digit-only name 2 (contract line 20 gives no more)",
+   "what_changes": "The breakdown gets a third dimension tier with a segment whose name is the digits 2, so a digit-only segment value reaches the split entries and the figure rules.",
+   "used_in_contract_lines": [
+    383
+   ],
+   "only_row_that_uses_it": "D2, digit-only names (contract line 383): 'Tier `2` fell 3.10%.' cites split.own_change_pct; the Fail 'Tier 2 fell 3.10%.' is refused as a bare figure",
+   "inferred_ledger_form": {
+    "reading": "the row needs one split entry whose location holds the digit-only name 2 and whose own_change_pct is -3.10 (the sentence writes the magnitude after 'fell'); the contract gives no data that produces it (tier_probe.py: no natural grouping gives -3.10)",
+    "puts": [
+     {
+      "location": "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"tier\"|seg=\"tier=2\"|stat=\"own_change_pct\"",
+      "notation": "split.own_change_pct (tier=2)",
+      "field": "text",
+      "value": "-3.10",
+      "class": "pct2",
+      "contract_line": 383,
+      "precision": "inferred",
+      "case_entry_at_t17": null,
+      "note": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "daypair",
+   "kind": "data",
+   "contract_line": 21,
+   "recipe_text": "current 2026-11-29 against 2026-11-22 (`basis` `day_vs_week_earlier`); the case's players file",
+   "families_touched": [
+    "window",
+    "lifecycle"
+   ],
+   "flags_needed": [
+    "--header (basis: day_vs_week_earlier, no current/base keys) or --current/--base",
+    "--current 2026-11-29",
+    "--base 2026-11-22",
+    "--breakdown",
+    "--players"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "yes without --players (no flag at T17): window dates and W1 range change; lifecycle not computed (nothing computes it at T17)",
+   "file_edit": "windows 2026-11-29 against 2026-11-22, basis day_vs_week_earlier; the case's players file",
+   "what_changes": "The windows are one day each (2026-11-29 against the same weekday a week earlier), so there is no onset or relation and the lifecycle entries read the players file for that day pair.",
+   "used_in_contract_lines": [
+    443
+   ]
+  },
+  {
+   "name": "retention6w",
+   "kind": "data",
+   "contract_line": 22,
+   "recipe_text": "42 cohort days (2026-10-19 to 2026-11-29) at D1 only; its two case weeks equal the case's D1 rows (0 of 42 differ)",
+   "families_touched": [
+    "contrast` (ev4",
+    "ev5)",
+    "installs` (onset)",
+    "relation` (installs lag)",
+    "range",
+    "looks` (m 10",
+    "k 5)"
+   ],
+   "flags_needed": [
+    "--header",
+    "--breakdown",
+    "--changelog",
+    "--retention (retention6w.csv)"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "no: no --retention flag and no computation; the door reads the file and the ledger is unchanged",
+   "file_edit": "the retention file is retention6w.csv (gen_retention.py) in place of retention.csv",
+   "what_changes": "The retention table holds 42 cohort days at D1 only, so contrast (ev4, ev5), installs_onset, installs_lag and a range of the retention metric exist and looks reads m 10, k 5.",
+   "used_in_contract_lines": [
+    417,
+    464,
+    467
+   ]
+  },
+  {
+   "name": "lean",
+   "kind": "ledger",
+   "contract_line": 23,
+   "recipe_text": "no `(total)` row, no players file: `parts_sum_to_total` and `players_tie_out` `not_checkable` (five checks in all); the case's retention table",
+   "families_touched": [
+    "check",
+    "gate"
+   ],
+   "puts": [
+    {
+     "location": "check|name=\"parts_sum_to_total\"|stat=\"state\"",
+     "notation": "check.parts_sum_to_total",
+     "field": "text",
+     "value": "not_checkable: <reason>; checkable with: <input>",
+     "class": "words",
+     "contract_line": 23,
+     "precision": "form_only",
+     "case_entry_at_t17": {
+      "id": "E54",
+      "text": "passed"
+     },
+     "note": "the contract gives the form (3.4) but no reason text for this check; the built T17 text on a breakdown without (total) rows is 'not_checkable: the breakdown has no (total) row; checkable with: a (total) row in the breakdown'"
+    },
+    {
+     "location": "check|name=\"players_tie_out\"|stat=\"state\"",
+     "notation": "check.players_tie_out",
+     "field": "text",
+     "value": "not_checkable: <reason>; checkable with: <input>",
+     "class": "words",
+     "contract_line": 23,
+     "precision": "form_only",
+     "case_entry_at_t17": {
+      "id": "E57",
+      "text": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown"
+     },
+     "note": "the built T17 text is 'not_checkable: no players file was given; checkable with: a players file and a matching breakdown' (E57 on the T17 case, which has no players file)"
+    },
+    {
+     "location": "check|name=\"(all)\"|stat=\"n_passed\"",
+     "notation": "check.(all).n_passed",
+     "field": "text",
+     "value": "2",
+     "class": "cnt",
+     "contract_line": 23,
+     "precision": "inferred",
+     "case_entry_at_t17": {
+      "id": "E58",
+      "text": "3"
+     },
+     "note": "from the case 4 passed (set B) minus the two; the real T17 run without (total) rows and without players gave n_passed 2, n_failed 0, n_not_checkable 5"
+    },
+    {
+     "location": "check|name=\"(all)\"|stat=\"n_failed\"",
+     "notation": "check.(all).n_failed",
+     "field": "text",
+     "value": "0",
+     "class": "cnt",
+     "contract_line": 23,
+     "precision": "inferred",
+     "case_entry_at_t17": {
+      "id": "E59",
+      "text": "0"
+     },
+     "note": ""
+    },
+    {
+     "location": "check|name=\"(all)\"|stat=\"n_not_checkable\"",
+     "notation": "check.(all).n_not_checkable",
+     "field": "text",
+     "value": "5",
+     "class": "cnt",
+     "contract_line": 23,
+     "precision": "inferred",
+     "case_entry_at_t17": {
+      "id": "E60",
+      "text": "4"
+     },
+     "note": "read 'five checks in all' as five not_checkable (the case has 3: partial window, late-arriving data, definition or tracking change)"
+    }
+   ],
+   "removes": [],
+   "gate_effect": "gate.unread of every event (6 in the case) gains the two names; the contract names the short names (section 6 table: 'parts sum to total', 'players tie-out') and does not give the order",
+   "not_stated_by_the_contract": [
+    "the base ledger: the case with the full file set B (players file present), since lean says 'no players file' as a change",
+    "gate.unread text and order"
+   ],
+   "what_changes": "The breakdown has no (total) row and there is no players file, so parts_sum_to_total and players_tie_out are not_checkable and five of the seven checks are not checkable.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    464
+   ],
+   "real_run_t17": {
+    "how": "breakdown without the (total) rows (no players file as at T17)",
+    "checks": {
+     "parts_sum_to_total.state": "not_checkable: the breakdown has no (total) row; checkable with: a (total) row in the breakdown",
+     "players_tie_out.state": "not_checkable: no players file was given; checkable with: a players file and a matching breakdown",
+     "(all).n_passed": "2",
+     "(all).n_failed": "0",
+     "(all).n_not_checkable": "5"
+    }
+   }
+  },
+  {
+   "name": "ratio",
+   "kind": "ledger",
+   "contract_line": 24,
+   "recipe_text": "the headline is `D1 retention of installs` (six-week table): no `relation` or `candidates` entry; every `gate.state` reads `closed: relations are computed for additive headlines`",
+   "families_touched": [
+    "relation",
+    "candidates",
+    "gate"
+   ],
+   "puts": [
+    {
+     "location": "gate|ev=\"ev1\"|stat=\"state\"",
+     "notation": "gate.state (ev1)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "gate|ev=\"ev2\"|stat=\"state\"",
+     "notation": "gate.state (ev2)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "gate|ev=\"ev3\"|stat=\"state\"",
+     "notation": "gate.state (ev3)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "gate|ev=\"ev4\"|stat=\"state\"",
+     "notation": "gate.state (ev4)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "gate|ev=\"ev5\"|stat=\"state\"",
+     "notation": "gate.state (ev5)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "gate|ev=\"ev6\"|stat=\"state\"",
+     "notation": "gate.state (ev6)",
+     "field": "text",
+     "value": "closed: relations are computed for additive headlines",
+     "class": "words",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    }
+   ],
+   "removes": [
+    {
+     "location": "relation|*",
+     "notation": "every relation entry (W1)",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "pattern: every location of family relation"
+    },
+    {
+     "location": "candidates|*",
+     "notation": "every candidates entry (W1)",
+     "contract_line": 24,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "pattern: every location of family candidates"
+    }
+   ],
+   "not_stated_by_the_contract": [
+    "the base ledger: 'six-week table' read as file set C (retention6w); the headline would be the retention metric, 'D1 retention of installs': movement, split, funnel and range entries of a ratio headline are not part of the recipe",
+    "gate.rival and gate.unread of each event"
+   ],
+   "what_changes": "The headline is the D1 retention (a ratio), so no relation or candidates entry exists and every event's gate.state reads closed: relations are computed for additive headlines.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    461
+   ]
+  },
+  {
+   "name": "weekcohorts",
+   "kind": "ledger",
+   "contract_line": 25,
+   "recipe_text": "7-day cohorts: no `first_day_below_base`, `days_below_base`, `installs_onset`",
+   "families_touched": [
+    "installs"
+   ],
+   "puts": [],
+   "removes": [
+    {
+     "location": "installs|win=\"W1\"|seg=\"all\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (all)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|seg=\"all\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (all)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|seg=\"all\"|stat=\"installs_onset\"",
+     "notation": "installs.installs_onset (all)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (platform=iOS)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (platform=iOS)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"installs_onset\"",
+     "notation": "installs.installs_onset (platform=iOS)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (platform=Android)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (platform=Android)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"installs_onset\"",
+     "notation": "installs.installs_onset (platform=Android)",
+     "contract_line": 25,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "all rows (all, iOS, Android): read from the family rule of 3.4 (day-grain cohorts only)"
+    }
+   ],
+   "not_stated_by_the_contract": [
+    "installs_onset exists only with 7*k_weeks+14 = 42 days (3.4): the two-week case ledger holds none, so those three removes match nothing; a harness that raises on a remove matching nothing must tolerate them",
+    "relation.installs_lag (exists only with an installs_onset date): not mentioned"
+   ],
+   "what_changes": "The cohorts are 7-day, so the daily installs timing entries (first_day_below_base, days_below_base, installs_onset) do not exist.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    414
+   ]
+  },
+  {
+   "name": "installs_up",
+   "kind": "ledger",
+   "contract_line": 26,
+   "recipe_text": "iOS `installs.change_pct` +15.00%, or +4.00% (under `move_floor`); `first_day_below_base` `none`, `days_below_base` 0",
+   "families_touched": [
+    "installs"
+   ],
+   "puts": [
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+     "notation": "installs.change_pct (iOS)",
+     "field": "text",
+     "value": "15.00",
+     "class": "pct2",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "contract writes +15.00%; pct2 text has no plus sign (case texts such as range.median 0.49)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (iOS)",
+     "field": "text",
+     "value": "none",
+     "class": "words",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (iOS)",
+     "field": "text",
+     "value": "0",
+     "class": "cnt",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    }
+   ],
+   "removes": [],
+   "not_stated_by_the_contract": [
+    "installs.base and installs.current (iOS) are not changed (the case holds the base and current sums); the contract does not say whether they should follow change_pct",
+    "whether the iOS segment row carries dim=platform in its location (the grammar allows dim optional; the T17 split entries carry dim)"
+   ],
+   "what_changes": "iOS installs rose 15.00% (above move_floor) with no day below the base week.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    465
+   ]
+  },
+  {
+   "name": "installs_small",
+   "kind": "ledger",
+   "contract_line": 26,
+   "recipe_text": "iOS `installs.change_pct` +15.00%, or +4.00% (under `move_floor`); `first_day_below_base` `none`, `days_below_base` 0",
+   "families_touched": [
+    "installs"
+   ],
+   "puts": [
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+     "notation": "installs.change_pct (iOS)",
+     "field": "text",
+     "value": "4.00",
+     "class": "pct2",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "contract writes +4.00% (under move_floor 10.0)"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (iOS)",
+     "field": "text",
+     "value": "none",
+     "class": "words",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (iOS)",
+     "field": "text",
+     "value": "0",
+     "class": "cnt",
+     "contract_line": 26,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    }
+   ],
+   "removes": [],
+   "not_stated_by_the_contract": [
+    "same as installs_up"
+   ],
+   "what_changes": "iOS installs rose 4.00% (under move_floor) with no day below the base week.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    465
+   ]
+  },
+  {
+   "name": "rise",
+   "kind": "ledger",
+   "contract_line": 27,
+   "recipe_text": "the headline rose (`movement.change` 454.3, `change_pct` 7.99); iOS installs +49.40%, `first_day_above_base` 2026-11-23, `days_above_base` 7 in place of the `below` entries",
+   "families_touched": [
+    "movement",
+    "installs"
+   ],
+   "puts": [
+    {
+     "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change\"",
+     "notation": "movement.change",
+     "field": "text",
+     "value": "454.3",
+     "class": "val",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E63",
+      "text": "-454.3"
+     },
+     "note": ""
+    },
+    {
+     "location": "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change_pct\"",
+     "notation": "movement.change_pct",
+     "field": "text",
+     "value": "7.99",
+     "class": "pct2",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": {
+      "id": "E64",
+      "text": "-7.99"
+     },
+     "note": ""
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+     "notation": "installs.change_pct (iOS)",
+     "field": "text",
+     "value": "49.40",
+     "class": "pct2",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "the case holds -49.40"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_above_base\"",
+     "notation": "installs.first_day_above_base (iOS)",
+     "field": "text",
+     "value": "2026-11-23",
+     "class": "words",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_above_base\"",
+     "notation": "installs.days_above_base (iOS)",
+     "field": "text",
+     "value": "7",
+     "class": "cnt",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    }
+   ],
+   "removes": [
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+     "notation": "installs.first_day_below_base (iOS)",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": "'in place of the below entries': read for iOS only"
+    },
+    {
+     "location": "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+     "notation": "installs.days_below_base (iOS)",
+     "contract_line": 27,
+     "precision": "exact",
+     "case_entry_at_t17": null,
+     "note": ""
+    }
+   ],
+   "not_stated_by_the_contract": [
+    "movement.base and movement.current, the split entries and the range entries of a rising headline are not mentioned (read as unchanged)",
+    "whether the all and Android rows also take above entries in place of below ones (the family rule at 3.4 says every row does for a rising headline; the recipe prints the iOS figures only)"
+   ],
+   "what_changes": "The headline rose 454.3 (7.99%) and iOS installs rose 49.40%, with above-base entries in place of the below-base ones.",
+   "flags_needed": "none (ledger recipe: overrides entries of the case ledger of set B)",
+   "used_in_contract_lines": [
+    414
+   ]
+  },
+  {
+   "name": "campaign_logged",
+   "kind": "data",
+   "contract_line": 28,
+   "recipe_text": "the pause is logged: ev7, 2026-11-23, campaign, scope platform=iOS, \"iOS paid acquisition pause: iOS paid user acquisition paused\"; seven events",
+   "families_touched": [
+    "event",
+    "relation",
+    "candidates",
+    "coverage",
+    "gate"
+   ],
+   "flags_needed": [
+    "--header",
+    "--breakdown",
+    "--changelog (the 7-row log)",
+    "--retention"
+   ],
+   "flags_present_at_T17": [
+    "--header",
+    "--breakdown",
+    "--current",
+    "--base",
+    "--no-model",
+    "--out",
+    "--force",
+    "--help"
+   ],
+   "runnable_at_T17": "no: no --changelog flag and no computation; the door reads the file and the ledger is unchanged",
+   "file_edit": "row appended to changelog.csv: 2026-11-23,,campaign,platform=iOS,,iOS paid acquisition pause: iOS paid user acquisition paused",
+   "what_changes": "The change log holds a seventh event, ev7, the iOS paid acquisition pause on 2026-11-23, so n_on_onset_day reads 1, ev7 has a relation and a gate entry and the campaign gate clause applies.",
+   "used_in_contract_lines": [
+    415,
+    419,
+    463,
+    466
+   ]
+  }
+ ]
+}

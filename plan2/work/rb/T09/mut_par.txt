@@ -1,0 +1,1 @@
+The writers made **170 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 155 were refused by at least one test and 15 were refused by no test; the 15 are listed with the reason given for it under *Mutation evidence*.

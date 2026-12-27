@@ -1,0 +1,101 @@
+printed cells with a full bracket parsed: 126  with a difference in an explicit field: 18
+   (5, 'unparsed token', 'as in the Pass but cites without movement.change_pct and with coverage.events_listed added')
+   (9, 'unparsed token', 'as in the Pass')
+   (15, 'unparsed token', 'as in the Pass')
+   (15, 'D2-digit', [('fixture', 'case', 'tier')])
+   (17, 'unparsed token', 'as in the Pass')
+   (19, 'unparsed token', 'as in the Pass')
+   (21, 'unparsed token', 'as in the Pass but cites `movement.change_pct')
+   (21, 'unparsed token', 'movement.change_pp[D1]')
+   (21, 'unparsed token', 'retention.definition[D1]`')
+   (23, 'unparsed token', 'as in the Pass')
+   (23, 'D2-lists', [('action', 'none', 'provide_data')])
+   (25, 'unparsed token', 'as in the Pass but Android; not iOS')
+   (31, 'unparsed token', 'as in the Pass')
+   (33, 'unparsed token', 'as in the Pass but Android; not iOS')
+   (33, 'D5', [('kind', 'describes', 'accounts')])
+   (38, 'unparsed token', 'as in the Pass but Android; not iOS')
+   (40, 'unparsed token', 'as in the Pass but cites with split.rate_change_pp[D1]')
+   (40, 'unparsed token', 'retention.definition[D1] added')
+   (42, 'unparsed token', 'as in the Pass but Android; not iOS')
+   (42, 'D9', [('kind', 'describes', 'accounts')])
+   (48, 'unparsed token', 'as in the Pass but cites `movement.change_pp[D1]')
+   (48, 'unparsed token', 'split.reversal[D1]')
+   (48, 'unparsed token', 'retention.definition[D1]`')
+   (49, 'unparsed token', 'as in the Pass but cites `split.rate_current(iOS)[D1]')
+   (49, 'unparsed token', 'split.rate_current(Android)[D1]')
+   (49, 'unparsed token', 'retention.definition[D1]`')
+   (51, 'unparsed token', 'as in the Pass but US; not iOS')
+   (62, 'unparsed token', 'as in the Pass')
+   (62, 'D13-F3F6', [('kind', 'describes', 'coincides'), ('fixture', 'case', 'campaign_logged'), ('event', 'none', 'ev7')])
+   (63, 'unparsed token', 'as in the Pass')
+   (63, 'D13-F3F6', [('kind', 'describes', 'coincides'), ('event', 'none', 'ev6')])
+   (64, 'unparsed token', 'as in the Pass')
+   (64, 'D13-F3F6', [('kind', 'describes', 'coincides'), ('event', 'none', 'ev6')])
+   (70, 'unparsed token', 'as in the Pass')
+   (72, 'unparsed token', 'as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added')
+   (75, 'unparsed token', 'as in the Pass but cites `movement.change_pp[D1]')
+   (75, 'unparsed token', 'retention.definition[D1]`')
+   (76, 'unparsed token', 'as in the Pass but cites `movement.change_pp[D1]')
+   (76, 'unparsed token', 'retention.definition[D1]`')
+   (80, 'unparsed token', 'as in the Pass')
+   (80, 'D14-confidence', [('kind', 'describes', 'coincides'), ('event', 'none', 'ev5')])
+   (82, 'unparsed token', 'as in the Pass')
+   (83, 'unparsed token', 'as in the Pass but cites `movement.change_pp[D1]')
+   (83, 'unparsed token', 'split.reversal[D1]')
+   (83, 'unparsed token', 'retention.definition[D1]`')
+   (84, 'unparsed token', 'as in the Pass but cites `split.rate_current(iOS)[D1]')
+   (84, 'unparsed token', 'split.rate_current(Android)[D1]')
+   (84, 'unparsed token', 'retention.definition[D1]`')
+   (86, 'unparsed token', 'as in the Pass but cites `movement.change_pct`')
+   (91, 'unparsed token', 'as in the Pass but short')
+   (91, 'D8-noise', [('fixture', 'case', 'short')])
+   (94, 'unparsed token', 'as in the Pass but cites without range.median')
+   (95, 'unparsed token', 'as in the Pass but cites without range.median')
+   (95, 'unparsed token', 'range.p_min')
+   (100, 'unparsed token', 'as in the Pass but where; not coincides')
+   (100, 'D6-time', [('section', 'coincides', 'where'), ('event', 'ev5', 'none')])
+   (101, 'unparsed token', 'as in the Pass but where; not coincides')
+   (101, 'D6-time', [('section', 'coincides', 'where'), ('event', 'ev5', 'none')])
+   (105, 'unparsed token', 'as in the Pass but reasons')
+   (105, 'D14-verdict', [('check', 'read_source release_notes; not where', 'read_source release_notes')])
+   (108, 'unparsed token', 'as in the Pass')
+   (114, 'unparsed token', 'as in the Pass but where; not coincides')
+   (114, 'D12-closed', [('event', 'ev5', 'none')])
+   (115, 'unparsed token', 'as in the Pass but not iOS')
+   (115, 'D12-closed', [('event', 'ev5', 'none')])
+   (121, 'unparsed token', 'as in the Pass but cites without lifecycle.new[players]')
+   (121, 'unparsed token', 'lifecycle.new_previous[players] and with lifecycle.churned[players] added')
+   (121, 'D19-lifecycle', [('fixture', 'case', 'daypair')])
+   (122, 'unparsed token', 'as in the Pass but cites without check.late_arriving_data')
+   (122, 'D19-lifecycle', [('fixture', 'case', 'daypair')])
+   (124, 'unparsed token', 'as in the Pass')
+   (126, 'unparsed token', 'as in the Pass but reasons')
+   (126, 'D7', [('fixture', 'case', 'partial_failed'), ('check', 'read_source acquisition_calendar; not recommendations', 'read_source acquisition_calendar'), ('action', 'rerun_when_complete', 'none')])
+   (138, 'unparsed token', 'as in the Pass')
+   (139, 'unparsed token', 'as in the Pass')
+   (140, 'unparsed token', 'as in the Pass but iOS')
+   (156, 'unparsed token', 'release_content')
+   (156, 'D16-free', [('cause_kind', 'none', 'release_content')])
+defaults used by the records, windows (not in bracket) {'W1': 125}
+defaults used by the records, segment (not in bracket) {'all': 48, 'tier=2': 1, 'none': 11, 'platform=Android': 5, 'platform=iOS': 11, 'country=US': 1}
+---- full brackets only (no 'as in the Pass')
+full-bracket cells (no segment token): record segment values {'all': 27, 'none': 7} | windows values {'W1': 81, 'W0': 1}
+---- '(as in the Pass)' with no change: every typed key must equal the base Pass of the same row
+  cell   9 (line 380) vs Pass cell   8: keys that differ: ['text']
+  cell  15 (line 383) vs Pass cell  14: keys that differ: ['text']
+  cell  17 (line 384) vs Pass cell  16: keys that differ: ['text']
+  cell  19 (line 385) vs Pass cell  18: keys that differ: ['text']
+  cell  23 (line 387) vs Pass cell  22: keys that differ: ['text']
+  cell  31 (line 390) vs Pass cell  30: keys that differ: ['text']
+  cell  62 (line 415) vs Pass cell  60: keys that differ: ['text']
+  cell  63 (line 415) vs Pass cell  60: keys that differ: ['segment', 'event', 'fixture', 'text', 'cites']
+  cell  64 (line 415) vs Pass cell  60: keys that differ: ['segment', 'event', 'fixture', 'text', 'cites']
+  cell  70 (line 418) vs Pass cell  69: keys that differ: ['text']
+  cell  80 (line 429) vs Pass cell  79: keys that differ: ['text']
+  cell  82 (line 430) vs Pass cell  81: keys that differ: ['text']
+  cell 108 (line 438) vs Pass cell 107: keys that differ: ['text']
+  cell 124 (line 444) vs Pass cell 123: keys that differ: ['text']
+  cell 138 (line 455) vs Pass cell 134: keys that differ: ['text']
+  cell 139 (line 455) vs Pass cell 134: keys that differ: ['segment', 'text', 'cites']
+compared: 16

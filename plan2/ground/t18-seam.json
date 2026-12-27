@@ -1,0 +1,1250 @@
+[
+ {
+  "task": "T18",
+  "needed": "draft.MAX_CITES",
+  "source": "heavy verify_evidence.py:19 imports it from draft; RULES (e) T18",
+  "built": "defined in parameters.py:257 (= 16); draft.py:45 only imports it (draft re-exposes the name)",
+  "verdict": "differs",
+  "action": "import from analyst_iv_diagnose.parameters. Heavy rows `twelve-entries-are-allowed` and `the sentence cites 13 entries; at most 12` (test_verify_evidence.py:291, :295) become 16 and 17"
+ },
+ {
+  "task": "T18",
+  "needed": "draft.MAX_PROBLEM_LINES, DraftReport, Sentence, first_lines",
+  "source": "verify_evidence.py:19",
+  "built": "draft.py:73 (`= 20`, no Final[int] as in the stub), :214, :185, :494",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T18",
+  "needed": "ledger.ENTRY_ID, Ledger, is_entry_id",
+  "source": "verify_evidence.py:26",
+  "built": "ledger.py:22, :87, :25",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T18",
+  "needed": "problems.Problem",
+  "source": "verify_evidence.py:27",
+  "built": "problems.py:22 (code, where, message, repairable=True; .line())",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T18",
+  "needed": "Sentence.from_image, label, test, claim",
+  "source": "heavy verify_evidence._images and the sentence() test helper; RULES (e) T18",
+  "built": "draft.py:185 Sentence has 14 fields: id, section, text, cites, kind, metric, windows, segment, event, age, cause_kind, predicts, check, expect, action",
+  "verdict": "missing",
+  "action": "drop `_images` and the image rule; adapt the test helper to the 14 fields; cut heavy rows needing from_image"
+ },
+ {
+  "task": "T18",
+  "needed": "Sentence.section values (heavy uses \"observations\")",
+  "source": "heavy tests build Sentence(section=...)",
+  "built": "draft.py:58 SECTIONS = premise, what_moved, range, where, coincides, reasons, conclusions, recommendations",
+  "verdict": "differs",
+  "action": "use the eight sections; there is no observations"
+ },
+ {
+  "task": "T18",
+  "needed": "diagnose.prepare(request, quotes)",
+  "source": "T18 writer note (harness: hand-built PremiseQuotes)",
+  "built": "diagnose.py:97 prepare(request, premise: PremiseQuotes | None = None) -> Prepared",
+  "verdict": "differs",
+  "action": "pass the quotes positionally (the parameter is named `premise`, not `quotes`)"
+ },
+ {
+  "task": "T18",
+  "needed": "DiagnoseRequest(...)",
+  "source": "T18 note",
+  "built": "diagnose.py:63: paths, current, base, no_model, max_repairs, all keyword-only, NO defaults",
+  "verdict": "ok",
+  "action": "give all five (no_model=True for the harness; max_repairs=repair.DEFAULT_MAX_REPAIRS)"
+ },
+ {
+  "task": "T18",
+  "needed": "premise.PremiseQuotes(size, direction, segment, cause, other_metric, paragraph_of)",
+  "source": "T18 note",
+  "built": "premise.py:85",
+  "verdict": "ok",
+  "action": "build by hand from the case brief"
+ },
+ {
+  "task": "T18",
+  "needed": "cli.build_parser() flag lookup \"in the parser's option strings\"",
+  "source": "T18 note",
+  "built": "cli.py:53; RUN: top-level option strings are only --help, --version, -h; the role flags are on the `diagnose` subparser (--base --breakdown --current --force --header --no-model --out). --brief, --replay, --model, --changelog, --players, --retention are not there yet (T25, T27, T32, T34)",
+  "verdict": "differs",
+  "action": "descend into the `diagnose` subparser; look a flag up per role at run time (a role whose flag does not exist yet is not an error of the harness until its task adds it); cli._ROLE_FLAGS (header, breakdown only) is the map to read"
+ },
+ {
+  "task": "T18",
+  "needed": "draft.parse_report(text, closed)",
+  "source": "T18 note",
+  "built": "draft.py:443 parse_report(text, closed: ClosedSets) -> DraftReport",
+  "verdict": "ok",
+  "action": "heavy took (text) only; pass the ClosedSets of the run"
+ },
+ {
+  "task": "T18",
+  "needed": "dataclasses.replace(closed, actions=ACTIONS)",
+  "source": "T18 note",
+  "built": "draft.py:237 ClosedSets (frozen), field `actions` :249; gates.py:39 ACTIONS (7 actions)",
+  "verdict": "ok",
+  "action": "as the note says"
+ },
+ {
+  "task": "T18",
+  "needed": "draft.closed_sets(ledger, header, gates, *, has_brief)",
+  "source": "T18/T25 notes",
+  "built": "draft.py:252",
+  "verdict": "ok",
+  "action": "use it to build the ClosedSets of a fixture"
+ },
+ {
+  "task": "T18",
+  "needed": "locations.make(kind, **keys) -> str, locations.parse(text) -> Location",
+  "source": "T18 note (location string to ledger id)",
+  "built": "locations.py:358, :364 (stub :312, :317)",
+  "verdict": "ok",
+  "action": "resolve a location to an id through Ledger.entries; ids are never typed (contract line 27)"
+ },
+ {
+  "task": "T18",
+  "needed": "tests/recipes.py: computed_table.FILE, label_of; locations.family_of; periods.Windows; tests.case_data.{DAY_PAIR_FLAGS, edited, file_set}",
+  "source": "sandbox tests/recipes.py (308 lines) lines 26-30",
+  "built": "computed_table.py:43, :151; locations.py:392; periods.py:64; tests/case_data.py (file_set, edited, DAY_PAIR_FLAGS) all present",
+  "verdict": "ok",
+  "action": "recipes.py is NOT in the built tree (copy from P/sandbox/analyst-iv-diagnose/tests/recipes.py; `from analyst_iv.ledger` on its line 26 becomes analyst_iv_diagnose.ledger; 4 lines over 100 chars are wrapped). tests/data/rules/evidence.json (98 lines) also lives only in the sandbox"
+ },
+ {
+  "task": "T18",
+  "needed": "tests/rules_harness.py, tests/data/, tests/replays/, tests/conftest fixtures",
+  "source": "T18 note",
+  "built": "built tests/ holds conftest, blanks, schemas, word, case_data, case/ only",
+  "verdict": "missing",
+  "action": "write rules_harness.py new (imports nothing from analyst_iv)"
+ },
+ {
+  "task": "T18",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_evidence.py:5 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T18",
+  "needed": "problems.Problem",
+  "source": "stub verify_evidence.py:6 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T18",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_evidence.py:8 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T19",
+  "needed": "figures.is_blank(char) -> bool",
+  "source": "stub figures.py:44; RULES (e) T19, T24",
+  "built": "not built; tables.py:174 `_is_blank(char: str) -> bool` is private (with _IGNORABLE :155, _BRAILLE_BLANK :171)",
+  "verdict": "missing",
+  "action": "T19 writes figures.is_blank public; T24 replaces tables._is_blank (RULES (e) T24)"
+ },
+ {
+  "task": "T19",
+  "needed": "vocab.Unit",
+  "source": "figures.py:56",
+  "built": "vocab.py:22: 6 values (percent, fraction, pp, money, percentile, basis_points); vocab.UNITS lists only the first 4",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T19",
+  "needed": "draft.MAX_PROBLEM_LINES, DraftReport, more_lines",
+  "source": "verify_figures.py:59",
+  "built": "draft.py:73, :214, :489",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T19",
+  "needed": "ledger.Entry, Ledger; problems.Problem",
+  "source": "verify_figures.py:71-72",
+  "built": "ledger.py:61, :87; problems.py:22",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T19",
+  "needed": "verify_figures.check_figures(report, ledger, closed)",
+  "source": "stub verify_figures.py (final shape, contract 10.3 item 1)",
+  "built": "heavy signature is (report, ledger, arms: Iterable[str] = ())",
+  "verdict": "differs",
+  "action": "stub wins: `closed: ClosedSets` replaces `arms`; slice 2 has no arms; drop the arms code and the rows that need it"
+ },
+ {
+  "task": "T19",
+  "needed": "tests.blanks.RANGES, BRAILLE_BLANK, BLANK_CHARACTERS",
+  "source": "test_figures.py:27",
+  "built": "tests/blanks.py present",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T19",
+  "needed": "computed.computed_facts, computed_counts_facts; referee_bridge.CountsArm, run_counts",
+  "source": "heavy test_verify_figures.py:21-22, test_verify_evidence.py:13",
+  "built": "no such module in slice 2 (check_imports leaves exactly these 6 test imports)",
+  "verdict": "missing",
+  "action": "cut the heavy rows that need them (RULES (e) T19)"
+ },
+ {
+  "task": "T19",
+  "needed": "vocab.Unit",
+  "source": "stub figures.py:11 imports it from vocab",
+  "built": "vocab.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T19",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_figures.py:5 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T19",
+  "needed": "problems.Problem",
+  "source": "stub verify_figures.py:6 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T19",
+  "needed": "draft.ClosedSets",
+  "source": "stub verify_figures.py:8 imports it from draft",
+  "built": "draft.py:237",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T19",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_figures.py:8 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T20",
+  "needed": "gates.REASONS, shown_codes, table_not_shown",
+  "source": "heavy verify_claims.py:107 (REASONS heavy gates.py:127, shown_codes :319, table_not_shown :312)",
+  "built": "none of the three exists in gates.py",
+  "verdict": "missing",
+  "action": "write `_why` and `_left_out` from own gates.py (RULES (e) T20 says no note replaces them); name in the section what they read instead"
+ },
+ {
+  "task": "T20",
+  "needed": "gates.TABLE_NOT_SHOWN",
+  "source": "heavy verify_claims.py:107, :615 (`f\". {TABLE_NOT_SHOWN}\"`)",
+  "built": "gates.py:128 Mapping[BlockerCode, tuple[str, str]] (text, clearing); read at gates.py:420",
+  "verdict": "differs",
+  "action": "a literal port prints a dict; index it by blocker code and print text and clearing"
+ },
+ {
+  "task": "T20",
+  "needed": "Gates.verdict, causal_allowed, causal_blockers, ship_allowed, ship_blockers",
+  "source": "heavy verify_claims._causal/_ship/_verdict (verify_claims.py:658-740)",
+  "built": "gates.py:278 Gates has checks, range, blockers, premise_state, actions, events only",
+  "verdict": "missing",
+  "action": "derive from gates.actions (gates.py:325 allowed_actions) and gates.blockers, or drop the rule; say which"
+ },
+ {
+  "task": "T20",
+  "needed": "gates.GateVerdict, CAUSAL_BLOCKERS, SHIP_BLOCKERS",
+  "source": "heavy test_verify_claims.py:21",
+  "built": "none in gates.py",
+  "verdict": "missing",
+  "action": "list the heavy rows that need them and what each becomes or that it goes (RULES (e) T20)"
+ },
+ {
+  "task": "T20",
+  "needed": "verify_claims.CAUSAL_WORDS, SHIP_WORDS, ship_wording, wording_faults",
+  "source": "heavy test_verify_claims.py:30",
+  "built": "stub verify_claims.py has WordClass and WORD_CLASSES (17 classes, forms empty) instead",
+  "verdict": "differs",
+  "action": "stub wins: the 17 classes of WORD_CLASSES; check_claims takes (report, ledger, closed, gates), heavy takes (report, ledger, gates)"
+ },
+ {
+  "task": "T20",
+  "needed": "figures.is_blank, readings, unescaped",
+  "source": "verify_claims.py:106",
+  "built": "created by T19",
+  "verdict": "ok",
+  "action": "T20 depends on T19"
+ },
+ {
+  "task": "T20",
+  "needed": "draft.MAX_PROBLEM_LINES, DraftReport, Sentence; ledger.Ledger; problems.Problem",
+  "source": "verify_claims.py:105, :108-109",
+  "built": "draft.py:73, :214, :185; ledger.py:87; problems.py:22",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T20",
+  "needed": "Sentence(...) constructor `_NO_SENTENCE` (from_image, label, test, claim, section=\"observations\")",
+  "source": "heavy verify_claims.py ~751",
+  "built": "draft.py:185 (14 fields)",
+  "verdict": "differs",
+  "action": "rebuild the placeholder sentence with the 14 fields"
+ },
+ {
+  "task": "T20",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_claims.py:14 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T20",
+  "needed": "problems.Problem",
+  "source": "stub verify_claims.py:15 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T20",
+  "needed": "draft.ClosedSets",
+  "source": "stub verify_claims.py:17 imports it from draft",
+  "built": "draft.py:237",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T20",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_claims.py:17 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T20",
+  "needed": "gates.Gates",
+  "source": "stub verify_claims.py:18 imports it from gates",
+  "built": "gates.py:278",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T21",
+  "needed": "premise entries size_agrees, direction_agrees, other_metric_agrees",
+  "source": "T21 note (D18 agree words)",
+  "built": "locations.py:184-194 family `premise` (stats size_agrees, direction_agrees, other_metric_agrees, each class \"words\")",
+  "verdict": "ok",
+  "action": "read through locations.make(\"premise\", ...) then ledger; yes/no/not_computable text is premise.py:62-64 NOT_STATED, NOT_COMPUTABLE, NO_EVENT"
+ },
+ {
+  "task": "T21",
+  "needed": "hypotheses.CAUSE_KINDS, CAUSE_TABLE, PRODUCT_CHECKS; quality.SHORT_NAMES",
+  "source": "T21 note (closed-world lemma tables: cause kind class; short names of the data checks)",
+  "built": "hypotheses.py:37, :118, :58; quality.py:42",
+  "verdict": "ok",
+  "action": "read them; do not copy the lists"
+ },
+ {
+  "task": "T22",
+  "needed": "verify_binding.KIND_RULES",
+  "source": "stub verify_binding.py: typed fields each kind may fill; T22 note: \"what each of the five kinds must cite (contract 8.3)\"",
+  "built": "not built",
+  "verdict": "differs",
+  "action": "stub and note describe two things (fields allowed vs cites required); stub is the final shape (contract 10.3 item 1): keep the stub mapping and put the cite rules in another name"
+ },
+ {
+  "task": "T22",
+  "needed": "draft.SECTION_RULES, SectionRule(kinds, may_cite), Kind, KINDS",
+  "source": "T22 note (table 7.2: kinds allowed per section)",
+  "built": "draft.py:124, :117, :68, :69. may_cite is None for reasons, conclusions, recommendations",
+  "verdict": "ok",
+  "action": "read it; the test types the 7.2 table from the contract"
+ },
+ {
+  "task": "T22",
+  "needed": "parameters.MAX_SENTENCES (caps 5, 4, 4, 16, 6, 6, 4, 6)",
+  "source": "T22 note (oracle 16)",
+  "built": "parameters.py:260 (dict by section); RUN: values in SECTIONS order are [5, 4, 4, 16, 6, 6, 4, 6]",
+  "verdict": "ok",
+  "action": "caps are checked by draft.check_sizes (draft.py:472), not here: no new check"
+ },
+ {
+  "task": "T22",
+  "needed": "verify_binding.check_binding(report, ledger, closed)",
+  "source": "stub verify_binding.py",
+  "built": "not built; ClosedSets draft.py:237 (sections, metrics, segments, events, offered_events, ages, dimensions, read_sources, audit_sources, actions)",
+  "verdict": "ok",
+  "action": "as the stub"
+ },
+ {
+  "task": "T22",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_binding.py:8 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T22",
+  "needed": "problems.Problem",
+  "source": "stub verify_binding.py:9 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T22",
+  "needed": "draft.ClosedSets",
+  "source": "stub verify_binding.py:11 imports it from draft",
+  "built": "draft.py:237",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T22",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_binding.py:11 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T22",
+  "needed": "draft.Kind",
+  "source": "stub verify_binding.py:11 imports it from draft",
+  "built": "draft.py:68",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "gates.ACTION_RULES \"allowed-when column\"",
+  "source": "T23 note: \"each action has an allowed-when column read from gates.ACTION_RULES\"",
+  "built": "gates.py:49 Mapping[Action, str] of PROSE (e.g. monitor: \"the headline is `within` and no check failed\"); the logic is in gates.allowed_actions gates.py:325",
+  "verdict": "differs",
+  "action": "do not parse the prose; encode each condition in code (or call allowed_actions on a Gates) and test against the prose"
+ },
+ {
+  "task": "T23",
+  "needed": "parameters.N_MIN, P_MIN_ACT, P_REFERENCE",
+  "source": "T23 note (never hard-coded)",
+  "built": "parameters.py:247-249: N_MIN = 4, P_MIN_ACT = 1/10, P_REFERENCE = 5/100 (= 1/20)",
+  "verdict": "ok",
+  "action": "import them"
+ },
+ {
+  "task": "T23",
+  "needed": "Gates.range (RangeView.position, n, p_min), Gates.premise_state, Gates.checks",
+  "source": "T23 note (D8 gate part, D18)",
+  "built": "gates.py:244, :278",
+  "verdict": "ok",
+  "action": "read as is"
+ },
+ {
+  "task": "T23",
+  "needed": "verify_reasons.conditions_on_kept_set(report, gates)",
+  "source": "T23 and T25 notes",
+  "built": "not built (stub verify_reasons.py)",
+  "verdict": "ok",
+  "action": "T25 calls it on the kept set"
+ },
+ {
+  "task": "T23",
+  "needed": "EventGate / Condition fields used by the investigate-before-rival order rule",
+  "source": "T23 and T29 notes",
+  "built": "gates.py:255, :264 exist; Gates.events is () until T28",
+  "verdict": "ok",
+  "action": "state-4 only; the order rule is T29"
+ },
+ {
+  "task": "T23",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_gates.py:9 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "problems.Problem",
+  "source": "stub verify_gates.py:10 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_gates.py:12 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "gates.Gates",
+  "source": "stub verify_gates.py:13 imports it from gates",
+  "built": "gates.py:278",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "ledger.Ledger",
+  "source": "stub verify_reasons.py:8 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "problems.Problem",
+  "source": "stub verify_reasons.py:9 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "draft.ClosedSets",
+  "source": "stub verify_reasons.py:11 imports it from draft",
+  "built": "draft.py:237",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "draft.DraftReport",
+  "source": "stub verify_reasons.py:11 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T23",
+  "needed": "gates.Gates",
+  "source": "stub verify_reasons.py:12 imports it from gates",
+  "built": "gates.py:278",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T24",
+  "needed": "figures.is_blank",
+  "source": "RULES (e) T24",
+  "built": "tables.py:155-177 holds private _IGNORABLE, _BRAILLE_BLANK, _is_blank; _controls :187",
+  "verdict": "differs",
+  "action": "import figures.is_blank, delete _is_blank and _IGNORABLE (and _BRAILLE_BLANK if only they use it); keep _controls"
+ },
+ {
+  "task": "T24",
+  "needed": "tables.mapping_block(header, closed: ClosedSets | None, *, header_source)",
+  "source": "contract 10.2 line 1025",
+  "built": "tables.py:273 `closed: object | None`",
+  "verdict": "differs",
+  "action": "tighten the annotation, import draft.ClosedSets, change nothing else"
+ },
+ {
+  "task": "T24",
+  "needed": "report.Diagnosis.closed, kept, dropped",
+  "source": "contract 10.2 line 1024",
+  "built": "report.py:77 typed object | None, object | None, tuple[object, ...]; built-only field `notes: tuple[str, ...] = ()`",
+  "verdict": "differs",
+  "action": "put ClosedSets | None, DraftReport | None, tuple[Dropped, ...]; keep `notes` (it is in the built tree and tests)"
+ },
+ {
+  "task": "T24",
+  "needed": "tables.fit_line(ledger, gates, sentence), support_line(sentence, *, fall), not_supported(dropped)",
+  "source": "contract 10.2 line 1025 and 10.3 item 3 (line 1035): adder is T24",
+  "built": "none in tables.py (16 public names built, 25 in the stub)",
+  "verdict": "missing",
+  "action": "write them at their stub position with the stub signature; see open issue on support_line (T24 note says \"NOT added now\", T29 note adds it)"
+ },
+ {
+  "task": "T24",
+  "needed": "tables.looks_line(ledger) -> str",
+  "source": "stub tables.py (looks_line)",
+  "built": "tables.py:575 returns list[str]",
+  "verdict": "differs",
+  "action": "built wins; check callers join lines"
+ },
+ {
+  "task": "T24",
+  "needed": "tables.reversal_lines",
+  "source": "stub tables.py:64",
+  "built": "absent; split_tables (tables.py:426) prints gates.REVERSAL_READING (gates.py:123) itself at tables.py:491-492",
+  "verdict": "differs",
+  "action": "obsolete stub name; no task note uses it; do not write it"
+ },
+ {
+  "task": "T24",
+  "needed": "report.render_markdown, render_json, missing_blockers, write_outputs; report._default converts only Fraction",
+  "source": "T24 note; T09 note 7",
+  "built": "report.py:103, :342, :380, :393",
+  "verdict": "ok",
+  "action": "extend _default if a later type in RangeView/EventGate is not a JSON value"
+ },
+ {
+  "task": "T24",
+  "needed": "tables.escape_prose, code_span, blocker_line, not_shown",
+  "source": "T24 note (final-text check)",
+  "built": "tables.py:197, :209, :584, :592",
+  "verdict": "ok",
+  "action": "use them; the final-text check is written new in T24"
+ },
+ {
+  "task": "T25",
+  "needed": "repair.run_with_repairs(request, proposer, *, parse, check, max_repairs, on_attempt)",
+  "source": "RULES (e) T25; contract 14.3",
+  "built": "repair.py:69; parse is Callable[[str], T]",
+  "verdict": "ok",
+  "action": "wrap: parse=lambda text: parse_report(text, closed) (contract line 531)"
+ },
+ {
+  "task": "T25",
+  "needed": "Request.max_repairs (contract line 531 `max_repairs=request.max_repairs`)",
+  "source": "contract line 531",
+  "built": "main proposers.py:25-29 Request has stage, system, content, schema only",
+  "verdict": "differs",
+  "action": "max_repairs is run_draft keyword (default repair.DEFAULT_MAX_REPAIRS, repair.py:24), never an attribute of Request"
+ },
+ {
+  "task": "T25",
+  "needed": "draft.build_request(ledger, gates, closed)",
+  "source": "RULES (e) T25 writes build_request(ledger, gates); contract line 515, stub draft.py:195 take closed",
+  "built": "draft.py:566 (ledger, gates, closed) -> Request(stage=\"draft\")",
+  "verdict": "differs",
+  "action": "call with three arguments; RULES (e) T25 also writes parse=parse_report, which must be the lambda of contract line 531 (parse_report takes (text, closed))"
+ },
+ {
+  "task": "T25",
+  "needed": "verify.run_draft(ledger, gates, closed, proposer, *, max_repairs, on_attempt), verify(report, ledger, gates, closed)",
+  "source": "stub verify.py (final shape)",
+  "built": "heavy: run_draft(ledger, gates, proposer, *, arms, ...), verify(report, ledger, gates, arms)",
+  "verdict": "differs",
+  "action": "stub wins (closed replaces arms)"
+ },
+ {
+  "task": "T25",
+  "needed": "repair.DEFAULT_MAX_REPAIRS, Attempt, AttemptLog; draft.Dropped; analyst_iv.proposers.Proposer",
+  "source": "stub verify.py imports",
+  "built": "repair.py:24, :37, :47; draft.py:229; main proposers.py (Proposer protocol)",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T25",
+  "needed": "premise.run_premise(brief, proposer, *, metric, max_repairs, on_attempt=None) -> (PremiseQuotes, AttemptLog)",
+  "source": "T25 note",
+  "built": "premise.py:176",
+  "verdict": "ok",
+  "action": "stage name is \"mapping\" (contract 14.3), not `map`"
+ },
+ {
+  "task": "T25",
+  "needed": "diagnose.run_diagnosis(request, proposer=None, *, on_attempt=None)",
+  "source": "T25 note (+60)",
+  "built": "diagnose.py:165: does not call the model yet; compute_gates is called with events=(); `_read_premise` :219",
+  "verdict": "ok",
+  "action": "T25 adds premise, gates, closed_sets (draft.py:252), run_draft, Diagnosis with kept and dropped"
+ },
+ {
+  "task": "T25",
+  "needed": "cli --brief, --replay, --model",
+  "source": "T25 note; contract 14.4, 14.5",
+  "built": "cli.py:53 diagnose subparser has none of them; EXIT_MODEL = 4 at cli.py:36",
+  "verdict": "missing",
+  "action": "add; --model defaults to analyst_iv.proposers.DEFAULT_MODEL; AnthropicProposer(model=...) only without --replay and never in a test; ReplayProposer.from_file once (14.4)"
+ },
+ {
+  "task": "T25",
+  "needed": "report.Diagnosis.replay_origin",
+  "source": "T25 note (\"stays a field\")",
+  "built": "report.py:77 field replay_origin: str | None = None",
+  "verdict": "ok",
+  "action": "set \"hand-written\" when --replay is given"
+ },
+ {
+  "task": "T25",
+  "needed": "tests/replays/clean.json, blockers.json",
+  "source": "T25 note",
+  "built": "no tests/replays/ in the built tree",
+  "verdict": "missing",
+  "action": "objects of lists {\"mapping\": [...], \"draft\": [...]}; top-level keys a subset of those two (RULES (e) T25)"
+ },
+ {
+  "task": "T25",
+  "needed": "heavy test_verify.py imports: tests.clean_export, tests.referee_runs, tests.test_draft.renamed, report.Readout, computed, referee_bridge, readers.csv, Feedback, ProposerResponse",
+  "source": "RULES (e) T25",
+  "built": "none exists (check_imports with placeholders leaves 10 problems, all in tests)",
+  "verdict": "missing",
+  "action": "keep the 8 tests that use Response, ReplayProposer({\"draft\": [...]}) and own modules"
+ },
+ {
+  "task": "T25",
+  "needed": "ledger.Ledger",
+  "source": "stub verify.py:8 imports it from ledger",
+  "built": "ledger.py:87",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "problems.Problem",
+  "source": "stub verify.py:9 imports it from problems",
+  "built": "problems.py:22",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "repair.DEFAULT_MAX_REPAIRS",
+  "source": "stub verify.py:11 imports it from repair",
+  "built": "repair.py:24",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "repair.Attempt",
+  "source": "stub verify.py:11 imports it from repair",
+  "built": "repair.py:37",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "repair.AttemptLog",
+  "source": "stub verify.py:11 imports it from repair",
+  "built": "repair.py:47",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "draft.ClosedSets",
+  "source": "stub verify.py:13 imports it from draft",
+  "built": "draft.py:237",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "draft.DraftReport",
+  "source": "stub verify.py:13 imports it from draft",
+  "built": "draft.py:214",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "draft.Dropped",
+  "source": "stub verify.py:13 imports it from draft",
+  "built": "draft.py:229",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T25",
+  "needed": "gates.Gates",
+  "source": "stub verify.py:14 imports it from gates",
+  "built": "gates.py:278",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T26",
+  "needed": "rank.OnsetResult; decompose.AdditiveSplit; periods.Windows; parameters.EventKind; readers.table.Table",
+  "source": "stubs events.py, readers/changelog.py",
+  "built": "rank.py:38; decompose.py:52; periods.py:64; parameters.py:24; readers/table.py:33",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T26",
+  "needed": "rank.OnsetResult values passed to events.relations",
+  "source": "T26 note",
+  "built": "rank.py:38 OnsetResult; find_onset rank.py:129",
+  "verdict": "ok",
+  "action": "as the note says"
+ },
+ {
+  "task": "T26",
+  "needed": "decompose.AdditiveSplit",
+  "source": "stub events.py:14 imports it from decompose",
+  "built": "decompose.py:52",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T26",
+  "needed": "periods.Windows",
+  "source": "stub events.py:15 imports it from periods",
+  "built": "periods.py:64",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T26",
+  "needed": "rank.OnsetResult",
+  "source": "stub events.py:16 imports it from rank",
+  "built": "rank.py:38",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T26",
+  "needed": "readers.changelog.Event",
+  "source": "stub events.py:17 imports it from readers.changelog",
+  "built": "module readers.changelog is built by T26",
+  "verdict": "ok",
+  "action": "stub defines it; built by T26, which is before this task"
+ },
+ {
+  "task": "T26",
+  "needed": "parameters.EventKind",
+  "source": "stub readers/changelog.py:8 imports it from parameters",
+  "built": "parameters.py:24",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T26",
+  "needed": "readers.table.Table",
+  "source": "stub readers/changelog.py:9 imports it from readers.table",
+  "built": "readers/table.py:33",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T27",
+  "needed": "Computed.events, relations, candidates, coverage",
+  "source": "contract 10.2 lines 1011, 1015",
+  "built": "computed_table.py:47 typed tuple[object, ...] / object | None; NOT_YET :78 maps the unbuilt families",
+  "verdict": "differs",
+  "action": "put the stub types (Event, Relation, Candidates, Coverage) and the imports; change nothing else; remove the families from NOT_YET"
+ },
+ {
+  "task": "T27",
+  "needed": "gates.compute_gates(events: tuple[Event, ...])",
+  "source": "contract 10.2 line 1019",
+  "built": "gates.py:296 events: tuple[object, ...]; called with events=() at diagnose.py",
+  "verdict": "differs",
+  "action": "tighten; diagnose passes the log events"
+ },
+ {
+  "task": "T27",
+  "needed": "quality.run_checks(changelog=...)",
+  "source": "contract 10.2 line 1021",
+  "built": "quality.py:119 changelog: object | None",
+  "verdict": "differs",
+  "action": "tighten to tuple[Event, ...] | None"
+ },
+ {
+  "task": "T27",
+  "needed": "tables.events_table",
+  "source": "stub tables.py:89",
+  "built": "absent",
+  "verdict": "missing",
+  "action": "write it (T27 note)"
+ },
+ {
+  "task": "T27",
+  "needed": "gates.compute_gates blockers of the log (five log blockers)",
+  "source": "T27 note",
+  "built": "text and clearing input already in gates.TABLE_NOT_SHOWN; production missing",
+  "verdict": "ok",
+  "action": "produce them"
+ },
+ {
+  "task": "T28",
+  "needed": "hypotheses.cause_kind_of(event), admits_instrumentation(event)",
+  "source": "contract 10.2 line 1020",
+  "built": "hypotheses.py:235, :240 take `_Event` (local Protocol)",
+  "verdict": "differs",
+  "action": "import Event, delete _Event (contract 10.3 item 3)"
+ },
+ {
+  "task": "T28",
+  "needed": "hypotheses.fits_of_event, rivals, distinguishing",
+  "source": "stub hypotheses.py:227, :232, :237",
+  "built": "absent (hypotheses.fit :245 exists for the headline)",
+  "verdict": "missing",
+  "action": "write at stub position"
+ },
+ {
+  "task": "T28",
+  "needed": "gates.CONDITION_TEXTS",
+  "source": "stub gates.py:222",
+  "built": "absent (Condition :255, EventGate :264, gate_facts :320 exist: T28 note says it adds them)",
+  "verdict": "missing",
+  "action": "add CONDITION_TEXTS only; Condition, EventGate and gate_facts exist (gate_facts returns ())"
+ },
+ {
+  "task": "T28",
+  "needed": "tables.gate_line(gates, ev, *, final), named_cause_row, free_text_notice, fit_line filled",
+  "source": "T28 note",
+  "built": "absent",
+  "verdict": "missing",
+  "action": "write; the grounding note G.3 is lost: take the text from CONTRACT.md 7.5 (:722) and section 8"
+ },
+ {
+  "task": "T28",
+  "needed": "hypotheses.UNREAD_PHRASES",
+  "source": "T28/T35",
+  "built": "hypotheses.py:63 built from SHARE_NOT_READ, RETENTION_NOT_READ, NEW_PLAYERS_NOT_READ (:59-61)",
+  "verdict": "ok",
+  "action": "reuse the constants"
+ },
+ {
+  "task": "T29",
+  "needed": "tables.support_line(sentence, *, fall), data_needs_line(check, k_weeks=K_WEEKS)",
+  "source": "T29 note",
+  "built": "absent",
+  "verdict": "missing",
+  "action": "write data_needs_line; support_line depends on the T24 reading (open issue)"
+ },
+ {
+  "task": "T29",
+  "needed": "draft.closed_sets gains ev members; ClosedSets.offered_events",
+  "source": "T29 note",
+  "built": "draft.py:237 ClosedSets already has `events` and `offered_events`; gates.offered_events :345",
+  "verdict": "ok",
+  "action": "add the run_check shape fields (draft.Expect :173 exists)"
+ },
+ {
+  "task": "T29",
+  "needed": "parameters.SHARE_PERCENT, DURATION_WEEKS, WITHIN_DAYS, READ_SOURCES, AUDIT_SOURCES",
+  "source": "T29 note",
+  "built": "parameters.py:274-289 (all present; imported at draft.py:35-50)",
+  "verdict": "ok",
+  "action": "import"
+ },
+ {
+  "task": "T30",
+  "needed": "verify_binding.py and verify_claims.py edits",
+  "source": "T30 note",
+  "built": "files built by T22 and T20/T21",
+  "verdict": "ok",
+  "action": "edit only"
+ },
+ {
+  "task": "T31",
+  "needed": "readers.table.Table; header.Aggregation, HeadlineKind; periods.Basis, Windows",
+  "source": "stubs readers/players.py, lifecycle.py",
+  "built": "readers/table.py:33; header.py:24-25; periods.py:10, :64",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T31",
+  "needed": "errors.InputError",
+  "source": "T31 note",
+  "built": "errors.py:10",
+  "verdict": "ok",
+  "action": "import"
+ },
+ {
+  "task": "T31",
+  "needed": "header.Aggregation",
+  "source": "stub lifecycle.py:10 imports it from header",
+  "built": "header.py:24",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T31",
+  "needed": "header.HeadlineKind",
+  "source": "stub lifecycle.py:10 imports it from header",
+  "built": "header.py:25",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T31",
+  "needed": "periods.Basis",
+  "source": "stub lifecycle.py:11 imports it from periods",
+  "built": "periods.py:10",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T31",
+  "needed": "periods.Windows",
+  "source": "stub lifecycle.py:11 imports it from periods",
+  "built": "periods.py:64",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T31",
+  "needed": "readers.players.Players",
+  "source": "stub lifecycle.py:12 imports it from readers.players",
+  "built": "module readers.players is built by T31",
+  "verdict": "ok",
+  "action": "stub defines it; built by T31, which is before this task"
+ },
+ {
+  "task": "T31",
+  "needed": "readers.table.Table",
+  "source": "stub readers/players.py:7 imports it from readers.table",
+  "built": "readers/table.py:33",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T32",
+  "needed": "Computed.lifecycle; quality.run_checks(players=...)",
+  "source": "contract 10.2 lines 1012, 1022",
+  "built": "computed_table.py:47 lifecycle: tuple[object, ...] | None; quality.py:119 players: object | None",
+  "verdict": "differs",
+  "action": "tighten to the stub types (Transition pair, Players)"
+ },
+ {
+  "task": "T32",
+  "needed": "gates blockers identities_failed, lifecycle_basis; check players_tie_out",
+  "source": "T32 note",
+  "built": "RUN: both codes in gates.BLOCKER_CODES (23 codes); players_tie_out in quality.CHECK_NAMES (quality.py:32)",
+  "verdict": "ok",
+  "action": "produce the blockers"
+ },
+ {
+  "task": "T32",
+  "needed": "tables.lifecycle_table",
+  "source": "stub tables.py:84",
+  "built": "absent",
+  "verdict": "missing",
+  "action": "write"
+ },
+ {
+  "task": "T32",
+  "needed": "cli --players; players metric name",
+  "source": "T32 note",
+  "built": "not in cli.py",
+  "verdict": "missing",
+  "action": "add the flag and _ROLE_FLAGS entry"
+ },
+ {
+  "task": "T33",
+  "needed": "errors.InputError",
+  "source": "RULES (e) T33",
+  "built": "errors.py:10",
+  "verdict": "ok",
+  "action": "import analyst_iv_diagnose.errors, never analyst_iv.errors"
+ },
+ {
+  "task": "T33",
+  "needed": "rank.rank_changes(current, earlier, *, n_min=N_MIN), find_onset(daily, windows, *, direction, k_weeks), series_range",
+  "source": "T33 note (cohorts uses them)",
+  "built": "rank.py:74, :129, :180; series_range has an extra keyword `denominators` that the stub lacks",
+  "verdict": "differs",
+  "action": "use the built signature (stub is the older one)"
+ },
+ {
+  "task": "T33",
+  "needed": "rank.Direction, SeriesRange; header.Header; periods.Windows",
+  "source": "stub cohorts.py",
+  "built": "rank.py:17, :58; header.py:75; periods.py:64",
+  "verdict": "ok",
+  "action": "import as is"
+ },
+ {
+  "task": "T33",
+  "needed": "header.Header",
+  "source": "stub cohorts.py:12 imports it from header",
+  "built": "header.py:75",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "periods.Windows",
+  "source": "stub cohorts.py:13 imports it from periods",
+  "built": "periods.py:64",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "rank.Direction",
+  "source": "stub cohorts.py:14 imports it from rank",
+  "built": "rank.py:17",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "rank.OnsetResult",
+  "source": "stub cohorts.py:14 imports it from rank",
+  "built": "rank.py:38",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "rank.SeriesRange",
+  "source": "stub cohorts.py:14 imports it from rank",
+  "built": "rank.py:58",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "readers.changelog.Event",
+  "source": "stub cohorts.py:15 imports it from readers.changelog",
+  "built": "module readers.changelog is built by T26",
+  "verdict": "ok",
+  "action": "stub defines it; built by T26, which is before this task"
+ },
+ {
+  "task": "T33",
+  "needed": "readers.retention.Cell",
+  "source": "stub cohorts.py:16 imports it from readers.retention",
+  "built": "module readers.retention is built by T33",
+  "verdict": "ok",
+  "action": "stub defines it; built by T33, which is before this task"
+ },
+ {
+  "task": "T33",
+  "needed": "readers.retention.RetentionTable",
+  "source": "stub cohorts.py:16 imports it from readers.retention",
+  "built": "module readers.retention is built by T33",
+  "verdict": "ok",
+  "action": "stub defines it; built by T33, which is before this task"
+ },
+ {
+  "task": "T33",
+  "needed": "header.Header",
+  "source": "stub readers/retention.py:9 imports it from header",
+  "built": "header.py:75",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T33",
+  "needed": "readers.table.Table",
+  "source": "stub readers/retention.py:10 imports it from readers.table",
+  "built": "readers/table.py:33",
+  "verdict": "ok",
+  "action": "import it as the stub does"
+ },
+ {
+  "task": "T34",
+  "needed": "Computed.retention, installs, contrasts",
+  "source": "contract 10.2 line 1010",
+  "built": "computed_table.py:47 tuple[object, ...]",
+  "verdict": "differs",
+  "action": "RetentionCell, InstallsResult, ContrastResult from cohorts"
+ },
+ {
+  "task": "T34",
+  "needed": "quality.run_checks(retention=...)",
+  "source": "contract 10.2 line 1023",
+  "built": "quality.py:119 object | None",
+  "verdict": "differs",
+  "action": "RetentionTable | None"
+ },
+ {
+  "task": "T34",
+  "needed": "tables.retention_tables, installs_table",
+  "source": "stub tables.py:74, :79",
+  "built": "absent",
+  "verdict": "missing",
+  "action": "write"
+ },
+ {
+  "task": "T34",
+  "needed": "cli --retention; premise retention_metric, retention_change_pp",
+  "source": "T34/T35 notes",
+  "built": "premise.read_premise already takes retention_metric and retention_change_pp (premise.py:205-206 (read_premise parameters))",
+  "verdict": "ok",
+  "action": "pass them"
+ },
+ {
+  "task": "T35",
+  "needed": "hypotheses.fit(ledger, predicts, *, scope, event, headline_kind)",
+  "source": "T35 note (+30)",
+  "built": "hypotheses.py:245",
+  "verdict": "ok",
+  "action": "add the contrast, retention and installs paths"
+ },
+ {
+  "task": "T35",
+  "needed": "hypotheses.Fit, FitState, FIT_STATES, UNREAD_PHRASES",
+  "source": "T35 note",
+  "built": "hypotheses.py:203, :35, :51, :63",
+  "verdict": "ok",
+  "action": "cannot_say phrases must equal UNREAD_PHRASES entries"
+ },
+ {
+  "task": "T35",
+  "needed": "premise.read_premise other_metric_agrees",
+  "source": "T35 note (+10)",
+  "built": "premise.py:197 read_premise; NOT_COMPUTABLE :63",
+  "verdict": "ok",
+  "action": "compute yes/no when the quote names the retention metric"
+ },
+ {
+  "task": "T36",
+  "needed": "draft retention paragraph; retention metric names in ClosedSets",
+  "source": "T36 note (+20)",
+  "built": "draft.py _SYSTEM :509, _ASK :563; ClosedSets.metrics :239",
+  "verdict": "ok",
+  "action": "edit"
+ },
+ {
+  "task": "T36",
+  "needed": "tests/case/case_numbers.py deleted by the Step 6 commit",
+  "source": "T36 note (\"a grep that finds no import of it\")",
+  "built": "RUN: grep finds it only in its own docstring (tests/case/case_numbers.py:5); no import in src or tests",
+  "verdict": "ok",
+  "action": "git rm it; grep as the note says"
+ },
+ {
+  "task": "T36",
+  "needed": "tests/replays/retention.json in main replay format",
+  "source": "RULES (e) T36",
+  "built": "no tests/replays/ yet",
+  "verdict": "missing",
+  "action": "object of lists; main() with ReplayProposer.from_file"
+ },
+ {
+  "task": "T37",
+  "needed": "README imported-names list (9 names)",
+  "source": "RULES (e) T37, (a1)",
+  "built": "check_imports.py enforces the same 9 (analyst_iv.__version__ and 8 names of proposers)",
+  "verdict": "ok",
+  "action": "fenced list, one module per line"
+ },
+ {
+  "task": "T38",
+  "needed": "live run (manual)",
+  "source": "T38 note",
+  "built": "no code; AnthropicProposer in main proposers.py",
+  "verdict": "ok",
+  "action": "owner supplies key and spend limit; bound is 6 propose() calls (RULES (e) T38)"
+ }
+]

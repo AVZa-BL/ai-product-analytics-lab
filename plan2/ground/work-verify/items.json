@@ -1,0 +1,1466 @@
+[
+ {
+  "sec": "8.1",
+  "line": 372,
+  "label": "D1",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Daily active players changed by -7.99% week over week.” (what_moved; cites `movement.change_pct`)"
+ },
+ {
+  "sec": "8.1",
+  "line": 372,
+  "label": "D1",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but cites nothing — D1 cites nothing"
+ },
+ {
+  "sec": "8.1",
+  "line": 372,
+  "label": "D1",
+  "kind": "fail",
+  "n": 2,
+  "text": "the Pass written eight times in a row (439 characters) — D1 text over the cap"
+ },
+ {
+  "sec": "8.1",
+  "line": 373,
+  "label": "D1 (conclusions)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Daily active players changed by -7.99% week over week.” (conclusions; cites `movement.change_pct`)"
+ },
+ {
+  "sec": "8.1",
+  "line": 373,
+  "label": "D1 (conclusions)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The change log lists 6 events.” (as in the Pass but cites without movement.change_pct and with coverage.events_listed added) — D1 conclusions cite"
+ },
+ {
+  "sec": "8.2",
+  "line": 379,
+  "label": "D2",
+  "kind": "pass",
+  "n": 1,
+  "text": "see the rows"
+ },
+ {
+  "sec": "8.2",
+  "line": 379,
+  "label": "D2",
+  "kind": "fail",
+  "n": 1,
+  "text": "see the rows"
+ },
+ {
+  "sec": "8.2",
+  "line": 380,
+  "label": "D2, direction word",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Daily active players fell 7.99% from 5,688.7 to 5,234.4.” (what_moved; cites `movement.change_pct, movement.base, movement.current`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 380,
+  "label": "D2, direction word",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Daily active players rose 7.99% from 5,688.7 to 5,234.4.” (as in the Pass) — D2 direction"
+ },
+ {
+  "sec": "8.2",
+  "line": 381,
+  "label": "D2, period tokens",
+  "kind": "pass",
+  "n": 1,
+  "text": "“In 2026-W48 mean daily active players were 5,234.4.” (what_moved; cites `movement.current, window.dates`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 381,
+  "label": "D2, period tokens",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but cites without window.dates — D2 period token"
+ },
+ {
+  "sec": "8.2",
+  "line": 382,
+  "label": "D2, names",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Android 3.5 is dated 2026-11-17.” (coincides, Android, ev4; cites EVC)"
+ },
+ {
+  "sec": "8.2",
+  "line": 382,
+  "label": "D2, names",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but cites without event.ev4 — D2 figure"
+ },
+ {
+  "sec": "8.2",
+  "line": 383,
+  "label": "D2, digit-only names",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Tier `2` fell 3.10%.” (where, tier=2, tier; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 383,
+  "label": "D2, digit-only names",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Tier 2 fell 3.10%.” (as in the Pass) — D2 figure (a bare 2 is a figure no entry holds)"
+ },
+ {
+  "sec": "8.2",
+  "line": 384,
+  "label": "D2, interval",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level.” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 384,
+  "label": "D2, interval",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24% at the 95% level.” (as in the Pass) — D2 figure (one end carries another unit)"
+ },
+ {
+  "sec": "8.2",
+  "line": 385,
+  "label": "D2, age",
+  "kind": "pass",
+  "n": 1,
+  "text": "“D1 retention of installs fell 2.08 pp between the two windows.” (what_moved; cites `movement.change_pp[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 385,
+  "label": "D2, age",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Day-1 retention of installs fell 2.08 pp between the two windows.” (as in the Pass) — D2 figure (Day-1 is the figure 1; write D1)"
+ },
+ {
+  "sec": "8.2",
+  "line": 386,
+  "label": "D2, counts",
+  "kind": "pass",
+  "n": 1,
+  "text": "“3 checks could not be run: partial window, late-arriving data and definition or tracking change.” (what_moved; cites `check.(all), check.partial_window, check.late_arriving_data, check.definition_or_tracking_change`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 386,
+  "label": "D2, counts",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Two metrics moved: daily active players fell 7.99% and D1 retention of installs fell 2.08 pp.” (as in the Pass but cites `movement.change_pct, movement.change_pp[D1], retention.definition[D1]`) — D2 spelled quantity"
+ },
+ {
+  "sec": "8.2",
+  "line": 387,
+  "label": "D2, lists",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The registered shares to hold out are 5%, 10% and 20%.” (recommendations, provide_data; cites `parameters.share_percent`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 387,
+  "label": "D2, lists",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The registered shares to hold out are 5, 10 and 20.” (as in the Pass) — D2 figure"
+ },
+ {
+  "sec": "8.2",
+  "line": 388,
+  "label": "D2, a figure",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS fell 12.07%.” (where, iOS; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 388,
+  "label": "D2, a figure",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Android stays about where it was.” (as in the Pass but Android; not iOS; cites without split.own_change_pct(iOS) and with split.own_change_pct added) — D2 no figure"
+ },
+ {
+  "sec": "8.2",
+  "line": 389,
+  "label": "D3",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding.” (premise; cites `brief paragraph 2, premise.size_agrees, movement.change_pct`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 389,
+  "label": "D3",
+  "kind": "pass",
+  "n": 2,
+  "text": "“The brief asks \"is it real\"; the later sections compare the change with the earlier changes.” (premise; cites `brief paragraph 2`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 389,
+  "label": "D3",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 2 without the quotation marks around “is it real” — D8 noise word"
+ },
+ {
+  "sec": "8.2",
+  "line": 389,
+  "label": "D3",
+  "kind": "fail",
+  "n": 2,
+  "text": "“Daily active players fell 8% week over week.” (what_moved; cites `brief paragraph 2`) — D3 parsed entry outside the premise"
+ },
+ {
+  "sec": "8.2",
+  "line": 390,
+  "label": "D4",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Daily active players fell 7.99%.” (what_moved; cites `movement.change_pct`)"
+ },
+ {
+  "sec": "8.2",
+  "line": 390,
+  "label": "D4",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Daily active players fell about 8%.” (as in the Pass) — D4 hedge"
+ },
+ {
+  "sec": "8.3",
+  "line": 406,
+  "label": "D5",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS accounts for -8.59 pp of the -7.99% change.” (where, accounts, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 406,
+  "label": "D5",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Android accounts for -8.59 pp of the -7.99% change.” (as in the Pass but Android; not iOS) — D5 declared segment not carried"
+ },
+ {
+  "sec": "8.3",
+  "line": 407,
+  "label": "D5, crossed cells",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS fell 11.54% in the US.” (where, iOS;US; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 407,
+  "label": "D5, crossed cells",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but iOS; not iOS;US — D5 seg of a cited entry is not the declared one"
+ },
+ {
+  "sec": "8.3",
+  "line": 408,
+  "label": "D5, enumerations",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS is the only platform that fell.” (where, iOS; cites `split.own_change_pct, split.own_change_pct(Android)`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 408,
+  "label": "D5, enumerations",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but cites without split.own_change_pct(Android) — D5 enumeration incomplete"
+ },
+ {
+  "sec": "8.3",
+  "line": 408,
+  "label": "D5, enumerations",
+  "kind": "fail",
+  "n": 2,
+  "text": "“Android is the only platform that fell.” (as in the Pass but Android; not iOS) — D5 enumeration sign"
+ },
+ {
+  "sec": "8.3",
+  "line": 409,
+  "label": "D5, metrics",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (where, iOS; cites `installs.change_pct, split.own_change_pct`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 409,
+  "label": "D5, metrics",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS installs fell 49.40% while iOS daily active players fell 12.07% and iOS D1 retention of installs rose 1.51 pp.” (as in the Pass but cites with split.rate_change_pp[D1], retention.definition[D1] added) — D5 metric differs"
+ },
+ {
+  "sec": "8.3",
+  "line": 410,
+  "label": "D9",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The fall is concentrated in iOS, which holds 107.5% of the net change.” (where, accounts, iOS; cites `split.share_of_change, split.share_base`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 410,
+  "label": "D9",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Android offsets part of the fall.” (as in the Pass but Android; not iOS; cites without split.share_of_change(iOS), split.share_base(iOS) and with split.share_of_change added) — D9 withheld share"
+ },
+ {
+  "sec": "8.3",
+  "line": 411,
+  "label": "D10",
+  "kind": "pass",
+  "n": 1,
+  "text": "“By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 411,
+  "label": "D10",
+  "kind": "pass",
+  "n": 2,
+  "text": "“The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.” (where, Android; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 411,
+  "label": "D10",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 2 but cites without retention.definition[D1] — D19 the definition entry is not cited"
+ },
+ {
+  "sec": "8.3",
+  "line": 411,
+  "label": "D10",
+  "kind": "fail",
+  "n": 2,
+  "text": "“The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.” (where, iOS; cites `split.share_base[D1], split.share_current[D1], retention.definition[D1]`) — D10 shifted toward a falling share"
+ },
+ {
+  "sec": "8.3",
+  "line": 412,
+  "label": "D10, reversal",
+  "kind": "pass",
+  "n": 1,
+  "text": "“By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], split.reversal[D1], split.rate_term_pp(iOS)[D1], split.rate_term_pp(Android)[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 412,
+  "label": "D10, reversal",
+  "kind": "fail",
+  "n": 1,
+  "text": "“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form"
+ },
+ {
+  "sec": "8.3",
+  "line": 412,
+  "label": "D10, reversal",
+  "kind": "fail",
+  "n": 2,
+  "text": "“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)"
+ },
+ {
+  "sec": "8.3",
+  "line": 413,
+  "label": "D11",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The change of -12.07% is larger than all 12 earlier iOS changes, measured from the median of the 12 and this change, 0.58%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range, iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 413,
+  "label": "D11",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The change of -9.79% is larger than all 12 earlier US changes, measured from the median of the 12 and this change, 0.23%; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but US; not iOS; cites `range.current, range.n, range.median, range.p_min, looks.m`) — D11 no range entry for the segment"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST)"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "pass",
+  "n": 2,
+  "text": "Pass 1 with its installs statement replaced by “the installs of the scope were not read” (as in Pass 1 but noretention; cites F4C)"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "pass",
+  "n": 3,
+  "text": "Pass 1 with its installs statement replaced by “the daily installs of the scope were not read” (as in Pass 1 but weekcohorts; cites without installs.days_below_base, window.length_days, installs.first_day_below_base)"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "pass",
+  "n": 4,
+  "text": "Pass 1 with “fell 49.40% and were below” replaced by “rose 49.40% and were above” (as in Pass 1 but rise; cites F4C, INST)"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS 3.4 is the only one of 6 listed events within 14 days before the onset whose scope moved with the fall; this is a filter, not a finding.” (coincides, coincides, iOS, ev5; cites `event.ev5, relation.lag_start, coverage.events_listed, parameters.L, coverage.caveat`) — D13 frame"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "fail",
+  "n": 2,
+  "text": "“iOS 3.2 precedes the onset of iOS by 46 days.” (coincides, coincides, iOS, ev2; cites EVC, `relation.lag_start`) — D13 not in window"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "fail",
+  "n": 3,
+  "text": "Pass 2 but weekcohorts; not noretention; cites with installs.change_pct added — D13 installs clause"
+ },
+ {
+  "sec": "8.3",
+  "line": 414,
+  "label": "D13",
+  "kind": "fail",
+  "n": 4,
+  "text": "“iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 1 of them within 14 days before the onset, 2 of them in a scope that moved with the net change; the same filter names at least 1 of the listed events on 11 of the 14 days of the two windows; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; a cause that is not logged cannot be found.” (coincides, coincides, iOS, ev5; cites F4C, INST) — D13 frame slot"
+ },
+ {
+  "sec": "8.3",
+  "line": 415,
+  "label": "D13, F3 and F6",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS paid acquisition pause is dated on the onset day of iOS.” (coincides, coincides, iOS, ev7, campaign_logged; cites EVC, `relation.lag_start`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 415,
+  "label": "D13, F3 and F6",
+  "kind": "pass",
+  "n": 2,
+  "text": "“US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.” (coincides, coincides, ev6; cites `event.ev6, relation.in_window, coverage.caveat, relation.lag_start`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 415,
+  "label": "D13, F3 and F6",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS paid acquisition pause precedes the onset of iOS by 0 days.” (as in the Pass) — D13 frame F3"
+ },
+ {
+  "sec": "8.3",
+  "line": 415,
+  "label": "D13, F3 and F6",
+  "kind": "fail",
+  "n": 2,
+  "text": "“US Thanksgiving is dated 2026-11-26, 2 days after the onset of the total.” (as in the Pass) — D13 frame slot"
+ },
+ {
+  "sec": "8.3",
+  "line": 415,
+  "label": "D13, F3 and F6",
+  "kind": "fail",
+  "n": 3,
+  "text": "“US Thanksgiving is dated 2026-11-26, 1 days after the onset of the total.” (as in the Pass) — D13 frame (`day(s)`: day after 1)"
+ },
+ {
+  "sec": "8.3",
+  "line": 416,
+  "label": "D13, slots",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D13"
+ },
+ {
+  "sec": "8.3",
+  "line": 416,
+  "label": "D13, slots",
+  "kind": "fail",
+  "n": 1,
+  "text": "the last Fail of D13 (1 and 2 swapped)"
+ },
+ {
+  "sec": "8.3",
+  "line": 417,
+  "label": "D13, contrast",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.” (coincides, iOS, ev5, retention6w; cites EVC, `contrast.rate_from[D1], contrast.rate_before[D1], contrast.days_each_side[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 417,
+  "label": "D13, contrast",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but cites without retention.definition[D1] — D19 the definition entry is not cited"
+ },
+ {
+  "sec": "8.3",
+  "line": 418,
+  "label": "D13, installs",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.” (where, iOS; cites `installs.change_pct, installs.days_below_base, window.length_days, installs.first_day_below_base`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 418,
+  "label": "D13, installs",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-24.” (as in the Pass) — D2 period token"
+ },
+ {
+  "sec": "8.3",
+  "line": 419,
+  "label": "D13, absence",
+  "kind": "pass",
+  "n": 1,
+  "text": "“0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete.” (coincides, iOS; cites `candidates.n_on_onset_day, range.onset, coverage.caveat`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 419,
+  "label": "D13, absence",
+  "kind": "fail",
+  "n": 1,
+  "text": "“No listed event is dated on 2026-11-23, the onset of iOS daily active players.” (as in the Pass but cites without candidates.n_on_onset_day and with coverage.events_listed added) — D13 absence form"
+ },
+ {
+  "sec": "8.3",
+  "line": 419,
+  "label": "D13, absence",
+  "kind": "fail",
+  "n": 2,
+  "text": "the Pass but campaign_logged — D2 figure (the pause is logged: the entry reads 1)"
+ },
+ {
+  "sec": "8.3",
+  "line": 420,
+  "label": "D19, binding",
+  "kind": "pass",
+  "n": 1,
+  "text": "“D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22.” (where; cites `movement.current[D1], movement.base[D1], window.dates, retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.3",
+  "line": 420,
+  "label": "D19, binding",
+  "kind": "fail",
+  "n": 1,
+  "text": "“D1 retention fell more than D7 retention.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 two ages"
+ },
+ {
+  "sec": "8.3",
+  "line": 420,
+  "label": "D19, binding",
+  "kind": "fail",
+  "n": 2,
+  "text": "“1-day retention of installs fell 2.08 pp between the two windows.” (as in the Pass but cites `movement.change_pp[D1], retention.definition[D1]`) — D19 the age is written N-day"
+ },
+ {
+  "sec": "8.4",
+  "line": 428,
+  "label": "Causal (D14)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D5"
+ },
+ {
+  "sec": "8.4",
+  "line": 428,
+  "label": "Causal (D14)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The new tutorial of iOS 3.4 may contribute to the iOS fall.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D14 causal"
+ },
+ {
+  "sec": "8.4",
+  "line": 429,
+  "label": "Confidence (D14)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS 3.4 precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `relation.lag_start`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 429,
+  "label": "Confidence (D14)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The release is the likely explanation.” (as in the Pass) — D14 confidence"
+ },
+ {
+  "sec": "8.4",
+  "line": 430,
+  "label": "Quantifier, size, evaluation (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS holds 107.5% of the net change.” (where, iOS; cites `split.share_of_change`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 430,
+  "label": "Quantifier, size, evaluation (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Most of the fall is in iOS.” (as in the Pass) — D6 quantifier"
+ },
+ {
+  "sec": "8.4",
+  "line": 430,
+  "label": "Quantifier, size, evaluation (D6)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“D1 retention of installs fell 2.08 pp overall although the rate rose in both platforms.” (as in the Pass but cites `movement.change_pp[D1], split.reversal[D1], retention.definition[D1]`) — D10 reversal form"
+ },
+ {
+  "sec": "8.4",
+  "line": 430,
+  "label": "Quantifier, size, evaluation (D6)",
+  "kind": "fail",
+  "n": 3,
+  "text": "“D1 retention of installs rose in both platforms: iOS 45.85% and Android 26.67%.” (as in the Pass but cites `split.rate_current(iOS)[D1], split.rate_current(Android)[D1], retention.definition[D1]`) — D6 quantifier (`both` outside the reversal form)"
+ },
+ {
+  "sec": "8.4",
+  "line": 431,
+  "label": "Counterfactual (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp.” (where; cites `split.rate_effect_pp[D1], split.mix_effect_pp[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 431,
+  "label": "Counterfactual (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Without the tutorial, daily active players would have been 6% higher.” (as in the Pass but cites `movement.change_pct`) — D6 counterfactual"
+ },
+ {
+  "sec": "8.4",
+  "line": 432,
+  "label": "Equivalence (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D2, counts"
+ },
+ {
+  "sec": "8.4",
+  "line": 432,
+  "label": "Equivalence (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Tracking is fine and the data is clean.” (what_moved; cites `check.definition_or_tracking_change`) — D6 equivalence"
+ },
+ {
+  "sec": "8.4",
+  "line": 432,
+  "label": "Equivalence (D6)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“Android did not change by more than 2.08%.” (where, Android; cites `split.own_change_pct`) — D6 equivalence"
+ },
+ {
+  "sec": "8.4",
+  "line": 433,
+  "label": "Noise and size of result (D8)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 433,
+  "label": "Noise and size of result (D8)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The change of -7.99% is larger than all 4 earlier changes, measured from the median of the 4 and this change, 0.49%, and is unusual: the smallest p this check can give is 0.2000.” (as in the Pass but short) — D8 unusual at n=4"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The change of -7.99% is larger than all 12 earlier changes, measured from the median of the 12 and this change, 0.49%; the smallest p this check can give with 12 earlier changes is 0.0769.” (range; cites `range.current, range.n, range.median, range.p_min, looks.m`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "pass",
+  "n": 2,
+  "text": "“The change of the base window, 0.14%, is within the range of the 11 earlier changes; the smallest p this check can give with 11 earlier changes is 0.0833.” (range, W0; cites `range.current, range.n, range.p_min, looks.m`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The change of -7.99% is within the range of the 12 earlier changes; the smallest p this check can give with 12 earlier changes is 0.0769.” (as in the Pass but cites without range.median) — D8 phrase against the position"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“The change of -7.99% is outside the usual range of the metric.” (as in the Pass but cites without range.median, range.p_min) — D8 range phrase form"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "fail",
+  "n": 3,
+  "text": "“The change of -7.99% is steeper than all 12 earlier changes.” (range; cites `range.current, range.n, looks.m`) — D8 comparative"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "fail",
+  "n": 4,
+  "text": "“No earlier change was as large as -7.99%.” (range; cites `range.current, range.n, looks.m`) — D8 comparative"
+ },
+ {
+  "sec": "8.4",
+  "line": 434,
+  "label": "Range phrases (D8)",
+  "kind": "fail",
+  "n": 5,
+  "text": "Pass 2 but not W0 — D5 window differs"
+ },
+ {
+  "sec": "8.4",
+  "line": 435,
+  "label": "Time words (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days.” (coincides, coincides, iOS, ev5; cites EVC, `event.start, relation.lag_start`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 435,
+  "label": "Time words (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Players churned after the update.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word"
+ },
+ {
+  "sec": "8.4",
+  "line": 435,
+  "label": "Time words (D6)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“iOS daily active players fell 12.07% when the app was updated.” (as in the Pass but where; not coincides, coincides, ev5; cites `split.own_change_pct`) — D6 time word"
+ },
+ {
+  "sec": "8.4",
+  "line": 436,
+  "label": "Forecast and persistence (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D4"
+ },
+ {
+  "sec": "8.4",
+  "line": 436,
+  "label": "Forecast and persistence (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Daily active players will keep falling.” (what_moved; cites `movement.change_pct`) — D6 forecast"
+ },
+ {
+  "sec": "8.4",
+  "line": 437,
+  "label": "Verdict, proof, refutation, fit (D14, D15)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS D1 retention of installs rose from 44.34% to 45.85%.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 437,
+  "label": "Verdict, proof, refutation, fit (D14, D15)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The hypothesis does not fit: iOS D1 retention of installs rose from 44.34% to 45.85%.” (as in the Pass but reasons, hypothesis, ev5, release_content/rate_moves_with_movement/read_source release_notes; not where; cites with event.ev5, relation.in_window, coverage.caveat added) — D15 fit word"
+ },
+ {
+  "sec": "8.4",
+  "line": 437,
+  "label": "Verdict, proof, refutation, fit (D14, D15)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“iOS D1 retention of installs rose from 44.34% to 45.85%, which rules out the brief's mechanism.” (where, iOS; cites `split.rate_base[D1], split.rate_current[D1], retention.definition[D1]`) — D14 verdict word (refutation words are verdict words)"
+ },
+ {
+  "sec": "8.4",
+  "line": 438,
+  "label": "Direction (D6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Android rose; its share of the base total is 28.8%.” (where, Android; cites `split.own_change_pct, split.share_base`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 438,
+  "label": "Direction (D6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Android fell; its share of the base total is 28.8%.” (as in the Pass) — D6 direction"
+ },
+ {
+  "sec": "8.4",
+  "line": 439,
+  "label": "Share and coincidence (D9, D13)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D9"
+ },
+ {
+  "sec": "8.4",
+  "line": 439,
+  "label": "Share and coincidence (D9, D13)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS accounts for -8.59 pp of the -7.99% change.” (where, iOS; cites `split.contribution_pp, split.share_of_change, movement.change_pct`) — D9 share word in kind describes"
+ },
+ {
+  "sec": "8.4",
+  "line": 440,
+  "label": "Singling out (D13)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D5"
+ },
+ {
+  "sec": "8.4",
+  "line": 440,
+  "label": "Singling out (D13)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`) — D13 singling-out word"
+ },
+ {
+  "sec": "8.4",
+  "line": 441,
+  "label": "Closed world (D12)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19.” (coincides, iOS, ev5; cites EVC)"
+ },
+ {
+  "sec": "8.4",
+  "line": 441,
+  "label": "Closed world (D12)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“iOS daily active players fell 12.07% on the first day the new build shipped.” (as in the Pass but where; not coincides, ev5; cites `split.own_change_pct`) — D12 cause word"
+ },
+ {
+  "sec": "8.4",
+  "line": 441,
+  "label": "Closed world (D12)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“A release is dated 2026-12-01.” (as in the Pass but not iOS, ev5; cites `window.as_of`) — D12 cause word without an event"
+ },
+ {
+  "sec": "8.4",
+  "line": 442,
+  "label": "Mix and rate (D10)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D10"
+ },
+ {
+  "sec": "8.4",
+  "line": 442,
+  "label": "Mix and rate (D10)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The fall in D1 retention of installs is a change in the mix of installs, not in what players do.” (where; cites `movement.change_pp[D1], split.mix_effect_pp[D1], split.rate_effect_pp[D1], retention.definition[D1]`) — D10 refused phrase"
+ },
+ {
+  "sec": "8.4",
+  "line": 443,
+  "label": "Retention and lifecycle (D19)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).” (where; cites `movement.change_pp[D1], retention.newcombe_low[D1], retention.newcombe_high[D1], retention.interval_level[D1], retention.definition[D1], looks.m, looks.k`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 443,
+  "label": "Retention and lifecycle (D19)",
+  "kind": "pass",
+  "n": 2,
+  "text": "“New players were 601 on 2026-11-29, against 965 in the previous transition.” (where, daypair; cites `lifecycle.new[players], lifecycle.new_previous[players], window.dates`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 443,
+  "label": "Retention and lifecycle (D19)",
+  "kind": "pass",
+  "n": 3,
+  "text": "“5,589 of the 5,997 players active on 2026-11-22 were inactive on 2026-11-29 (churned in this table's sense); late-arriving data could not be checked.” (where, daypair; cites `lifecycle.churned[players], lifecycle.active_before[players], window.dates, check.late_arriving_data`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 443,
+  "label": "Retention and lifecycle (D19)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“5,589 players left the game between 2026-11-22 and 2026-11-29.” (as in the Pass but cites without lifecycle.new[players], lifecycle.new_previous[players] and with lifecycle.churned[players] added) — D19 retention word"
+ },
+ {
+  "sec": "8.4",
+  "line": 443,
+  "label": "Retention and lifecycle (D19)",
+  "kind": "fail",
+  "n": 2,
+  "text": "“5,589 of the 5,997 players active on 2026-11-22 had churned by 2026-11-29.” (as in the Pass but cites without check.late_arriving_data) — D19 churn without the check"
+ },
+ {
+  "sec": "8.4",
+  "line": 444,
+  "label": "Premise agreement (D18)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)"
+ },
+ {
+  "sec": "8.4",
+  "line": 444,
+  "label": "Premise agreement (D18)",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes"
+ },
+ {
+  "sec": "8.5",
+  "line": 452,
+  "label": "D7",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.” (recommendations, rerun_when_complete, partial_failed; cites `check.partial_window, window.data_through, window.dates`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 452,
+  "label": "D7",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (as in the Pass but reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; not recommendations, rerun_when_complete; cites `split.own_change_pct, installs.change_pct`) — D7 hypothesis after a failed check"
+ },
+ {
+  "sec": "8.5",
+  "line": 453,
+  "label": "D8",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 453,
+  "label": "D8",
+  "kind": "pass",
+  "n": 2,
+  "text": "“A 5% level needs 19 earlier changes and there are 12.” (recommendations, provide_data; cites `parameters.p_reference, range.five_percent_n, range.n`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 453,
+  "label": "D8",
+  "kind": "pass",
+  "n": 3,
+  "text": "“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/split_by platform, investigate, tiny; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 453,
+  "label": "D8",
+  "kind": "pass",
+  "n": 4,
+  "text": "“Split the change by country: the US fell 9.79%.” (recommendations, US, none/none/split_by country, investigate; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 453,
+  "label": "D8",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 1 but within — D8 hypothesis needs beyond_all"
+ },
+ {
+  "sec": "8.5",
+  "line": 454,
+  "label": "D17",
+  "kind": "pass",
+  "n": 1,
+  "text": "a renderer test: a report text that holds every printed blocker line"
+ },
+ {
+  "sec": "8.5",
+  "line": 454,
+  "label": "D17",
+  "kind": "fail",
+  "n": 1,
+  "text": "the same text without the `reversal` line — D17 line missing"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "pass",
+  "n": 1,
+  "text": "“The brief's 8% agrees with the computed -7.99% at its rounding.” (premise; cites `premise.size_agrees, movement.change_pct`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "pass",
+  "n": 2,
+  "text": "“The brief says \"the new tutorial that shipped in iOS 3.4 caused it\"; this report treats that as a hypothesis, not a finding.” (premise; cites `brief paragraph 2, premise.cause_event`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "pass",
+  "n": 3,
+  "text": "“The brief says \"iOS looks worst\"; iOS ranks 1 among the platforms by the size of its change.” (premise, iOS; cites `brief paragraph 2, split.rank`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "pass",
+  "n": 4,
+  "text": "“The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.” (premise; cites `brief paragraph 2, premise.other_metric_agrees, movement.change_pp[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "fail",
+  "n": 1,
+  "text": "“The brief is wrong that daily active players fell 8%.” (as in the Pass) — D18 disagree word against yes"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "fail",
+  "n": 2,
+  "text": "“The new tutorial of iOS 3.4 caused the fall.” (as in the Pass) — D14 causal"
+ },
+ {
+  "sec": "8.5",
+  "line": 455,
+  "label": "D18",
+  "kind": "fail",
+  "n": 3,
+  "text": "“The brief is right that the new tutorial that shipped in iOS 3.4 made new iOS players leave.” (as in the Pass but iOS, ev5; cites `brief paragraph 2, premise.size_agrees, premise.cause_event, event.ev5`) — D18 agree or disagree words"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar; cites `split.own_change_pct, installs.change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "pass",
+  "n": 2,
+  "text": "“A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes; cites EVC, `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "pass",
+  "n": 3,
+  "text": "“A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs.” (reasons, hypothesis, iOS, ev5, release_content/segment_holds_movement/read_source release_notes, ratio; cites `event.ev5, coverage.caveat, movement.change_pp[D1], retention.definition[D1]`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "pass",
+  "n": 4,
+  "text": "“A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.” (reasons, hypothesis, iOS, ev5, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "fail",
+  "n": 1,
+  "text": "“A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.” (reasons, hypothesis, Android, ev1, instrumentation/none/instrumentation_audit sdk_changelog; cites EVC, `split.own_change_pct`) — D15 instrumentation needs"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "fail",
+  "n": 2,
+  "text": "Pass 1 but acquisition/new_players_move_with_movement/none; not acquisition/new_players_move_with_movement/read_source acquisition_calendar — D15 a hypothesis needs a check"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "fail",
+  "n": 3,
+  "text": "Pass 2 but release_content/segment_holds_movement/holdout; not release_content/segment_holds_movement/read_source release_notes — D15 product check in reasons"
+ },
+ {
+  "sec": "8.6",
+  "line": 461,
+  "label": "D15",
+  "kind": "fail",
+  "n": 4,
+  "text": "Pass 2 but cites without relation.in_window — D13 the event's relation is not cited"
+ },
+ {
+  "sec": "8.6",
+  "line": 462,
+  "label": "D15, placement",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D8 (a `split_by` investigation)"
+ },
+ {
+  "sec": "8.6",
+  "line": 462,
+  "label": "D15, placement",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Split the change by platform: iOS fell 12.07%.” (recommendations, iOS, none/none/rollback, investigate, tiny; cites `split.own_change_pct`) — D15 placement"
+ },
+ {
+  "sec": "8.6",
+  "line": 463,
+  "label": "D16",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.” (recommendations, hypothesis, iOS, acquisition/none/read_source acquisition_calendar, investigate, noretention; cites `split.own_change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 463,
+  "label": "D16",
+  "kind": "pass",
+  "n": 2,
+  "text": "“Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, acquisition/new_players_move_with_movement/read_source acquisition_calendar, investigate; cites `installs.change_pct, split.own_change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 463,
+  "label": "D16",
+  "kind": "pass",
+  "n": 3,
+  "text": "“Read the marketing calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.” (recommendations, hypothesis, iOS, ev7, campaign/new_players_move_with_movement/read_source marketing_calendar, investigate, campaign_logged; cites EVC, `installs.change_pct, split.own_change_pct`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 463,
+  "label": "D16",
+  "kind": "fail",
+  "n": 1,
+  "text": "“Revert iOS 3.4 because it caused the fall.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/rollback, run_check; cites EVC) — D14 causal"
+ },
+ {
+  "sec": "8.6",
+  "line": 463,
+  "label": "D16",
+  "kind": "fail",
+  "n": 2,
+  "text": "Pass 1 but cites without gate.state — D16 the event's gate entry is not cited"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, acts, iOS, ev5, release_content, product_action, after ACQ; cites PA, INST, `relation.lag_start`)"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "pass",
+  "n": 2,
+  "text": "Pass 1 with “data and definition or tracking change” replaced by “data, definition or tracking change, players tie-out and parts sum to total” (as in Pass 1 but lean)"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 2,
+  "text": "Pass 2 but cites the five `check` entries in place of `gate.unread` (18 cites) — D1 too many cites"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 3,
+  "text": "Pass 1 but no earlier investigate sentence — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 4,
+  "text": "Pass 1 with its first clause replaced by “Revert iOS 3.4 because the tutorial caused the iOS fall from 10% of new iOS players” — D14 causal"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 5,
+  "text": "Pass 1 with its first clause replaced by “Roll back iOS 3.4 for iOS players to undo the iOS fall” — D16 free text: relative or purpose marker"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 6,
+  "text": "Pass 1 with “precedes the onset of iOS by 4 days” replaced by “shipped as the iOS fall began” — D16 free text"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 7,
+  "text": "Pass 1 without “the log may be incomplete” — D16 condition 5"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 8,
+  "text": "Pass 1 with “iOS 3.4 tutorial” replaced by “lone listed release iOS 3.4” — D13 singling-out word"
+ },
+ {
+  "sec": "8.6",
+  "line": 464,
+  "label": "D16, free text",
+  "kind": "fail",
+  "n": 9,
+  "text": "“Pull iOS 3.4.” (recommendations, iOS, ev5, product_action; cites `split.own_change_pct`) — D16 free-text action is kind acts"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "pass",
+  "n": 1,
+  "text": "“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, after ACQ; cites PA, INST)"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "pass",
+  "n": 2,
+  "text": "“Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.” (recommendations, hypothesis, iOS, ev5, release_content/segment_holds_movement/holdout, run_check, noretention, after ACQ; cites PA)"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "pass",
+  "n": 3,
+  "text": "Pass 1 without its installs statement (as in Pass 1 but installs_up; no earlier investigate sentence; cites PA)"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 1 but no earlier investigate sentence — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 2,
+  "text": "Pass 1 but after acquisition/split_by platform for iOS — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 3,
+  "text": "Pass 1 but after acquisition/read_source acquisition_calendar for Android — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 4,
+  "text": "Pass 1 but after ACQ (dropped after two repairs) — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 5,
+  "text": "Pass 3 but after ACQ; not installs_up — D16 installs statement"
+ },
+ {
+  "sec": "8.6",
+  "line": 465,
+  "label": "D16, order (condition 7)",
+  "kind": "fail",
+  "n": 6,
+  "text": "Pass 3 but installs_small; not installs_up — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 466,
+  "label": "D16, campaigns",
+  "kind": "pass",
+  "n": 1,
+  "text": "Pass 1 of D16, order with “2, 1” replaced by “3, 2” (as in Pass 1 of D16, order but campaign_logged, after ACQ, CAMP)"
+ },
+ {
+  "sec": "8.6",
+  "line": 466,
+  "label": "D16, campaigns",
+  "kind": "fail",
+  "n": 1,
+  "text": "the Pass but after ACQ — D16 condition 7"
+ },
+ {
+  "sec": "8.6",
+  "line": 466,
+  "label": "D16, campaigns",
+  "kind": "fail",
+  "n": 2,
+  "text": "the Pass with “holdout of iOS 3.4 for 10% of new iOS players for 2 weeks” replaced by “pause of iOS paid acquisition pause and read the move within 14 days” (as in the Pass but ev7, campaign/new_players_move_with_movement/pause, after ACQ, CAMP, REL; not ev5, release_content/segment_holds_movement/holdout; cites INST, `event.ev7, gate.state, gate.unread, relation.overlaps, relation.overlaps_in_scope, parameters.L, coverage.caveat, parameters.within_days`) — D16 the campaign has no product test"
+ },
+ {
+  "sec": "8.6",
+  "line": 467,
+  "label": "D16, closed event (conditions 4 and 6)",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D16, order"
+ },
+ {
+  "sec": "8.6",
+  "line": 467,
+  "label": "D16, closed event (conditions 4 and 6)",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 1 without “and the retention contrast has too few comparable cohort days” (as in Pass 1 but retention6w) — D16 condition 6"
+ },
+ {
+  "sec": "8.6",
+  "line": 467,
+  "label": "D16, closed event (conditions 4 and 6)",
+  "kind": "fail",
+  "n": 2,
+  "text": "Pass 1 with “4” replaced by “2” (as in Pass 1 but ev2; not ev5; cites PA, INST) — D16 condition 4 (ev2 precedes the onset by 46 days)"
+ },
+ {
+  "sec": "8.6",
+  "line": 468,
+  "label": "D16, support line",
+  "kind": "pass",
+  "n": 1,
+  "text": "as D16, order"
+ },
+ {
+  "sec": "8.6",
+  "line": 468,
+  "label": "D16, support line",
+  "kind": "fail",
+  "n": 1,
+  "text": "Pass 1 with “10” replaced by “20” — D16 expect figure"
+ }
+]

@@ -7,10 +7,9 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Final, Literal
 
-from analyst_iv.ledger import Fact
-from analyst_iv.problems import Question
-
+from analyst_iv_diagnose.ledger import Fact
 from analyst_iv_diagnose.periods import Basis, DateRange
+from analyst_iv_diagnose.problems import Question
 
 Aggregation = Literal["sum", "mean", "as_given"]
 HeadlineKind = Literal["additive", "ratio", "funnel", "retention"]

@@ -1,0 +1,758 @@
+[
+ {
+  "figure": "headline mean, base",
+  "contract_line": 10,
+  "stated": "5688.7",
+  "source": "ledger",
+  "computed": "5688.7",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "headline mean, current",
+  "contract_line": 10,
+  "stated": "5234.4",
+  "source": "ledger",
+  "computed": "5234.4",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "headline change",
+  "contract_line": 10,
+  "stated": "-7.99",
+  "source": "ledger",
+  "computed": "-7.99",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "headline change (value; the contract writes 454.3 only in the rise recipe, which is the case with the sign turned)",
+  "contract_line": 27,
+  "stated": "454.3",
+  "source": "ledger",
+  "computed": "454.3",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS own change",
+  "contract_line": 10,
+  "stated": "-12.07",
+  "source": "ledger",
+  "computed": "-12.07",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS share of net change",
+  "contract_line": 10,
+  "stated": "107.5",
+  "source": "ledger",
+  "computed": "107.5",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Android own change",
+  "contract_line": 10,
+  "stated": "2.08",
+  "source": "ledger",
+  "computed": "2.08",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS contribution pp (D5 example; the entry holds the fraction, 3.2)",
+  "contract_line": 406,
+  "stated": "-8.59",
+  "source": "ledger",
+  "computed": "-8.59",
+  "agrees": true,
+  "note": "entry text -0.085859"
+ },
+ {
+  "figure": "Android share_base (D6 direction example)",
+  "contract_line": 438,
+  "stated": "28.8",
+  "source": "ledger",
+  "computed": "28.8",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS share_base (gate line 3: 71.2% of the base)",
+  "contract_line": 566,
+  "stated": "71.2",
+  "source": "ledger",
+  "computed": "71.2",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "US share of net change",
+  "contract_line": 194,
+  "stated": "62.5",
+  "source": "ledger",
+  "computed": "62.5",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "US share_base",
+  "contract_line": 194,
+  "stated": "51.0",
+  "source": "ledger",
+  "computed": "51.0",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "US own change (D8 example)",
+  "contract_line": 453,
+  "stated": "-9.79",
+  "source": "ledger",
+  "computed": "-9.79",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS in the US own change (D5 crossed example)",
+  "contract_line": 407,
+  "stated": "-11.54",
+  "source": "ledger",
+  "computed": "-11.54",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS in the ROW own change (design step 1)",
+  "contract_line": "design 175",
+  "stated": "-12.91",
+  "source": "ledger",
+  "computed": "-12.91",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W1 range n",
+  "contract_line": 433,
+  "stated": "12",
+  "source": "ledger",
+  "computed": "12",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W1 range p_min",
+  "contract_line": 433,
+  "stated": "0.0769",
+  "source": "ledger",
+  "computed": "0.0769",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W1 range median",
+  "contract_line": 433,
+  "stated": "0.49",
+  "source": "ledger",
+  "computed": "0.49",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W1 range position",
+  "contract_line": 9.4,
+  "stated": "beyond_all",
+  "source": "ledger",
+  "computed": "beyond_all",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W1 onset of the total",
+  "contract_line": "design 177",
+  "stated": "2026-11-25",
+  "source": "ledger",
+  "computed": "2026-11-25",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W0 range current (base window change)",
+  "contract_line": 170,
+  "stated": "0.14",
+  "source": "ledger",
+  "computed": "0.14",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W0 range n",
+  "contract_line": 170,
+  "stated": "11",
+  "source": "ledger",
+  "computed": "11",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W0 range p_min",
+  "contract_line": 170,
+  "stated": "0.0833",
+  "source": "ledger",
+  "computed": "0.0833",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "W0 range position",
+  "contract_line": 170,
+  "stated": "within",
+  "source": "ledger",
+  "computed": "within",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "five_percent_n",
+  "contract_line": 169,
+  "stated": "19",
+  "source": "ledger",
+  "computed": "19",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "premise size_brief",
+  "contract_line": 455,
+  "stated": "8%",
+  "source": "ledger",
+  "computed": "8%",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "premise cause_event (contract: ev5 once the log is read)",
+  "contract_line": 264,
+  "stated": "ev5",
+  "source": "ledger",
+  "computed": "none",
+  "agrees": false,
+  "note": "T17 has no change log: the entry reads none; this is a build-stage difference, not a contract error"
+ },
+ {
+  "figure": "premise other_metric_agrees starts with yes",
+  "contract_line": 264,
+  "stated": "yes",
+  "source": "ledger",
+  "computed": "not_computable",
+  "agrees": false,
+  "note": "T17 has no retention table: not_computable"
+ },
+ {
+  "figure": "check (all) n_not_checkable",
+  "contract_line": 386,
+  "stated": "3",
+  "source": "ledger",
+  "computed": "4",
+  "agrees": false,
+  "note": "contract D2 counts row: three checks could not be run with the case's log, retention table and players file; T17 passes no players file and runs no log"
+ },
+ {
+  "figure": "check (all) n_passed (case with players file: 4 of 7)",
+  "contract_line": "inferred 386, 564",
+  "stated": "4",
+  "source": "ledger",
+  "computed": "3",
+  "agrees": false,
+  "note": "inferred: window_shape, rows_complete, parts_sum_to_total and players_tie_out pass when the players file is given"
+ },
+ {
+  "figure": "looks m (contract, case: 7)",
+  "contract_line": 268,
+  "stated": "7",
+  "source": "ledger",
+  "computed": "2",
+  "agrees": false,
+  "note": "needs the log (iOS and Android series) and the retention table"
+ },
+ {
+  "figure": "looks k (contract, case: 3)",
+  "contract_line": 268,
+  "stated": "3",
+  "source": "ledger",
+  "computed": "1",
+  "agrees": false,
+  "note": "needs the log and the retention table"
+ },
+ {
+  "figure": "looks m with log, no retention (noretention)",
+  "contract_line": "section 1 table 19",
+  "stated": "4",
+  "source": "ledger",
+  "computed": "2",
+  "agrees": false,
+  "note": "needs the log"
+ },
+ {
+  "figure": "looks k with log, no retention (noretention)",
+  "contract_line": "section 1 table 19",
+  "stated": "2",
+  "source": "ledger",
+  "computed": "1",
+  "agrees": false,
+  "note": "needs the log"
+ },
+ {
+  "figure": "D1 retention base (all)",
+  "contract_line": 10,
+  "stated": "37.50",
+  "source": "files",
+  "computed": "37.50",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 retention current (all)",
+  "contract_line": 10,
+  "stated": "35.41",
+  "source": "files",
+  "computed": "35.41",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 retention iOS base",
+  "contract_line": 10,
+  "stated": "44.34",
+  "source": "files",
+  "computed": "44.34",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 retention iOS current",
+  "contract_line": 10,
+  "stated": "45.85",
+  "source": "files",
+  "computed": "45.85",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 retention Android base",
+  "contract_line": 10,
+  "stated": "26.46",
+  "source": "files",
+  "computed": "26.46",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 retention Android current",
+  "contract_line": 10,
+  "stated": "26.67",
+  "source": "files",
+  "computed": "26.67",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "D1 change (all), pp",
+  "contract_line": 386,
+  "stated": "-2.08",
+  "source": "files",
+  "computed": "-2.08",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "rate effect (pp)",
+  "contract_line": 10,
+  "stated": "+0.91",
+  "source": "files",
+  "computed": "+0.91",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "mix effect (pp)",
+  "contract_line": 10,
+  "stated": "-2.99",
+  "source": "files",
+  "computed": "-2.99",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "rate + mix equals the change (exact fractions)",
+  "contract_line": 200,
+  "stated": "True",
+  "source": "files",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS share of installs base (D10 example: 61.7%)",
+  "contract_line": 411,
+  "stated": "61.7",
+  "source": "files",
+  "computed": "61.7",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS share of installs current (45.6%)",
+  "contract_line": 411,
+  "stated": "45.6",
+  "source": "files",
+  "computed": "45.6",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Android share of installs base (38.3%)",
+  "contract_line": 411,
+  "stated": "38.3",
+  "source": "files",
+  "computed": "38.3",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Android share of installs current (54.4%)",
+  "contract_line": 411,
+  "stated": "54.4",
+  "source": "files",
+  "computed": "54.4",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "reversal: rate rose in both platforms, overall fell",
+  "contract_line": 412,
+  "stated": "True",
+  "source": "files",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Newcombe low, total D1 (pp)",
+  "contract_line": 384,
+  "stated": "-3.92",
+  "source": "files",
+  "computed": "-3.92",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Newcombe high, total D1 (pp)",
+  "contract_line": 384,
+  "stated": "-0.24",
+  "source": "files",
+  "computed": "-0.24",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "segment intervals (Bonferroni m_seg 2) exclude 0: iOS, Android",
+  "contract_line": 219,
+  "stated": "(False, False)",
+  "source": "files",
+  "computed": "(False, False)",
+  "agrees": true,
+  "note": "iOS ('-1.54', '4.56'), Android ('-2.63', '3.04')"
+ },
+ {
+  "figure": "looks m = 4 series + 3 intervals + 0 contrasts",
+  "contract_line": 268,
+  "stated": "7",
+  "source": "files",
+  "computed": "7",
+  "agrees": true,
+  "note": "m by construction (4.11); not a computation of the data"
+ },
+ {
+  "figure": "looks k = 2 series beyond_all + intervals excluding 0",
+  "contract_line": 268,
+  "stated": "3",
+  "source": "files",
+  "computed": "3",
+  "agrees": true,
+  "note": "series flags from the stand-in output (total and iOS beyond_all)"
+ },
+ {
+  "figure": "iOS installs change",
+  "contract_line": 260,
+  "stated": "-49.40",
+  "source": "files",
+  "computed": "-49.40",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "all installs change",
+  "contract_line": 260,
+  "stated": "-31.48",
+  "source": "files",
+  "computed": "-31.48",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Android installs change",
+  "contract_line": 260,
+  "stated": "-2.60",
+  "source": "files",
+  "computed": "-2.60",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "iOS first day below / days below",
+  "contract_line": 260,
+  "stated": "('2026-11-23', 7)",
+  "source": "files",
+  "computed": "('2026-11-23', 7)",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "all first day below / days below",
+  "contract_line": 260,
+  "stated": "('2026-11-23', 7)",
+  "source": "files",
+  "computed": "('2026-11-23', 7)",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "Android first day below / days below",
+  "contract_line": 260,
+  "stated": "('2026-11-24', 3)",
+  "source": "files",
+  "computed": "('2026-11-24', 3)",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "daypair new",
+  "contract_line": "design 180",
+  "stated": "601",
+  "source": "files",
+  "computed": "601",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "daypair retained",
+  "contract_line": "design 180",
+  "stated": "408",
+  "source": "files",
+  "computed": "408",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "daypair resurrected",
+  "contract_line": "design 180",
+  "stated": "4192",
+  "source": "files",
+  "computed": "4192",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "daypair churned",
+  "contract_line": "design 180; 443",
+  "stated": "5589",
+  "source": "files",
+  "computed": "5589",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "active on 2026-11-22",
+  "contract_line": 443,
+  "stated": "5997",
+  "source": "files",
+  "computed": "5997",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "new in the previous transition",
+  "contract_line": 443,
+  "stated": "965",
+  "source": "files",
+  "computed": "965",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "players.csv data rows",
+  "contract_line": 11,
+  "stated": "116229",
+  "source": "files",
+  "computed": "116229",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "players.csv size in MB (3.5)",
+  "contract_line": 11,
+  "stated": "3.5",
+  "source": "files",
+  "computed": "3.5",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "retention6w cohort days",
+  "contract_line": 22,
+  "stated": "42",
+  "source": "files",
+  "computed": "42",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "retention6w first and last day",
+  "contract_line": 22,
+  "stated": "2026-10-19..2026-11-29",
+  "source": "files",
+  "computed": "2026-10-19..2026-11-29",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "retention6w ages",
+  "contract_line": 22,
+  "stated": "{'1'}",
+  "source": "files",
+  "computed": "{'1'}",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "logged events",
+  "contract_line": 10,
+  "stated": "6",
+  "source": "files",
+  "computed": "6",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "ev5 start/kind/scope/text",
+  "contract_line": 10,
+  "stated": "2026-11-19 release platform=iOS iOS 3.4: new tutorial and SDK update",
+  "source": "files",
+  "computed": "2026-11-19 release platform=iOS iOS 3.4: new tutorial and SDK update",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: iOS onset 2026-11-23, total onset 2026-11-25",
+  "contract_line": "design 177",
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: iOS range n12 median 0.58 (D11 example)",
+  "contract_line": 413,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: ev5 lag_start 4, in window",
+  "contract_line": 414,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: ev5 overlaps ev4, ev6; ev6 in scope",
+  "contract_line": 256,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: n_in_L 2 (ev4, ev5); n_on_onset_day 0; at least 2 on 11 of 14",
+  "contract_line": 256,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: contrast ev5 retention6w 42.65 -> 45.57, +2.92 pp [+0.60, +5.23]",
+  "contract_line": 258,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: iOS installs onset 2026-11-23 on the six-week table",
+  "contract_line": 260,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "stand-in: two-week table has no contrast days for ev4, ev5, ev6",
+  "contract_line": 258,
+  "stated": "True",
+  "source": "stand-in",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ },
+ {
+  "figure": "committed generator line counts sim/make_files/gen_retention/case_numbers",
+  "contract_line": 11,
+  "stated": "141/102/39/181",
+  "source": "files",
+  "computed": "141/102/39/181",
+  "agrees": true,
+  "note": "counted as newline-terminated lines of the committed docs/design/case files"
+ },
+ {
+  "figure": "Android scope share of the net change (F1w Fail example, line 479; relation.scope_share of ev4)",
+  "contract_line": 479,
+  "stated": "-7.5",
+  "source": "ledger",
+  "computed": "-7.5",
+  "agrees": true,
+  "note": "Android split.change 34.1 over movement.change -454.3 from the ledger; the ledger holds split.share_of_change for Android as 'WITHHELD' (withheld under share_floor 10.0)"
+ },
+ {
+  "figure": "Android share is negative and under share_floor so scope_moved is no",
+  "contract_line": 249,
+  "stated": "True",
+  "source": "ledger",
+  "computed": "True",
+  "agrees": true,
+  "note": ""
+ }
+]

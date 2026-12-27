@@ -150,37 +150,37 @@
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which errors.py, one of the nine, imports referee (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which proposers.py, the module this project imports from it, imports referee at the top (a name set to None in sys.modules is refused whether or not the package is installed)",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which errors.py, one of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which proposers.py imports numpy at the top",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which errors.py, one of the nine, imports scipy (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which proposers.py imports scipy at the top",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which errors.py, one of the nine, imports yaml (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which proposers.py imports yaml at the top",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which errors.py, one of the nine, imports anthropic (installed here)",
+  "change": "a copy of slice 1 in which proposers.py imports anthropic at the top, not lazily",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which readers/docx.py, the last of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which documents.py, which proposers.py imports, imports numpy",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },
  {
-  "change": "a copy of slice 1 in which the __init__.py of the package, which every import runs first, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "change": "a copy of slice 1 in which the __init__.py of the package, which every import runs first, imports numpy",
   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
   "caught": true
  },

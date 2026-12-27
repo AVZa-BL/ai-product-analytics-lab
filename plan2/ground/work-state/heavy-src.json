@@ -1,0 +1,1569 @@
+[
+ {
+  "path": "src/analyst_iv/draft.py",
+  "lines": 444,
+  "doc1": "The sentence schema, strict parsing and the draft prompt.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.fence": [
+    "DATA_HANDLING",
+    "fence"
+   ],
+   "analyst_iv.gates": [
+    "ACTIONS",
+    "TABLE_NOT_SHOWN",
+    "Action",
+    "Gates",
+    "shown_codes",
+    "table_not_shown"
+   ],
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.proposers": [
+    "Request"
+   ],
+   "analyst_iv.repair": [
+    "AnswerError"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "json",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Section",
+    "line": 33,
+    "annotation": "",
+    "value": "Literal['observations', 'reasons', 'conclusions', 'recommendations']"
+   },
+   {
+    "kind": "constant",
+    "name": "SECTIONS",
+    "line": 34,
+    "annotation": "tuple[Section, ...]",
+    "value": "('observations', 'reasons', 'conclusions', 'recommendations')"
+   },
+   {
+    "kind": "constant",
+    "name": "Label",
+    "line": 35,
+    "annotation": "",
+    "value": "Literal['supported', 'hypothesis']"
+   },
+   {
+    "kind": "constant",
+    "name": "LABELS",
+    "line": 36,
+    "annotation": "tuple[Label, ...]",
+    "value": "('supported', 'hypothesis')"
+   },
+   {
+    "kind": "constant",
+    "name": "Claim",
+    "line": 37,
+    "annotation": "",
+    "value": "Literal['descriptive', 'causal']"
+   },
+   {
+    "kind": "constant",
+    "name": "CLAIMS",
+    "line": 38,
+    "annotation": "tuple[Claim, ...]",
+    "value": "('descriptive', 'causal')"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_SENTENCES",
+    "line": 40,
+    "annotation": "",
+    "value": "40"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_SENTENCE_CHARS",
+    "line": 41,
+    "annotation": "",
+    "value": "400"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_CITES",
+    "line": 45,
+    "annotation": "",
+    "value": "12"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_PROBLEM_LINES",
+    "line": 49,
+    "annotation": "",
+    "value": "20"
+   },
+   {
+    "kind": "function",
+    "name": "draft_schema",
+    "line": 73,
+    "sig": "(actions: Sequence[str]) -> dict[str, Any]",
+    "decorators": []
+   },
+   {
+    "kind": "constant",
+    "name": "DRAFT_SCHEMA",
+    "line": 94,
+    "annotation": "dict[str, Any]",
+    "value": "draft_schema(ACTIONS)"
+   },
+   {
+    "kind": "class",
+    "name": "Sentence",
+    "line": 98,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "id: str",
+     "section: Section",
+     "text: str",
+     "cites: tuple[str, ...]",
+     "from_image: bool",
+     "label: Label | None",
+     "test: str | None",
+     "claim: Claim",
+     "action: Action | None"
+    ],
+    "methods": [
+     {
+      "name": "distinct_cites",
+      "line": 110,
+      "sig": "(self) -> tuple[str, ...]",
+      "decorators": [
+       "property"
+      ]
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "DraftReport",
+    "line": 119,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "sentences: tuple[Sentence, ...]"
+    ],
+    "methods": [
+     {
+      "name": "in_section",
+      "line": 122,
+      "sig": "(self, section: Section) -> tuple[Sentence, ...]",
+      "decorators": []
+     },
+     {
+      "name": "without",
+      "line": 126,
+      "sig": "(self, ids: Collection[str]) -> DraftReport",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Dropped",
+    "line": 134,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "sentence: Sentence",
+     "problems: tuple[Problem, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "more_lines",
+    "line": 141,
+    "sig": "(count: int) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "first_lines",
+    "line": 146,
+    "sig": "(lines: Sequence[str]) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "parse_report",
+    "line": 219,
+    "sig": "(text: str) -> DraftReport",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "check_sizes",
+    "line": 247,
+    "sig": "(report: DraftReport) -> tuple[Problem, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "build_request",
+    "line": 425,
+    "sig": "(ledger: Ledger, gates: Gates) -> Request",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/gates.py",
+  "lines": 467,
+  "doc1": "What Referee's verdict lets the report say and recommend.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.referee_bridge": [
+    "AdjustedView",
+    "CountsRun",
+    "EffectRow",
+    "EffectView",
+    "FindingView",
+    "Recommendation",
+    "RefereeRun",
+    "SpecView",
+    "Verdict"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "GateVerdict",
+    "line": 34,
+    "annotation": "",
+    "value": "Verdict | Literal['none']"
+   },
+   {
+    "kind": "constant",
+    "name": "GateRecommendation",
+    "line": 35,
+    "annotation": "",
+    "value": "Recommendation | Literal['none']"
+   },
+   {
+    "kind": "constant",
+    "name": "Action",
+    "line": 36,
+    "annotation": "",
+    "value": "Literal['ship', 'hold', 'rerun', 'fix_tracking']"
+   },
+   {
+    "kind": "constant",
+    "name": "ACTIONS",
+    "line": 37,
+    "annotation": "tuple[Action, ...]",
+    "value": "('ship', 'hold', 'rerun', 'fix_tracking')"
+   },
+   {
+    "kind": "constant",
+    "name": "SHIP_BLOCKERS",
+    "line": 40,
+    "annotation": "",
+    "value": "('no_verdict', 'verdict_invalid', 'verdict_caution', 'design_revise', 'not_significant', 'direction_unregistered', 'alpha_too_high', 'sequential_not_checked'..."
+   },
+   {
+    "kind": "constant",
+    "name": "EFFECT_TABLE_BLOCKERS",
+    "line": 66,
+    "annotation": "",
+    "value": "('not_significant', 'covariate_imbalance', 'windows_open')"
+   },
+   {
+    "kind": "constant",
+    "name": "CAUSAL_BLOCKERS",
+    "line": 68,
+    "annotation": "",
+    "value": "('no_verdict', 'verdict_invalid', 'not_randomised', 'covariate_imbalance', 'exposure_after_treatment')"
+   },
+   {
+    "kind": "constant",
+    "name": "TABLE_NOT_SHOWN",
+    "line": 76,
+    "annotation": "",
+    "value": "'Reasons that read the effect table are left out, because that table is not shown.'"
+   },
+   {
+    "kind": "constant",
+    "name": "CAVEATS",
+    "line": 80,
+    "annotation": "",
+    "value": "('criterion', 'randomisation_from_brief', 'design_after_data', 'guardrail_not_verified', 'short_plan', 'no_export_time', 'allow_list_ship', 'units_basis', 'i..."
+   },
+   {
+    "kind": "class",
+    "name": "AllowedWarning",
+    "line": 95,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "rule_id: str",
+     "reason: str",
+     "why: str"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "ALLOW_LIST",
+    "line": 104,
+    "annotation": "tuple[AllowedWarning, ...]",
+    "value": "(AllowedWarning(rule_id='RES-007', reason='window_holds_fewer_than_3_blocks', why='the stated plan is shorter than 21 days, so the cohort check did not run: ..."
+   },
+   {
+    "kind": "constant",
+    "name": "ALLOW_LIST_MIN_PLAN_DAYS",
+    "line": 112,
+    "annotation": "",
+    "value": "14"
+   },
+   {
+    "kind": "constant",
+    "name": "ALLOW_LIST_MAX_OBSERVED_DAYS",
+    "line": 117,
+    "annotation": "",
+    "value": "20"
+   },
+   {
+    "kind": "constant",
+    "name": "ALPHA_CEILING",
+    "line": 118,
+    "annotation": "",
+    "value": "0.1"
+   },
+   {
+    "kind": "constant",
+    "name": "REASONS",
+    "line": 127,
+    "annotation": "dict[str, str]",
+    "value": "{'no_verdict': 'no Referee review ran', 'verdict_invalid': \"Referee's verdict is invalid\", 'verdict_caution': \"Referee's verdict is caution and a warning is ..."
+   },
+   {
+    "kind": "class",
+    "name": "ArmSignificance",
+    "line": 182,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "arm: str",
+     "significant: bool",
+     "row: Literal['adjusted', 'unadjusted']",
+     "not_to_be_read: bool",
+     "detail: str"
+    ],
+    "methods": [
+     {
+      "name": "reason",
+      "line": 194,
+      "sig": "(self) -> str",
+      "decorators": [
+       "property"
+      ]
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Gates",
+    "line": 200,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "verdict: GateVerdict",
+     "design_recommendation: GateRecommendation",
+     "effect_withheld: bool",
+     "randomised: bool",
+     "primary_significant: bool",
+     "significance: tuple[ArmSignificance, ...]",
+     "causal_allowed: bool",
+     "ship_allowed: bool",
+     "allowed_actions: tuple[Action, ...]",
+     "ship_blockers: tuple[str, ...]",
+     "causal_blockers: tuple[str, ...]",
+     "caveats: tuple[str, ...]",
+     "blocking_rule_ids: tuple[str, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "warning_on_allow_list",
+    "line": 221,
+    "sig": "(finding: FindingView) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "p_value_name",
+    "line": 246,
+    "sig": "(effect: EffectView) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "table_not_shown",
+    "line": 312,
+    "sig": "(gates: Gates) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "shown_codes",
+    "line": 319,
+    "sig": "(gates: Gates, codes: tuple[str, ...]) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "compute_gates",
+    "line": 328,
+    "sig": "(run: RefereeRun, *, randomisation_stated: bool) -> Gates",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "no_verdict_gates",
+    "line": 444,
+    "sig": "(run: CountsRun) -> Gates",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/ledger.py",
+  "lines": 199,
+  "doc1": "The evidence ledger: numbered facts that every sentence of a readout has to cite.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.vocab": [
+    "TRUSTS",
+    "UNITS",
+    "Trust",
+    "Unit"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "math",
+   "re",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "ENTRY_ID",
+    "line": 18,
+    "annotation": "",
+    "value": "re.compile('E[1-9][0-9]*')"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_FACTS",
+    "line": 22,
+    "annotation": "",
+    "value": "3000"
+   },
+   {
+    "kind": "function",
+    "name": "is_entry_id",
+    "line": 27,
+    "sig": "(text: str) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "class",
+    "name": "Fact",
+    "line": 33,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "label: str",
+     "text: str",
+     "file: str",
+     "location: str",
+     "trust: Trust",
+     "value: float | None = None",
+     "unit: Unit | None = None"
+    ],
+    "methods": [
+     {
+      "name": "__post_init__",
+      "line": 46,
+      "sig": "(self) -> None",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Entry",
+    "line": 63,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "id: str",
+     "label: str",
+     "text: str",
+     "value: float | None",
+     "unit: Unit | None",
+     "file: str",
+     "location: str",
+     "trust: Trust",
+     "withheld: bool = False"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "InputRecord",
+    "line": 80,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "file: str",
+     "sha256: str",
+     "bytes: int",
+     "kind: Literal['csv', 'docx', 'text', 'image']"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Ledger",
+    "line": 89,
+    "bases": [],
+    "decorators": [],
+    "fields": [
+     "entries: tuple[Entry, ...]"
+    ],
+    "methods": [
+     {
+      "name": "__iter__",
+      "line": 107,
+      "sig": "(self) -> Iterator[Entry]",
+      "decorators": []
+     },
+     {
+      "name": "get",
+      "line": 113,
+      "sig": "(self, entry_id: str) -> Entry | None",
+      "decorators": []
+     },
+     {
+      "name": "extended",
+      "line": 117,
+      "sig": "(self, facts: Iterable[Fact]) -> Ledger",
+      "decorators": []
+     },
+     {
+      "name": "withhold",
+      "line": 123,
+      "sig": "(self, ids: Iterable[str]) -> Ledger",
+      "decorators": []
+     },
+     {
+      "name": "render",
+      "line": 139,
+      "sig": "(self) -> str",
+      "decorators": []
+     },
+     {
+      "name": "to_json",
+      "line": 146,
+      "sig": "(self) -> list[dict[str, Any]]",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "build_ledger",
+    "line": 152,
+    "sig": "(facts: Iterable[Fact]) -> Ledger",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "place",
+    "line": 157,
+    "sig": "(entry: Entry) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "short_label",
+    "line": 166,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "sentences",
+    "line": 181,
+    "sig": "(text: str) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "one_line",
+    "line": 187,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/problems.py",
+  "lines": 59,
+  "doc1": "The records that say what is wrong with a model answer, what must be asked, and what was",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.ledger": [
+    "one_line"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "Problem",
+    "line": 20,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "code: str",
+     "where: str",
+     "message: str",
+     "repairable: bool = True"
+    ],
+    "methods": [
+     {
+      "name": "line",
+      "line": 28,
+      "sig": "(self) -> str",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "constant",
+    "name": "QuestionKind",
+    "line": 33,
+    "annotation": "",
+    "value": "Literal['missing', 'ambiguous', 'omitted', 'image_only', 'inferred', 'data', 'unresolved']"
+   },
+   {
+    "kind": "class",
+    "name": "Question",
+    "line": 39,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kind: QuestionKind",
+     "path: str",
+     "text: str"
+    ],
+    "methods": [
+     {
+      "name": "line",
+      "line": 46,
+      "sig": "(self) -> str",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Registered",
+    "line": 52,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "path: str",
+     "value: str",
+     "kind: Literal['document', 'inferred']",
+     "cites: tuple[str, ...]",
+     "quote: str"
+    ],
+    "methods": [],
+    "members": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/verify.py",
+  "lines": 87,
+  "doc1": "The verifier composed, and the draft step: ask, verify, repair, drop, verify again.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.draft": [
+    "DraftReport",
+    "Dropped",
+    "build_request",
+    "check_sizes",
+    "parse_report"
+   ],
+   "analyst_iv.gates": [
+    "Gates"
+   ],
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.proposers": [
+    "Proposer"
+   ],
+   "analyst_iv.repair": [
+    "DEFAULT_MAX_REPAIRS",
+    "Attempt",
+    "AttemptLog",
+    "run_with_repairs"
+   ],
+   "analyst_iv.verify_claims": [
+    "check_claims"
+   ],
+   "analyst_iv.verify_evidence": [
+    "check_evidence"
+   ],
+   "analyst_iv.verify_figures": [
+    "check_figures"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "DraftOutcome",
+    "line": 33,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "kept: DraftReport",
+     "dropped: tuple[Dropped, ...]",
+     "log: AttemptLog"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "verify",
+    "line": 39,
+    "sig": "(report: DraftReport, ledger: Ledger, gates: Gates, arms: tuple[str, ...]=()) -> tuple[Problem, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "drop_failed",
+    "line": 52,
+    "sig": "(report: DraftReport, problems: tuple[Problem, ...]) -> tuple[DraftReport, tuple[Dropped, ...]]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "run_draft",
+    "line": 64,
+    "sig": "(ledger: Ledger, gates: Gates, proposer: Proposer, *, arms: tuple[str, ...]=(), max_repairs: int=DEFAULT_MAX_REPAIRS, on_attempt: Callable[[Attempt], None] | None=None) -> DraftOutcome",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/verify_evidence.py",
+  "lines": 181,
+  "doc1": "V1 (cites exist, every sentence cites, each entry once and no more than a few, no withheld entry,",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.draft": [
+    "MAX_CITES",
+    "MAX_PROBLEM_LINES",
+    "DraftReport",
+    "Sentence",
+    "first_lines"
+   ],
+   "analyst_iv.ledger": [
+    "ENTRY_ID",
+    "Ledger",
+    "is_entry_id"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "re",
+   "unicodedata"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "function",
+    "name": "check_evidence",
+    "line": 174,
+    "sig": "(report: DraftReport, ledger: Ledger) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/verify_figures.py",
+  "lines": 347,
+  "doc1": "V2 (every number equals a cited entry at the stated rounding) and V6 (hedges).",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.draft": [
+    "MAX_PROBLEM_LINES",
+    "DraftReport",
+    "more_lines"
+   ],
+   "analyst_iv.figures": [
+    "Figure",
+    "Stamp",
+    "agrees",
+    "entry_figures",
+    "readings",
+    "scan",
+    "scan_dates",
+    "scanned_text",
+    "spelled_quantities"
+   ],
+   "analyst_iv.ledger": [
+    "Entry",
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.vocab": [
+    "Unit"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "functools",
+   "math",
+   "re"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "MAX_FIGURES",
+    "line": 79,
+    "annotation": "",
+    "value": "50"
+   },
+   {
+    "kind": "constant",
+    "name": "Source",
+    "line": 86,
+    "annotation": "",
+    "value": "tuple[str, Figure]"
+   },
+   {
+    "kind": "constant",
+    "name": "Held",
+    "line": 87,
+    "annotation": "",
+    "value": "tuple[str, Stamp]"
+   },
+   {
+    "kind": "constant",
+    "name": "Refusal",
+    "line": 88,
+    "annotation": "",
+    "value": "tuple[str, Callable[[], str]]"
+   },
+   {
+    "kind": "constant",
+    "name": "Keyed",
+    "line": 89,
+    "annotation": "",
+    "value": "tuple[tuple[str, str | None], Refusal]"
+   },
+   {
+    "kind": "function",
+    "name": "check_figures",
+    "line": 181,
+    "sig": "(report: DraftReport, ledger: Ledger, arms: Iterable[str]=()) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/verify_claims.py",
+  "lines": 800,
+  "doc1": "V5 (causal wording), V7 (a ship recommendation) and V9 (the verdict), all gated by what Referee",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.draft": [
+    "MAX_PROBLEM_LINES",
+    "DraftReport",
+    "Sentence"
+   ],
+   "analyst_iv.figures": [
+    "is_blank",
+    "readings",
+    "unescaped"
+   ],
+   "analyst_iv.gates": [
+    "REASONS",
+    "TABLE_NOT_SHOWN",
+    "Gates",
+    "shown_codes",
+    "table_not_shown"
+   ],
+   "analyst_iv.ledger": [
+    "Ledger"
+   ],
+   "analyst_iv.problems": [
+    "Problem"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "functools",
+   "re",
+   "unicodedata"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "CAUSAL_WORDS",
+    "line": 115,
+    "annotation": "tuple[str, ...]",
+    "value": "('caused', 'causes', 'cause', 'causing', 'drove', 'drives', 'driving', 'driven by', 'has driven', 'have driven', 'had driven', 'driver of', 'drivers of', 'be..."
+   },
+   {
+    "kind": "constant",
+    "name": "SHIP_WORDS",
+    "line": 177,
+    "annotation": "tuple[str, ...]",
+    "value": "('roll ... out', 'rolls ... out', 'rolled ... out', 'rolling ... out', 'rollout', 'rollouts', 'roll outs', 'launch', 'launches', 'launched', 'launching', 're..."
+   },
+   {
+    "kind": "function",
+    "name": "ship_wording",
+    "line": 687,
+    "sig": "(sentence: Sentence) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "wording_faults",
+    "line": 759,
+    "sig": "(text: str, ledger: Ledger) -> list[str]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "check_claims",
+    "line": 788,
+    "sig": "(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Problem, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/figures.py",
+  "lines": 694,
+  "doc1": "Literal-preserving number matcher, cell grammar and hedge detection (pure leaf).",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.vocab": [
+    "Unit"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "dataclasses",
+   "datetime",
+   "decimal",
+   "html",
+   "math",
+   "re",
+   "unicodedata"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "class",
+    "name": "NumberFormatError",
+    "line": 63,
+    "bases": [
+     "ValueError"
+    ],
+    "decorators": [],
+    "fields": [],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Figure",
+    "line": 68,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "text: str",
+     "start: int",
+     "end: int",
+     "value: float",
+     "decimals: int",
+     "unit: Unit | None",
+     "hedge: str | None"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "is_blank",
+    "line": 276,
+    "sig": "(char: str) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "unescaped",
+    "line": 295,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "readings",
+    "line": 313,
+    "sig": "(text: str) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "scanned_text",
+    "line": 358,
+    "sig": "(text: str, blank: str | None=None) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "scan",
+    "line": 430,
+    "sig": "(text: str, blank: str | None=None) -> tuple[Figure, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "class",
+    "name": "Stamp",
+    "line": 454,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "text: str",
+     "day: str",
+     "moment: datetime | None"
+    ],
+    "methods": [
+     {
+      "name": "holds",
+      "line": 461,
+      "sig": "(self, stated: Stamp) -> bool",
+      "decorators": []
+     }
+    ],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "scan_dates",
+    "line": 490,
+    "sig": "(text: str) -> tuple[Stamp, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "read_figure",
+    "line": 522,
+    "sig": "(text: str) -> tuple[float | None, Unit | None]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "entry_figures",
+    "line": 562,
+    "sig": "(text: str, value: float | None, unit: Unit | None) -> tuple[Figure, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "agrees",
+    "line": 615,
+    "sig": "(sentence: Figure, source: Figure) -> bool",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "spelled_quantities",
+    "line": 678,
+    "sig": "(text: str, blank: str | None=None) -> tuple[str, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/report.py",
+  "lines": 1193,
+  "doc1": "Markdown and JSON output, prose escaping, and V8 by construction.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.computed": [
+    "P_FLOOR"
+   ],
+   "analyst_iv.draft": [
+    "SECTIONS",
+    "DraftReport",
+    "Dropped",
+    "Section",
+    "Sentence"
+   ],
+   "analyst_iv.figures": [
+    "Figure",
+    "agrees",
+    "entry_figures",
+    "is_blank",
+    "scan",
+    "scanned_text"
+   ],
+   "analyst_iv.gates": [
+    "ALLOW_LIST",
+    "ALPHA_CEILING",
+    "REASONS",
+    "TABLE_NOT_SHOWN",
+    "Gates",
+    "p_value_name",
+    "shown_codes",
+    "table_not_shown"
+   ],
+   "analyst_iv.ledger": [
+    "InputRecord",
+    "Ledger",
+    "place",
+    "sentences"
+   ],
+   "analyst_iv.problems": [
+    "Question",
+    "Registered"
+   ],
+   "analyst_iv.referee_bridge": [
+    "SRM_ALPHA",
+    "CountsRun",
+    "RateView",
+    "RefereeRun"
+   ],
+   "analyst_iv.repair": [
+    "Attempt",
+    "AttemptLog"
+   ],
+   "analyst_iv.staging": [
+    "DataMap"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses",
+   "functools",
+   "hashlib",
+   "json",
+   "math",
+   "os",
+   "pathlib",
+   "re",
+   "typing",
+   "unicodedata"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "REPORT_VERSION",
+    "line": 55,
+    "annotation": "",
+    "value": "1"
+   },
+   {
+    "kind": "constant",
+    "name": "MARKDOWN_NAME",
+    "line": 56,
+    "annotation": "",
+    "value": "'readout.md'"
+   },
+   {
+    "kind": "constant",
+    "name": "JSON_NAME",
+    "line": 57,
+    "annotation": "",
+    "value": "'readout.json'"
+   },
+   {
+    "kind": "constant",
+    "name": "OUTPUT_NAMES",
+    "line": 58,
+    "annotation": "",
+    "value": "(MARKDOWN_NAME, JSON_NAME)"
+   },
+   {
+    "kind": "constant",
+    "name": "ENTRY_TEXT_CHARS",
+    "line": 62,
+    "annotation": "",
+    "value": "300"
+   },
+   {
+    "kind": "constant",
+    "name": "Status",
+    "line": 65,
+    "annotation": "",
+    "value": "Literal['ok', 'trimmed', 'needs_answers']"
+   },
+   {
+    "kind": "constant",
+    "name": "NO_RECOMMENDATION",
+    "line": 66,
+    "annotation": "",
+    "value": "'No recommendation is supported.'"
+   },
+   {
+    "kind": "constant",
+    "name": "CAVEAT_TEXT",
+    "line": 70,
+    "annotation": "dict[str, str]",
+    "value": "{'criterion': f\"Significant here is Analyst's IV's own criterion, not Referee's: the Bonferroni-adjusted p value of the primary arm (the plain p value when t..."
+   },
+   {
+    "kind": "constant",
+    "name": "PLAYER_LEVEL_CHECKS",
+    "line": 135,
+    "annotation": "tuple[tuple[str, str], ...]",
+    "value": "(('RES-002', 'whether each arm reached the number of players the registered design needs'), ('RES-003', 'whether the test ran for at least the registered min..."
+   },
+   {
+    "kind": "constant",
+    "name": "REFEREE_LIMITS",
+    "line": 151,
+    "annotation": "",
+    "value": "(\"Referee's verdict says what its rules found, not whether the effect is real: clear means that no rule that ran found a blocker or a warning, and it does no..."
+   },
+   {
+    "kind": "constant",
+    "name": "NOT_AN_ID",
+    "line": 174,
+    "annotation": "",
+    "value": "'(not a ledger id)'"
+   },
+   {
+    "kind": "class",
+    "name": "Readout",
+    "line": 182,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "status: Status",
+     "inputs: tuple[InputRecord, ...]",
+     "ledger: Ledger",
+     "questions: tuple[Question, ...]",
+     "registered: tuple[Registered, ...]",
+     "data_map: DataMap | None",
+     "assumptions: tuple[str, ...]",
+     "run: RefereeRun | None",
+     "gates: Gates | None",
+     "kept: DraftReport | None",
+     "dropped: tuple[Dropped, ...]",
+     "logs: tuple[AttemptLog, ...]",
+     "replay_origin: str | None",
+     "analyst_iv_version: str",
+     "referee_version: str | None",
+     "counts: CountsRun | None = None",
+     "ship_said: frozenset[str] = frozenset()"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "escape_prose",
+    "line": 235,
+    "sig": "(text: str) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "render_markdown",
+    "line": 272,
+    "sig": "(readout: Readout) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "render_json",
+    "line": 1104,
+    "sig": "(readout: Readout) -> str",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "missing_blockers",
+    "line": 1150,
+    "sig": "(markdown: str, run: RefereeRun) -> tuple[str, ...]",
+    "decorators": []
+   },
+   {
+    "kind": "function",
+    "name": "write_outputs",
+    "line": 1163,
+    "sig": "(readout: Readout, out: str | Path, *, force: bool=False) -> tuple[str, ...]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/repair.py",
+  "lines": 144,
+  "doc1": "The repair loop that every model task goes through: the image read, the mapping and the draft.",
+  "imports_own": {},
+  "imports_analyst_iv": {
+   "analyst_iv.problems": [
+    "Problem"
+   ],
+   "analyst_iv.proposers": [
+    "Feedback",
+    "Proposer",
+    "ProposerError",
+    "ProposerResponse",
+    "Request"
+   ]
+  },
+  "imports_other": [
+   "__future__",
+   "collections",
+   "dataclasses"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "DEFAULT_MAX_REPAIRS",
+    "line": 20,
+    "annotation": "",
+    "value": "2"
+   },
+   {
+    "kind": "constant",
+    "name": "MAX_FEEDBACK_LINES",
+    "line": 21,
+    "annotation": "",
+    "value": "40"
+   },
+   {
+    "kind": "class",
+    "name": "AnswerError",
+    "line": 24,
+    "bases": [
+     "ValueError"
+    ],
+    "decorators": [],
+    "fields": [],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "Attempt",
+    "line": 33,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "task: str",
+     "subject: str | None",
+     "number: int",
+     "response: ProposerResponse",
+     "problems: tuple[Problem, ...]",
+     "feedback_sent: tuple[str, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "AttemptLog",
+    "line": 46,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "task: str",
+     "subject: str | None",
+     "attempts: tuple[Attempt, ...]"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "class",
+    "name": "RepairResult",
+    "line": 55,
+    "bases": [],
+    "decorators": [
+     "dataclass(frozen=True, kw_only=True)"
+    ],
+    "fields": [
+     "parsed: T",
+     "problems: tuple[Problem, ...]",
+     "log: AttemptLog"
+    ],
+    "methods": [],
+    "members": []
+   },
+   {
+    "kind": "function",
+    "name": "run_with_repairs",
+    "line": 63,
+    "sig": "(request: Request, proposer: Proposer, *, parse: Callable[[str], T], check: Callable[[T], Sequence[Problem]], max_repairs: int=DEFAULT_MAX_REPAIRS, subject: str | None=None, on_attempt: Callable[[Attempt], None] | None=None) -> RepairResult[T]",
+    "decorators": []
+   }
+  ]
+ },
+ {
+  "path": "src/analyst_iv/vocab.py",
+  "lines": 22,
+  "doc1": "Closed vocabularies shared by modules that cannot import each other.",
+  "imports_own": {},
+  "imports_analyst_iv": {},
+  "imports_other": [
+   "__future__",
+   "typing"
+  ],
+  "all": null,
+  "public": [
+   {
+    "kind": "constant",
+    "name": "Trust",
+    "line": 12,
+    "annotation": "",
+    "value": "Literal['read-from-image', 'parsed', 'computed']"
+   },
+   {
+    "kind": "constant",
+    "name": "TRUSTS",
+    "line": 13,
+    "annotation": "tuple[Trust, ...]",
+    "value": "('read-from-image', 'parsed', 'computed')"
+   },
+   {
+    "kind": "constant",
+    "name": "Unit",
+    "line": 20,
+    "annotation": "",
+    "value": "Literal['percent', 'fraction', 'pp', 'money', 'percentile', 'basis_points']"
+   },
+   {
+    "kind": "constant",
+    "name": "UNITS",
+    "line": 22,
+    "annotation": "tuple[Unit, ...]",
+    "value": "('percent', 'fraction', 'pp', 'money')"
+   }
+  ]
+ }
+]
