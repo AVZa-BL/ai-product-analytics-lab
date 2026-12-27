@@ -24,3 +24,27 @@ Where it differs from its task entry:
 - evidence.json holds four rows, not five: the Fail of the conclusions row cites coverage|stat="events_listed", an entry that no task has written yet, so it waits for the task that writes it.
 - The test count is 20 tests and 59 rows after the cuts (66 before them).
 - A change that altered nothing a check can see (data_through 23:59 instead of 14:00 in partial_failed) was tried and left out of the list; 66 changes are listed, 64 refused.
+
+## From T19
+(Check 2: figures and quotations (D2 to D4); 769 tests; contract changes: 0)
+
+For later tasks:
+- tables.py (T24) imports figures.is_blank and T20 imports figures.is_blank, readings and unescaped: all three are public and kept as slice 1 wrote them.
+- Event descriptions must be written in the contract form `id | date | kind | scope | name: text` for the name masking of D2 (change-log task, T26/T27); the event name and id are blanked from the description before its figures are read.
+- check_figures(report, ledger, closed) is the signature that the harness binds by argument names; D5 owns the check that an age number must be declared; the premise wording 'says it is the brief's' for a figure only a parsed entry holds is not checked by D3 here.
+- Rows waiting for entries: D2 names (event ev4, relation in_window, coverage caveat) with the change-log and relation tasks; D2 interval, age and the counts Fail (movement and retention rows of D1 retention, age 1) with the retention tasks; the counts Pass 'Three checks could not be run' needs a fixture with a players file (the case fixture of the harness holds 4 checks that could not be run, and the check correctly says 3 is not 4); D3 Pass 2 and the D8 Fail with the words check.
+- Entries with value None (paragraphs) hold figures as written (unsigned, positive); a quotation of the brief in a premise sentence is exempt only when it is verbatim, at least MIN_QUOTE_CHARS (8) characters after strip, and the paragraph is cited.
+- A rule row is a Fail when startswith(f'{code} {message}') of the row's why: D2 messages start direction:, period token:, figure:, no figure:, spelled quantity:; D3 parsed entry outside the premise:; D4 hedge:.
+- Chat rename after a fully successful task: `✅ [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename).
+
+Where it differs from its task entry:
+- Test-first slip: figures.py edits and a full draft of verify_figures.py were written before the tests. The draft was parked outside the project, the tests were written from the contract and slice 1's tests, and the red run (saved) was taken with both modules absent, so it fails at collection (a missing module), not on a behaviour.
+- The row accounting differs from the earlier plan figures (208 stay, 13 adapt): recounted by params and test body against slice 1's 443 and 241 rows: test_figures.py 403 stay, 33 changed body, 6 changed data, 1 goes, 29 new (471); test_verify_figures.py 202 stay, 7 changed body, 1 changed data, 31 go, 88 new (298).
+- The tests of names, intervals, ages and the D3 quotation use a hand-made ledger of 18 entries typed in the form of the computed families (change-log, relation, coverage and retention entries do not exist yet), and so do not run through the case's ledger.
+- check_figures(report, ledger, closed) does not read closed: names come from the locations of the cited entries (metric, segment values, event description), as the contract fixes them.
+- Messages open with a phrase per fault (direction, period token, figure, no figure, spelled quantity, parsed entry outside the premise, hedge); the harness judges a Fail by startswith of 'D2 figure' and the like, so the phrases are part of the interface.
+- A direction word is read literally: an unsigned figure after fell/dropped/lost/down is the magnitude of a fall and the entry must be negative; a positive level entry quoted as 'below 5%' gets a direction refusal and a hedge refusal.
+- A wrong-number sentence in what_moved, range or where gets the no-figure line beside its figure line (a wrong number holds nothing); a figure of the wrong direction or hedge counts as held and gets no second line.
+- A segment value (other) is not excluded from the names that are taken out; the docstring of spelled_quantities is adapted and the module docstrings of figures.py and verify_figures.py say D2 and D4 and no longer name slice 1's rule ids or a README.
+- The event id and name are blanked from an event description before its figures are read (contract); this is a no-op for ids of the form ev<N> and is tested with a digit-only id.
+- figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check.

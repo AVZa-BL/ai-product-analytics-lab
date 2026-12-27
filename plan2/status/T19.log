@@ -1,0 +1,17 @@
+T19 start 2026-12-27T13:42:52Z: no result, no journal; starting fresh
+T19 2026-12-27T13:47:09Z: read all context (RULES, contract 8.2/8.7, heavy figures/verify_figures, harness, evidence.json); plan: figures.py -> test_figures.py -> verify_figures.py -> test_verify_figures.py -> figures.json; notes in work/T19/
+T19 2026-12-27T13:48:05Z: figures.py written (header, 3 edits, _COUNTED), check_headers run
+T19 2026-12-27T13:49:50Z: test_figures.py done (heavy repointed, 8 rows adapted, +counted-noun tests, 472 pass); next verify_figures.py design
+T19 2026-12-27T13:57:45Z: verify_figures design drafted and parked in work/T19/draft_verify_figures.py (not in the sandbox); next: write tests from contract, red run with figures.py and verify_figures.py absent
+T19 2026-12-27T14:04:19Z: tests/test_verify_figures.py derived (work/T19/derive_vf.py + new_vf_tests.py); next figures.json, red run
+T19 2026-12-27T14:05:18Z: tests written (test_figures, test_verify_figures, data/rules/figures.json); next red run with figures.py and verify_figures.py absent
+T19 2026-12-27T14:05:34Z: red run saved (sections/T19.red.txt, both modules absent: collection errors)
+T19 2026-12-27T14:08:45Z: code written (figures.py, verify_figures.py); own tests green; next rules rows, mutations
+T19 2026-12-27T14:11:49Z: green incl. test_rules (19); added rows; next mutations (work/T19/mut copies)
+T19 2026-12-27T14:27:47Z: mutations first run: 100, 6 survivors fixed with new rows; running leave-one-out (mutate_all.py)
+T19 2026-12-27T14:41:22Z: cuts applied (3 rows), 2 mutations added; final mutation run started (mutate.py -> mutations.detail.json)
+T19 2026-12-27T14:51:33Z: mutations done: 101 changes, all refused; mutations.json written
+T19 2026-12-27T15:04:36Z: cut heavy row only-an-interval-at-ninety-five-is-exempt (caught no change); added D3 pass row to figures.json (15 rows); final mutation run restarted; section template written (T19.tpl.md), not yet expanded
+T19 2026-12-27T15:13:22Z: mutations done again on final tests: 101 changes, all refused; mutations.json rewritten
+T19 2026-12-27T15:14:13Z: section expanded (sections/T19.md), check_sections 0 problems
+T19 2026-12-27T15:16:02Z: result json written

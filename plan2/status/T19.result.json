@@ -1,0 +1,563 @@
+{
+ "id": "T19",
+ "title": "Check 2: figures and quotations (D2 to D4)",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/figures.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_figures.py",
+  "analyst-iv-diagnose/tests/test_verify_figures.py",
+  "analyst-iv-diagnose/tests/data/rules/figures.json"
+ ],
+ "collected_tests": 769,
+ "examples_passing": 18,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "figures.py: `95% interval` is exempt from the scan again",
+   "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[ninety-five-percent-is-a-figure-before-interval-and-confidence]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the count of the parts of a test (2 arms, 5 checks) is exempt from the scan again",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-count-of-the-parts-of-a-test-is-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: three arms and five checks are not quantities in words again",
+   "caught_by": "tests/test_figures.py::test_every_number_word_is_listed_before_percent_and_from_three_up_alone[three]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: one and two before a counted noun are no quantity in words",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_quantity_in_words_is_refused_whatever_it_counts",
+   "caught": true
+  },
+  {
+   "change": "figures.py: one or two reaches only one word ahead of the noun",
+   "caught_by": "tests/test_figures.py::test_one_and_two_read_two_words_ahead_for_a_noun_of_the_run_and_not_further[two-words-between-is-the-farthest]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: one or two reaches three words ahead of the noun",
+   "caught_by": "tests/test_figures.py::test_one_and_two_read_two_words_ahead_for_a_noun_of_the_run_and_not_further[three-words-between-is-too-far]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: window is a noun of the run",
+   "caught_by": "tests/test_figures.py::test_one_and_two_read_two_words_ahead_for_a_noun_of_the_run_and_not_further[a-comparison-has-two-windows]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: hypothesis is a noun of the run",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_quantity_in_words_is_refused_whatever_it_counts",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a quantity in words may start inside a word (someone cut)",
+   "caught_by": "tests/test_figures.py::test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not[on behalf of the team-expected47]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: sentence is no noun of the run",
+   "caught_by": "tests/test_figures.py::test_one_or_two_before_a_noun_of_the_run_is_a_quantity_in_words_and_digits_are_a_figure[sentence-sentences]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: only the singular country is a noun of the run",
+   "caught_by": "tests/test_figures.py::test_one_or_two_before_a_noun_of_the_run_is_a_quantity_in_words_and_digits_are_a_figure[country-countries]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the plural of a noun of the run is no noun of the run",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_quantity_in_words_is_refused_whatever_it_counts",
+   "caught": true
+  },
+  {
+   "change": "figures.py: check is no noun of the run",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_quantity_in_words_is_refused_whatever_it_counts",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word fell reads a figure as a rise",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[fell-over-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word dropped reads a figure as a rise",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[dropped-over-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word lost reads a figure as a rise",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[lost-over-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word down reads a figure as a rise",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[down-over-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word below reads a figure as a rise",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[below-reads-the-figure-before-it]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word rose reads a figure as a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[rose-over-a-rise]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word gained reads a figure as a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[gained-over-a-rise]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word up reads a figure as a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[up-over-a-rise]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the word above reads a figure as a fall",
+   "caught_by": "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-comparator-word-on-a-number-the-entry-states-exactly]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a word that ends in a direction word (markdown) is a direction word",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-ends-in-a-direction-word-is-not-one]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: below and above after a figure do not read it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[below-reads-the-figure-before-it]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a direction word before `by` does not read the figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[fell by-over-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a direction word before a hedge does not read the figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-hedge-after-by-is-the-hedge-of-the-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a below or above that the scan reads as a hedge is no direction word",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[above-before-a-figure-reads-it-as-a-rise]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a plus sign does not make a figure signed",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-with-a-plus-sign-is-compared-as-written]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a fall word is read as a rise word and the other way round",
+   "caught_by": "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-comparator-word-on-a-number-the-entry-states-exactly]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a signed figure after a direction word is read as a magnitude",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-figure-with-a-plus-sign-is-compared-as-written]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a word of the wrong direction is a wrong figure, not a wrong direction",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[rose-over-a-fall-is-refused]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a figure must have the hedge of every figure it equals",
+   "caught_by": "tests/test_verify_figures.py::test_honest_sentences_pass[exactly-where-one-is-exact]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a hedge is refused under D2",
+   "caught_by": "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-range-with-bold-between-keeps-its-hedge-on-both-ends]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the hedge of a figure is not compared",
+   "caught_by": "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-range-with-bold-between-keeps-its-hedge-on-both-ends]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the unit after the second end of an interval is not the first end's",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_unit_written_once_after_the_second_end_of_an_interval_is_the_unit_of_both[the-unit-written-once-is-the-unit-of-both]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: two different units at the two ends of an interval are not refused",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_unit_written_once_after_the_second_end_of_an_interval_is_the_unit_of_both[two-units-are-refused-once-for-the-two-ends]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the second end of an interval with two units is judged on its own too",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_unit_written_once_after_the_second_end_of_an_interval_is_the_unit_of_both[two-units-are-refused-once-for-the-two-ends]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a percent before the word level gets no advice about the alpha",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-level-that-may-be-the-alpha-significant-at-a-level]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: an ISO week is not a period token",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-lower-case-week-that-no-cited-entry-writes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a range of two dates is not a period token",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-range-of-a-window-that-is-not-cited-is-said-once]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a week written with a lower case w is not a period token",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-lower-case-week-that-no-cited-entry-writes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a period token must match the case of the entry that writes it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-lower-case-week-and-a-range]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a period token that another entry writes is not told to cite it",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-week-of-a-window-that-is-not-cited]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a period token that is right does not count as quoted",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[a-period]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: every date is held by a cited entry",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[an-instant-another-than-the-entry-holds]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a date that is right does not count as quoted",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[a-date]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the names that a cited entry holds are not taken out",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[an-event-name-with-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a name may stand at the start of a longer word",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-longer-name-is-another-name]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a name may stand at the end of a longer word",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-name-inside-a-longer-word-is-no-name]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a name must be written with the case of the entry",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[the-name-ignores-case]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a name of digits is taken out without backticks",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-digit-only-name-with-no-backticks-is-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: every name, one of digits too, is taken out as a word",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-digit-only-name-with-no-backticks-is-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the names of every entry of the ledger are taken out, not the cited",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[an-event-name-that-no-cited-entry-holds-is-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the values of a segment are not names",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-digit-only-name-between-backticks]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a metric is not a name",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_age_written_D_n_is_no_figure_and_day_1_is_the_figure_1[a-metric-that-a-cited-entry-holds-is-a-name]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the name of an event is not a name",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[an-event-name-with-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the name of an event is the whole of the last field",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[an-event-name-with-a-figure]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the name of an event stays in its description when its figures are read",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[a-longer-name-is-another-name]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the id of an event stays in its description when its figures are read",
+   "caught_by": "tests/test_verify_figures.py::test_D2_the_names_that_a_cited_entry_holds_are_taken_out_and_the_others_are_figures[the-id-of-an-event-is-no-figure-of-its-description]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a premise sentence may not cite a parsed entry either",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-sentence-with-a-reference-too-long-to-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a parsed entry may be cited anywhere",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a header line is no parsed entry",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a parsed entry outside the premise is refused under D2",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a quotation of exactly the least length is not exempt",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[a-quotation-of-eight-characters-is-not-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a quotation one character under the least length is exempt",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[a-quotation-under-eight-characters-is-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: any quotation is exempt, verbatim or not",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[a-quotation-that-is-not-verbatim-is-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a quotation of a paragraph that the sentence does not cite is exempt",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[a-quotation-of-a-paragraph-that-the-sentence-does-not-cite-is-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: only straight quotation marks mark a quotation",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[curly-marks-case-and-spacing-are-no-difference]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the spaces inside the quotation marks count to the length",
+   "caught_by": "tests/test_verify_figures.py::test_D3_a_verbatim_quotation_of_a_cited_brief_paragraph_is_not_read_in_the_premise[the-spaces-in-the-marks-are-not-counted]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: quotations are taken out of every section but the premise",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: quotations are taken out of every section",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a what_moved sentence needs no figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-in-what_moved-describes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a range sentence needs no figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-in-range-describes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a where sentence needs no figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-in-where-describes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a conclusion needs a figure too",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[a-word-that-ends-in-a-direction-word-is-not-one]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: an accounts sentence needs no figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-in-where-accounts]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a sentence of any kind needs a figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-needed-in-another-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a sentence needs no figure of its own to have none refused",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the enumeration of a rise needs a figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[the-enumeration-that-rose-needs-none]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the phrase that the history is too short needs a figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[the-registered-phrase-needs-none]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the enumeration and the phrase need a figure too",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[the-enumeration-that-fell-needs-none]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a figure of the wrong direction is not held by the entry",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a figure of the wrong hedge is not held by the entry",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[a-figure-of-the-wrong-hedge-is-held-all-the-same]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a figure that is right does not count as quoted",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a sentence may state 51 figures",
+   "caught_by": "tests/test_verify_figures.py::test_D2_reads_the_first_fifty_figures_of_a_sentence_and_says_once_that_there_are_more",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a sentence of exactly 50 figures is too long",
+   "caught_by": "tests/test_verify_figures.py::test_D2_reads_the_first_fifty_figures_of_a_sentence_and_says_once_that_there_are_more",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the line that says a sentence states too many figures comes last",
+   "caught_by": "tests/test_verify_figures.py::test_D2_reads_the_first_fifty_figures_of_a_sentence_and_says_once_that_there_are_more",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a sentence gets one line more than the cap",
+   "caught_by": "tests/test_verify_figures.py::test_D2_reads_the_first_fifty_figures_of_a_sentence_and_says_once_that_there_are_more",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the line that counts the rest counts all lines",
+   "caught_by": "tests/test_verify_figures.py::test_D2_says_how_many_it_left_out_only_when_it_did_leave_some_out[21-21]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a repeated cite is read twice",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[an-entry-cited-twice-is-read-once]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a text is read once, whatever characters that draw as nothing it holds",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: what a reading found is said again by the next reading",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-number-after-a-blank-letter-or-in-underscores]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a wrong direction does not begin with direction",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[rose-over-a-fall-is-refused]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a wrong figure does not begin with figure",
+   "caught_by": "tests/test_verify_figures.py::test_every_number_of_the_case_can_be_quoted_and_a_changed_one_cannot",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a wrong hedge does not begin with hedge",
+   "caught_by": "tests/test_verify_figures.py::test_D2_an_unsigned_figure_after_a_direction_word_is_a_magnitude_of_that_direction[below-before-a-figure-is-a-hedge-and-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a wrong date does not begin with period token",
+   "caught_by": "tests/test_verify_figures.py::test_the_figures_and_dates_of_an_entry_are_read_once_for_a_check_however_many_are_wrong",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a wrong week or range does not begin with period token",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_week_a_range_and_a_date_are_taken_out_and_must_be_written_by_a_cited_entry[a-lower-case-week-that-no-cited-entry-writes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a quantity in words does not begin with spelled quantity",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_quantity_in_words_is_refused_whatever_it_counts",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a parsed entry does not begin with its phrase",
+   "caught_by": "tests/test_verify_figures.py::test_D3_parsed_entries_may_be_cited_by_a_premise_sentence_only",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: the message of a sentence with no figure does not begin with no figure",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[none-in-what_moved-describes]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a quantity in words is not refused",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "test_verify_figures.py: three rows that were added and then cut: a-week (a week written by a cited window; also the contract's D2 period Pass row in figures.json), a-date-of-a-cited-window and the-unit-written-twice. Evidence: a leave-one-out run of the then 99 changes without stopping at the first failure showed that none of the three failed for any change; the final run of all 101 changes on the tests without them refuses every one.",
+  "test_figures.py: the heavy row only-an-interval-at-ninety-five-is-exempt (95% of players and a 90% interval). With the 95% interval exemption deleted it shows nothing the row ninety-five-percent-is-a-figure-before-interval-and-confidence does not; it failed for none of the 99 changes, and the reinstated exemption (fg-interval-exempt) is still refused by that other row.",
+  "Slice 1's rows that test what a diagnosis has not (31 of 241 in test_verify_figures.py): the 15 rows that counted the parts of a test, the 5 rows of arm names and the row of a test of a hypothesis, the 8 rows of arm names made of digits, the test of fifty figures in a test of a hypothesis and the test that read a Referee run; the last is replaced by a test over the case's ledger.",
+  "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "Test-first slip: figures.py edits and a full draft of verify_figures.py were written before the tests. The draft was parked outside the project, the tests were written from the contract and slice 1's tests, and the red run (saved) was taken with both modules absent, so it fails at collection (a missing module), not on a behaviour.",
+  "The row accounting differs from the earlier plan figures (208 stay, 13 adapt): recounted by params and test body against slice 1's 443 and 241 rows: test_figures.py 403 stay, 33 changed body, 6 changed data, 1 goes, 29 new (471); test_verify_figures.py 202 stay, 7 changed body, 1 changed data, 31 go, 88 new (298).",
+  "The tests of names, intervals, ages and the D3 quotation use a hand-made ledger of 18 entries typed in the form of the computed families (change-log, relation, coverage and retention entries do not exist yet), and so do not run through the case's ledger.",
+  "check_figures(report, ledger, closed) does not read closed: names come from the locations of the cited entries (metric, segment values, event description), as the contract fixes them.",
+  "Messages open with a phrase per fault (direction, period token, figure, no figure, spelled quantity, parsed entry outside the premise, hedge); the harness judges a Fail by startswith of 'D2 figure' and the like, so the phrases are part of the interface.",
+  "A direction word is read literally: an unsigned figure after fell/dropped/lost/down is the magnitude of a fall and the entry must be negative; a positive level entry quoted as 'below 5%' gets a direction refusal and a hedge refusal.",
+  "A wrong-number sentence in what_moved, range or where gets the no-figure line beside its figure line (a wrong number holds nothing); a figure of the wrong direction or hedge counts as held and gets no second line.",
+  "A segment value (other) is not excluded from the names that are taken out; the docstring of spelled_quantities is adapted and the module docstrings of figures.py and verify_figures.py say D2 and D4 and no longer name slice 1's rule ids or a README.",
+  "The event id and name are blanked from an event description before its figures are read (contract); this is a no-op for ids of the form ev<N> and is tested with a digit-only id.",
+  "figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check."
+ ],
+ "notes_for_later_tasks": [
+  "tables.py (T24) imports figures.is_blank and T20 imports figures.is_blank, readings and unescaped: all three are public and kept as slice 1 wrote them.",
+  "Event descriptions must be written in the contract form `id | date | kind | scope | name: text` for the name masking of D2 (change-log task, T26/T27); the event name and id are blanked from the description before its figures are read.",
+  "check_figures(report, ledger, closed) is the signature that the harness binds by argument names; D5 owns the check that an age number must be declared; the premise wording 'says it is the brief's' for a figure only a parsed entry holds is not checked by D3 here.",
+  "Rows waiting for entries: D2 names (event ev4, relation in_window, coverage caveat) with the change-log and relation tasks; D2 interval, age and the counts Fail (movement and retention rows of D1 retention, age 1) with the retention tasks; the counts Pass 'Three checks could not be run' needs a fixture with a players file (the case fixture of the harness holds 4 checks that could not be run, and the check correctly says 3 is not 4); D3 Pass 2 and the D8 Fail with the words check.",
+  "Entries with value None (paragraphs) hold figures as written (unsigned, positive); a quotation of the brief in a premise sentence is exempt only when it is verbatim, at least MIN_QUOTE_CHARS (8) characters after strip, and the paragraph is cited.",
+  "A rule row is a Fail when startswith(f'{code} {message}') of the row's why: D2 messages start direction:, period token:, figure:, no figure:, spelled quantity:; D3 parsed entry outside the premise:; D4 hedge:.",
+  "Chat rename after a fully successful task: `\u2705 [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename)."
+ ],
+ "unverified": [
+  "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",
+  "Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.",
+  "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that.",
+  "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
+  "A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.",
+  "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row."
+ ]
+}
