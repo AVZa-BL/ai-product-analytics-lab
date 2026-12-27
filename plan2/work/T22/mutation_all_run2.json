@@ -1,0 +1,1239 @@
+[
+ {
+  "change": "kind test flipped: a kind of the section is refused",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[describes-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[accounts-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[coincides-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[hypothesis-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_kinds_of_its_cell_and_refuses_the_others[acts-recommendations]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[windows none is silent]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event name holds a segment value]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of a segment]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the other sign]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:1:D5-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:8:D9-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:3:D6-quantifier-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:8:D8-noise-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:10:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:11:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:16:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:1:D6-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:6:D18-agreement-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:1:D1-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:4:D1c-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:1:D2-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:3:D2-period-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:5:D2-digit-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:7:D2-lists-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:9:D2-figure-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:11:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:13:D4-pass]"
+  ]
+ },
+ {
+  "change": "family test dropped: any family is cited by any section",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-coincides]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[3-21]"
+  ]
+ },
+ {
+  "change": "retention limit not applied in range",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-range]"
+  ]
+ },
+ {
+  "change": "retention limit applied in where",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-where]"
+  ]
+ },
+ {
+  "change": "parameters limit dropped in coincides",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]"
+  ]
+ },
+ {
+  "change": "parameters limit names another parameter",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]"
+  ]
+ },
+ {
+  "change": "metric compared with == instead of !=",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-recommendations]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[windows none is silent]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a second metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[no metric declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of a segment]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the other sign]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:1:D5-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:8:D9-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:3:D6-quantifier-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:8:D8-noise-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:10:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:11:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:16:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:1:D6-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:6:D18-agreement-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:1:D1-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:4:D1c-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:1:D2-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:3:D2-period-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:5:D2-digit-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:9:D2-figure-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:11:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:13:D4-pass]"
+  ]
+ },
+ {
+  "change": "relation entries not exempt from the metric",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]"
+  ]
+ },
+ {
+  "change": "entries a prediction reads not exempt from the metric",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]"
+  ]
+ },
+ {
+  "change": "windows read when none is declared",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[windows none is silent]"
+  ]
+ },
+ {
+  "change": "windows never compared",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[3-21]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:10:D8-range-fail]"
+  ]
+ },
+ {
+  "change": "event of an entry not compared when none is declared",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event entry and no event declared]"
+  ]
+ },
+ {
+  "change": "age of an entry not compared when none is declared",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age differs]"
+  ]
+ },
+ {
+  "change": "seg `all` not exempt",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-recommendations]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[another event]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[text names another event]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event entry and no event declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event name holds a segment value]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of a segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total for a segment]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[an event]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:1:D5-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:6:D6-equivalence-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:21:D18-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:5:D12-closed-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:7:D2-lists-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:8:D2-lists-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:15:S7-fail]"
+  ]
+ },
+ {
+  "change": "seg of an enumeration's entries not exempt",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]"
+  ]
+ },
+ {
+  "change": "declared segment need not be carried",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:2:D5-fail]"
+  ]
+ },
+ {
+  "change": "scope of a cited event does not carry the segment",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]"
+  ]
+ },
+ {
+  "change": "declared event need not be carried",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the event is not carried]"
+  ]
+ },
+ {
+  "change": "event names not taken out of the text",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event name holds a segment value]"
+  ]
+ },
+ {
+  "change": "event ids of the text not read",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[text names an event id]"
+  ]
+ },
+ {
+  "change": "the declared event is refused when written",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event name holds a segment value]"
+  ]
+ },
+ {
+  "change": "the values of the declared segment are refused",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of a segment]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the other sign]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:1:D5-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:8:D9-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:3:D6-quantifier-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:1:D6-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:5:D2-digit-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:9:D2-figure-pass]"
+  ]
+ },
+ {
+  "change": "a crossed declared cell is one value",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]"
+  ]
+ },
+ {
+  "change": "the closed crossed cells are not split",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that only a crossed cell holds]"
+  ]
+ },
+ {
+  "change": "every value is read in prose",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]"
+  ]
+ },
+ {
+  "change": "every value is read between back ticks",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[text names another segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that only a crossed cell holds]"
+  ]
+ },
+ {
+  "change": "values read without regard to case",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]"
+  ]
+ },
+ {
+  "change": "quotations of the brief kept",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]"
+  ]
+ },
+ {
+  "change": "every statistic of an event entry is a description",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]"
+  ]
+ },
+ {
+  "change": "the scope of an event is not read",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]"
+  ]
+ },
+ {
+  "change": "an entry of the sender's file is parsed",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:2:D3-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:21:D18-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:11:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:12:D3-fail]"
+  ]
+ },
+ {
+  "change": "enumeration: the other verb",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:7:D5-enum-fail]"
+  ]
+ },
+ {
+  "change": "enumeration without the declared segment passes",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an enumeration without the declared segment]"
+  ]
+ },
+ {
+  "change": "enumeration: a cited segment is counted missing",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_cut_dimension_is_one_problem_for_an_enumeration",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]"
+  ]
+ },
+ {
+  "change": "enumeration: an (other) group is not refused",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_cut_dimension_is_one_problem_for_an_enumeration"
+  ]
+ },
+ {
+  "change": "enumeration: an (other) group is listed as missing",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_cut_dimension_is_one_problem_for_an_enumeration"
+  ]
+ },
+ {
+  "change": "enumeration: the sign is read the other way",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:7:D5-enum-fail]"
+  ]
+ },
+ {
+  "change": "enumeration: the declared segment counts among the others",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]"
+  ]
+ },
+ {
+  "change": "enumeration: the declared segment's own sign is not read",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the declared platform is not the one that rose]"
+  ]
+ },
+ {
+  "change": "split words are allowed in any kind",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[window-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[check-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[funnel-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[range-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[looks-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[premise-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[coverage-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[lifecycle-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:definition-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[installs-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[contrast-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[gate-recommendations]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[windows none is silent]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event name holds a segment value]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of a segment]",
+   "tests/test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[iOS accounts for the fall.]",
+   "tests/test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[The fall is concentrated in iOS.]",
+   "tests/test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[Android offsets part of the fall.]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:8:D8-noise-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:10:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:11:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:16:D8-range-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:1:D6-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:6:D18-agreement-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:1:D1-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[evidence:4:D1c-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:1:D2-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:3:D2-period-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:5:D2-digit-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:7:D2-lists-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:9:D2-figure-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:11:D3-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:13:D4-pass]"
+  ]
+ },
+ {
+  "change": "accounts: a named event is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_names_no_event[an event named]"
+  ]
+ },
+ {
+  "change": "accounts: a declared event is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_names_no_event[an event declared]"
+  ]
+ },
+ {
+  "change": "accounts: no share is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[no share]"
+  ]
+ },
+ {
+  "change": "accounts: a withheld share is allowed",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:9:D9-fail]"
+  ]
+ },
+ {
+  "change": "accounts: shares of two dimensions are allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[shares of two dimensions]"
+  ]
+ },
+ {
+  "change": "accounts: the share of another segment is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[the share of another segment]"
+  ]
+ },
+ {
+  "change": "accounts for: a share of 0 is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of nothing]"
+  ]
+ },
+ {
+  "change": "accounts for: the sign is not read",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the other sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of nothing]"
+  ]
+ },
+ {
+  "change": "offsets: a share of 0 is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of nothing]"
+  ]
+ },
+ {
+  "change": "offsets: the sign is not read",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of nothing]"
+  ]
+ },
+ {
+  "change": "concentrated: the base share is not required",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated without the base share]"
+  ]
+ },
+ {
+  "change": "concentrated: a share equal to its base is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated in a segment at its base share]"
+  ]
+ },
+ {
+  "change": "concentrated: a share under its base is allowed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated in a segment under its base share]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated in a segment at its base share]"
+  ]
+ },
+ {
+  "change": "concentrated: the share need not be written",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated without the share written]"
+  ]
+ },
+ {
+  "change": "D11 is never asked",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total for a segment]"
+  ]
+ },
+ {
+  "change": "D11 is asked of a sentence that cites no range",
+  "failed": [
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[relation-recommendations]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-premise]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-what_moved]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-range]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-where]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-coincides]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-reasons]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-conclusions]",
+   "tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[candidates-recommendations]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the net change's sign]",
+   "tests/test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the other sign]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:1:D5-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:5:D5-enum-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:8:D9-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:3:D6-quantifier-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:1:D6-direction-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:5:D2-digit-pass]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[figures:9:D2-figure-pass]"
+  ]
+ },
+ {
+  "change": "D11 is asked of a sentence with no segment",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]"
+  ]
+ },
+ {
+  "change": "hypothesis: citing a read entry is not enough",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]"
+  ]
+ },
+ {
+  "change": "hypothesis: an event declared is asked for the split",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[an event]"
+  ]
+ },
+ {
+  "change": "hypothesis: a withheld entry is asked for",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[a withheld share]"
+  ]
+ },
+ {
+  "change": "hypothesis: the segment is not in the scope",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[a withheld share]"
+  ]
+ },
+ {
+  "change": "hypothesis: the age is not in the scope",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[another age]"
+  ]
+ },
+ {
+  "change": "hypothesis: the window is not in the scope",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[the base window]"
+  ]
+ },
+ {
+  "change": "reads: the installs statistic changed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]"
+  ]
+ },
+ {
+  "change": "reads: the lifecycle statistic changed",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]"
+  ]
+ },
+ {
+  "change": "reads: the Newcombe high dropped",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]"
+  ]
+ },
+ {
+  "change": "reads: the rate change dropped",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]"
+  ]
+ },
+ {
+  "change": "reads: the share dropped",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]"
+  ]
+ },
+ {
+  "change": "cap: exactly the limit gets a counting line",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]"
+  ]
+ },
+ {
+  "change": "cap: the rest is not counted",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[3-21]"
+  ]
+ },
+ {
+  "change": "seg of a cited entry never compared",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+   "tests/test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[3-21]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:4:D5-crossed-fail]"
+  ]
+ },
+ {
+  "change": "enumeration sign never raised",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the declared platform is not the one that rose]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:7:D5-enum-fail]"
+  ]
+ },
+ {
+  "change": "plain values never read in back ticks",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in back ticks]"
+  ]
+ },
+ {
+  "change": "the metric exemption reads every prediction",
+  "failed": [
+   "tests/test_verify_binding.py::test_the_entries_that_a_prediction_does_not_read_are_of_the_declared_metric"
+  ]
+ },
+ {
+  "change": "a hypothesis is asked for the reads of every prediction",
+  "failed": [
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[nothing predicted]",
+   "tests/test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[another age]"
+  ]
+ }
+]

@@ -1,0 +1,258 @@
+[
+ {
+  "i": 0,
+  "change": "verdict class: drop the form `verdict`",
+  "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+  "caught": true,
+  "tail": "1 failed in 0.28s",
+  "secs": 1
+ },
+ {
+  "i": 2,
+  "change": "verdict class: drop the fit form `does not fit`",
+  "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+  "caught": true,
+  "tail": "1 failed in 0.18s",
+  "secs": 1
+ },
+ {
+  "i": 4,
+  "change": "verdict words give D15 instead of D14",
+  "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[verdict:verdict]",
+  "caught": true,
+  "tail": "1 failed, 408 passed in 18.42s",
+  "secs": 19
+ },
+ {
+  "i": 6,
+  "change": "fit: `is consistent with` allowed in every kind",
+  "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is",
+  "caught": true,
+  "tail": "1 failed, 1 passed in 20.51s",
+  "secs": 21
+ },
+ {
+  "i": 8,
+  "change": "fit: `matches` allowed in every section",
+  "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[matches-fields5-True]",
+  "caught": true,
+  "tail": "1 failed, 6 passed in 17.11s",
+  "secs": 18
+ },
+ {
+  "i": 10,
+  "change": "fit: `fits` allowed in kind coincides too",
+  "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[fits-fields2-True]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 18.61s",
+  "secs": 19
+ },
+ {
+  "i": 12,
+  "change": "share: any kind allowed",
+  "caught_by": "tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields2-cites2-D9",
+  "caught": true,
+  "tail": "1 failed, 10 passed in 19.45s",
+  "secs": 20
+ },
+ {
+  "i": 14,
+  "change": "share: drop the form `offsetting`",
+  "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+  "caught": true,
+  "tail": "1 failed in 0.18s",
+  "secs": 1
+ },
+ {
+  "i": 16,
+  "change": "closed world: the event's kind is not read (text after the kind only)",
+  "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[The",
+  "caught": true,
+  "tail": "1 failed, 32 passed in 19.36s",
+  "secs": 20
+ },
+ {
+  "i": 18,
+  "change": "closed world: an underscore in the event's kind is not a space",
+  "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_read_in_the_kind_of_a_cited_event_with_its_underscore_a_space",
+  "caught": true,
+  "tail": "1 failed, 37 passed in 18.42s",
+  "secs": 19
+ },
+ {
+  "i": 20,
+  "change": "closed world: events that are not cited count (any event of the ledger)",
+  "caught_by": "",
+  "caught": false,
+  "tail": "786 passed in 21.83s",
+  "secs": 22
+ },
+ {
+  "i": 22,
+  "change": "closed world: kind `acts` does not follow the cause kind",
+  "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind[acts-release_content-tutorial-False]",
+  "caught": true,
+  "tail": "1 failed, 39 passed in 17.39s",
+  "secs": 19
+ },
+ {
+  "i": 24,
+  "change": "closed world: `build` moved to the holiday class",
+  "caught_by": "tests/test_claims_b.py::test_a_form_belongs_to_the_class_of_its_lemma_and_to_no_other[build]",
+  "caught": true,
+  "tail": "1 failed, 88 passed in 23.63s",
+  "secs": 24
+ },
+ {
+  "i": 26,
+  "change": "closed world: drop the form `went live`",
+  "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+  "caught": true,
+  "tail": "1 failed in 0.24s",
+  "secs": 1
+ },
+ {
+  "i": 28,
+  "change": "closed world: no `without an event` lead",
+  "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[The",
+  "caught": true,
+  "tail": "1 failed, 36 passed in 21.80s",
+  "secs": 22
+ },
+ {
+  "i": 30,
+  "change": "closed world: the short name of a cited check is not removed",
+  "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[check-cited]",
+  "caught": true,
+  "tail": "1 failed, 138 passed in 21.87s",
+  "secs": 22
+ },
+ {
+  "i": 32,
+  "change": "closed world: gate.unread entries are not read",
+  "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[listed-as-unread]",
+  "caught": true,
+  "tail": "1 failed, 140 passed in 22.16s",
+  "secs": 22
+ },
+ {
+  "i": 34,
+  "change": "direction: a signed figure is read against the opposite sign",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-signed-figure-agrees]",
+  "caught": true,
+  "tail": "1 failed, 11 passed in 20.18s",
+  "secs": 21
+ },
+ {
+  "i": 36,
+  "change": "direction: the magnitude of an unsigned figure is not read",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-unread-word-disagrees]",
+  "caught": true,
+  "tail": "1 failed, 14 passed in 25.33s",
+  "secs": 26
+ },
+ {
+  "i": 38,
+  "change": "direction: `from A to B` is not read",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[from-high-to-low-is-a-fall]",
+  "caught": true,
+  "tail": "1 failed, 16 passed in 23.51s",
+  "secs": 24
+ },
+ {
+  "i": 40,
+  "change": "direction: one agreeing rate term is enough",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_of_the_reversal_form_is_read_against_every_cited_rate_term[one-term-fell]",
+  "caught": true,
+  "tail": "1 failed, 30 passed in 22.66s",
+  "secs": 24
+ },
+ {
+  "i": 42,
+  "change": "direction: no change entry of the segment is no fault",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-segments-change-is-not-cited]",
+  "caught": true,
+  "tail": "1 failed, 22 passed in 19.70s",
+  "secs": 20
+ },
+ {
+  "i": 44,
+  "change": "direction: the nouns count everywhere",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-unread-word-disagrees]",
+  "caught": true,
+  "tail": "1 failed, 14 passed in 25.79s",
+  "secs": 26
+ },
+ {
+  "i": 46,
+  "change": "direction: the figure before a noun may stand apart from it",
+  "caught_by": "",
+  "caught": false,
+  "tail": "786 passed in 28.53s",
+  "secs": 29
+ },
+ {
+  "i": 48,
+  "change": "direction: `rate_change_pp` is not a change entry",
+  "caught_by": "",
+  "caught": false,
+  "tail": "786 passed in 25.88s",
+  "secs": 27
+ },
+ {
+  "i": 50,
+  "change": "agreement: allowed outside a premise sentence",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[not-a-premise-sentence]",
+  "caught": true,
+  "tail": "1 failed, 150 passed in 19.62s",
+  "secs": 20
+ },
+ {
+  "i": 52,
+  "change": "agreement: `premise.cause_*` allowed",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-cause-is-cited]",
+  "caught": true,
+  "tail": "1 failed, 148 passed in 21.54s",
+  "secs": 22
+ },
+ {
+  "i": 54,
+  "change": "agreement: the retention definition not allowed",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-retention-definition-is-allowed]",
+  "caught": true,
+  "tail": "1 failed, 143 passed in 24.90s",
+  "secs": 25
+ },
+ {
+  "i": 56,
+  "change": "agreement: `split` allowed",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[a-split-is-cited]",
+  "caught": true,
+  "tail": "1 failed, 149 passed in 23.00s",
+  "secs": 24
+ },
+ {
+  "i": 58,
+  "change": "agreement: yes and no swapped",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+  "caught": true,
+  "tail": "1 failed, 142 passed in 19.73s",
+  "secs": 20
+ },
+ {
+  "i": 60,
+  "change": "agreement: the lead always names the opposite state",
+  "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[a-state-that-is-not-yes-or-no]",
+  "caught": true,
+  "tail": "1 failed, 146 passed in 17.13s",
+  "secs": 17
+ },
+ {
+  "i": 62,
+  "change": "agreement: drop the disagree word `is off`",
+  "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+  "caught": true,
+  "tail": "1 failed in 0.18s",
+  "secs": 1
+ }
+]

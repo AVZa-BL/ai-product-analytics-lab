@@ -1,0 +1,32 @@
+1 True ['tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other'] 1 failed in 0.44s
+3 True ['tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other'] 1 failed in 0.24s
+5 True ['tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is'] 1 failed, 1 passed in 17.69s
+7 True ['tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is'] 1 failed, 1 passed in 26.10s
+9 True ['tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[agrees'] 1 failed, 7 passed in 21.96s
+11 True ['tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields1-cites1-D9'] 1 failed, 9 passed in 19.07s
+13 True ['tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields1-cites1-D9'] 1 failed, 9 passed in 17.98s
+15 False [] 786 passed in 20.76s
+17 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[The'] 1 failed, 33 passed in 20.14s
+19 False [] 786 passed in 21.96s
+21 True ['tests/test_claims_b.py'] 1 error in 0.10s
+23 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[The'] 1 failed, 35 passed in 24.93s
+25 True ['tests/test_claims_b.py::test_a_form_belongs_to_the_class_of_its_lemma_and_to_no_other[news]'] 1 failed, 135 passed in 21.92s
+27 True ['tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other'] 1 failed in 0.19s
+29 True ['tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[The'] 1 failed, 35 passed in 22.24s
+31 True ['tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[another-check-cited]'] 1 failed, 139 passed in 20.71s
+33 True ['tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[nothing-unread]'] 1 failed, 141 passed in 22.96s
+35 True ['tests/test_claims_b.py'] 1 error in 0.11s
+37 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[from-high-to-low-is-a-fall]'] 1 failed, 16 passed in 21.15s
+39 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-order-of-from-to-comes-before-the-segment]'] 1 failed, 18 passed in 23.36s
+41 True ['tests/test_claims_b.py::test_a_direction_word_of_the_reversal_form_is_read_against_every_cited_rate_term[every-term-rose]'] 1 failed, 29 passed in 20.44s
+43 True ['tests/test_claims_b.py::test_a_direction_word_disagrees_with_a_change_of_zero[rose]'] 1 failed, 27 passed in 20.62s
+45 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[higher-beside-a-figure-disagrees]'] 1 failed, 24 passed in 25.30s
+47 True ['tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-enumeration-reads-the-named-segment]'] 1 failed, 19 passed in 24.56s
+49 True ['tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other'] 1 failed in 0.22s
+51 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-cause-is-cited]'] 1 failed, 148 passed in 20.29s
+53 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]'] 1 failed, 142 passed in 19.25s
+55 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]'] 1 failed, 142 passed in 22.14s
+57 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]'] 1 failed, 142 passed in 22.23s
+59 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[an-agree-word-against-no]'] 1 failed, 144 passed in 26.48s
+61 True ['tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]'] 1 failed, 142 passed in 21.87s
+63 True ['tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other'] 1 failed in 0.23s

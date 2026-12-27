@@ -1,0 +1,382 @@
+[
+ {
+  "change": "kind test flipped: a kind of the section is refused",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+  "caught": true
+ },
+ {
+  "change": "family test dropped: any family is cited by any section",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+  "caught": true
+ },
+ {
+  "change": "retention limit not applied in range",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-range]",
+  "caught": true
+ },
+ {
+  "change": "retention limit applied in where",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[retention:cell_state-where]",
+  "caught": true
+ },
+ {
+  "change": "parameters limit dropped in coincides",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:top_segments-coincides]",
+  "caught": true
+ },
+ {
+  "change": "parameters limit names another parameter",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-coincides]",
+  "caught": true
+ },
+ {
+  "change": "metric compared with == instead of !=",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[movement-premise]",
+  "caught": true
+ },
+ {
+  "change": "relation entries not exempt from the metric",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+  "caught": true
+ },
+ {
+  "change": "entries a prediction reads not exempt from the metric",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of i]",
+  "caught": true
+ },
+ {
+  "change": "windows read when none is declared",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[windows none is silent]",
+  "caught": true
+ },
+ {
+  "change": "windows never compared",
+  "caught_by": "test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+  "caught": true
+ },
+ {
+  "change": "event of an entry not compared when none is declared",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an event entry and no event declared]",
+  "caught": true
+ },
+ {
+  "change": "age of an entry not compared when none is declared",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age differs]",
+  "caught": true
+ },
+ {
+  "change": "seg `all` not exempt",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+  "caught": true
+ },
+ {
+  "change": "seg of an enumeration's entries not exempt",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+  "caught": true
+ },
+ {
+  "change": "declared segment need not be carried",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:2:D5-fail]",
+  "caught": true
+ },
+ {
+  "change": "scope of a cited event does not carry the segment",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+  "caught": true
+ },
+ {
+  "change": "declared event need not be carried",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the event is not carried]",
+  "caught": true
+ },
+ {
+  "change": "event names not taken out of the text",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+  "caught": true
+ },
+ {
+  "change": "event ids of the text not read",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[text names an event id]",
+  "caught": true
+ },
+ {
+  "change": "the declared event is refused when written",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a relation carries the headline's metric]",
+  "caught": true
+ },
+ {
+  "change": "the values of the declared segment are refused",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[installs beside the headline]",
+  "caught": true
+ },
+ {
+  "change": "a crossed declared cell is one value",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:3:D5-crossed-pass]",
+  "caught": true
+ },
+ {
+  "change": "the closed crossed cells are not split",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that only a crossed cell holds]",
+  "caught": true
+ },
+ {
+  "change": "every value is read in prose",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in prose]",
+  "caught": true
+ },
+ {
+  "change": "every value is read between back ticks",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[text names another segment]",
+  "caught": true
+ },
+ {
+  "change": "values read without regard to case",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+  "caught": true
+ },
+ {
+  "change": "quotations of the brief kept",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:20:D18-pass]",
+  "caught": true
+ },
+ {
+  "change": "every statistic of an event entry is a description",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the date of another event is no name]",
+  "caught": true
+ },
+ {
+  "change": "the scope of an event is not read",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the scope of the event carries the segment]",
+  "caught": true
+ },
+ {
+  "change": "an entry of the sender's file is parsed",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: the other verb",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+  "caught": true
+ },
+ {
+  "change": "enumeration without the declared segment passes",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an enumeration without the declared segment]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: a cited segment is counted missing",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: an (other) group is not refused",
+  "caught_by": "test_verify_binding.py::test_a_cut_dimension_is_one_problem_for_an_enumeration",
+  "caught": true
+ },
+ {
+  "change": "enumeration: an (other) group is listed as missing",
+  "caught_by": "test_verify_binding.py::test_a_cut_dimension_is_one_problem_for_an_enumeration",
+  "caught": true
+ },
+ {
+  "change": "enumeration: the sign is read the other way",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: the declared segment counts among the others",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the only platform that rose]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: the declared segment's own sign is not read",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the declared platform is not the one that rose]",
+  "caught": true
+ },
+ {
+  "change": "split words are allowed in any kind",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[parameters:L-premise]",
+  "caught": true
+ },
+ {
+  "change": "accounts: a named event is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_names_no_event[an event named]",
+  "caught": true
+ },
+ {
+  "change": "accounts: a declared event is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_names_no_event[an event declared]",
+  "caught": true
+ },
+ {
+  "change": "accounts: no share is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[no share]",
+  "caught": true
+ },
+ {
+  "change": "accounts: a withheld share is allowed",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:9:D9-fail]",
+  "caught": true
+ },
+ {
+  "change": "accounts: shares of two dimensions are allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[shares of two dimensions]",
+  "caught": true
+ },
+ {
+  "change": "accounts: the share of another segment is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[the share of another segment]",
+  "caught": true
+ },
+ {
+  "change": "accounts for: a share of 0 is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of nothing]",
+  "caught": true
+ },
+ {
+  "change": "accounts for: the sign is not read",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[accounts for a share of the other sign]",
+  "caught": true
+ },
+ {
+  "change": "offsets: a share of 0 is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of nothing]",
+  "caught": true
+ },
+ {
+  "change": "offsets: the sign is not read",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[offsets a share of the net change's sign]",
+  "caught": true
+ },
+ {
+  "change": "concentrated: the base share is not required",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated without the base share]",
+  "caught": true
+ },
+ {
+  "change": "concentrated: a share equal to its base is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated in a segment at its base share]",
+  "caught": true
+ },
+ {
+  "change": "concentrated: a share under its base is allowed",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated in a segment under its base share]",
+  "caught": true
+ },
+ {
+  "change": "concentrated: the share need not be written",
+  "caught_by": "test_verify_binding.py::test_a_sentence_that_accounts_cites_a_share_of_the_sign_its_words_need[concentrated without the share written]",
+  "caught": true
+ },
+ {
+  "change": "D11 is never asked",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total for a segment]",
+  "caught": true
+ },
+ {
+  "change": "D11 is asked of a sentence that cites no range",
+  "caught_by": "test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[split-premise]",
+  "caught": true
+ },
+ {
+  "change": "D11 is asked of a sentence with no segment",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the range of the total, no segment declared]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: citing a read entry is not enough",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|w]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: an event declared is asked for the split",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[an event]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: a withheld entry is asked for",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[a withheld share]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: the segment is not in the scope",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[a withheld share]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: the age is not in the scope",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[another age]",
+  "caught": true
+ },
+ {
+  "change": "hypothesis: the window is not in the scope",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[the base window]",
+  "caught": true
+ },
+ {
+  "change": "reads: the installs statistic changed",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platfo]",
+  "caught": true
+ },
+ {
+  "change": "reads: the lifecycle statistic changed",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily activ]",
+  "caught": true
+ },
+ {
+  "change": "reads: the Newcombe high dropped",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of i]",
+  "caught": true
+ },
+ {
+  "change": "reads: the rate change dropped",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of insta]",
+  "caught": true
+ },
+ {
+  "change": "reads: the share dropped",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|w]",
+  "caught": true
+ },
+ {
+  "change": "cap: exactly the limit gets a counting line",
+  "caught_by": "test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+  "caught": true
+ },
+ {
+  "change": "cap: the rest is not counted",
+  "caught_by": "test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[3-21]",
+  "caught": true
+ },
+ {
+  "change": "seg of a cited entry never compared",
+  "caught_by": "test_verify_binding.py::test_a_sentence_says_twenty_lines_at_most_and_counts_the_rest[2-20]",
+  "caught": true
+ },
+ {
+  "change": "enumeration sign never raised",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the declared platform is not the one that rose]",
+  "caught": true
+ },
+ {
+  "change": "plain values never read in back ticks",
+  "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a value that is a word, in back ticks]",
+  "caught": true
+ },
+ {
+  "change": "the metric exemption reads every prediction",
+  "caught_by": "test_verify_binding.py::test_the_entries_that_a_prediction_does_not_read_are_of_the_declared_metric",
+  "caught": true
+ },
+ {
+  "change": "a hypothesis is asked for the reads of every prediction",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_is_asked_only_for_what_is_written_for_its_scope[nothing predicted]",
+  "caught": true
+ },
+ {
+  "change": "enumeration: a segment left out is not refused",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:6:D5-enum-fail]",
+  "caught": true
+ }
+]

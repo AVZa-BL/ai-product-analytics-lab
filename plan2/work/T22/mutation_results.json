@@ -1,0 +1,8 @@
+[
+ {
+  "change": "enumeration: the declared segment's own sign is not read",
+  "caught_by": "tests/test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the declared platform is not the one that rose]",
+  "caught": true,
+  "tail": "1 failed, 222 passed in 22.85s"
+ }
+]

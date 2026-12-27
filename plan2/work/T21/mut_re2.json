@@ -1,0 +1,34 @@
+[
+ {
+  "i": 35,
+  "change": "direction: the words that check 2 reads are read here too",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-word-of-check-2-is-left-to-it]",
+  "caught": true,
+  "tail": "1 failed, 15 passed in 22.36s",
+  "secs": 23
+ },
+ {
+  "i": 44,
+  "change": "direction: the nouns count everywhere",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]",
+  "caught": true,
+  "tail": "1 failed, 25 passed in 21.24s",
+  "secs": 22
+ },
+ {
+  "i": 46,
+  "change": "direction: the figure before a noun may stand apart from it",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]",
+  "caught": true,
+  "tail": "1 failed, 25 passed in 19.32s",
+  "secs": 20
+ },
+ {
+  "i": 48,
+  "change": "direction: `rate_change_pp` is not a change entry",
+  "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-rate-change-of-the-segment-is-its-change]",
+  "caught": true,
+  "tail": "1 failed, 26 passed in 20.32s",
+  "secs": 21
+ }
+]

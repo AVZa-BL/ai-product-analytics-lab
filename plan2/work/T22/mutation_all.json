@@ -1,0 +1,8 @@
+[
+ {
+  "change": "enumeration: a segment left out is not refused",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:6:D5-enum-fail]"
+  ]
+ }
+]

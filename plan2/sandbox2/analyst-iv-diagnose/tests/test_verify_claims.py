@@ -254,7 +254,7 @@ def test_emphasis_on_a_listed_word_does_not_hide_it(text: str) -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["The _new_ tutorial matched the **iOS** fall.", "The page_one view matched the iOS fall."],
+    ["The _new_ page matched the **iOS** fall.", "The page_one view matched the iOS fall."],
 )
 def test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing(
     text: str,
@@ -733,7 +733,7 @@ def test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_r
     monkeypatch.setattr(verify_claims, "MAX_PROBLEM_LINES", 2)
 
     words = said("The page cause, causes, caused and causing it.")
-    classes = said("The page will cause a likely, steady, real rise, most of it, after the sale.")
+    classes = said("The page will cause a likely, steady, real rise, most of it, after the page.")
     one_over = said("The page will cause a real rise.")
 
     assert len(words) == 1

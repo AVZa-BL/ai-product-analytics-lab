@@ -1,0 +1,39 @@
+.F.F.FF.FF                                                               [100%]
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_verify_binding.py _________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_binding.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verify_binding.py:22: in <module>
+    from analyst_iv_diagnose.verify_binding import check_binding
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_binding'
+___________________ ERROR collecting tests/test_table_72.py ____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_table_72.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_table_72.py:17: in <module>
+    from analyst_iv_diagnose.verify_binding import check_binding
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_binding'
+=================================== FAILURES ===================================
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D5 declared segment not carried'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D5 seg of a cited entry is not the declared one'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D5 enumeration incomplete'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D5 enumeration sign'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D9 withheld share'; the problems are: ['D1 cite withheld: E82 is withheld: a failed data chec... sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert 'no problem begins with \'D5 window differs\'; the problems are: ["D8 range phrase form: \'within the range of the 11 ...series cited", "D8 range phrase form: \'the smallest p this check can give\' writes N 11, which is not the `n` entry"]' is None
+=========================== short test summary info ============================
+ERROR tests/test_verify_binding.py
+ERROR tests/test_table_72.py
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:2:D5-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:4:D5-crossed-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:6:D5-enum-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:7:D5-enum-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:9:D9-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[binding:10:D8-range-fail]
+6 failed, 4 passed, 48 deselected, 2 errors in 18.57s
