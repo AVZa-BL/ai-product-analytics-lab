@@ -1,0 +1,63 @@
+{
+  "format": "analyst-iv-replay/1",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "task": "map",
+      "answer": {
+        "claims": [
+          {"path": "id", "kind": "document", "value": "clean_test_2026_11", "cites": ["E2"], "quote": "Experiment clean_test_2026_11", "note": ""},
+          {"path": "title", "kind": "document", "value": "A clean synthetic offer test", "cites": ["E2"], "quote": "titled A clean synthetic offer test", "note": ""},
+          {"path": "owner", "kind": "document", "value": "analytics", "cites": ["E2"], "quote": "is owned by analytics", "note": ""},
+          {"path": "hypothesis.null", "kind": "document", "value": "The variant does not change the 7-day purchase rate.", "cites": ["E3"], "quote": "Null hypothesis: The variant does not change the 7-day purchase rate.", "note": ""},
+          {"path": "hypothesis.alternative", "kind": "document", "value": "The variant raises the 7-day purchase rate.", "cites": ["E3"], "quote": "Alternative hypothesis: The variant raises the 7-day purchase rate.", "note": ""},
+          {"path": "hypothesis.direction", "kind": "document", "value": "increase", "cites": ["E3"], "quote": "Direction: increase.", "note": ""},
+          {"path": "population.randomization_unit", "kind": "document", "value": "player", "cites": ["E4"], "quote": "Players are randomised as players", "note": ""},
+          {"path": "population.analysis_unit", "kind": "document", "value": "player", "cites": ["E4"], "quote": "analysed as players", "note": ""},
+          {"path": "population.eligibility", "kind": "document", "value": "Players who open the offer page.", "cites": ["E4"], "quote": "Eligibility: Players who open the offer page.", "note": ""},
+          {"path": "population.daily_eligible_units", "kind": "document", "value": "39", "cites": ["E4"], "quote": "39 eligible players arrive each day", "note": ""},
+          {"path": "population.exposure_trigger", "kind": "document", "value": "offer_page_view", "cites": ["E5"], "quote": "Exposure trigger: offer_page_view", "note": ""},
+          {"path": "population.exposure_timing", "kind": "document", "value": "pre_treatment", "cites": ["E5"], "quote": "shown before the treatment (pre_treatment)", "note": ""},
+          {"path": "population.interference", "kind": "document", "value": "none_expected", "cites": ["E5"], "quote": "No interference is expected (none_expected)", "note": ""},
+          {"path": "population.kind", "kind": "document", "value": "new_users", "cites": ["E4"], "quote": "They are new users.", "note": ""},
+          {"path": "arms[0].name", "kind": "document", "value": "control", "cites": ["E6"], "quote": "control (the control) and variant_b", "note": ""},
+          {"path": "arms[0].allocation", "kind": "document", "value": "0.5", "cites": ["E6"], "quote": "Two arms get 50% of the players each", "note": ""},
+          {"path": "arms[0].is_control", "kind": "document", "value": "true", "cites": ["E6"], "quote": "control (the control)", "note": ""},
+          {"path": "arms[1].name", "kind": "document", "value": "variant_b", "cites": ["E6"], "quote": "control (the control) and variant_b", "note": ""},
+          {"path": "arms[1].allocation", "kind": "document", "value": "0.5", "cites": ["E6"], "quote": "Two arms get 50% of the players each", "note": ""},
+          {"path": "arms[1].is_control", "kind": "document", "value": "false", "cites": ["E6"], "quote": "control (the control) and variant_b", "note": ""},
+          {"path": "primary_metric.name", "kind": "document", "value": "purchased_7d", "cites": ["E7"], "quote": "Primary metric: purchased_7d", "note": ""},
+          {"path": "primary_metric.kind", "kind": "document", "value": "binary", "cites": ["E7"], "quote": "purchased_7d, binary", "note": ""},
+          {"path": "primary_metric.baseline", "kind": "document", "value": "0.2", "cites": ["E7"], "quote": "baseline 20%", "note": ""},
+          {"path": "design.mde_relative", "kind": "document", "value": "0.6", "cites": ["E8"], "quote": "minimum detectable effect 60%", "note": ""},
+          {"path": "design.alpha", "kind": "document", "value": "0.05", "cites": ["E8"], "quote": "alpha 0.05", "note": ""},
+          {"path": "design.power", "kind": "document", "value": "0.8", "cites": ["E8"], "quote": "power 80%", "note": ""},
+          {"path": "design.sided", "kind": "document", "value": "two_sided", "cites": ["E8"], "quote": "a two_sided test", "note": ""},
+          {"path": "design.planned_duration_days", "kind": "document", "value": "21", "cites": ["E8"], "quote": "planned duration 21 days", "note": ""},
+          {"path": "design.min_duration_days", "kind": "document", "value": "14", "cites": ["E8"], "quote": "minimum duration 14 days", "note": ""},
+          {"path": "procedure.stopping_rule", "kind": "document", "value": "fixed_horizon", "cites": ["E9"], "quote": "fixed_horizon stopping rule", "note": ""},
+          {"path": "procedure.srm_check_cadence", "kind": "document", "value": "daily", "cites": ["E9"], "quote": "srm_check_cadence daily", "note": ""},
+          {"path": "procedure.bucketing_salt", "kind": "document", "value": "clean_test_2026_11", "cites": ["E9"], "quote": "bucketing salt clean_test_2026_11", "note": ""},
+          {"path": "stated.randomised", "kind": "document", "value": "true", "cites": ["E10"], "quote": "Players were assigned to the arms at random.", "note": ""},
+          {"path": "data.exported_at_utc", "kind": "document", "value": "2026-05-20T00:00:00Z", "cites": ["E11"], "quote": "The export was taken at 2026-05-20T00:00:00Z", "note": ""},
+          {"path": "data.outcome_window_days", "kind": "document", "value": "7", "cites": ["E7"], "quote": "in the 7 days after assignment", "note": ""}
+        ],
+        "data": [
+          {"table": "assignments", "role": "experiment_id", "file": "experiment_assignments.csv", "column": "experiment_id"},
+          {"table": "assignments", "role": "player_id", "file": "experiment_assignments.csv", "column": "player_id"},
+          {"table": "assignments", "role": "arm", "file": "experiment_assignments.csv", "column": "arm"},
+          {"table": "assignments", "role": "assigned_at_utc", "file": "experiment_assignments.csv", "column": "assigned_at_utc"},
+          {"table": "assignments", "role": "arm_config_version", "file": "experiment_assignments.csv", "column": "arm_config_version"},
+          {"table": "exposures", "role": "experiment_id", "file": "experiment_exposures.csv", "column": "experiment_id"},
+          {"table": "exposures", "role": "player_id", "file": "experiment_exposures.csv", "column": "player_id"},
+          {"table": "exposures", "role": "exposed_at_utc", "file": "experiment_exposures.csv", "column": "exposed_at_utc"},
+          {"table": "exposures", "role": "arm_config_version", "file": "experiment_exposures.csv", "column": "arm_config_version"},
+          {"table": "outcomes", "role": "experiment_id", "file": "experiment_outcomes.csv", "column": "experiment_id"},
+          {"table": "outcomes", "role": "player_id", "file": "experiment_outcomes.csv", "column": "player_id"},
+          {"table": "outcomes", "role": "first_purchase_at_utc", "file": "experiment_outcomes.csv", "column": "first_purchase_at_utc"},
+          {"table": "outcomes", "role": "purchases_7d", "file": "experiment_outcomes.csv", "column": "purchases_7d"}
+        ]
+      }
+    }
+  ]
+}
