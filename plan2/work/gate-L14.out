@@ -1,0 +1,20 @@
+pytest: 1247 passed in 48.83s
+ruff: All checks passed!
+check_imports: 8 imports, 0 problems
+check_headers cli.py: src/analyst_iv_diagnose/cli.py: 0 problems
+check_headers draft.py: src/analyst_iv_diagnose/draft.py: 0 problems
+check_headers inputs.py: src/analyst_iv_diagnose/inputs.py: 0 problems
+check_headers quotes.py: src/analyst_iv_diagnose/quotes.py: 0 problems
+check_headers readers/table.py: src/analyst_iv_diagnose/readers/table.py: 0 problems
+check_headers report.py: src/analyst_iv_diagnose/report.py: 0 problems
+check_headers tables.py: src/analyst_iv_diagnose/tables.py: 0 problems
+check_headers errors.py: src/analyst_iv_diagnose/errors.py: 0 problems
+check_headers vocab.py: src/analyst_iv_diagnose/vocab.py: 0 problems
+check_headers fence.py: src/analyst_iv_diagnose/fence.py: 0 problems
+check_headers ledger.py: src/analyst_iv_diagnose/ledger.py: 0 problems
+check_headers problems.py: src/analyst_iv_diagnose/problems.py: 0 problems
+check_headers readers/text.py: src/analyst_iv_diagnose/readers/text.py: 0 problems
+check_headers repair.py: src/analyst_iv_diagnose/repair.py: 0 problems
+check_headers verify_evidence.py: src/analyst_iv_diagnose/verify_evidence.py: 0 problems
+copy markers in sections: 0
+gate: PASS

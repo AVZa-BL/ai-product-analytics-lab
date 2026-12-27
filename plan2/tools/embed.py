@@ -173,7 +173,7 @@ def do_mutations(template: Path) -> str:
     verb = "was" if left == 1 else "were"
     return (
         f"{head} {refused:,} were refused by at least one test and {left} {verb} refused by no test; "
-        f"the {left} {'is' if left == 1 else 'are'} listed with the reason given for it under *Mutation evidence*."
+        f"the {left} {'is' if left == 1 else 'are'} listed below with the reason given for it."
     )
 
 

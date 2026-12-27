@@ -1,0 +1,187 @@
+[
+ {
+  "change": "D1 does not refuse a sentence that cites nothing",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]",
+  "caught": true
+ },
+ {
+  "change": "a cite written twice is not said to repeat",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]",
+  "caught": true
+ },
+ {
+  "change": "repeats are dropped before they are counted, so none is refused",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]",
+  "caught": true
+ },
+ {
+  "change": "sixteen cites are one too many",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[sixteen-entries-are-allowed]",
+  "caught": true
+ },
+ {
+  "change": "seventeen cites are allowed",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[seventeen-entries-are-one-too-many-and-say-nothing-else]",
+  "caught": true
+ },
+ {
+  "change": "the cap counts cites as written, repeats included",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-loop-of-the-same-cite-is-said-once]",
+  "caught": true
+ },
+ {
+  "change": "a list that is too long is also searched for unknown and unwritten ids",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule",
+  "caught": true
+ },
+ {
+  "change": "a malformed id is no longer said to be malformed",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[malformed-ids]",
+  "caught": true
+ },
+ {
+  "change": "a cite that is not in the ledger is not refused",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[unknown-id]",
+  "caught": true
+ },
+ {
+  "change": "a cite of a withheld entry is allowed",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure",
+  "caught": true
+ },
+ {
+  "change": "the withheld message loses its phrase",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure",
+  "caught": true
+ },
+ {
+  "change": "an id written in the text is refused even when it is cited",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]",
+  "caught": true
+ },
+ {
+  "change": "an id written in the text and not cited is not refused",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]",
+  "caught": true
+ },
+ {
+  "change": "full-width and mathematical spellings of an id are not read",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+  "caught": true
+ },
+ {
+  "change": "the Cyrillic look-alike of E is not read as E",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-a-cyrillic-capital-ie-is-read-as-the-id]",
+  "caught": true
+ },
+ {
+  "change": "a text of exactly the cap is over it",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]",
+  "caught": true
+ },
+ {
+  "change": "a describing sentence may hold 500 characters",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]",
+  "caught": true
+ },
+ {
+  "change": "a coincides sentence has the cap of any other",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
+  "caught": true
+ },
+ {
+  "change": "a coincides sentence may hold 650 characters",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
+  "caught": true
+ },
+ {
+  "change": "a typed run_check has the cap of an ordinary sentence",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-typed-run-check]",
+  "caught": true
+ },
+ {
+  "change": "a product action may hold 500 characters",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-product-action]",
+  "caught": true
+ },
+ {
+  "change": "a conclusion may not restate what a where sentence cites",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[where]",
+  "caught": true
+ },
+ {
+  "change": "a conclusion may restate what the premise cites",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ },
+ {
+  "change": "a conclusion may restate what a reason cites",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ },
+ {
+  "change": "the conclusions rule is off",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ },
+ {
+  "change": "a cite that is not in the ledger is also said to be unstated",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_is_asked_for_the_cites_that_no_body_sentence_has_and_for_no_other",
+  "caught": true
+ },
+ {
+  "change": "every sentence, whatever its section, states what a conclusion may cite",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ },
+ {
+  "change": "the conclusions problem comes before the cap problem",
+  "caught_by": "tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order",
+  "caught": true
+ },
+ {
+  "change": "the cap problem comes before the cites problems",
+  "caught_by": "tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order",
+  "caught": true
+ },
+ {
+  "change": "the problem code is V1",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]",
+  "caught": true
+ },
+ {
+  "change": "every problem is placed at S1",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ },
+ {
+  "change": "a sentence's cite problems are not cut at twenty lines",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_says_how_many_it_left_out_only_when_it_did_leave_some_out[40-21]",
+  "caught": true
+ },
+ {
+  "change": "the repeated ids of a sentence are all listed",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule",
+  "caught": true
+ },
+ {
+  "change": "the text is normalised to NFC, not NFKC, before an id is looked for",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+  "caught": true
+ },
+ {
+  "change": "a digit of another script is not read as a digit",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-an-arabic-indic-digit-is-read-as-the-id]",
+  "caught": true
+ },
+ {
+  "change": "the case of the text is not folded before an id is looked for",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+  "caught": true
+ },
+ {
+  "change": "a conclusion is not asked to cite what the body cites when no body sentence cites anything",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+  "caught": true
+ }
+]

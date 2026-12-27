@@ -1,0 +1,65 @@
+1 CAUGHT D1 does not refuse a sentence that cites nothing | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]
+2 CAUGHT a cite written twice is not said to repeat | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]
+3 CAUGHT repeats are dropped before they are counted, so none is refused | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]
+4 CAUGHT sixteen cites are one too many | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[sixteen-entries-are-allowed]
+5 CAUGHT seventeen cites are allowed | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[seventeen-entries-are-one-too-many-and-say-nothing-else]
+6 CAUGHT the cap counts cites as written, repeats included | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-loop-of-the-same-cite-is-said-once]
+7 CAUGHT a list that is too long is also searched for unknown and unwritten ids | tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule
+8 CAUGHT a malformed id is no longer said to be malformed | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[malformed-ids]
+9 CAUGHT a cite that is not in the ledger is not refused | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[unknown-id]
+10 CAUGHT a cite of a withheld entry is allowed | tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure
+11 CAUGHT the withheld message loses its phrase | tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure
+12 CAUGHT an id written in the text is refused even when it is cited | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]
+13 CAUGHT an id written in the text and not cited is not refused | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]
+14 CAUGHT full-width and mathematical spellings of an id are not read | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]
+15 CAUGHT the Cyrillic look-alike of E is not read as E | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-a-cyrillic-capital-ie-is-read-as-the-id]
+16 CAUGHT a text of exactly the cap is over it | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]
+17 CAUGHT a describing sentence may hold 500 characters | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]
+18 CAUGHT a coincides sentence has the cap of any other | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]
+19 CAUGHT a coincides sentence may hold 650 characters | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]
+20 CAUGHT a typed run_check has the cap of an ordinary sentence | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-typed-run-check]
+21 CAUGHT a product action may hold 500 characters | tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-product-action]
+22 CAUGHT a conclusion may not restate what a where sentence cites | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[where]
+23 CAUGHT a conclusion may restate what the premise cites | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+24 CAUGHT a conclusion may restate what a reason cites | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+25 CAUGHT the conclusions rule is off | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+26 CAUGHT a cite that is not in the ledger is also said to be unstated | tests/test_verify_evidence.py::test_D1_a_conclusion_is_asked_for_the_cites_that_no_body_sentence_has_and_for_no_other
+27 CAUGHT every sentence, whatever its section, states what a conclusion may cite | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+28 CAUGHT the conclusions problem comes before the cap problem | tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order
+29 CAUGHT the cap problem comes before the cites problems | tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order
+30 CAUGHT the problem code is V1 | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]
+31 CAUGHT every problem is placed at S1 | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
+32 CAUGHT a sentence's cite problems are not cut at twenty lines | tests/test_verify_evidence.py::test_D1_says_how_many_it_left_out_only_when_it_did_leave_some_out[40-21]
+33 CAUGHT the repeated ids of a sentence are all listed | tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule
+34 CAUGHT a Fail row is met by its phrase anywhere in the line | tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[the-phrase-of-another-code]
+35 CAUGHT a Fail row is judged by the message alone, not the code | tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[a-fail-by-its-phrase]
+36 CAUGHT a Pass row with problems is accepted | tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[a-pass-with-a-problem]
+37 CAUGHT the problems of the context sentences count against the row | tests/test_harness.py::test_run_binds_a_check_by_the_names_of_its_arguments_and_keeps_the_rows_own_problems
+38 CAUGHT the first sentence of the draft is taken for the row's own | tests/test_harness.py::test_run_binds_a_check_by_the_names_of_its_arguments_and_keeps_the_rows_own_problems
+39 CAUGHT check discovery runs the modules that do not exist | tests/test_harness.py::test_only_the_check_modules_that_exist_are_found
+40 CAUGHT an action that the gates do not allow is a schema error | tests/test_harness.py::test_a_run_check_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow
+41 CAUGHT a segment outside the closed sets of the run is typed | tests/test_harness.py::test_a_value_outside_the_closed_sets_of_the_run_is_an_error_not_a_pass
+42 CAUGHT a dropped earlier sentence is typed | tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out
+43 CAUGHT the other sentence is left out of the draft | tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out
+44 CAUGHT the row's own sentence comes first in the draft | tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out
+45 CAUGHT two entries at one location are not refused | tests/test_harness.py::test_a_cite_is_the_location_of_an_entry_and_becomes_its_id
+46 CAUGHT the size quote of the case is read against the wrong figure (9% for 8%) | tests/test_harness.py::test_a_cite_is_the_location_of_an_entry_and_becomes_its_id
+47 SURVIVED a ledger recipe starts from the case, whatever its base | None
+48 CAUGHT the first row of every file is not run | tests/test_harness.py
+49 CAUGHT the rows are looked for in a folder that does not exist | tests/test_harness.py
+50 CAUGHT a put adds an entry beside the one it should replace | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+51 CAUGHT the ids are not numbered again after a remove | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+52 CAUGHT a remove that matches nothing is allowed | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+53 CAUGHT a remove ignores its segment | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+54 CAUGHT a remove ignores its families | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+55 CAUGHT the tier's second value changes by 1 on one day, so its change is not -3.10 | tests/test_harness.py::test_a_data_recipe_changes_the_files_and_the_run_shows_it[tier]
+56 CAUGHT the partial window is complete after all | tests/test_harness.py::test_a_data_recipe_changes_the_files_and_the_run_shows_it[partial_failed]
+57 CAUGHT the expect of a row is left out of its typed sentence | tests/test_harness.py::test_a_run_check_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow
+58 CAUGHT a remove ignores its statistics | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+59 CAUGHT a remove reads the location of a sender's own entry | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+60 CAUGHT a put that replaces an entry drops its number | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+61 CAUGHT an entry that a recipe adds is trusted as a sender's | tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error
+62 CAUGHT the text is normalised to NFC, not NFKC, before an id is looked for | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]
+63 CAUGHT a digit of another script is not read as a digit | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-an-arabic-indic-digit-is-read-as-the-id]
+64 CAUGHT the case of the text is not folded before an id is looked for | tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]
+65 CAUGHT a conclusion is not asked to cite what the body cites when no body sentence cites anything | tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]
