@@ -1,0 +1,23 @@
+<<<<<<< OLD
+The first version of the tests was cut as redundant in seven places: ten of the fourteen names of the round-trip test
+=======
+The tests leave out seven places as redundant: ten names of the round-trip test
+>>>>>>> NEW
+
+<<<<<<< OLD
+two assertions of the first test that repeated its others
+=======
+two assertions of the first test that repeat its others
+>>>>>>> NEW
+
+<<<<<<< OLD
+Every change that one of them refused is still refused by what remains: each of the four names kept is the only name
+=======
+Every change that one of them would refuse is refused by the rest of the tests: each of the four names of the round-trip test is the only name
+>>>>>>> NEW
+
+<<<<<<< OLD
+moved from the end is still refused.
+=======
+moved from the end is refused.
+>>>>>>> NEW

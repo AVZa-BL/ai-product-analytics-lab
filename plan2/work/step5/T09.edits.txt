@@ -1,0 +1,20 @@
+<<<<<<< OLD
+The run decided two cuts, and with both made every change of the list is refused but one.
+=======
+Without the test and the row below, every change of the list is refused but one.
+>>>>>>> NEW
+<<<<<<< OLD
+through the report was cut:
+=======
+through the report is not in the task:
+>>>>>>> NEW
+<<<<<<< OLD
+no row now puts
+=======
+no row puts
+>>>>>>> NEW
+<<<<<<< OLD
+was cut from the headline test because
+=======
+is not in the headline test because
+>>>>>>> NEW

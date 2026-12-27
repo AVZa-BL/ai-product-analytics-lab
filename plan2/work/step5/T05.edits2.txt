@@ -1,0 +1,5 @@
+<<<<<<< OLD
+In all, the 16 tests refuse 170 of the 174 changes.
+=======
+The 16 tests refuse 170 of the 174 changes.
+>>>>>>> NEW

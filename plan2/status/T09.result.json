@@ -1,0 +1,566 @@
+{
+  "id": "T09",
+  "title": "Report: Markdown and JSON writer (report copy)",
+  "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T09.md",
+  "source_files": [
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py"
+  ],
+  "test_files": [
+    "analyst-iv-diagnose/tests/test_report.py",
+    "analyst-iv-diagnose/tests/blanks.py"
+  ],
+  "collected_tests": 58,
+  "examples_passing": 0,
+  "red_confirmed": true,
+  "green": true,
+  "ruff_clean": true,
+  "quote_check_clean": true,
+  "mutations": [
+    {
+      "change": "_section: no blank line between the heading and the first line of the section",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: the text ends with a blank line as well",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: Parameters before Data checks",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: a section with nothing in it is written too",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: Data checks is always built, whatever the ledger holds",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: What moved reads the family of the checks, not of the movements",
+      "caught_by": "test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-movement]",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: Not shown is built for a run that has no gates",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: Where is printed without the typed splits (no row beyond the top)",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: Parameters read from the ledger of the run, not from its parameters",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_holds: the families that differ from the one asked for",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_status: a run with dropped sentences is ok",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]",
+      "caught": true
+    },
+    {
+      "change": "_kind: a run with no model is no_model before it is stopped",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_kind: a replayed run is live and a live run replayed",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[live]",
+      "caught": true
+    },
+    {
+      "change": "_words: the origin of a replay is written as it is, not escaped",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "_headline: the metric in the title is written as it is, not escaped",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "_headline: the number of sentences not supported is the number of questions",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]",
+      "caught": true
+    },
+    {
+      "change": "_headline: the title names the metric of a run that has no header",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_inputs: the name of a file is written as it is, not escaped",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "_inputs: the size has no thousands separator",
+      "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+      "caught": true
+    },
+    {
+      "change": "_inputs: a note is written as it is, not escaped",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "_inputs: the notes are left out",
+      "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the players note is written when the players file was read and was empty",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the retention note is written when the retention table was read",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the notes on unused keys are written for a run that computed nothing",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: a premise state of none is written as the word none",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[a-brief-was-given-and-no-model-ran]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the premise line is written for a run that has no gates",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the source of the header is its metric",
+      "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the unused retention keys are named without a code span",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+      "caught": true
+    },
+    {
+      "change": "_questions: the path of a question is written as it is, not as a code span",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_questions: the text of a question is written as it is, not escaped",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "_parameter_ledger: a list is written as a number and a number as words",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "_parameter_ledger: every parameter is written as words (a percent loses its sign)",
+      "caught_by": "test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+      "caught": true
+    },
+    {
+      "change": "_attempt_line: the tokens in and out are swapped",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_attempt_line: the tokens are read for an attempt that has no usage",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_attempt_line: the number of problems is not named",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_provenance: the two versions are swapped",
+      "caught_by": "test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[no-model]",
+      "caught": true
+    },
+    {
+      "change": "_provenance: the model calls follow the answers with no blank line and no title",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_ANSWER_WORDS: a live run no longer says that nothing was replayed",
+      "caught_by": "test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[live]",
+      "caught": true
+    },
+    {
+      "change": "_RUN_WORDS: a replayed run says replay files, not answers",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[replayed]",
+      "caught": true
+    },
+    {
+      "change": "_header_values: a key with no value is kept as null",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_mapping_json: the window before the base is a week after it",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_mapping_json: a run with no header has no keys under mapping",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_mapping_json: the premise state is the word none for a run with no gates",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "_event_json: open and state change places",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "_event_json: open is turned round",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_event_json: the conditions are left out",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "_gates_json: a check row has no needs",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "_gates_json: the reason and the need of a check are swapped",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_gates_json: the actions are left out",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_gates_json: the blockers are left out",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "_attempts_json: the raw answer is left out",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_attempts_json: a problem is written as its message, not as the line it gave",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_attempts_json: the feedback sent is left out",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_default: a whole number as a Fraction is written without its denominator",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_default: an object it does not know is written as its repr, not refused",
+      "caught_by": "test_the_json_refuses_what_it_cannot_write_and_does_not_guess[a-type-it-does-not-know]",
+      "caught": true
+    },
+    {
+      "change": "render_json: non-ASCII text is written as numeric escapes (ensure_ascii on)",
+      "caught_by": "test_the_json_writes_text_as_it_is",
+      "caught": true
+    },
+    {
+      "change": "render_json: a NaN is written",
+      "caught_by": "test_the_json_refuses_what_it_cannot_write_and_does_not_guess[a-number-that-is-not-one]",
+      "caught": true
+    },
+    {
+      "change": "render_json: indent of 4",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "render_json: no final newline",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "render_json: a lone surrogate is left in the text, which UTF-8 cannot write",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[lone-surrogate]",
+      "caught": true
+    },
+    {
+      "change": "render_json: status and replay_origin change places",
+      "caught_by": "test_the_json_has_the_keys_of_the_contract_in_order",
+      "caught": true
+    },
+    {
+      "change": "render_json: the status is always ok",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]",
+      "caught": true
+    },
+    {
+      "change": "render_json: the origin of a replay is left out",
+      "caught_by": "test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+      "caught": true
+    },
+    {
+      "change": "render_json: the ledger is left out",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "render_json: the parameters name the note under used_by and the use under note",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "render_json: the report version is 2",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "render_json: verification names a rule that no draft was checked by",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "render_json: the questions are left out",
+      "caught_by": "test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: the text is cut at every line break that Python knows",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[a-separator-is-no-break]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: a line of the text is compared with its spaces",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[spaces-around-the-line]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: a line to hold is compared with its spaces",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[spaces-around-the-line-to-hold]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: a line is held when a line of the text contains it",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[naming]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: the lines that are held are returned",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[every-line-is-held]",
+      "caught": true
+    },
+    {
+      "change": "missing_blockers: the lines are returned sorted",
+      "caught_by": "test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[in-their-order]",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: results are refused only when both files exist",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: results are refused with force as well",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: results are never refused",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the folder is made before the texts are",
+      "caught_by": "test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[rendering-new-folder]",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the temporary files are left where they are",
+      "caught_by": "test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-write-new-folder]",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: a folder that has no parent is not made",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the names written are not returned",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the error does not tell how to replace the results",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the two files are renamed through Path.replace, not os.replace",
+      "caught_by": "an equivalent change: Path.replace calls os.replace, so the test that makes os.replace fail sees no difference between the two spellings",
+      "caught": false
+    },
+    {
+      "change": "write_outputs: the Markdown text is written to the json file and the json text to the Markdown one",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "OUTPUT_NAMES: the json file first",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "Diagnosis: not frozen",
+      "caught_by": "test_a_diagnosis_cannot_change_between_the_check_of_its_text_and_the_write",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: an existing folder is refused",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the temporary files have no leading dot in their names",
+      "caught_by": "test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-write-new-folder]",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the folder is taken as it is, not made a Path",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "write_outputs: the files are written as ASCII",
+      "caught_by": "test_results_are_not_replaced_without_force",
+      "caught": true
+    },
+    {
+      "change": "_event_json: rivals and fits change places",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_attempts_json: the problems and the feedback sent change places",
+      "caught_by": "test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+      "caught": true
+    },
+    {
+      "change": "_header_values: data_through is the date of the export",
+      "caught_by": "test_the_json_holds_what_the_report_says",
+      "caught": true
+    },
+    {
+      "change": "_header_values: the funnel steps are joined by commas",
+      "caught_by": "test_the_json_header_holds_the_keys_that_the_header_of_the_case_does_not_give",
+      "caught": true
+    },
+    {
+      "change": "_header_values: the retention ages are joined by spaces",
+      "caught_by": "test_the_json_header_holds_the_keys_that_the_header_of_the_case_does_not_give",
+      "caught": true
+    },
+    {
+      "change": "_kind: a run that has a replay origin is replayed even when it stopped",
+      "caught_by": "test_the_headline_says_the_status_and_the_kind_of_run[stopped]",
+      "caught": true
+    },
+    {
+      "change": "render_markdown: no blank line under the headline",
+      "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the players note comes before the retention note",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the retention note is written for a header that names no retention key",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-header-has-no-such-keys]",
+      "caught": true
+    },
+    {
+      "change": "_mapping: the players note is written for a header that names no players key",
+      "caught_by": "test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-header-has-no-such-keys]",
+      "caught": true
+    },
+    {
+      "change": "_RUN_WORDS: the headline of a run with no model says that it has a model",
+      "caught_by": "test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+      "caught": true
+    }
+  ],
+  "cuts": [
+    "tests/test_report.py: the planned report-level test of a split with more than ten values (12 platforms) and its TWELVE constant. The rows beyond the top are printed and tested by T08's tables, and the one fault the report could add there (the typed splits not handed to split_tables, change M08) is refused by test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report as well (the two crossed Android cells then print 'withheld' and not 'withheld (share floor)'). Evidence: M08 is still refused in the final run (1 failed, 57 passed). Unverified: no row puts a split of more than ten values through render_markdown.",
+    "tests/test_report.py: the no-model row of test_the_headline_says_the_status_and_the_kind_of_run (59 rows became 58). The first 14 lines of the report of the case, which test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes holds, are the same two lines. Evidence: M101 (the headline of a run with no model says that it has a model) is refused by that test in the final run (control 58 passed; 101 changes, 100 refused, the one left is the equivalent Path.replace change), and no change depended on the row."
+  ],
+  "contract_changes": [
+    {
+      "name": "report.Diagnosis.notes",
+      "was": "no field: a Diagnosis had no place for the notes of Inputs (what a reader did not read, for example '2 picture(s) not read')",
+      "now": "notes: tuple[str, ...] = () is the last field of the frozen, keyword-only Diagnosis; Inputs prints each note as a list item after the lines of the files",
+      "why": "the layout prints each note of Inputs.notes under Inputs, so the Diagnosis that both files are made from has to carry them; T10 passes notes=inputs.notes"
+    }
+  ],
+  "deviations_from_task": [
+    "The copy-drift header of report.py lists 2 same definitions (Status, _section) and 14 adapted ones, not the 22 kept and 24 adapted of the task: slice 1's entry cuts (ENTRY_TEXT_CHARS), figure helpers, model sections and picture lines are left to T24, so those names are not in the header.",
+    "diagnosis.json writes sentences [], dropped [] and verification.rules [] (the empty case) and mapping.closed_sets null until T24 defines the draft types; there is no notes key in the JSON.",
+    "_attempt_line has no picture form (slice 1's lines for a picture are not in this task).",
+    "New default texts where the contract is silent: the two notes '- not used: `retention.*` (no retention table was read)' and '- not used: `players.*` (no players file was read)', written only for a run that computed something and a header that names such keys; and the Answers line of a run that stopped ('none were used; the run stopped for answers.').",
+    "A check row of the JSON is {name, state, reason, needs}: the four keys are a choice.",
+    "The planned report-level test of a split with more than ten values (12 platforms) is not in tests/test_report.py (see cuts), and the no-model row of the headline test was cut: 19 tests, 58 rows.",
+    "The chat was not renamed to done: this is one task (T09) of a larger run that its parent session has not finished, so the rule of CLAUDE.md for a finished task does not apply to this session."
+  ],
+  "notes_for_later_tasks": [
+    "T10 must pass notes=inputs.notes and parameters=PARAMETERS to Diagnosis (also for a run that stopped: its Parameters section is rebuilt from them), build must_hold as tables.blocker_line(b) for every b in gates.blockers_printed(gates) (plus the free-text notice when a kept sentence acts) and call report.missing_blockers(render_markdown(diagnosis), must_hold); a non-empty result is a RuntimeError (exit 3) and no file is written.",
+    "DiagnoseResult.status must agree with the status of the report: needs_answers when there are questions, else trimmed when sentences were dropped, else ok.",
+    "T24 re-quotes report.py whole: it gives Diagnosis.closed, kept and dropped their draft types (they are object now), adds the model sections, Not supported, the sentences and dropped of the JSON, verification.rules, the closed-set lines after the premise line and the entry cuts, and ports what slice 1's report.py has changed (the header of report.py names the hashes). The stand-ins of tests/test_report.py (dropped=(object(), object()), retention=(object(),), the strings of EVENT.rivals and EVENT.fits) must become real objects there.",
+    "T12, T14, T27, T32 and T34 add table functions whose output prints in diagnosis.md, but only T24 is listed as an editor of report.py: whoever writes such a function must add its call to render_markdown (in the order of the report, under its heading) and a row in tests/test_report.py for the heading and its place.",
+    "T31 to T34 must keep the unused-key criterion true: Computed.retention non-empty once the retention table is read and Computed.lifecycle not None once the players file is read, or Mapping says the key was not used.",
+    "The dictionary of header values exists twice (tables.mapping_block and report._header_values); whoever adds a header key edits both and the HEADER constant of tests/test_report.py.",
+    "report._default converts only a Fraction: a later type in RangeView.position, base_position, EventGate.rivals or fits that is not a JSON value makes render_json raise TypeError until _default is extended.",
+    "The planted() and planted_question() helpers of the hostile-text test must get each new place where a text of a file or a model reaches the report outside a table (a new kind of question, a new note, a section of the draft)."
+  ],
+  "unverified": [
+    "Output with non-ASCII text was not checked in a real Markdown renderer: the hostile-text test compares the kinds of line and the live marks of a report with those of a plain one, by a reading of CommonMark that the test file spells out (BLOCKS, INLINE).",
+    "The wording of the two unused-key notes and of the Answers line of a run that stopped is a default of this task; no published text was compared.",
+    "The failures of the write are two patched calls (Path.write_text raising OSError, os.replace raising OSError) and a real NaN in the JSON, not a full disk or an immutable file; Windows (a rename onto an open file), a locale other than UTF-8, newline translation and two runs into one folder at once (they share the two temporary names) were not tried.",
+    "The stand-in objects of the tests (dropped sentences, retention results, the rivals and fits strings of an event) stand for types that later tasks define.",
+    "The two __version__ constants are both 0.1.0, so the tests set report.VERSION and report.ANALYST_IV_VERSION to different strings; no run was made against a slice 1 whose version differs.",
+    "The four keys of a check row of the JSON and closed_sets null are choices of this task; a parameter list other than the 20 of PARAMETERS was not tried (parameters_table reads the module-level list).",
+    "One change of the list, Path.replace in place of os.replace, is refused by no test: it is equivalent (the method calls the function).",
+    "The whole suite and the linter over src and tests (the last command of Step 4) were not run by this task: only tests/test_report.py and ruff on its three files, because another task was being built in the same project."
+  ]
+}

@@ -1,0 +1,587 @@
+[
+ {
+  "change": "a snippet may begin inside a word",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a snippet may end inside a word",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "a snippet may end before a point or a comma and a digit",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "a snippet may end before a thousands comma",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a snippet may begin after a decimal point",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a snippet may begin after a thousands comma",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a quote that holds nothing after normalising is found",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "case is a difference",
+  "caught_by": "test_each_field_is_kept_under_its_own_name_with_the_number_of_its_paragraph",
+  "caught": true
+ },
+ {
+  "change": "white space is a difference",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "full-width characters are a difference",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "zero-width characters are a difference",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "emphasis marks are a difference",
+  "caught_by": "test_each_field_is_kept_under_its_own_name_with_the_number_of_its_paragraph",
+  "caught": true
+ },
+ {
+  "change": "curly quotes and dashes are a difference",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "an en dash is not a hyphen",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a minus sign is not a hyphen",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a curly apostrophe is not an apostrophe",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a closing curly double quote is not a quote",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "the metric is not in a data block",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the brief is not in a data block",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the data-handling rule is left out of the system prompt",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the minimum length is left out of the system prompt",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the fields are listed without their names",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the request is for another task",
+  "caught_by": "test_a_bad_first_answer_is_repaired_by_the_second",
+  "caught": true
+ },
+ {
+  "change": "the schema leaves out the last field",
+  "caught_by": "test_the_schema_is_five_required_strings_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "a quote that is not found is kept",
+  "caught_by": "test_a_quote_that_the_brief_does_not_hold_costs_no_repair",
+  "caught": true
+ },
+ {
+  "change": "a quote that is not found is a violation that is sent back",
+  "caught_by": "test_a_quote_that_the_brief_does_not_hold_costs_no_repair",
+  "caught": true
+ },
+ {
+  "change": "the paragraphs are counted from 0",
+  "caught_by": "test_each_field_is_kept_under_its_own_name_with_the_number_of_its_paragraph",
+  "caught": true
+ },
+ {
+  "change": "the last paragraph that holds a quote gives its number",
+  "caught_by": "test_each_field_is_kept_under_its_own_name_with_the_number_of_its_paragraph",
+  "caught": true
+ },
+ {
+  "change": "a quote is kept with its padding",
+  "caught_by": "test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it",
+  "caught": true
+ },
+ {
+  "change": "a quote of 8 characters is too short",
+  "caught_by": "test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it",
+  "caught": true
+ },
+ {
+  "change": "a quote of 7 characters is long enough",
+  "caught_by": "test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it",
+  "caught": true
+ },
+ {
+  "change": "an unknown key is accepted",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "a missing key is accepted",
+  "caught_by": "test_a_bad_first_answer_is_repaired_by_the_second",
+  "caught": true
+ },
+ {
+  "change": "a value that is no string is accepted",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "only the first violation is reported",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "a number of over 4,300 digits is a bug, not a bad answer",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "brackets nested too deep are a bug, not a bad answer",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "an answer that is no object is read as one",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "the repairs asked for are not the repairs made",
+  "caught_by": "test_an_answer_that_is_still_malformed_after_the_last_repair_ends_the_run",
+  "caught": true
+ },
+ {
+  "change": "the last figure of a quote is taken",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a figure is read with its sign",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "a figure is rounded half to even",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a figure is compared in whole units",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a figure with more decimals than the entry is compared",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a headline with no change in percent is compared",
+  "caught_by": "test_a_rate_is_read_by_the_sign_of_its_change_and_names_the_segments_of_its_top",
+  "caught": true
+ },
+ {
+  "change": "every figure is read against the change in percent",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "percent is a sign and no word",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a figure that a letter touches before is read",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a figure that a letter follows is read",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "a thousands comma ends a figure",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "no figure reads as not computable",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "the commas of a figure are compared",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "the size is read from the direction quote",
+  "caught_by": "test_the_size_is_the_first_figure_of_the_quote_against_the_change",
+  "caught": true
+ },
+ {
+  "change": "the last direction word is taken",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "a quote with words of both ways reads as its first word",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "direction words are case sensitive",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "above is no direction word",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "fallen is no direction word",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "a zero change agrees with the words of falling",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "the sign is read the wrong way round",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "the direction is read from the size quote",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "the first of several events is the cause",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "an event is named by a part of a word or a number",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "no cause quote is not stated",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "the first of several segments is the one named",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "a segment is named by a part of a word",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "a segment is named by its dimension and value",
+  "caught_by": "test_the_named_segment_has_the_rank_entry_that_a_sentence_cites",
+  "caught": true
+ },
+ {
+  "change": "the segment is read from the cause quote",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "no other metric quote is not stated",
+  "caught_by": "test_the_other_metric_is_read_only_when_it_is_the_retention_metric",
+  "caught": true
+ },
+ {
+  "change": "any other metric is read as the retention metric",
+  "caught_by": "test_the_other_metric_is_read_only_when_it_is_the_retention_metric",
+  "caught": true
+ },
+ {
+  "change": "the retention metric is named by its whole name only",
+  "caught_by": "test_the_case_brief_read_against_the_case_figures",
+  "caught": true
+ },
+ {
+  "change": "a retention change that is not given is read",
+  "caught_by": "test_the_other_metric_is_read_only_when_it_is_the_retention_metric",
+  "caught": true
+ },
+ {
+  "change": "a retention metric that is not given is read",
+  "caught_by": "test_the_other_metric_is_read_only_when_it_is_the_retention_metric",
+  "caught": true
+ },
+ {
+  "change": "the premise has no writer",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "the premise stays a result of a later step",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "a failed check withholds no statement of the premise",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "a failed check withholds every statement of the premise",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "the size statement is not withheld",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "the direction statement is not withheld",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "the other-metric statement is not withheld",
+  "caught_by": "test_a_failed_check_withholds_what_the_premise_restates_of_the_movement",
+  "caught": true
+ },
+ {
+  "change": "a rate has no change",
+  "caught_by": "test_a_rate_is_read_by_the_sign_of_its_change_and_names_the_segments_of_its_top",
+  "caught": true
+ },
+ {
+  "change": "the change and its percent are swapped",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "every row of a split is a segment",
+  "caught_by": "test_a_rate_is_read_by_the_sign_of_its_change_and_names_the_segments_of_its_top",
+  "caught": true
+ },
+ {
+  "change": "the crossed cells are segments",
+  "caught_by": "test_the_named_segment_has_the_rank_entry_that_a_sentence_cites",
+  "caught": true
+ },
+ {
+  "change": "the segments of a ratio split are left out",
+  "caught_by": "test_a_rate_is_read_by_the_sign_of_its_change_and_names_the_segments_of_its_top",
+  "caught": true
+ },
+ {
+  "change": "the segments of an additive split are left out",
+  "caught_by": "test_the_named_segment_has_the_rank_entry_that_a_sentence_cites",
+  "caught": true
+ },
+ {
+  "change": "the premise is accepted and not read",
+  "caught_by": "test_the_named_segment_has_the_rank_entry_that_a_sentence_cites",
+  "caught": true
+ },
+ {
+  "change": "the change and its percent are passed the wrong way round",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "no segments are passed",
+  "caught_by": "test_the_named_segment_has_the_rank_entry_that_a_sentence_cites",
+  "caught": true
+ },
+ {
+  "change": "an underscore is not emphasis",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a snippet may end before a decimal point",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "a snippet may begin after a decimal point only",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a snippet may begin after a thousands comma only",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "an opening curly double quote is not a quote",
+  "caught_by": "test_a_quote_is_a_verbatim_snippet_after_normalising",
+  "caught": true
+ },
+ {
+  "change": "a quote is counted with its padding",
+  "caught_by": "test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it",
+  "caught": true
+ },
+ {
+  "change": "a kept quote keeps its padding",
+  "caught_by": "test_a_quote_is_kept_only_when_eight_characters_of_one_paragraph_hold_it",
+  "caught": true
+ },
+ {
+  "change": "a null is accepted as a string",
+  "caught_by": "test_a_malformed_answer_lists_every_violation",
+  "caught": true
+ },
+ {
+  "change": "a quote with no direction word is read as disagreeing",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "a quote that names no segment names the first",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "a segment without a value is never named",
+  "caught_by": "test_the_named_segment_is_the_one_whose_value_the_quote_holds",
+  "caught": true
+ },
+ {
+  "change": "a rising word agrees with a fall",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "a falling word agrees with a rise",
+  "caught_by": "test_the_direction_word_is_read_against_the_sign_of_the_change",
+  "caught": true
+ },
+ {
+  "change": "a word is added to the rising list",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "a word is added to the falling list",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "a word is dropped from the rising list",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "a word is dropped from the falling list",
+  "caught_by": "test_the_direction_words_are_those_of_the_contract",
+  "caught": true
+ },
+ {
+  "change": "a figure is truncated and not rounded",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "a percent figure is read against the plain change",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "the computed figure is written without its unit",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ },
+ {
+  "change": "the cause is read from the segment quote",
+  "caught_by": "test_the_cause_is_the_quote_and_the_event_is_the_one_that_it_names",
+  "caught": true
+ },
+ {
+  "change": "the other metric is read from the direction quote",
+  "caught_by": "test_the_case_brief_read_against_the_case_figures",
+  "caught": true
+ },
+ {
+  "change": "the retention change is read with the wrong sign",
+  "caught_by": "test_the_case_brief_read_against_the_case_figures",
+  "caught": true
+ },
+ {
+  "change": "a retention change of zero is read as not given",
+  "caught_by": "test_the_other_metric_is_read_only_when_it_is_the_retention_metric",
+  "caught": true
+ },
+ {
+  "change": "a quote may span two paragraphs",
+  "caught_by": "test_each_field_is_kept_under_its_own_name_with_the_number_of_its_paragraph",
+  "caught": true
+ },
+ {
+  "change": "the instruction to return only the JSON object is left out",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "the metric is fenced under the name of the brief",
+  "caught_by": "test_the_request_is_the_fenced_metric_and_the_fenced_brief_and_the_five_fields",
+  "caught": true
+ },
+ {
+  "change": "a premise entry is given the headline's metric",
+  "caught_by": "test_the_case_brief_gives_seven_premise_entries_after_the_looks_and_moves_no_other_id",
+  "caught": true
+ }
+]

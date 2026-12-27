@@ -1,0 +1,68 @@
+const ASSEMBLED = {
+  type: 'object',
+  properties: {
+    plan_file: { type: 'string' },
+    lines: { type: 'integer' },
+    tasks: { type: 'integer' },
+    scratch_paths_left: { type: 'integer', description: 'matches of /tmp/ or scratchpad or plan2 in the plan; must be 0' },
+    quote_check: { type: 'string' },
+    notes: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['plan_file', 'lines', 'tasks', 'scratch_paths_left', 'quote_check', 'notes'],
+}
+
+const REPLAYED = {
+  type: 'object',
+  properties: {
+    round: { type: 'integer' },
+    clean: { type: 'boolean', description: 'the LAST replay you ran, of the document exactly as it stands now, ended with 0 fatal problems and every output difference explained' },
+    command: { type: 'string' },
+    summary_line: { type: 'string', description: 'the tool\'s own "replayed: ..." summary line of that last replay, copied' },
+    first_run_fatal: { type: 'array', items: { type: 'string' } },
+    soft_differences: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { where: { type: 'string' }, verdict: { type: 'string', enum: ['real defect', 'benign noise'] }, why: { type: 'string' }, handled: { type: 'string' } },
+        required: ['where', 'verdict', 'why', 'handled'],
+      },
+    },
+    fixes: { type: 'array', items: { type: 'string' } },
+    unresolved: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['round', 'clean', 'command', 'summary_line', 'first_run_fatal', 'soft_differences', 'fixes', 'unresolved'],
+}
+
+
+=====
+phase('Assemble')
+const assembled = await agent(`You are the assembler. Build the final plan document at ${PLAN_PATH} (create the folder). The section files are under ${SECTIONS}/ (final, already checked against the sandbox): ${sectionFiles.join(' ')}. Do not retype or edit section text: assemble with a script so the sections arrive byte for byte. Slice 1's plan was assembled by ${SC}/plan/assemble.sh, ${SC}/plan/assembly/build_parts.py (1,027 lines), lint_document.py and the templates in ${SC}/plan/assembly/templates/: read them and the notes ${P2}/ground/conventions.md and ${P2}/ground/crosscheck.md, then ADAPT them for slice 2 under ${P2}/assembly/ with the assembler at ${P2}/assemble.sh (idempotent, no arguments): the front matter (Goal, For the owner, Architecture, Tech stack, Environment, For the executor with the extraction script extended to the copy marker and tested on this plan, Glossary and labels, Index of the tasks, How to review this plan), the sections in task order, and the closing sections (evidence and the mutation table, decisions, refinements, what is not verified, decisions for the owner, the owner's key). Every number of the prose is filled from the build by the generator, not typed. The document is installed only when it passes the checks: no scratch or absolute path, every quoted file block equal to the sandbox, the replay tool's lint, and the document lint. Save every part under ${P2}/assembly/ so that the document can be rebuilt after a fix by running ${P2}/assemble.sh.
+
+The plan is the owner's to read: its "For the owner" box states what is built (counts from the build), the owner's answers (design section 2, rows 1 to 12), what is not in the plan (the semantic layer, SQL, anything after step 8), the cut line after step 4 and what it gives, the questions the plan could not settle (user_decisions of final.json, each with its recommended option, shown as open unless an owner_answer exists), the biggest unverified items, and what the live run (the last, manual task) needs from the owner (a key and a spend limit); it states the base (slice 1 as its plan builds it) and that the copies may need re-basing if slice 1 changes.
+Rules: only repository-relative paths in the document (no scratch paths, no sandbox paths); grep the result for /tmp/, scratchpad and plan2 and fix any hit by editing the section TEMPLATE and re-expanding it, never by hand-editing the document. Run PLAN_PROJECT=analyst-iv-diagnose python3 ${TOOLS}/check_sections.py --latest-per-file ${PLAN_PATH} and fix problems. Do not commit or change anything else in ${REPO}.
+
+Data. Integration result: ${JSON.stringify(integrated)}
+Decisions, spec refinements and the decisions for the owner: read them from final.json (${FINAL_HELP}). The owner's answers so far: ${OWNER_DECISIONS}
+Writers' reports (for the evidence sections and the mutation table): ${REPORTS}.
+Tasks with no section: ${JSON.stringify(failedIds)}
+Task list: ${JSON.stringify(tasks.map(t => ({ id: t.id, title: t.title, layer: t.layer, step: t.step, cut: t.cut, depends_on: t.depends_on, risk: t.risk, source_files: t.source_files })))}`,
+  { label: 'assemble', phase: 'Assemble', schema: ASSEMBLED })
+
+phase('Replay')
+let replayed = null
+for (let round = 1; round <= 3; round++) {
+  replayed = await agent(`You are the replay operator, round ${round} of at most 3. The plan document ${PLAN_PATH} was built from sections that were each tested in a scratch sandbox. Prove that the document itself can be followed literally, with the replay tool, which writes every quoted file, makes every quoted copy, applies every quoted patch and runs every quoted command in a fresh copy of the base repository and compares exit statuses and recorded output (read its docstring first: PLAN_PROJECT=analyst-iv-diagnose python3 ${TOOLS}/replay_plan.py --help).
+
+1. Run it with a directory that does not exist yet: PLAN_PROJECT=analyst-iv-diagnose python3 ${TOOLS}/replay_plan.py ${PLAN_PATH} --repo ${BASE} --root ${P2}/replay-r${round}-a --compare ${SANDBOX} --report ${P2}/replay-r${round}-a.json . It installs packages and runs the whole suite more than once, so it can take many minutes; give the command a long timeout and run it in the background if needed, then read its output.
+2. For every FATAL and LINT line find the cause. Fix at the SOURCE, never in the document: the code or test in ${SANDBOX}/analyst-iv-diagnose, the section template ${SECTIONS}/<task>.tpl.md, or the assembly parts under ${P2}/assembly/. Then regenerate: PLAN_PROJECT=analyst-iv-diagnose python3 ${TOOLS}/embed.py <tpl> > <section> for each touched template, PLAN_PROJECT=analyst-iv-diagnose python3 ${TOOLS}/check_sections.py --latest-per-file <all sections in task order>, and bash ${P2}/assemble.sh to rebuild the document. If a source file of a task changes, every section that quotes it must be re-expanded.
+3. For every DIFF (output differs) decide: a real defect (the plan quotes output that the commands do not produce, for example a whole-suite run quoted too early) is fixed at the source like a FATAL; benign noise (a path, a duration, a temporary name) is handled by adding a narrow normalisation to normalise() in ${TOOLS}/replay_plan.py. Never widen a pattern so that real differences disappear.
+4. After your last fix, run the replay again from scratch in a new directory (${P2}/replay-r${round}-b, -c, ...) and report THAT run: clean is true only if it ended with 0 fatal problems and every output difference is explained.
+Do not touch ${REPO} (the replay reads ${BASE} with git archive only). Everything you write goes under ${P2}/ or ${SANDBOX}/. A plan that does not replay is not finished: do not declare clean to be done.
+
+The integrator's report, for context: ${JSON.stringify(integrated)}`,
+    { label: `replay:${round}`, phase: 'Replay', schema: REPLAYED })
+  if (replayed && replayed.clean) break
+  log(`replay round ${round} not clean: ${replayed ? replayed.unresolved.length + ' unresolved' : 'agent failed'}`)
+}
+
+return { replayed, loaded: { task_count: loaded.task_count, layers: layerNumbers, done_before_this_run: loaded.done_ids }, built_in_this_run: sections.map(s => ({ id: s.id, title: s.title, tests: s.collected_tests, examples: s.examples_passing, green: s.green, ruff_clean: s.ruff_clean, quote_check_clean: s.quote_check_clean, red_confirmed: s.red_confirmed, mutations_total: s.mutations.length, mutations_uncaught: s.mutations.filter(m => !m.caught).length, cuts: s.cuts.length, contract_changes: s.contract_changes.length, deviations: s.deviations_from_task.length, unverified: s.unverified.length })), failedIds, integrated, assembled }

@@ -1,0 +1,35 @@
+<<<<<<< OLD
+Before the cuts the two files held 40 tests and 211 rows, and the first 159 changes were tried on them: 157 were refused, and the two that were not were the equivalent change above and a kind that may be anything that starts with `on`, which a row added to the test of values outside a set now refuses. Twelve of the 40 tests were then cut or joined. Six were taken out:
+=======
+A kind that may be anything that starts with `on` is refused by a row of the test of values outside a set. Six tests are not in the task:
+>>>>>>> NEW
+<<<<<<< OLD
+and one of them, a range, was added)
+=======
+and one of them is a range)
+>>>>>>> NEW
+<<<<<<< OLD
+Six became four: the test that the case header reads
+=======
+The test that the case header reads
+>>>>>>> NEW
+<<<<<<< OLD
+the test of a window that the header leaves out (four rows) is the two rows
+=======
+the test of a window that the header leaves out is the two rows
+>>>>>>> NEW
+<<<<<<< OLD
+Rows were also cut from five of the tests that remain (
+=======
+Rows of five of the tests are also not in the task (
+>>>>>>> NEW
+<<<<<<< OLD
+the two rows of the agreeing flag became one test with both flags.
+=======
+the two rows of the agreeing flag are one test with both flags.
+>>>>>>> NEW
+<<<<<<< OLD
+Every change that the 40 tests refused is still refused by the 32: all 157 of the first 159 are, 48 of them having been refused by at least one of the twelve tests that were cut or joined, and two of those (a window asked for without its flag, and every key asked for with it) now only by the test of the empty header into which two were joined; in all, the 32 tests refuse 192 of the 193 changes, the one exception being the equivalent change above.
+=======
+The 32 tests refuse 192 of the 193 changes, the one exception being the equivalent change above; two of the changes (a window asked for without its flag, and every key asked for with it) are refused only by the test of the empty header.
+>>>>>>> NEW

@@ -1,0 +1,1780 @@
+[
+ {
+  "id": "control",
+  "change": "no change: the finished project",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [],
+  "caught": false,
+  "summary": "44 passed in 0.29s",
+  "returncode": 0
+ },
+ {
+  "id": "rank-p-min-plus-two",
+  "change": "rank_changes gives p_min as 1 / (n + 2)",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[2]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[4]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[19]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "10 failed, 34 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-p-min-of-n",
+  "change": "rank_changes gives p_min as 1 / n (1 when there is none)",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[2]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[4]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[19]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "9 failed, 35 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-five-percent-n-plus-one",
+  "change": "rank_changes gives five_percent_n as 20",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[2]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[4]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[19]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "9 failed, 35 passed in 0.39s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-median-of-earlier",
+  "change": "rank_changes takes the median of the earlier changes alone, not of all n + 1",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "13 failed, 31 passed in 0.42s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-median-upper-middle",
+  "change": "rank_changes takes the upper of the two middle changes for an even count",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-median-lower-middle",
+  "change": "rank_changes takes the lower of the two middle changes for an even count",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-n-min-inclusive",
+  "change": "rank_changes cannot judge a history of exactly n_min changes",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]"
+  ],
+  "caught": true,
+  "summary": "9 failed, 35 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-n-min-one-less",
+  "change": "rank_changes judges a history one change short of n_min",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-beyond-all-not-strict",
+  "change": "rank_changes calls a change as far from the median as the farthest one beyond all",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-beyond-all-signed-below",
+  "change": "rank_changes reads the distance of the current change from the median with its sign",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "16 failed, 28 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-beyond-all-signed-above",
+  "change": "rank_changes reads the distance of the current change below the median with its sign",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-within-by-distance",
+  "change": "rank_changes calls a change within when it is not farther from the median than the farthest",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-ignores-n-min-argument",
+  "change": "rank_changes reads the default of n_min and not the one it is given",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-beyond-from-zero",
+  "change": "rank_changes measures the distance from 0 and not from the median",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-beyond-any",
+  "change": "rank_changes calls a change beyond all when it is farther than any one earlier change",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "18 failed, 26 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-within-low-exclusive",
+  "change": "rank_changes leaves a change equal to the smallest earlier one off the range",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-within-high-exclusive",
+  "change": "rank_changes leaves a change equal to the largest earlier one off the range",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-high-with-current",
+  "change": "rank_changes gives the largest of all the changes, the current one included, as max",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "6 failed, 38 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "rank-low-of-the-last",
+  "change": "rank_changes gives the last earlier change, not the smallest, as min",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+   "tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "19 failed, 25 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "window-change-no-minus-one",
+  "change": "window_change of an additive series is the ratio, not the ratio less 1",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "11 failed, 33 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "window-change-new-denominator",
+  "change": "window_change of an additive series is over the newer window",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "12 failed, 32 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "window-change-rate-reversed",
+  "change": "window_change of a rate is the older less the newer",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.45s",
+  "returncode": 1
+ },
+ {
+  "id": "window-change-rate-as-ratio",
+  "change": "window_change of a rate is a relative change",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-k-without-contrasts",
+  "change": "count_looks leaves the contrasts out of k",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_looks_of_a_run[with-the-contrasts-of-two-events]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-m-without-intervals",
+  "change": "count_looks leaves the intervals out of m",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_looks_of_a_run[with-a-retention-table]",
+   "tests/test_rank.py::test_the_looks_of_a_run[with-the-contrasts-of-two-events]"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.40s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-m-series-of-intervals",
+  "change": "count_looks counts the intervals as the series",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_looks_of_a_run[with-a-retention-table]",
+   "tests/test_rank.py::test_the_looks_of_a_run[with-the-contrasts-of-two-events]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.47s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-m-contrasts-of-series",
+  "change": "count_looks counts the series as the contrasts",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_looks_of_a_run[with-a-retention-table]",
+   "tests/test_rank.py::test_the_looks_of_a_run[with-the-contrasts-of-two-events]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.39s",
+  "returncode": 1
+ },
+ {
+  "id": "reach-without-minus-one",
+  "change": "reachable_n gives m / level, not one less",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[2]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[4]",
+   "tests/test_rank.py::test_the_smallest_p_is_one_over_the_changes_counted[19]",
+   "tests/test_rank.py::test_the_history_that_m_looks_need_to_reach_a_level[sixty-looks]",
+   "tests/test_rank.py::test_the_history_that_m_looks_need_to_reach_a_level[a-level-of-ten-percent]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "11 failed, 33 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "reach-ignores-the-level",
+  "change": "reachable_n always reads the level as 5%",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_history_that_m_looks_need_to_reach_a_level[a-level-of-ten-percent]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "reach-ignores-m",
+  "change": "reachable_n always counts one look",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_history_that_m_looks_need_to_reach_a_level[sixty-looks]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "series-current-zero-refused",
+  "change": "series_range refuses a current window of 0 and not a base window of 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_change_from_a_base_window_of_nothing_is_refused"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "series-rate-mean-over-seven",
+  "change": "a rate's window value is its daily rates over 7, whatever the length of the window",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "series-no-base-check",
+  "change": "series_range does not refuse an additive base window of 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_change_from_a_base_window_of_nothing_is_refused"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "series-current-zero-also-refused",
+  "change": "series_range refuses a current window of 0 as well as a base window of 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "series-one-window-is-enough",
+  "change": "series_range does not refuse a series with a current window and nothing to compare",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "series-zero-base-refused-for-a-rate",
+  "change": "series_range refuses a rate whose base window is 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "series-rate-zero-left-out",
+  "change": "series_range leaves out the earlier changes from a rate of 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "series-zero-not-left-out",
+  "change": "series_range divides by an earlier window of 0",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "series-current-among-earlier",
+  "change": "series_range counts the current change among the earlier ones",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_history_of_a_series_stops_at_a_window_with_a_day_missing",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "24 failed, 20 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "series-onset-always-a-fall",
+  "change": "series_range searches every onset as a fall",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "series-onset-opposite",
+  "change": "series_range searches an onset against the direction of the change",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "8 failed, 36 passed in 0.43s",
+  "returncode": 1
+ },
+ {
+  "id": "series-onset-for-the-base-window",
+  "change": "series_range searches an onset for the base window too",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "series-onset-always",
+  "change": "series_range searches an onset when it is asked not to",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "series-windows-swapped",
+  "change": "series_range takes the base window's history for the current window and the reverse",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_history_of_a_series_stops_at_a_window_with_a_day_missing",
+   "tests/test_rank.py::test_a_change_from_a_base_window_of_nothing_is_refused",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "26 failed, 18 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "series-age-dropped",
+  "change": "series_range drops the age it was given",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "series-rate-is-a-sum",
+  "change": "a rate's window value is the sum of its daily rates, not their mean",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "series-step-two-weeks",
+  "change": "the history steps back 14 days at a time",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-short-history-has-no-onset]",
+   "tests/test_rank.py::test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+   "tests/test_rank.py::test_the_history_of_a_series_stops_at_a_window_with_a_day_missing",
+   "tests/test_rank.py::test_a_change_from_a_base_window_of_nothing_is_refused",
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "23 failed, 21 passed in 0.39s",
+  "returncode": 1
+ },
+ {
+  "id": "series-partial-window",
+  "change": "the history goes on through a window with a day missing",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_history_of_a_series_stops_at_a_window_with_a_day_missing",
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "total-no-base-window",
+  "change": "total_ranges leaves the base window out",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "7 failed, 37 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "total-onset-on-a-day-pair",
+  "change": "total_ranges looks for an onset on a day pair",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "total-onset-never",
+  "change": "total_ranges never looks for an onset",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "4 failed, 40 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "total-onset-kept-when-not-beyond-all",
+  "change": "total_ranges keeps the onset of a change that is not beyond all earlier changes",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.38s",
+  "returncode": 1
+ },
+ {
+  "id": "total-onset-only-when-not-beyond-all",
+  "change": "total_ranges keeps the onset only of a change that is not beyond all earlier changes",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.38s",
+  "returncode": 1
+ },
+ {
+  "id": "total-always-additive",
+  "change": "total_ranges takes every headline for an additive one",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "total-no-daily-check",
+  "change": "total_ranges does not stop for a run with no daily series of the total",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_table_of_weeks_has_no_daily_series_and_so_no_range"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.38s",
+  "returncode": 1
+ },
+ {
+  "id": "total-a-gap-stops-the-run",
+  "change": "total_ranges lets the error of a window with a day missing out",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.40s",
+  "returncode": 1
+ },
+ {
+  "id": "range-scopes-before-the-total",
+  "change": "the range writer puts the given series before the total",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "range-min-max-swapped",
+  "change": "the range writer swaps min and max",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "range-five-percent-n-of-n",
+  "change": "the range writer writes n as five_percent_n",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "11 failed, 33 passed in 0.41s",
+  "returncode": 1
+ },
+ {
+  "id": "range-onset-days-checked",
+  "change": "the range writer writes the days checked as the onset's days",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "4 failed, 40 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "range-no-onset",
+  "change": "the range writer leaves the onset out",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "4 failed, 40 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "range-a-rate-in-percent",
+  "change": "the range writer writes a rate's changes as percents",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "range-an-additive-in-points",
+  "change": "the range writer reads the kind of the headline the wrong way round",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "6 failed, 38 passed in 0.39s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-edge-counts",
+  "change": "the looks writer counts a change on the edge as exceeded",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-all-positions-count",
+  "change": "the looks writer counts every series as exceeded",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-written-for-no-series",
+  "change": "the looks writer writes its entries for a run with no series",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range",
+   "tests/test_rank.py::test_a_table_of_weeks_has_no_daily_series_and_so_no_range"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "ranges-not-yet",
+  "change": "facts refuses the series given with a run",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-no-writer",
+  "change": "the looks family has no writer",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "5 failed, 39 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-short-at-n-min",
+  "change": "history_short fires at n_min changes",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-short-needs-less",
+  "change": "history_short does not fire one change short of n_min",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-short-fill-swapped",
+  "change": "history_short names n_min as the history and the history as n_min",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-five-percent-at-the-level",
+  "change": "five_percent_unreachable fires when the history is long enough",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-five-percent-one-late",
+  "change": "five_percent_unreachable stops firing one change before the history is long enough",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-five-percent-of-the-entry",
+  "change": "five_percent_unreachable names n_min as the history",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "9 failed, 35 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-unusual-base-of-the-current",
+  "change": "base_window_unusual names the current window's history",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-unusual-on-the-edge",
+  "change": "base_window_unusual fires for a base window that is not within",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-unusual-on-the-edge-only",
+  "change": "base_window_unusual fires for a base window on the edge",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-no-log-for-an-edge",
+  "change": "no_change_log fires for a change on the edge",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-no-log-on-the-edge",
+  "change": "no_change_log fires for a change that is not within",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-no-log-with-a-log",
+  "change": "no_change_log fires although a log was given",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-reads-every-series",
+  "change": "the range blockers read the entries of every series, the last one winning",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-reads-withheld",
+  "change": "the range blockers read entries that a failed check withheld",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-p-min-lost",
+  "change": "the range view has no smallest p",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-n-of-the-base",
+  "change": "the range view holds the base window's history length",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_case_prints_the_blockers_of_its_range",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[three-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[n-min-changes]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[an-unusual-base-window]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+   "tests/test_rank.py::test_the_four_blockers_of_the_range[a-log-is-given]"
+  ],
+  "caught": true,
+  "summary": "10 failed, 34 passed in 0.40s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-base-missing-is-within",
+  "change": "a base window with no range reads as within",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-no-range-unguarded",
+  "change": "the range blockers read a run that has no range of the total",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "gate-no-range-short",
+  "change": "a run with no readable range has the blocker history_short",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "table-rate-heads-never",
+  "change": "the range table never uses the columns of a rate",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.31s",
+  "returncode": 1
+ },
+ {
+  "id": "table-rate-heads-always",
+  "change": "the range table always uses the columns of a rate",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "table-no-note",
+  "change": "the range table has no note beneath it",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "table-note-false-alarm",
+  "change": "the note says that the smallest p is a false-alarm rate",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.28s",
+  "returncode": 1
+ },
+ {
+  "id": "table-no-rows-still-a-table",
+  "change": "the range table is written with no row",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-any-window",
+  "change": "the onset lines read the base window's entries too",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.45s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-withheld",
+  "change": "the onset lines read the entries that a failed check withheld",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-segment-name",
+  "change": "an onset line names a scope by its key and its value",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.29s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-no-days",
+  "change": "an onset line has no days",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-days-of-none",
+  "change": "an onset line of a series with no onset says 0 days",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.37s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-fixed-n",
+  "change": "the onset lines always say that the run has 12 earlier changes",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_range_of_a_rate_is_in_points"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-lines-no-guard",
+  "change": "the onset lines are written when no series has an onset to print",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+   "tests/test_rank.py::test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.45s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-rate-fall",
+  "change": "the null rate of a fall fixed in advance is changed",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-rate-scope",
+  "change": "the null rate of a change-log scope is changed",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-rate-headline",
+  "change": "the null rate of the headline is changed",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.36s",
+  "returncode": 1
+ },
+ {
+  "id": "onset-sentence",
+  "change": "the sentence on an onset says that it is a test",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.30s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-line-swapped",
+  "change": "the looks line gives m of k",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "3 failed, 41 passed in 0.33s",
+  "returncode": 1
+ },
+ {
+  "id": "looks-line-for-no-looks",
+  "change": "the looks line is written when the run has no looks",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_missing_from_the_base_window_leaves_no_range"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.41s",
+  "returncode": 1
+ },
+ {
+  "id": "report-section-after-where",
+  "change": "the usual range section comes after Where",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.32s",
+  "returncode": 1
+ },
+ {
+  "id": "report-section-title",
+  "change": "the usual range heading has no question mark",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "report-no-blank-lines",
+  "change": "the blocks of the usual range section are not one blank line apart",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "report-blank-for-an-empty-block",
+  "change": "an empty block of the usual range section adds a blank line",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.35s",
+  "returncode": 1
+ },
+ {
+  "id": "report-no-looks-line",
+  "change": "the usual range section has no looks line",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where",
+   "tests/test_rank.py::test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset"
+  ],
+  "caught": true,
+  "summary": "2 failed, 42 passed in 0.34s",
+  "returncode": 1
+ },
+ {
+  "id": "report-looks-before-onsets",
+  "change": "the looks line comes before the onset lines",
+  "tests": [
+   "tests/test_rank.py"
+  ],
+  "failed": [
+   "tests/test_rank.py::test_the_report_prints_the_usual_range_between_what_moved_and_where"
+  ],
+  "caught": true,
+  "summary": "1 failed, 43 passed in 0.30s",
+  "returncode": 1
+ }
+]

@@ -1,0 +1,594 @@
+"""Typed results to `Fact`s, in the fixed order of the families, with withholding and top cuts.
+
+The one place a result becomes an entry. Ids are assigned by the Ledger, never typed in code;
+code finds an entry by its location.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
+from typing import Final, Literal
+
+from analyst_iv.ledger import Fact, Ledger
+from analyst_iv.vocab import Unit
+
+from analyst_iv_diagnose.decompose import (
+    AdditiveRow,
+    AdditiveSplit,
+    FunnelStep,
+    Movement,
+    RatioRow,
+    RatioSplit,
+    TotalEffects,
+)
+from analyst_iv_diagnose.header import Header
+from analyst_iv_diagnose.locations import (
+    FAMILIES,
+    FAMILY_ORDER,
+    family_of,
+    make,
+    parse,
+    stat_class,
+)
+from analyst_iv_diagnose.parameters import PARAMETERS, SHARE_FLOOR, TOP_SEGMENTS, EntryClass
+from analyst_iv_diagnose.periods import DateRange, Windows
+from analyst_iv_diagnose.quality import WITHHOLDS, Check
+from analyst_iv_diagnose.rank import Kind, SeriesRange, count_looks, series_range
+
+FILE: Final[str] = "analyst-iv-diagnose"  # the `file` of every computed entry
+
+
+@dataclass(frozen=True, kw_only=True)
+class Computed:
+    """Every typed result of one run. The fields of the later families default to empty."""
+
+    header: Header
+    windows: Windows
+    checks: tuple[Check, ...]
+    movements: tuple[Movement, ...] = ()  # the headline's, then the other metric's at each age
+    additive: tuple[AdditiveSplit, ...] = ()
+    ratio: tuple[RatioSplit, ...] = ()
+    total_effects: TotalEffects | None = None
+    funnel: tuple[FunnelStep, ...] = ()
+    daily: Mapping[str, Mapping[date, Fraction]] = field(default_factory=dict)  # "all", "dim=value"
+    # The range entry sets beyond the total's pair: the log's scopes, the retention totals.
+    ranges: tuple[SeriesRange, ...] = ()
+    premise: object | None = None
+    events: tuple[object, ...] = ()
+    relations: tuple[object, ...] = ()
+    candidates: tuple[object, ...] = ()
+    coverage: object | None = None
+    lifecycle: tuple[object, ...] | None = None
+    retention: tuple[object, ...] = ()
+    installs: tuple[object, ...] = ()
+    contrasts: tuple[object, ...] = ()
+
+
+# A field of Computed that a later step turns into entries, and the family of those entries. A
+# result given in one of them is refused: leaving it out of the ledger without a word would move
+# the ids of every later entry when that step comes.
+NOT_YET: Final[Mapping[str, str]] = {
+    "premise": "premise",
+    "events": "event",
+    "relations": "relation",
+    "candidates": "candidates",
+    "coverage": "coverage",
+    "lifecycle": "lifecycle",
+    "retention": "retention",
+    "installs": "installs",
+    "contrasts": "contrast",
+}
+
+# For each numeric class: the decimals written, the factor from the result to the number written
+# (a percent is the fraction times 100), the `Fact.unit` and the unit in words of the label.
+_CLASSES: Final[Mapping[EntryClass, tuple[int, int, Unit | None, str]]] = {
+    "cnt": (0, 1, None, "number"),
+    "val": (1, 1, None, "number"),
+    "pct2": (2, 100, "percent", "percent"),
+    "pct1": (1, 100, "percent", "percent"),
+    "pp": (6, 1, "pp", "percentage points"),
+    "p4": (4, 1, None, "number"),
+    "ratio2": (2, 1, None, "number"),
+    "day": (0, 1, None, "days"),
+}
+_WINDOW_WORDS: Final[Mapping[str, str]] = {
+    "W1": "current against base",
+    "W0": "base against the window before it",
+}
+_PARAMETER_CLASS: Final[Mapping[str, EntryClass]] = {p.name: p.klass for p in PARAMETERS}
+_DAY_PAIR: Final[str] = " (a day against the same weekday a week earlier)"
+_CROSSED: Final[str] = "(crossed)"
+# The statistics of a crossed cell; a dimension's segment has them all.
+_CROSSED_STATS: Final[frozenset[str]] = frozenset({"change", "own_change_pct", "share_of_change"})
+_BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor
+_SHARES: Final[frozenset[tuple[str, str]]] = frozenset({("split", "share_of_change")})
+
+
+def number_fact(location: str, klass: EntryClass, value: Fraction | int | float) -> Fact:
+    """A fact whose text, value and unit are those of the class; rounded half up once, here."""
+    decimals, scale, unit, _ = _CLASSES[klass]
+    exact = Decimal(repr(float(value))) * scale
+    rounded = exact.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
+    text = str(abs(rounded) if rounded == 0 else rounded)  # a zero has no sign
+    return _fact(location, klass, text, float(text), unit)
+
+
+def words_fact(location: str, text: str) -> Fact:
+    """A fact of class `words`: a date, a phrase, `yes` or `no`."""
+    return _fact(location, "words", text)
+
+
+def _fact(
+    location: str,
+    klass: EntryClass,
+    text: str,
+    value: float | None = None,
+    unit: Unit | None = None,
+) -> Fact:
+    return Fact(
+        label=_label(location, klass),
+        text=text,
+        file=FILE,
+        location=location,
+        trust="computed",
+        value=value,
+        unit=unit,
+    )
+
+
+def label_of(location: str, *, windows: Windows) -> str:
+    """The label: metric, segment, window in words, age, event and stat with its unit.
+
+    The words of a window are the same for every pair of dates, so `windows` is not read."""
+    loc = parse(location)
+    if loc.kind == "parameters" and loc.keys["stat"] == "value":
+        return _label(location, _PARAMETER_CLASS[loc.keys["name"]])
+    return _label(location, stat_class(loc.kind, loc.keys["stat"]))
+
+
+def _label(location: str, klass: EntryClass) -> str:
+    keys = parse(location).keys
+    seg, dim = keys.get("seg", "all"), keys.get("dim")
+    stat = keys["stat"].replace("_", " ")
+    parts = [
+        keys.get("metric"),
+        None if seg == "all" else seg,
+        _WINDOW_WORDS.get(keys.get("win", "")),
+        f"D{keys['age']}" if "age" in keys else None,
+        keys.get("ev"),
+        keys.get("name") or keys.get("step"),
+        dim if dim is not None and (seg == "all" or dim in (_CROSSED, "(total)")) else None,
+        stat if klass == "words" else f"{stat} ({_CLASSES[klass][3]})",
+    ]
+    return ", ".join(part for part in parts if part)
+
+
+def total_ranges(computed: Computed) -> tuple[SeriesRange, ...]:
+    """The range of the total for the current and the base window, from its daily series.
+
+    Nothing when the run has no daily series of the total (a table of weeks has none), and no range
+    for a window whose change cannot be taken (a day of it missing, or the older window 0). The
+    total has an onset only when its change is beyond all the earlier changes, and not on a day
+    pair.
+    """
+    daily = computed.daily.get("all")
+    if not daily:
+        return ()
+    movement = computed.movements[0]
+    kind: Kind = "additive" if movement.kind == "additive" else "rate"
+    day_grain = computed.windows.basis == "week_over_week"
+    wins: tuple[Literal["W1", "W0"], ...] = ("W1", "W0")
+    found = []
+    for win in wins:
+        try:
+            ranged = series_range(
+                movement.metric, win, "all", kind, daily, computed.windows, with_onset=day_grain
+            )
+        except ValueError:  # a window has a day missing, or the older one is 0
+            continue
+        found.append(
+            ranged if ranged.rank.position == "beyond_all" else replace(ranged, onset=None)
+        )
+    return tuple(found)
+
+
+def top_cut[T](rows: Sequence[T], top: int) -> tuple[tuple[T, ...], int]:
+    """The largest `top` rows and how many fall into `(other)`; rows are ranked already."""
+    return tuple(rows[:top]), max(0, len(rows) - top)
+
+
+def facts(computed: Computed) -> tuple[Fact, ...]:
+    """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+    for name, family in NOT_YET.items():
+        if getattr(computed, name):
+            raise ValueError(
+                f"{name} holds results of the {family} family, written by a later step"
+            )
+    written: list[Fact] = []
+    for family in FAMILY_ORDER:
+        if family in _WRITERS:
+            written += _WRITERS[family](computed)
+    return tuple(written)
+
+
+def withheld_ids(ledger: Ledger, computed: Computed) -> tuple[str, ...]:
+    """The ids of the entries a failed check or a share floor withholds."""
+    ids = []
+    for entry in ledger:
+        family = family_of(entry.location)
+        if family is None:  # an entry parsed from an input has the file's own location
+            continue
+        keys = parse(entry.location).keys
+        under_floor = not entry.text and (family, keys["stat"]) in _SHARES
+        held = any(_held_back(check, family, keys.get("win")) for check in computed.checks)
+        if under_floor or held:
+            ids.append(entry.id)
+    return tuple(ids)
+
+
+def _held_back(check: Check, family: str, win: str | None) -> bool:
+    """Whether this check withholds an entry of this family and window: only a failed check has
+    families to withhold, and an entry with no window (the contrast) is withheld whole."""
+    scope = WITHHOLDS[check.name].windows
+    return family in check.withholds and (
+        scope == "every" or (scope == "W1" and win in ("W1", None))
+    )
+
+
+def _entries(
+    kind: str,
+    keys: Mapping[str, str],
+    values: Mapping[str, object],
+    *,
+    rate: bool = False,
+    whole: bool = True,
+) -> list[Fact]:
+    """The entries of one location: the statistics of the family that `values` holds, in the order
+    of the family's list. A value of None is undefined and has no entry; `_BLANK` is an entry with
+    no text. `rate` and `whole` pick the class of a statistic that has two."""
+    written = []
+    for stat in FAMILIES[kind].stats:
+        value = values.get(stat)
+        if value is None:
+            continue
+        location = make(kind, **keys, stat=stat)
+        klass = stat_class(kind, stat, rate=rate, whole=whole)
+        if value == _BLANK:
+            written.append(_fact(location, klass, ""))
+        elif klass == "words":
+            written.append(words_fact(location, str(value)))
+        else:
+            assert isinstance(value, Fraction | int | float)
+            written.append(number_fact(location, klass, value))
+    return written
+
+
+def _parameters(computed: Computed) -> list[Fact]:
+    written = []
+    for p in PARAMETERS:
+        location = make("parameters", name=p.name, stat=p.stat)
+        if isinstance(p.value, str):
+            written.append(words_fact(location, p.text))
+        else:
+            written.append(number_fact(location, p.klass, p.value))
+    return written
+
+
+def _windows(computed: Computed) -> list[Fact]:
+    windows, header = computed.windows, computed.header
+    pair = _DAY_PAIR if windows.basis == "day_vs_week_earlier" else ""
+    written = []
+    for win, base, current in (
+        ("W1", windows.base, windows.current),
+        ("W0", windows.before, windows.base),
+    ):
+        values = {
+            "dates": f"base {_dates(base)}; current {_dates(current)}{pair}",
+            "basis": f"{windows.basis}{pair}",
+            "length_days": current.days,
+            "as_of": header.as_of.isoformat(),
+            "data_through": header.data_through,
+            "time_zone": header.time_zone,
+        }
+        written += _entries("window", {"win": win}, values)
+    return written
+
+
+def _dates(window: DateRange) -> str:
+    label = window.week_label()
+    return window.iso() if label is None else f"{window.iso()} ({label})"
+
+
+def _checks(computed: Computed) -> list[Fact]:
+    written = []
+    for check in computed.checks:
+        text = (
+            "passed"
+            if check.state == "passed"
+            else f"{check.state}: {check.reason}; checkable with: {check.needs}"
+        )
+        written += _entries("check", {"name": check.name}, {"state": text})
+    count = Counter(check.state for check in computed.checks)
+    totals = {
+        "n_passed": count["passed"],
+        "n_failed": count["failed"],
+        "n_not_checkable": count["not_checkable"],
+    }
+    return written + _entries("check", {"name": "(all)"}, totals)
+
+
+def _movements(computed: Computed) -> list[Fact]:
+    written = []
+    for movement in computed.movements:
+        keys = {"metric": movement.metric, "win": "W1", "seg": "all"}
+        if movement.age is not None:
+            keys["age"] = str(movement.age)
+        values = {
+            "base": movement.base,
+            "current": movement.current,
+            "change": movement.change,
+            "change_pct": movement.change_pct,
+            "change_pp": movement.change_pp,
+        }
+        written += _entries("movement", keys, values, rate=movement.kind != "additive")
+    return written
+
+
+def _splits(computed: Computed) -> list[Fact]:
+    keys = {"metric": computed.header.metric, "win": "W1"}
+    written = []
+    for split in computed.additive:
+        written += _split(keys | {"dim": split.dim}, split)
+    whole = _whole(computed.ratio)
+    for ratio in computed.ratio:
+        written += _ratio_split(keys | {"dim": ratio.dim}, ratio, whole)
+    if computed.total_effects is not None:
+        effects = {
+            "numerator_effect_pp": computed.total_effects.numerator_effect_pp,
+            "denominator_effect_pp": computed.total_effects.denominator_effect_pp,
+        }
+        written += _entries("split", keys | {"dim": "(total)", "seg": "all"}, effects)
+    return written
+
+
+def _split(keys: dict[str, str], split: AdditiveSplit) -> list[Fact]:
+    """One split: the entries of the whole (a dimension's only), then each of the largest rows by
+    rank, then the rest of the rows as `(other)`."""
+    crossed = split.dim == _CROSSED
+    kept, cut = top_cut(split.rows, TOP_SEGMENTS)
+    written = []
+    if not crossed:
+        whole = {
+            "residual": split.residual,
+            "cuts": cut,
+            "shares_withheld": "yes" if split.shares_withheld else "no",
+        }
+        written += _entries("split", keys | {"seg": "all"}, whole)
+    for row in kept:
+        values = _values(row) | {"rank": row.rank}
+        written += _entries("split", keys | {"seg": row.seg}, _kept(values, crossed))
+    if cut:
+        other = _other(split, split.rows[len(kept) :])
+        seg = "(other)" if crossed else f"{split.dim}=(other)"
+        written += _entries("split", keys | {"seg": seg}, _kept(_values(other), crossed))
+    return written
+
+
+def _kept(values: Mapping[str, object], crossed: bool) -> dict[str, object]:
+    return {stat: v for stat, v in values.items() if not crossed or stat in _CROSSED_STATS}
+
+
+def _values(row: AdditiveRow) -> dict[str, object]:
+    return {
+        "base": row.base,
+        "current": row.current,
+        "change": row.change,
+        "own_change_pct": row.own_change_pct,
+        "contribution_pp": row.contribution_pp,
+        # a share under its floor is an entry with no text, withheld with the failed checks'
+        "share_of_change": _BLANK if row.share_of_change is None else row.share_of_change,
+        "share_base": row.share_base,
+        "share_current": row.share_current,
+    }
+
+
+def _other(split: AdditiveSplit, rest: Sequence[AdditiveRow]) -> AdditiveRow:
+    """The rows beyond the top taken as one row, with each figure as the split takes it."""
+    base = sum((row.base for row in rest), start=Fraction(0))
+    current = sum((row.current for row in rest), start=Fraction(0))
+    base_total = sum((row.base for row in split.rows), start=Fraction(0))
+    current_total = sum((row.current for row in split.rows), start=Fraction(0))
+    net = current_total - base_total
+    change = current - base
+    shared = not split.shares_withheld and abs(change) >= SHARE_FLOOR * abs(net)
+    return AdditiveRow(
+        seg=f"{split.dim}=(other)",
+        base=base,
+        current=current,
+        change=change,
+        own_change_pct=change / base if base else None,
+        contribution_pp=change / base_total,
+        share_of_change=change / net if shared else None,
+        share_base=base / base_total,
+        share_current=current / current_total,
+        rank=0,  # the rest has no rank entry
+    )
+
+
+def _whole(splits: Sequence[RatioSplit]) -> bool:
+    """Whether every count of the table is a whole number: then the counts are written as whole
+    numbers, and else with one decimal, all of them alike."""
+    return all(
+        count.denominator == 1
+        for split in splits
+        for row in split.rows
+        for count in (
+            row.numerator_base,
+            row.numerator_current,
+            row.denominator_base,
+            row.denominator_current,
+        )
+    )
+
+
+def _ratio_split(keys: dict[str, str], split: RatioSplit, whole: bool) -> list[Fact]:
+    """One ratio split: the entries of the whole (a dimension's cuts, then the two effects, the
+    reversal flag and the segments of one window only, of every row), then each of the largest
+    segments by rank, then the rest as `(other)`. The crossed cells have the whole, with no cuts,
+    and nothing else."""
+    crossed = split.dim == _CROSSED
+    kept, cut = top_cut(split.rows, TOP_SEGMENTS)
+    effects = {
+        "cuts": None if crossed else cut,
+        "rate_effect_pp": split.rate_effect_pp,
+        "mix_effect_pp": split.mix_effect_pp,
+        "reversal": "yes" if split.reversal else "no",
+        "entry_exit": ", ".join(split.entry_exit) or "none",
+    }
+    written = _entries("split", keys | {"seg": "all"}, effects)
+    if not crossed:
+        for row in kept:
+            written += _entries("split", keys | {"seg": row.seg}, _ratio_values(row), whole=whole)
+        if cut:
+            other = _ratio_other(split, split.rows[len(kept) :])
+            values = _ratio_values(other) | {"rank": None}  # the rest has no rank entry
+            written += _entries("split", keys | {"seg": other.seg}, values, whole=whole)
+    return written
+
+
+def _ratio_other(split: RatioSplit, rest: Sequence[RatioRow]) -> RatioRow:
+    """The rows beyond the top taken as one row, with each figure as the split takes it: the counts
+    and the shares add up, a rate is that of the sums (a window with no denominator takes the
+    other window's rate), and the rate term is the sum of the terms."""
+
+    def total(name: str) -> Fraction:
+        return sum((getattr(row, name) for row in rest), start=Fraction(0))
+
+    a0, a1 = total("numerator_base"), total("numerator_current")
+    b0, b1 = total("denominator_base"), total("denominator_current")
+    r0 = a0 / b0 if b0 else a1 / b1
+    r1 = a1 / b1 if b1 else r0
+    return RatioRow(
+        seg=f"{split.dim}=(other)",
+        numerator_base=a0,
+        numerator_current=a1,
+        denominator_base=b0,
+        denominator_current=b1,
+        rate_base=r0,
+        rate_current=r1,
+        rate_change_pp=r1 - r0,
+        rate_term_pp=total("rate_term_pp"),
+        share_base=total("share_base"),
+        share_current=total("share_current"),
+        rank=0,
+    )
+
+
+def ratio_cells(
+    computed: Computed, dim: str, shown: Mapping[str, object]
+) -> dict[str, dict[str, str]]:
+    """The text that the entries of each row of the ratio split of a dimension hold, for the rows
+    that are not among the `shown` segments (the ledger folds them into `(other)`); a statistic
+    that is undefined is left out."""
+    whole = _whole(computed.ratio)  # the class of the counts is the table's, decided once
+    keys = {"metric": computed.header.metric, "win": "W1", "dim": dim}
+    return {
+        row.seg: {
+            parse(fact.location).keys["stat"]: fact.text
+            for fact in _entries("split", keys | {"seg": row.seg}, _ratio_values(row), whole=whole)
+        }
+        for split in computed.ratio
+        if split.dim == dim
+        for row in split.rows
+        if row.seg not in shown
+    }
+
+
+def _ratio_values(row: RatioRow) -> dict[str, object]:
+    change = row.denominator_current - row.denominator_base
+    return {
+        "numerator_base": row.numerator_base,
+        "numerator_current": row.numerator_current,
+        "denominator_base": row.denominator_base,
+        "denominator_current": row.denominator_current,
+        "denominator_change": change,
+        # a segment that had no denominator in the base window has no percent change of it
+        "denominator_change_pct": change / row.denominator_base if row.denominator_base else None,
+        "rate_base": row.rate_base,
+        "rate_current": row.rate_current,
+        "rate_change_pp": row.rate_change_pp,
+        "rate_term_pp": row.rate_term_pp,
+        "share_base": row.share_base,
+        "share_current": row.share_current,
+        "rank": row.rank,
+    }
+
+
+def _funnel(computed: Computed) -> list[Fact]:
+    """The rates of each step but the first and its contribution to the end-to-end change."""
+    keys = {"metric": computed.header.metric, "win": "W1"}
+    written = []
+    for step in computed.funnel:
+        values = {
+            "rate_base": step.rate_base,
+            "rate_current": step.rate_current,
+            "contribution_pp": step.contribution_pp,
+        }
+        written += _entries("funnel", keys | {"step": step.step}, values)
+    return written
+
+
+def _ranges(computed: Computed) -> list[Fact]:
+    """The range of the total, then of each series given with the run: its statistics and, for a
+    series with an onset, the onset. A series of a rate is written in points."""
+    rates = {m.metric: m.kind != "additive" for m in computed.movements}
+    written = []
+    for ranged in (*total_ranges(computed), *computed.ranges):
+        keys = {"metric": ranged.metric, "win": ranged.win, "seg": ranged.seg}
+        rank, onset = ranged.rank, ranged.onset
+        values = {
+            "current": rank.current,
+            "n": rank.n,
+            "p_min": rank.p_min,
+            "five_percent_n": rank.five_percent_n,
+            "median": rank.median,
+            "min": rank.low,
+            "max": rank.high,
+            "position": rank.position,
+            "onset": None if onset is None else onset.onset,
+            "onset_days": None if onset is None else onset.onset_days,
+        }
+        written += _entries("range", keys, values, rate=rates[ranged.metric])
+    return written
+
+
+def _looks(computed: Computed) -> list[Fact]:
+    """The looks of the run so far: its series, each a look that is exceeded when it is beyond all
+    its earlier changes. A run with no series has none."""
+    series = (*total_ranges(computed), *computed.ranges)
+    looks = count_looks(tuple(s.rank.position == "beyond_all" for s in series), (), ())
+    values = {
+        "m": looks.m,
+        "k": looks.k,
+        "m_series": looks.m_series,
+        "m_intervals": looks.m_intervals,
+        "m_contrasts": looks.m_contrasts,
+    }
+    return _entries("looks", {}, values) if looks.m else []
+
+
+_WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
+    "parameters": _parameters,
+    "window": _windows,
+    "check": _checks,
+    "movement": _movements,
+    "split": _splits,
+    "funnel": _funnel,
+    "range": _ranges,
+    "looks": _looks,
+}

@@ -1,0 +1,436 @@
+{
+ "id": "T12",
+ "title": "Ratio and funnel through the pipeline",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T12.md",
+ "source_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py"
+ ],
+ "test_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_ratio_pipeline.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_planted_ratio.py"
+ ],
+ "collected_tests": 16,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "computed_table: the splits of a ratio table are not written",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the numerator and denominator effects of the whole table are not written",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the counts of a ratio table are always written as whole numbers",
+   "caught_by": "tests/test_ratio_pipeline.py::test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the counts of a ratio table are always written with one decimal",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the crossed cells of a ratio table get the entries of a segment too",
+   "caught_by": "tests/test_ratio_pipeline.py::test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a segment with no denominator in the base window has a percent change of it",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the reversal flag is written the wrong way round",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the segments of entry and exit are joined without a space",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the funnel writer is not among the writers",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a funnel step has no contribution entry",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a funnel result is refused as one that a later step writes",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the change of a segment's denominator has the wrong sign",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the segments of a ratio split are written in name order, not in rank order",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the rate effect and the mix effect are written under each other's names",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a split of an additive table gets a reversal entry, which moves the ids",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_ledger_of_the_case_keeps_the_ids_it_had_before_the_ratio_families_were_written",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the movement of a ratio is written in the classes of an additive headline",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "tables: the movement of a ratio is printed in the columns of an additive headline",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the movement table of a ratio reads the change of an additive headline",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the reading rule of a reversal is not printed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the reading rule is printed under every ratio split",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the reading rule is printed under a split whose reversal flag is withheld",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so",
+   "caught": true
+  },
+  {
+   "change": "tables: the names of segments in the effects line are not escaped",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_segment_name_from_the_file_cannot_change_the_structure_of_a_ratio_table",
+   "caught": true
+  },
+  {
+   "change": "tables: the crossed cells of a ratio table are printed as a split with rows",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the effects of the numerator and the denominator are not printed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the effects line of a withheld ratio split does not say which check failed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so",
+   "caught": true
+  },
+  {
+   "change": "tables: the cells of a withheld ratio segment do not say which check failed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so",
+   "caught": true
+  },
+  {
+   "change": "tables: the head of the rate term column drops its unit",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the rank column of a ratio split is not printed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath",
+   "caught": true
+  },
+  {
+   "change": "tables: the funnel table is not printed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "tables: the cells of a withheld funnel do not say which check failed",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "tables: the head of the funnel's contribution column drops its unit",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "tables: the name of a segment in a row of a ratio table is not escaped",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_segment_name_from_the_file_cannot_change_the_structure_of_a_ratio_table",
+   "caught": true
+  },
+  {
+   "change": "gates: a reversal is no blocker",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "gates: a split without a reversal is a blocker too",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "gates: a reversal flag that is withheld is a blocker",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so",
+   "caught": true
+  },
+  {
+   "change": "gates: the crossed cells have no reversal blocker",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "gates: the reversal blocker names no dimension as its place",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "gates: the reading rule of a reversal says `the split`",
+   "caught_by": "tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only",
+   "caught": true
+  },
+  {
+   "change": "report: the Funnel section comes after Not shown",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_the_contribution_of_each_step_of_a_funnel",
+   "caught": true
+  },
+  {
+   "change": "report: there is no Funnel section",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_the_contribution_of_each_step_of_a_funnel",
+   "caught": true
+  },
+  {
+   "change": "report: the Funnel section comes before Where",
+   "caught_by": "none can: a funnel table is summed to its total, so no run has both a split and a funnel, and a section is written only when it has something in it; the order of the two is not seen in any report",
+   "caught": false
+  },
+  {
+   "change": "diagnose: a window with no denominator is an input error, not a question",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-window-with-no-denominator]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a funnel whose first step has no users is an input error, not a question",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-whose-first-step-has-no-users]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a funnel of seven steps is an input error, not a question",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-of-seven-steps]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a funnel table with no step names in the header is an input error, not a question",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-with-no-step-names]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the missing step names are asked as a question of the data, not as a missing key",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-with-no-step-names]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the question of a window with no denominator names another place",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-window-with-no-denominator]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the splits of a ratio table do not reach the computed results",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the effects of the whole table do not reach the computed results",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the steps of a funnel do not reach the computed results",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the day series does not reach the computed results",
+   "caught_by": "tests/test_ratio_pipeline.py::test_the_day_series_of_a_ratio_table_reaches_the_computed_results",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a ratio table with no aggregation asks for one",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the steps of the funnel are written in name order, not in the order of the funnel",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "tables: the funnel table is printed in the name order of its steps",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a rate effect of exactly zero is taken for an undefined one and not written",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[two-segments-offset-each-other]",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a mix effect of exactly zero is taken for an undefined one and not written",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[two-segments-offset-each-other]",
+   "caught": true
+  },
+  {
+   "change": "computed_table: a change of exactly zero points in a movement is not written",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[two-segments-offset-each-other]",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the numerator effect and the denominator effect of the table are written under each other's names",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "gates: the reversal blocker does not say what it is that clears it, a reading rule",
+   "caught_by": "tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[the-total-moves-against-every-segment]",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the counts are written whole or with a decimal by the first dimension alone, not by the table",
+   "caught_by": "tests/test_ratio_pipeline.py::test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the whole of a ratio split is written after its segments, not before",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  },
+  {
+   "change": "computed_table: the effects of the table as a whole are written before the first dimension, not after the last",
+   "caught_by": "tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "tests/test_ratio_pipeline.py: the test of the entries of a funnel (test_a_funnel_table_gives_the_end_to_end_movement_and_the_contribution_of_each_step) and its helper funnel_entries. Evidence: of the 59 changes run against the 18 rows then in the files, it refused 7 (9, 10, 11, 16, 50, 52, 53) and none alone; each of the 7 is also refused by the funnel command row or by the not-nested funnel test, which hold its figures as printed. After the three cuts the whole list (62 changes) was run again against the 16 rows that remain: 61 refused, and the 51 of the first 52 that had been refused still are.",
+  "tests/test_planted_ratio.py: the row the-mix-shifts-and-no-rate-moves and its constant MIX. Evidence: of the 59 changes it refused 14 (1, 2, 7, 14, 16, 17, 18, 24, 34, 48, 49, 52, 55, 58) and none alone; each is also refused by another row, and the offsetting-segments row holds the same rate effect of zero. What is lost: no test types a mix shift with no rate moving through the command (named under Limits).",
+  "tests/test_ratio_pipeline.py: the block that typed the Web row inside test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only. The printed-tables test types the same row from the same entries; the list run again in full against the 16 rows refuses every change that had been refused."
+ ],
+ "contract_changes": [
+  {
+   "name": "computed_table.NOT_YET",
+   "was": "ratio, total_effects (family split) and funnel (family funnel) were refused by facts() as results of a later step",
+   "now": "those three are removed; the other families still refused are unchanged",
+   "why": "this task writes the ratio and funnel families (contracts 3.4 and 4.5)"
+  },
+  {
+   "name": "computed_table._entries (private)",
+   "was": "_entries(kind, keys, values, *, rate=False)",
+   "now": "_entries(kind, keys, values, *, rate=False, whole=True); whole is passed to locations.stat_class",
+   "why": "the counts of a ratio table are cnt when every count is whole and val (one decimal) when any is not, decided once per run"
+  },
+  {
+   "name": "computed_table._splits and _WRITERS",
+   "was": "_splits wrote the additive splits only; _WRITERS held parameters, window, check, movement and split",
+   "now": "_splits also writes each ratio split (_ratio_split: the whole, then 13 entries for each segment in rank order, none for the crossed cells) and, under (total), the numerator and denominator effects; _WRITERS gains funnel (_funnel); helpers _whole and _ratio_values are new",
+   "why": "ratio and funnel results reach the ledger in the family order, so the ids of every other entry stay where they were (the ids of the case are pinned by a test)"
+  },
+  {
+   "name": "tables.movement_table",
+   "was": "always the columns base, current, change, change % (module constant _MOVEMENT_STATS)",
+   "now": "the columns base %, current %, change (x100 = pp) when any movement entry has change_pp, else the old columns (constants _MOVEMENT_HEADS and _RATE_HEADS replace _MOVEMENT_STATS)",
+   "why": "the movement of a rate has no change or change % entry"
+  },
+  {
+   "name": "tables.split_tables",
+   "was": "every dimension printed as an additive block",
+   "now": "a ratio split is printed as a table of 13 columns with its effects line beneath and, after a reversal, the reading rule; the crossed cells of a ratio as one line of effects; (total) as one last line of the numerator and denominator effects; an additive split is printed as before",
+   "why": "contract 10 names every row of a split, the crossed split and the reading rule"
+  },
+  {
+   "name": "tables.funnel_table(ledger)",
+   "was": "did not exist",
+   "now": "new: a table with one row for each step but the first (two rates and the contribution), [] when the ledger holds no funnel; a failed check withholds every cell and says which check",
+   "why": "contract 10 prints the funnel"
+  },
+  {
+   "name": "gates.REVERSAL_READING and TABLE_NOT_SHOWN['reversal']",
+   "was": "the reading rule was typed inside TABLE_NOT_SHOWN['reversal']",
+   "now": "REVERSAL_READING holds the sentence; the blocker text is f'<dimension>: {REVERSAL_READING}' (the same words) and tables.py prints the same constant under a reversal",
+   "why": "one source for the sentence that the blocker states and the tables print"
+  },
+  {
+   "name": "gates._dimension_blockers",
+   "was": "gave the shares_withheld and row blockers only; the crossed cells said nothing",
+   "now": "also gives a reversal blocker for each dimension, the crossed cells included, whose (all, reversal) entry says yes; a withheld flag gives none",
+   "why": "contract 9.5 lists the reversal blocker; it is given before the shares check so that a dimension with no shares still gives it"
+  },
+  {
+   "name": "report.render_markdown",
+   "was": "sections Inputs, Mapping, Questions, Data checks, Parameters, What moved, Where, Not shown, Provenance",
+   "now": "a Funnel section (funnel_table) between Where and Not shown, written only when it has rows",
+   "why": "contract 10 prints the funnel after the splits"
+  },
+  {
+   "name": "diagnose.prepare",
+   "was": "any ValueError of analyse ended the run as an InputError (exit 2)",
+   "now": "four refusals, found by the beginning of their text (_ASKED), end the run as one Question each (a window with no denominator, a first step with no users, more than six steps, a funnel table with no step names); every other ValueError stays an InputError",
+   "why": "a table that gives no rate is something to ask the person, not a bad input"
+  }
+ ],
+ "deviations_from_task": [
+  "diagnose.py is edited although the task lists only computed_table.py, tables.py, gates.py and report.py to modify: the four refusals of analyse can only become questions in prepare. It is quoted whole in Step 3 and listed in source_files.",
+  "The task says no source file is created; source_files lists the five modified modules because Step 3 quotes each of them whole.",
+  "A ratio dimension writes every segment (no top, no (other) row, no cuts entry): the contract gives the top and the fold to the additive splits only.",
+  "The class of the counts (cnt or val) is decided once per run over every cell of every ratio split, the crossed cells included although they write no counts.",
+  "The crossed cells of a ratio have their own reversal flag and their own reversal blocker, as a dimension has (the contract gives the blocker for a dimension).",
+  "The effects of contract 4.5 are printed as one line beneath each split and one line for the table, in a form of this task's own: contract 10 names the rows, the crossed split, the rule and the funnel, not the effects line. The movement of a rate uses the heads base %, current % and change (x100 = pp).",
+  "No aggregation is asked of a ratio or a funnel breakdown; one that the header gives is read and not used.",
+  "The kind, the path and the words of the four questions are my choice (the contract is silent): two at breakdown (kind data), two at header.funnel_steps (kinds data and missing); they are found by the beginning of the refusal's text.",
+  "The planted cause of the design 'a mix shift with no rate change' is not asserted through the command: its row was cut as redundant (see cuts) and the case is named under Limits.",
+  "The red run of Step 2 was made again for the final tests, against the five modules as they were before the task, rebuilt by undoing this task's changes (byte for byte the last quotes of T07, T08, T09 and T10). The first red run, 17 rows with 16 failing, was made against the real modules before the code was written."
+ ],
+ "notes_for_later_tasks": [
+  "Any later task that edits one of the five modules must quote it whole again from the version in T12's Step 3 (computed_table.py, tables.py, gates.py, report.py, diagnose.py).",
+  "Retention ratio splits need an age key in split_tables, _dimension_blockers, _ratio_split and _movements (T34); the movement table that mixes an additive and a retention headline is T34's.",
+  "split_tables and funnel_table do not filter by window: only W1 is written. A task that writes W0 entries must add the filter.",
+  "Duplicated constants remain between tables.py and computed_table.py (_WINDOW_WORDS and the (crossed) label), as they were before this task.",
+  "_ASKED in diagnose.py matches by the beginning of a refusal's text: a reworded refusal in decompose.py turns a question back into an InputError (the four rows of the test of the questions show it). Add a row for any later refusal that should be a question.",
+  "The usual-range table sits between What moved and Where in the contract's order; the Funnel section sits between Where and Not shown. REVERSAL_READING in gates.py is the one source of the reading rule.",
+  "tests/test_planted_ratio.py imports its fixtures from tests/test_ratio_pipeline.py; keep the two together.",
+  "A later planted-cause battery should hold the mix shift with no rate change (cut here, named under Limits).",
+  "The funnel step names of these tests (Visit, Signup, Checkout, Purchase) differ on purpose from T11's (Cart): the name order is not the funnel order, which two changes of Step 5 depend on.",
+  "ruff format --check src tests flags tests/test_parameters.py (not a T12 file) when run on the sandbox; the seven files of this task are format-clean.",
+  "For the lead: the chat was not renamed with the done prefix of CLAUDE.md: this is one step of a larger workflow, and the whole job is not finished."
+ ],
+ "unverified": [
+  "The whole suite was run once after the last change to the code: 917 passed in 35.56 s and ruff check src tests clean, with the other writer's files (rank.py, tests/test_onset.py) in the tree as they were at that moment. Nothing but the plan text and scratch files changed after it.",
+  "Real exported data, the base window W0, retention ages (T34) and a ratio dimension with hundreds of segments (the ledger would approach its limit) were not tried.",
+  "No test holds the escaping of a dimension name in the head of a ratio table (the same call as for segment names, which is tested).",
+  "A mix shift with no rate moving is not run through the command.",
+  "The 62 changes are hand-made and not exhaustive; only the two test files of this task were run against them, so a change that only an earlier task's test refuses (for example how far the ValueError-to-question conversion reaches beyond the four refusals) is not listed. The one change that no test refuses, the Funnel section before Where, cannot be seen in any report (no run holds both a split and a funnel).",
+  "The line tracer shows which lines ran, not which way a branch went: 151 of the 152 lines this task added or changed run in its two test files; the other (the additive branch of split_tables) runs in T08's tests.",
+  "The words of the four questions and the form of the effects lines were not compared with a published text (the contract is silent).",
+  "Whether the red output of Step 2 replays byte for byte in a clean checkout was not tried (the replay is the lead's): its only run-specific text, the temporary folder names, lies outside the quoted line ranges, and embed normalises the times."
+ ]
+}

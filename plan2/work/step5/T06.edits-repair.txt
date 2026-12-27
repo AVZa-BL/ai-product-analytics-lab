@@ -1,0 +1,5 @@
+<<<<<<< OLD
+One change is equivalent to the code (a residual given when either of the two totals exists, when both are there or both are not)
+=======
+A change that gave a residual when either of the two totals exists would be equivalent to the code (when both are there or both are not)
+>>>>>>> NEW

@@ -1,0 +1,20 @@
+<<<<<<< OLD
+Nine rows of the first version of the tests were cut as redundant:
+=======
+Nine rows are not in the task, as redundant:
+>>>>>>> NEW
+<<<<<<< OLD
+Every change that one of them refused is still refused:
+=======
+Every change that one of them would refuse is refused without them:
+>>>>>>> NEW
+<<<<<<< OLD
+and the others by rows that remain (
+=======
+and the others by rows of the task (
+>>>>>>> NEW
+<<<<<<< OLD
+a walk over `tests/` for headers, was removed.
+=======
+a walk over `tests/` for headers, is not in the task.
+>>>>>>> NEW

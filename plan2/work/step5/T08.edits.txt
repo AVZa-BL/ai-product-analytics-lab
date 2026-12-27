@@ -1,0 +1,59 @@
+<<<<<<< OLD
+The run decided three cuts and one addition. A change that left out
+=======
+A change that left out
+>>>>>>> NEW
+
+<<<<<<< OLD
+from the table of blank characters was refused by no test,
+=======
+from the table of blank characters would be refused by no test,
+>>>>>>> NEW
+
+<<<<<<< OLD
+so those seven lines were cut.
+=======
+so those seven lines are not in the table.
+>>>>>>> NEW
+
+<<<<<<< OLD
+among them), before the cut and after it.
+=======
+among them).
+>>>>>>> NEW
+
+<<<<<<< OLD
+Seven of the ten ranges had no row of their own (a count of the code points of each that are not format characters, and a search of the test file for them, showed it), so a row was written for each, and the row of the format category
+=======
+Each of the ten ranges has a row of its own, and the row of the format category
+>>>>>>> NEW
+
+<<<<<<< OLD
+Two rows were cut, each of a kind that other rows already cover, and with both gone every change of the list is still refused:
+=======
+Two rows are not in the task, each of a kind that other rows already cover, and every change of the list is refused without them:
+>>>>>>> NEW
+
+<<<<<<< OLD
+repeated the one before it was cut with them.
+=======
+repeated the one before it is not in the task either.
+>>>>>>> NEW
+
+<<<<<<< OLD
+of the value of a parameter was left out,
+=======
+of the value of a parameter is left out,
+>>>>>>> NEW
+
+<<<<<<< OLD
+and so were the guard that returned no lines for a movement table with no row and a filter that kept only the splits of the current window,
+=======
+and so are the guard that returns no lines for a movement table with no row and a filter that keeps only the splits of the current window,
+>>>>>>> NEW
+
+<<<<<<< OLD
+Eight more changes were made after the list above, each on its own
+=======
+Eight changes were made, each on its own
+>>>>>>> NEW

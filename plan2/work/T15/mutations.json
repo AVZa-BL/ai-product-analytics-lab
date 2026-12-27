@@ -1,0 +1,462 @@
+[
+ {
+  "change": "release_content loses its pause check",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[release_content]",
+  "caught": true
+ },
+ {
+  "change": "holiday gets split_by",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[holiday]",
+  "caught": true
+ },
+ {
+  "change": "acquisition loses its store_listing_history source",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[acquisition]",
+  "caught": true
+ },
+ {
+  "change": "campaign loses its pause check",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[campaign]",
+  "caught": true
+ },
+ {
+  "change": "instrumentation breaks its location by age",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[instrumentation]",
+  "caught": true
+ },
+ {
+  "change": "instrumentation loses its server_logs audit source",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[instrumentation]",
+  "caught": true
+ },
+ {
+  "change": "an event kind (holiday) listed in two rows of the table",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[other_external]",
+  "caught": true
+ },
+ {
+  "change": "release_content loses the rate_moves prediction",
+  "caught_by": "tests/test_hypotheses.py::test_each_cause_kind_declares_and_tests_what_the_table_says[release_content]",
+  "caught": true
+ },
+ {
+  "change": "cause_kind_of reads the text: an instrumentation word makes the kind instrumentation",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_has_the_one_cause_kind_of_its_kind[the-text-never-moves-the-kind]",
+  "caught": true
+ },
+ {
+  "change": "PAUSE_WORDS loses halted",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[pause-words]",
+  "caught": true
+ },
+ {
+  "change": "INSTRUMENTATION_WORDS loses bots",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[instrumentation-words]",
+  "caught": true
+ },
+ {
+  "change": "UNREAD_PHRASES loses the installs phrase",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[unread-phrases]",
+  "caught": true
+ },
+ {
+  "change": "CAUSE_KINDS loses other_external",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[cause-kinds]",
+  "caught": true
+ },
+ {
+  "change": "PREDICTS loses none",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[predictions]",
+  "caught": true
+ },
+ {
+  "change": "FIT_STATES loses the same-sign state",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[fit-states]",
+  "caught": true
+ },
+ {
+  "change": "PRODUCT_CHECKS loses experiment",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[product-checks]",
+  "caught": true
+ },
+ {
+  "change": "instrumentation words matched in one letter case only",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[a-word-in-lower-case]",
+  "caught": true
+ },
+ {
+  "change": "instrumentation words matched inside longer words (no leading boundary)",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[a-listed-word-ends-a-longer-one]",
+  "caught": true
+ },
+ {
+  "change": "instrumentation words matched inside longer words (no trailing boundary)",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[a-listed-word-begins-a-longer-one]",
+  "caught": true
+ },
+ {
+  "change": "the words of a phrase separated by one space only",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[any-white-space-between-the-words]",
+  "caught": true
+ },
+ {
+  "change": "a phrase matched by any one of its words",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[half-of-a-phrase]",
+  "caught": true
+ },
+ {
+  "change": "the split read includes withheld entries",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[android-share-is-withheld-so-nothing-is-read]",
+  "caught": true
+ },
+ {
+  "change": "the split read includes entries of other families",
+  "caught_by": "tests/test_hypotheses.py::test_only_the_split_of_the_headline_in_the_current_window_is_read[an-entry-of-another-family]",
+  "caught": true
+ },
+ {
+  "change": "the split read includes the base window",
+  "caught_by": "tests/test_hypotheses.py::test_only_the_split_of_the_headline_in_the_current_window_is_read[base-window]",
+  "caught": true
+ },
+ {
+  "change": "the split read is of the base window",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "the split read includes the splits by retention age",
+  "caught_by": "tests/test_hypotheses.py::test_only_the_split_of_the_headline_in_the_current_window_is_read[retention-age]",
+  "caught": true
+ },
+ {
+  "change": "the split read ignores the segment",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "share floor boundary: at minus the floor is not against",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[exactly-minus-the-share-floor-does-not-fit]",
+  "caught": true
+ },
+ {
+  "change": "share floor read as a fraction of the percent figure",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[above-minus-the-share-floor-is-not-read]",
+  "caught": true
+ },
+ {
+  "change": "share equal to the share of the base holds the movement",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[equal-to-the-base-share-is-not-above-it]",
+  "caught": true
+ },
+ {
+  "change": "share above zero holds the movement whatever the base",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[equal-to-the-base-share-is-not-above-it]",
+  "caught": true
+ },
+ {
+  "change": "a cell without a share of the base is read as having one",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[a-crossed-cell-has-no-share-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "a cell with no share of the base is not read before the share floor",
+  "caught_by": "tests/test_hypotheses.py::test_a_crossed_cell_that_moved_against_the_net_change_does_not_fit_without_a_base_share",
+  "caught": true
+ },
+ {
+  "change": "same-sign detail drops the scope",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "the fit of a segment reads no entry",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "the fit of a segment reads the share only",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "a segment with no share is not read as the retention",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[android-share-is-withheld-so-nothing-is-read]",
+  "caught": true
+ },
+ {
+  "change": "a crossed cell reads no entry",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[a-crossed-cell-has-no-share-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "none carries a phrase",
+  "caught_by": "tests/test_hypotheses.py::test_none_is_cannot_say_with_no_phrase_even_for_a_headline_with_no_relation",
+  "caught": true
+ },
+ {
+  "change": "an event reads the split of its segment",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[event-share]",
+  "caught": true
+ },
+ {
+  "change": "an event of a ratio headline read as an additive one and the reverse",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[event-rate]",
+  "caught": true
+ },
+ {
+  "change": "an event of a ratio headline has the phrase of its prediction",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[ratio-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "rate_moves not read has the share phrase",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[event-rate]",
+  "caught": true
+ },
+ {
+  "change": "new players not read has the retention phrase",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[segment-new-players]",
+  "caught": true
+ },
+ {
+  "change": "the detail of a cannot_say is empty",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[android-share-is-withheld-so-nothing-is-read]",
+  "caught": true
+ },
+ {
+  "change": "p_min equal to the reference asks for data",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[beyond-all-with-a-5-percent-level]",
+  "caught": true
+ },
+ {
+  "change": "p_min above twice the reference asks for data",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[beyond-all-with-a-smallest-p-just-above-5-percent]",
+  "caught": true
+ },
+ {
+  "change": "p_min below the reference asks for data",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[beyond-all-with-a-smallest-p-just-above-5-percent]",
+  "caught": true
+ },
+ {
+  "change": "a range that no entry says is read",
+  "caught_by": "tests/test_gate_actions.py::test_a_range_that_no_entry_says_allows_no_action_of_its_own",
+  "caught": true
+ },
+ {
+  "change": "a failed check that withholds does not close investigate",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-partial-window-is-run-again-and-nothing-is-investigated]",
+  "caught": true
+ },
+ {
+  "change": "any failed check closes investigate",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-changed-definition-withholds-nothing-so-it-is-still-investigated]",
+  "caught": true
+ },
+ {
+  "change": "investigate needs a history of n_min earlier changes",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-history-below-n-min-asks-for-data-and-a-split]",
+  "caught": true
+ },
+ {
+  "change": "investigate at the edge",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[edge-allows-nothing]",
+  "caught": true
+ },
+ {
+  "change": "monitor at the edge",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[edge-allows-nothing]",
+  "caught": true
+ },
+ {
+  "change": "monitor with a failed check",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-changed-definition-is-not-monitored]",
+  "caught": true
+ },
+ {
+  "change": "monitor with a failed check that withholds nothing",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-changed-definition-is-not-monitored]",
+  "caught": true
+ },
+ {
+  "change": "the actions of the failed checks are not allowed",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-partial-window-is-run-again-and-nothing-is-investigated]",
+  "caught": true
+ },
+ {
+  "change": "a check that cannot be run does not ask for data",
+  "caught_by": "tests/test_gate_actions.py::test_a_range_that_no_entry_says_allows_no_action_of_its_own",
+  "caught": true
+ },
+ {
+  "change": "an open event allows nothing",
+  "caught_by": "tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[the-open-events-are-offered-in-the-order-of-the-log]",
+  "caught": true
+ },
+ {
+  "change": "an open event allows run_check only",
+  "caught_by": "tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[the-open-events-are-offered-in-the-order-of-the-log]",
+  "caught": true
+ },
+ {
+  "change": "an event that is not open is offered",
+  "caught_by": "tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[no-event-is-open]",
+  "caught": true
+ },
+ {
+  "change": "compute_gates does not store the allowed actions",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[the-case-as-run]",
+  "caught": true
+ },
+ {
+  "change": "the actions are listed in alphabetical order",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[the-case-as-run]",
+  "caught": true
+ },
+ {
+  "change": "an action has no rule",
+  "caught_by": "tests/test_gate_actions.py::test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered",
+  "caught": true
+ },
+ {
+  "change": "an action has a blank rule",
+  "caught_by": "tests/test_gate_actions.py::test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered",
+  "caught": true
+ },
+ {
+  "change": "p_min printed with two decimals",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events",
+  "caught": true
+ },
+ {
+  "change": "base window left out of the range line",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events",
+  "caught": true
+ },
+ {
+  "change": "a range that no entry says is printed as none",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_of_a_range_that_no_entry_says_reads_it_as_not_read_and_allows_none",
+  "caught": true
+ },
+ {
+  "change": "blocker codes printed once for each blocker",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events",
+  "caught": true
+ },
+ {
+  "change": "an empty list printed as nothing",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events",
+  "caught": true
+ },
+ {
+  "change": "the gate line of an event left out",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_names_the_events_offered_and_ends_with_the_gate_line_of_each",
+  "caught": true
+ },
+ {
+  "change": "checks printed by name, not by short name",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_holds_the_checks_the_range_the_blockers_the_actions_and_the_events",
+  "caught": true
+ },
+ {
+  "change": "every event printed as offered",
+  "caught_by": "tests/test_gate_actions.py::test_the_statement_names_the_events_offered_and_ends_with_the_gate_line_of_each",
+  "caught": true
+ },
+ {
+  "change": "the statement recomputes the actions instead of reading the stored ones",
+  "caught_by": "equal for every gates that compute_gates returns, which stores allowed_actions(gates): the printed line and the stored actions are the same text, so no test can tell them apart without a Gates built by hand with other actions",
+  "caught": false
+ },
+ {
+  "change": "the cause table has a seventh row",
+  "caught_by": "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order[the-rows-of-the-cause-table]",
+  "caught": true
+ },
+ {
+  "change": "an event kind is mapped through the first event kind of its row only",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_has_the_one_cause_kind_of_its_kind[a-ramp-is-a-release-content]",
+  "caught": true
+ },
+ {
+  "change": "every event kind is mapped to release_content",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_has_the_one_cause_kind_of_its_kind[the-text-never-moves-the-kind]",
+  "caught": true
+ },
+ {
+  "change": "only a ratio headline has no relation",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[funnel-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "a funnel headline has a relation",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[funnel-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "a retention headline has a relation",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[retention-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "an event has no relation whatever the headline",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[event-rate]",
+  "caught": true
+ },
+ {
+  "change": "a segment's other predictions are read from its share",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[segment-new-players]",
+  "caught": true
+ },
+ {
+  "change": "a failed check that withholds only lifecycle entries does not close investigate",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[a-failed-check-of-the-players-withholds-too]",
+  "caught": true
+ },
+ {
+  "change": "an event that is not open allows run_check and product_action",
+  "caught_by": "tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[no-event-is-open]",
+  "caught": true
+ },
+ {
+  "change": "the open events are offered last first",
+  "caught_by": "tests/test_gate_actions.py::test_the_open_events_are_offered_and_open_the_two_actions_that_need_one[the-open-events-are-offered-in-the-order-of-the-log]",
+  "caught": true
+ },
+ {
+  "change": "monitor is never allowed",
+  "caught_by": "tests/test_gate_actions.py::test_the_actions_follow_the_checks_and_the_range_of_the_headline[within-is-monitored]",
+  "caught": true
+ },
+ {
+  "change": "an event kind is mapped through all but the first event kind of its row",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_has_the_one_cause_kind_of_its_kind[the-text-never-moves-the-kind]",
+  "caught": true
+ },
+ {
+  "change": "the rule of a headline with no relation is read before none",
+  "caught_by": "tests/test_hypotheses.py::test_none_is_cannot_say_with_no_phrase_even_for_a_headline_with_no_relation",
+  "caught": true
+ },
+ {
+  "change": "the instrumentation words are matched in lower case only: the pattern is lower-cased",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[a-word-with-a-capital-letter]",
+  "caught": true
+ },
+ {
+  "change": "shares rounded to whole percents before they are compared",
+  "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[just-above-the-base-share]",
+  "caught": true
+ },
+ {
+  "change": "a ratio headline has a relation",
+  "caught_by": "tests/test_hypotheses.py::test_what_the_entries_cannot_read_is_cannot_say_with_the_phrase_of_what_was_not_read[ratio-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "the instrumentation words are matched in lower case only: the text is lower-cased",
+  "caught_by": "tests/test_hypotheses.py::test_an_event_admits_instrumentation_when_its_text_holds_a_word_of_the_class[a-word-in-lower-case]",
+  "caught": true
+ }
+]

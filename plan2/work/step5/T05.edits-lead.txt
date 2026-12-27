@@ -1,0 +1,11 @@
+<<<<<<< OLD
+The four that no test refused are listed with their reasons. Three are lines of the one-line refusal
+=======
+Three of the four that no test refused are lines of the one-line refusal
+>>>>>>> NEW
+
+<<<<<<< OLD
+The line of `_check` that gives a failed check the nine families instead of the families of its row is refused, since a failed partial window also withholds `lifecycle`, so that the nine are not the row of every check that can fail.
+=======
+A line of `_check` that gives a failed check the nine families instead of the families of its row is refused, though, by the rows of the test of `partial_window`: a failed partial window also withholds `lifecycle`, so the nine are not the row of every check that can fail.
+>>>>>>> NEW

@@ -1,0 +1,10 @@
+<<<<<<< OLD
+Two assertions of the tests were cut as redundant,
+=======
+The tests leave out two assertions as redundant,
+>>>>>>> NEW
+<<<<<<< OLD
+are still refused by the tests that remain.
+=======
+are refused by the rest of the tests.
+>>>>>>> NEW

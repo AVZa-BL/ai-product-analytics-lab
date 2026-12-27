@@ -1,0 +1,14 @@
+2026-12-04T04:18:26Z started: context read (decisions, contract 9.x, stubs, sandbox gates.py through T14); no files written yet
+2026-12-04T04:46:59Z tests written: tests/test_hypotheses.py and tests/test_gate_actions.py (not yet run)
+2026-12-04T04:47:12Z red run saved: sections/T15.red.txt (2 collection errors: no module hypotheses, no name ACTION_RULES in gates)
+2026-12-04T04:49:04Z code written: src/analyst_iv_diagnose/hypotheses.py (new), gates.py (ACTION_RULES, allowed_actions, offered_events, statement; types tightened); not yet run green
+04:51:39 green: 85 passed (tests/test_hypotheses.py tests/test_gate_actions.py); ruff check and format clean on the four files
+04:55:00 mutation run started: 70 changes on 3 private copies (work/T15/mut), log work/T15/mut-run.log
+04:59:28 mutation run 1: 70 changes, 66 refused; 4 not: no trailing word boundary (row added), re.escape (line removed), non-split entries (row added), statement recomputing actions (equivalent); tests 86 passed after; next: kill matrix, cuts
+05:09:36 tests cut to 61 (forms, event-kind rows, case rows, hole test, duplicate action rows) after the kill matrix; 88 changes to run again
+05:17:54 four more rows cut (second matrix); 91 changes to run
+05:33:18 mutations done: 92 changes, 91 refused, 1 equivalent (statement recomputing the stored actions); work/T15/mutations.json written; tests 57
+05:41:20 line monitor over the 57 rows: hypotheses.py every executable line run; gates.py every added or changed line run (work/T15/trace_lines.py)
+05:43:03 existing tests that read gates (test_gates, test_report, test_diagnose, test_ratio_pipeline, test_tables, test_rank): 211 passed on a private snapshot with the T15 sources; scans test_independence, test_copy_drift also run there
+05:50:03 section expanded: sections/T15.md (embed ok, check_sections 0 problems, 57 passed, ruff clean); result.json next
+05:51:37 result written: status/T15.result.json (92 changes, 91 refused, 1 equivalent; 57 tests; note: test_copy_drift fails on the private snapshot only because analyst-iv/ is not beside it)

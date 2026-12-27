@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_decompose_ratio.py ________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_decompose_ratio.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_decompose_ratio.py:16: in <module>
+    from analyst_iv_diagnose.decompose import (
+E   ImportError: cannot import name 'ratio_splits' from 'analyst_iv_diagnose.decompose' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py)
+____________________ ERROR collecting tests/test_funnel.py _____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_funnel.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_funnel.py:19: in <module>
+    from analyst_iv_diagnose.decompose import FunnelStep, analyse, funnel, shapley
+E   ImportError: cannot import name 'funnel' from 'analyst_iv_diagnose.decompose' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py)
+=========================== short test summary info ============================
+ERROR tests/test_decompose_ratio.py
+ERROR tests/test_funnel.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.22s

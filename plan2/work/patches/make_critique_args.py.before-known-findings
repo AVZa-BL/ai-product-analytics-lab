@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Build the args of wf-critique.js from final.json.
+
+    python3 make_critique_args.py FINAL.json > critique-args.json
+
+taskRanges: three groups of consecutive tasks (document order) of about equal estimated size (source plus test lines);
+the manual task always belongs to the last group. Each group is one sentence that names the task sections to read.
+ownerDecisions: the recorded assumptions of final.json (user_decisions), one line each, so that critics do not
+re-open a question the owner has not been asked yet and do not report the assumption as a defect.
+"""
+from __future__ import annotations
+
+import json
+import sys
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__)
+        return 2
+    data = json.load(open(sys.argv[1], encoding="utf-8"))
+    tasks = data["tasks"]
+    manual = [t for t in tasks if t["title"].lower().startswith("live run")]
+    if len(manual) != 1:
+        print(f"ERROR: expected one task titled 'Live run ...', found {len(manual)}", file=sys.stderr)
+        return 1
+    built = [t for t in tasks if t is not manual[0]]
+    weight = [t["est_source_lines"] + t["est_test_lines"] for t in built]
+    total = sum(weight)
+    groups: list[list[dict]] = [[], [], []]
+    running = 0
+    for t, w in zip(built, weight):
+        # the group of a task is decided by where the middle of the task falls on the cumulative scale
+        index = min(2, int((running + w / 2) * 3 / total))
+        groups[index].append(t)
+        running += w
+    if not all(groups):
+        print("ERROR: a group is empty (too few tasks)", file=sys.stderr)
+        return 1
+    groups[2].append(manual[0])
+    ranges = []
+    for i, g in enumerate(groups):
+        ids = [t["id"] for t in g]
+        sentence = (f"the task sections of {ids[0]} to {ids[-1]} ({len(g)} sections, in document order; "
+                    f"each is headed \"## Task <id>\" or \"## Manual task <id>\")")
+        if i == 2:
+            sentence += ", then the closing sections of the document (review, evidence, mutation table, not verified, glossary), whatever they are called"
+        ranges.append([sentence])
+    lines = ["Recorded assumptions (the owner has not been asked yet; the plan states each as a decision and the final report puts it to the owner; do not report the assumption itself as a defect, report only a flaw in how it was applied):"]
+    for q in data.get("user_decisions", []):
+        lines.append(f"- {q['id']}: {q['question']} Assumed: {q['recommended']}. {q['reason']}")
+    if len(lines) == 1:
+        lines.append("- none")
+    print(json.dumps({"taskRanges": ranges, "ownerDecisions": "\n".join(lines)}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

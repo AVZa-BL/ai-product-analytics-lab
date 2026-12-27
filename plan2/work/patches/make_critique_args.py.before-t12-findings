@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Build the args of wf-critique.js from final.json.
+
+    python3 make_critique_args.py FINAL.json > critique-args.json
+
+taskRanges: three groups of consecutive tasks (document order) of about equal estimated size (source plus test lines);
+the manual task always belongs to the last group. Each group is one sentence that names the task sections to read.
+ownerDecisions: the recorded assumptions of final.json (user_decisions), one line each, so that critics do not
+re-open a question the owner has not been asked yet and do not report the assumption as a defect.
+knownFindings: the findings of the early review of T07 and T08 (work/review-t08/result.json) that the fixes made before the critique
+did not settle (CARRIED below); the critique's triage settles each of them with the findings of its own lenses.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+EARLY = Path(__file__).resolve().parent / "review-t08" / "result.json"
+# finding id of the early review -> where it points (the line numbers it quotes have moved since: the names of tests and functions stay)
+CARRIED = {
+    "economy-1": "T08 tests/test_tables.py: the prose-escaping test",
+    "economy-6": "T08 tests/test_tables.py: the withheld-cell test",
+    "economy-7": "T08 tests/test_tables.py: the not-shown test",
+    "economy-8": "T08 tests/test_tables.py: the code-span test",
+    "economy-9": "T08 tests/test_tables.py and tables.py: a row beyond the top",
+    "forms-4": "T08 tests/test_tables.py: the failed-check helper; T05 quality.py",
+    "withholding-3": "T07 gates.py and computed_table.py; T08 tables.py: the crossed split",
+    "ledger-3": "T07 computed_table.py: the label of an entry",
+}
+
+
+def known_findings() -> list[dict]:
+    """The carried findings of the early review, in the shape of a lens finding (ids prefixed EARLY- so that no lens collides)."""
+    if not EARLY.exists():
+        return []
+    out = []
+    for lens in json.load(open(EARLY, encoding="utf-8")):
+        for f in lens["findings"]:
+            if f["id"] not in CARRIED:
+                continue
+            evidence = (
+                f"Early review of T07 and T08 (lens {lens['key']}, finding {f['id']}, {f.get('verified', '')}). "
+                f"Committed text: {f.get('committed_text', '')[:900]} Task text: {f.get('task_text', '')[:900]}"
+            )
+            out.append(
+                {
+                    "id": f"EARLY-{f['id']}",
+                    "severity": f["severity"],
+                    "area": CARRIED[f["id"]],
+                    "claim": f["claim"],
+                    "evidence": evidence,
+                    "reproducer": "",
+                    "proposed_fix": f.get("proposed_fix", ""),
+                    "needs_owner": f["id"] == "withholding-3",
+                    "confidence": "read only",
+                }
+            )
+    missing = set(CARRIED) - {f["id"].removeprefix("EARLY-") for f in out}
+    if missing:
+        raise SystemExit(f"carried findings not in {EARLY}: {sorted(missing)}")
+    return out
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print(__doc__)
+        return 2
+    data = json.load(open(sys.argv[1], encoding="utf-8"))
+    tasks = data["tasks"]
+    manual = [t for t in tasks if t["title"].lower().startswith("live run")]
+    if len(manual) != 1:
+        print(f"ERROR: expected one task titled 'Live run ...', found {len(manual)}", file=sys.stderr)
+        return 1
+    built = [t for t in tasks if t is not manual[0]]
+    weight = [t["est_source_lines"] + t["est_test_lines"] for t in built]
+    total = sum(weight)
+    groups: list[list[dict]] = [[], [], []]
+    running = 0
+    for t, w in zip(built, weight):
+        # the group of a task is decided by where the middle of the task falls on the cumulative scale
+        index = min(2, int((running + w / 2) * 3 / total))
+        groups[index].append(t)
+        running += w
+    if not all(groups):
+        print("ERROR: a group is empty (too few tasks)", file=sys.stderr)
+        return 1
+    groups[2].append(manual[0])
+    ranges = []
+    for i, g in enumerate(groups):
+        ids = [t["id"] for t in g]
+        sentence = (f"the task sections of {ids[0]} to {ids[-1]} ({len(g)} sections, in document order; "
+                    f"each is headed \"## Task <id>\" or \"## Manual task <id>\")")
+        if i == 2:
+            sentence += ", then the closing sections of the document (review, evidence, mutation table, not verified, glossary), whatever they are called"
+        ranges.append([sentence])
+    lines = ["Recorded assumptions (the owner has not been asked yet; the plan states each as a decision and the final report puts it to the owner; do not report the assumption itself as a defect, report only a flaw in how it was applied):"]
+    for q in data.get("user_decisions", []):
+        lines.append(f"- {q['id']}: {q['question']} Assumed: {q['recommended']}. {q['reason']}")
+    if len(lines) == 1:
+        lines.append("- none")
+    print(json.dumps({"taskRanges": ranges, "ownerDecisions": "\n".join(lines), "knownFindings": known_findings()}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

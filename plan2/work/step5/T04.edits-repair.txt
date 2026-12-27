@@ -1,0 +1,10 @@
+<<<<<<< OLD
+and one of the three rows at the start of the calendar
+=======
+and a row at the start of the calendar
+>>>>>>> NEW
+<<<<<<< OLD
+The 32 tests refuse 192 of the 193 changes, the one exception being the equivalent change above; two of the changes
+=======
+Two of the changes
+>>>>>>> NEW

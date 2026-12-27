@@ -1,0 +1,40 @@
+<<<<<<< OLD
+The first 160 changes were tried on 84 rows: 155 were refused, and the five that were not were the four above and the line of `_check`
+=======
+The line of `_check`
+>>>>>>> NEW
+
+<<<<<<< OLD
+of its row, which is refused since a failed partial window
+=======
+of its row is refused, since a failed partial window
+>>>>>>> NEW
+
+<<<<<<< OLD
+the nine are no longer the row
+=======
+the nine are not the row
+>>>>>>> NEW
+
+<<<<<<< OLD
+Five rows were then cut:
+=======
+Five rows are not in the task:
+>>>>>>> NEW
+
+<<<<<<< OLD
+ Fourteen changes were added: five repairs of a number (parentheses, a trailing minus, a decimal comma read, a thousands comma dropped, a word read as zero), a date written with slashes, a value beside a lone numerator, two reads that lose or invent rows (only 300 read, a cell filled with zero), two boundaries of `partial_window`, the two lengths that a basis does not agree with and the lifecycle left out of what a failed partial window withholds.
+=======
+>>>>>>> NEW
+
+<<<<<<< OLD
+Where a change had passed through a row, the row was tuned until it was refused (an ISO week across two years, the earliest of two absent cells, a row written three times, a cell absent in two periods, a total a thousandth apart).
+=======
+The tests hold an ISO week across two years, the earliest of two absent cells, a row written three times, a cell absent in two periods and a total a thousandth apart.
+>>>>>>> NEW
+
+<<<<<<< OLD
+Every one of the 155 changes of the first run is still refused by the 79 rows, and in all the 16 tests refuse 170 of the 174 changes.
+=======
+In all, the 16 tests refuse 170 of the 174 changes.
+>>>>>>> NEW

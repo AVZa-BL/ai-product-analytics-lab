@@ -1,0 +1,13 @@
+  whole suite (live project; a failure may be the next writer's unfinished work)
+      ........................................................................ [ 93%]
+      ........................................................................ [100%]
+      1080 passed in 38.06s
+  ruff check src tests
+      All checks passed!
+  check_sections --latest-per-file T00..T16 (the sections of the tasks that have a result)
+      60 file blocks checked, 16 superseded by a later quote, 0 problem(s)
+  check_final --contract / check_coverage
+      0 errors, 0 warnings
+      0 errors, 0 warnings
+verify: all checks passed
+exit 0

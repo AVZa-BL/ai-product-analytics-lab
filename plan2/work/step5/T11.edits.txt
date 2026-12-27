@@ -1,0 +1,15 @@
+<<<<<<< OLD
+Twenty rows were cut after the list was whole, in two passes, each because every change it refused was refused by another row as well, found by running every change against every row without stopping at the first failure. The first fourteen (60 rows to 46): the two rows of the exact sum
+=======
+Twenty rows are not in the task, each because every change it refuses is refused by another row as well, found by running every change against every row without stopping at the first failure: the two rows of the exact sum
+>>>>>>> NEW
+<<<<<<< OLD
+withholds), and the rows of a negative denominator and of a text count (the same lines that refuse a negative numerator and a decimal comma). The last six (46 rows to 40), when the rows were counted again with three more changes: the step that the header does not name
+=======
+withholds), the rows of a negative denominator and of a text count (the same lines that refuse a negative numerator and a decimal comma), the step that the header does not name
+>>>>>>> NEW
+<<<<<<< OLD
+Every change that had been tried before the cuts, but the equivalent one, is still refused after them, and fourteen changes were added for the rows that stay: eleven at their edges (the reversal in one direction only, the other window named for an empty one, no crossed split, the dimensions in the order of their names, the users read from the `(total)` row only, an empty step read, a count read without the rules of a number, a numerator or denominator read as a value that may be negative, the first pair and the last pair of steps not compared, a repeated step named without its step) and three while the rows were counted again (the reversal flag that counts the segments of one window only, which only the row of an entry and an exit in the reversal test refuses; the series `all` not made from the cells when there is no `(total)` row; and the parts of a ratio added up as rates).
+=======
+Every change, but the equivalent one, is refused without the twenty rows. The reversal flag that counts the segments of one window only is refused by the row of an entry and an exit in the reversal test and by no other row.
+>>>>>>> NEW

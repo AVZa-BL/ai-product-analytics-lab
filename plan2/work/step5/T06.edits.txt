@@ -1,0 +1,29 @@
+<<<<<<< OLD
+The first run of the list found one gap: a mean over a one-day window divided the cells by seven and no test noticed, since only the `(total)` row had been read over a window of one day; the row `mean-of-one-day-of-a-segment` closes it.
+=======
+A mean over a one-day window that divides the cells by seven is refused only by the row `mean-of-one-day-of-a-segment`, since the other rows read only the `(total)` row over a window of one day.
+>>>>>>> NEW
+
+<<<<<<< OLD
+One change was equivalent to the code
+=======
+One change is equivalent to the code
+>>>>>>> NEW
+
+<<<<<<< OLD
+and the code was changed so that the table is asked once
+=======
+and the table is asked once
+>>>>>>> NEW
+
+<<<<<<< OLD
+Eight rows were cut after the list was whole:
+=======
+Eight rows are not in the task:
+>>>>>>> NEW
+
+<<<<<<< OLD
+every one of the changes that had been tried before the cuts is still refused after them, and eleven changes at the edges were added then (a floor a hair lower, the check of the second window, the daily series with and without a `(total)` row, a share rounded to six places, a residual clamped at one side, a one-day window as given).
+=======
+every one of the changes is refused without them.
+>>>>>>> NEW

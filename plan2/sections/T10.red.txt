@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_diagnose.py ____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_diagnose.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../plan/critique/integration/pythons/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_diagnose.py:19: in <module>
+    from analyst_iv_diagnose import diagnose
+E   ImportError: cannot import name 'diagnose' from 'analyst_iv_diagnose' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py)
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../plan/critique/integration/pythons/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:25: in <module>
+    from analyst_iv_diagnose import __version__, cli
+E   ImportError: cannot import name 'cli' from 'analyst_iv_diagnose' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_diagnose.py
+ERROR tests/test_cli.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.15s

@@ -1,0 +1,790 @@
+[
+ {
+  "group": "scan",
+  "change": "the lab named in a README.md of the project",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "the lab named in a comment of a source file, in its hyphen spelling",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "the lab named in pyproject.toml",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "the lab named in a test file",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "the lab named in a file of examples/",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "numpy imported inside a function of a source file",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "yaml imported in a test file",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "referee imported in a source file",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "scipy imported with the from form in a source file",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scan",
+  "change": "the source files moved, so that the scans find none",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "assign",
+  "change": "a source file sets an attribute of a slice 1 module imported by name",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "assign",
+  "change": "a test file patches a slice 1 module with monkeypatch.setattr",
+  "failed": [
+   "tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan counts a set of an attribute no more, a delete only",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[an-alias]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan counts a delete of an attribute no more",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan counts a read of an attribute as an assignment",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-read]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan forgets the alias of `import a.b as c` and keeps the package name",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[an-alias]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan reads no from-import, so a module imported by name is not slice 1's",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan counts every from-import as slice 1's, whatever the package",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan compares the whole module of a from-import and not its package",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan forgets the alias of `from a import b as c` and keeps the name",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan follows an attribute chain one step and no further",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan reads the name of a plain call only (setattr(...)), not of a method",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan reads the name of a method only (patch.object(...)), not of a plain call",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan does not follow a dotted string to its package",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan compares the package by its start, so slice 2's own name matches",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "setattr is no longer one of the calls that patch",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "delattr is no longer one of the calls that patch",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "patch is no longer one of the calls that patch",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "patch.object is no longer one of the calls that patch",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "scanner",
+  "change": "the scan looks at the second argument of a call and not at the first",
+  "failed": [
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]",
+   "tests/test_independence.py::test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which errors.py, one of the nine, imports referee (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which errors.py, one of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which errors.py, one of the nine, imports scipy (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which errors.py, one of the nine, imports yaml (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which errors.py, one of the nine, imports anthropic (installed here)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which readers/docx.py, the last of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "load",
+  "change": "a copy of slice 1 in which the __init__.py of the package, which every import runs first, imports numpy (not installed here, so a stand-in package lets the import work)",
+  "failed": [
+   "tests/test_independence.py::test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk"
+  ],
+  "reason": true,
+  "kinds": [
+   "AssertionError",
+   "ModuleNotFoundError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py keeps the ANTHROPIC_* variables",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py removes only ANTHROPIC_API_KEY",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py keeps the proxy variables",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py clears the upper-case proxy variables only",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py clears the lower-case proxy variables only",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py does not repoint HOME",
+  "failed": [
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py does not repoint USERPROFILE",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "KeyError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py does not repoint XDG_CONFIG_HOME",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "KeyError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets connect through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed",
+   "TypeError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets connect_ex through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets sendto through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets a name lookup through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets a loopback address through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets a loopback name through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets port 443 through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets a lookup of the API's name through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py does not apply the fixture to every test",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-ipv6-loopback-by-name]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-to-another-loopback-address]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets a unix socket through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py lets an IPv6 socket through",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ },
+ {
+  "group": "guard",
+  "change": "the guard of conftest.py refuses datagram sockets only",
+  "failed": [
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "tests/test_independence.py::test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "tests/test_independence.py::test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set"
+  ],
+  "reason": null,
+  "kinds": [
+   "AssertionError",
+   "Failed"
+  ]
+ }
+]

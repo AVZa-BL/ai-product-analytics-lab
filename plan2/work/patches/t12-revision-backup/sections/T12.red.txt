@@ -1,0 +1,886 @@
+FFFFFFFFFFFF.FFF                                                         [100%]
+=================================== FAILURES ===================================
+_ test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_ratio_table_needs_no_ag0')
+
+    def test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects(
+        tmp_path,
+    ):
+>       run = prepared(tmp_path, RATIO_HEADER, D1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_counts_that_are_not_whole0')
+
+    def test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension(tmp_path):
+        # the platform counts add up to whole numbers and the country counts do not: the table decides
+        table = ratio_csv(
+            ("platform", "country"),
+            [("A", "X", "0.5", 5), ("A", "Y", "0.5", 5), ("B", "X", 1, 5), ("B", "Y", 1, 5)],
+            [("A", "X", 1, 5), ("A", "Y", 1, 5), ("B", "X", "0.5", 5), ("B", "Y", "1.5", 5)],
+        )
+    
+>       run = prepared(tmp_path, RATIO_HEADER, table)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_two_dimensions_give_a_spl0')
+
+    def test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only(tmp_path):
+>       run = prepared(tmp_path, RATIO_HEADER, REACH)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:276: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+__ test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath ___
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_the_tables_print_every_ro0')
+
+    def test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath(tmp_path):
+>       run = prepared(tmp_path, RATIO_HEADER, REACH)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_a_segment_name_from_the_file_cannot_change_the_structure_of_a_ratio_table _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_segment_name_from_the_f0')
+
+    def test_a_segment_name_from_the_file_cannot_change_the_structure_of_a_ratio_table(tmp_path):
+        # a segment with users in the current window only: a row of the table and a name in a line
+        table = ratio_csv(
+            ("platform",),
+            [("iOS", 5, 10), ("a|b", 0, 0)],
+            [("iOS", 6, 10), ("a|b", 3, 10)],
+        )
+    
+>       run = prepared(tmp_path, RATIO_HEADER, table)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_failed_check_withholds_0')
+
+    def test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so(
+        tmp_path,
+    ):
+        # the export ends before the last day of the current window, and this table is a reversal
+        header = RATIO_HEADER + "data_through: 2026-11-28 12:00\n"
+    
+>       run = prepared(tmp_path, header, D1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:391: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_funnel_that_is_not_nest0')
+
+    def test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking(tmp_path):
+        # more users bought than reached the checkout
+>       run = prepared(tmp_path, FUNNEL_HEADER, funnel_csv(NESTED, (1000, 500, 300, 400)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Purchase conversion', headline='breakdown', definition='users who purchase, over users ...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: funnel holds results of the funnel family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-window-with-no-denominator] _
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat0/header.md...t/pytest-55335/test_a_table_that_gives_no_rat0/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+>           analysis = analyse(breakdown, windows, header)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/analyst_iv_diagnose/diagnose.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/decompose.py:292: in analyse
+    headline = movement(data, windows, metric=header.metric, aggregation=header.aggregation)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/decompose.py:262: in movement
+    base = window_value(data, windows, aggregation=aggregation, which="W0")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = Breakdown(kind='ratio', grain='week', dimensions=('platform',), rows=(Row(period='2026-W47', dims=('iOS',), value=None...ms=('Android',), value=Fraction(4, 15), numerator=Fraction(640, 1), denominator=Fraction(2400, 1), step=None, line=5)))
+windows = Windows(current=DateRange(first=datetime.date(2026, 11, 23), last=datetime.date(2026, 11, 29)), base=DateRange(first=d...11, 22)), before=DateRange(first=datetime.date(2026, 11, 9), last=datetime.date(2026, 11, 15)), basis='week_over_week')
+
+    def window_value(
+        data: Breakdown,
+        windows: Windows,
+        *,
+        aggregation: Aggregation | None,
+        which: Literal["W1", "W0"],
+        seg: str = "all",
+    ) -> Fraction:
+        """The value of one segment ("all" or "dim=value") over the current or the base window: of an
+        additive breakdown, or of a ratio breakdown, whose value is the sum of the numerators over the
+        sum of the denominators (a funnel's value is built by `analyse`, which has its steps).
+    
+        `W1` is the current window and `W0` the base window, each the later window of its pair; the
+        window before the base is reached by passing the windows of the base against it."""
+        window = windows.current if which == "W1" else windows.base
+        if data.kind == "ratio":
+            numerator, denominator = _ratio(data, window, seg)
+            if denominator == 0:
+>               raise ValueError(f"the denominator of {window.iso()} is 0, so no rate is defined")
+E               ValueError: the denominator of 2026-11-16..2026-11-22 is 0, so no rate is defined
+
+src/analyst_iv_diagnose/decompose.py:253: ValueError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat0')
+header = 'metric: Day-1 retention of installs\ndefinition: installs that return on day 1, over installs, per install day\ncurrent: 2026-11-23..2026-11-29\nbase: 2026-11-16..2026-11-22\nbasis: week_over_week\nas_of: 2026-12-01\ntime_zone: UTC\n'
+table = 'period,platform,numerator,denominator\n2026-W47,iOS,0,0\n2026-W47,Android,0,0\n2026-W48,iOS,922,2011\n2026-W48,Android,640,2400\n'
+question = Question(kind='data', path='breakdown', text='the denominator of 2026-11-16..2026-11-22 is 0, so no rate is defined')
+
+    @pytest.mark.parametrize(("header", "table", "question"), QUESTIONS)
+    def test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing(
+        tmp_path, header, table, question
+    ):
+>       result = run_diagnosis(written(tmp_path, header, table))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:493: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/diagnose.py:149: in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat0/header.md...t/pytest-55335/test_a_table_that_gives_no_rat0/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+            analysis = analyse(breakdown, windows, header)
+        except ValueError as error:  # the table cannot give what the header asks of it
+>           raise InputError(str(error)) from error
+E           analyst_iv.errors.InputError: the denominator of 2026-11-16..2026-11-22 is 0, so no rate is defined
+
+src/analyst_iv_diagnose/diagnose.py:120: InputError
+_ test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-whose-first-step-has-no-users] _
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat1/header.md...t/pytest-55335/test_a_table_that_gives_no_rat1/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+>           analysis = analyse(breakdown, windows, header)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/analyst_iv_diagnose/diagnose.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/decompose.py:291: in analyse
+    return _analyse_funnel(data, windows, header)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/decompose.py:321: in _analyse_funnel
+    steps = funnel(data, windows, header.funnel_steps)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/decompose.py:225: in funnel
+    _step_rates(data, windows.base, steps),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = Breakdown(kind='funnel', grain='week', dimensions=(), rows=(Row(period='2026-W47', dims=(), value=Fraction(0, 1), nume...), Row(period='2026-W48', dims=(), value=Fraction(180, 1), numerator=None, denominator=None, step='Purchase', line=9)))
+window = DateRange(first=datetime.date(2026, 11, 16), last=datetime.date(2026, 11, 22))
+steps = ('Visit', 'Signup', 'Checkout', 'Purchase')
+
+    def _step_rates(data: Breakdown, window: DateRange, steps: tuple[str, ...]) -> tuple[Fraction, ...]:
+        """The rate of each step after the first: its users over the users of the step before (0
+        when that step has none), over the window."""
+        periods = _periods(data, window)
+        users = [_pick(data, *_sum_rows(data, periods, _users_at(step)), "all") for step in steps]
+        if users[0] == 0:
+>           raise ValueError(f"the first step of {window.iso()} has no users, so no rate is defined")
+E           ValueError: the first step of 2026-11-16..2026-11-22 has no users, so no rate is defined
+
+src/analyst_iv_diagnose/decompose.py:444: ValueError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat1')
+header = 'metric: Purchase conversion\ndefinition: users who purchase, over users who visit, per day\ncurrent: 2026-11-23..2026...-11-22\nbasis: week_over_week\nfunnel_steps: Visit > Signup > Checkout > Purchase\nas_of: 2026-12-01\ntime_zone: UTC\n'
+table = 'period,step,value\n2026-W47,Visit,0\n2026-W47,Signup,0\n2026-W47,Checkout,0\n2026-W47,Purchase,0\n2026-W48,Visit,1000\n2026-W48,Signup,500\n2026-W48,Checkout,300\n2026-W48,Purchase,180\n'
+question = Question(kind='data', path='breakdown', text='the first step of 2026-11-16..2026-11-22 has no users, so no rate is defined')
+
+    @pytest.mark.parametrize(("header", "table", "question"), QUESTIONS)
+    def test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing(
+        tmp_path, header, table, question
+    ):
+>       result = run_diagnosis(written(tmp_path, header, table))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:493: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/diagnose.py:149: in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat1/header.md...t/pytest-55335/test_a_table_that_gives_no_rat1/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+            analysis = analyse(breakdown, windows, header)
+        except ValueError as error:  # the table cannot give what the header asks of it
+>           raise InputError(str(error)) from error
+E           analyst_iv.errors.InputError: the first step of 2026-11-16..2026-11-22 has no users, so no rate is defined
+
+src/analyst_iv_diagnose/diagnose.py:120: InputError
+_ test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-of-seven-steps] _
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat2/header.md...t/pytest-55335/test_a_table_that_gives_no_rat2/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+>           analysis = analyse(breakdown, windows, header)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/analyst_iv_diagnose/diagnose.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/decompose.py:291: in analyse
+    return _analyse_funnel(data, windows, header)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/decompose.py:321: in _analyse_funnel
+    steps = funnel(data, windows, header.funnel_steps)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = Breakdown(kind='funnel', grain='week', dimensions=(), rows=(Row(period='2026-W47', dims=(), value=Fraction(1000, 1), n...ne=14), Row(period='2026-W48', dims=(), value=Fraction(460, 1), numerator=None, denominator=None, step='S6', line=15)))
+windows = Windows(current=DateRange(first=datetime.date(2026, 11, 23), last=datetime.date(2026, 11, 29)), base=DateRange(first=d...11, 22)), before=DateRange(first=datetime.date(2026, 11, 9), last=datetime.date(2026, 11, 15)), basis='week_over_week')
+steps = ('S0', 'S1', 'S2', 'S3', 'S4', 'S5', ...)
+
+    def funnel(data: Breakdown, windows: Windows, steps: tuple[str, ...]) -> tuple[FunnelStep, ...]:
+        """The contribution of each conversion step to the end-to-end change (at most 6 steps)."""
+        if len(steps) > FUNNEL_STEPS_MAX:
+>           raise ValueError(
+                f"a funnel has at most {FUNNEL_STEPS_MAX} steps, and funnel_steps names {len(steps)}"
+            )
+E           ValueError: a funnel has at most 6 steps, and funnel_steps names 7
+
+src/analyst_iv_diagnose/decompose.py:221: ValueError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat2')
+header = 'metric: Purchase conversion\ndefinition: users who purchase, over users who visit, per day\ncurrent: 2026-11-23..2026...2026-11-22\nbasis: week_over_week\nfunnel_steps: S0 > S1 > S2 > S3 > S4 > S5 > S6\nas_of: 2026-12-01\ntime_zone: UTC\n'
+table = 'period,step,value\n2026-W47,S0,1000\n2026-W47,S1,900\n2026-W47,S2,800\n2026-W47,S3,700\n2026-W47,S4,600\n2026-W47,S5,...26-W48,S0,1000\n2026-W48,S1,910\n2026-W48,S2,820\n2026-W48,S3,730\n2026-W48,S4,640\n2026-W48,S5,550\n2026-W48,S6,460\n'
+question = Question(kind='data', path='header.funnel_steps', text='a funnel has at most 6 steps, and funnel_steps names 7')
+
+    @pytest.mark.parametrize(("header", "table", "question"), QUESTIONS)
+    def test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing(
+        tmp_path, header, table, question
+    ):
+>       result = run_diagnosis(written(tmp_path, header, table))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:493: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/diagnose.py:149: in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat2/header.md...t/pytest-55335/test_a_table_that_gives_no_rat2/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+            analysis = analyse(breakdown, windows, header)
+        except ValueError as error:  # the table cannot give what the header asks of it
+>           raise InputError(str(error)) from error
+E           analyst_iv.errors.InputError: a funnel has at most 6 steps, and funnel_steps names 7
+
+src/analyst_iv_diagnose/diagnose.py:120: InputError
+_ test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-with-no-step-names] _
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat3/header.md...t/pytest-55335/test_a_table_that_gives_no_rat3/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+>           analysis = analyse(breakdown, windows, header)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/analyst_iv_diagnose/diagnose.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/decompose.py:291: in analyse
+    return _analyse_funnel(data, windows, header)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = Breakdown(kind='funnel', grain='week', dimensions=(), rows=(Row(period='2026-W47', dims=(), value=Fraction(1000, 1), n...), Row(period='2026-W48', dims=(), value=Fraction(180, 1), numerator=None, denominator=None, step='Purchase', line=9)))
+windows = Windows(current=DateRange(first=datetime.date(2026, 11, 23), last=datetime.date(2026, 11, 29)), base=DateRange(first=d...11, 22)), before=DateRange(first=datetime.date(2026, 11, 9), last=datetime.date(2026, 11, 15)), basis='week_over_week')
+header = Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on day 1, over ins...te(2026, 12, 1), data_through=None, time_zone='UTC', funnel_steps=(), retention=None, players=None, source='header.md')
+
+    def _analyse_funnel(data: Breakdown, windows: Windows, header: Header) -> Analysis:
+        """A funnel headline is the end-to-end rate: the product of the rates of its steps."""
+        if not header.funnel_steps:
+>           raise ValueError(_NEEDS_STEPS)
+E           ValueError: a funnel breakdown needs funnel_steps: the step names, first to last
+
+src/analyst_iv_diagnose/decompose.py:320: ValueError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat3')
+header = 'metric: Day-1 retention of installs\ndefinition: installs that return on day 1, over installs, per install day\ncurrent: 2026-11-23..2026-11-29\nbase: 2026-11-16..2026-11-22\nbasis: week_over_week\nas_of: 2026-12-01\ntime_zone: UTC\n'
+table = 'period,step,value\n2026-W47,Visit,1000\n2026-W47,Signup,600\n2026-W47,Checkout,300\n2026-W47,Purchase,150\n2026-W48,Visit,1000\n2026-W48,Signup,500\n2026-W48,Checkout,300\n2026-W48,Purchase,180\n'
+question = Question(kind='missing', path='header.funnel_steps', text='a funnel breakdown needs funnel_steps: the step names, first to last')
+
+    @pytest.mark.parametrize(("header", "table", "question"), QUESTIONS)
+    def test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing(
+        tmp_path, header, table, question
+    ):
+>       result = run_diagnosis(written(tmp_path, header, table))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:493: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/diagnose.py:149: in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = DiagnoseRequest(paths={'header': PosixPath('/tmp/pytest-of-root/pytest-55335/test_a_table_that_gives_no_rat3/header.md...t/pytest-55335/test_a_table_that_gives_no_rat3/breakdown.csv')}, current=None, base=None, no_model=True, max_repairs=2)
+premise = None
+
+    def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
+        """Read, compute and gate without a model.
+    
+        `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+        accepted and not read.
+        """
+        inputs = read_inputs(request.paths)
+        read = _read_header(inputs, request)
+        parsed = inputs.ledger.extended(read.facts)
+        stopped = Prepared(
+            inputs=inputs,
+            header=None,
+            windows=None,
+            breakdown=None,
+            checks=(),
+            computed=None,
+            ledger=parsed,
+            gates=None,
+            questions=read.questions,
+        )
+        header = read.header
+        if header is None:
+            return stopped
+        stopped = replace(stopped, header=header)
+        windows = build_windows(header.current, header.base, header.basis)
+        if windows is None:
+            return replace(stopped, questions=window_shape_questions(header))
+        stopped = replace(stopped, windows=windows)
+        _refuse_roles(header, request)
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+        checks = run_checks(header, windows, breakdown)
+        stopped = replace(stopped, checks=checks)
+        try:
+            analysis = analyse(breakdown, windows, header)
+        except ValueError as error:  # the table cannot give what the header asks of it
+>           raise InputError(str(error)) from error
+E           analyst_iv.errors.InputError: a funnel breakdown needs funnel_steps: the step names, first to last
+
+src/analyst_iv_diagnose/diagnose.py:120: InputError
+______ test_the_day_series_of_a_ratio_table_reaches_the_computed_results _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_the_day_series_of_a_ratio0')
+
+    def test_the_day_series_of_a_ratio_table_reaches_the_computed_results(tmp_path):
+        days = [date(2026, 11, 16) + timedelta(days=n) for n in range(14)]
+        current = date(2026, 11, 23)
+        table = "period,platform,numerator,denominator\n"
+        for day in days:
+            ios, android = (6, 3) if day >= current else (5, 2)
+            table += f"{day},iOS,{ios},10\n{day},Android,{android},10\n"
+    
+>       run = prepared(tmp_path, RATIO_HEADER, table)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ratio_pipeline.py:507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ratio_pipeline.py:141: in prepared
+    return prepare(written(folder, header, breakdown))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/analyst_iv_diagnose/diagnose.py:132: in prepare
+    ledger = parsed.extended(facts(computed))
+                             ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+computed = Computed(header=Header(metric='Day-1 retention of installs', headline='breakdown', definition='installs that return on...e=None, events=(), relations=(), candidates=(), coverage=None, lifecycle=None, retention=(), installs=(), contrasts=())
+
+    def facts(computed: Computed) -> tuple[Fact, ...]:
+        """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+        for name, family in NOT_YET.items():
+            if getattr(computed, name):
+>               raise ValueError(
+                    f"{name} holds results of the {family} family, written by a later step"
+                )
+E               ValueError: ratio holds results of the split family, written by a later step
+
+src/analyst_iv_diagnose/computed_table.py:182: ValueError
+_ test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[two-segments-offset-each-other] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_the_command_prints_what_a0')
+table = 'period,platform,numerator,denominator\n2026-W47,iOS,60,100\n2026-W47,Android,40,100\n2026-W48,iOS,40,100\n2026-W48,Android,60,100\n'
+printed = ['| Day-1 retention of installs | current against base | 50.00 | 50.00 | 0.000000 |', '| Android | 40 | 60 | 100 | 100...50.0 | 2 |', 'rate effect (x100 = pp): 0.000000; mix effect (x100 = pp): 0.000000; reversal: no; entry and exit: none']
+reversal = False
+
+    @pytest.mark.parametrize(("table", "printed", "reversal"), PLANTED)
+    def test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects(
+        tmp_path, table, printed, reversal
+    ):
+        status, lines = report(tmp_path, RATIO_HEADER, table)
+    
+>       assert status == 0
+E       assert 3 == 0
+
+tests/test_planted_ratio.py:92: AssertionError
+----------------------------- Captured stderr call -----------------------------
+analyst-iv-diagnose: internal error: ValueError: ratio holds results of the split family, written by a later step
+_ test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[the-total-moves-against-every-segment] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_the_command_prints_what_a1')
+table = 'period,platform,numerator,denominator\n2026-W47,iOS,1762,3974\n2026-W47,Android,652,2464\n2026-W48,iOS,922,2011\n2026-W48,Android,640,2400\n'
+printed = ['| Day-1 retention of installs | current against base | 37.50 | 35.41 | -0.020846 |', 'rate effect (x100 = pp): 0.009...t the rate of every segment: read the splits as marginal. Clears with: none: a reading rule, the splits are marginal.']
+reversal = True
+
+    @pytest.mark.parametrize(("table", "printed", "reversal"), PLANTED)
+    def test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects(
+        tmp_path, table, printed, reversal
+    ):
+        status, lines = report(tmp_path, RATIO_HEADER, table)
+    
+>       assert status == 0
+E       assert 3 == 0
+
+tests/test_planted_ratio.py:92: AssertionError
+----------------------------- Captured stderr call -----------------------------
+analyst-iv-diagnose: internal error: ValueError: ratio holds results of the split family, written by a later step
+______ test_the_command_prints_the_contribution_of_each_step_of_a_funnel _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55335/test_the_command_prints_the_co0')
+
+    def test_the_command_prints_the_contribution_of_each_step_of_a_funnel(tmp_path):
+        status, lines = report(tmp_path, FUNNEL_HEADER, funnel_csv(NESTED, LATER))
+    
+>       assert status == 0
+E       assert 3 == 0
+
+tests/test_planted_ratio.py:104: AssertionError
+----------------------------- Captured stderr call -----------------------------
+analyst-iv-diagnose: internal error: ValueError: funnel holds results of the funnel family, written by a later step
+=========================== short test summary info ============================
+FAILED tests/test_ratio_pipeline.py::test_a_ratio_table_needs_no_aggregation_and_gives_the_entries_of_its_splits_and_effects
+FAILED tests/test_ratio_pipeline.py::test_counts_that_are_not_whole_numbers_are_written_to_one_decimal_in_every_dimension
+FAILED tests/test_ratio_pipeline.py::test_two_dimensions_give_a_split_each_and_the_crossed_cells_give_effects_only
+FAILED tests/test_ratio_pipeline.py::test_the_tables_print_every_row_of_a_ratio_split_with_its_effects_beneath
+FAILED tests/test_ratio_pipeline.py::test_a_segment_name_from_the_file_cannot_change_the_structure_of_a_ratio_table
+FAILED tests/test_ratio_pipeline.py::test_a_failed_check_withholds_the_entries_of_a_ratio_table_and_every_printed_cell_says_so
+FAILED tests/test_ratio_pipeline.py::test_a_funnel_that_is_not_nested_fails_the_rows_check_and_offers_fix_tracking
+FAILED tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-window-with-no-denominator]
+FAILED tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-whose-first-step-has-no-users]
+FAILED tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-of-seven-steps]
+FAILED tests/test_ratio_pipeline.py::test_a_table_that_gives_no_rate_asks_a_question_instead_of_failing[a-funnel-with-no-step-names]
+FAILED tests/test_ratio_pipeline.py::test_the_day_series_of_a_ratio_table_reaches_the_computed_results
+FAILED tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[two-segments-offset-each-other]
+FAILED tests/test_planted_ratio.py::test_the_command_prints_what_a_planted_cause_of_a_ratio_leaves_in_the_effects[the-total-moves-against-every-segment]
+FAILED tests/test_planted_ratio.py::test_the_command_prints_the_contribution_of_each_step_of_a_funnel
+15 failed, 1 passed in 19.84s

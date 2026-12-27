@@ -1,0 +1,10 @@
+control: 52 passed in 15.82s
+refused mark-backtick -> test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[[a](http://
+refused mark-asterisk -> test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure
+refused mark-open-bracket -> test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure
+refused mark-close-bracket -> test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure
+refused mark-less-than -> test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[[a](http://
+refused mark-greater-than -> test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure
+refused mark-ampersand -> test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[[a](http://
+refused lead-no-heading -> test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[##
+8 of 8 refused

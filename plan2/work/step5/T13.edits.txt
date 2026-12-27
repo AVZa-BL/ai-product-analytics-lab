@@ -1,0 +1,25 @@
+<<<<<<< OLD
+Every change of the list was refused by a hand-built row on the first run, and how each was refused was read as well.
+=======
+Every change of the list is refused by a hand-built row, and how each is refused was read as well.
+>>>>>>> NEW
+<<<<<<< OLD
+refuse all 54 again, 48
+=======
+refuse all 54, 48
+>>>>>>> NEW
+<<<<<<< OLD
+Three rows were cut after the list was whole:
+=======
+Three rows are not in the task:
+>>>>>>> NEW
+<<<<<<< OLD
+every change is still refused after the cuts.
+=======
+every change is refused without them.
+>>>>>>> NEW
+<<<<<<< OLD
+A fourth cut, of the dip on day 3, was undone: without it
+=======
+The dip on day 3 is in the task: without it
+>>>>>>> NEW

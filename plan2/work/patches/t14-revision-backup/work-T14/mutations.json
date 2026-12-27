@@ -1,0 +1,557 @@
+[
+ {
+  "change": "rank.py: rank_changes gives p_min as 1 / (n + 2)",
+  "caught_by": "test_the_smallest_p_is_one_over_the_changes_counted[2]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes gives p_min as 1 / n (1 when there is none)",
+  "caught_by": "test_the_smallest_p_is_one_over_the_changes_counted[2]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes gives five_percent_n as 20",
+  "caught_by": "test_the_smallest_p_is_one_over_the_changes_counted[2]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes takes the median of the earlier changes alone, not of all n + 1",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes takes the upper of the two middle changes for an even count",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes takes the lower of the two middle changes for an even count",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes cannot judge a history of exactly n_min changes",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes judges a history one change short of n_min",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[below-n-min]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes calls a change as far from the median as the farthest one beyond all",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes reads the distance of the current change from the median with its sign",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes reads the distance of the current change below the median with its sign",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes calls a change within when it is not farther from the median than the farthest",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[edge-nearer-the-median-than-the-farthest]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes reads the default of n_min and not the one it is given",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[n-min-is-a-parameter]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes measures the distance from 0 and not from the median",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[distance-is-from-the-median-not-from-zero]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes calls a change beyond all when it is farther than any one earlier change",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes leaves a change equal to the smallest earlier one off the range",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[at-the-bottom-of-the-range]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes leaves a change equal to the largest earlier one off the range",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[at-the-top-of-the-range]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes gives the largest of all the changes, the current one included, as max",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-above]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: rank_changes gives the last earlier change, not the smallest, as min",
+  "caught_by": "test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: window_change of an additive series is the ratio, not the ratio less 1",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: window_change of an additive series is over the newer window",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: window_change of a rate is the older less the newer",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: window_change of a rate is a relative change",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: count_looks leaves the contrasts out of k",
+  "caught_by": "test_the_looks_of_a_run[with-the-contrasts-of-two-events]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: count_looks leaves the intervals out of m",
+  "caught_by": "test_the_looks_of_a_run[with-a-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: count_looks counts the intervals as the series",
+  "caught_by": "test_the_looks_of_a_run[with-a-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: count_looks counts the series as the contrasts",
+  "caught_by": "test_the_looks_of_a_run[with-a-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: reachable_n gives m / level, not one less",
+  "caught_by": "test_the_smallest_p_is_one_over_the_changes_counted[2]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: reachable_n always reads the level as 5%",
+  "caught_by": "test_the_history_that_m_looks_need_to_reach_a_level[a-level-of-ten-percent]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: reachable_n always counts one look",
+  "caught_by": "test_the_history_that_m_looks_need_to_reach_a_level[sixty-looks]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range refuses a current window of 0 and not a base window of 0",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: a rate's window value is its daily rates over 7, whatever the length of the window",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range does not refuse an additive base window of 0",
+  "caught_by": "test_a_change_from_a_base_window_of_nothing_is_refused",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range refuses a current window of 0 as well as a base window of 0",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-current-window-of-nothing]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range does not refuse a series with a current window and nothing to compare",
+  "caught_by": "test_a_day_missing_from_the_base_window_leaves_no_range",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range refuses a rate whose base window is 0",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range leaves out the earlier changes from a rate of 0",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range divides by an earlier window of 0",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-change-from-nothing-is-left-out]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range counts the current change among the earlier ones",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range searches every onset as a fall",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range searches an onset against the direction of the change",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range searches an onset for the base window too",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[the-base-window-has-no-onset]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range searches an onset when it is asked not to",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-over-windows-of-one-day]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range takes the base window's history for the current window and the reverse",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: series_range drops the age it was given",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rise-is-searched-as-a-rise]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: a rate's window value is the sum of its daily rates, not their mean",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-rate-from-nothing-is-a-change]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: the history steps back 14 days at a time",
+  "caught_by": "test_a_series_ranked_over_a_pair_of_windows[a-fall-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "rank.py: the history goes on through a window with a day missing",
+  "caught_by": "test_the_history_of_a_series_stops_at_a_window_with_a_day_missing",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges leaves the base window out",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges looks for an onset on a day pair",
+  "caught_by": "test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges never looks for an onset",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges keeps the onset of a change that is not beyond all earlier changes",
+  "caught_by": "test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges keeps the onset only of a change that is not beyond all earlier changes",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges takes every headline for an additive one",
+  "caught_by": "test_the_range_of_a_rate_is_in_points",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges does not stop for a run with no daily series of the total",
+  "caught_by": "test_a_table_of_weeks_has_no_daily_series_and_so_no_range",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: total_ranges lets the error of a window with a day missing out",
+  "caught_by": "test_a_day_missing_from_the_base_window_leaves_no_range",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer puts the given series before the total",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer swaps min and max",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer writes n as five_percent_n",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer writes the days checked as the onset's days",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer leaves the onset out",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer writes a rate's changes as percents",
+  "caught_by": "test_the_range_of_a_rate_is_in_points",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the range writer reads the kind of the headline the wrong way round",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the looks writer counts a change on the edge as exceeded",
+  "caught_by": "test_a_change_on_the_edge_is_not_a_look_that_exceeded",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the looks writer counts every series as exceeded",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the looks writer writes its entries for a run with no series",
+  "caught_by": "test_a_day_missing_from_the_base_window_leaves_no_range",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: facts refuses the series given with a run",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "computed_table.py: the looks family has no writer",
+  "caught_by": "test_the_case_is_beyond_all_earlier_changes_and_its_base_window_is_not",
+  "caught": true
+ },
+ {
+  "change": "gates.py: history_short fires at n_min changes",
+  "caught_by": "test_the_four_blockers_of_the_range[n-min-changes]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: history_short does not fire one change short of n_min",
+  "caught_by": "test_the_four_blockers_of_the_range[three-changes]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: history_short names n_min as the history and the history as n_min",
+  "caught_by": "test_the_four_blockers_of_the_range[three-changes]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: five_percent_unreachable fires when the history is long enough",
+  "caught_by": "test_the_four_blockers_of_the_range[five-percent-is-reachable]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: five_percent_unreachable stops firing one change before the history is long enough",
+  "caught_by": "test_the_four_blockers_of_the_range[one-short-of-five-percent]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: five_percent_unreachable names n_min as the history",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "gates.py: base_window_unusual names the current window's history",
+  "caught_by": "test_the_four_blockers_of_the_range[an-unusual-base-window]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: base_window_unusual fires for a base window that is not within",
+  "caught_by": "test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: base_window_unusual fires for a base window on the edge",
+  "caught_by": "test_the_four_blockers_of_the_range[a-base-window-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: no_change_log fires for a change on the edge",
+  "caught_by": "test_the_four_blockers_of_the_range[a-change-on-the-edge]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: no_change_log fires for a change that is not within",
+  "caught_by": "test_the_four_blockers_of_the_range[three-changes]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: no_change_log fires although a log was given",
+  "caught_by": "test_the_four_blockers_of_the_range[a-log-is-given]",
+  "caught": true
+ },
+ {
+  "change": "gates.py: the range blockers read the entries of every series, the last one winning",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "gates.py: the range blockers read entries that a failed check withheld",
+  "caught_by": "test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+  "caught": true
+ },
+ {
+  "change": "gates.py: the range view has no smallest p",
+  "caught_by": "test_the_case_prints_the_blockers_of_its_range",
+  "caught": true
+ },
+ {
+  "change": "gates.py: the range view holds the base window's history length",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "gates.py: a base window with no range reads as within",
+  "caught_by": "test_a_table_of_two_weeks_has_no_earlier_change_to_rank_against",
+  "caught": true
+ },
+ {
+  "change": "gates.py: the range blockers read a run that has no range of the total",
+  "caught_by": "test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+  "caught": true
+ },
+ {
+  "change": "gates.py: a run with no readable range has the blocker history_short",
+  "caught_by": "test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the range table never uses the columns of a rate",
+  "caught_by": "test_the_range_of_a_rate_is_in_points",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the range table always uses the columns of a rate",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the range table has no note beneath it",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the note says that the smallest p is a false-alarm rate",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the range table is written with no row",
+  "caught_by": "test_a_day_missing_from_the_base_window_leaves_no_range",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the onset lines read the base window's entries too",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the onset lines read the entries that a failed check withheld",
+  "caught_by": "test_a_day_missing_from_the_history_withholds_the_range_and_stops_nothing",
+  "caught": true
+ },
+ {
+  "change": "tables.py: an onset line names a scope by its key and its value",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "tables.py: an onset line has no days",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "tables.py: an onset line of a series with no onset says 0 days",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the onset lines always say that the run has 12 earlier changes",
+  "caught_by": "test_the_range_of_a_rate_is_in_points",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the onset lines are written when no series has an onset to print",
+  "caught_by": "test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the null rate of a fall fixed in advance is changed",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the null rate of a change-log scope is changed",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the null rate of the headline is changed",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the sentence on an onset says that it is a test",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the looks line gives m of k",
+  "caught_by": "test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the looks line is written when the run has no looks",
+  "caught_by": "test_a_day_missing_from_the_base_window_leaves_no_range",
+  "caught": true
+ },
+ {
+  "change": "report.py: the usual range section comes after Where",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "report.py: the usual range heading has no question mark",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "report.py: the blocks of the usual range section are not one blank line apart",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "report.py: an empty block of the usual range section adds a blank line",
+  "caught_by": "test_a_day_pair_is_ranked_among_the_earlier_days_and_has_no_onset",
+  "caught": true
+ },
+ {
+  "change": "report.py: the usual range section has no looks line",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ },
+ {
+  "change": "report.py: the looks line comes before the onset lines",
+  "caught_by": "test_the_report_prints_the_usual_range_between_what_moved_and_where",
+  "caught": true
+ }
+]

@@ -1,0 +1,319 @@
+{
+  "id": "T13",
+  "title": "The onset rule",
+  "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T13.md",
+  "source_files": [
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/rank.py"
+  ],
+  "test_files": [
+    "analyst-iv-diagnose/tests/test_onset.py"
+  ],
+  "collected_tests": 28,
+  "examples_passing": 0,
+  "red_confirmed": true,
+  "green": true,
+  "ruff_clean": true,
+  "quote_check_clean": true,
+  "mutations": [
+    {
+      "change": "the baseline is anchored at the pair's first day, not at the candidate day",
+      "caught_by": "test_the_onset_of_a_hand_built_series[a-low-day-sets-the-bar-fall]",
+      "caught": true
+    },
+    {
+      "change": "each day's baseline is the k weeks before that day itself (anchored at no candidate)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-second-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline starts in the day's own week (week count one lower)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline starts one week too far back (week count one higher)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the week count turns over a day early: (e - d + 1) // 7 + 1",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-base-windows-first-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the week count rounds up: ceiling of (e - d) / 7",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline weekday is one day off",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline is every day of the k weeks, not the same weekday",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "every day is held to the candidate's weekday of the baseline",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline reaches k_weeks - 1 weeks back",
+      "caught_by": "test_the_baseline_reaches_k_weeks_back[the-fourth-week-back-counts]",
+      "caught": true
+    },
+    {
+      "change": "the baseline reaches k_weeks + 1 weeks back",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the baseline is the nearest week only",
+      "caught_by": "test_the_baseline_reaches_k_weeks_back[the-fourth-week-back-counts]",
+      "caught": true
+    },
+    {
+      "change": "a fall is held to the mean of the baseline, not its minimum",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-fall]",
+      "caught": true
+    },
+    {
+      "change": "a fall is held to the median of the baseline, not its minimum",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-fall]",
+      "caught": true
+    },
+    {
+      "change": "a fall is held to the maximum of the baseline, not its minimum",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-fall]",
+      "caught": true
+    },
+    {
+      "change": "a rise is held to the minimum of the baseline, not its maximum",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-rise]",
+      "caught": true
+    },
+    {
+      "change": "a rise is held to the mean of the baseline, not its maximum",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-rise]",
+      "caught": true
+    },
+    {
+      "change": "a fall counts a day equal to the baseline minimum (<= for <)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "a rise counts a day equal to the baseline maximum (>= for >)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-rise]",
+      "caught": true
+    },
+    {
+      "change": "the values are compared as floats",
+      "caught_by": "test_the_onset_of_a_hand_built_series[a-hair-on-the-last-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the direction is ignored: every search is a fall",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-rise]",
+      "caught": true
+    },
+    {
+      "change": "the direction is ignored: every search is a rise",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the two directions are swapped",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "only the candidate day itself is checked, not the days after it",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-the-day-before-the-pair-fall]",
+      "caught": true
+    },
+    {
+      "change": "the pair's last day is not checked",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "only the 7 days from the candidate are checked",
+      "caught_by": "test_the_onset_of_a_hand_built_series[move-ends-a-day-early-fall]",
+      "caught": true
+    },
+    {
+      "change": "the candidates are taken from the last day backwards",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the pair's last day is not a candidate",
+      "caught_by": "test_the_onset_of_a_hand_built_series[a-hair-on-the-last-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the pair's first day is not a candidate",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-base-windows-first-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the day before the pair is a candidate too",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "not_located is also given for the pair's second day",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-second-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "not_located is never given (the first day is an onset like any other)",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-base-windows-first-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "not_located carries an onset_days",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-base-windows-first-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "none carries an onset_days of 0",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "onset_days leaves out the onset day itself",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "the onset is named a day late",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-a-mid-pair-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "days_checked is one short of the pair",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "a short history still reports the 14 days as checked",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[the-earliest-day]",
+      "caught": true
+    },
+    {
+      "change": "the pair is the current window alone",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the pair starts at the window before the base window",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the pair ends at the base window's last day",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "the days needed reach one week less back",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[the-earliest-day]",
+      "caught": true
+    },
+    {
+      "change": "the days needed reach 4 weeks back whatever k_weeks is",
+      "caught_by": "test_the_baseline_reaches_k_weeks_back[three-weeks-stop-short-of-it]",
+      "caught": true
+    },
+    {
+      "change": "only the earliest of the days needed is looked for",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[a-day-of-the-history]",
+      "caught": true
+    },
+    {
+      "change": "only the earliest and the last of the days needed are looked for",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[a-day-of-the-history]",
+      "caught": true
+    },
+    {
+      "change": "the days needed are not looked for",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[the-earliest-day]",
+      "caught": true
+    },
+    {
+      "change": "k_weeks defaults to 3",
+      "caught_by": "test_the_baseline_reaches_k_weeks_back[the-fourth-week-back-counts]",
+      "caught": true
+    },
+    {
+      "change": "k_weeks defaults to 5",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "a move in either direction counts, whatever the direction asked for",
+      "caught_by": "test_a_move_the_other_way_is_no_onset[fall-rise]",
+      "caught": true
+    },
+    {
+      "change": "the baseline weeks are counted back from the pair's last day, not from the candidate",
+      "caught_by": "test_the_onset_of_a_hand_built_series[no-change-fall]",
+      "caught": true
+    },
+    {
+      "change": "not_located reports no days checked",
+      "caught_by": "test_the_onset_of_a_hand_built_series[step-on-the-base-windows-first-day-fall]",
+      "caught": true
+    },
+    {
+      "change": "a search for a fall also counts a rise",
+      "caught_by": "test_a_move_the_other_way_is_no_onset[rise-fall]",
+      "caught": true
+    },
+    {
+      "change": "a search for a rise also counts a fall",
+      "caught_by": "test_a_move_the_other_way_is_no_onset[fall-rise]",
+      "caught": true
+    },
+    {
+      "change": "the days needed stop a day before the pair's last day",
+      "caught_by": "test_a_day_missing_of_the_42_is_no_onset[the-last-day]",
+      "caught": true
+    }
+  ],
+  "cuts": [
+    "tests/test_onset.py row 'step on day 4' (a step in the middle of the base week): cut as a duplicate of the day-2 row; with the row gone all 54 hand-made changes of rank.py are still refused (re-run with 42-day and with 56-day histories).",
+    "tests/test_onset.py row 'step on day 3' (12 onset days): cut as a duplicate of the day-2 row (13 onset days, the row next to not_located); same evidence, all 54 changes still refused, and the day-2 row alone refuses the change that gives not_located for the second day.",
+    "tests/test_onset.py row 'a dip five weeks back': cut; a baseline that reaches five weeks back is still refused by the KeyError of every 42-day row and by the case's ROW series (wrong onset), and the fourth-week row guards the reach.",
+    "Two rows replaced, not cut: the step before the pair is step(0), the day before the pair (step(-3) could not refuse a candidate range that starts before the pair, step(0) does), and the move on days 9 to 13 became days 3 to 13 (a move that ends a day early).",
+    "One cut tried and undone: the dip on day 3 ('a-low-day-sets-the-bar'); without it the change that anchors the baseline at the pair's first day is refused only by chance of the k_weeks=3 row, so the row stays."
+  ],
+  "contract_changes": [],
+  "deviations_from_task": [
+    "The task text says the baseline of a candidate day is the mean of the base window; contract 4.3 says otherwise, so rank.py follows the contract: the lowest (fall) or highest (rise) value of the same weekday over the k_weeks weeks before the candidate day, anchored at the candidate. Mean, median and opposite-extreme variants are among the 54 refused changes.",
+    "The task text says a per-day baseline would give an earlier date; measured, a baseline anchored at each day's own past gives 'none' for steps on days 1 to 4 of the hand-built series, not an earlier date (refused by the step-on-the-second-day row).",
+    "Two of the task's named rows (a step on day 4 in the middle of the base week, a step on day 3 giving 12) are not in the test file; both were cut as duplicates of the day-2 row (see cuts).",
+    "A history in which any of the 42 days needed is missing gives onset 'none' with days_checked 0, not an exception (the contract is silent; the data check rows_complete is what reports a hole)."
+  ],
+  "notes_for_later_tasks": [
+    "The range task re-quotes rank.py whole and adds Position, Kind, Rank, Looks, SeriesRange, window_change, rank_changes, count_looks, reachable_n and series_range in the stub's order, with the N_MIN import next to K_WEEKS; OnsetValue, Direction, OnsetResult, _beyond_from and find_onset stay as they are.",
+    "find_onset returns onset 'none' with days_checked 0 when any of the 42 days is missing, and does not look at the basis: the rule that a day pair has no onset is the caller's (series_range with_onset False). days_checked is 14 for a pair of 7-day windows.",
+    "OnsetResult is frozen and keyword-only; onset is a date, 'none' or 'not_located'; onset_days is set only when onset is a date and counts both ends (13 for day 2 of the pair, 1 for day 14).",
+    "The helpers day, step, history, shaped, found and by_day are local to tests/test_onset.py. The case fixture (file_set('A')) costs about 15 s per test process, so a later test that needs the case's series should share one module fixture.",
+    "Onsets pinned on the case's series (daily values summed over the rows without the total cell): total 2026-11-25 (5 days), iOS 2026-11-23 (7), US 2026-11-23 (7), ROW 2026-11-25 (5), Android none.",
+    "Mutation method used: a private copy of src on PYTHONPATH, one run per change, plus a variant with 56-day histories to tell a refusal by KeyError from a refusal by a wrong answer, and per-row kill matrices to judge a row redundant only when its kills are shared for purposeful reasons, not by chance."
+  ],
+  "unverified": [
+    "The null rates of the rule on random series (contract 4.3: 20.0% and 23.8% for a fall fixed in advance, 26.3% and 37.7% for a change-log scope, 38.7% and 62.1% for the headline) were not measured again; no test pins them.",
+    "Real exports: the rule was tried only on hand-built series and on the case's synthetic series.",
+    "k_weeks other than 3 and 4, and series with days of 0, were not tried.",
+    "A pair of one-day windows given to find_onset would be read as the eight days between the base day and the current day; not tried (the caller's rule keeps day pairs out).",
+    "Only tests/test_onset.py (28 tests) and ruff on the two files were run here; the rest of the project's tests were not run because other writers work in the same project at the same time; the integration step runs them.",
+    "The 54 hand-made changes of rank.py are not exhaustive."
+  ]
+}

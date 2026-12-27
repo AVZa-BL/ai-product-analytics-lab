@@ -1,0 +1,17 @@
+<<<<<<< OLD
+Rows were added for the edges that the list showed bare: a single value
+=======
+The tests hold rows for these edges: a single value
+>>>>>>> NEW
+
+<<<<<<< OLD
+Seventeen rows were cut after the list was whole, each a case
+=======
+Seventeen rows are not in the task, each a case
+>>>>>>> NEW
+
+<<<<<<< OLD
+and every change refused before the cuts is still refused after them.
+=======
+and every change that a test refuses is refused without them.
+>>>>>>> NEW

@@ -1,0 +1,1200 @@
+{
+ "L01": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "FAMILY_ORDER: gate and contrast swapped, so gate is no longer last",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_the_keys_and_the_families_come_in_the_fixed_orders",
+  "functions": [
+   "test_the_keys_and_the_families_come_in_the_fixed_orders"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_the_keys_and_the_families_come_in_the_fixed_orders"
+  ]
+ },
+ "L02": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "KEY_ORDER: dim and seg swapped",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_the_keys_and_the_families_come_in_the_fixed_orders",
+  "functions": [
+   "test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written",
+   "test_the_keys_and_the_families_come_in_the_fixed_orders"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_the_keys_and_the_families_come_in_the_fixed_orders",
+   "tests/test_locations.py::test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written"
+  ]
+ },
+ "L03": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "split: the statistic share_of_change renamed",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.share_of_change]"
+  ]
+ },
+ "L04": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "split.rate_effect_pp given the class pct2 in place of pp",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.rate_effect_pp]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.rate_effect_pp]"
+  ]
+ },
+ "L05": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "gate: the statistic unread dropped",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[gate.unread]"
+  ]
+ },
+ "L06": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "retention: age no longer a required key",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]"
+  ]
+ },
+ "L07": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "movement: age made a required key in place of an optional one",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]"
+  ]
+ },
+ "L08": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "looks: the statistics m and k written in the other order",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]"
+  ]
+ },
+ "L09": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "the pair (cnt, val) written the other way round",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 5,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_change]"
+  ]
+ },
+ "L10": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "the pair (val, pct2) of a level written the other way round",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.base]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.current]"
+  ]
+ },
+ "L11": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "contrast: ev no longer a required key",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]"
+  ]
+ },
+ "L12": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "looks: metric added as an optional key",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]"
+  ]
+ },
+ "L13": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parameters.value listing pct2 in place of pct1",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[parameters.value]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[parameters.value]"
+  ]
+ },
+ "L14": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "split.numerator_base given one class (val) in place of cnt or val",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]"
+  ]
+ },
+ "B01": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: the keys written in the order of the call",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written"
+  ],
+  "failures": 8,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[premise]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written"
+  ]
+ },
+ "B02": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: non-ASCII written as \\u escapes",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written",
+  "functions": [
+   "test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written"
+  ]
+ },
+ "B03": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a value written between quotes with no escaping",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 3,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]"
+  ]
+ },
+ "B04": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a value read up to the next | in place of being decoded in place",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse",
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]",
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[after a value-window|win=\"W1\"x|stat=\"dates\"]"
+  ]
+ },
+ "B05": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a key out of order accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[out of order-window|stat=\"dates\"|win=\"W1\"]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[out of order-window|stat=\"dates\"|win=\"W1\"]"
+  ]
+ },
+ "B06": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a repeated key accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[repeated-window|win=\"W1\"|win=\"W0\"|stat=\"dates\"]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[repeated-window|win=\"W1\"|win=\"W0\"|stat=\"dates\"]"
+  ]
+ },
+ "B07": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: text after a value accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[after a value-window|win=\"W1\"x|stat=\"dates\"]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[after a value-window|win=\"W1\"x|stat=\"dates\"]"
+  ]
+ },
+ "B08": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a key with no = accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]"
+  ]
+ },
+ "B09": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a key the family does not hold accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]"
+  ]
+ },
+ "B10": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a value that is no string accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]"
+  ]
+ },
+ "B11": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a missing required key accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 18,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[check]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[premise]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[event]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[coverage]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]"
+  ]
+ },
+ "B12": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a statistic the family does not list accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]"
+  ]
+ },
+ "B13": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: an unknown key left to the next check (wrong reason)",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown key-window-pairs1]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown key-window-pairs1]"
+  ]
+ },
+ "B14": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "family_of: any head taken for a family",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2]",
+  "functions": [
+   "test_a_location_that_is_no_family_belongs_to_none"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2]",
+   "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[bogus|stat=\"x\"]"
+  ]
+ },
+ "B15": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "family_of: a location that starts with a family name taken for it",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2]",
+  "functions": [
+   "test_a_location_that_is_no_family_belongs_to_none"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2]"
+  ]
+ },
+ "B16": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "family_of: any text with a | taken for a family",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[bogus|stat=\"x\"]",
+  "functions": [
+   "test_a_location_that_is_no_family_belongs_to_none"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_no_family_belongs_to_none[bogus|stat=\"x\"]"
+  ]
+ },
+ "B17": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "stat_class: either flag picks the second class of any pair",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.base]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 11,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[movement.current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_change]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[range.current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[range.median]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[range.min]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[range.max]"
+  ]
+ },
+ "B18": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "stat_class: the value of a parameter given its first class in place of a refusal",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[parameters.value]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[parameters.value]"
+  ]
+ },
+ "B19": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "stat_class: the default taken for numbers with a fraction",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+  "functions": [
+   "test_a_statistic_has_the_class_of_the_table"
+  ],
+  "failures": 5,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.numerator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_base]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_current]",
+   "tests/test_locations.py::test_a_statistic_has_the_class_of_the_table[split.denominator_change]"
+  ]
+ },
+ "B20": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: the keys returned in alphabetical order",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 11,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]"
+  ]
+ },
+ "B21": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a raw line break inside a string accepted",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]"
+  ]
+ },
+ "B22": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: the order check made strict (a repeat is refused first)",
+  "exit": 0,
+  "first": "",
+  "functions": [],
+  "failures": 0,
+  "caught": false,
+  "ids": []
+ },
+ "B23": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: nothing checked",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 23,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[check]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[premise]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[event]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[coverage]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown kind-bogus-pairs0]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown key-window-pairs1]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]"
+  ]
+ },
+ "B24": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: nothing checked after the scan",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 22,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[check]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[premise]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[event]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[coverage]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown kind-bogus-pairs0]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]"
+  ]
+ },
+ "B25": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a kind that is no family sent to the looks family",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown kind-bogus-pairs0]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown kind-bogus-pairs0]"
+  ]
+ },
+ "B26": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "check: a statistic the family does not list given the class words",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]"
+  ]
+ },
+ "B27": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "family_of: no location is ever of a family",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys"
+  ],
+  "failures": 18,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[check]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[premise]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[event]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[coverage]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate]"
+  ]
+ },
+ "E01": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a value written with its quotes escaped and nothing else",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]"
+  ]
+ },
+ "E02": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a value written with its quotes and backslashes escaped and nothing else",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]"
+  ]
+ },
+ "E03": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a value written with its quotes, backslashes and \\n escaped and nothing else",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]"
+  ]
+ },
+ "E09": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a value written with its quotes and line breaks escaped, its backslashes not",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]"
+  ]
+ },
+ "E04": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a value ends at the first quote that is followed by a | or the end",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]",
+  "functions": [
+   "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse",
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse",
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 4,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]",
+   "tests/test_locations.py::test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]",
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]",
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[after a value-window|win=\"W1\"x|stat=\"dates\"]"
+  ]
+ },
+ "E05": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: a | at the very end of the text never read",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]"
+  ]
+ },
+ "E06": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "parse: the error of the JSON reader let through as it is",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]",
+  "functions": [
+   "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]"
+  ]
+ },
+ "E07": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: the keys written in alphabetical order",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+  "functions": [
+   "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys",
+   "test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written",
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 16,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[funnel]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[range]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[relation]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[candidates]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[lifecycle]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[installs]",
+   "tests/test_locations.py::test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "tests/test_locations.py::test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location]",
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[empty]"
+  ]
+ },
+ "E08": {
+  "file": "src/analyst_iv_diagnose/locations.py",
+  "change": "make: a key whose value is empty left out",
+  "exit": 1,
+  "first": "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[empty]",
+  "functions": [
+   "test_a_name_with_awkward_characters_survives_the_round_trip"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_locations.py::test_a_name_with_awkward_characters_survives_the_round_trip[empty]"
+  ]
+ },
+ "P01": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "N_MIN 5 in place of 4",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[n_min]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[n_min]"
+  ]
+ },
+ "P02": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "P_MIN_ACT a float in place of the exact fraction",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_min_act]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_min_act]"
+  ]
+ },
+ "P03": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "P_REFERENCE 5 in place of 5%",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]"
+  ]
+ },
+ "P04": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "L_DAYS 15 in place of 14",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]"
+  ]
+ },
+ "P05": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "GROSS_FLOOR 20% in place of 10%",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[gross_floor]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[gross_floor]"
+  ]
+ },
+ "P06": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "MAX_CITES 15 in place of 16",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_cites]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_cites]"
+  ]
+ },
+ "P07": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of L holding 15 while the constant holds 14",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]"
+  ]
+ },
+ "P08": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of p_reference given the class pct2",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]"
+  ]
+ },
+ "P09": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of p_reference written 5 in place of 5.0",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]"
+  ]
+ },
+ "P10": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of share_floor renamed",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads",
+   "test_the_twenty_entries_come_in_the_order_of_the_family"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family",
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[share_floor]"
+  ]
+ },
+ "P11": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the rows of gross_floor and move_floor swapped",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family",
+  "functions": [
+   "test_the_twenty_entries_come_in_the_order_of_the_family"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family"
+  ]
+ },
+ "P12": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of within_days dropped (19 entries)",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads",
+   "test_the_twenty_entries_come_in_the_order_of_the_family"
+  ],
+  "failures": 2,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_the_twenty_entries_come_in_the_order_of_the_family",
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[within_days]"
+  ]
+ },
+ "P13": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of max_sentences a value statistic in place of a list",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]"
+  ]
+ },
+ "P14": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the text of read_source without incident_log, the constant unchanged",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]"
+  ]
+ },
+ "P15": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "READ_SOURCES without incident_log, the text unchanged",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]"
+  ]
+ },
+ "P16": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "MAX_SENTENCES: where 15 in place of 16",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]"
+  ]
+ },
+ "P17": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "MAX_SENTENCES: range and where in the other order",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]"
+  ]
+ },
+ "P18": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "TEXT_CHARS_F4 450 in place of 500",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+  "functions": [
+   "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ]
+ },
+ "P19": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "TEXT_CHARS 399 in place of 400",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+  "functions": [
+   "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ]
+ },
+ "P20": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "TEXT_CHARS_ACTION 600 in place of 650",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+  "functions": [
+   "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action"
+  ]
+ },
+ "P21": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "SHARE_PERCENT ending in 25, the text unchanged",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[share_percent]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[share_percent]"
+  ]
+ },
+ "P22": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the row of duration_weeks with a value that is not its text",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[duration_weeks]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[duration_weeks]"
+  ]
+ },
+ "P23": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "EVENT_KINDS without tracking_change, the text unchanged",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[event_kinds]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[event_kinds]"
+  ]
+ },
+ "P24": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "READ_SOURCES with server_logs, which is an audit source only",
+  "exit": 1,
+  "first": "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+  "functions": [
+   "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads"
+  ],
+  "failures": 1,
+  "caught": true,
+  "ids": [
+   "tests/test_parameters.py::test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]"
+  ]
+ },
+ "P25": {
+  "file": "src/analyst_iv_diagnose/parameters.py",
+  "change": "the note of n_min emptied (prose, which no test of this task reads)",
+  "exit": 0,
+  "first": "",
+  "functions": [],
+  "failures": 0,
+  "caught": false,
+  "ids": []
+ }
+}

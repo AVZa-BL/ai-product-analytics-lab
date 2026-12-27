@@ -1,0 +1,10 @@
+<<<<<<< OLD
+Without the test and the row below, every change of the list is refused but one. The test of a split of twelve platforms through the report is not in the task: the rows
+=======
+Without the test of a split of twelve platforms through the report and the row of a run with no model in the headline test, every change of the list is refused but one. The test is not in the task: the rows
+>>>>>>> NEW
+<<<<<<< OLD
+The row of a run with no model is not in the headline test because the first 14 lines
+=======
+The row is not in the headline test because the first 14 lines
+>>>>>>> NEW

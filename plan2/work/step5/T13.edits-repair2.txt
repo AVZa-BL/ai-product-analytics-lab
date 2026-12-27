@@ -1,0 +1,5 @@
+<<<<<<< OLD
+the step on day 2 is refused by the same changes
+=======
+the step on day 2 refuses the same changes
+>>>>>>> NEW

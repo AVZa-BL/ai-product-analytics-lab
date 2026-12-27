@@ -1,0 +1,1027 @@
+[
+ {
+  "change": "rounding: a tie goes to the even digit, not up",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rounding: a tie goes toward zero, not away from it",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rounding: the digits beyond the decimals are cut off",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change] (and 12 more)",
+  "caught": true
+ },
+ {
+  "change": "rounding: a float is taken as its binary expansion, not as its decimal text",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "caught": true
+ },
+ {
+  "change": "zero: a result that rounds to zero keeps its minus sign",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "caught": true
+ },
+ {
+  "change": "value: the value is the unrounded number",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal] (and 26 more)",
+  "caught": true
+ },
+ {
+  "change": "value: the value is the rounded decimal, so a zero keeps its sign",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "caught": true
+ },
+ {
+  "change": "unit: the unit of the class is not given to the fact",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change] (and 16 more)",
+  "caught": true
+ },
+ {
+  "change": "pct2: a fraction is not multiplied by 100",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "pct1: a fraction is not multiplied by 100",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share] (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "pct2: three decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "pct1: two decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share] (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "val: two decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal] (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "pp: four decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "p4: three decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-p-value]",
+  "caught": true
+ },
+ {
+  "change": "ratio2: three decimals",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-ratio]",
+  "caught": true
+ },
+ {
+  "change": "cnt: one decimal",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-count] (and 26 more)",
+  "caught": true
+ },
+ {
+  "change": "day: one decimal",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-lag-may-be-negative]",
+  "caught": true
+ },
+ {
+  "change": "pct2: no unit",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "pct1: no unit",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "pp: no unit",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "val: the unit is percent",
+  "caught_by": "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal] (and 10 more)",
+  "caught": true
+ },
+ {
+  "change": "pct2: the label says number",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "pct1: the label says number",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "pp: the label says points",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "caught": true
+ },
+ {
+  "change": "cnt: the label says count",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-count] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "val: the label says value",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "p4: the label says p value",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "caught": true
+ },
+ {
+  "change": "ratio2: the label says ratio",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]",
+  "caught": true
+ },
+ {
+  "change": "day: the label says day",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "caught": true
+ },
+ {
+  "change": "label: the metric is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 11 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the segment is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-segment] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the window is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "label: W1 is worded as against the base",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 12 more)",
+  "caught": true
+ },
+ {
+  "change": "label: W0 is worded as the earlier window",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[the-base-window-and-words-with-no-unit]",
+  "caught": true
+ },
+ {
+  "change": "label: the age has no D",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the event is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the step is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "caught": true
+ },
+ {
+  "change": "label: the name is left out",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-check] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "label: (total) does not name itself",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "caught": true
+ },
+ {
+  "change": "label: (crossed) and (total) do not name themselves",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the dimension is always named",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-segment] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the underscores of the statistic stay",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 11 more)",
+  "caught": true
+ },
+ {
+  "change": "label: a number has no unit in brackets",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 17 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the parts are joined without a space",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[change] (and 17 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the segment comes after the window",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-segment] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the metric comes after the segment",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-segment] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "label: the event comes before the age",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "caught": true
+ },
+ {
+  "change": "label: the dimension comes before the name",
+  "caught_by": "NOTHING",
+  "caught": false
+ },
+ {
+  "change": "label: a parameter has no class of its row",
+  "caught_by": "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "top_cut: one row too many is kept",
+  "caught_by": "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[two-fall-into-other] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "top_cut: the cut may be negative",
+  "caught_by": "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[fewer-than-the-top] (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "top_cut: the cut is one short",
+  "caught_by": "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[two-fall-into-other] (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "facts: a result that is not empty is no longer refused",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 66 more)",
+  "caught": true
+ },
+ {
+  "change": "facts: the refusal does not name the field",
+  "caught_by": "test_a_family_that_a_later_step_writes_is_refused_by_name[candidates] (and 12 more)",
+  "caught": true
+ },
+ {
+  "change": "facts: the refusal names a family that is not in the grammar",
+  "caught_by": "test_a_family_that_a_later_step_writes_is_refused_by_name[ranges]",
+  "caught": true
+ },
+ {
+  "change": "facts: the writers run in the order of the table, not of the families",
+  "caught_by": "equivalent for now: the five writers are listed in the order of the families; a writer added out of order is refused by the order assertion once its family has entries",
+  "caught": false
+ },
+ {
+  "change": "facts: a family with no writer is not skipped",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 54 more)",
+  "caught": true
+ },
+ {
+  "change": "facts: the funnel is no longer refused",
+  "caught_by": "not refused by design: the tests take the fields to refuse from the table itself, so a deleted row drops its own test; the table is checked against the grammar, not against the dataclass",
+  "caught": false
+ },
+ {
+  "change": "withheld_ids: an entry that was parsed from an input is read as a location",
+  "caught_by": "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is (and 15 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: a share under its floor is not withheld",
+  "caught_by": "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: every share is withheld",
+  "caught_by": "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: a failed check withholds nothing",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: only a failed check withholds",
+  "caught_by": "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: a withholding needs every check to fail",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "withheld_ids: the window of an entry is required",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only] (and 23 more)",
+  "caught": true
+ },
+ {
+  "change": "held_back: the contrast with no window is left alone",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "caught": true
+ },
+ {
+  "change": "held_back: a check that withholds both windows withholds only the current one",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[rows-complete-both-pairs] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "held_back: a check of the current pair withholds the base pair too",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "caught": true
+ },
+ {
+  "change": "held_back: the families of the check are not read",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only] (and 19 more)",
+  "caught": true
+ },
+ {
+  "change": "held_back: every check withholds both windows",
+  "caught_by": "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "caught": true
+ },
+ {
+  "change": "held_back: the table is read for the families, not the check",
+  "caught_by": "test_a_check_that_did_not_fail_withholds_nothing (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "entries: a result that is None is written",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 52 more)",
+  "caught": true
+ },
+ {
+  "change": "entries: a zero is read as a blank entry",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up] (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "entries: a word is written as a number",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 54 more)",
+  "caught": true
+ },
+ {
+  "change": "entries: a rate is written as an additive figure",
+  "caught_by": "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "caught": true
+ },
+ {
+  "change": "entries: a blank entry has the class of a word",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "caught": true
+ },
+ {
+  "change": "parameters: a number is written in the class val",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "parameters: a word is written as a number",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 54 more)",
+  "caught": true
+ },
+ {
+  "change": "window: a day pair has no words after its dates",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "caught": true
+ },
+ {
+  "change": "window: the basis does not say it is a day pair",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "caught": true
+ },
+ {
+  "change": "window: the words of a day pair are for every basis",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "window: the base window is the one before the base",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window: the current and base are swapped in the dates",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window: data_through is left out",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "caught": true
+ },
+ {
+  "change": "window: the time zone is left out",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window: the week label is left out",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "caught": true
+ },
+ {
+  "change": "window: a window that is no ISO week keeps a label",
+  "caught_by": "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "check: the state is spelled differently",
+  "caught_by": "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it (and 14 more)",
+  "caught": true
+ },
+ {
+  "change": "check: the input that would clear it is named differently",
+  "caught_by": "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it (and 11 more)",
+  "caught": true
+ },
+ {
+  "change": "check: the count of passed counts the failed",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "caught": true
+ },
+ {
+  "change": "check: the count of failed counts the passed",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "caught": true
+ },
+ {
+  "change": "check: the count of not checkable counts the failed",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "caught": true
+ },
+ {
+  "change": "check: the totals come before the checks",
+  "caught_by": "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "caught": true
+ },
+ {
+  "change": "movement: a rate is written as an additive figure",
+  "caught_by": "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "caught": true
+ },
+ {
+  "change": "movement: an additive figure is written as a rate",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "movement: the movement is that of the base window",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[movement-base] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "movement: the age is one too high",
+  "caught_by": "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "caught": true
+ },
+ {
+  "change": "movement: an additive movement gets an age",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[movement-base] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "movement: the change in points is left out",
+  "caught_by": "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "caught": true
+ },
+ {
+  "change": "movement: the change in percent is left out",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the split is that of the base window",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[ios-base] (and 20 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the crossed cells get the entries of a whole",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a dimension has no entries of its whole",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "split: one row too few is kept",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "split: one row too many is kept",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the cut is written as 0",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the cut is the number of rows kept",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0] (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the shares withheld are written the wrong way round",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[gross-floor] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a row has no rank",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a single value beyond the top is not folded",
+  "caught_by": "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the rest is always folded",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the first value beyond the top is left out of the rest",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a value of the top is folded into the rest",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the rest of the crossed cells is named as a dimension's",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other",
+  "caught": true
+ },
+ {
+  "change": "split: the rest of a dimension is named as the crossed cells'",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a crossed cell keeps every statistic",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "caught": true
+ },
+ {
+  "change": "split: a crossed cell has no share",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a crossed cell has no own change",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "split: a share under its floor has no entry",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the share of the base is that of the current window",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "split: the contribution is the change",
+  "caught_by": "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the rest takes the base of its first value only",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the rest takes the current of its first value only",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the base total is that of the rest",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the current total is that of the rest",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the net change has the wrong sign",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the change of the rest has the wrong sign",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the rest has a share when the gross floor withholds them",
+  "caught_by": "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "caught": true
+ },
+ {
+  "change": "other: a rest of exactly the floor has no share",
+  "caught_by": "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "other: a fall of the rest is judged by its sign",
+  "caught_by": "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "caught": true
+ },
+ {
+  "change": "other: a fall of the whole is judged by its sign",
+  "caught_by": "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "caught": true
+ },
+ {
+  "change": "other: the rest has a share whatever its size",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the rest always has a share",
+  "caught_by": "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the rest with no base divides by zero",
+  "caught_by": "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "caught": true
+ },
+ {
+  "change": "other: the own change of a rest with no base is 0",
+  "caught_by": "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "caught": true
+ },
+ {
+  "change": "other: the contribution is over the current total",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "other: the share of the base is over the current total",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other",
+  "caught": true
+ },
+ {
+  "change": "other: the share of the current is over the base total",
+  "caught_by": "test_the_values_beyond_the_top_are_folded_into_other",
+  "caught": true
+ },
+ {
+  "change": "writers: the splits are not written",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once (and 29 more)",
+  "caught": true
+ },
+ {
+  "change": "entries: the file of an entry is not the module's",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "caught": true
+ },
+ {
+  "change": "entries: an entry is no longer computed",
+  "caught_by": "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "caught": true
+ },
+ {
+  "change": "read: a reason cannot hold a line break",
+  "caught_by": "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "caught": true
+ },
+ {
+  "change": "read: a text with more after `passed` is read as passed",
+  "caught_by": "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]",
+  "caught": true
+ },
+ {
+  "change": "read: a reason cannot hold a semicolon",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "read: a check that was not checkable cannot be read",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 10 more)",
+  "caught": true
+ },
+ {
+  "change": "read: a failed check is read as not checkable",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "read: a check that was not checkable withholds the families of its row",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "read: a check that was not checkable has the action of its row",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "read: the reason and the input are swapped",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "read: the checks are read in the other order",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "read: a check with no entry is passed over",
+  "caught_by": "test_a_ledger_that_holds_no_check_entry_is_refused_not_read_as_clear",
+  "caught": true
+ },
+ {
+  "change": "read: a passed check is read as failed",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "blocker: the input that clears it is always that of the table",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "blocker: the input that clears it is only the one given",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "blocker: the placeholders are not filled",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "blocker: the placeholders are filled without their brackets",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "blocker: it does not say what it is about",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "check blockers: the check is named by its identifier",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "check blockers: the reason is left out",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "check blockers: a failed check is not named",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "check blockers: a check that passed is a blocker too",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "check blockers: the input that clears a check is that of the table",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: an entry of another family is read as a split",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 11 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the split of the base window gives blockers",
+  "caught_by": "test_a_split_of_the_base_window_gives_no_blocker",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: a dimension whose entries are withheld is read",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: a dimension with shares withheld is read the other way",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: a dimension with shares withheld also has no segment above the floor",
+  "caught_by": "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the rest of the rows is a segment",
+  "caught_by": "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the share is not the one that is read",
+  "caught_by": "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: one segment above the floor is not enough",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: a single value outside the top is not a blocker",
+  "caught_by": "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the values are those inside the top less the cut",
+  "caught_by": "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the number of values outside the top is the number of values",
+  "caught_by": "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "dimension blockers: the dimension is not named",
+  "caught_by": "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "caught": true
+ },
+ {
+  "change": "gates: no brief is read as a brief",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: a premise is read as none",
+  "caught_by": "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: any entry is a premise",
+  "caught_by": "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "caught": true
+ },
+ {
+  "change": "gates: provide_data when every check is not checkable",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: investigate instead of provide_data",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the actions of the checks are not allowed",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the actions are in the alphabet's order",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 10 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the blockers are in the order they were found",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "gates: time of year is not a blocker",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the premise state is fixed",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the entries of the gate are not empty",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "caught": true
+ },
+ {
+  "change": "gates: no blocker is printed",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "gates: the range of the headline is read from its entries",
+  "caught_by": "a placeholder: no entry of the range family exists yet, so nothing reads it",
+  "caught": false
+ },
+ {
+  "change": "gates: the events given are the events of the gates",
+  "caught_by": "no event is read yet: an empty tuple of events is given and an empty tuple comes back",
+  "caught": false
+ },
+ {
+  "change": "actions: two actions in the other order",
+  "caught_by": "test_the_seven_actions_are_in_the_order_in_which_they_are_offered",
+  "caught": true
+ },
+ {
+  "change": "codes: two codes in the other order",
+  "caught_by": "test_the_table_has_the_23_codes_in_order_each_with_its_text_and_the_input_that_clears_it",
+  "caught": true
+ },
+ {
+  "change": "table: the text of check_failed is worded differently",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears check_failed is another",
+  "caught_by": "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears check_not_checkable is another",
+  "caught_by": "not printed: the blocker of an unread check names the input of the check's own entry",
+  "caught": false
+ },
+ {
+  "change": "table: the text of shares_withheld is worded differently",
+  "caught_by": "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears shares_withheld is another",
+  "caught_by": "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "caught": true
+ },
+ {
+  "change": "table: the text of no_segment_above_floor is worded differently",
+  "caught_by": "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears no_segment_above_floor is another",
+  "caught_by": "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "caught": true
+ },
+ {
+  "change": "table: the text of segments_outside_top is worded differently",
+  "caught_by": "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears segments_outside_top is another",
+  "caught_by": "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "table: the text of time_of_year is worded differently",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "table: the input that clears time_of_year is another",
+  "caught_by": "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "table: the text of history_short is worded differently",
+  "caught_by": "prose of a code that no step produces yet; the step that produces it tests its text",
+  "caught": false
+ },
+ {
+  "change": "table: the text of retention_no_history is worded differently",
+  "caught_by": "prose of a code that no step produces yet; the step that produces it tests its text",
+  "caught": false
+ },
+ {
+  "change": "table: a code has no text",
+  "caught_by": "test_the_table_has_the_23_codes_in_order_each_with_its_text_and_the_input_that_clears_it (and 1 more)",
+  "caught": true
+ }
+]

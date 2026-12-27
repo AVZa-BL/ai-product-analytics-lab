@@ -1,0 +1,802 @@
+[
+ {
+  "change": "the premise section stays when there is no brief",
+  "caught_by": "test_a_run_without_a_brief_has_no_premise_and_one_without_retention_keys_no_age",
+  "caught": true
+ },
+ {
+  "change": "the premise section is never offered",
+  "caught_by": "test_a_run_without_a_brief_has_no_premise_and_one_without_retention_keys_no_age",
+  "caught": true
+ },
+ {
+  "change": "the metrics are sorted, not in ledger order",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the segments are sorted, not in ledger order",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the whole metric is not a segment of its own",
+  "caught_by": "test_a_ledger_that_names_no_segment_still_has_the_whole_metric_as_one",
+  "caught": true
+ },
+ {
+  "change": "the segments are read from the split entries only",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the metrics are read from the split entries only",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the events are the offered ones only",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "no event is offered",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "every event is offered",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "every declared age is closed, held or not",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the ages are those the ledger holds, declared or not",
+  "caught_by": "test_a_run_without_a_brief_has_no_premise_and_one_without_retention_keys_no_age",
+  "caught": true
+ },
+ {
+  "change": "the crossed cells count as a dimension",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the total of a retention split counts as a dimension",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "a dimension is read from any family that has one",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "no read source is closed",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "no audit source is closed",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "the actions are not in the order of the gates",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "an entry of the sender's files is read as a family's",
+  "caught_by": "test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+  "caught": true
+ },
+ {
+  "change": "predicts gets a second none",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "check loses the product tests",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "check holds break_location_by_age without a retention table",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[no-location-by-age-without-a-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "check never holds break_location_by_age",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "check loses the split_by dimensions",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the audit sources are the read sources",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "windows in the other order",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the ages are written as numbers",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "within_days takes the list of the weeks",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-days-as-a-number]",
+  "caught": true
+ },
+ {
+  "change": "share_percent takes the list of the days",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "duration_weeks takes the list of the shares",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "relation loses outside_range",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "expect.metric lists the segments",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "event lists the offered events only",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "cause_kind loses none",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "action loses none",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "the schema does not require expect",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "expect takes other keys",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "a sentence takes other keys",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the answer takes other keys",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the text has a length in the schema",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the cites have a count in the schema",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "text and cites swapped in the schema",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the expect keys in another order",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-not-an-object]",
+  "caught": true
+ },
+ {
+  "change": "the kinds in another order",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the sections in another order",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "reasons may also hold acts",
+  "caught_by": "test_the_section_table_holds_the_kinds_and_the_families_that_a_section_may_cite",
+  "caught": true
+ },
+ {
+  "change": "range may not cite parameters",
+  "caught_by": "test_the_section_table_holds_the_kinds_and_the_families_that_a_section_may_cite",
+  "caught": true
+ },
+ {
+  "change": "where may not cite the lifecycle",
+  "caught_by": "test_the_section_table_holds_the_kinds_and_the_families_that_a_section_may_cite",
+  "caught": true
+ },
+ {
+  "change": "the report's in_section reads the other sections",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "the report's without keeps the sentences named",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "none is read as a value of event",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "none is read as a value of action",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "none is read as a value in every field",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "an age stays a string",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "expect is always an object",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "expect is none when any field is none",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "expect is never read",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "sentences numbered from S0",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "a repeated cite is dropped at parse",
+  "caught_by": "test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+  "caught": true
+ },
+ {
+  "change": "distinct_cites is not cut",
+  "caught_by": "test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+  "caught": true
+ },
+ {
+  "change": "distinct_cites keeps a repeat",
+  "caught_by": "test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+  "caught": true
+ },
+ {
+  "change": "distinct_cites cut one short",
+  "caught_by": "test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+  "caught": true
+ },
+ {
+  "change": "a number too long for json is not an answer error",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[not-json]",
+  "caught": true
+ },
+ {
+  "change": "brackets nested too deep are not an answer error",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[nested-too-deep]",
+  "caught": true
+ },
+ {
+  "change": "a list is taken for the answer",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[a-list-at-the-top]",
+  "caught": true
+ },
+ {
+  "change": "another key at the top of the answer is allowed",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "an answer with no sentence is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[no-sentence]",
+  "caught": true
+ },
+ {
+  "change": "only the first violation of a sentence is listed",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "another key in a sentence is allowed",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[an-unknown-key]",
+  "caught": true
+ },
+ {
+  "change": "a missing key is not listed",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "a blank text is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[blank-text]",
+  "caught": true
+ },
+ {
+  "change": "a text of any type is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[blank-text]",
+  "caught": true
+ },
+ {
+  "change": "a list of cites of any element is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[cites-number]",
+  "caught": true
+ },
+ {
+  "change": "a string of cites is read",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "an action outside a recommendation is read",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "a recommendation without an action is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[recommendation-without-an-action]",
+  "caught": true
+ },
+ {
+  "change": "the message of a run that allows no action is the one of a run that allows some",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[recommendation-when-no-action-is-allowed]",
+  "caught": true
+ },
+ {
+  "change": "an expect with another key is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-unknown-key]",
+  "caught": true
+ },
+ {
+  "change": "a missing key of expect is not listed",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "an expect that is no object is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-not-an-object]",
+  "caught": true
+ },
+ {
+  "change": "the values of expect are not read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-relation]",
+  "caught": true
+ },
+ {
+  "change": "a violation lists the values that files wrote",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "a check violation lists the schema's checks",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "an expect.segment violation lists the segments",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "a metric violation lists the metrics",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "`_one_of` returns `value in options`, without the test that the value is a string",
+  "caught_by": "equivalent: every list that `_one_of` reads holds strings only, so a value that is no string is outside it with or without the `isinstance` test",
+  "caught": false
+ },
+ {
+  "change": "a section may hold one sentence fewer than its cap",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "a section may hold one sentence more than its cap",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the sentences are counted over the whole answer",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "every section has the cap of six",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the problem cannot be repaired",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the problem has another code",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the problem is of the answer, not of the sentence",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the message does not name the section",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "a rule may say 21 lines",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[as-many-as-allowed]",
+  "caught": true
+ },
+ {
+  "change": "a rule may say 19 lines",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[one-more]",
+  "caught": true
+ },
+ {
+  "change": "twenty lines are cut",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[as-many-as-allowed]",
+  "caught": true
+ },
+ {
+  "change": "the line that counts the rest counts all",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[one-more]",
+  "caught": true
+ },
+ {
+  "change": "the line that counts the rest is worded otherwise",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[one-more]",
+  "caught": true
+ },
+ {
+  "change": "the ledger block has another name",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "the ledger is not fenced",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "the statement of the gates is left out",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "the metrics are listed beside the statement, outside the fence",
+  "caught_by": "test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it",
+  "caught": true
+ },
+ {
+  "change": "the system prompt lacks the data handling",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the request is of another task",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "the caps are listed without the last 'and'",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt gives the cap of a coincides sentence as the action cap",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt allows 12 cites",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not say to quote numbers as written",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not say that a withheld entry is never cited",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt lacks the table of sections",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "a section of any family is told to cite nothing",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not describe age",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt lets a recommendation write none",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt lets a coincides sentence say what caused what",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not tell the model to write none in an unused field",
+  "caught_by": "test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "an expect.metric violation lists the metrics",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "expect does not require its keys",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "the statement comes before the ledger",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "the ask is left out of the statement block",
+  "caught_by": "test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "a text of over 400 characters is a problem of the sizes check",
+  "caught_by": "test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks",
+  "caught": true
+ },
+ {
+  "change": "a list of over sixteen cites is a problem of the sizes check",
+  "caught_by": "test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks",
+  "caught": true
+ },
+ {
+  "change": "the id of a sentence counts the sentences that were read, not those that were written",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "an enum has no type of string",
+  "caught_by": "test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+  "caught": true
+ },
+ {
+  "change": "only a JSONDecodeError is an answer error",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[a-number-of-5000-digits]",
+  "caught": true
+ },
+ {
+  "change": "a missing 'sentences' key is not listed",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[no-sentences-key]",
+  "caught": true
+ },
+ {
+  "change": "a sentences value that is no list is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[not-a-list]",
+  "caught": true
+ },
+ {
+  "change": "a sentence that is no object is read",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[a-sentence-that-is-not-an-object]",
+  "caught": true
+ },
+ {
+  "change": "a value is read as a member by what it prints",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[age-as-a-number]",
+  "caught": true
+ },
+ {
+  "change": "a null is read as a member of every enum",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[null-not-none]",
+  "caught": true
+ },
+ {
+  "change": "the section enum lists every section whatever the brief",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[premise-no-brief]",
+  "caught": true
+ },
+ {
+  "change": "a rule with no line says that the rest are twenty fewer",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[none]",
+  "caught": true
+ },
+ {
+  "change": "the section of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[premise-no-brief]",
+  "caught": true
+ },
+ {
+  "change": "the kind of a sentence is not checked",
+  "caught_by": "test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+  "caught": true
+ },
+ {
+  "change": "the metric of a sentence is not checked",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "the windows of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[windows]",
+  "caught": true
+ },
+ {
+  "change": "the segment of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[null-not-none]",
+  "caught": true
+ },
+ {
+  "change": "the event of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[event]",
+  "caught": true
+ },
+ {
+  "change": "the age of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[age-as-a-number]",
+  "caught": true
+ },
+ {
+  "change": "the cause_kind of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[cause]",
+  "caught": true
+ },
+ {
+  "change": "the predicts of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[predicts]",
+  "caught": true
+ },
+ {
+  "change": "the check of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[no-location-by-age-without-a-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "the action of a sentence is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[an-action-the-gates-do-not-allow]",
+  "caught": true
+ },
+ {
+  "change": "the metric of an expect is not checked",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "the segment of an expect is not checked",
+  "caught_by": "test_a_violation_never_prints_a_name_that_a_file_wrote",
+  "caught": true
+ },
+ {
+  "change": "the relation of an expect is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-relation]",
+  "caught": true
+ },
+ {
+  "change": "the within_days of an expect is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-days-as-a-number]",
+  "caught": true
+ },
+ {
+  "change": "the share_percent of an expect is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-share]",
+  "caught": true
+ },
+ {
+  "change": "the duration_weeks of an expect is not checked",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[expect-weeks]",
+  "caught": true
+ },
+ {
+  "change": "a text that is no string is stripped",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[text-number]",
+  "caught": true
+ },
+ {
+  "change": "a recommendation of a run that allows some action is told that none is allowed",
+  "caught_by": "test_a_malformed_answer_is_refused_with_the_violation_named[recommendation-without-an-action]",
+  "caught": true
+ },
+ {
+  "change": "twenty-one lines are not cut",
+  "caught_by": "test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[one-more]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the premise section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the what_moved section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[what_moved]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the range section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[range]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the where section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[where]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the coincides section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[coincides]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the reasons section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[reasons]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the conclusions section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[conclusions]",
+  "caught": true
+ },
+ {
+  "change": "the cap of the recommendations section is one too high",
+  "caught_by": "test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[recommendations]",
+  "caught": true
+ }
+]

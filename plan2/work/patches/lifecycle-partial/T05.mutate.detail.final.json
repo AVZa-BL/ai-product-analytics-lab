@@ -1,0 +1,2246 @@
+[
+ {
+  "change": "number: the digits of other scripts are digits",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[digit-of-another-script]"
+  ]
+ },
+ {
+  "change": "number: an exponent is allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]"
+  ]
+ },
+ {
+  "change": "number: a plus sign is allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[plus-sign]"
+  ]
+ },
+ {
+  "change": "number: a point with no decimals is allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]"
+  ]
+ },
+ {
+  "change": "number: a point with no whole part is allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]"
+  ]
+ },
+ {
+  "change": "number: a fraction is allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]"
+  ]
+ },
+ {
+  "change": "number: underscores are allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]"
+  ]
+ },
+ {
+  "change": "number: a minus sign is not allowed",
+  "functions": [
+   "test_rows_are_typed_exactly_and_kept_as_found"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "number: several minus signs are allowed",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]"
+  ]
+ },
+ {
+  "change": "number: only the start of the cell is matched",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 8,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named"
+  ]
+ },
+ {
+  "change": "number: any part of the cell is matched",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 12,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[plus-sign]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[parentheses]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named"
+  ]
+ },
+ {
+  "change": "number: a comma is a decimal comma only with one or two digits after it",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]"
+  ]
+ },
+ {
+  "change": "number: a comma is never a decimal comma",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]"
+  ]
+ },
+ {
+  "change": "number: the two refusals exchange their words",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused",
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 16,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[plus-sign]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[digit-of-another-script]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[parentheses]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[text]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "number: the value is a float",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_are_typed_exactly_and_kept_as_found"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]"
+  ]
+ },
+ {
+  "change": "refusal: an empty cell is shown as nothing",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused",
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[empty-period]"
+  ]
+ },
+ {
+  "change": "number: a number in parentheses is negative",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[parentheses]"
+  ]
+ },
+ {
+  "change": "number: a trailing minus sign is a minus sign",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]"
+  ]
+ },
+ {
+  "change": "number: a comma with one or two digits after it is a decimal comma and is read",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]"
+  ]
+ },
+ {
+  "change": "number: a comma with three digits after it is a thousands separator and is dropped",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]"
+  ]
+ },
+ {
+  "change": "number: a text with no digit is read as zero",
+  "functions": [
+   "test_a_value_outside_the_number_grammar_is_refused",
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[text]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "period: a date is read by Python's own reader (it takes 20261123)",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 9,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[slashes]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[empty-period]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]"
+  ]
+ },
+ {
+  "change": "period: any range is a week",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]"
+  ]
+ },
+ {
+  "change": "period: a range of seven days from a Monday is a week, as its label says",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]"
+  ]
+ },
+ {
+  "change": "period: a week is kept as its first day",
+  "functions": [
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]"
+  ]
+ },
+ {
+  "change": "period: the grain is the grain of the latest row",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]"
+  ]
+ },
+ {
+  "change": "period: a second grain is let through",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]"
+  ]
+ },
+ {
+  "change": "period: the two grains are named the wrong way round",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]"
+  ]
+ },
+ {
+  "change": "period: a date written with slashes is read, day first",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[slashes]"
+  ]
+ },
+ {
+  "change": "period: the words of the refusal name only dates",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[slashes]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[empty-period]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named"
+  ]
+ },
+ {
+  "change": "columns: a table with no period column is read",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[no-period]"
+  ]
+ },
+ {
+  "change": "columns: a numerator with no denominator is let through",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[numerator-alone]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[denominator-alone]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[value-and-numerator]"
+  ]
+ },
+ {
+  "change": "columns: the lone numerator asks for a numerator",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[numerator-alone]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[denominator-alone]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[value-and-numerator]"
+  ]
+ },
+ {
+  "change": "columns: a value column beside a numerator and a denominator is let through",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[value-and-both]"
+  ]
+ },
+ {
+  "change": "columns: a table with neither a value nor a pair is let through",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[no-value]"
+  ]
+ },
+ {
+  "change": "columns: a value column beside a lone numerator is told as a value column beside a pair",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[value-and-numerator]"
+  ]
+ },
+ {
+  "change": "columns: a dimension called like a reserved name is let through",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Period]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Value]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Numerator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Denominator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Step]"
+  ]
+ },
+ {
+  "change": "columns: the reserved names are listed in another order",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Period]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Value]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Numerator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Denominator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Step]"
+  ]
+ },
+ {
+  "change": "columns: step is not a reserved name",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Period]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Value]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Numerator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Denominator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Step]"
+  ]
+ },
+ {
+  "change": "columns: the reserved names are not named in the refusal",
+  "functions": [
+   "test_columns_that_make_no_breakdown_are_refused"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Period]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Value]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Numerator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Denominator]",
+   "tests/test_breakdown.py::test_columns_that_make_no_breakdown_are_refused[dimension-called-Step]"
+  ]
+ },
+ {
+  "change": "columns: a ratio or a funnel table is told apart the other way round",
+  "functions": [],
+  "failed": 0,
+  "ids": []
+ },
+ {
+  "change": "columns: a ratio or a funnel table is refused in other words",
+  "functions": [],
+  "failed": 0,
+  "ids": []
+ },
+ {
+  "change": "columns: a ratio or a funnel table is read as an additive one",
+  "functions": [],
+  "failed": 0,
+  "ids": []
+ },
+ {
+  "change": "rows: the first row of data is row 1",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_a_period_that_is_not_one_iso_grain_is_refused",
+   "test_a_value_outside_the_number_grammar_is_refused",
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_several_bad_cells_are_counted_and_the_first_is_named",
+   "test_the_case_breakdown_is_read_whole"
+  ],
+  "failed": 27,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[plus-sign]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[digit-of-another-script]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[parentheses]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[text]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[slashes]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[empty-period]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]",
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows: the reserved columns are dimensions too",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_a_total_row_has_total_in_every_dimension_column",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_breakdown_is_read_whole",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 17,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]",
+   "tests/test_breakdown.py::test_a_total_row_has_total_in_every_dimension_column[a-total-row]",
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "rows: the dimensions are put in alphabetical order",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_the_case_breakdown_is_read_whole"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows: the rows are put in the order of their periods",
+  "functions": [
+   "test_rows_are_typed_exactly_and_kept_as_found"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]"
+  ]
+ },
+ {
+  "change": "rows: a repeated row is dropped",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows: the line of a row is the line of the table, not of the file",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_breakdown_is_read_whole"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows: only the first 300 rows are read (a whole number of days)",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_the_case_breakdown_is_read_whole"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]"
+  ]
+ },
+ {
+  "change": "rows: an absent cell is filled with zero",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 7,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "refusal: the cap is one problem too many",
+  "functions": [
+   "test_only_the_first_twenty_problems_are_kept"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "refusal: the cap is one problem too few",
+  "functions": [
+   "test_only_the_first_twenty_problems_are_kept"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "refusal: several problems are not counted",
+  "functions": [
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "refusal: one problem is also told as a count",
+  "functions": [
+   "test_a_period_that_is_not_one_iso_grain_is_refused",
+   "test_a_value_outside_the_number_grammar_is_refused"
+  ],
+  "failed": 20,
+  "ids": [
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[exponent]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[plus-sign]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[fraction]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[underscore]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[digit-of-another-script]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[parentheses]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[text]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[empty]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+   "tests/test_breakdown.py::test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[no-day]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[slashes]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[empty-period]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days]",
+   "tests/test_breakdown.py::test_a_period_that_is_not_one_iso_grain_is_refused[a-day-among-weeks]"
+  ]
+ },
+ {
+  "change": "refusal: the count is of rows, not of cells",
+  "functions": [
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named"
+  ]
+ },
+ {
+  "change": "refusal: the count message is worded another way",
+  "functions": [
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "refusal: the problems are not kept on the error",
+  "functions": [
+   "test_only_the_first_twenty_problems_are_kept",
+   "test_several_bad_cells_are_counted_and_the_first_is_named"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_several_bad_cells_are_counted_and_the_first_is_named",
+   "tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept"
+  ]
+ },
+ {
+  "change": "periods(): the periods come in the order of the file",
+  "functions": [
+   "test_rows_are_typed_exactly_and_kept_as_found"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[weeks]"
+  ]
+ },
+ {
+  "change": "periods(): a period comes once for each row",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_are_typed_exactly_and_kept_as_found",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_breakdown_is_read_whole",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 11,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "has_total_row: one column with (total) is enough",
+  "functions": [
+   "test_a_total_row_has_total_in_every_dimension_column"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_total_row_has_total_in_every_dimension_column[total-in-one-column-only]"
+  ]
+ },
+ {
+  "change": "has_total_row: every row must be a total row",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_a_total_row_has_total_in_every_dimension_column",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_the_case_breakdown_is_read_whole",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 8,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_a_total_row_has_total_in_every_dimension_column[a-total-row]",
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "has_total_row: a table with no dimension column has a total row",
+  "functions": [
+   "test_a_total_row_has_total_in_every_dimension_column"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_breakdown.py::test_a_total_row_has_total_in_every_dimension_column[no-dimension-column]"
+  ]
+ },
+ {
+  "change": "has_total_row: the total is spelled with a capital",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_a_total_row_has_total_in_every_dimension_column",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_the_case_breakdown_is_read_whole",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 9,
+  "ids": [
+   "tests/test_breakdown.py::test_the_case_breakdown_is_read_whole",
+   "tests/test_breakdown.py::test_a_total_row_has_total_in_every_dimension_column[a-total-row]",
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "table: a failed partial_window withholds every window pair",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[partial_window]"
+  ]
+ },
+ {
+  "change": "table: a failed partial_window allows fix_tracking",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table",
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[partial_window]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "table: a failed rows_complete withholds the W1 entries only",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[rows_complete]"
+  ]
+ },
+ {
+  "change": "table: a failed rows_complete allows investigate",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_one_row_of_the_names_and_the_withholds_table",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 9,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[rows_complete]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "table: a failed parts_sum_to_total allows provide_data",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_one_row_of_the_names_and_the_withholds_table",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[parts_sum_to_total]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "table: a failed parts_sum_to_total withholds the movement family only",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_one_row_of_the_names_and_the_withholds_table",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[parts_sum_to_total]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "table: the funnel is not one of the families",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_one_row_of_the_names_and_the_withholds_table",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 17,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[partial_window]",
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[rows_complete]",
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[parts_sum_to_total]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "table: a failed late_arriving_data allows fix_tracking",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[late_arriving_data]"
+  ]
+ },
+ {
+  "change": "table: a failed definition_or_tracking_change withholds every family",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[definition_or_tracking_change]"
+  ]
+ },
+ {
+  "change": "table: a failed players_tie_out withholds nothing",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[players_tie_out]"
+  ]
+ },
+ {
+  "change": "table: window_shape allows an action",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[window_shape]"
+  ]
+ },
+ {
+  "change": "table: rows_complete is called incomplete rows",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[rows_complete]"
+  ]
+ },
+ {
+  "change": "table: players_tie_out is called players tie out",
+  "functions": [
+   "test_one_row_of_the_names_and_the_withholds_table"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_one_row_of_the_names_and_the_withholds_table[players_tie_out]"
+  ]
+ },
+ {
+  "change": "needs: partial_window",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 6,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "needs: rows_complete",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 8,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "needs: parts_sum_to_total",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]"
+  ]
+ },
+ {
+  "change": "needs: late_arriving_data",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "needs: definition_or_tracking_change",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "needs: players_tie_out",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "check: a passed check keeps its needs",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[well-after-midnight]"
+  ]
+ },
+ {
+  "change": "check: a failed check has no needs",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 14,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "check: a check that cannot be run withholds",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]"
+  ]
+ },
+ {
+  "change": "check: a check that cannot be run allows an action",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 6,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "check: every check withholds",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 10,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[well-after-midnight]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "check: the action is typed in the check, not read from the table",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "check: the families are the nine, not the row of the table",
+  "functions": [],
+  "failed": 0,
+  "ids": []
+ },
+ {
+  "change": "run: window_shape has not passed",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run",
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 24,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[well-after-midnight]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]",
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "run: rows_complete and parts_sum_to_total change places",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "run: late_arriving_data passes",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "run: late_arriving_data gives another reason",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "run: players_tie_out fails",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]"
+  ]
+ },
+ {
+  "change": "run: players_tie_out gives another reason",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "run: the change log that was given is not looked at",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "run: an empty change log is no change log",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "run: no change log gives another reason",
+  "functions": [
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ]
+ },
+ {
+  "change": "run: a log with no such row gives another reason",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]"
+  ]
+ },
+ {
+  "change": "run: an absent breakdown is not looked for in rows_complete",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]"
+  ]
+ },
+ {
+  "change": "run: an absent breakdown gives another reason in parts_sum_to_total",
+  "functions": [
+   "test_a_check_whose_input_is_not_there_cannot_be_run"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]"
+  ]
+ },
+ {
+  "change": "partial_window: as_of on the last day is enough",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]"
+  ]
+ },
+ {
+  "change": "partial_window: only an as_of that is the last day is too early",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]"
+  ]
+ },
+ {
+  "change": "partial_window: data_through must be exactly midnight",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[well-after-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: as_of the day after the last day is too early",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: as_of is judged only when data_through is not given",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]"
+  ]
+ },
+ {
+  "change": "partial_window: the last day is the last day of the base window",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: midnight is too early",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: the end of the last day is its last minute",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: data_through is not compared",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "partial_window: no data_through passes",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]"
+  ]
+ },
+ {
+  "change": "partial_window: no data_through fails",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 6,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]"
+  ]
+ },
+ {
+  "change": "partial_window: as_of gives another reason",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day]",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]"
+  ]
+ },
+ {
+  "change": "partial_window: no data_through gives another reason",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[no-data-through]"
+  ]
+ },
+ {
+  "change": "partial_window: data_through gives another reason",
+  "functions": [
+   "test_partial_window_needs_the_day_after_the_last_day"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]"
+  ]
+ },
+ {
+  "change": "rows_complete: a table with holes passes",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]"
+  ]
+ },
+ {
+  "change": "rows_complete: several holes are named by the first only",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: the count is worded another way",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: weeks are counted as days",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]"
+  ]
+ },
+ {
+  "change": "rows_complete: days are counted as weeks",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 10,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: the range has one period too many",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 10,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: the range has one period too few",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 10,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[complete-in-any-order]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: the gap names the first period twice",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: the gap is worded another way",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: a repeated row is not counted",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: an absent cell is not counted",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 5,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: a cell that is absent in two periods counts once",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: a repeat is named before a gap",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: an absent cell is named before a repeat",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows_complete: the first absent cell is the first cell, not the first period",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]"
+  ]
+ },
+ {
+  "change": "rows_complete: the last repeat is named, not the first",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows_complete: the repeat names its own row as the first",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows_complete: the repeat names the two rows the wrong way round",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows_complete: the week label has the calendar year, not the ISO year",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]"
+  ]
+ },
+ {
+  "change": "rows_complete: the week number is not padded",
+  "functions": [
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]"
+  ]
+ },
+ {
+  "change": "rows_complete: a week is labelled as a day",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]"
+  ]
+ },
+ {
+  "change": "rows_complete: a cell is written with a comma",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]"
+  ]
+ },
+ {
+  "change": "rows_complete: a cell is written without its dimension",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_rows_complete_judges_periods_repeats_and_cells"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+   "tests/test_quality.py::test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: a table with no total row passes",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: a table with no total row gives another reason",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[no-total-row]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: no row is a total row",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: only the last cell of a period counts",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_parts_sum_to_total_compares_each_period_exactly",
+   "test_the_case_gives_three_passed_four_not_checkable_and_none_failed"
+  ],
+  "failed": 6,
+  "ids": [
+   "tests/test_quality.py::test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: the cells are added as floats",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: a difference under one half is let through",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: a difference under a hundredth is let through",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: a period with no total row is judged against nothing",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: the latest period is named first",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: the first of two total rows counts, not the last",
+  "functions": [],
+  "failed": 0,
+  "ids": []
+ },
+ {
+  "change": "parts_sum_to_total: one period is worded another way",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: several periods are worded another way",
+  "functions": [
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[three-periods]"
+  ]
+ },
+ {
+  "change": "parts_sum_to_total: one period is worded as several",
+  "functions": [
+   "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family",
+   "test_parts_sum_to_total_compares_each_period_exactly"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row]",
+   "tests/test_quality.py::test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell]",
+   "tests/test_quality.py::test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]"
+  ]
+ },
+ {
+  "change": "window_shape: a window of five days is allowed",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]"
+  ]
+ },
+ {
+  "change": "window_shape: a window of six days is allowed",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]"
+  ]
+ },
+ {
+  "change": "window_shape: a window of a day is not allowed",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-day]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]"
+  ]
+ },
+ {
+  "change": "window_shape: a window of a week is not allowed",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 6,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: the length of the base is not looked at",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]"
+  ]
+ },
+ {
+  "change": "window_shape: the length of the current window is not looked at",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]"
+  ]
+ },
+ {
+  "change": "window_shape: the base is named before the current window",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]"
+  ]
+ },
+ {
+  "change": "window_shape: a window of the wrong length does not stop the questions",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]"
+  ]
+ },
+ {
+  "change": "window_shape: a base that is a week before is a question",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 7,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-day]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: a base is a week after",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 3,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-day]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]"
+  ]
+ },
+ {
+  "change": "window_shape: a week off the calendar is no question",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: the two bases are for the other lengths",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 7,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-day]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: the basis is compared with the base window",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]"
+  ]
+ },
+ {
+  "change": "window_shape: a basis that disagrees is no question",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]"
+  ]
+ },
+ {
+  "change": "window_shape: a window that is too long for its basis is the only question",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]"
+  ]
+ },
+ {
+  "change": "window_shape: a window that is too short for its basis is the only question",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 1,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]"
+  ]
+ },
+ {
+  "change": "window_shape: a question is of another kind",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 7,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: a question has another path",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 7,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: a long window is worded another way",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]"
+  ]
+ },
+ {
+  "change": "window_shape: a base is worded another way",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 4,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]"
+  ]
+ },
+ {
+  "change": "window_shape: a basis is worded another way",
+  "functions": [
+   "test_window_shape_gives_a_question_for_each_mismatch"
+  ],
+  "failed": 2,
+  "ids": [
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+   "tests/test_quality.py::test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]"
+  ]
+ }
+]

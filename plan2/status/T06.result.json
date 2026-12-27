@@ -1,0 +1,526 @@
+{
+ "id": "T06",
+ "title": "Additive contribution, shares and the crossed cells",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T06.md",
+ "source_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py"
+ ],
+ "test_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox/analyst-iv-diagnose/tests/test_decompose.py"
+ ],
+ "collected_tests": 39,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "window: W1 reads the base window and W0 the current one",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window (and 14 more)",
+   "caught": true
+  },
+  {
+   "change": "mean: the cells are divided by seven, not by the days of the window",
+   "caught_by": "test_a_window_is_the_sum_or_the_mean_of_its_days_or_its_period[mean-of-one-day-of-a-segment]",
+   "caught": true
+  },
+  {
+   "change": "mean: the (total) row is divided by seven, not by the days of the window",
+   "caught_by": "test_a_window_is_the_sum_or_the_mean_of_its_days_or_its_period[mean-of-one-day]",
+   "caught": true
+  },
+  {
+   "change": "mean: the cells are not divided",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "mean: the (total) row is not divided",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "sum: a sum is divided too",
+   "caught_by": "test_a_window_is_the_sum_or_the_mean_of_its_days_or_its_period[sum-of-seven-days]",
+   "caught": true
+  },
+  {
+   "change": "as_given: a period of the table is divided too",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-above-the-parts] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "days: the last day of the window is left out",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 9 more)",
+   "caught": true
+  },
+  {
+   "change": "days: the first day of the window is left out",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 9 more)",
+   "caught": true
+  },
+  {
+   "change": "days: rows of other periods are counted too",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 27 more)",
+   "caught": true
+  },
+  {
+   "change": "total row: a later (total) row replaces the earlier ones",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 6 more)",
+   "caught": true
+  },
+  {
+   "change": "cells: a later row of a cell replaces the earlier ones",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "total row: the cells are summed although the table has a (total) row",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-above-the-parts] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "total row: the (total) row is read although the table has none",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[no-total-row] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "total row: it is read as a cell, as the first of the two places reads it",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 11 more)",
+   "caught": true
+  },
+  {
+   "change": "total row: a table with no dimension has all its rows for total rows",
+   "caught_by": "test_a_week_table_without_a_dimension_has_its_movement_and_neither_split_nor_daily_series",
+   "caught": true
+  },
+  {
+   "change": "as_given: a window of any length is a day of a day table",
+   "caught_by": "test_a_window_the_table_cannot_value_is_refused_in_words[a-week-as-given-days]",
+   "caught": true
+  },
+  {
+   "change": "as_given: a window that is no period of the table is let through",
+   "caught_by": "test_a_window_the_table_cannot_value_is_refused_in_words[a-week-as-given-days] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "week table: a sum or a mean is let through",
+   "caught_by": "test_a_window_the_table_cannot_value_is_refused_in_words[weeks-summed]",
+   "caught": true
+  },
+  {
+   "change": "aggregation: none is let through",
+   "caught_by": "test_a_window_the_table_cannot_value_is_refused_in_words[none-given]",
+   "caught": true
+  },
+  {
+   "change": "segment: the pairs of a crossed cell are separated by a comma",
+   "caught_by": "test_a_segment_is_the_sum_of_its_cells[a-cell]",
+   "caught": true
+  },
+  {
+   "change": "segment: any pair of a crossed cell matches, not all",
+   "caught_by": "test_a_segment_is_the_sum_of_its_cells[a-cell]",
+   "caught": true
+  },
+  {
+   "change": "segment: the dimension is always the first column",
+   "caught_by": "test_a_segment_is_the_sum_of_its_cells[a-country] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "movement: the change is base minus current",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "movement: the percent is of the current value",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "movement: a zero base is divided by",
+   "caught_by": "test_a_window_with_nothing_in_it_has_no_shares_to_give_and_no_percent_from_zero[nothing-in-the-base]",
+   "caught": true
+  },
+  {
+   "change": "movement: the base is the current window",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "movement: the kind is another",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window",
+   "caught": true
+  },
+  {
+   "change": "movement: the age is 0",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window",
+   "caught": true
+  },
+  {
+   "change": "analyse: the top is 0",
+   "caught_by": "test_analyse_gives_the_movement_the_splits_and_nothing_of_the_other_kinds",
+   "caught": true
+  },
+  {
+   "change": "analyse: the splits are made with a sum",
+   "caught_by": "test_a_week_table_without_a_dimension_has_its_movement_and_neither_split_nor_daily_series",
+   "caught": true
+  },
+  {
+   "change": "analyse: the metric is not the header's",
+   "caught_by": "test_analyse_gives_the_movement_the_splits_and_nothing_of_the_other_kinds",
+   "caught": true
+  },
+  {
+   "change": "analyse: there is no daily series",
+   "caught_by": "test_the_daily_series_are_the_total_and_each_value_of_each_dimension (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "splits: the crossed split comes first",
+   "caught_by": "test_cuts_count_the_values_beyond_the_top_and_the_rows_stay_whole (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "splits: one dimension has a crossed split too",
+   "caught_by": "test_the_shares_are_the_explanatory_power_of_the_adtributor_paper[data-center] (and 15 more)",
+   "caught": true
+  },
+  {
+   "change": "splits: three dimensions are needed for a crossed split",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[crossed] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "crossed cell: the names of the dimensions are in the reverse order",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[crossed]",
+   "caught": true
+  },
+  {
+   "change": "crossed cell: the pairs are separated by a comma",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[crossed]",
+   "caught": true
+  },
+  {
+   "change": "dimension: every split reads the first column",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[country]",
+   "caught": true
+  },
+  {
+   "change": "dimension: a segment is named by its value alone",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 13 more)",
+   "caught": true
+  },
+  {
+   "change": "segments: only those of the base window",
+   "caught_by": "test_a_segment_in_one_window_only_is_kept_and_has_no_change_to_divide_by_when_it_enters[enters]",
+   "caught": true
+  },
+  {
+   "change": "segments: only those of the current window",
+   "caught_by": "test_a_segment_in_one_window_only_is_kept_and_has_no_change_to_divide_by_when_it_enters[exits]",
+   "caught": true
+  },
+  {
+   "change": "total: a window with nothing in it is let through",
+   "caught_by": "test_a_window_with_nothing_in_it_has_no_shares_to_give_and_no_percent_from_zero[nothing-in-the-base] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "net: base minus current",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 11 more)",
+   "caught": true
+  },
+  {
+   "change": "gross: the changes are not taken absolute",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[offsetting-segments-give-a-gross-above-the-net]",
+   "caught": true
+  },
+  {
+   "change": "gross floor: a net change at the floor is withheld",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[a-net-change-at-the-gross-floor-keeps-the-shares]",
+   "caught": true
+  },
+  {
+   "change": "gross floor: it never applies",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[offsetting-segments-give-a-gross-above-the-net]",
+   "caught": true
+  },
+  {
+   "change": "gross floor: a net change of zero is not withheld on its own",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[nothing-changed-is-not-a-division-by-zero]",
+   "caught": true
+  },
+  {
+   "change": "gross floor: the argument is not read",
+   "caught_by": "test_the_gross_floor_is_an_argument",
+   "caught": true
+  },
+  {
+   "change": "share floor: a change at the floor is withheld",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[a-change-at-the-share-floor-keeps-its-share]",
+   "caught": true
+  },
+  {
+   "change": "share floor: the argument is not read",
+   "caught_by": "test_the_cells_the_shares_and_the_total_row_add_up_exactly (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "share floor: a tenth of the gross change, not of the net",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[the-share-floor-is-a-tenth-of-the-net-not-of-the-gross]",
+   "caught": true
+  },
+  {
+   "change": "share floor: it never applies",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "gross floor: the shares of a withheld dimension are kept",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[offsetting-segments-give-a-gross-above-the-net] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "a withheld share is zero, not absent",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 8 more)",
+   "caught": true
+  },
+  {
+   "change": "own change: a zero base gives zero",
+   "caught_by": "test_a_segment_in_one_window_only_is_kept_and_has_no_change_to_divide_by_when_it_enters[enters]",
+   "caught": true
+  },
+  {
+   "change": "own change: over the current value",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "contribution: over the current total",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "share of change: over the base total",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 11 more)",
+   "caught": true
+  },
+  {
+   "change": "share_base: over the current total",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "share_current: over the base total",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "rank: by the signed change, the most negative first",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[crossed] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "rank: the smallest absolute change first",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 8 more)",
+   "caught": true
+  },
+  {
+   "change": "rank: ties in the order of the file, not by name",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[no-net-change-and-a-tie-ranked-by-name]",
+   "caught": true
+  },
+  {
+   "change": "rank: ties by name, last first",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[no-net-change-and-a-tie-ranked-by-name] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "rank: the first is 0",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 9 more)",
+   "caught": true
+  },
+  {
+   "change": "cuts: one too many",
+   "caught_by": "test_cuts_count_the_values_beyond_the_top_and_the_rows_stay_whole",
+   "caught": true
+  },
+  {
+   "change": "cuts: one too few",
+   "caught_by": "test_cuts_count_the_values_beyond_the_top_and_the_rows_stay_whole",
+   "caught": true
+  },
+  {
+   "change": "cuts: negative when everything is within the top",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "cuts: the rows beyond the top are dropped",
+   "caught_by": "test_cuts_count_the_values_beyond_the_top_and_the_rows_stay_whole",
+   "caught": true
+  },
+  {
+   "change": "residual: the parts minus the (total) row, as the stub's comment says",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-above-the-parts] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "residual: the parts of the current window only",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "residual: given although the table has no (total) row",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[no-total-row]",
+   "caught": true
+  },
+  {
+   "change": "residual: never given",
+   "caught_by": "test_the_case_splits_by_platform_by_country_and_by_cell[platform] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "daily: a week table has a series",
+   "caught_by": "test_a_week_table_without_a_dimension_has_its_movement_and_neither_split_nor_daily_series",
+   "caught": true
+  },
+  {
+   "change": "daily: the (total) rows are not the series `all`",
+   "caught_by": "test_the_daily_series_are_the_total_and_each_value_of_each_dimension (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "daily: `all` also adds the cells when the table has (total) rows",
+   "caught_by": "test_the_daily_series_are_the_total_and_each_value_of_each_dimension (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "daily: a value is named by itself alone",
+   "caught_by": "test_the_daily_series_are_the_total_and_each_value_of_each_dimension",
+   "caught": true
+  },
+  {
+   "change": "daily: a later row of a day replaces the earlier ones",
+   "caught_by": "test_the_daily_series_are_the_total_and_each_value_of_each_dimension (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "share floor: the floor is a hair lower, 99/100 of a tenth",
+   "caught_by": "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[a-change-under-the-share-floor-is-withheld]",
+   "caught": true
+  },
+  {
+   "change": "as_given: a one-day window of a day table is refused",
+   "caught_by": "test_a_window_is_the_sum_or_the_mean_of_its_days_or_its_period[the-day-as-given]",
+   "caught": true
+  },
+  {
+   "change": "total: only the base window is checked",
+   "caught_by": "test_a_window_with_nothing_in_it_has_no_shares_to_give_and_no_percent_from_zero[nothing-in-current]",
+   "caught": true
+  },
+  {
+   "change": "daily: the (total) rows are ignored, the series all is the sum of the cells",
+   "caught_by": "test_the_daily_total_is_the_total_row_else_the_sum_of_the_cells[the-total-row-when-given]",
+   "caught": true
+  },
+  {
+   "change": "daily: no series all when the table has no (total) row",
+   "caught_by": "test_the_daily_total_is_the_total_row_else_the_sum_of_the_cells[else-the-sum-of-the-cells]",
+   "caught": true
+  },
+  {
+   "change": "exactness: the contribution is rounded to six places",
+   "caught_by": "test_the_cells_the_shares_and_the_total_row_add_up_exactly",
+   "caught": true
+  },
+  {
+   "change": "exactness: the share of the change is rounded to six places",
+   "caught_by": "test_the_cells_the_shares_and_the_total_row_add_up_exactly",
+   "caught": true
+  },
+  {
+   "change": "exactness: the base share is rounded to six places",
+   "caught_by": "test_the_cells_the_shares_and_the_total_row_add_up_exactly (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "exactness: the percent change of the movement goes through a float",
+   "caught_by": "test_the_movement_of_the_headline_is_the_current_window_against_the_base_window (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "residual: never below zero",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-below-the-parts]",
+   "caught": true
+  },
+  {
+   "change": "residual: never above zero",
+   "caught_by": "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-above-the-parts]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "test_a_window_is_the_sum_or_the_mean_of_its_days_or_its_period[mean-of-seven-days] (the mean of a week, 39,821/7 and 36,641/7): the movement test reads the same two values through the same code and refused every change this row refused (0 refused by it alone in the 79-change campaign); replaced by the row mean-of-one-day-of-a-segment, which closes the one real gap of the first campaign (the cells of a one-day window read with mean were divided by seven and no test noticed).",
+  "test_the_split_of_a_day_pair_is_the_same_whatever_the_aggregation (3 rows, written for that gap and not kept): its sum and as_given rows refused nothing that its mean row did not, and the mean row is the segment row above; dropped for it.",
+  "test_a_segment_is_the_sum_of_its_cells[a-platform]: the country row and the crossed-cell row run the same parsing and refused every change it refused (0 alone).",
+  "test_swapping_the_windows_negates_every_change_and_keeps_every_share (the whole test): it refused 4 changes, each also refused by the case's rows, the Adtributor rows or the exact identities (0 alone); the reference figures pin each sign.",
+  "test_a_floor_withholds_a_share_and_a_withheld_share_is_absent_not_zero[a-one-segment-drop-is-rank-one]: it refused 10 changes, 0 alone; rank 1 and the withheld small segments are asserted by the case's rows and by the other floor rows.",
+  "test_the_residual_is_the_total_rows_change_less_the_parts_and_the_total_row_wins[a-total-row-that-agrees]: it refused 7 changes, 0 alone; the case's splits assert a residual of 0 against a total row that agrees.",
+  "test_the_movement_of_the_headline_over_each_pair_of_windows[base-against-before] (the second pair of windows, 5,681 to 5,688.7): the same call as the first pair on other dates, the same 12 changes refused, 0 alone; the test is now one row.",
+  "test_cuts_count_the_values_beyond_the_top_and_the_rows_stay_whole[all-within-the-top]: it refused 4 changes, 0 alone; the row with a top of 3 covers the clamp at 0 and the count, and the analyse test asserts 0 cuts under the top of ten.",
+  "test_a_week_table_has_no_daily_series: merged into the test of the table with no dimension (also a week table), which now asserts daily == {}; the change 'a week table has a series' is still refused.",
+  "Evidence: the 79 changes tried before these cuts are all still refused by the final tests (final campaign: 90 changes, 90 refused, 11 of them added after the cuts at the edges); what the cuts no longer assert is listed under unverified."
+ ],
+ "contract_changes": [
+  {
+   "name": "AdditiveSplit.residual (comment of the stub)",
+   "was": "parts minus the (total) row; only with a (total) row",
+   "now": "the (total) row's change minus the parts'; only with a (total) row",
+   "why": "the contract defines the residual as the total row's change less the sum of the segments' changes; the stub's comment had the opposite sign, and the sign is asserted by the residual rows"
+  },
+  {
+   "name": "AdditiveSplit.cuts (comment of the stub)",
+   "was": "number of segments",
+   "now": "number of segments beyond `top`, which the ledger folds into (other)",
+   "why": "completes the cut-off comment: the rows hold every segment (the printed table holds every row), cuts counts those beyond top, and the (other) entry is the entries task's"
+  },
+  {
+   "name": "decompose.py stub functions ratio_splits, total_effects, two_factor_split, shapley and funnel",
+   "was": "stubs that raise NotImplementedError",
+   "now": "not in the module until the ratio and funnel task adds them with their bodies; the dataclasses RatioRow, RatioSplit, TotalEffects and FunnelStep are declared now",
+   "why": "nothing committed raises NotImplementedError (the rule for stubs), and computed_table imports the dataclasses, so they must exist from this task on"
+  }
+ ],
+ "deviations_from_task": [
+  "Tests cut that the task entry lists as guarded behaviours: 'swapping base and current negates' (the swap test), the planted case 'a one-segment drop is rank 1' (a row of the floors test) and 'movement() on W1 and W0' (the W0 pair row); each refused no change that another test did not also refuse (see cuts). 'Offsetting segments give a gross above the net' and the W1 movement stay.",
+  "Sizes above the entry's estimates: decompose.py 351 lines (estimate 150: all eight dataclasses of the stub are declared, the refusals in words, the daily series) and tests/test_decompose.py 511 lines (estimate 260: every reference figure of the case, the three vectors of the paper and both sides of each floor are typed).",
+  "analyse also fills `daily` (day-grain tables only: `all` and each dimension=value); the entry does not say which task fills it and no later task would.",
+  "The entry's contract_refs name 4.5 for the crossed cells; in the committed contract they are in 4.4 (4.5 is ratio and funnel), so the section cites 4.1 and 4.4.",
+  "The entry says segments outside the top ten are summarised; here the rows hold every segment and `cuts` counts those beyond `top`, and the (other) row is the entries task's (the contract says the printed table holds every row).",
+  "The advertisers of the Adtributor example are named ad1 to ad4 in the test, because the notes' labels look like labels of the plan's own working files."
+ ],
+ "notes_for_later_tasks": [
+  "T07 (computed_table): AdditiveSplit.rows hold EVERY segment, ranked 1..n by absolute change then name; cuts = max(0, len(rows) - top) counts those beyond the top, and the (other) entry is T07's to fold from rows[top:]. share_of_change None means withheld (no share words); own_change_pct is None when the base is 0; contribution_pp, own_change_pct and the shares are FRACTIONS (contribution_pp = change / total base, so multiply by 100 when a figure is written as points or percent); residual is None without a (total) row; the crossed split has dim '(crossed)' and its rows are named like 'platform=iOS;country=US', in column order.",
+  "T07 and the later users of Analysis.daily: it is {} for a week-grain table; for a day-grain one it holds 'all' (the (total) rows when the table has them, else the sum of the cells) and each 'dimension=value', one Fraction per day.",
+  "T10 (pipeline): the refusals of this module are ValueError with these words: 'an additive breakdown needs an aggregation: sum, mean or as_given' (header.aggregation is None); 'a week-grain breakdown needs aggregation as_given, not <sum|mean>'; 'aggregation as_given reads one period of the table, and <window> is not one <day|week>'; '<dimension>: the total of the base|current window is 0, so no share is defined'. window_shape and the header stop most of them first; turn the rest into questions or exit codes, or catch them.",
+  "T11 (ratio and funnel): RatioRow, RatioSplit, TotalEffects and FunnelStep are ALREADY declared in decompose.py (T07 imports them, so this task had to declare them); the T11 entry says 'add' them, so add only the functions (ratio_splits, total_effects, two_factor_split, shapley, funnel) and extend analyse (it asserts header.aggregation is not None, and returns ratio=(), effects=None, funnel=()). window_value(data, windows, aggregation=, which='W1' or 'W0', seg='all' or 'dimension=value' or 'dimension=value;dimension=value') gives the current or the base window; analyse the pair W0 by passing build_windows(windows.base, windows.before, windows.basis). _values (private) returns the cells and the (total) row of one window.",
+  "A mean divides by window.days, not by the days that have rows (a table with a hole is stopped by rows_complete before decompose runs); a window's total is the (total) row when the table has one and the sum of the cells when it has not, and the movement and the residual use the same rule through Breakdown.has_total_row().",
+  "additive_splits(..., share_floor=, gross_floor=) take Fractions and default to SHARE_FLOOR and GROSS_FLOOR of parameters.py; passing 0 for both gives every share (the exact identities are tested that way). A segment that one window lacks is kept, with 0 for that window.",
+  "tests/test_decompose.py has a local `weeks` fixture factory (a table of two ISO weeks, one period each, built from the columns and a base and a current dict, with an optional (total) cell) and the helpers `places` and `shown`; later tests of the splits can copy them."
+ ],
+ "unverified": [
+  "The three Adtributor vectors are typed from the notes this plan was built from, which cite the paper's Tables 2 to 4; the paper could not be read offline, so the vectors were checked against the formula (forecasts add up to 100, actuals to 50, every share is (A - F) / (A total - F total)) and not against the paper.",
+  "The whole suite (python -m pytest -q && ruff check src tests) and a replay of the section were not run, since a second writer shares the sandbox; only tests/test_decompose.py, ruff check and ruff format --check on the two files, check_sections and the hand-made changes were run.",
+  "The hand-made changes are not exhaustive. After the cuts these are no longer asserted: the symmetry of a swap of base and current, the movement of the pair W0 (5,681 to 5,688.7), the one-segment drop as a scenario, and the split of a day pair under sum and as_given (only the mean over one day of a segment is).",
+  "Nothing consumes decompose.py yet: that T07, T10 and T11 can use these shapes as they are (rows holding every segment, ValueError refusals, W0 by shifted windows, the daily keys, fractions for contribution_pp) is unverified.",
+  "mypy --strict was run clean on a private copy of decompose.py (system mypy, imports followed silently); the project has no type-check step, and the test file was not type-checked.",
+  "Step 6 (git add and commit) and the whole-suite command of Step 4 are shown in the section and were not run."
+ ]
+}

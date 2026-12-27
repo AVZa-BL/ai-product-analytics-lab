@@ -1,0 +1,872 @@
+[
+ {
+  "change": "number: the digits of other scripts are digits",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[digit-of-another-script]",
+  "caught": true
+ },
+ {
+  "change": "number: an exponent is allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[exponent]",
+  "caught": true
+ },
+ {
+  "change": "number: a plus sign is allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[plus-sign]",
+  "caught": true
+ },
+ {
+  "change": "number: a point with no decimals is allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[point-and-no-decimals]",
+  "caught": true
+ },
+ {
+  "change": "number: a point with no whole part is allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[point-and-no-whole-part] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "number: a fraction is allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[fraction]",
+  "caught": true
+ },
+ {
+  "change": "number: underscores are allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[underscore]",
+  "caught": true
+ },
+ {
+  "change": "number: a minus sign is not allowed",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell]",
+  "caught": true
+ },
+ {
+  "change": "number: several minus signs are allowed",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[two-minus-signs]",
+  "caught": true
+ },
+ {
+  "change": "number: only the start of the cell is matched",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[exponent] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "number: any part of the cell is matched",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[exponent] (and 11 more)",
+  "caught": true
+ },
+ {
+  "change": "number: a comma is a decimal comma only with one or two digits after it",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+  "caught": true
+ },
+ {
+  "change": "number: a comma is never a decimal comma",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[decimal-comma] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "number: the two refusals exchange their words",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[exponent] (and 15 more)",
+  "caught": true
+ },
+ {
+  "change": "number: the value is a float",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "refusal: an empty cell is shown as nothing",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[empty] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "number: a number in parentheses is negative",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[parentheses]",
+  "caught": true
+ },
+ {
+  "change": "number: a trailing minus sign is a minus sign",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[trailing-minus]",
+  "caught": true
+ },
+ {
+  "change": "number: a comma with one or two digits after it is a decimal comma and is read",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[decimal-comma]",
+  "caught": true
+ },
+ {
+  "change": "number: a comma with three digits after it is a thousands separator and is dropped",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[thousands-comma]",
+  "caught": true
+ },
+ {
+  "change": "number: a text with no digit is read as zero",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[text] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "period: a date is read by Python's own reader (it takes 20261123)",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[weeks] (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "period: any range is a week",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+  "caught": true
+ },
+ {
+  "change": "period: a range of seven days from a Monday is a week, as its label says",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[a-range-that-is-a-whole-week]",
+  "caught": true
+ },
+ {
+  "change": "period: a week is kept as its first day",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[weeks] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "period: the grain is the grain of the latest row",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "period: a second grain is let through",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "period: the two grains are named the wrong way round",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[a-week-among-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "period: a date written with slashes is read, day first",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[slashes]",
+  "caught": true
+ },
+ {
+  "change": "period: the words of the refusal name only dates",
+  "caught_by": "test_a_period_that_is_not_one_iso_grain_is_refused[no-day] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: a table with no period column is read",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[no-period]",
+  "caught": true
+ },
+ {
+  "change": "columns: a numerator with no denominator is let through",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[numerator-alone] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: the lone numerator asks for a numerator",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[numerator-alone] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: a value column beside a numerator and a denominator is let through",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[value-and-both]",
+  "caught": true
+ },
+ {
+  "change": "columns: a table with neither a value nor a pair is let through",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[no-value]",
+  "caught": true
+ },
+ {
+  "change": "columns: a value column beside a lone numerator is told as a value column beside a pair",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[value-and-numerator]",
+  "caught": true
+ },
+ {
+  "change": "columns: a dimension called like a reserved name is let through",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[dimension-called-Period] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: the reserved names are listed in another order",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[dimension-called-Period] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: step is not a reserved name",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[dimension-called-Period] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: the reserved names are not named in the refusal",
+  "caught_by": "test_columns_that_make_no_breakdown_are_refused[dimension-called-Period] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "columns: a ratio or a funnel table is told apart the other way round",
+  "caught_by": "a line that only the task that reads ratio and funnel tables reaches: that task replaces it, and no test of this task sends such a table",
+  "caught": false
+ },
+ {
+  "change": "columns: a ratio or a funnel table is refused in other words",
+  "caught_by": "a line that only the task that reads ratio and funnel tables reaches: that task replaces it, and no test of this task sends such a table",
+  "caught": false
+ },
+ {
+  "change": "columns: a ratio or a funnel table is read as an additive one",
+  "caught_by": "a line that only the task that reads ratio and funnel tables reaches: that task replaces it, and no test of this task sends such a table",
+  "caught": false
+ },
+ {
+  "change": "rows: the first row of data is row 1",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 26 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: the reserved columns are dimensions too",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 16 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: the dimensions are put in alphabetical order",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: the rows are put in the order of their periods",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: a repeated row is dropped",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: the line of a row is the line of the table, not of the file",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: only the first 300 rows are read (a whole number of days)",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "rows: an absent cell is filled with zero",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "refusal: the cap is one problem too many",
+  "caught_by": "test_only_the_first_twenty_problems_are_kept",
+  "caught": true
+ },
+ {
+  "change": "refusal: the cap is one problem too few",
+  "caught_by": "test_only_the_first_twenty_problems_are_kept",
+  "caught": true
+ },
+ {
+  "change": "refusal: several problems are not counted",
+  "caught_by": "test_several_bad_cells_are_counted_and_the_first_is_named (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "refusal: one problem is also told as a count",
+  "caught_by": "test_a_value_outside_the_number_grammar_is_refused[exponent] (and 19 more)",
+  "caught": true
+ },
+ {
+  "change": "refusal: the count is of rows, not of cells",
+  "caught_by": "test_several_bad_cells_are_counted_and_the_first_is_named",
+  "caught": true
+ },
+ {
+  "change": "refusal: the count message is worded another way",
+  "caught_by": "test_several_bad_cells_are_counted_and_the_first_is_named (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "refusal: the problems are not kept on the error",
+  "caught_by": "test_several_bad_cells_are_counted_and_the_first_is_named (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods(): the periods come in the order of the file",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods(): a period comes once for each row",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 10 more)",
+  "caught": true
+ },
+ {
+  "change": "has_total_row: one column with (total) is enough",
+  "caught_by": "test_a_total_row_has_total_in_every_dimension_column[total-in-one-column-only]",
+  "caught": true
+ },
+ {
+  "change": "has_total_row: every row must be a total row",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "has_total_row: a table with no dimension column has a total row",
+  "caught_by": "test_a_total_row_has_total_in_every_dimension_column[no-dimension-column]",
+  "caught": true
+ },
+ {
+  "change": "has_total_row: the total is spelled with a capital",
+  "caught_by": "test_the_case_breakdown_is_read_whole (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed partial_window withholds every window pair",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[partial_window]",
+  "caught": true
+ },
+ {
+  "change": "table: a failed partial_window allows fix_tracking",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[partial_window] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed partial_window does not withhold the lifecycle",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[partial_window] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed rows_complete withholds the W1 entries only",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[rows_complete]",
+  "caught": true
+ },
+ {
+  "change": "table: a failed rows_complete allows investigate",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[rows_complete] (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed parts_sum_to_total allows provide_data",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[parts_sum_to_total] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed parts_sum_to_total withholds the movement family only",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[parts_sum_to_total] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "table: the funnel is not one of the families",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[partial_window] (and 16 more)",
+  "caught": true
+ },
+ {
+  "change": "table: a failed late_arriving_data allows fix_tracking",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[late_arriving_data]",
+  "caught": true
+ },
+ {
+  "change": "table: a failed definition_or_tracking_change withholds every family",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[definition_or_tracking_change]",
+  "caught": true
+ },
+ {
+  "change": "table: a failed players_tie_out withholds nothing",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[players_tie_out]",
+  "caught": true
+ },
+ {
+  "change": "table: window_shape allows an action",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[window_shape]",
+  "caught": true
+ },
+ {
+  "change": "table: rows_complete is called incomplete rows",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[rows_complete]",
+  "caught": true
+ },
+ {
+  "change": "table: players_tie_out is called players tie out",
+  "caught_by": "test_one_row_of_the_names_and_the_withholds_table[players_tie_out]",
+  "caught": true
+ },
+ {
+  "change": "needs: partial_window",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "needs: rows_complete",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "needs: parts_sum_to_total",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "needs: late_arriving_data",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "needs: definition_or_tracking_change",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "needs: players_tie_out",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "check: a passed check keeps its needs",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "check: a failed check has no needs",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period] (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "check: a check that cannot be run withholds",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "check: a check that cannot be run allows an action",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "check: every check withholds",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "check: the action is typed in the check, not read from the table",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "check: the families are the nine, not the row of the table",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "run: window_shape has not passed",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 23 more)",
+  "caught": true
+ },
+ {
+  "change": "run: rows_complete and parts_sum_to_total change places",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "run: late_arriving_data passes",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "run: late_arriving_data gives another reason",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "run: players_tie_out fails",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "run: players_tie_out gives another reason",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "run: the change log that was given is not looked at",
+  "caught_by": "test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]",
+  "caught": true
+ },
+ {
+  "change": "run: an empty change log is no change log",
+  "caught_by": "test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]",
+  "caught": true
+ },
+ {
+  "change": "run: no change log gives another reason",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed",
+  "caught": true
+ },
+ {
+  "change": "run: a log with no such row gives another reason",
+  "caught_by": "test_a_check_whose_input_is_not_there_cannot_be_run[a-log-with-no-such-row]",
+  "caught": true
+ },
+ {
+  "change": "run: an absent breakdown is not looked for in rows_complete",
+  "caught_by": "test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-complete]",
+  "caught": true
+ },
+ {
+  "change": "run: an absent breakdown gives another reason in parts_sum_to_total",
+  "caught_by": "test_a_check_whose_input_is_not_there_cannot_be_run[no-table-to-sum]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: as_of on the last day is enough",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-on-the-last-day] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: only an as_of that is the last day is too early",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: data_through must be exactly midnight",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[well-after-midnight]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: as_of the day after the last day is too early",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[no-data-through] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: as_of is judged only when data_through is not given",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[as-of-fails-whatever-data-through-says]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: the last day is the last day of the base window",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: midnight is too early",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exactly-midnight]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: the end of the last day is its last minute",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: data_through is not compared",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]",
+  "caught": true
+ },
+ {
+  "change": "partial_window: no data_through passes",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: no data_through fails",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: as_of gives another reason",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[exported-before-the-last-day] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: no data_through gives another reason",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "partial_window: data_through gives another reason",
+  "caught_by": "test_partial_window_needs_the_day_after_the_last_day[a-minute-short-of-midnight]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a table with holes passes",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: several holes are named by the first only",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the count is worded another way",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: weeks are counted as days",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: days are counted as weeks",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the range has one period too many",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the range has one period too few",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the gap names the first period twice",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the gap is worded another way",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a repeated row is not counted",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: an absent cell is not counted",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-cell] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a cell that is absent in two periods counts once",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a repeat is named before a gap",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[three-gaps-a-repeat-and-a-cell-absent-twice]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: an absent cell is named before a repeat",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the first absent cell is the first cell, not the first period",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-cell-that-starts-late-and-one-that-stops-early]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the last repeat is named, not the first",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-row-three-times-before-an-absent-cell]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the repeat names its own row as the first",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the repeat names the two rows the wrong way round",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the week label has the calendar year, not the ISO year",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: the week number is not padded",
+  "caught_by": "test_rows_complete_judges_periods_repeats_and_cells[a-week-between-two-years]",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a week is labelled as a day",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-missing-period] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a cell is written with a comma",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "rows_complete: a cell is written without its dimension",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a table with no total row passes",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a table with no total row gives another reason",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[no-total-row]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: no row is a total row",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: only the last cell of a period counts",
+  "caught_by": "test_the_case_gives_three_passed_four_not_checkable_and_none_failed (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: the cells are added as floats",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[exact-decimals]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a difference under one half is let through",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a difference under a hundredth is let through",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[a-thousandth-apart]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a period with no total row is judged against nothing",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[an-absent-total-row]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: the latest period is named first",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: the first of two total rows counts, not the last",
+  "caught_by": "not observable: a repeated total row fails rows_complete, which withholds the same families and allows the same action, so which of the two rows the sum is compared with is left open",
+  "caught": false
+ },
+ {
+  "change": "parts_sum_to_total: one period is worded another way",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: several periods are worded another way",
+  "caught_by": "test_parts_sum_to_total_compares_each_period_exactly[three-periods]",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: one period is worded as several",
+  "caught_by": "test_a_hole_in_the_table_fails_its_check_and_withholds_every_family[a-repeated-row] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window of five days is allowed",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window of six days is allowed",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-base-of-six-days]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window of a day is not allowed",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-day] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window of a week is not allowed",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: the length of the base is not looked at",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: the length of the current window is not looked at",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: the base is named before the current window",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window of the wrong length does not stop the questions",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a base that is a week before is a question",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a base is a week after",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a week off the calendar is no question",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week-before-the-calendar]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: the two bases are for the other lengths",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: the basis is compared with the base window",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-base-of-one-day-for-a-week]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a basis that disagrees is no question",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window that is too long for its basis is the only question",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-base-and-a-basis-that-are-wrong]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a window that is too short for its basis is the only question",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis]",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a question is of another kind",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a question has another path",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a long window is worded another way",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[windows-of-five-days] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a base is worded another way",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-base-a-day-late] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "window_shape: a basis is worded another way",
+  "caught_by": "test_window_shape_gives_a_question_for_each_mismatch[a-week-against-a-day-basis] (and 1 more)",
+  "caught": true
+ }
+]

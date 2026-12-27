@@ -1,0 +1,7 @@
+23:13:41 started: read decisions, task entry, contract 4.3/5, design 11/12, notes; rank.py absent in sandbox; no tests yet
+23:19:55 tests written: tests/test_onset.py (4 tests; hand-built weekday series in both directions, k_weeks reach, case series)
+23:20:27 red run saved: sections/T13.red.txt (collection error, no module analyst_iv_diagnose.rank)
+23:22:28 code written: src/analyst_iv_diagnose/rank.py (OnsetValue, Direction, OnsetResult, find_onset)
+23:27:12 green: 32 tests pass; ruff check and format clean on rank.py and tests/test_onset.py (rows adjusted: step(0), move 3..13; a missing-day test added)
+23:44:11 mutations: 54 hand-made changes of rank.py, all refused (work/T13/mutations.json); cut 3 rows after the first pass (step 3, step 4, fifth week), restored the low-day row
+23:52:12 section expanded: sections/T13.md checked (2 file blocks, 0 problems); 28 tests pass, ruff clean on both files

@@ -1,0 +1,10 @@
+<<<<<<< OLD
+so are the test of an empty header in order and the test of its one form;
+=======
+so are the test of an empty header in order and the test of its one form (the test of the empty header);
+>>>>>>> NEW
+<<<<<<< OLD
+Two of the changes (a window asked for without its flag, and every key asked for with it) are refused only by the test of the empty header.
+=======
+Every change that a test or a row not in the task refuses is refused by the 32 tests, and two of those changes (a window asked for without its flag, and every key asked for with it) are refused only by the test of the empty header. The 32 tests refuse 192 of the 193 changes, the one exception being the equivalent change above.
+>>>>>>> NEW

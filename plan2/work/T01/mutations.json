@@ -1,0 +1,282 @@
+[
+ {
+  "change": "sim.py: the iOS tutorial factor TUTORIAL_D1 1.05 -> 1.06",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the Android factor ANDROID_D1 1.03 -> 1.04",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the acquisition pause starts a day later (2026-11-24)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the random generator is seeded with seed + 1",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the weekly install trend 0.0025 -> 0.0026",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the pause applies from the day after UA_PAUSE (>= becomes >)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the tutorial applies from the day after its release (>= becomes >)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "sim.py: the daily activity ceiling min(0.97, pr) -> min(0.98, pr)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: one word of the brief (fell 8% -> fell 9%)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: the header's as_of 2026-12-01 -> 2026-12-02",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: the text of one change-log row",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: CSV line terminator \\n -> \\r\\n",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: the (total) rows of the breakdown are named (all)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: players sorted by id before date",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: last observable day of the retention table 2026-11-30 -> 2026-11-29",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: an unobservable retention cell is written 0 instead of blank",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: player ids written with five digits",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: the breakdown covers 97 days instead of 98",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: the players file starts one day later (w47 - 7 -> w47 - 6)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "make_files.py: a column of the change log renamed (rollout_share -> rollout)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: the first cohort day 2026-10-19 -> 2026-10-20",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: last observable day 2026-11-30 -> 2026-11-29",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: a column of the six-week table renamed (cohort_size -> cohort_n)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: CSV line terminator \\n -> \\r\\n",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: the all-platforms row leaves out the retained count",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "gen_retention.py: the six-week table is written as retention6.csv",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the seed-44 route runs make_files.py only",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the seed-44 route runs gen_retention.py first",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the folder of seed 44 gets one more file",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the folder of a seed is written again on every call (no cache)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: case_files() and case_files(44) are cached apart (no wrapper)",
+  "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the in-process route does not set the seed of make_files",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the in-process six-week table is built for seed 44",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the in-process route writes no six-week table",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the seed-44 route is taken for every seed",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: file_set ignores its seed",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: set A has no change log",
+  "caught_by": "test_a_file_set_holds_the_files_its_roles_name[A]",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: set B takes the six-week table",
+  "caught_by": "test_a_file_set_holds_the_files_its_roles_name[B]",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: set C also holds the players file",
+  "caught_by": "test_a_file_set_holds_the_files_its_roles_name[C]",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair has no players file",
+  "caught_by": "test_a_file_set_holds_the_files_its_roles_name[day_pair]",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: a role of a set points into the folder of the scripts",
+  "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair keeps the case header",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair header keeps its base line",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair header keeps its current line",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair header keeps basis week_over_week",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the day pair header loses its last newline",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: DAY_PAIR_FLAGS current 2026-11-29 -> 2026-11-28",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: DAY_PAIR_FLAGS base 2026-11-22 -> 2026-11-21",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited writes the file back into the case folder",
+  "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited writes under another name",
+  "caught_by": "test_a_file_set_holds_the_files_its_roles_name[day_pair]",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited does not apply the edit",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited changes the dict it was given and returns it",
+  "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited copies the other files of the set too",
+  "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: edited returns the paths of the original files",
+  "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+  "caught": true
+ },
+ {
+  "change": "case_data.py: the temporary folders are not removed at exit",
+  "caught_by": "test_the_folders_are_removed_when_the_process_ends",
+  "caught": true
+ },
+ {
+  "change": "case_numbers.py: the lag window L 14 -> 15 days",
+  "caught_by": "no test of this task runs case_numbers.py, a reference script that the task which deletes it runs against the real modules, so a changed constant is first seen there; its report on the case was compared once, byte for byte, with the original's.",
+  "caught": false
+ }
+]

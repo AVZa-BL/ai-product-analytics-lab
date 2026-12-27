@@ -1,0 +1,5 @@
+<<<<<<< OLD
+Five rows are not in the task:
+=======
+Five rows are cut from the task:
+>>>>>>> NEW

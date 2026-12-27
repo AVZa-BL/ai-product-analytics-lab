@@ -1,0 +1,577 @@
+[
+ {
+  "change": "diagnose.prepare: a ledger of exactly 400,000 characters stops the run (the limit is passed, not reached)",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[at-the-limit]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the limit constant is 400,001",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the stop over the limit carries the whole ledger and not the parsed entries",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the stop over the limit carries the computed results",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._too_large: the parts are named smallest first",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._too_large: a file's characters are those of its last entry, not the sum of its entries",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._too_large: a file's characters are its number of entries",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the entries that a failed check or a share floor withholds are not withheld",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the gate entries are not appended to the ledger",
+  "caught_by": "no event is logged yet, so gate_facts returns no entry; the first task with a change log (T27) is the first to see this line",
+  "caught": false
+ },
+ {
+  "change": "diagnose.prepare: every run is read by the gates as having a brief",
+  "caught_by": "tests/test_diagnose.py::test_a_header_and_a_breakdown_alone_make_a_run_with_no_brief_and_no_model",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: no run is read by the gates as having a brief",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the gates read the ledger before the withholding and not after it",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the lines of the header are not entries of the ledger",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: --current and --base are not handed to the header reader",
+  "caught_by": "tests/test_diagnose.py::test_the_flags_give_the_windows_when_the_header_gives_none",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: --base is not handed to the header reader",
+  "caught_by": "tests/test_diagnose.py::test_the_flags_give_the_windows_when_the_header_gives_none",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: a brief is never read for header lines",
+  "caught_by": "tests/test_diagnose.py::test_a_header_may_lead_the_brief",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: the whole brief is read as header lines, not its leading lines",
+  "caught_by": "tests/test_diagnose.py::test_a_header_may_lead_the_brief",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: the rest of the brief is read as header lines, not its leading lines",
+  "caught_by": "tests/test_diagnose.py::test_a_header_may_lead_the_brief",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: the source of leading lines is the brief's name alone",
+  "caught_by": "tests/test_diagnose.py::test_a_header_may_lead_the_brief",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: the source of a header file is the word header and not its name",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose._read_header: with no header and no brief the header has a line",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[neither-header-nor-brief]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: a run that stops after the header does not carry the header",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_is_not_stopped_holds_every_part_of_prepared",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: windows that do not fit stop the run with no question",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[no-breakdown-and-a-window-of-eight-days]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: a run that stops after the windows does not carry them",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_is_not_stopped_holds_every_part_of_prepared",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: a run that stops after the breakdown does not carry it",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_is_not_stopped_holds_every_part_of_prepared",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the checks are not carried into the Prepared of a run",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_is_not_stopped_holds_every_part_of_prepared",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: a run that stops with the questions of the header reader returns none",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[a-flag-and-the-header-disagree]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the files are held against the headline before the windows are looked at",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[no-breakdown-and-a-window-of-eight-days]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: the two refusals for a retention headline are made in the other order",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[a-breakdown-for-a-retention-headline]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: a missing breakdown is not refused",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[no-breakdown]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: the words of the refusal of a missing breakdown",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[no-breakdown]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: the words of the refusal of a breakdown for a retention headline",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[a-breakdown-for-a-retention-headline]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: the words of the refusal of a retention headline with no retention table",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[no-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: a breakdown given with a retention headline is not refused",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[a-breakdown-for-a-retention-headline]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._refuse_roles: a retention headline with no retention table is not refused",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[no-retention-table]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the path of the aggregation question",
+  "caught_by": "tests/test_diagnose.py::test_a_header_with_no_aggregation_asks_for_it",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the words of the aggregation question",
+  "caught_by": "tests/test_diagnose.py::test_a_header_with_no_aggregation_asks_for_it",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: an additive breakdown with no aggregation in the header is not asked about",
+  "caught_by": "tests/test_diagnose.py::test_a_header_with_no_aggregation_asks_for_it",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: any breakdown with no aggregation in the header is asked about, not only an additive one",
+  "caught_by": "only a ratio or a funnel breakdown can tell the two apart, and none can be run before the tasks that write their entries",
+  "caught": false
+ },
+ {
+  "change": "diagnose.prepare: a table that cannot give what the header asks of it raises ValueError and not InputError",
+  "caught_by": "tests/test_diagnose.py::test_a_file_that_does_not_fit_the_header_is_refused[a-week-from-a-table-of-days]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the movement is not handed to Computed",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the splits are not handed to Computed",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the ratio, effect, funnel and daily results of the analysis are not handed to Computed",
+  "caught_by": "an additive headline leaves the first three empty and no entry of this task is made from the daily series; the tasks that write those families are the first to see this",
+  "caught": false
+ },
+ {
+  "change": "diagnose.prepare: the checks are not handed to Computed",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the checks are run with no breakdown",
+  "caught_by": "tests/test_diagnose.py::test_a_table_with_holes_is_a_result_with_its_figures_withheld[a-day-with-no-rows]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: a run with no proposer is a run with a model unless --no-model says otherwise",
+  "caught_by": "tests/test_diagnose.py::test_a_header_and_a_breakdown_alone_make_a_run_with_no_brief_and_no_model",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the records of the files are not handed to the Diagnosis",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the notes of the door are not handed to the Diagnosis",
+  "caught_by": "tests/test_diagnose.py::test_what_a_word_brief_shows_as_a_picture_is_a_note_of_the_run",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the parameters are not handed to the Diagnosis",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the Diagnosis of a stopped run holds no questions",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[a-flag-and-the-header-disagree]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the result of a stopped run holds no questions",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[a-flag-and-the-header-disagree]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: a run that stops for answers is status ok",
+  "caught_by": "tests/test_diagnose.py::test_a_run_that_needs_answers_stops_before_it_computes[a-flag-and-the-header-disagree]",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the final text is not checked",
+  "caught_by": "tests/test_diagnose.py::test_a_final_text_that_leaves_out_a_blocker_line_is_a_bug",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the final text is checked against no line",
+  "caught_by": "tests/test_diagnose.py::test_a_final_text_that_leaves_out_a_blocker_line_is_a_bug",
+  "caught": true
+ },
+ {
+  "change": "diagnose.run_diagnosis: the lines that the final text lacks are found and let through",
+  "caught_by": "tests/test_diagnose.py::test_a_final_text_that_leaves_out_a_blocker_line_is_a_bug",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the last of the splits (the crossed cells) is not handed to Computed",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the first of the splits is not handed to Computed",
+  "caught_by": "tests/test_diagnose.py::test_the_case_is_read_in_order_computed_and_gated",
+  "caught": true
+ },
+ {
+  "change": "diagnose.prepare: the size of the ledger is its number of entries and not its characters",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._too_large: the kind of the question of a ledger over its limit is missing and not data",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose._too_large: the path of the question of a ledger over its limit",
+  "caught_by": "tests/test_diagnose.py::test_a_ledger_over_400000_characters_stops_with_a_question[one-over]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the kind of the aggregation question is data and not missing",
+  "caught_by": "tests/test_diagnose.py::test_a_header_with_no_aggregation_asks_for_it",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_OK is 1",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_TRIMMED is 6",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[trimmed]",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_BAD_INPUT is 6",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input]",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_INTERNAL is 6",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[internal_error]",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_MODEL is 6",
+  "caught_by": "tests/test_cli.py::test_the_version_and_the_help_go_to_stdout",
+  "caught": true
+ },
+ {
+  "change": "cli: EXIT_NEEDS_ANSWERS is 6",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[needs_answers]",
+  "caught": true
+ },
+ {
+  "change": "cli: the status ok exits 1",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: the status trimmed exits 0",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[trimmed]",
+  "caught": true
+ },
+ {
+  "change": "cli: the status needs_answers exits 2",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[needs_answers]",
+  "caught": true
+ },
+ {
+  "change": "cli: the help names the wrong thing in the status 5 line",
+  "caught_by": "tests/test_cli.py::test_the_version_and_the_help_go_to_stdout",
+  "caught": true
+ },
+ {
+  "change": "cli: the command is not required",
+  "caught_by": "tests/test_cli.py::test_what_argparse_refuses_is_status_2",
+  "caught": true
+ },
+ {
+  "change": "cli: --out is not required",
+  "caught_by": "tests/test_cli.py::test_python_dash_m_ends_with_the_status_of_main[diagnose]",
+  "caught": true
+ },
+ {
+  "change": "cli: --force turns force off",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]",
+  "caught": true
+ },
+ {
+  "change": "cli: --no-model turns no_model off",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]",
+  "caught": true
+ },
+ {
+  "change": "cli: there is no flag for the breakdown",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: there is no --base flag",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: the version line has no program name",
+  "caught_by": "tests/test_cli.py::test_the_version_and_the_help_go_to_stdout",
+  "caught": true
+ },
+ {
+  "change": "cli: progress and errors go to stdout",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: a listed problem has no indent",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input]",
+  "caught": true
+ },
+ {
+  "change": "cli: a folder that exists is refused as not a folder",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]",
+  "caught": true
+ },
+ {
+  "change": "cli: --force is not read by the cheap check of --out",
+  "caught_by": "tests/test_cli.py::test_force_replaces_the_results",
+  "caught": true
+ },
+ {
+  "change": "cli: results are in --out only when both files are",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]",
+  "caught": true
+ },
+ {
+  "change": "cli: an OSError of the cheap check of --out is not caught",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[out_name_too_long]",
+  "caught": true
+ },
+ {
+  "change": "cli: the words of the --out error",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[out_name_too_long]",
+  "caught": true
+ },
+ {
+  "change": "cli: the words of the refusal to replace results",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]",
+  "caught": true
+ },
+ {
+  "change": "cli: a role with no flag given is in the request with a value of None",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[only-out]",
+  "caught": true
+ },
+ {
+  "change": "cli: --current is not in the request",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]",
+  "caught": true
+ },
+ {
+  "change": "cli: --base is not in the request",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]",
+  "caught": true
+ },
+ {
+  "change": "cli: no_model is always true",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[only-out]",
+  "caught": true
+ },
+ {
+  "change": "cli: no_model is always false",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]",
+  "caught": true
+ },
+ {
+  "change": "cli: max_repairs is 3",
+  "caught_by": "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]",
+  "caught": true
+ },
+ {
+  "change": "cli: an InputError is not caught by the command",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input]",
+  "caught": true
+ },
+ {
+  "change": "cli: a single problem is listed under its message",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input_once]",
+  "caught": true
+ },
+ {
+  "change": "cli: two problems are not listed",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input]",
+  "caught": true
+ },
+ {
+  "change": "cli: the problems of an error are never listed",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unreadable_input]",
+  "caught": true
+ },
+ {
+  "change": "cli: an OSError of the write is not caught",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unwritable_out]",
+  "caught": true
+ },
+ {
+  "change": "cli: results are always replaced when they are written",
+  "caught_by": "tests/test_cli.py::test_results_that_appear_while_the_run_works_are_not_overwritten_either",
+  "caught": true
+ },
+ {
+  "change": "cli: results are never replaced when they are written",
+  "caught_by": "tests/test_cli.py::test_force_replaces_the_results",
+  "caught": true
+ },
+ {
+  "change": "cli: the count of sentences in the trimmed status",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[trimmed]",
+  "caught": true
+ },
+ {
+  "change": "cli: the trimmed form of the status line is written for the status ok",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: the status line names the folder by its last part only",
+  "caught_by": "tests/test_cli.py::test_the_case_through_the_command",
+  "caught": true
+ },
+ {
+  "change": "cli: every status exits 0",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[needs_answers]",
+  "caught": true
+ },
+ {
+  "change": "cli: argparse's exit is not turned into a return code",
+  "caught_by": "tests/test_cli.py::test_what_argparse_refuses_is_status_2",
+  "caught": true
+ },
+ {
+  "change": "cli: --version and --help return 2",
+  "caught_by": "tests/test_cli.py::test_the_version_and_the_help_go_to_stdout",
+  "caught": true
+ },
+ {
+  "change": "cli: a bug is not caught by main",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[internal_error]",
+  "caught": true
+ },
+ {
+  "change": "cli: the internal error line has no exception type",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[internal_error]",
+  "caught": true
+ },
+ {
+  "change": "cli: a bug exits 2",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[internal_error]",
+  "caught": true
+ },
+ {
+  "change": "cli: the program is named analyst-iv in the usage line",
+  "caught_by": "tests/test_cli.py::test_what_argparse_refuses_is_status_2",
+  "caught": true
+ },
+ {
+  "change": "cli: a file given as --out is not refused before the run",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[a-file]",
+  "caught": true
+ },
+ {
+  "change": "cli: only the first of the two result files holds a run back",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[json]",
+  "caught": true
+ },
+ {
+  "change": "cli: only the second of the two result files holds a run back",
+  "caught_by": "tests/test_cli.py::test_results_are_not_overwritten_without_force[markdown]",
+  "caught": true
+ },
+ {
+  "change": "cli: only results that already exist are a bad --out when writing, any other failure to write is a bug",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[unwritable_out]",
+  "caught": true
+ },
+ {
+  "change": "__main__: the status of main is not the status of the process",
+  "caught_by": "tests/test_cli.py::test_python_dash_m_ends_with_the_status_of_main[diagnose]",
+  "caught": true
+ },
+ {
+  "change": "__main__: the process ends with status 2 whatever main returns",
+  "caught_by": "tests/test_cli.py::test_python_dash_m_ends_with_the_status_of_main[version]",
+  "caught": true
+ }
+]

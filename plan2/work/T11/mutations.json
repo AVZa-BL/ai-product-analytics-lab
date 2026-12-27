@@ -1,0 +1,497 @@
+[
+ {
+  "change": "decompose.py: rate effect without its half: (w0 + w1) * (r1 - r0)",
+  "caught_by": "test_offsetting_segments_show_in_the_rate_terms_and_not_in_the_effects (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: mix effect without its half: (r0 + r1) * (w1 - w0)",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: mix effect with the sign turned: (w0 - w1)",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises] (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: rate effect at the base weight instead of the average weight",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: mix effect at the base rate instead of the average rate",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: weights rounded to four decimals before use (early rounding)",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: numerator effect without its half",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: denominator effect without its half",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: numerator effect at the base denominator only",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: numerator effect with the sign turned",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a segment that enters has the rate 0 in the base",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a segment that leaves has the rate 0 in the current window",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a segment with no denominator in either window is kept",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: rows of equal rate term in the order of the file, not of their names",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: rows ranked by the signed rate term, not its size",
+  "caught_by": "test_offsetting_segments_show_in_the_rate_terms_and_not_in_the_effects",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: rows ranked smallest rate term first",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal also when a segment's rate does not move",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[one-rate-does-not-move] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal when any segment moves against the rate, not every one",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[one-rate-does-not-move] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal from one compared segment",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[one-segment-with-a-rate-in-both-windows]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal needs three compared segments",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal against the rate effect alone, not the whole change",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal when the rates move with the whole",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: segments of one window only are compared too",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[a-segment-that-leaves-and-one-that-enters-are-not-compared] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: entry_exit is always empty",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: entry_exit in the order of the file, not of the table",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: weights of the two windows swapped",
+  "caught_by": "test_day_one_retention_of_the_case_falls_although_each_platform_rises",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: rate change with the sign turned",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a window with no denominator is not refused",
+  "caught_by": "test_a_window_with_no_denominator_has_no_rate[in-the-base] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the refusal names the current window whichever window is empty",
+  "caught_by": "test_a_window_with_no_denominator_has_no_rate[in-the-base]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a day-grain window is its first day only",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the (total) row is read as a segment",
+  "caught_by": "test_a_segment_is_valued_by_its_own_counts_and_the_total_row_is_not_a_segment (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the whole is the sum of the cells although a (total) row is given",
+  "caught_by": "test_a_segment_is_valued_by_its_own_counts_and_the_total_row_is_not_a_segment",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a day with nothing counted below still has a rate",
+  "caught_by": "test_a_ratio_has_a_series_of_rates_by_day_for_each_segment_and_for_the_whole (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: every series of a ratio takes its numerator from the whole",
+  "caught_by": "test_a_ratio_has_a_series_of_rates_by_day_for_each_segment_and_for_the_whole",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the series of a funnel keeps every dimension",
+  "caught_by": "test_the_analysis_of_a_funnel_sums_the_other_dimensions_away_and_has_a_series_by_day",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the funnel's change with the sign turned",
+  "caught_by": "test_the_analysis_of_a_funnel_sums_the_other_dimensions_away_and_has_a_series_by_day",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: Shapley weights not normalised",
+  "caught_by": "test_shapley_gives_the_published_effects_of_each_factor_and_of_the_change[example-2.1] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: Shapley: the factors that moved keep the base value",
+  "caught_by": "equivalent to the code: the weight of a set of the other factors is the weight of its complement, so giving the factors that moved the base value and the others the current value sums to the same figure over all the sets",
+  "caught": false
+ },
+ {
+  "change": "decompose.py: Shapley: the largest sets of other factors are left out",
+  "caught_by": "test_shapley_gives_the_published_effects_of_each_factor_and_of_the_change[example-2.1] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: Shapley: the factor's value, not its change",
+  "caught_by": "test_shapley_gives_the_published_effects_of_each_factor_and_of_the_change[example-2.1] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: Shapley: every set of other factors weighs the same",
+  "caught_by": "test_shapley_gives_the_published_effects_of_each_factor_and_of_the_change[example-2.2] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a funnel may have 6 steps no more: refused from 6",
+  "caught_by": "test_a_funnel_has_at_most_six_steps",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the cap on funnel steps is not enforced",
+  "caught_by": "test_a_funnel_has_at_most_six_steps",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a window with no users at the first step has a rate",
+  "caught_by": "test_a_window_with_no_users_at_the_first_step_has_no_rate",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a step after a step with no users is divided by 0",
+  "caught_by": "test_each_step_gets_its_exact_share_of_the_end_to_end_change[nobody-past-the-first-step-in-the-base]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the funnel steps are named one place early",
+  "caught_by": "test_each_step_gets_its_exact_share_of_the_end_to_end_change[a-nested-funnel] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a funnel without funnel_steps in the header is not refused",
+  "caught_by": "test_a_funnel_without_funnel_steps_in_the_header_is_read_and_then_asks_for_them",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a funnel row counts at every step",
+  "caught_by": "test_each_step_gets_its_exact_share_of_the_end_to_end_change[a-nested-funnel] (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the movement of a ratio also fills change",
+  "caught_by": "test_day_one_retention_of_the_case_falls_although_each_platform_rises",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the movement of a ratio is called additive",
+  "caught_by": "test_day_one_retention_of_the_case_falls_although_each_platform_rises",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the series of a ratio has its numerator and denominator swapped",
+  "caught_by": "test_a_ratio_has_a_series_of_rates_by_day_for_each_segment_and_for_the_whole (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the series of a funnel has its first and last step swapped",
+  "caught_by": "test_the_analysis_of_a_funnel_sums_the_other_dimensions_away_and_has_a_series_by_day",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the movement of a funnel is called a ratio",
+  "caught_by": "test_the_analysis_of_a_funnel_sums_the_other_dimensions_away_and_has_a_series_by_day",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the effects of a ratio are taken from the base twice",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a segment needs a denominator in both windows to be a segment",
+  "caught_by": "test_a_segment_in_one_window_only_takes_the_other_rate_and_has_no_rate_term",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a table of one dimension is also split by its crossed cells",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[one-segment-with-a-rate-in-both-windows] (and 7 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: a row that counts nothing is not skipped",
+  "caught_by": "test_a_window_with_no_users_at_the_first_step_has_no_rate (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: reversal only when every rate rises and the whole falls",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[both-rates-fall-the-rate-rises]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the refusal names the base window whichever window is empty",
+  "caught_by": "test_a_window_with_no_denominator_has_no_rate[in-the-current]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: no crossed split for two or more dimensions",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the users at a step are read from the (total) row only",
+  "caught_by": "test_each_step_gets_its_exact_share_of_the_end_to_end_change[a-nested-funnel] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the splits are the dimensions in the order of their names, not of the columns",
+  "caught_by": "test_the_splits_are_each_dimension_in_column_order_then_the_crossed_cells",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a count of 0 is refused as negative",
+  "caught_by": "test_a_window_with_no_denominator_has_no_rate[in-the-base] (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a negative count is read",
+  "caught_by": "test_a_count_that_is_not_a_plain_number_from_zero_up_is_refused[negative-numerator] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: the users of a funnel are read as a value that may be negative",
+  "caught_by": "test_a_funnel_table_that_cannot_be_read_is_refused_in_words[a-negative-count]",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a step that the header does not name is read",
+  "caught_by": "test_a_funnel_table_that_cannot_be_read_is_refused_in_words[an-empty-step]",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: steps are checked although the header names none",
+  "caught_by": "test_a_funnel_without_funnel_steps_in_the_header_is_read_and_then_asks_for_them",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a zero denominator is repaired to a rate of 0",
+  "caught_by": "test_ratio_rows_are_typed_exactly_and_a_zero_denominator_is_read_not_repaired",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a step column with numerator and denominator columns is not refused",
+  "caught_by": "test_a_funnel_table_that_cannot_be_read_is_refused_in_words[a-step-column-with-no-value-column]",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: numerator and denominator swapped in the row",
+  "caught_by": "test_a_segment_is_valued_by_its_own_counts_and_the_total_row_is_not_a_segment (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: the step is not kept in the row",
+  "caught_by": "test_the_parts_of_each_step_add_up_to_the_total_row_of_the_step (and 10 more)",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a table with a step column is not a funnel",
+  "caught_by": "test_a_funnel_table_that_cannot_be_read_is_refused_in_words[a-negative-count] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: an additive value is read as a count, which cannot be below 0",
+  "caught_by": "test_rows_are_typed_exactly_and_kept_as_found[days-with-a-gap-a-repeated-row-and-an-absent-cell] of tests/test_breakdown.py (T05); no row of this task refuses it",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: an empty step is read",
+  "caught_by": "test_a_funnel_table_that_cannot_be_read_is_refused_in_words[an-empty-step]",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: a count is read without the rules of a number",
+  "caught_by": "test_a_count_that_is_not_a_plain_number_from_zero_up_is_refused[comma]",
+  "caught": true
+ },
+ {
+  "change": "readers/breakdown.py: the numerators and denominators are read as values that may be negative",
+  "caught_by": "test_a_count_that_is_not_a_plain_number_from_zero_up_is_refused[negative-numerator]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a step is not part of the key of a repeated row",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-same-users-is-nested] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: equal users at a step and the step before count as not nested",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-same-users-is-nested]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: each step is compared with the first step, not the one before",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-last-step-above-the-one-before]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: the first pair of steps is not compared",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-second-step-above-the-first]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: the last pair of steps is not compared",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-last-step-above-the-one-before]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a repeated step is named without its step",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[a-step-written-twice]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a step with no row counts as having no users",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[a-step-of-the-header-with-no-row-in-any-period]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a row with no numerator and no denominator is untrue too",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[no-steps-in-an-additive-table] (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a numerator over no denominator is not looked for",
+  "caught_by": "test_a_numerator_over_no_denominator_fails_rows_complete",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a step of the header that no period has is not looked for",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[a-step-of-the-header-with-no-row-in-any-period]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: an additive table looks for the steps of the header",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[no-steps-in-an-additive-table]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a funnel cell is named without its step",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[a-step-written-twice] (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: the steps of a funnel are summed together against the total",
+  "caught_by": "test_the_parts_of_each_step_add_up_to_the_total_row_of_the_step",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a period is counted once for each count that differs",
+  "caught_by": "test_the_parts_of_each_step_add_up_to_the_total_row_of_the_step",
+  "caught": true
+ },
+ {
+  "change": "quality.py: only the numerators of the parts are added up",
+  "caught_by": "test_the_numerators_and_the_denominators_of_the_parts_each_add_up_to_the_total_row[the-denominators-differ]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: only the denominators of the parts are added up",
+  "caught_by": "test_the_numerators_and_the_denominators_of_the_parts_each_add_up_to_the_total_row[the-numerators-differ]",
+  "caught": true
+ },
+ {
+  "change": "quality.py: an untrue row is not reported as the first problem",
+  "caught_by": "test_a_numerator_over_no_denominator_fails_rows_complete (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: an untrue row is not counted",
+  "caught_by": "test_a_numerator_over_no_denominator_fails_rows_complete (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: a step with more users than the step before is read the other way round",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[the-same-users-is-nested] (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "quality.py: the steps of the header are not given to the check",
+  "caught_by": "test_rows_complete_finds_steps_that_are_not_nested_repeated_or_missing[a-step-of-the-header-with-no-row-in-any-period] (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the reversal compares the segments of one window only too",
+  "caught_by": "test_the_rate_moves_against_every_segment_only_when_two_segments_all_move_against_it[a-segment-that-leaves-and-one-that-enters-are-not-compared]",
+  "caught": true
+ },
+ {
+  "change": "decompose.py: the series all is not made from the cells when the table has no (total) row",
+  "caught_by": "test_a_window_is_the_ratio_of_its_sums_and_a_day_without_a_denominator_has_no_rate",
+  "caught": true
+ },
+ {
+  "change": "quality.py: the parts of a ratio are added up as rates, not as numerators and denominators",
+  "caught_by": "test_the_numerators_and_the_denominators_of_the_parts_each_add_up_to_the_total_row[the-denominators-differ] (and 1 more)",
+  "caught": true
+ }
+]

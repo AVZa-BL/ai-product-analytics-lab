@@ -1,0 +1,154 @@
+T22: 1 new item(s)
+   (from T15, note 5) T16 builds closed sets from allowed_actions and offered_events; T22 and T23 read ACTION_RULES and Fit.reads. Fit.scope is the segme
+T23: 1 new item(s)
+   (from T15, note 5) T16 builds closed sets from allowed_actions and offered_events; T22 and T23 read ACTION_RULES and Fit.reads. Fit.scope is the segme
+T24: 1 new item(s)
+   (from T14, note 6) Table and report: range_table, onset_lines and looks_line are in tables.py; report.py writes the section 'Outside the usual range?'
+T26: 1 new item(s)
+   (from T14, note 2) T26/T27 (the series of a change-log scope): Computed.ranges is where a later task gives more series: each SeriesRange (a dimension 
+T27: 2 new item(s)
+   (from T14, note 2) T26/T27 (the series of a change-log scope): Computed.ranges is where a later task gives more series: each SeriesRange (a dimension 
+   (from T15, note 3) T27 types the events parameter of compute_gates (still tuple[object, ...]).
+T28: 2 new item(s)
+   (from T15, note 1) T28 (events and their gates): add the Event import to hypotheses.py and delete _Event; add fits_of_event, rivals, distinguishing, C
+   (from T15, contract change 1) {"name": "hypotheses.cause_kind_of and admits_instrumentation, parameter event", "was": "event: Event, the row type of t
+T32: 1 new item(s)
+   (from T15, note 4) T32 reads the lifecycle's new_change_pct and T35 the retention contrast, the installs and rate_term_pp: they replace the _NOT_READ 
+T33: 1 new item(s)
+   (from T14, note 3) T33/T34 (the retention total at an age): a retention age's window value is the sum of `retained` over the sum of `cohort_size` of t
+T34: 1 new item(s)
+   (from T14, note 3) T33/T34 (the retention total at an age): a retention age's window value is the sum of `retained` over the sum of `cohort_size` of t
+T35: 1 new item(s)
+   (from T15, note 4) T32 reads the lifecycle's new_change_pct and T35 the retention contrast, the installs and rate_term_pp: they replace the _NOT_READ 
+unrouted (no later task that has not started is named): 129
+   T00 note 1: tests/test_independence.py has no `# copy:` header on purpose (its first lines say 'Adapted from analyst-iv/te
+   T00 note 2: No file of src/ or tests/ may assign to, delete or patch an attribute of a slice 1 module, of an alias of one,
+   T00 note 3: IMPORTED in tests/test_independence.py lists the nine slice 1 modules that this project imports (vocab, errors
+   T00 note 4: The lab-name scan reads every .py file of src/ and tests/ (a case generator moved into tests/ included: the fi
+   T00 note 5: The autouse fixture isolated_from_real_credentials (tests/conftest.py) applies to every test: no ANTHROPIC_* o
+   T00 note 6: The sandbox project has a venv (CPython 3.12.13) with slice 1 and slice 2 installed editable plus python-docx 
+   T00 note 7: pyproject.toml registers analyst_iv_diagnose.cli:main, which the command-line task must define; readers/__init
+   T01 note 1: API of tests/case_data.py, imported as `from tests.case_data import case_files, file_set, edited, DAY_PAIR_FLA
+   T01 note 2: DAY_PAIR_FLAGS is {"current": "2026-11-29", "base": "2026-11-22"}, the last day of each case week. The header 
+   T01 note 3: Seed 44 is generated once per test process by running make_files.py and gen_retention.py in a child process (a
+   T01 note 4: tests/case/case_numbers.py is moved here and pinned by no test; nothing imports it. Its report is made by `CAS
+   T01 note 5: players.csv is the only large file of the case (an estimate: 3.5 MB); a test that copies the whole folder pays
+   T01 note 6: The seven md5 sums typed in tests/test_case_files.py equal the contract's data export (ground/oracle-reuse/dat
+   T02 note 1: A later copy under src/ needs only a header in its first 30 lines: one `# copy: analyst-iv/src/analyst_iv/<fil
+   T02 note 2: A copy of a slice 1 test file has no header and is not watched. A support module of tests/ that slice 1 has to
+   T02 note 3: If a `same` definition is later moved to `adapted` (in particular _DELIMITERS, _check_header, _FORGEABLE), put
+   T02 note 4: read_inputs takes a Mapping[Role, str | Path] and returns Inputs(records in ROLES order, facts, ledger, tables
+   T02 note 5: Table keeps no row numbers: a typed reader that cites 'row <n>' by position (index + 2) names the sheet's row 
+   T02 note 6: read_table has no cap on rows or columns and judges no number: a comma decimal, a percent or a date that is no
+   T02 note 7: The helpers `make` and `word` of tests/test_inputs.py are local to that file; a later test that needs a Word f
+   T03 note 1: The messages of `LocationError` carry fragments that the tests match and later tests may match: `unknown kind`
+   T03 note 2: `make(kind, **keys)` takes str values only (any other type is refused with `JSON string`). The keys may come i
+   T03 note 3: `parse` raises `LocationError('unknown kind')` on the location of a parsed entry (a file's own, such as `windo
+   T03 note 4: `Location` is a frozen keyword-only dataclass and `Location.keys` a plain dict in KEY_ORDER order, so `==` com
+   T03 note 5: `stat_class(kind, stat, *, rate=False, whole=True)`: `whole=False` picks `val` for the (`cnt`, `val`) pairs (t
+   T03 note 6: PARAMETERS has 20 entries: 14 single rows in the order of the contract's table (`max_sentences`, written with 
+   T03 note 7: MAX_SENTENCES is a dict by section in the order premise 5, what_moved 4, range 4, where 16, coincides 6, reaso
+   T03 note 8: FAMILY_ORDER is the order in which the entries are emitted and numbered, `gate` last because it reads the fits
+   T03 note 9: The 161 distinct locations of the design's reference run (1,074 in all) are ASCII and were checked once, outsi
+   T03 note 10: The shared sandbox holds the unfinished files of other writers: run only your own tests there.
+   T04 note 1: read_header(text, *, source, flags): flags is a Mapping with the optional keys 'current' and 'base' holding th
+   T04 note 2: HeaderRead.header is None whenever any question remains, and HeaderRead.facts (one Fact per non-empty key line
+   T04 note 3: read_header does NOT ask for aggregation (needed for an additive breakdown; 'as_given' needs ISO-week periods)
+   T04 note 4: build_windows(current, base, basis) returns None, never raises, when base is not current shifted back 7 days, 
+   T04 note 5: earlier_windows(windows, n) gives n DateRange values newest first, the first being windows.before shifted back
+   T04 note 6: Header.data_through is str | None, stored with a space between day and time (seconds kept if given); parse_ins
+   T04 note 7: leading_header(brief_text) is lossless (header + rest == brief_text) and does not judge keys: a leading prose 
+   T04 note 8: Refusal messages are exact: '<source>: line <n>: <key> is not a header key; the keys are <the 21 keys joined b
+   T04 note 9: Fixtures for later tests: tests.case_data.file_set('A')['header'] is the case's header (18 keys, windows as ra
+   T05 note 1: WITHHOLDS (quality.py) is the one table of what a failed check withholds and allows; Check.withholds and Check
+   T05 note 2: T11 (ratio and funnel): in read_breakdown replace the stopgap 'if kind != "additive": raise InputError(...)' b
+   T05 note 4: window_shape_questions(header) gives Questions of kind data at header.current, header.base or header.basis, in
+   T05 note 5: Breakdown.periods() is sorted and distinct; Row.line is the place of the row among the table's rows plus one (
+   T05 note 6: A refusal of a breakdown keeps the first 20 problems on InputError.problems and says how many cells it could n
+   T05 note 7: tests/test_quality.py has module-scoped fixtures header, windows, case_lines and case_table (the case's own he
+   T05 note 8: work/T05/mutate.py is the harness of the 173 changes, each tried on a private copy (usage: mutate.py [--setup]
+   T06 note 1: T07 (computed_table): AdditiveSplit.rows hold EVERY segment, ranked 1..n by absolute change then name; cuts = 
+   T06 note 2: T07 and the later users of Analysis.daily: it is {} for a week-grain table; for a day-grain one it holds 'all'
+   T06 note 3: T10 (pipeline): the refusals of this module are ValueError with these words: 'an additive breakdown needs an a
+   T06 note 4: T11 (ratio and funnel): RatioRow, RatioSplit, TotalEffects and FunnelStep are ALREADY declared in decompose.py
+   T06 note 5: A mean divides by window.days, not by the days that have rows (a table with a hole is stopped by rows_complete
+   T06 note 6: additive_splits(..., share_floor=, gross_floor=) take Fractions and default to SHARE_FLOOR and GROSS_FLOOR of 
+   T06 note 7: tests/test_decompose.py has a local `weeks` fixture factory (a table of two ISO weeks, one period each, built 
+   T06 contract change 1: {"name": "AdditiveSplit.residual (comment of the stub)", "was": "parts minus the (total) row; only with a (tot
+   T06 contract change 2: {"name": "AdditiveSplit.cuts (comment of the stub)", "was": "number of segments", "now": "number of segments b
+   T06 contract change 3: {"name": "decompose.py stub functions ratio_splits, total_effects, two_factor_split, shapley and funnel", "was
+   T07 note 2: T14: write total_ranges at its stub position (it is left out here), replace the loose type of Computed.ranges 
+   T07 note 3: T15: gates.py already holds Action, ACTIONS (the seven, in order), Blocker, Check, Condition, EventGate, Gates
+   T07 note 7: A check entry reads 'passed', or 'failed: <reason>; checkable with: <input>', or 'not_checkable: <reason>; che
+   T07 note 8: The (other) row of a split holds the rows beyond the top ten: no rank, a share only when its absolute change i
+   T07 note 9: label_of cannot know that a movement is a rate: a writer of a rate figure must pass rate=True to _entries so t
+   T07 note 10: Computed.daily is accepted and not written; the ranges step (T14) reads it. Entries are found by location, nev
+   T08 note 1: T09 (report): use tables.escape_prose and tables.code_span for every text of a file or a model; their rows are
+   T08 note 4: split_tables does not filter by window: only the entries of the current window exist yet. The task that writes
+   T08 note 6: A test file that holds hidden characters must be written with their escapes built from a backslash made by chr
+   T08 note 7: The private constants _WINDOW_WORDS, _DAY_PAIR and the label `(crossed)` of tables.py repeat those of computed
+   T08 contract change 1: {"name": "blocker line (contract 7.6)", "was": "`- <code>: <text> Clears with: <input>.` with the text as the 
+   T09 note 1: T10 must pass notes=inputs.notes and parameters=PARAMETERS to Diagnosis (also for a run that stopped: its Para
+   T09 note 2: DiagnoseResult.status must agree with the status of the report: needs_answers when there are questions, else t
+   T09 note 6: The dictionary of header values exists twice (tables.mapping_block and report._header_values); whoever adds a 
+   T09 contract change 1: {"name": "report.Diagnosis.notes", "was": "no field: a Diagnosis had no place for the notes of Inputs (what a 
+   T10 note 1: T11 and T12: diagnose.prepare hands the whole Analysis to Computed (movement, additive, ratio, effects, funnel
+   T10 note 7: Every public name and signature of the contract's stubs of diagnose.py and cli.py is kept (DiagnoseRequest, Di
+   T10 note 8: The tests pass on the sandbox as it was at the end (with T11's edits to decompose.py, quality.py and readers/b
+   T10 note 9: test_diagnose.py and test_cli.py write the files of the case through tests/case_data.py (file_set('A'), about 
+   T10 contract change 2: {"name": "diagnose.LEDGER_CHARACTERS", "was": "no such name; the limit of 400,000 characters is stated by the 
+   T10 contract change 3: {"name": "diagnose.prepare, two stops with a Question", "was": "not stated: the stub names no question of its 
+   T10 contract change 4: {"name": "diagnose.prepare, a table the header cannot be applied to", "was": "not stated: the ValueError of th
+   T10 contract change 5: {"name": "Prepared on a stop", "was": "header: None when questions stop the run", "now": "None only when the h
+   T10 contract change 6: {"name": "cli.build_parser, the flags of the roles", "was": "one flag per input role (contract 2.1)", "now": "
+   T11 note 1: T12 must turn the new ValueErrors into questions: 'the denominator of <window> is 0, so no rate is defined', '
+   T11 note 2: Analysis.daily for a ratio is each day's own rate (a day with a zero denominator is left out), keys 'all' and 
+   T11 note 3: RatioSplit.age is for the retention caller, set with dataclasses.replace; FunnelStep.step is the step reached 
+   T11 note 4: rows_complete wording: '<period> <cell> has a numerator and no denominator at row N'; '<period> <cell>: <later
+   T11 note 5: Each test file keeps its own weeks/table helpers (no shared helper module); the funnel test file reads tables 
+   T11 note 6: Mutation runs on a private copy need PYTHONDONTWRITEBYTECODE=1 and the __pycache__ folders removed before each
+   T11 note 7: T05 and T06 phrases and tests are unchanged and still pass (118 tests of test_breakdown, test_quality and test
+   T12 note 3: split_tables and funnel_table do not filter by window: only W1 is written. A task that writes W0 entries must 
+   T12 note 4: Duplicated constants remain between tables.py and computed_table.py (_WINDOW_WORDS and the (crossed) label), a
+   T12 note 5: _ASKED in diagnose.py matches by the beginning of a refusal's text: a reworded refusal in decompose.py turns a
+   T12 note 6: The usual-range table sits between What moved and Where in the contract's order; the Funnel section sits betwe
+   T12 note 7: tests/test_planted_ratio.py imports its fixtures from tests/test_ratio_pipeline.py; keep the two together.
+   T12 note 8: A later planted-cause battery should hold the mix shift with no rate change (named under Limits).
+   T12 note 9: The funnel step names of these tests (Visit, Signup, Checkout, Purchase) differ on purpose from T11's (Cart): 
+   T12 note 10: ruff format --check src tests flags tests/test_parameters.py (not a T12 file, identical to the live sandbox's)
+   T12 note 11: A dimension value that is itself named (other) is not told apart from the rest of a cut dimension: the ledger 
+   T12 note 12: decompose._ratio_split (T11) is quadratic in the number of values of a ratio dimension: prepare took 0.6 s at 
+   T12 note 13: The first test of test_ratio_pipeline.py pins the counts of the families parameters, window, check, movement a
+   T12 contract change 1: {"name": "computed_table.NOT_YET", "was": "ratio, total_effects (family split) and funnel (family funnel) were
+   T12 contract change 2: {"name": "computed_table._entries (private)", "was": "_entries(kind, keys, values, *, rate=False)", "now": "_e
+   T12 contract change 3: {"name": "computed_table._splits and _WRITERS", "was": "_splits wrote the additive splits only; _WRITERS held 
+   T12 contract change 4: {"name": "tables.movement_table", "was": "always the columns base, current, change, change % (module constant 
+   T12 contract change 5: {"name": "tables.split_tables", "was": "every dimension printed as an additive block", "now": "a ratio split i
+   T12 contract change 6: {"name": "tables.funnel_table(ledger)", "was": "did not exist", "now": "new: a table with one row for each ste
+   T12 contract change 7: {"name": "gates.REVERSAL_READING and TABLE_NOT_SHOWN['reversal']", "was": "the reading rule was typed inside T
+   T12 contract change 8: {"name": "gates._dimension_blockers", "was": "gave the shares_withheld, no_segment_above_floor and segments_ou
+   T12 contract change 9: {"name": "report.render_markdown", "was": "sections Inputs, Mapping, Questions, Data checks, Parameters, What 
+   T12 contract change 10: {"name": "diagnose.prepare", "was": "any ValueError of analyse ended the run as an InputError (exit 2)", "now"
+   T12 contract change 11: {"name": "ledger: the whole of a ratio dimension (family split, seg all)", "was": "rate_effect_pp, mix_effect_
+   T12 contract change 12: {"name": "ledger: <dimension>=(other) of a ratio dimension (family split, new row)", "was": "did not exist (ev
+   T12 contract change 13: {"name": "computed_table.ratio_cells(computed, dim, shown) (public, new)", "was": "did not exist", "now": "for
+   T13 note 1: The range task re-quotes rank.py whole and adds Position, Kind, Rank, Looks, SeriesRange, window_change, rank_
+   T13 note 4: The helpers day, step, history, shaped, found and by_day are local to tests/test_onset.py. The case fixture (f
+   T13 note 6: Mutation method used: a private copy of src on PYTHONPATH, one run per change, plus a variant with 56-day hist
+   T14 note 1: On the case after this task the ledger holds range E119 to E136 (18 entries: W1 10 with onset and onset_days, 
+   T14 note 4: count_looks(series_beyond_all, intervals_exclude_zero, contrasts_exclude_zero) is called by _looks with () for
+   T14 note 5: facts() returns Fact objects, not Entry objects: to print a table from facts built in a test use Ledger().exte
+   T14 note 7: Analysis.denominators has no default: any later code that builds an Analysis must pass it (decompose.py builds
+   T14 note 8: work/T14/mutate.py, mutations_t14.py and to_json.py (in the private copy) are a fast harness: 128 changes and 
+   T14 contract change 1: {"name": "rank.Rank.p_min", "was": "Fraction | None, None below n_min (stub comment: '1 / (n + 1); None below 
+   T14 contract change 2: {"name": "rank.Rank.median", "was": "Fraction | None", "now": "Fraction", "why": "the median of all n + 1 chan
+   T14 contract change 3: {"name": "rank.reachable_n default level", "was": "level: Fraction = Fraction(5, 100)", "now": "level: Fractio
+   T14 contract change 4: {"name": "decompose.Analysis.denominators", "was": "no such field: Analysis(movement, additive, ratio, effects
+   T14 contract change 5: {"name": "computed_table.Computed.denominators", "was": "no such field: Computed(..., daily, ranges, ...)", "n
+   T14 contract change 6: {"name": "rank.series_range keyword `denominators` and its rule for a rate", "was": "series_range(metric, win,
+   T15 note 2: Gates.actions equals allowed_actions(gates) whenever compute_gates makes the gates, but compute_gates builds t
+   T15 note 6: report.py's _event_json prints rivals and fits as the report tests hand them (strings): real Fit and Rival are
+   T15 note 7: The typed restrictions of investigate (split_by only below n_min; instrumentation_audit and read_source only a
+   T15 note 8: gates.py is the T14 file plus the T15 edits: a revision of T14 that quotes gates.py again must keep ACTION_RUL
+started tasks: 17; finished: 16
+written: 10 task(s) with relayed notes; pointer in 22 task(s)

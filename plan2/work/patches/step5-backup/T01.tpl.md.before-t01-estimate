@@ -1,0 +1,87 @@
+## Task T01 — Case files moved into tests with an md5 guard
+
+**Why.** The input files of the case the design is written around, the synthetic game Tiny Kingdoms, come out of four standard-library scripts that the design committed under `docs/design/case/`. This task moves them to `tests/case/`, where this project's lint applies to them (155 findings as committed, all fixed here, with no `noqa`), pins the seven files that they write for seed 44 by md5 sum, so that no lint fix, Python change or reformat can move a byte of the case unseen, and adds `tests/case_data.py`, which writes the files once per test process into a temporary folder and serves them to the later tests as four sets of files and for other seeds. No data file is committed (design 11 and 12 step 1).
+
+**Files.**
+- Create: `analyst-iv-diagnose/tests/case/sim.py`, `analyst-iv-diagnose/tests/case/make_files.py`, `analyst-iv-diagnose/tests/case/gen_retention.py`, `analyst-iv-diagnose/tests/case/case_numbers.py`, `analyst-iv-diagnose/tests/case_data.py`, `analyst-iv-diagnose/tests/test_case_files.py`
+- Delete (the four scripts, moved by the Create line above): `analyst-iv-diagnose/docs/design/case/sim.py`, `analyst-iv-diagnose/docs/design/case/make_files.py`, `analyst-iv-diagnose/docs/design/case/gen_retention.py`, `analyst-iv-diagnose/docs/design/case/case_numbers.py`
+
+**Depends on.** T00 (the project and its environment; `tests/__init__.py` is what lets a test import `tests.case_data` by that name, and the guard of `tests/conftest.py` keeps the test process itself off the network).
+
+### Step 1 — write the failing tests
+
+The seven sums are those of the files that the four scripts wrote before this task, the case whose figures the design quotes, so a passing test shows that the lint fixes of Step 3 moved no byte of any file the scripts write. The other tests guard what the later tests lean on and cannot check for themselves: the route that writes another seed, the four sets of files, the header of the day pair and `edited`.
+
+| Test | Guards | Missed without it |
+| --- | --- | --- |
+| `test_the_generator_writes_the_seven_files_with_the_sums_of_the_case` | The two scripts, run as a person runs them for seed 44, leave exactly seven files, each with the md5 sum of the case, and asking for seed 44 by its number gives the folder that asking for the case gave (one run per process). | A lint fix, a Python change or a reformat that moves one byte of one file moves the figures of every test that reads it, and nothing says which change did it; a file added, lost or renamed; one more generation (an estimate: fifteen seconds) for every way of spelling the seed. |
+| `test_another_seed_changes_the_simulated_files_and_nothing_else` | The route for a seed other than 44, run in this process with the seed of the scripts set (seed 1): the four files that depend on the seed differ from the case's, the three text files (header, brief, change log) do not, and `file_set("A", seed=1)` takes its files from the folder of that seed. | A seed that is not applied, a six-week table built for seed 44 or not written, the route of the case taken for every seed, or a set that ignores its seed: the tests that check a rule over several seeds would run on one world several times and pass. |
+| `test_a_file_set_holds_the_files_its_roles_name` (4 rows) | Each set maps the roles a reader takes to the files that play them: A the header, the brief, the breakdown and the change log; B those, the two-week retention table and the players file; C those with the six-week table as its retention table; the day pair those of A and the players file. | A set with a file too many or too few, or the wrong retention table, so that a reader or the pipeline is tested on inputs it never gets. |
+| `test_the_day_pair_hands_the_windows_of_its_header_to_the_flags` | The header of the day pair is the case's header without its two window lines and with the basis `day_vs_week_earlier`, and `DAY_PAIR_FLAGS` holds the last day of each of the two windows that the header lost. | A day pair whose header still names the two weeks (its flags would then contradict it), whose basis is still week over week, or whose flags name days outside the case's weeks. |
+| `test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was` | `edited` writes the new text of one role under the same file name into the folder it is given, returns the same roles with that one path replaced, copies nothing else, and leaves both the file of the case and the dict it was given as they were. | An edit written into the shared folder (every later test would read the edited file), written under another name or not applied, a dict changed in place, or the paths of the originals returned. |
+| `test_the_folders_are_removed_when_the_process_ends` | A folder asked for from `tests/case_data.py` exists while a process runs and is gone once it has ended (checked in a child process, which does not generate the case). | A test run that leaves the case, an estimate of seven megabytes, in the temporary folder every time it is run. |
+
+The folder of seed 44 is written by running the two scripts as a person runs them, so the sums are those of the real command line; the sums were the same under Python 3.12 and 3.13. Any other seed is written in this process, by importing the scripts and setting the seed of `make_files`, so that no seed needs a file or an option of its own.
+
+@@FILE analyst-iv-diagnose/tests/test_case_files.py@@
+
+### Step 2 — run them and watch them fail
+
+@@CMD python -m pytest tests/test_case_files.py -q expect-fail@@
+
+@@INCLUDE /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T01.red.txt@@
+
+The file stops at collection because `tests/case_data.py` does not exist yet, which is the right failure, since every test of the file asks that module for the case (the three lines of the traceback that name the interpreter's own import machinery differ from machine to machine and are left out of the quote).
+
+### Step 3 — write the implementation
+
+The four scripts keep every byte they write and lose their lint findings: imports come first (the folder of a script is already first on the path, so `import sim` needs no edit of `sys.path`), loops pair their lists with `zip(..., strict=True)`, names that are not used start with an underscore, long lines are wrapped, and `gen_retention.py` gains `write` and `COLUMNS` so that a seed other than 44 can write its six-week table in this process; the sums of Step 1 are what shows that no byte moved. `tests/case_data.py` is the one place that knows how the case is written: it writes each seed once per process into a temporary folder that is removed when the process ends, and serves the files as the four sets, with `DAY_PAIR_FLAGS` for the two days of the day pair and `edited` for a test that needs one file changed. The four scripts of `docs/design/case/` are removed once their copies exist, and the commit of Step 6 records the removal.
+
+@@FILE analyst-iv-diagnose/tests/case/sim.py@@
+
+@@FILE analyst-iv-diagnose/tests/case/make_files.py@@
+
+@@FILE analyst-iv-diagnose/tests/case/gen_retention.py@@
+
+@@FILE analyst-iv-diagnose/tests/case/case_numbers.py@@
+
+@@FILE analyst-iv-diagnose/tests/case_data.py@@
+
+```bash
+rm docs/design/case/sim.py docs/design/case/make_files.py docs/design/case/gen_retention.py docs/design/case/case_numbers.py
+```
+
+### Step 4 — run the tests and lint and watch them pass
+
+The test file writes the case twice, seed 44 through the scripts and seed 1 in this process, so the first command takes some tens of seconds (an estimate: forty seconds on the machine that built the plan).
+
+@@RUN python -m pytest tests/test_case_files.py -q@@
+
+@@RUN ruff check tests/case tests/case_data.py tests/test_case_files.py@@
+
+The whole suite and the linter over everything built so far, which also run the tests of the scaffold, so that a file of this task that crosses one of its boundaries fails here. The output is not quoted: it changes with every task.
+
+@@CMD python -m pytest -q && ruff check src tests@@
+
+### Step 5, evidence (a record, not a step)
+
+@@MUTATIONS@@
+The changes are to the bytes the scripts write (a constant of the simulation, a comparison of dates, a word of the brief, a line of the header, a row of the change log, a line ending, a column name, a row or the order of rows of a table), to the way each folder is written (a script left out or run in the other order, a file added, no cache, the seed of the case spelled two ways), to the other seeds (the seed not set, the six-week table built for the wrong seed or not written), to the sets and the day pair (a file added, lost or swapped, a path into the wrong folder, a header line kept, a flag a day off), to `edited` (written into the case folder or under another name, not applied, the given dict changed, other files copied), to the removal at exit and to a constant of `case_numbers.py`. The tests leave out two assertions as redundant, that the folder of another seed holds exactly the seven names and that each path of a set is a file: a missing file stops the test that reads it, an extra one is read by nothing, and the changes that aimed at them (no six-week table written in this process, a role of a set that points into the wrong folder) are refused by the rest of the tests.
+
+### Step 6 — commit
+
+```bash
+(
+  cd "$(git rev-parse --show-toplevel)" &&
+  git add analyst-iv-diagnose/tests/case/sim.py analyst-iv-diagnose/tests/case/make_files.py analyst-iv-diagnose/tests/case/gen_retention.py analyst-iv-diagnose/tests/case/case_numbers.py analyst-iv-diagnose/tests/case_data.py analyst-iv-diagnose/tests/test_case_files.py analyst-iv-diagnose/docs/design/case/sim.py analyst-iv-diagnose/docs/design/case/make_files.py analyst-iv-diagnose/docs/design/case/gen_retention.py analyst-iv-diagnose/docs/design/case/case_numbers.py &&
+  git commit -m "feat(analyst-iv-diagnose): move the case generator into tests with an md5 guard"
+)
+```
+
+**Limits.**
+- `case_numbers.py` is moved and lint-fixed but pinned by no test: nothing runs or imports it until the task that compares the real modules with its report and deletes it. Its report on the case was compared once, byte for byte, with the report of the script as committed in the design folder; that comparison is not part of the replay.
+- The sums come from Python 3.12 and 3.13 only. Another version could change the random stream or the text of a file, and the test would then fail, which is its purpose.
+- The tests of this task write the case twice (seed 44 and seed 1), an estimate of tens of seconds in all, and every run of the whole suite pays the generation of seed 44 once per process. The folder of the day pair's header is written on every call of `file_set("day_pair")`; all folders are removed when the process ends.
+- The four sets, the header of the day pair and `edited` are tested only here, and the later tasks are their first users.
+- None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: nothing reads the files.
+- Nothing here needs the network, a key or a model, and the scripts and the helper import the standard library only.

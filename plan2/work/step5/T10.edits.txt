@@ -1,0 +1,15 @@
+<<<<<<< OLD
+One change was refused by no test at first, the reading of the gates before the withholding, because the case has no dimension whose entries a failed check withholds and that has a blocker of its own; the first test now records the ledger that the gates are handed and finds Android's share withheld in it.
+=======
+The reading of the gates before the withholding is refused by the first test, which records the ledger that the gates are handed and finds Android's share withheld in it (the case has no dimension whose entries a failed check withholds and that has a blocker of its own).
+>>>>>>> NEW
+<<<<<<< OLD
+Two cuts were made, both from the test of the runs that stop for answers:
+=======
+Two rows of the test of the runs that stop for answers are not in the task:
+>>>>>>> NEW
+<<<<<<< OLD
+which is the row with no breakdown with a file more. With both cut the list was run again in full and every change that had been refused still was.
+=======
+which is the row with no breakdown with a file more; every change that a test refuses is refused without them.
+>>>>>>> NEW

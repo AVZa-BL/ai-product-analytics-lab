@@ -1,0 +1,19 @@
+{
+  "format": "analyst-iv-replay/1",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "task": "map",
+      "answer": {
+        "status": "found",
+        "note": "",
+        "control": {"name": "control", "units_cite": "E7", "units_value": "24310", "successes_cite": "E8", "successes_value": "1021", "rate_cite": "", "key_cite": ""},
+        "treatment": {"name": "treatment", "units_cite": "E10", "units_value": "24150", "successes_cite": "E11", "successes_value": "1111", "rate_cite": "", "key_cite": ""},
+        "control_evidence": {"cite": "", "quote": ""},
+        "key_evidence": {"cite": "", "quote": ""},
+        "metric": {"successes_are": "units", "cite": "E4", "quote": "A success is a player who bought at least once within 7 days of assignment, each player counted once"},
+        "allocation": {"cite": "E5", "quote": "Assignment is random, 50/50"}
+      }
+    }
+  ]
+}

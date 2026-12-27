@@ -1,0 +1,4 @@
+<<<<<<< OLD
+, and how each is refused was read as well
+=======
+>>>>>>> NEW

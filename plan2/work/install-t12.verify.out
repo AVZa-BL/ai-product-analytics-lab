@@ -1,0 +1,16 @@
+  whole suite (live project)
+      ........................................................................ [ 93%]
+      ..........................................................               [100%]
+      922 passed in 26.10s
+  ruff check src tests
+      All checks passed!
+  T12 template expanded again with the live environment == the installed section
+      identical
+  check_sections --latest-per-file T00..T13
+      PROCESS  /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T10.md:1286: 'the list was run again' describes how the plan was produced; say what is true of the project instead
+      53 file blocks checked, 8 superseded by a later quote, 1 problem(s)
+  check_final --contract / check_coverage
+      0 errors, 0 warnings
+      0 errors, 0 warnings
+verify: 1 check(s) FAILED
+exit 1

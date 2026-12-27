@@ -1,0 +1,15 @@
+<<<<<<< OLD
+Each change was run on the machine that built the plan and again from a bare environment (
+=======
+Each change is refused in both a machine's own environment and a bare environment (
+>>>>>>> NEW
+<<<<<<< OLD
+only the search path and a home folder set), and was refused in both.
+=======
+only the search path and a home folder set).
+>>>>>>> NEW
+<<<<<<< OLD
+given a dotted name, was cut as redundant: every change it refused is refused by another row, and all of them were refused again after the cut.
+=======
+given a dotted name, is not in the task, as redundant: every change it refuses is refused by another row, and all of them are refused without it.
+>>>>>>> NEW

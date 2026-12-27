@@ -1,0 +1,118 @@
+"""Relay the notes of finished build tasks to the later tasks they name (slice 2 build).
+
+The writers of a layer are not shown what the writers of earlier layers reported. A note that names a
+later task ("T11 (ratio and funnel): replace the stopgap ...") is therefore appended to the writer_notes
+of that task in final.json, which each writer reads when it starts. Only tasks that have not started
+(no status/<id>.log) receive notes: a running writer has already read its entry.
+
+usage: python3 relay_notes.py [--write]        (without --write: print the routing only)
+
+Idempotent: a note whose exact text is already in the writer_notes of the target is left alone.
+Writes final.json atomically in its exact form (json.dumps(indent=1, ensure_ascii=False), no final newline).
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+P2 = Path(__file__).resolve().parent.parent
+FINAL = P2 / "final.json"
+STATUS = P2 / "status"
+MARK = "Notes of finished tasks, relayed by the lead"
+HEAD = (
+    f"\n\n{MARK} (the code in the sandbox is the truth: where a note and the code differ, follow the code "
+    "and say so in your deviations): "
+)
+ID = re.compile(r"\bT(\d{2})\b")
+POINTER_MARK = "What the finished tasks before you tell you:"
+POINTER = (
+    f"\n\n{POINTER_MARK} the build script does not show you the reports of earlier writers. Before you write "
+    "a test, run  python3 {P2}/work/notes_of.py --for {ID}  : it prints, for every finished task that this task "
+    "depends on (directly or through others), the files it created, the contract changes it made and the notes "
+    "it left for later tasks (fixtures and helpers of its tests, refusal words, stopgaps that a later task "
+    "replaces, what a stub comment got wrong). The code in the sandbox is the truth: where a note and the code "
+    "differ, follow the code and say so in your deviations. Nothing from that output goes into the plan as a "
+    "scratch path."
+)
+FORM_MARK = "Form rule from the lead (a defect of finished sections, now checked by check_sections.py as PROCESS):"
+FORM = (
+    f"\n\n{FORM_MARK} the finished plan is read by people who have only the repository, the committed design and "
+    "contract, and the plan, so its prose never tells how the plan was produced. Never write 'the writer of this "
+    "section', 'by the writer', 'the sandbox', 'the stub' or 'the stub's comment', 'the notes this plan was built "
+    "from', 'the task entry', 'the oracle', 'the lead', 'final.json'. Never write that you did not run the whole "
+    "suite or the replay of the plan: Step 4 runs the whole suite and whoever executes the plan replays all of it. "
+    "The Limits say only what is unverified about the project (an input, a platform, a behaviour no test pins, a "
+    "value not compared with its published source: say 'was not compared with <the source>' and nothing about why). "
+    "A number or a table that comes from the committed design or contract is said to come from there ('the design's "
+    "reference vectors'), not from 'the notes'."
+)
+
+
+def targets(text: str, source: str, known: set[str], started: set[str]) -> list[str]:
+    ids = {f"T{m}" for m in ID.findall(text)}
+    return sorted(i for i in ids if i in known and i != source and i not in started)
+
+
+def main() -> None:
+    write = "--write" in sys.argv[1:]
+    raw = FINAL.read_text(encoding="utf-8")
+    data = json.loads(raw)
+    assert json.dumps(data, indent=1, ensure_ascii=False) == raw, "final.json is not in the expected form"
+    by_id = {t["id"]: t for t in data["tasks"]}
+    known = set(by_id)
+    started = {p.name.split(".")[0] for p in STATUS.glob("T*.log")}
+    sources = sorted(p.name.split(".")[0] for p in STATUS.glob("T*.result.json"))
+
+    pending: dict[str, list[str]] = {}
+    unrouted: list[str] = []
+    for src in sources:
+        result = json.loads((STATUS / f"{src}.result.json").read_text(encoding="utf-8"))
+        items = [("note", i, n) for i, n in enumerate(result.get("notes_for_later_tasks") or [], 1)]
+        items += [
+            ("contract change", i, json.dumps(c, ensure_ascii=False) if not isinstance(c, str) else c)
+            for i, c in enumerate(result.get("contract_changes") or [], 1)
+        ]
+        for kind, i, text in items:
+            where = targets(text, src, known, started)
+            label = f"(from {src}, {kind} {i}) {text}"
+            if not where:
+                unrouted.append(f"{src} {kind} {i}: {' '.join(text.split())[:110]}")
+                continue
+            for t in where:
+                if text not in by_id[t]["writer_notes"]:
+                    pending.setdefault(t, []).append(label)
+
+    for t in sorted(pending):
+        print(f"{t}: {len(pending[t])} new item(s)")
+        for label in pending[t]:
+            print("   " + " ".join(label.split())[:150])
+    print(f"unrouted (no later task that has not started is named): {len(unrouted)}")
+    for u in unrouted:
+        print("   " + u)
+    print(f"started tasks: {len(started)}; finished: {len(sources)}")
+    if not write:
+        return
+    for t in sorted(known - started):
+        if POINTER_MARK not in by_id[t]["writer_notes"]:
+            by_id[t]["writer_notes"] = by_id[t]["writer_notes"].rstrip() + POINTER.format(P2=P2, ID=t)
+    for t in sorted(known - started):
+        if FORM_MARK not in by_id[t]["writer_notes"]:
+            by_id[t]["writer_notes"] = by_id[t]["writer_notes"].rstrip() + FORM
+    for t, labels in pending.items():
+        notes = by_id[t]["writer_notes"].rstrip()
+        if MARK in notes:
+            notes += " " + " ".join(f"{i}" for i in labels)
+        else:
+            notes += HEAD + " ".join(f"[{n}] {x}" for n, x in enumerate(labels, 1))
+        by_id[t]["writer_notes"] = notes
+    out = json.dumps(data, indent=1, ensure_ascii=False)
+    tmp = FINAL.with_suffix(".json.tmp")
+    tmp.write_text(out, encoding="utf-8")
+    os.replace(tmp, FINAL)
+    print(f"written: {len(pending)} task(s) with relayed notes; pointer in {len(known - started)} task(s)")
+
+
+if __name__ == "__main__":
+    main()

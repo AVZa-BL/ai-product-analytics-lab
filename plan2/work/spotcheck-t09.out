@@ -1,0 +1,21 @@
+101 changes in the catalogue, 101 distinct names
+static checks: 101 of 101 changes apply once, differ and compile
+module under test: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/spot-t09/project/src/analyst_iv_diagnose/report.py
+control (unchanged copy): 58 passed in 17.65s
+refused M01 -> test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_
+refused M08 -> test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_
+refused M15 -> test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bloc
+refused M22 -> test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_pr
+refused M29 -> test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_quest
+refused M36 -> test_the_provenance_names_the_two_versions_and_where_the_answers_came_
+refused M43 -> test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_quest
+refused M50 -> test_the_json_has_the_keys_of_the_contract_in_order
+refused M57 -> test_the_json_refuses_what_it_cannot_write_and_does_not_guess[a-number
+refused M64 -> test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_quest
+refused M71 -> test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[spaces-a
+refused M78 -> test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_
+refused M85 -> test_results_are_not_replaced_without_force
+refused M92 -> test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_k
+refused M99 -> test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_pr
+sample: 15 of 15 refused by a failing test
+exit 0

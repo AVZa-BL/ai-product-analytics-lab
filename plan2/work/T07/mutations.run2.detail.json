@@ -1,0 +1,1642 @@
+{
+ "rounding: a tie goes to the even digit, not up": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]"
+ ],
+ "rounding: a tie goes toward zero, not away from it": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]"
+ ],
+ "rounding: the digits beyond the decimals are cut off": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-interval-limit]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "rounding: a float is taken as its binary expansion, not as its decimal text": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]"
+ ],
+ "zero: a result that rounds to zero keeps its minus sign": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]"
+ ],
+ "value: the value is the unrounded number": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-percent-is-the-fraction-times-100]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-interval-limit]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-p-value]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]"
+ ],
+ "value: the value is the rounded decimal, so a zero keeps its sign": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]"
+ ],
+ "unit: the unit of the class is not given to the fact": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-percent-is-the-fraction-times-100]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-interval-limit]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "pct2: a fraction is not multiplied by 100": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "pct1: a fraction is not multiplied by 100": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-percent-is-the-fraction-times-100]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "pct2: three decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "pct1: two decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-percent-is-the-fraction-times-100]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "val: two decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base"
+ ],
+ "pp: four decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-interval-limit]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "p4: three decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-p-value]"
+ ],
+ "ratio2: three decimals": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-ratio]"
+ ],
+ "cnt: one decimal": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-count]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "day: one decimal": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-lag-may-be-negative]"
+ ],
+ "pct2: no unit": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-change]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-is-read-as-its-decimal-text]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-zero-has-no-sign]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "pct1: no unit": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-share]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-percent-is-the-fraction-times-100]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]"
+ ],
+ "pp: no unit": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-difference]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-float-interval-limit]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "val: the unit is percent": [
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-value-to-one-decimal]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-tie-goes-up]",
+  "test_a_number_is_written_in_the_text_the_value_and_the_unit_of_its_class[a-negative-tie-goes-away-from-zero]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]"
+ ],
+ "pct2: the label says number": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_unit_in_the_label_is_that_of_the_class_the_number_is_written_in[pct2-percent]"
+ ],
+ "pct1: the label says number": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]"
+ ],
+ "pp: the label says points": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]"
+ ],
+ "cnt: the label says count": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[all-the-checks]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]"
+ ],
+ "val: the label says value": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_unit_in_the_label_is_that_of_the_class_the_number_is_written_in[val-number]"
+ ],
+ "p4: the label says p value": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]"
+ ],
+ "ratio2: the label says ratio": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "day: the label says day": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]"
+ ],
+ "label: the metric is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "label: the segment is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]"
+ ],
+ "label: the window is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-base-window-and-words-with-no-unit]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "label: W1 is worded as against the base": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "label: W0 is worded as the earlier window": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-base-window-and-words-with-no-unit]"
+ ],
+ "label: the age has no D": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]"
+ ],
+ "label: the event is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]"
+ ],
+ "label: the step is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]"
+ ],
+ "label: the name is left out": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-check]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[all-the-checks]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]"
+ ],
+ "label: (total) does not name itself": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]"
+ ],
+ "label: (crossed) and (total) do not name themselves": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]"
+ ],
+ "label: the dimension is always named": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]"
+ ],
+ "label: the underscores of the statistic stay": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[all-the-checks]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "label: a number has no unit in brackets": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[all-the-checks]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]",
+  "test_the_unit_in_the_label_is_that_of_the_class_the_number_is_written_in[val-number]",
+  "test_the_unit_in_the_label_is_that_of_the_class_the_number_is_written_in[pct2-percent]"
+ ],
+ "label: the parts are joined without a space": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[change]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-dimension-names-itself-where-the-segment-is-all]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-base-window-and-words-with-no-unit]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-count]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-check]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[all-the-checks]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-age]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-step]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-p-value]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-ratio]"
+ ],
+ "label: the segment comes after the window": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]"
+ ],
+ "label: the metric comes after the segment": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-crossed-cell]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-rest-of-the-crossed-cells]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-total-names-itself-whatever-the-segment]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[points]",
+  "test_the_label_lists_the_parts_of_the_location_in_order[an-event-and-days]"
+ ],
+ "label: the event comes before the age": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[the-age-comes-before-the-event]"
+ ],
+ "label: the dimension comes before the name": [],
+ "label: a parameter has no class of its row": [
+  "test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once"
+ ],
+ "top_cut: one row too many is kept": [
+  "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[two-fall-into-other]",
+  "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[the-rows-are-ranked-already]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "top_cut: the cut may be negative": [
+  "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[fewer-than-the-top]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "top_cut: the cut is one short": [
+  "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[two-fall-into-other]",
+  "test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted[the-rows-are-ranked-already]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "facts: a result that is not empty is no longer refused": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[candidates]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[contrasts]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[coverage]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[events]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[funnel]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[installs]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[lifecycle]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[premise]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[ranges]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[relations]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[retention]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[total_effects]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "facts: the refusal does not name the field": [
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[candidates]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[contrasts]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[coverage]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[events]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[funnel]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[installs]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[lifecycle]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[premise]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[ranges]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[ratio]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[relations]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[retention]",
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[total_effects]"
+ ],
+ "facts: the refusal names a family that is not in the grammar": [
+  "test_a_family_that_a_later_step_writes_is_refused_by_name[ranges]"
+ ],
+ "facts: the writers run in the order of the table, not of the families": [],
+ "facts: a family with no writer is not skipped": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "facts: the funnel is no longer refused": [],
+ "withheld_ids: an entry that was parsed from an input is read as a location": [
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "withheld_ids: a share under its floor is not withheld": [
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "withheld_ids: every share is withheld": [
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "withheld_ids: a failed check withholds nothing": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[rows-complete-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[parts-sum-to-total-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[players-tie-out-the-lifecycle]"
+ ],
+ "withheld_ids: only a failed check withholds": [
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "withheld_ids: a withholding needs every check to fail": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "withheld_ids: the window of an entry is required": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[rows-complete-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[parts-sum-to-total-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[players-tie-out-the-lifecycle]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[a-definition-change-nothing]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[late-data-nothing]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[window-shape-nothing]",
+  "test_a_check_that_did_not_fail_withholds_nothing",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "held_back: the contrast with no window is left alone": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]"
+ ],
+ "held_back: a check that withholds both windows withholds only the current one": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[rows-complete-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[parts-sum-to-total-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[players-tie-out-the-lifecycle]"
+ ],
+ "held_back: a check of the current pair withholds the base pair too": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]"
+ ],
+ "held_back: the families of the check are not read": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[rows-complete-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[parts-sum-to-total-both-pairs]",
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[players-tie-out-the-lifecycle]",
+  "test_a_check_that_did_not_fail_withholds_nothing",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "held_back: every check withholds both windows": [
+  "test_a_failed_check_withholds_the_families_and_the_windows_of_its_row[partial-window-the-current-pair-only]"
+ ],
+ "held_back: the table is read for the families, not the check": [
+  "test_a_check_that_did_not_fail_withholds_nothing",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "entries: a result that is None is written": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "entries: a zero is read as a blank entry": [
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "entries: a word is written as a number": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "entries: a rate is written as an additive figure": [
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "entries: a blank entry has the class of a word": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once"
+ ],
+ "parameters: a number is written in the class val": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_parameters_are_the_registered_rows_in_their_order"
+ ],
+ "parameters: a word is written as a number": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label",
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]",
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]",
+  "test_the_parameters_are_the_registered_rows_in_their_order",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "window: a day pair has no words after its dates": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]"
+ ],
+ "window: the basis does not say it is a day pair": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]"
+ ],
+ "window: the words of a day pair are for every basis": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label"
+ ],
+ "window: the base window is the one before the base": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label"
+ ],
+ "window: the current and base are swapped in the dates": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label"
+ ],
+ "window: data_through is left out": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]"
+ ],
+ "window: the time zone is left out": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]",
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]"
+ ],
+ "window: the week label is left out": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-week-against-a-week]"
+ ],
+ "window: a window that is no ISO week keeps a label": [
+  "test_the_window_entries_say_which_days_each_pair_covers[a-day-against-a-week-earlier-with-data-through]",
+  "test_a_week_that_starts_on_a_tuesday_is_no_iso_week_and_has_no_week_label"
+ ],
+ "check: the state is spelled differently": [
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-blank-entry]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-failure-that-names-no-input]",
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "check: the input that would clear it is named differently": [
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "check: the count of passed counts the failed": [
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-passed]"
+ ],
+ "check: the count of failed counts the passed": [
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-failed]"
+ ],
+ "check: the count of not checkable counts the failed": [
+  "test_the_case_entries_hold_the_figures_of_the_case[checks-not-checkable]"
+ ],
+ "check: the totals come before the checks": [
+  "test_a_check_entry_reads_passed_or_names_the_reason_and_the_input_that_would_clear_it"
+ ],
+ "movement: a rate is written as an additive figure": [
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "movement: an additive figure is written as a rate": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]"
+ ],
+ "movement: the movement is that of the base window": [
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]"
+ ],
+ "movement: the age is one too high": [
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "movement: an additive movement gets an age": [
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]"
+ ],
+ "movement: the change in points is left out": [
+  "test_a_rate_movement_is_in_percent_and_points_and_names_its_age"
+ ],
+ "movement: the change in percent is left out": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[movement-change-pct]"
+ ],
+ "split: the split is that of the base window": [
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: the crossed cells get the entries of a whole": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: a dimension has no entries of its whole": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: one row too few is kept": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: one row too many is kept": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: the cut is written as 0": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: the cut is the number of rows kept": [
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "split: the shares withheld are written the wrong way round": [
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "split: a row has no rank": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: a single value beyond the top is not folded": [
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base"
+ ],
+ "split: the rest is always folded": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]"
+ ],
+ "split: the first value beyond the top is left out of the rest": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "split: a value of the top is folded into the rest": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "split: the rest of the crossed cells is named as a dimension's": [
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: the rest of a dimension is named as the crossed cells'": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "split: a crossed cell keeps every statistic": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once"
+ ],
+ "split: a crossed cell has no share": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: a crossed cell has no own change": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: a share under its floor has no entry": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "split: the share of the base is that of the current window": [
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "split: the contribution is the change": [
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the rest takes the base of its first value only": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the rest takes the current of its first value only": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the base total is that of the rest": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the current total is that of the rest": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "other: the net change has the wrong sign": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "other: the change of the rest has the wrong sign": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the rest has a share when the gross floor withholds them": [
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: a rest of exactly the floor has no share": [
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "other: a fall of the rest is judged by its sign": [
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "other: a fall of the whole is judged by its sign": [
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]"
+ ],
+ "other: the rest has a share whatever its size": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]"
+ ],
+ "other: the rest always has a share": [
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the rest with no base divides by zero": [
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base"
+ ],
+ "other: the own change of a rest with no base is 0": [
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base"
+ ],
+ "other: the contribution is over the current total": [
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]"
+ ],
+ "other: the share of the base is over the current total": [
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "other: the share of the current is over the base total": [
+  "test_the_values_beyond_the_top_are_folded_into_other"
+ ],
+ "writers: the splits are not written": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-base]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-share-current]",
+  "test_the_case_entries_hold_the_figures_of_the_case[ios-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-contribution]",
+  "test_the_case_entries_hold_the_figures_of_the_case[android-rank]",
+  "test_the_case_entries_hold_the_figures_of_the_case[the-parts-add-up]",
+  "test_the_case_entries_hold_the_figures_of_the_case[no-cut-is-written-as-0]",
+  "test_the_case_entries_hold_the_figures_of_the_case[gross-floor]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-change]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-own]",
+  "test_the_case_entries_hold_the_figures_of_the_case[crossed-share]",
+  "test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is",
+  "test_the_values_beyond_the_top_are_folded_into_other",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-of-exactly-a-tenth-of-the-net-change]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-rise-under-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-of-exactly-a-tenth]",
+  "test_one_value_beyond_the_top_is_the_other_row_and_its_share_follows_the_floor[a-fall-under-a-tenth]",
+  "test_the_other_row_has_no_own_change_when_its_values_had_no_base",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[two-values]",
+  "test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else[twelve-values-so-the-rest-has-no-share-either]",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "entries: the file of an entry is not the module's": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once"
+ ],
+ "entries: an entry is no longer computed": [
+  "test_the_case_ledger_has_its_families_in_order_and_every_location_once"
+ ],
+ "read: a reason cannot hold a line break": [
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "read: a text with more after `passed` is read as passed": [
+  "test_a_check_entry_that_is_not_in_the_words_of_the_checks_is_refused[a-pass-with-a-reason]"
+ ],
+ "read: a reason cannot hold a semicolon": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "read: a check that was not checkable cannot be read": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "read: a failed check is read as not checkable": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "read: a check that was not checkable withholds the families of its row": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "read: a check that was not checkable has the action of its row": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]"
+ ],
+ "read: the reason and the input are swapped": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "read: the checks are read in the other order": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_a_ledger_that_holds_no_check_entry_is_refused_not_read_as_clear"
+ ],
+ "read: a check with no entry is passed over": [
+  "test_a_ledger_that_holds_no_check_entry_is_refused_not_read_as_clear"
+ ],
+ "read: a passed check is read as failed": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "blocker: the input that clears it is always that of the table": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "blocker: the input that clears it is only the one given": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "blocker: the placeholders are not filled": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "blocker: the placeholders are filled without their brackets": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "blocker: it does not say what it is about": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "check blockers: the check is named by its identifier": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "check blockers: the reason is left out": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "check blockers: a failed check is not named": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "check blockers: a check that passed is a blocker too": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "check blockers: the input that clears a check is that of the table": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "dimension blockers: an entry of another family is read as a split": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_the_actions_follow_the_states_of_the_checks[checks-that-all-passed-allow-none-of-them]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "dimension blockers: the split of the base window gives blockers": [
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "dimension blockers: a dimension whose entries are withheld is read": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "dimension blockers: a dimension with shares withheld is read the other way": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "dimension blockers: a dimension with shares withheld also has no segment above the floor": [
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]"
+ ],
+ "dimension blockers: the rest of the rows is a segment": [
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "dimension blockers: the share is not the one that is read": [
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "dimension blockers: one segment above the floor is not enough": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "dimension blockers: a single value outside the top is not a blocker": [
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]"
+ ],
+ "dimension blockers: the values are those inside the top less the cut": [
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "dimension blockers: the number of values outside the top is the number of values": [
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "dimension blockers: the dimension is not named": [
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]"
+ ],
+ "gates: no brief is read as a brief": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]"
+ ],
+ "gates: a premise is read as none": [
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]"
+ ],
+ "gates: any entry is a premise": [
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]"
+ ],
+ "gates: provide_data when every check is not checkable": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]"
+ ],
+ "gates: investigate instead of provide_data": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]"
+ ],
+ "gates: the actions of the checks are not allowed": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]"
+ ],
+ "gates: the actions are in the alphabet's order": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-that-gave-no-premise]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]",
+  "test_the_actions_follow_the_states_of_the_checks[a-partial-window-is-run-again-when-complete]",
+  "test_a_reason_that_quotes_a_cell_may_hold_a_semicolon_and_a_line_break"
+ ],
+ "gates: the blockers are in the order they were found": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "gates: time of year is not a blocker": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "gates: the premise state is fixed": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[no-brief]",
+  "test_the_premise_state_follows_the_brief_and_the_premise_entries[a-brief-with-a-premise]"
+ ],
+ "gates: the entries of the gate are not empty": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed"
+ ],
+ "gates: no blocker is printed": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "gates: the range of the headline is read from its entries": [],
+ "gates: the events given are the events of the gates": [],
+ "actions: two actions in the other order": [
+  "test_the_seven_actions_are_in_the_order_in_which_they_are_offered"
+ ],
+ "codes: two codes in the other order": [
+  "test_the_table_has_the_23_codes_in_order_each_with_its_text_and_the_input_that_clears_it"
+ ],
+ "table: the text of check_failed is worded differently": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "table: the input that clears check_failed is another": [
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ],
+ "table: the input that clears check_not_checkable is another": [],
+ "table: the text of shares_withheld is worded differently": [
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]"
+ ],
+ "table: the input that clears shares_withheld is another": [
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]"
+ ],
+ "table: the text of no_segment_above_floor is worded differently": [
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "table: the input that clears no_segment_above_floor is another": [
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "table: the text of segments_outside_top is worded differently": [
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "table: the input that clears segments_outside_top is another": [
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]"
+ ],
+ "table: the text of time_of_year is worded differently": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "table: the input that clears time_of_year is another": [
+  "test_the_case_has_four_checks_to_provide_and_the_notice_that_time_of_year_was_not_assessed",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking",
+  "test_a_dimension_gives_its_blockers[one-value-outside-the-top-and-a-segment-above-the-floor]",
+  "test_a_dimension_gives_its_blockers[a-net-change-of-5-against-a-gross-movement-of-195]",
+  "test_a_dimension_gives_its_blockers[twenty-segments-that-add-a-twentieth-each-and-the-rest-above-the-floor]",
+  "test_a_split_of_the_base_window_gives_no_blocker"
+ ],
+ "table: the text of history_short is worded differently": [],
+ "table: the text of retention_no_history is worded differently": [],
+ "table: a code has no text": [
+  "test_the_table_has_the_23_codes_in_order_each_with_its_text_and_the_input_that_clears_it",
+  "test_a_hole_in_the_table_fails_two_checks_that_ask_for_the_corrected_input_and_fix_tracking"
+ ]
+}

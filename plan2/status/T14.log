@@ -1,0 +1,7 @@
+2026-12-04T02:45:00Z T14 started: read result (none), journal (none); reading context
+2026-12-04T03:25:00Z T14 tests written: tests/test_rank.py (17 test functions, nothing implemented yet)
+2026-12-04T03:30:00Z T14 red run saved: sections/T14.red.txt (collection error: cannot import name 'Looks' from rank)
+2026-12-04T04:00:00Z T14 code written: rank.py, computed_table.py, gates.py, tables.py, report.py edited; not yet run
+2026-12-04T04:20:00Z T14 green: tests/test_rank.py 55 passed, ruff check and format clean on the six files; regression run of earlier tests next
+2026-12-04T03:59:45Z T14 mutations: 111 hand-made changes, every one refused by tests/test_rank.py (44 tests after the cuts, 18 rows cut as redundant); work/T14/mutations.json written
+2026-12-04T04:13:03Z T14 section expanded: sections/T14.md (3159 lines), check_sections 0 problems; result json written

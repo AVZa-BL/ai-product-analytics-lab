@@ -1,0 +1,967 @@
+[
+ {
+  "change": "periods: a date is read with \\d (the digits of other scripts are digits)",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: an ISO week is read with \\d",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp is read with \\d",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a year of fewer than four digits is a year",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a month of one digit is a month",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a day of one digit is a day",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a week number of one digit is a week",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: the W of a week may be lower case",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a date is matched at its start only (text after it is let through)",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a week is matched at its start only",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp is matched at its start only",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a week ends on its first day",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the end of a week is the start plus six days (past the calendar it overflows)",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a week that does not exist is not caught as a period error",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a range is cut at three dots",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 16 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a range of one day is refused",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a range that ends before it starts is read",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a single date is read as a range with no end",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a day that is not on the calendar escapes as a ValueError",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: month and day are read the wrong way round",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 19 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may be at 24 hours",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may be at 60 minutes",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may be at 60 seconds",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp with no seconds fails",
+  "caught_by": "test_an_instant_is_a_day_and_the_seconds_since_midnight (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a minute counts for thirty seconds",
+  "caught_by": "test_an_instant_is_a_day_and_the_seconds_since_midnight",
+  "caught": true
+ },
+ {
+  "change": "periods: an hour counts for 3,000 seconds",
+  "caught_by": "test_an_instant_is_a_day_and_the_seconds_since_midnight",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp is cut with a space only",
+  "caught_by": "test_an_instant_is_a_day_and_the_seconds_since_midnight (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may be cut with a lower case t",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp has no seconds",
+  "caught_by": "test_an_instant_is_a_day_and_the_seconds_since_midnight (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the day of a timestamp is read by Python's own reader",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: a range has one day too few",
+  "caught_by": "test_a_range_counts_prints_and_names_itself (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a range has one day too many",
+  "caught_by": "test_a_range_counts_prints_and_names_itself (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: only the first day moves",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the range moves the wrong way",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a move off the calendar is not a period error",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: dates leaves out the last day",
+  "caught_by": "test_dates_lists_every_day_in_order (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: dates leaves out the first day",
+  "caught_by": "test_dates_lists_every_day_in_order (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a one-day range prints as a range",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: a range prints with a dash",
+  "caught_by": "test_a_range_counts_prints_and_names_itself (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: two whole weeks have a week label",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: seven days from any weekday have a week label",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: the week label has the calendar year, not the ISO year",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: the week number is not padded",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: the year of a week label is not padded",
+  "caught_by": "test_a_range_counts_prints_and_names_itself",
+  "caught": true
+ },
+ {
+  "change": "periods: a window off the calendar raises",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: a base that is not current minus a week is built",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: a base that is current minus a week is refused",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the basis does not say how long the windows are",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: the two bases have the lengths of each other",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the window before the base is two weeks back",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the expected base is six days back",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: current and base are exchanged in the windows",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: weekdays are counted from one",
+  "caught_by": "test_weekday_counts_start_on_monday",
+  "caught": true
+ },
+ {
+  "change": "periods: a weekday is counted once",
+  "caught_by": "test_weekday_counts_start_on_monday",
+  "caught": true
+ },
+ {
+  "change": "periods: the earlier windows start with the window before",
+  "caught_by": "test_earlier_windows_step_back_a_week_each_newest_first",
+  "caught": true
+ },
+ {
+  "change": "periods: one earlier window too few",
+  "caught_by": "test_earlier_windows_step_back_a_week_each_newest_first",
+  "caught": true
+ },
+ {
+  "change": "periods: every earlier window is one week back",
+  "caught_by": "test_earlier_windows_step_back_a_week_each_newest_first",
+  "caught": true
+ },
+ {
+  "change": "periods: the earlier windows are oldest first",
+  "caught_by": "test_earlier_windows_step_back_a_week_each_newest_first",
+  "caught": true
+ },
+ {
+  "change": "periods: a period error is not a ValueError",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a space after the colon is needed",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a key may not hold a dot",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 8 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a key may not hold an underscore",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 18 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a key may not hold a digit",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a key may start with a digit",
+  "caught_by": "test_lines_that_are_not_key_value_lines_are_skipped_where_they_stand",
+  "caught": true
+ },
+ {
+  "change": "header: CR LF is two line ends",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a lone CR is not a line end",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the last line needs a line end",
+  "caught_by": "test_lines_that_are_not_key_value_lines_are_skipped_where_they_stand (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: lines are numbered from zero",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a key is looked up in lower case",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: the keys are listed in another order",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: an unknown key is not refused",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a key given twice is not refused",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a key with no value is not counted as given",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a key with no value is a value",
+  "caught_by": "test_a_key_with_no_value_is_a_missing_key_and_no_fact",
+  "caught": true
+ },
+ {
+  "change": "header: a value is only trimmed, not cleaned",
+  "caught_by": "test_a_value_is_cleaned_like_any_other_text",
+  "caught": true
+ },
+ {
+  "change": "header: a value is neither trimmed nor cleaned",
+  "caught_by": "test_a_value_is_cleaned_like_any_other_text",
+  "caught": true
+ },
+ {
+  "change": "header: the refusal leaves out the value",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the refusal leaves out the file",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a fact is labelled by its value",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a fact is located as a paragraph",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a fact is trusted as computed",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line",
+  "caught": true
+ },
+ {
+  "change": "header: a fact has no file",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line",
+  "caught": true
+ },
+ {
+  "change": "header: a fact is made for no line",
+  "caught_by": "test_each_header_line_is_a_parsed_fact_at_its_own_line (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the flags are not read",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a flag wins over the header",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag that agrees is a question",
+  "caught_by": "test_a_flag_that_says_what_the_header_says_is_no_question (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a flag that differs is no question",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag question is a missing key",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag question has the path of the header key",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag question names only the flag",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag question names only the header",
+  "caught_by": "test_a_flag_that_differs_from_the_header_is_one_ambiguous_question",
+  "caught": true
+ },
+ {
+  "change": "header: a flag that is no period escapes as a period error",
+  "caught_by": "test_a_flag_outside_the_grammar_is_refused_by_its_name",
+  "caught": true
+ },
+ {
+  "change": "header: the refusal of a flag does not name the flag",
+  "caught_by": "test_a_flag_outside_the_grammar_is_refused_by_its_name",
+  "caught": true
+ },
+ {
+  "change": "header: only the current window has a flag",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a missing key is an ambiguous one",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a missing key has no path of the header",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form (and 3 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the questions are in the order of the alphabet",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a window is asked for without the flag",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: every key is asked for with the flag",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: a key that is never asked for is asked for",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 15 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a retention key is asked for only when the headline is retention",
+  "caught_by": "test_a_set_that_is_begun_is_asked_for_in_full",
+  "caught": true
+ },
+ {
+  "change": "header: a retention key is asked for only when the set has begun",
+  "caught_by": "test_a_set_that_is_begun_is_asked_for_in_full",
+  "caught": true
+ },
+ {
+  "change": "header: a retention key is always asked for",
+  "caught_by": "test_the_keys_a_run_needs_are_enough (and 9 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a players key is never asked for",
+  "caught_by": "test_a_set_that_is_begun_is_asked_for_in_full",
+  "caught": true
+ },
+ {
+  "change": "header: a players key is always asked for",
+  "caught_by": "test_the_keys_a_run_needs_are_enough (and 13 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a metric that differs from the retention metric is asked about whatever the headline",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the two metrics are asked about when they agree",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the question about the two metrics has the path of the retention key",
+  "caught_by": "test_a_retention_headline_names_the_same_metric_twice",
+  "caught": true
+ },
+ {
+  "change": "header: the question about the two metrics is a missing key",
+  "caught_by": "test_a_retention_headline_names_the_same_metric_twice",
+  "caught": true
+ },
+ {
+  "change": "header: the question about the two metrics names one of them",
+  "caught_by": "test_a_retention_headline_names_the_same_metric_twice",
+  "caught": true
+ },
+ {
+  "change": "header: the questions are not returned",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the facts are not returned with the questions",
+  "caught_by": "test_a_key_with_no_value_is_a_missing_key_and_no_fact",
+  "caught": true
+ },
+ {
+  "change": "header: the default lag is one day",
+  "caught_by": "test_a_retention_set_without_a_lag_or_ages_takes_the_defaults",
+  "caught": true
+ },
+ {
+  "change": "header: the default ages are 1 and 7",
+  "caught_by": "test_a_retention_set_without_a_lag_or_ages_takes_the_defaults",
+  "caught": true
+ },
+ {
+  "change": "header: the default ages are 1, 7 and 28",
+  "caught_by": "test_a_retention_set_without_a_lag_or_ages_takes_the_defaults",
+  "caught": true
+ },
+ {
+  "change": "header: the retention spec swaps the two events",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the retention spec has the kind of the metric",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: there is a retention spec only with a headline of retention",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: there is no players spec",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the players spec swaps its two keys",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the default headline is retention",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: current and base are exchanged",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the aggregation defaults to a sum",
+  "caught_by": "test_the_keys_a_run_needs_are_enough",
+  "caught": true
+ },
+ {
+  "change": "header: data_through defaults to an empty text",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the funnel steps default to one empty name",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the source is not kept",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a text is kept in lower case",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 4 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a value is kept as text, not as what it reads as",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 5 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a closed set is read in lower case",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: the headline may be a funnel",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: the headline is not breakdown",
+  "caught_by": "test_a_word_of_a_closed_set_is_accepted",
+  "caught": true
+ },
+ {
+  "change": "header: the aggregation is not a sum",
+  "caught_by": "test_a_word_of_a_closed_set_is_accepted",
+  "caught": true
+ },
+ {
+  "change": "header: the aggregation is not as given",
+  "caught_by": "test_a_header_may_hold_all_21_keys",
+  "caught": true
+ },
+ {
+  "change": "header: the denominator is not the first event",
+  "caught_by": "test_a_word_of_a_closed_set_is_accepted",
+  "caught": true
+ },
+ {
+  "change": "header: the window model is not 24 hours",
+  "caught_by": "test_a_header_may_hold_all_21_keys",
+  "caught": true
+ },
+ {
+  "change": "header: the basis words are told the other way round",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words",
+  "caught": true
+ },
+ {
+  "change": "header: a number may have five digits",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: a number may be written with other digits",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: a number may be empty",
+  "caught_by": "an equivalent change: an empty text still reaches int(), which refuses it, so the same refusal is given in the same words.",
+  "caught": false
+ },
+ {
+  "change": "header: an age may be given twice",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: an age keeps its spaces",
+  "caught_by": "test_a_header_may_hold_all_21_keys",
+  "caught": true
+ },
+ {
+  "change": "header: ages are separated by semicolons",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the kind may not be on or after",
+  "caught_by": "test_a_retention_kind_is_kept_as_written",
+  "caught": true
+ },
+ {
+  "change": "header: the kind may be anything that starts with on",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: a bracket of one age is refused",
+  "caught_by": "test_a_retention_kind_is_kept_as_written",
+  "caught": true
+ },
+ {
+  "change": "header: a bracket may run backwards",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 2 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a kind with no bracket is checked as one",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows (and 6 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the funnel steps are cut at commas",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the funnel steps keep their spaces",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a funnel step may be empty",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: data_through is not checked",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: data_through keeps its T",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the words of a window are changed",
+  "caught_by": "test_a_refusal_names_the_file_the_line_and_the_words (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a key is dropped from the closed set",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: two keys of the closed set are exchanged",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: the header of a brief goes on past a line that is not one",
+  "caught_by": "test_the_leading_key_value_lines_of_a_brief_are_its_header",
+  "caught": true
+ },
+ {
+  "change": "header: the header of a brief stops one line early",
+  "caught_by": "test_the_leading_key_value_lines_of_a_brief_are_its_header",
+  "caught": true
+ },
+ {
+  "change": "header: the two parts of a brief are exchanged",
+  "caught_by": "test_the_leading_key_value_lines_of_a_brief_are_its_header",
+  "caught": true
+ },
+ {
+  "change": "header: the header of a brief loses its last line end",
+  "caught_by": "test_the_leading_key_value_lines_of_a_brief_are_its_header",
+  "caught": true
+ },
+ {
+  "change": "periods: week 1 is the week that holds 1 January (the dates of a week are counted by hand)",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week",
+  "caught": true
+ },
+ {
+  "change": "periods: the days of a range are listed newest first",
+  "caught_by": "test_dates_lists_every_day_in_order",
+  "caught": true
+ },
+ {
+  "change": "periods: windows are built for an ISO week only",
+  "caught_by": "test_seven_days_that_are_not_an_iso_week_still_make_windows",
+  "caught": true
+ },
+ {
+  "change": "periods: the base is compared by its last day only",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: the base is compared by its first day only",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: a window longer than the basis says is built",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: a window shorter than the basis says is built",
+  "caught_by": "test_windows_that_do_not_fit_the_basis_are_not_built",
+  "caught": true
+ },
+ {
+  "change": "periods: the weekdays are counted from the first day of the window",
+  "caught_by": "test_weekday_counts_start_on_monday",
+  "caught": true
+ },
+ {
+  "change": "periods: only the first seven days of a window are counted",
+  "caught_by": "test_weekday_counts_start_on_monday",
+  "caught": true
+ },
+ {
+  "change": "header: as_of takes what a period takes (a range or a week is a date)",
+  "caught_by": "test_a_value_outside_its_set_is_refused",
+  "caught": true
+ },
+ {
+  "change": "header: definition is never asked for",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: basis is never asked for",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: as_of is never asked for",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: time_zone is never asked for",
+  "caught_by": "test_a_header_with_nothing_in_it_asks_for_each_needed_key_in_order_in_one_form",
+  "caught": true
+ },
+ {
+  "change": "header: a flag for one window silences the question of the other",
+  "caught_by": "test_a_flag_answers_for_its_own_window_only",
+  "caught": true
+ },
+ {
+  "change": "header: a flag and the header are the same window only when they are the same object",
+  "caught_by": "test_a_flag_that_says_what_the_header_says_is_no_question",
+  "caught": true
+ },
+ {
+  "change": "header: data_through drops its seconds",
+  "caught_by": "test_data_through_is_kept_with_a_space",
+  "caught": true
+ },
+ {
+  "change": "header: data_through is stored with a T",
+  "caught_by": "test_a_header_may_hold_all_21_keys (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "header: a fact keeps the text as written",
+  "caught_by": "test_a_value_is_cleaned_like_any_other_text",
+  "caught": true
+ },
+ {
+  "change": "periods: a period is stripped before it is read",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a day is read by Python's own reader (compact dates and ISO week days are days)",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: the dash of an ISO week may be left out",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a range with no end is its first day",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a range with no start is its last day",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: a range may be spaced around its dots",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "periods: the two ends of a range may be periods",
+  "caught_by": "test_a_period_is_a_date_a_range_or_an_iso_week (and 18 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a year of 0000 is a year",
+  "caught_by": "test_text_outside_the_grammar_is_not_a_period",
+  "caught": true
+ },
+ {
+  "change": "header: a definition stops at its first semicolon",
+  "caught_by": "test_the_case_header_reads_with_no_question_and_gives_the_three_windows",
+  "caught": true
+ },
+ {
+  "change": "header: the basis of the header is always week over week",
+  "caught_by": "test_the_day_pair_takes_its_two_days_from_the_flags",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may be a date only",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant (and 1 more)",
+  "caught": true
+ },
+ {
+  "change": "periods: a timestamp may have no minutes",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: an hour of a timestamp may have one digit",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "periods: the date and the time of a timestamp may be parted by several spaces",
+  "caught_by": "test_text_outside_the_grammar_is_not_an_instant",
+  "caught": true
+ },
+ {
+  "change": "header: an empty brief has no header and raises",
+  "caught_by": "test_the_leading_key_value_lines_of_a_brief_are_its_header",
+  "caught": true
+ }
+]
