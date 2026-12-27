@@ -1,0 +1,5 @@
+same      analyst-iv-diagnose/tests/test_diagnose.py
+same      analyst-iv-diagnose/tests/test_cli.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/__main__.py

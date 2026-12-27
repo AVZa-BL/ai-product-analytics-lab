@@ -1,0 +1,2 @@
+same      analyst-iv-diagnose/tests/test_tables.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py

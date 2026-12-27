@@ -1,0 +1,6 @@
+same      analyst-iv-diagnose/pyproject.toml
+unchanged analyst-iv-diagnose/.gitignore
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/readers/__init__.py
+unchanged analyst-iv-diagnose/tests/__init__.py
+same      analyst-iv-diagnose/tests/test_independence.py

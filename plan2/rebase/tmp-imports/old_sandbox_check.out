@@ -1,0 +1,166 @@
+src/analyst_iv_diagnose/cli.py:23 analyst_iv.errors InputError
+src/analyst_iv_diagnose/cli.py:24 analyst_iv.repair DEFAULT_MAX_REPAIRS
+src/analyst_iv_diagnose/computed_table.py:17 analyst_iv.ledger Fact Ledger
+src/analyst_iv_diagnose/computed_table.py:18 analyst_iv.vocab Unit
+src/analyst_iv_diagnose/diagnose.py:19 analyst_iv.errors InputError
+src/analyst_iv_diagnose/diagnose.py:20 analyst_iv.ledger Ledger
+src/analyst_iv_diagnose/diagnose.py:21 analyst_iv.problems Question QuestionKind
+src/analyst_iv_diagnose/diagnose.py:22 analyst_iv.proposers Proposer
+src/analyst_iv_diagnose/diagnose.py:23 analyst_iv.repair Attempt
+src/analyst_iv_diagnose/draft.py:29 analyst_iv.fence DATA_HANDLING fence
+src/analyst_iv_diagnose/draft.py:30 analyst_iv.ledger Ledger
+src/analyst_iv_diagnose/draft.py:31 analyst_iv.problems Problem
+src/analyst_iv_diagnose/draft.py:32 analyst_iv.proposers Request
+src/analyst_iv_diagnose/draft.py:33 analyst_iv.repair AnswerError
+src/analyst_iv_diagnose/gates.py:15 analyst_iv.ledger Entry Fact Ledger
+src/analyst_iv_diagnose/header.py:11 analyst_iv.errors InputError
+src/analyst_iv_diagnose/header.py:12 analyst_iv.ledger Fact
+src/analyst_iv_diagnose/header.py:13 analyst_iv.problems Question
+src/analyst_iv_diagnose/header.py:14 analyst_iv.readers.text clean_text
+src/analyst_iv_diagnose/hypotheses.py:16 analyst_iv.ledger Entry Ledger
+src/analyst_iv_diagnose/inputs.py:32 analyst_iv.errors InputError
+src/analyst_iv_diagnose/inputs.py:33 analyst_iv.ledger Fact InputRecord Ledger build_ledger
+src/analyst_iv_diagnose/inputs.py:34 analyst_iv.readers.docx read_docx
+src/analyst_iv_diagnose/inputs.py:35 analyst_iv.readers.text decode_text read_text
+src/analyst_iv_diagnose/premise.py:22 analyst_iv.fence DATA_HANDLING fence
+src/analyst_iv_diagnose/premise.py:23 analyst_iv.ledger Entry Ledger
+src/analyst_iv_diagnose/premise.py:24 analyst_iv.proposers Proposer Request
+src/analyst_iv_diagnose/premise.py:25 analyst_iv.repair AnswerError Attempt AttemptLog run_with_repairs
+src/analyst_iv_diagnose/quality.py:12 analyst_iv.problems Question
+src/analyst_iv_diagnose/readers/breakdown.py:11 analyst_iv.errors InputError
+src/analyst_iv_diagnose/readers/table.py:23 analyst_iv.errors InputError
+src/analyst_iv_diagnose/readers/table.py:24 analyst_iv.readers.text clean_text decode_text
+src/analyst_iv_diagnose/report.py:27 analyst_iv __version__
+src/analyst_iv_diagnose/report.py:28 analyst_iv.ledger InputRecord Ledger
+src/analyst_iv_diagnose/report.py:29 analyst_iv.problems Question
+src/analyst_iv_diagnose/report.py:30 analyst_iv.repair Attempt AttemptLog
+src/analyst_iv_diagnose/tables.py:21 analyst_iv.ledger Entry Ledger
+tests/recipes.py:26 analyst_iv.ledger Entry Ledger
+tests/test_breakdown.py:12 analyst_iv.errors InputError
+tests/test_cli.py:22 analyst_iv.errors InputError
+tests/test_cli.py:23 analyst_iv.repair DEFAULT_MAX_REPAIRS
+tests/test_computed_table.py:15 analyst_iv.ledger Ledger
+tests/test_decompose_ratio.py:14 analyst_iv.errors InputError
+tests/test_diagnose.py:14 analyst_iv.errors InputError
+tests/test_diagnose.py:15 analyst_iv.problems Question
+tests/test_diagnose.py:16 analyst_iv.repair DEFAULT_MAX_REPAIRS
+tests/test_draft.py:21 analyst_iv.fence DATA_HANDLING
+tests/test_draft.py:22 analyst_iv.ledger build_ledger
+tests/test_draft.py:23 analyst_iv.repair DEFAULT_MAX_REPAIRS AnswerError
+tests/test_funnel.py:17 analyst_iv.errors InputError
+tests/test_gate_actions.py:12 analyst_iv.ledger Ledger
+tests/test_gate_actions.py:13 analyst_iv.repair DEFAULT_MAX_REPAIRS
+tests/test_gates.py:11 analyst_iv.ledger Ledger
+tests/test_header.py:15 analyst_iv.errors InputError
+tests/test_hypotheses.py:14 analyst_iv.ledger Ledger
+tests/test_inputs.py:19 analyst_iv.errors InputError
+tests/test_inputs.py:20 analyst_iv.ledger build_ledger
+tests/test_premise.py:15 analyst_iv.fence DATA_HANDLING fence
+tests/test_premise.py:16 analyst_iv.ledger Fact build_ledger
+tests/test_premise.py:17 analyst_iv.proposers ProposerError ReplayCall ReplayProposer
+tests/test_premise.py:18 analyst_iv.repair DEFAULT_MAX_REPAIRS AnswerError
+tests/test_rank.py:18 analyst_iv.ledger Ledger
+tests/test_rank.py:19 analyst_iv.repair DEFAULT_MAX_REPAIRS
+tests/test_ratio_pipeline.py:16 analyst_iv.problems Question
+tests/test_ratio_pipeline.py:17 analyst_iv.repair DEFAULT_MAX_REPAIRS
+tests/test_reader_table.py:7 analyst_iv.errors InputError
+tests/test_report.py:20 analyst_iv.ledger InputRecord Ledger
+tests/test_report.py:21 analyst_iv.problems Problem Question
+tests/test_report.py:22 analyst_iv.proposers ProposerResponse
+tests/test_report.py:23 analyst_iv.repair Attempt AttemptLog
+tests/test_tables.py:13 analyst_iv.ledger Ledger
+71 imports, 94 problems
+  src/analyst_iv_diagnose/cli.py:23: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/cli.py:24: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  src/analyst_iv_diagnose/computed_table.py:17: analyst_iv.ledger.Fact is not in the allowed list
+  src/analyst_iv_diagnose/computed_table.py:17: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/computed_table.py:18: analyst_iv.vocab.Unit is not in the allowed list
+  src/analyst_iv_diagnose/diagnose.py:19: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/diagnose.py:20: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/diagnose.py:21: analyst_iv.problems.Question is not in the allowed list
+  src/analyst_iv_diagnose/diagnose.py:21: analyst_iv.problems.QuestionKind is not in the allowed list
+  src/analyst_iv_diagnose/diagnose.py:23: analyst_iv.repair.Attempt is not in the allowed list
+  src/analyst_iv_diagnose/draft.py:29: analyst_iv.fence.DATA_HANDLING is not in the allowed list
+  src/analyst_iv_diagnose/draft.py:29: analyst_iv.fence.fence is not in the allowed list
+  src/analyst_iv_diagnose/draft.py:30: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/draft.py:31: analyst_iv.problems.Problem is not in the allowed list
+  src/analyst_iv_diagnose/draft.py:33: analyst_iv.repair.AnswerError is not in the allowed list
+  src/analyst_iv_diagnose/gates.py:15: analyst_iv.ledger.Entry is not in the allowed list
+  src/analyst_iv_diagnose/gates.py:15: analyst_iv.ledger.Fact is not in the allowed list
+  src/analyst_iv_diagnose/gates.py:15: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/header.py:11: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/header.py:12: analyst_iv.ledger.Fact is not in the allowed list
+  src/analyst_iv_diagnose/header.py:13: analyst_iv.problems.Question is not in the allowed list
+  src/analyst_iv_diagnose/header.py:14: analyst_iv.readers.text.clean_text is not in the allowed list
+  src/analyst_iv_diagnose/hypotheses.py:16: analyst_iv.ledger.Entry is not in the allowed list
+  src/analyst_iv_diagnose/hypotheses.py:16: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:32: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:33: analyst_iv.ledger.Fact is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:33: analyst_iv.ledger.InputRecord is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:33: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:33: analyst_iv.ledger.build_ledger is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:34: analyst_iv.readers.docx.read_docx is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:35: analyst_iv.readers.text.decode_text is not in the allowed list
+  src/analyst_iv_diagnose/inputs.py:35: analyst_iv.readers.text.read_text is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:22: analyst_iv.fence.DATA_HANDLING is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:22: analyst_iv.fence.fence is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:23: analyst_iv.ledger.Entry is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:23: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:25: analyst_iv.repair.AnswerError is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:25: analyst_iv.repair.Attempt is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:25: analyst_iv.repair.AttemptLog is not in the allowed list
+  src/analyst_iv_diagnose/premise.py:25: analyst_iv.repair.run_with_repairs is not in the allowed list
+  src/analyst_iv_diagnose/quality.py:12: analyst_iv.problems.Question is not in the allowed list
+  src/analyst_iv_diagnose/readers/breakdown.py:11: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/readers/table.py:23: analyst_iv.errors.InputError is not in the allowed list
+  src/analyst_iv_diagnose/readers/table.py:24: analyst_iv.readers.text.clean_text is not in the allowed list
+  src/analyst_iv_diagnose/readers/table.py:24: analyst_iv.readers.text.decode_text is not in the allowed list
+  src/analyst_iv_diagnose/report.py:28: analyst_iv.ledger.InputRecord is not in the allowed list
+  src/analyst_iv_diagnose/report.py:28: analyst_iv.ledger.Ledger is not in the allowed list
+  src/analyst_iv_diagnose/report.py:29: analyst_iv.problems.Question is not in the allowed list
+  src/analyst_iv_diagnose/report.py:30: analyst_iv.repair.Attempt is not in the allowed list
+  src/analyst_iv_diagnose/report.py:30: analyst_iv.repair.AttemptLog is not in the allowed list
+  src/analyst_iv_diagnose/tables.py:21: analyst_iv.ledger.Entry is not in the allowed list
+  src/analyst_iv_diagnose/tables.py:21: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/recipes.py:26: analyst_iv.ledger.Entry is not in the allowed list
+  tests/recipes.py:26: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_breakdown.py:12: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_cli.py:22: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_cli.py:23: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_computed_table.py:15: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_decompose_ratio.py:14: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_diagnose.py:14: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_diagnose.py:15: analyst_iv.problems.Question is not in the allowed list
+  tests/test_diagnose.py:16: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_draft.py:21: analyst_iv.fence.DATA_HANDLING is not in the allowed list
+  tests/test_draft.py:22: analyst_iv.ledger.build_ledger is not in the allowed list
+  tests/test_draft.py:23: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_draft.py:23: analyst_iv.repair.AnswerError is not in the allowed list
+  tests/test_funnel.py:17: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_gate_actions.py:12: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_gate_actions.py:13: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_gates.py:11: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_header.py:15: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_hypotheses.py:14: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_inputs.py:19: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_inputs.py:20: analyst_iv.ledger.build_ledger is not in the allowed list
+  tests/test_premise.py:15: analyst_iv.fence.DATA_HANDLING is not in the allowed list
+  tests/test_premise.py:15: analyst_iv.fence.fence is not in the allowed list
+  tests/test_premise.py:16: analyst_iv.ledger.Fact is not in the allowed list
+  tests/test_premise.py:16: analyst_iv.ledger.build_ledger is not in the allowed list
+  tests/test_premise.py:17: analyst_iv.proposers.ReplayCall is not in the allowed list
+  tests/test_premise.py:18: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_premise.py:18: analyst_iv.repair.AnswerError is not in the allowed list
+  tests/test_rank.py:18: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_rank.py:19: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_ratio_pipeline.py:16: analyst_iv.problems.Question is not in the allowed list
+  tests/test_ratio_pipeline.py:17: analyst_iv.repair.DEFAULT_MAX_REPAIRS is not in the allowed list
+  tests/test_reader_table.py:7: analyst_iv.errors.InputError is not in the allowed list
+  tests/test_report.py:20: analyst_iv.ledger.InputRecord is not in the allowed list
+  tests/test_report.py:20: analyst_iv.ledger.Ledger is not in the allowed list
+  tests/test_report.py:21: analyst_iv.problems.Problem is not in the allowed list
+  tests/test_report.py:21: analyst_iv.problems.Question is not in the allowed list
+  tests/test_report.py:22: analyst_iv.proposers.ProposerResponse is not in the allowed list
+  tests/test_report.py:23: analyst_iv.repair.Attempt is not in the allowed list
+  tests/test_report.py:23: analyst_iv.repair.AttemptLog is not in the allowed list
+  tests/test_tables.py:13: analyst_iv.ledger.Ledger is not in the allowed list

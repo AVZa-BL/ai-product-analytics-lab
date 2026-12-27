@@ -1,0 +1,4 @@
+unchanged analyst-iv-diagnose/tests/test_periods.py
+same      analyst-iv-diagnose/tests/test_header.py
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/periods.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/header.py

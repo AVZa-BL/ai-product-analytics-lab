@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_premise.py ____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T17/red/tests/test_premise.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../plan/critique/integration/pythons/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_premise.py:23: in <module>
+    from analyst_iv_diagnose.premise import (
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.premise'
+____________________ ERROR collecting tests/test_quotes.py _____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T17/red/tests/test_quotes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../../plan/critique/integration/pythons/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_quotes.py:12: in <module>
+    from analyst_iv_diagnose.quotes import quote_in
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.quotes'
+=========================== short test summary info ============================
+ERROR tests/test_premise.py
+ERROR tests/test_quotes.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.27s

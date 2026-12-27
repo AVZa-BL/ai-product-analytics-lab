@@ -1,0 +1,95 @@
+{
+ "notword.docx": {
+  "error": "InputError: notword.docx: is not a Word (.docx) file: it does not start with the ZIP signature 'PK'; open the original in Word and save it as .docx"
+ },
+ "old_test.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "Installs fell on iOS after the 5.2 release.",
+    "parsed"
+   ],
+   [
+    "paragraph 2",
+    "The onboarding changed in 5.2.",
+    "parsed"
+   ],
+   [
+    "table 1, row 1, column 1",
+    "iOS",
+    "parsed"
+   ],
+   [
+    "table 1, row 1, column 2",
+    "1,021",
+    "parsed"
+   ]
+  ],
+  "pictures": 2
+ },
+ "one.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "One paragraph.",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "pic1.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "DAU fell 8% week over week.",
+    "parsed"
+   ]
+  ],
+  "pictures": 1
+ },
+ "rich.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "first",
+    "parsed"
+   ],
+   [
+    "table 1, row 1, column 1",
+    "merged",
+    "parsed"
+   ],
+   [
+    "table 1, row 1, column 3",
+    "c3",
+    "parsed"
+   ],
+   [
+    "table 1, row 2, column 1",
+    "a b",
+    "parsed"
+   ],
+   [
+    "table 1, row 2, column 2",
+    "b",
+    "parsed"
+   ],
+   [
+    "table 1, row 2, column 3",
+    "1,021",
+    "parsed"
+   ],
+   [
+    "paragraph 3",
+    "tab\there",
+    "parsed"
+   ],
+   [
+    "paragraph 4",
+    "after table",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ }
+}

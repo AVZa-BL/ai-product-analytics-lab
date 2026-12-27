@@ -1,0 +1,61 @@
+{
+ "bomb.docx": {
+  "error": "WordError: bomb.docx: its text part is larger than 20,000,000 bytes"
+ },
+ "comment.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "commented text",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "entity.docx": {
+  "error": "WordError: entity.docx: cannot be read as a Word document (EntitiesForbidden(name='a', system_id=None, public_id=None))"
+ },
+ "equation.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "before equation",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "header.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "body text",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "hidden.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "shown hidden words",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "pictures_only.docx": {
+  "error": "WordError: pictures_only.docx: has no text; add the text of the brief to it"
+ },
+ "tracked.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "kept inserted",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ }
+}

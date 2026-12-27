@@ -1,0 +1,28 @@
+killed   withhold keeps the text  <- FAILED tests/test_premise.py::test_a_failed_check_withholds_what_the_premise_restates_of_the_movement
+SURVIVED withhold keeps the value
+SURVIVED withhold keeps the unit
+killed   withhold does not set the flag  <- FAILED tests/test_computed_table.py::test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is
+SURVIVED withhold ignores unknown ids
+killed   withhold changes every entry  <- FAILED tests/test_cli.py::test_the_case_through_the_command - AssertionError:...
+killed   extended numbers from 0  <- ERROR tests/test_premise.py - ValueError: entry 1 has the id 'E0'; ids are E1...
+killed   extended drops the old entries  <- FAILED tests/test_cli.py::test_the_case_through_the_command - AssertionError:...
+SURVIVED constructor accepts any order
+SURVIVED contains is always true
+SURVIVED get is always None
+SURVIVED add is open
+SURVIVED key is not mirrored
+SURVIVED source is not mirrored
+killed   to_json adds key and source  <- FAILED tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order
+killed   to_json reorders  <- FAILED tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order
+SURVIVED render shows text of a withheld entry
+SURVIVED render keeps line breaks in text
+SURVIVED render keeps line breaks in label
+SURVIVED render keeps line breaks in file
+SURVIVED render keeps line breaks in location
+SURVIVED one_line cuts at newline only
+SURVIVED render omits the label colon rule
+SURVIVED trust is not validated
+SURVIVED unit is not validated
+SURVIVED unit without a value is allowed
+SURVIVED nan is allowed
+7 of 27 killed by the existing suite without test_ledger.py

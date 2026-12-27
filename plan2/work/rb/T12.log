@@ -1,0 +1,7 @@
+same      analyst-iv-diagnose/tests/test_ratio_pipeline.py
+unchanged analyst-iv-diagnose/tests/test_planted_ratio.py
+moved     analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+moved     analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+moved     analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py

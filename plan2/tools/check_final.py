@@ -98,6 +98,8 @@ def main() -> int:
     creator: dict[str, str] = {}
     for t in tasks:
         created = set(t["source_files"]) | set(t["test_files"]) | {c["dest"] for c in t["copies"]}
+        if t["copies"]:
+            err(f"{t['id']}: copies must be empty after the re-base (RULES c): every derived file is a whole file block")
         for path in created:
             if path in creator:
                 err(f"{path} is created by both {creator[path]} and {t['id']}")

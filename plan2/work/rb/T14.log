@@ -1,0 +1,8 @@
+same      analyst-iv-diagnose/tests/test_rank.py
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+unchanged analyst-iv-diagnose/src/analyst_iv_diagnose/rank.py
+moved     analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py

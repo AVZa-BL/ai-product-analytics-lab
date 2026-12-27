@@ -1,0 +1,5 @@
+same      analyst-iv-diagnose/tests/test_reader_table.py
+same      analyst-iv-diagnose/tests/test_inputs.py
+dropped   analyst-iv-diagnose/tests/test_copy_drift.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py
+same      analyst-iv-diagnose/src/analyst_iv_diagnose/inputs.py

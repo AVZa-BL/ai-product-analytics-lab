@@ -1,0 +1,25 @@
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+.........................................................F
+=================================== FAILURES ===================================
+_ test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run _
+
+case = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=())
+
+    def test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run(
+        case: Any,
+    ) -> None:
+        closed = closed_sets(case.ledger, case.header, case.gates, has_brief=True)
+    
+        request = build_request(case.ledger, case.gates, closed)
+    
+        ledger_block, statement_block = (block["text"] for block in request.content)
+>       assert request.task == "draft"
+               ^^^^^^^^^^^^
+E       AttributeError: 'Request' object has no attribute 'task'
+
+tests/test_draft.py:771: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_draft.py::test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!

@@ -1,0 +1,50 @@
+{
+ "bomb.docx": {
+  "error": "InputError: bomb.docx: its XML parts expand to more than the limit of 20,000,000 bytes. Split it into smaller documents"
+ },
+ "comment.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "commented text",
+    "parsed"
+   ],
+   [
+    "comment 1",
+    "a comment text",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "entity.docx": {
+  "error": "InputError: entity.docx: has no text; a file that holds only pictures cannot be read, so add the text of the brief to it"
+ },
+ "equation.docx": {
+  "error": "InputError: equation.docx: contains 1 equation(s) (for example 'x=1'), which the reader cannot read; paste the content into a paragraph and save again"
+ },
+ "header.docx": {
+  "facts": [
+   [
+    "paragraph 1",
+    "body text",
+    "parsed"
+   ],
+   [
+    "header of section 1, paragraph 1",
+    "text in the header",
+    "parsed"
+   ]
+  ],
+  "pictures": 0
+ },
+ "hidden.docx": {
+  "error": "InputError: hidden.docx: contains hidden text (1 piece(s), for example 'hidden words'); show the hidden text or delete it, and save again"
+ },
+ "pictures_only.docx": {
+  "error": "InputError: pictures_only.docx: has no text; a file that holds only pictures cannot be read, so add the text of the brief to it"
+ },
+ "tracked.docx": {
+  "error": "InputError: tracked.docx: contains tracked changes (2 mark(s)); accept or reject them in Word and save again"
+ }
+}

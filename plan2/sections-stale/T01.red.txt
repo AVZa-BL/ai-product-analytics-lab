@@ -1,0 +1,12 @@
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_case_files.py ___________________
+ImportError while importing test module 'tests/test_case_files.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_case_files.py:16: in <module>
+    from tests.case_data import DAY_PAIR_FLAGS, case_files, edited, file_set
+E   ModuleNotFoundError: No module named 'tests.case_data'
+=========================== short test summary info ============================
+ERROR tests/test_case_files.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s

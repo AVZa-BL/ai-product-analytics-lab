@@ -265,6 +265,8 @@ def run_plan(blocks: list[Block], root: Path, timeout: int, keep_going: bool) ->
                     recorded = re.sub(r"(^|\n)\(exit code \d+\)\s*$", "", rest)
                 code, out = sh(script, work if work.is_dir() else root, root, timeout)
                 rec.update({"command": script[:200], "exit": code, "expected_fail": want_fail})
+                if b.kind == "run":
+                    rec["rewrite"] = [b.line, b.end_line, first, normalise(out, root), code]
                 passed = re.findall(r"\b(\d+) passed\b", out)
                 if passed and code == 0:
                     rec["passed"] = int(passed[-1])
@@ -350,6 +352,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--keep-going", action="store_true", help="continue after a fatal problem")
     ap.add_argument("--only-lint", action="store_true")
+    ap.add_argument("--rewrite", help="write the plan here with the recorded output of every `$ cmd` block replaced by the replayed output")
     a = ap.parse_args()
     plan_text = Path(a.plan).read_text()
     blocks = parse(plan_text)
@@ -385,6 +388,19 @@ def main() -> int:
         print("DIFF", s)
     for f in res.fatal:
         print("FATAL", f)
+    if a.rewrite:
+        lines = plan_text.split("\n")
+        changed = 0
+        for s_ in sorted((s_ for s_ in res.steps if "rewrite" in s_), key=lambda s_: -s_["rewrite"][0]):
+            start, end, first, actual, code = s_["rewrite"]
+            body = [first] + (actual.split("\n") if actual else [])
+            if code != 0:
+                body.append(f"(exit code {code})")
+            if lines[start:end - 1] != body:
+                lines[start:end - 1] = body
+                changed += 1
+        Path(a.rewrite).write_text("\n".join(lines))
+        print(f"rewrite: {changed} recorded output block(s) replaced; written to {a.rewrite}")
     if a.report:
         Path(a.report).write_text(json.dumps({
             "ok": res.ok, "fatal": res.fatal, "soft": res.soft, "steps": res.steps, "digest": digest,

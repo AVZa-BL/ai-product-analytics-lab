@@ -1,0 +1,4 @@
+same      analyst-iv-diagnose/tests/test_computed_table.py
+same      analyst-iv-diagnose/tests/test_gates.py
+moved     analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+fallback  analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
