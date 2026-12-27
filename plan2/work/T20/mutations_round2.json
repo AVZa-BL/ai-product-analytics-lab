@@ -1,0 +1,704 @@
+[
+  {
+    "name": "f_causal",
+    "change": "drop `due to` from the causal list",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[no-break-space-and-lf]",
+    "caught": true
+  },
+  {
+    "name": "f_confidence",
+    "change": "drop `likely` from the confidence list",
+    "caught_by": "tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+04CF]",
+    "caught": true
+  },
+  {
+    "name": "f_quantifier",
+    "change": "drop `both` from the quantifier list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_counterfactual",
+    "change": "drop `otherwise` from the counterfactual list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_equivalence",
+    "change": "drop `barely` from the equivalence list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_noise",
+    "change": "drop `surged` from the noise list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_unusually",
+    "change": "drop `unusually` from the noise list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_comparative",
+    "change": "drop `any earlier` from the comparatives",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_time",
+    "change": "drop `subsequently` from the time list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_when",
+    "change": "drop `at the time` from the time list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "f_forecast",
+    "change": "drop `extrapolate` from the forecast list",
+    "caught_by": "tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "p_min_boundary",
+    "change": "`unusual` refused at p_min equal to p_min_act (> becomes >=)",
+    "caught_by": "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[9-0.1000-None]",
+    "caught": true
+  },
+  {
+    "name": "p_min_boundary_up",
+    "change": "`unusual` allowed above p_min_act (> becomes >=... reversed: > becomes <)",
+    "caught_by": "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[12-0.0769-None]",
+    "caught": true
+  },
+  {
+    "name": "unusual_needs_phrase",
+    "change": "`unusual` allowed without `larger than all N earlier changes`",
+    "caught_by": "tests/test_verify_claims.py::test_unusually_is_allowed_where_unusual_is_and_neither_without_the_larger_than_phrase",
+    "caught": true
+  },
+  {
+    "name": "after_kinds",
+    "change": "after-words allowed in kind acts (acts dropped from the refused kinds)",
+    "caught_by": "tests/test_verify_claims.py::test_time_words_are_refused_by_kind_and_the_second_five_in_every_kind[acts-iOS",
+    "caught": true
+  },
+  {
+    "name": "after_kinds_hyp",
+    "change": "after-words allowed in kind hypothesis",
+    "caught_by": "tests/test_verify_claims.py::test_time_words_are_refused_by_kind_and_the_second_five_in_every_kind[hypothesis-iOS",
+    "caught": true
+  },
+  {
+    "name": "after_kinds_coin",
+    "change": "after-words allowed in kind coincides",
+    "caught_by": "tests/test_verify_claims.py::test_time_words_are_refused_by_kind_and_the_second_five_in_every_kind[coincides-iOS",
+    "caught": true
+  },
+  {
+    "name": "after_needs_date",
+    "change": "after-words allowed without an ISO date",
+    "caught_by": "NOT APPLIED ('elif after and _ISO_DATE.search(plain) is None:', 0)",
+    "caught": false
+  },
+  {
+    "name": "after_always_refused",
+    "change": "after-words refused even with an ISO date (describes/accounts)",
+    "caught_by": "NOT APPLIED ('elif after and _ISO_DATE.search(plain) is None:', 0)",
+    "caught": false
+  },
+  {
+    "name": "date_form",
+    "change": "an ISO date needs no day (YYYY-MM is enough)",
+    "caught_by": "tests/test_verify_claims.py::test_rerun_when_a_date_is_complete_is_registered_and_complete_alone_is_not[Rerun",
+    "caught": true
+  },
+  {
+    "name": "when_not_checked",
+    "change": "when-words are not refused",
+    "caught_by": "tests/test_verify_claims.py::test_rerun_when_a_date_is_complete_is_registered_and_complete_alone_is_not[Rerun",
+    "caught": true
+  },
+  {
+    "name": "compound_denominator",
+    "change": "`denominator effect` not a registered compound",
+    "caught_by": "tests/test_verify_claims.py::test_a_compound_of_effect_is_registered_and_effect_of_alone_is_not[denominator]",
+    "caught": true
+  },
+  {
+    "name": "compound_mix",
+    "change": "`mix effect` not a registered compound",
+    "caught_by": "tests/test_verify_claims.py::test_a_compound_of_effect_is_registered_and_effect_of_alone_is_not[mix]",
+    "caught": true
+  },
+  {
+    "name": "rerun_removed",
+    "change": "`rerun when <date> is complete` not registered",
+    "caught_by": "tests/test_verify_claims.py::test_rerun_when_a_date_is_complete_is_registered_and_complete_alone_is_not[Rerun",
+    "caught": true
+  },
+  {
+    "name": "rerun_date",
+    "change": "`rerun when` needs no date",
+    "caught_by": "tests/test_verify_claims.py::test_rerun_when_a_date_is_complete_is_registered_and_complete_alone_is_not[Rerun",
+    "caught": true
+  },
+  {
+    "name": "holding_unconditional",
+    "change": "counterfactual form registered without an effect cited",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "holding_never",
+    "change": "counterfactual form never registered",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "holding_changed",
+    "change": "counterfactual form: `changed` not a verb of the form",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "holding_period",
+    "change": "counterfactual form: `two-period` needs a space only",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "effects_denominator",
+    "change": "denominator effect does not register the counterfactual form",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "effects_mix",
+    "change": "mix effect does not register the counterfactual form",
+    "caught_by": "tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited[Holding",
+    "caught": true
+  },
+  {
+    "name": "quote_everywhere",
+    "change": "quotations taken out in every section, not the premise only",
+    "caught_by": "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[where-The",
+    "caught": true
+  },
+  {
+    "name": "quote_never",
+    "change": "quotations never taken out",
+    "caught_by": "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The",
+    "caught": true
+  },
+  {
+    "name": "event_substring",
+    "change": "an event allows a word it holds as a part of a longer word",
+    "caught_by": "tests/test_verify_claims.py::test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "look_omicron",
+    "change": "Greek omicron is no look-alike of o",
+    "caught_by": "tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+03BF]",
+    "caught": true
+  },
+  {
+    "name": "look_rho",
+    "change": "Greek rho is no look-alike of p",
+    "caught_by": "tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+03C1]",
+    "caught": true
+  },
+  {
+    "name": "look_cyr_a",
+    "change": "Cyrillic a is no look-alike of a",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[caused-in-capitals]",
+    "caught": true
+  },
+  {
+    "name": "look_s",
+    "change": "Cyrillic dze is no look-alike of s",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[caused-in-capitals]",
+    "caught": true
+  },
+  {
+    "name": "capital_B",
+    "change": "capital B look-alikes not read",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[because-in-capitals]",
+    "caught": true
+  },
+  {
+    "name": "capital_H",
+    "change": "capital H look-alikes not read",
+    "caught_by": "tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+041D]",
+    "caught": true
+  },
+  {
+    "name": "hyphens",
+    "change": "figure dash not a hyphen",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[dash-U+2012]",
+    "caught": true
+  },
+  {
+    "name": "minus",
+    "change": "minus sign not a hyphen",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[dash-U+2212]",
+    "caught": true
+  },
+  {
+    "name": "blank_removed_only",
+    "change": "a blank character is only removed, never read as a space",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[blank-U+200B-for-the-space]",
+    "caught": true
+  },
+  {
+    "name": "blank_space_only",
+    "change": "a blank character is only read as a space, never removed",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[a-zero-width-space]",
+    "caught": true
+  },
+  {
+    "name": "no_nfkc",
+    "change": "NFKC not applied",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[full-width]",
+    "caught": true
+  },
+  {
+    "name": "no_unescape",
+    "change": "character references not decoded",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[a-decimal-reference]",
+    "caught": true
+  },
+  {
+    "name": "no_marks_strip",
+    "change": "combining marks kept",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[a-letter-with-a-mark]",
+    "caught": true
+  },
+  {
+    "name": "no_drawn_as",
+    "change": "symbol letters not read as the letter drawn",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[caused-in-negative-squared-letters]",
+    "caught": true
+  },
+  {
+    "name": "no_capitals",
+    "change": "capital look-alikes not read before the case is folded",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[because-in-capitals]",
+    "caught": true
+  },
+  {
+    "name": "emphasis_off",
+    "change": "emphasis marks not read as spaces",
+    "caught_by": "tests/test_verify_claims.py::test_emphasis_on_a_listed_word_does_not_hide_it[The",
+    "caught": true
+  },
+  {
+    "name": "emphasis_name",
+    "change": "an underscore between letters is read as a space",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_a_whole_word_and_its_case_and_neighbours_do_not_hide_it[The",
+    "caught": true
+  },
+  {
+    "name": "gap_wider",
+    "change": "`...` stands for up to four words",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "gap_narrower",
+    "change": "`...` stands for up to two words",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "gap_to",
+    "change": "`...` may stand for a word `to`",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "gap_out",
+    "change": "`...` may stand for a word `out`",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "whole_word_start",
+    "change": "a word may start inside another",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_a_whole_word_and_its_case_and_neighbours_do_not_hide_it[The",
+    "caught": true
+  },
+  {
+    "name": "between_hyphen",
+    "change": "the words of a phrase are separated by whitespace only",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[dash-U+002D]",
+    "caught": true
+  },
+  {
+    "name": "line_cap_sentence",
+    "change": "no cap on the problem lines of a sentence",
+    "caught_by": "tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest",
+    "caught": true
+  },
+  {
+    "name": "line_cap_more",
+    "change": "the line that counts the rest is dropped",
+    "caught_by": "tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest",
+    "caught": true
+  },
+  {
+    "name": "line_cap_off_by_one",
+    "change": "the cap starts the count a line late",
+    "caught_by": "tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest",
+    "caught": true
+  },
+  {
+    "name": "line_more_count",
+    "change": "the count of the rest is off by one",
+    "caught_by": "tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest",
+    "caught": true
+  },
+  {
+    "name": "quoted_cap",
+    "change": "no cap on the words a message quotes",
+    "caught_by": "tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest",
+    "caught": true
+  },
+  {
+    "name": "quoted_distinct",
+    "change": "a word is quoted each time it is found",
+    "caught_by": "tests/test_verify_claims.py::test_a_message_names_each_word_once_as_it_is_read",
+    "caught": true
+  },
+  {
+    "name": "lines_dedupe",
+    "change": "the same line from two readings is kept twice",
+    "caught_by": "tests/test_verify_claims.py::test_a_message_names_each_word_once_as_it_is_read",
+    "caught": true
+  },
+  {
+    "name": "comparative_always",
+    "change": "comparatives refused in every sentence",
+    "caught_by": "tests/test_verify_claims.py::test_a_comparative_is_refused_only_in_a_sentence_that_cites_a_range_entry",
+    "caught": true
+  },
+  {
+    "name": "comparative_never",
+    "change": "comparatives never refused",
+    "caught_by": "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier",
+    "caught": true
+  },
+  {
+    "name": "loose_removed",
+    "change": "loose range forms not refused",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "loose_band",
+    "change": "`band` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[the",
+    "caught": true
+  },
+  {
+    "name": "loose_variation",
+    "change": "`variation` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[the",
+    "caught": true
+  },
+  {
+    "name": "loose_inside",
+    "change": "`inside the range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[inside",
+    "caught": true
+  },
+  {
+    "name": "loose_within",
+    "change": "`within the range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[within",
+    "caught": true
+  },
+  {
+    "name": "loose_typical",
+    "change": "`typical range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[typical",
+    "caught": true
+  },
+  {
+    "name": "loose_biggest",
+    "change": "`biggest ... in the history` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "loose_extreme",
+    "change": "`more extreme than any` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[more",
+    "caught": true
+  },
+  {
+    "name": "loose_further",
+    "change": "`further than all` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[further",
+    "caught": true
+  },
+  {
+    "name": "loose_greater",
+    "change": "`greater than any` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[greater",
+    "caught": true
+  },
+  {
+    "name": "loose_bigger",
+    "change": "`bigger than all` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[bigger",
+    "caught": true
+  },
+  {
+    "name": "loose_outside",
+    "change": "`outside the range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[outside",
+    "caught": true
+  },
+  {
+    "name": "loose_usual",
+    "change": "`usual range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[usual",
+    "caught": true
+  },
+  {
+    "name": "loose_normal",
+    "change": "`normal range` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[normal",
+    "caught": true
+  },
+  {
+    "name": "loose_smallest",
+    "change": "`smallest ... in the history` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence[the",
+    "caught": true
+  },
+  {
+    "name": "loose_largest",
+    "change": "`largest ... in the history` not a loose form",
+    "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The",
+    "caught": true
+  },
+  {
+    "name": "n_mismatch",
+    "change": "N of the phrase need not be the n entry",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[n-of-the-phrase-is-not-the-n-entry]",
+    "caught": true
+  },
+  {
+    "name": "smallest_missing",
+    "change": "the smallest-p phrase is not required",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[no-smallest-p]",
+    "caught": true
+  },
+  {
+    "name": "p_min_not_cited",
+    "change": "the p_min entry need not be cited",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[p-min-not-cited]",
+    "caught": true
+  },
+  {
+    "name": "median_missing",
+    "change": "the median clause is not required",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[no-median-clause]",
+    "caught": true
+  },
+  {
+    "name": "median_n",
+    "change": "the N of the median clause need not be n",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[n-of-the-median-clause-is-not-the-n-entry]",
+    "caught": true
+  },
+  {
+    "name": "median_m",
+    "change": "the M of the median clause need not be the median entry",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-the-entry]",
+    "caught": true
+  },
+  {
+    "name": "median_not_cited",
+    "change": "the median entry need not be cited",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-not-cited]",
+    "caught": true
+  },
+  {
+    "name": "looks_not_cited",
+    "change": "the looks entry need not be cited",
+    "caught_by": "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[looks-not-cited]",
+    "caught": true
+  },
+  {
+    "name": "short_larger_only",
+    "change": "the smallest-p phrase is required of larger only",
+    "caught_by": "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[n-is-not-the-n-entry]",
+    "caught": true
+  },
+  {
+    "name": "smallest_n",
+    "change": "the N of `the smallest p ... with N earlier changes` need not be n",
+    "caught_by": "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[smallest-n]",
+    "caught": true
+  },
+  {
+    "name": "series_segment",
+    "change": "the declared series ignores the segment of the sentence",
+    "caught_by": "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier",
+    "caught": true
+  },
+  {
+    "name": "series_window",
+    "change": "the declared series ignores the window of the sentence",
+    "caught_by": "NOT APPLIED ('\"win\": sentence.windows,', 2)",
+    "caught": false
+  },
+  {
+    "name": "segment_value",
+    "change": "the segment value cannot stand before `changes`",
+    "caught_by": "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier",
+    "caught": true
+  },
+  {
+    "name": "looks_phrase",
+    "change": "`K of M looks exceeded` not registered",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "class_order",
+    "change": "the quantifier class before the causal one",
+    "caught_by": "tests/test_verify_claims.py::test_problems_come_in_sentence_order_and_each_names_its_sentence",
+    "caught": true
+  },
+  {
+    "name": "code_causal",
+    "change": "causal wording refused under D6",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_a_whole_word_and_its_case_and_neighbours_do_not_hide_it[The",
+    "caught": true
+  },
+  {
+    "name": "code_forecast",
+    "change": "forecast refused under D8",
+    "caught_by": "tests/test_verify_claims.py::test_problems_come_in_sentence_order_and_each_names_its_sentence",
+    "caught": true
+  },
+  {
+    "name": "registered_last",
+    "change": "registered phrases removed after the classes are searched (unusual)",
+    "caught_by": "tests/test_verify_claims.py::test_a_compound_of_effect_is_registered_and_effect_of_alone_is_not[mix]",
+    "caught": true
+  },
+  {
+    "name": "distinct_cites",
+    "change": "a repeated cite is read twice",
+    "caught_by": "tests/test_verify_claims.py::test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "whole_word_end",
+    "change": "a word may end inside another",
+    "caught_by": "tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written[a-letter-with-a-mark]",
+    "caught": true
+  },
+  {
+    "name": "quote_para",
+    "change": "quotations taken from any cited entry, not brief paragraphs only",
+    "caught_by": "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The",
+    "caught": true
+  },
+  {
+    "name": "event_family",
+    "change": "the text of any cited entry is its own words",
+    "caught_by": "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The",
+    "caught": true
+  },
+  {
+    "name": "event_text_off",
+    "change": "no word of an event is allowed",
+    "caught_by": "tests/test_verify_claims.py::test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other",
+    "caught": true
+  },
+  {
+    "name": "declared_off",
+    "change": "a phrase is allowed with no entry of the declared series cited",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "declared_any",
+    "change": "an entry that has the metric or the window or the segment of the series is enough",
+    "caught_by": "SURVIVED (476 passed in 20.63s)",
+    "caught": false
+  },
+  {
+    "name": "range_missing",
+    "change": "a phrase is allowed when the ledger holds no entry of the declared series",
+    "caught_by": "SURVIVED (476 passed in 21.84s)",
+    "caught": false
+  },
+  {
+    "name": "position_larger",
+    "change": "`larger than all` allowed at any position",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "position_larger_within",
+    "change": "`larger than all` allowed at the position within",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "position_within",
+    "change": "`within the range` allowed at any position",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "position_within_beyond",
+    "change": "`within the range` allowed at the position beyond_all",
+    "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:12:D8-range-fail]",
+    "caught": true
+  },
+  {
+    "name": "short_boundary",
+    "change": "`cannot be judged` needs n at most n_min",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "short_any",
+    "change": "`cannot be judged` allowed at any n",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "short_always",
+    "change": "`cannot be judged` refused at every n",
+    "caught_by": "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+    "caught": true
+  },
+  {
+    "name": "date_search",
+    "change": "after-words allowed whatever the sentence writes (date test is a plain search for digits)",
+    "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[time_after:after]",
+    "caught": true
+  },
+  {
+    "name": "brief_header",
+    "change": "the lines of the header of a brief count as its paragraphs",
+    "caught_by": "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The",
+    "caught": true
+  }
+]

@@ -1,0 +1,214 @@
+.F.FFFF.F..FFFF.FFF.F                                                    [100%]
+=================================== FAILURES ===================================
+________ test_a_row_is_met_by_the_checks_that_exist[claims_a:2:D3-fail] ________
+
+name = 'claims_a:2:D3-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 noise word'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 noise word'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+__ test_a_row_is_met_by_the_checks_that_exist[claims_a:4:D6-quantifier-fail] ___
+
+name = 'claims_a:4:D6-quantifier-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 quantifier'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+E        +  where "no problem begins with 'D6 quantifier'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),))
+E        +    where (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_ test_a_row_is_met_by_the_checks_that_exist[claims_a:5:D6-counterfactual-fail] _
+
+name = 'claims_a:5:D6-counterfactual-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 counterfactual'; the problems are: ['D2 figure: 6% is not -7.99 (E64) at the stated roundi... sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+E        +  where "no problem begins with 'D6 counterfactual'; the problems are: ['D2 figure: 6% is not -7.99 (E64) at the stated roundi... sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='figure: 6% is not -7.99 (E64) at the stated rounding; quote the figure as the...no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True)))
+E        +    where (Problem(code='D2', where='S1', message='figure: 6% is not -7.99 (E64) at the stated rounding; quote the figure as the...no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True)) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+__ test_a_row_is_met_by_the_checks_that_exist[claims_a:6:D6-equivalence-fail] __
+
+name = 'claims_a:6:D6-equivalence-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 equivalence'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+E        +  where "no problem begins with 'D6 equivalence'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),))
+E        +    where (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+__ test_a_row_is_met_by_the_checks_that_exist[claims_a:7:D6-equivalence-fail] __
+
+name = 'claims_a:7:D6-equivalence-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert 'no problem begins with \'D6 equivalence\'; the problems are: ["D4 hedge: 2.08% is written with \'more than\', but E80 writes it without a hedge (2.08); write the number as the entry does"]' is None
+E        +  where 'no problem begins with \'D6 equivalence\'; the problems are: ["D4 hedge: 2.08% is written with \'more than\', but E80 writes it without a hedge (2.08); write the number as the entry does"]' = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D4', where='S1', message="hedge: 2.08% is written with 'more than', but E80 writes it without a hedge (2.08); write the number as the entry does", repairable=True),))
+E        +    where (Problem(code='D4', where='S1', message="hedge: 2.08% is written with 'more than', but E80 writes it without a hedge (2.08); write the number as the entry does", repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[claims_a:9:D8-noise-fail] _____
+
+name = 'claims_a:9:D8-noise-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 unusual at n=4'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 unusual at n=4'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_a:12:D8-range-fail] _____
+
+name = 'claims_a:12:D8-range-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 phrase against the position'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 phrase against the position'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_a:13:D8-range-fail] _____
+
+name = 'claims_a:13:D8-range-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 range phrase form'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 range phrase form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_a:14:D8-range-fail] _____
+
+name = 'claims_a:14:D8-range-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 comparative'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 comparative'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_a:15:D8-range-fail] _____
+
+name = 'claims_a:15:D8-range-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D8 comparative'; the problems are: []" is None
+E        +  where "no problem begins with 'D8 comparative'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[claims_a:17:D6-time-fail] _____
+
+name = 'claims_a:17:D6-time-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 time word'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+E        +  where "no problem begins with 'D6 time word'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),))
+E        +    where (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[claims_a:18:D6-time-fail] _____
+
+name = 'claims_a:18:D6-time-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 time word'; the problems are: []" is None
+E        +  where "no problem begins with 'D6 time word'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+___ test_a_row_is_met_by_the_checks_that_exist[claims_a:19:D6-forecast-fail] ___
+
+name = 'claims_a:19:D6-forecast-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 forecast'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" is None
+E        +  where "no problem begins with 'D6 forecast'; the problems are: ['D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),))
+E        +    where (Problem(code='D2', where='S1', message='no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it', repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_______ test_a_row_is_met_by_the_checks_that_exist[claims_a:21:D18-fail] _______
+
+name = 'claims_a:21:D18-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D14 causal'; the problems are: []" is None
+E        +  where "no problem begins with 'D14 causal'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:2:D3-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:4:D6-quantifier-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:5:D6-counterfactual-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:6:D6-equivalence-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:7:D6-equivalence-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:9:D8-noise-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:12:D8-range-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:13:D8-range-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:14:D8-range-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:15:D8-range-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:17:D6-time-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:18:D6-time-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:19:D6-forecast-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:21:D18-fail]
+14 failed, 7 passed, 20 deselected in 18.10s

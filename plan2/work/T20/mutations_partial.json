@@ -1,0 +1,14 @@
+[
+  {
+    "name": "f_unusually",
+    "change": "drop `unusually` from the noise list",
+    "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[noise_unusual:unusually]",
+    "caught": true
+  },
+  {
+    "name": "f_time",
+    "change": "drop `subsequently` from the time list",
+    "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[time_after:subsequently]",
+    "caught": true
+  }
+]

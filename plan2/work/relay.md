@@ -48,3 +48,28 @@ Where it differs from its task entry:
 - A segment value (other) is not excluded from the names that are taken out; the docstring of spelled_quantities is adapted and the module docstrings of figures.py and verify_figures.py say D2 and D4 and no longer name slice 1's rule ids or a README.
 - The event id and name are blanked from an event description before its figures are read (contract); this is a no-op for ids of the form ev<N> and is tested with a digit-only id.
 - figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check.
+
+## From T20
+(Check 4, part A: the claims engine and the first eleven word lists; 433 tests; contract changes: 0)
+
+For later tasks:
+- WORD_CLASSES has all 17 classes in contract order; later tasks fill the eight with forms=() (rules, forms) and add registered phrases to _COMPOUNDS/_registered, and one data file each under tests/data/forms/ (test_each_form.py reads every *.json there).
+- Not yet registered: the D10 reversal form `although the rate rose in both <noun>` (so `both` is refused everywhere), D13 absence phrase and frame F6 (`after` registered there), event kind words for a cited event.
+- Rows that wait for later entries: counterfactual Pass (retention entries), time Pass (event entries), causal/confidence rows that cite an event or relation entry.
+- Once a later task's module exists, `ruff check --fix` re-sorts that task's test imports (isort sees analyst_iv_diagnose.<module> as first party); do it on own files only.
+- Message lead phrases the rows assert: D14 causal, D14 confidence, D6 quantifier, D6 counterfactual, D6 equivalence, D8 noise word, D8 unusual at n=<n>, D8 comparative, D8 range phrase form, D8 phrase against the position, D6 time word, D6 forecast.
+- Slice 1's draft/proposer code that cites a section number must still avoid doing so; this task's files cite none.
+- The parent should rename the chat `✅ [done] <original title>` after the lead accepts T20 (the subagent has no session-title tool). No git was run in the sandbox; the Step 6 commit message carries no trailers.
+
+Where it differs from its task entry:
+- The causal and confidence each-form frames cite no event entry (an event cite would allow its own words); both-context is the class frame `Both of the fall is in iOS.`, so the D10 reversal form is not registered here.
+- Mixed-alphabet machinery of slice 1 (_alphabet, _odd_words, _can_be_read, _WRITTEN_WITH_HAN ...) is not carried over; a word wholly in an alphabet with no look-alike table, digit-for-letter and glued-digit words are not read.
+- Row counts re-derived from the data files: 257 form rows (97 causal, 39 quantifier, 35 comparative, 25 equivalence, 19 noise, 15 confidence, 9 forecast, 6 counterfactual, 5 after, 5 when, 2 unusual) and 21 rows of rules/claims_a.json (7 Pass, 14 Fail).
+- check_claims reads neither closed nor gates; the declared series, n, position, p_min, median, n_min and p_min_act come from ledger entries (range, looks, parameters).
+- The engine imports _without_quotations from verify_figures (T19) instead of copying it.
+- Event kind words (release, campaign ...) are not allowed by a cited event here, only the words of its description; the closed-world class that lists them is a later task.
+
+## From the lead (after layer 16)
+
+- Layer 16 broke a T18 test (the gate caught it): test_harness.py took its sentence from the FIRST row of all rule files, and T20's `claims_a.json` sorts before `evidence.json`. It now names its row (`evidence:1:D1-pass`). Rule for every test you write: name the row, file or entry you use; never pick one by position (`next(iter(...))`, `[0]`) or by the count of everything in a directory, because later tasks add files that sort anywhere.
+- A new rule file under tests/data/rules/ must not change what an earlier test sees; the lead runs the whole suite after every layer and a failure in an earlier task's test is fixed in that task's file and block, not by loosening it.

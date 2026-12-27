@@ -1,0 +1,31 @@
+      1 
+      1 433 tests collected in 0.26s
+    257 tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context
+      1 tests/test_verify_claims.py::test_a_comparative_is_refused_only_in_a_sentence_that_cites_a_range_entry
+      5 tests/test_verify_claims.py::test_a_compound_of_effect_is_registered_and_effect_of_alone_is_not
+      1 tests/test_verify_claims.py::test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other
+     31 tests/test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like
+      1 tests/test_verify_claims.py::test_a_looks_phrase_needs_an_entry_of_the_series_of_its_own_segment
+     18 tests/test_verify_claims.py::test_a_loose_range_form_is_refused_in_any_sentence
+      1 tests/test_verify_claims.py::test_a_message_names_each_word_once_as_it_is_read
+      1 tests/test_verify_claims.py::test_a_phrase_of_the_base_window_reads_the_entries_of_that_window
+      6 tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence
+      1 tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series
+      1 tests/test_verify_claims.py::test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_rest
+      7 tests/test_verify_claims.py::test_a_word_is_a_whole_word_and_its_case_and_neighbours_do_not_hide_it
+     35 tests/test_verify_claims.py::test_a_word_is_found_however_it_is_written
+      7 tests/test_verify_claims.py::test_emphasis_on_a_listed_word_does_not_hide_it
+      2 tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing
+     10 tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists
+      1 tests/test_verify_claims.py::test_problems_come_in_sentence_order_and_each_names_its_sentence
+      5 tests/test_verify_claims.py::test_rerun_when_a_date_is_complete_is_registered_and_complete_alone_is_not
+      9 tests/test_verify_claims.py::test_the_counterfactual_form_is_registered_only_with_an_effect_cited
+      5 tests/test_verify_claims.py::test_the_first_five_time_words_are_allowed_with_an_iso_date_in_a_describing_sentence
+      1 tests/test_verify_claims.py::test_the_gap_of_three_dots_is_bounded_so_that_a_long_sentence_is_read_in_a_moment
+      1 tests/test_verify_claims.py::test_the_nine_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other
+      4 tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes
+      6 tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out
+      7 tests/test_verify_claims.py::test_time_words_are_refused_by_kind_and_the_second_five_in_every_kind
+      3 tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on
+      1 tests/test_verify_claims.py::test_unusually_is_allowed_where_unusual_is_and_neither_without_the_larger_than_phrase
+      5 tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p

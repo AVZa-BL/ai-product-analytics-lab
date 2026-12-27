@@ -1,0 +1,10 @@
+2026-12-27T15:38:53Z tests written: tests/test_each_form.py, tests/test_verify_claims.py, tests/data/forms/claims_a.json (257 forms), tests/data/rules/claims_a.json (21 rows); not yet run
+2026-12-27T15:39:35Z red saved: sections/T20.red.txt (2 collection errors: no module verify_claims) and work/T20/red-rules.txt (14 Fail rows fail, 7 Pass rows pass)
+2026-12-27T15:43:47Z code written: src/analyst_iv_diagnose/verify_claims.py (built from heavy + lists; headers 0 problems, imports ok); iterating to green
+2026-12-27T15:45:29Z green: test_verify_claims 162, test_each_form 257, test_rules 41 (21 new rows) all pass; ruff clean
+2026-12-27T16:07:53Z mutations round 1: 25 of 116 survived; fixed code (declared-series cite, no _ISO_DATE, brief by para only, event text by family) and tests; green again (178+257+41); round 2 running
+2026-12-27T16:28:40Z mutations round 2: 112/117 caught (3 not applied, 2 survived); tests extended (declared-series, looks, within, segment, timing; blank kinds cut to 2); round 3 (final) starting
+2026-12-27T16:48:45Z mutations round 3: 124/124 caught but f_unusually and f_time survived each-form alone (partition constants duplicated lists) -> unusual/after derived from the lists; round 4 (final) starting
+2026-12-27T17:01:23Z mutations: round 4 124/124 caught (each-form alone also catches f_unusually, f_time); mutations.json written; red regenerated
+2026-12-27T17:08:50Z section expanded; check_sections 0 problems
+2026-12-27T17:09:09Z result written
