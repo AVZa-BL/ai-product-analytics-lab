@@ -1,0 +1,13 @@
+start,end,kind,scope,rollout_share,text
+2028-02-12,2028-02-26,incident,country=US,,Event 1: something
+2028-03-10,2028-03-10,holiday,country=US;tier=paid,,Event 2: something
+2028-02-02,2028-02-02,incident,country=US;tier=paid,,Event 3: something
+2028-02-26,2028-03-07,incident,country=US;tier=paid,50%,Event 4: something
+2028-03-12,,incident,region=EU,,Event 5: something
+2028-02-11,,release,all,10%,Event 6: something
+2028-02-13,2028-03-14,holiday,country=US;tier=paid,,Event 7: something
+2028-02-16,,definition_change,country=US,10%,Event 8: something
+2028-02-23,2028-02-23,release,tier=paid,,Event 9: something
+2028-01-13,,holiday,platform=iOS,,Event 10: something
+2028-01-16,,campaign,all,,Event 11: something
+2028-02-16,,campaign,platform=Web,,Event 12: something

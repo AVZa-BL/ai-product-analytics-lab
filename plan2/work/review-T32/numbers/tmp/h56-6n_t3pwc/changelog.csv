@@ -1,0 +1,11 @@
+start,end,kind,scope,rollout_share,text
+2026-12-10,,experiment_ramp,platform=Web,50%,Event 1: something
+2026-11-02,,definition_change,platform=iOS,50%,Event 2: something
+2026-11-26,2026-11-26,release,country=US,50%,Event 3: something
+2026-11-14,,holiday,country=US,,Event 4: something
+2026-11-12,,experiment_ramp,all,,Event 5: something
+2026-11-28,2026-12-28,experiment_ramp,country=ROW,,Event 6: something
+2026-12-11,,tracking_change,platform=iOS;country=ROW,50%,Event 7: something
+2026-11-06,2026-11-16,release,platform=iOS;country=ROW,10%,Event 8: something
+2026-11-18,,experiment_ramp,platform=Windows,50%,Event 9: something
+2026-11-15,2026-11-15,definition_change,platform=iOS;country=ROW,,Event 10: something

@@ -1,0 +1,7 @@
+start,end,kind,scope,rollout_share,text
+2028-03-15,,holiday,platform=Android,,Event 1: something
+2028-02-08,,incident,region=EU,10%,Event 2: something
+2028-02-22,2028-02-25,definition_change,platform=Web,,Event 3: something
+2028-03-07,,definition_change,platform=Web,10%,Event 4: something
+2028-02-20,,incident,platform=Windows,,Event 5: something
+2028-02-07,2028-02-21,holiday,platform=Web,10%,Event 6: something

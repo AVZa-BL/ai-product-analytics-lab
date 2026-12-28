@@ -1,0 +1,6 @@
+events_all  core_marks               with the 28 rows deselected: 666 passed, 28 deselected in 27.76s | failing: []
+events_all  no_controls_blank        with the 28 rows deselected: 666 passed, 28 deselected in 26.88s | failing: []
+events_all  no_amp                   with the 28 rows deselected: 666 passed, 28 deselected in 28.28s | failing: []
+gate_name   no_amp                   with the 28 rows deselected: 666 passed, 28 deselected in 27.72s | failing: []
+gate_name   core_marks               with the 28 rows deselected: 666 passed, 28 deselected in 27.94s | failing: []
+gate_name   no_controls_blank        with the 28 rows deselected: 666 passed, 28 deselected in 28.12s | failing: []

@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-03-20,,incident,platform=Android,,Event 1: something
+2028-03-15,,experiment_ramp,platform=iOS,,Event 2: something
+2028-03-03,2028-03-04,campaign,tier=free,50%,Event 3: something
+2028-02-21,,release,country=US;tier=paid,,Event 4: something
+2028-01-24,,experiment_ramp,tier=paid,,Event 5: something
+2028-03-05,,holiday,tier=paid,50%,Event 6: something
+2028-02-21,2028-02-24,experiment_ramp,country=US;platform=Android,50%,Event 7: something

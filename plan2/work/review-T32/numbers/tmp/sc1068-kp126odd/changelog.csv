@@ -1,0 +1,7 @@
+start,end,kind,scope,rollout_share,text
+2028-09-18,2028-09-18,definition_change,country=US,,Event 1: something
+2028-09-20,2028-09-20,campaign,tier=free,10%,Event 2: something
+2028-09-19,,definition_change,country=ROW,50%,Event 3: something
+2028-09-12,,campaign,platform=iOS,50%,Event 4: something
+2028-07-31,,release,platform=Android,10%,Event 5: something
+2028-09-03,2028-09-06,incident,country=US,50%,Event 6: something

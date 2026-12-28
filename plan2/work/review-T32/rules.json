@@ -1,0 +1,117 @@
+{
+  "lens": "rules: do the checks of T29 and T30 do what the contract says? About 400 own sentences and rows probed from .../work/review-T32/rules/*.py (marker, frame, apposition, singling-out, free-text, run_check, expect, order, relation, lifecycle families), run with the project venv through tests/rules_harness (the six checks). Own sentences, not tests/data copies. Fixtures: case, noretention, campaign_logged, daypair, ratio, plus one hand-built change log (c12: a campaign and an experiment_ramp on iOS).",
+  "findings": [
+    {
+      "id": "R2-01",
+      "severity": "major",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_MARKERS, _free_text)",
+      "claim": "The D16 relative/purpose marker check of a free-text action is evaded by any whitespace or hyphen variant inside a multi-word marker, and by a zero-width character or a Cyrillic look-alike inside any marker. 22 of the 32 markers are multi-word (so that, in order to, to win back, to stop, to prevent, to bring back, ...) and all but 'so that' (caught through the single word 'that') have no single-word fallback. A purpose or relative story ('to win back players') then reaches the printed Recommendation.",
+      "evidence": "cd rules && ../../../sandbox2/analyst-iv-diagnose/.venv/bin/python bFree.py | grep -v '^breakdown|^rows 126'. On the contract's own free-text Pass (noretention) each of these first clauses PASSES (wanted FAIL): 'in order\\u00a0to' (M9), 'to\\nwin back' (M10), 'th\\u200bat' (M11), Cyrillic a in 'th\u0430t' (M12), Cyrillic c in 'whi\u0441h' (M13), 'in-order-to' (M15), 'to win-back' (M16), 'to  stop' double space (M17), 'to  prevent' (M23), 'to bring  back' (M31); vFirst.py FC16 'to\\u2009restore' (thin space) PASSES. Plain forms are refused (that, so that, in order to, to win back, whose, THAT, SO THAT, a marker in a later clause: M1-M8, M21, M22) and thatch, whichever, makeshift pass correctly. Only 'so-that' and 'so  that' are caught, and only through the single word 'that'. Control: the same obfuscations of D19 words (lost-for-good, NBSP, double space, zero width, Cyrillic) are all refused by verify_claims (nLife.py), so the normalising engine exists. Cause: _MARKERS = (?<!\\w)re.escape(marker)(?!\\w), IGNORECASE, over raw sentence.text: one literal space, no NFKC, no hidden-character or look-alike mapping.",
+      "fix": "Search the markers with the verify_claims engine (its _plain normalisation plus _pattern with [\\s-]+ between the words of a phrase), or add the 32 markers as a word class there and call it for kind acts only. One parametrized test row per obfuscation class (NBSP, newline, hyphen, double space, zero width, Cyrillic) on one multi-word and one single-word marker."
+    },
+    {
+      "id": "R2-02",
+      "severity": "major",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_free_text, the loop over later clauses)",
+      "claim": "Contract D16: 'Every other clause is a frame or a statement'. The code only checks that a later clause STARTS WITH a frame prefix, or CONTAINS 'could not be checked'. Any story can follow the frame inside the same clause, and the contract's own Fail ('iOS 3.4 shipped as the iOS fall began' in place of F3) passes once the frame is put in front of it.",
+      "evidence": "cFree2.py on the free-text Pass: C1 (the contract Fail, F3 replaced by 'iOS 3.4 shipped as the iOS fall began') is refused. But PASS (wanted FAIL): C2 'iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began'; C3 '...by 4 days and players hate the tutorial'; C5 'other listed events within 14 days of the onset: 2, 1 of them in its scope and players leave the tutorial on first launch'; C6 'players leave the new tutorial on first launch and partial window, late-arriving data, ... could not be checked'. The first clause is free by contract, so the added danger is the time/relation story the contract says no clause may hold; the D6 time words (since, after, following, when) still catch the common verbs (vFirst FC1-FC4, FC9 refused), and a first clause 'Hold back iOS 3.4, shipped as the iOS fall began' passes (FC6).",
+      "fix": "Require each later clause to FULLMATCH its shape: the F3 regex (with its slots), 'other listed events within <L> days of the onset: <N>, <K> of them in its scope', 'the log may be incomplete', the installs statement, or '<list built from gate.unread> could not be checked' (and ', and <phrase> was not read'). Add the four C-rows to tests/data/rules/reasons.json as Fails."
+    },
+    {
+      "id": "R2-03",
+      "severity": "major",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_product / _run_check) and hypotheses.CAUSE_TABLE[*].product_checks",
+      "claim": "The product tests of the cause table (9.1) are data (CauseRow.product_checks: check -> the event kinds it may test) but no check reads them except as 'empty or not'. A run_check may therefore name a check the event's kind is not offered: holdout or rollback of a campaign (table: pause only), pause of an experiment_ramp (table: pause tests a release only).",
+      "evidence": "cd rules && python hProductTests.py (hand-built log c12: ev7 campaign iOS spring promotion, open; ev8 experiment_ramp iOS onboarding experiment, open; both gates 'open'). With the order, count and unread statements right: P1 'Run a pause of iOS spring promotion and read the move within 14 days' PASS (allowed); P5 'Run a ramp of iOS onboarding experiment for 10% ...' PASS (allowed); P2 'Run a holdout of iOS spring promotion for 10% of new iOS players for 2 weeks' PASS (wanted FAIL); P3 'Run a rollback of iOS spring promotion and read the move within 14 days' PASS (wanted FAIL); P4 'Run a pause of iOS onboarding experiment and read the move within 14 days' PASS (wanted FAIL). grep -rn product_checks src: only hypotheses.py (definition) and gates.py:579 (empty test); tests/test_hypotheses.py:204 pins the table, nothing tests its use.",
+      "fix": "In _product, add one line: the sentence's check must be a key of CAUSE_TABLE[gate cause kind].product_checks whose event kinds contain the gate's kind (gate.kind is on EventGate), else D16 'the check <c> does not test a <kind>'. One parametrized row per (kind, check) pair of the table, accepted and refused."
+    },
+    {
+      "id": "R2-04",
+      "severity": "major",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_binding.py (_frames runs for describes and coincides only) and verify_reasons._free_text",
+      "claim": "D13 'Every figure of a frame is read in its slot': F3's N is read against relation.lag_start, day/days agrees with the figure, the series is the segment's value. These slot reads run only for kinds describes and coincides. The F3 clause that a free-text action must carry (and that a reason may carry) is read by nothing but D2 (some cited entry holds the figure) and a segment check, so a wrong lag, 'by 4 day', a wrong series or an uncited lag_start passes.",
+      "evidence": "dFree3.py on the free-text Pass (F3 right is 'iOS 3.4 precedes the onset of iOS by 4 days', relation.lag_start = 4). PASS (wanted FAIL): D1 'by 2 days' (2 = relation.overlaps), D2 'by 14 days' (= L), D4 'by 1 day' and D5 'by 1 days' (= overlaps_in_scope), D6 'by 4 day', C15 'precedes the onset of the total by 4 days' (relation is of iOS), D12 the right F3 with relation.lag_start NOT cited. Refused: lag 10 (D3, 10 is the share), Android as the series (D7), a wrong date or other event (D8, D11). Same gap in a reason (mHyp2.py, hypothesis citing relation.lag_start): HA3 'A change in the iOS 3.4 tutorial that precedes the onset of the total by 4 days is one hypothesis for the iOS fall of -12.07%.' PASS; HA4 '...by 4 day...' PASS (HA2 'by 9 days' is refused by D2 only). In describes/coincides the same slips are all refused (fFrames.py F01-F13, G01-G10).",
+      "fix": "Run the F3/F6 slot reads (_lag, _day, series) on every sentence that is about an event and writes the frame phrase, not only on describes/coincides: factor the F3 regex of verify_binding into a function that _free_text calls on its F3 clause, and require the relation.lag_start cite when it is written. Reasons may simply be refused the phrase 'precedes the onset of' (contract: reasons have no frame)."
+    },
+    {
+      "id": "R2-05",
+      "severity": "major",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_run_check) with tables.support_line",
+      "claim": "Contract 6.1 / 14.14: expect carries metric and segment 'the sentence's own', and a value no line reads is none (relation is inside_range for rollback/pause, none otherwise). Only the share, weeks or days the sentence writes are compared with expect. expect.segment is printed by support_line and is read against nothing, so the report states a different scope from the sentence; the unread fields can hold any value.",
+      "evidence": "cd rules && python iExpect.py and jSupport.py (rollback row built from the contract's D16-order Pass, segment platform=iOS, text 'Run a rollback of iOS 3.4 and read the move within 14 days'). expect.segment 'all' PASS and expect.segment 'platform=Android' PASS (X2, X3); support_line then prints '  - support: Daily active players for all is back inside its usual range within 14 days' and '... for platform=Android is back inside ...' for an iOS action. Also PASS: holdout with relation inside_range / outside_range (X5, X6), holdout with within_days 14 (X7), rollback with relation none or outside_range (X9, X10), rollback with share_percent 10 or duration_weeks 2 (X11, X12). Refused: the figure the sentence writes differs from expect (X13: D16 expect figure). expect.metric could not be varied (the closed set holds one metric in these fixtures).",
+      "fix": "In _run_check add: expect.metric == sentence.metric, expect.segment == sentence.segment, expect.relation == ('inside_range' if check in (rollback, pause) else 'none'), and every figure field the check does not read equals 'none' (one D16 line each, one parametrized row per field)."
+    },
+    {
+      "id": "R2-06",
+      "severity": "minor",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_run_check)",
+      "claim": "A typed run_check is matched by a regex that ends at the share/weeks or days slot and ';' or end of text; the <scope> slot is '.+?' and nothing after the match is read except the substring counts of conditions 5 and 6. A story can sit in the scope slot or in a trailing clause, and the D16 markers are applied to free text only.",
+      "evidence": "dFree3.py E-rows on the Pass 'Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events ...': E2 a later clause 'the tutorial leaves players cold on first launch' PASS; E3 a story as the <scope> slot PASS; E5 'to win back' in a later clause PASS; E6 'so\\u00a0that' in a later clause PASS. Refused: share or weeks off by one (E4), RUN A HOLDOUT, 'Run a  holdout', '10 %'. The contract states the marker list for the free-text action only, hence minor.",
+      "fix": "Optional: constrain <scope> to the segment's value and fullmatch the later clauses of a run_check as in R2-02, so one clause check serves both forms."
+    },
+    {
+      "id": "R2-07",
+      "severity": "minor",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/verify_claims.py (WORD_CLASSES['retention_lifecycle'])",
+      "claim": "Rule with no code and no test (kind c): the D19 row of 8.4 also lists, in kind hypothesis only, 'cohort quality' and 'the release hit everyone', and, allowed with the interval entries cited, 'distinguishable from sampling noise', 'not distinguishable from sampling noise', 'binomial noise only'. The class holds the 15 refused forms only. The three interval phrases are refused by the D8 noise class ('noise') with no exemption, so the design's own D19 Pass sentence (retention) could not pass; the two hypothesis phrases are refused nowhere.",
+      "evidence": "grep -rn 'cohort quality|hit everyone|distinguishable|binomial' src tests, and over plan2/sections/*.md: no match. rD19b.py: K1 'Cohort quality is one hypothesis for the iOS fall of -12.07%.' PASS; K2 'The release hit everyone is one hypothesis ...' PASS; K3, K4 the same words inside a release_content hypothesis PASS; K6-K8 'distinguishable / not distinguishable from sampling noise / (binomial noise only)' in what_moved: D8 noise word ('noise'), with no entries to exempt them. Not provable here: the retention-headline sentence that cites the interval entries (no fixture of this repo has a retention-metric entry yet; ratio and retention6w hold none).",
+      "fix": "Either add the two hypothesis-only phrases to a class refused for kind hypothesis, and the three interval phrases as the noise-class exemption (needs the looks entries and 'binomial noise only' in the sentence), with the D19 Pass row, or record in CONTRACT item 14/15 that T36 owns them. No task section T26-T38 mentions them."
+    },
+    {
+      "id": "R2-08",
+      "severity": "nit",
+      "task": "T30",
+      "file": "src/analyst_iv_diagnose/verify_gates.py (_ONSET_FRAMES)",
+      "claim": "The D8 range gate labels a sentence 'event frame' by a case- and space-sensitive regex on the raw text, while the D13 frame parser accepts any case, double spaces, NBSP and newlines. With the range position set to within, the upper-case or NBSP form passes the gate that the plain form fails. Not reachable in a real run: a within headline has no relation entries, and the F3 slot check then refuses every case form.",
+      "evidence": "eGate.py with gates.range.position edited to 'within' (dataclasses.replace): G1 plain F3 FAIL 'D8 event frame needs beyond_all and n >= n_min (4)'; G2 'PRECEDES THE ONSET OF', G3 'Precedes', G4 double space, G5 NBSP, G6 newline all PASS; G9 the same with n = 3; H2/H3 F4 in capitals / NBSP PASS. uRatio.py on the ratio fixture (no relation entries): RA4 plain, RA5 upper-case, RA6 double-space F3 all FAIL 'D13 frame slot: the lag has no entry in the ledger to be read against'.",
+      "fix": "Use the same normalised search as verify_binding for _ONSET_FRAMES (IGNORECASE and \\s+), so that the two cannot drift."
+    },
+    {
+      "id": "R2-09",
+      "severity": "nit",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/verify_claims.py (retention_lifecycle, churn)",
+      "claim": "The D19 classes hold the listed forms only, so the natural inflections pass: churns, churning, churners need no late-arriving-data cite; quits, quitting, quitters, survive, survivors, 'players have left' are not refused. D12 closes lemmas with their forms, D19 does not. By the contract's closed lists this is allowed (14.12 e); recorded because 'churning' is the likeliest wording of a model.",
+      "evidence": "nLife.py (daypair, where/describes, cites lifecycle.churned, active_before, window.dates): LC5 'players are churning', LC6 'who churns', LC7 'the churners' PASS without check.late_arriving_data; 'they quits', 'they are quitting', 'the quitters', 'few survive', 'few survivors', 'players have left' PASS. All 15 listed forms, in capitals, hyphenated, double-spaced, NBSP, newline, zero-width and Cyrillic variants, are refused (about 30 probes); churn / churned / CHURNED / churn-rate without the check are refused, with the check pass.",
+      "fix": "Add churns, churning, churner(s), quits, quitting to the lists, or state in 8.8 that D19 is exact-form."
+    },
+    {
+      "id": "R2-10",
+      "severity": "nit",
+      "task": "T29",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py (_shape)",
+      "claim": "False fail: _shape needs rest.endswith('.'), so a reasons sentence that is the contract's Pass followed by a space or a newline is refused with 'D15 shape ... no second clause'. The message does not say so.",
+      "evidence": "lHyp.py H7 and H7b: 'A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%. ' and the same with '\\n' both FAIL D15 shape (H1, the Pass without the whitespace, PASSES). parse_report does not strip the text.",
+      "fix": "Test sentence.text.strip() in _shape, or strip in parse_report for every sentence."
+    }
+  ],
+  "checked_ok": [
+    "D13 frames F1, F2, F3, F6 in coincides/describes: lag one day off (3, 5), 4 day, wrong sign, wrong series (Android, the total), wrong date, wrong scope, 'A' prefix, 'The iOS 3.4' without the kind noun, wrong kind noun, join words, trailing story / 'because' / 'so players left', iOS 3.4.1, two sentences in one, F1+F2 and F1+F3 joined, F6 on ev6 (lag -1: '1 days', '2 days', '-1 day', before, bare after, precedes): about 75 probes (fFrames.py, fFrames2.py), all as the contract says; the section / family refusals (where, what_moved, conclusions) are D5 and D1.",
+    "Apposition: one apposition of the event's own words accepted; unterminated, a foreign word ('is, dated, 2026-11-19 are no words ...'), a figure, a second apposition: refused (7 probes). A word salad of event words and small words, a lowercase name, a repeated frame, IS DATED in capitals and NBSP pass: allowed by the rule as worded (membership of the event's own words), harmless.",
+    "Singling-out (only, sole, single, alone, no other, lone, unique, uniquely) in describes/coincides frames, reasons subjects, free-text first and later clauses, in capitals, with zero-width, digit look-alike, sentence-initial: about 25 probes all refused. Unlisted words (solely, exclusively, none other than, the one release, uniqueness, the main / best / likeliest change) pass by the closed list.",
+    "Typed run_check: share, weeks, days off by one; RUN A HOLDOUT; 'Run a  holdout'; '10 %'; missing or wrong statement (counts, L, the log may be incomplete, an unread phrase): 12 probes refused. Free text: wrong overlap counts, wrong L, F3 lag 3, F3 via 'after', event named twice, another event or segment, lowercase name, 'the log may be incomplete' dropped: 12 probes refused.",
+    "Condition 7 / order (noretention, campaign_logged; kOrder.py and the D16-order rows): no investigate; wrong cause kind; wrong segment (all); cause_kind none; source not registered for the kind; split_by for the rival; dropped sentence; one investigate does not discharge the second rival of campaign_logged; an unrelated extra investigation leaves it discharged: 12 probes as the contract says. A registered alternative source (store_listing_history, marketing_calendar for acquisition) discharges, as 9.1 registers them.",
+    "Free-text action kind/field guards: closed event (ev2), holiday event (ev6, 'no product test'), cause kind of the rival, cause_kind none, kind hypothesis, check / predicts / expect set: 8 probes refused with D5/D15/D16.",
+    "D14/D6 words in reasons and actions (because, caused, drove, led to, due to, responsible for, in response to, the cause, hurt, since, following, when, after, would): about 25 probes refused. Hypothesis without the event's relation cited: D13 'relation is not cited'; with no relation computed (ratio fixture): passes without it, as the contract says (3 probes).",
+    "D19 lifecycle (daypair): 15 listed forms plain and in 7 obfuscations each class; churn/churned/CHURNED/churn-rate refused without the late-arriving-data check, pass with it; a flow sentence without a retention word passes: about 85 probes, all as listed (inflections excepted, R2-09).",
+    "Marker substrings inside other words (thatch, whichever, makeshift) are allowed; double-word fallbacks 'so-that' and 'so  that' are caught through 'that'.",
+    "Probe count: about 400 labelled sentences and rows in 16 scripts under work/review-T32/rules/, several rows per rule family in both directions."
+  ],
+  "not_checked": [
+    "The installs statement slots and F5 contrast (deferred to T34/T36 by CONTRACT 14.15 and the writers); a rival that FITS needs the installs entries that do not exist before T34, so the 'iOS installs were not read' substring check was seen to pass (C24) but is the recorded deferral.",
+    "D19 on a retention-headline sentence (retention6w and ratio hold no retention-metric entry): the interval-entries exemption, the definition-cite and one-age rules; only the absence of code for the extra D19 phrases is shown (R2-07).",
+    "A real model's wording of a run_check or a free-text action, and whether the 32 markers catch an implied purpose (writers' own unverified item; no model was called). Purpose phrases outside the list (to avert, in a bid to, with the aim of, so as to, whereby, to rescue, for the sake of) pass by the closed list.",
+    "expect.metric different from the sentence's metric: the closed set holds one metric in these fixtures, so it could not be varied.",
+    "The cascade of a dropped investigate sentence through run_draft after two repairs (only the existing tests and the D16-order dropped row were run); the closed.events versus gates.events StopIteration risk (not provoked).",
+    "Event-text 'own' exemption of the singling-out check (an event whose description contains 'only' lets the word through in reasons and acts): needs a ledger edit, not probed.",
+    "Absence forms (D13) and the candidates.n_on_onset_day cite: not probed in this lens (T30 tests cover them).",
+    "The whole test suite was not run (rule): only single probe scripts; ruff and format not run."
+  ]
+}

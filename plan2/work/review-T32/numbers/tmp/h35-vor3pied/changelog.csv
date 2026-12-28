@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2026-11-29,,definition_change,country=US,,Event 1: something
+2026-11-02,2026-11-05,experiment_ramp,platform=iOS;country=ROW,,Event 2: something
+2026-11-16,,release,region=EU,10%,Event 3: something
+2026-12-13,2026-12-13,incident,country=US,50%,Event 4: something
+2026-11-06,2026-11-06,holiday,platform=iOS;country=ROW,,Event 5: something
+2026-11-16,2026-11-17,release,all,10%,Event 6: something
+2026-11-11,2026-11-12,release,platform=iOS;country=ROW,10%,Event 7: something

@@ -1,0 +1,26 @@
+gate_cond   bar                          fails=14 bm=Y others_only=-
+gate_cond   flat_bar                     fails=13 bm=Y others_only=-
+gate_cond   controls                     fails=13 bm=Y others_only=-
+gate_cond   controls_bar                 fails=12 bm=Y others_only=-
+gate_cond   core_marks                   fails= 8 bm=n others_only=['links-and-images', 'emphasis', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math', 'character-references']  <<< MISSED BY block-markers
+gate_cond   core_marks_no_amp_dollar_at  fails= 7 bm=n others_only=['links-and-images', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math', 'character-references']  <<< MISSED BY block-markers
+gate_cond   html_escape                  fails=13 bm=Y others_only=-
+gate_cond   code_span                    fails= 0 bm=n others_only=[]
+gate_cond   no_gfm_autolinks             fails= 6 bm=n others_only=['links-and-images', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math']  <<< MISSED BY block-markers
+gate_cond   no_amp                       fails= 1 bm=n others_only=['character-references']  <<< MISSED BY block-markers
+gate_cond   no_underscore_tilde          fails= 1 bm=n others_only=['emphasis']  <<< MISSED BY block-markers
+gate_cond   no_controls_blank            fails= 3 bm=n others_only=['newline', 'control-zero-width-and-blank-looking', 'lone-surrogate']  <<< MISSED BY block-markers
+gate_cond   ctrl_no_unicode_breaks       fails= 2 bm=n others_only=['newline', 'control-zero-width-and-blank-looking']  <<< MISSED BY block-markers
+cause_quote bar                          fails=15 bm=Y others_only=-
+cause_quote flat_bar                     fails=13 bm=Y others_only=-
+cause_quote controls                     fails=13 bm=Y others_only=-
+cause_quote controls_bar                 fails=12 bm=Y others_only=-
+cause_quote core_marks                   fails= 8 bm=n others_only=['links-and-images', 'emphasis', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math', 'character-references']  <<< MISSED BY block-markers
+cause_quote core_marks_no_amp_dollar_at  fails= 7 bm=n others_only=['links-and-images', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math', 'character-references']  <<< MISSED BY block-markers
+cause_quote html_escape                  fails=13 bm=Y others_only=-
+cause_quote code_span                    fails=15 bm=Y others_only=-
+cause_quote no_gfm_autolinks             fails= 6 bm=n others_only=['links-and-images', 'backslash', 'bare-url', 'www-host', 'email-address', 'dollar-math']  <<< MISSED BY block-markers
+cause_quote no_amp                       fails= 1 bm=n others_only=['character-references']  <<< MISSED BY block-markers
+cause_quote no_underscore_tilde          fails= 1 bm=n others_only=['emphasis']  <<< MISSED BY block-markers
+cause_quote no_controls_blank            fails= 3 bm=n others_only=['newline', 'control-zero-width-and-blank-looking', 'lone-surrogate']  <<< MISSED BY block-markers
+cause_quote ctrl_no_unicode_breaks       fails= 2 bm=n others_only=['newline', 'control-zero-width-and-blank-looking']  <<< MISSED BY block-markers

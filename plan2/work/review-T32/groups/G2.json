@@ -1,0 +1,70 @@
+[
+ {
+  "id": "fence/R2-01",
+  "lens": "fence",
+  "task": "T30 (verify_binding, exposed by the T26 reader)",
+  "file": "src/analyst_iv_diagnose/verify_binding.py",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "Two events whose names are equal, or where one name is a whole-word prefix of the other, make every sentence about the later event fail with D5 and the failure cannot be repaired.",
+  "evidence_reviewer": "Probes p4_dupe.py and p4b_versions.py (change logs of two events, each sentence declares ev2 and names ev2). Log 'iOS 3.4: ...' + 'iOS 3.4.1: ...' (also 'Promo' + 'Promo email', and 'Weekly promo email' twice): ev1 passes, ev2 fails with 'D5 text names an event that is not the declared one: ev1; the sentence declares ev2'. Cause: _names loops over events in file order and does `text = _whole(event.name).sub(' ', text)`, so the first event consumes the shared words. The reader (changelog.py) allows duplicate names and prefix names without comment.",
+  "fix_suggested": "In _names, try the longest names first and attribute a written name to the event the sentence declares when several events carry the same name; or have the reader refuse two events with the same name.",
+  "skeptic_evidence": "My own probe /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/v1_names.py (.venv/bin/python, names 'Zeta build 7' twice, then 'Zeta build 7' + 'Zeta build 7.1') prints for ev2 'D5 text names an event that is not the declared one: ev1; the sentence declares ev2' while ev1 passes. When the longer name comes first ('Zeta build 7.1' then 'Zeta build 7') both pass, so it depends on file order. Cause confirmed in verify_binding._names: it loops over events in file order and blanks each matched name before the next. D13 requires the sentence to begin with the event's name, so the model has no wording that avoids the D5 and the sentence cannot be repaired. Contract and design do not require unique names, no test covers it, and recurring rows such as a weekly email are realistic. The sentence is dropped, so the output degrades rather than being wrong.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/"
+  ]
+ },
+ {
+  "id": "fence/R2-03",
+  "lens": "fence",
+  "task": "T26/T27 (computed_table._events and its five re-parsers)",
+  "file": "src/analyst_iv_diagnose/verify_binding.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The event description is joined with ' | ' and re-parsed with split(' | '); a log text or scope that holds ' | ' is cut at the wrong place, so the verifiers and the events table take the wrong name and scope.",
+  "evidence_reviewer": "p3_pipe.py: text 'iOS 3.4: new tutorial | SDK update' gives the D13 message 'a sentence about ev5 begins with its name, SDK update' (reader name is 'iOS 3.4'); text 'Release 3.4 | iOS: new tutorial' gives verifier name 'iOS'. p17_scopebar.py: scope 'platform=iOS | x' prints the events-table row '| ev1 | 2026-11-19 | release | platform=iOS | x \\\\| Bar scope: y | none ...' (scope cell 'platform=iOS', name cell 'x | Bar scope: y') while the gate line prints the scope whole. Same split in verify_figures._event, verify_reasons._log, verify_claims._own_text and tables.events_table (split(' | ', 4)).",
+  "fix_suggested": "Do not re-parse the string: carry the event's fields (separate entries, or an escaped separator), or make the reader refuse or normalise ' | ' in text and scope.",
+  "skeptic_evidence": "v3_pipe.py with text 'Build 12: login fix | cache purge' gives reader name 'Build 12' but verifier name 'cache purge' (verify_binding._events does fields[-1] after split(' | ')). The sentence starting 'Build 12 precedes...' fails with D13 'begins with its name, cache purge', and 'cache purge precedes...' passes. v4_table.py with scope 'platform=iOS | wk2' prints the events-table row with scope cell 'platform=iOS' and name cell 'wk2 \\| Build 12: login fix', while the gate line prints the scope whole. It is a real divergence from CONTRACT.md 236 and 736, which define the name as the text before the first colon. It is repairable for a pipe in the text (the D13 message names the string the verifier wants) and a pipe in a scope is rare, so I keep it minor.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/"
+  ]
+ },
+ {
+  "id": "fence/R2-04",
+  "lens": "fence",
+  "task": "T26 (changelog reader) vs T30 verifiers",
+  "file": "src/analyst_iv_diagnose/verify_binding.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The reader takes the event name before the first ':' (contract 236) but the verifiers take it before the first ': ', so a name with a colon not followed by a space (a time of day, 'v3:beta') has two names; the table says one and the verifier demands the other.",
+  "evidence_reviewer": "p15_colon.py: text 'Maintenance 02:00-04:00 UTC: DB migration': reader name 'Maintenance 02'; a sentence 'Maintenance 02 precedes the onset of iOS by 4 days.' fails with D2 and D13 ('begins with its name, Maintenance 02:00-04:00 UTC'); the sentence with the long form passes. Same for 'iOS 3.4:new tutorial' and 'iOS 3.4 : new tutorial' (verifier name 'iOS 3.4 ' with a trailing space). Code: changelog.py:86 and tables.py:897 use partition(':'); verify_binding.py:162 and verify_figures.py:258 use partition(': '); verify_claims.py:1129 uses ':'.",
+  "fix_suggested": "One function for the event name, used by the reader, the table and every verifier; carry the name as its own field (see R2-03).",
+  "skeptic_evidence": "v3_pipe.py, three texts. 'Hotfix 02:00-04:00 maintenance: DB migration' gives reader name 'Hotfix 02' and verifier name 'Hotfix 02:00-04:00 maintenance'. 'Hotfix v3:beta rollout' gives 'Hotfix v3' and 'Hotfix v3:beta rollout'. In both, the sentence with the reader's name fails with D13 and the long form passes. CONTRACT.md 236 says 'before its first colon', so partition(': ') in the verifiers diverges from the reader's partition(':'). Worse than reported: 'Nightly 9 : retry patch' (space before the colon) gives verifier name 'Nightly 9 ' with a trailing space, and no sentence passes, whether it has one, two or three spaces after the 9, so that event can never have a kept sentence. That is unlikely input in English, so I keep minor. The colon-without-space case is repairable.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/"
+  ]
+ },
+ {
+  "id": "fence/R2-05",
+  "lens": "fence",
+  "task": "T26 (changelog reader text, ledger.one_line)",
+  "file": "src/analyst_iv_diagnose/readers/changelog.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "An event name holding a line break is shown to the model with a space (one_line) but the verifiers compare the raw name, so a free-text action that names the event as the ledger shows it is dropped and cannot be repaired.",
+  "evidence_reviewer": "p7b_newline.py: names 'iOS 3.4\\n# Heading' and 'iOS 3.4 \\u2028 ls': the status is trimmed, kept=['investigate'], the product_action sentence S2 dropped with 'D16 free text: the first clause names the event once, as iOS 3.4 # Heading' and 'D2 figure: 3.4 is not ...'.",
+  "fix_suggested": "Replace line breaks in the log text with spaces at read time, so the ledger and the verifiers hold the same name.",
+  "skeptic_evidence": "v5_nl.py with text 'Stage 4\\nhotfix: canary group'. The request the model sees reads 'ev1 | ... | Stage 4 hotfix: canary group' (ledger.one_line turns the break into a space). Both 'Stage 4 hotfix precedes the onset of iOS by 4 days.' and the version with a literal newline fail with 'D13 frame ... begins with its name, Stage 4\\nhotfix', so no wording passes and the sentence is unrepairable. The verifier compares the raw name while the model is shown the one_line form. A name with a line break is rare, but a log text with no colon uses the whole text as the name, so a multi-line cell is possible.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/"
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-02-10,2028-03-11,definition_change,platform=Android,50%,Event 1: something
+2028-03-17,2028-03-27,experiment_ramp,platform=iOS,10%,Event 2: something
+2028-02-17,,experiment_ramp,platform=Web,,Event 3: something
+2028-02-18,2028-02-28,release,platform=Web,50%,Event 4: something
+2028-01-21,,holiday,region=EU,10%,Event 5: something
+2028-01-17,2028-01-17,incident,region=EU,10%,Event 6: something
+2028-01-29,,release,region=EU,,Event 7: something
+2028-01-21,2028-01-24,holiday,platform=Web,,Event 8: something

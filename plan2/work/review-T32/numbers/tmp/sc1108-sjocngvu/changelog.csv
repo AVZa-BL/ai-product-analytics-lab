@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-02-14,2028-02-15,experiment_ramp,platform=Windows,10%,Event 1: something
+2028-02-27,,tracking_change,country=ROW,10%,Event 2: something
+2028-03-13,,release,platform=Web,10%,Event 3: something
+2028-02-26,2028-02-27,holiday,region=EU,,Event 4: something
+2028-01-14,,release,platform=Windows,,Event 5: something
+2028-01-19,2028-02-18,experiment_ramp,country=US,50%,Event 6: something
+2028-02-19,,campaign,platform=iOS;country=ROW,50%,Event 7: something
+2028-02-14,,holiday,country=US,,Event 8: something

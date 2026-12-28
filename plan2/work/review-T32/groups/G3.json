@@ -1,0 +1,70 @@
+[
+ {
+  "id": "rules/R2-03",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_product / _run_check) and hypotheses.CAUSE_TABLE[*].product_checks",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "The product tests of the cause table (9.1) are data (CauseRow.product_checks: check -> the event kinds it may test) but no check reads them except as 'empty or not'. A run_check may therefore name a check the event's kind is not offered: holdout or rollback of a campaign (table: pause only), pause of an experiment_ramp (table: pause tests a release only).",
+  "evidence_reviewer": "cd rules && python hProductTests.py (hand-built log c12: ev7 campaign iOS spring promotion, open; ev8 experiment_ramp iOS onboarding experiment, open; both gates 'open'). With the order, count and unread statements right: P1 'Run a pause of iOS spring promotion and read the move within 14 days' PASS (allowed); P5 'Run a ramp of iOS onboarding experiment for 10% ...' PASS (allowed); P2 'Run a holdout of iOS spring promotion for 10% of new iOS players for 2 weeks' PASS (wanted FAIL); P3 'Run a rollback of iOS spring promotion and read the move within 14 days' PASS (wanted FAIL); P4 'Run a pause of iOS onboarding experiment and read the move within 14 days' PASS (wanted FAIL). grep -rn product_checks src: only hypotheses.py (definition) and gates.py:579 (empty test); tests/test_hypotheses.py:204 pins the table, nothing tests its use.",
+  "fix_suggested": "In _product, add one line: the sentence's check must be a key of CAUSE_TABLE[gate cause kind].product_checks whose event kinds contain the gate's kind (gate.kind is on EventGate), else D16 'the check <c> does not test a <kind>'. One parametrized row per (kind, check) pair of the table, accepted and refused.",
+  "skeptic_evidence": "Probe v_r03b.py on my own log (campaign ev7 and experiment_ramp ev8, both gates open). A pause of the campaign and a rollback or ramp of ev8 are accepted, as the table allows. Holdout, rollback and ramp of the campaign ev7 (table 9.1: pause only) and pause of the experiment_ramp ev8 (table: pause tests a release only) all PASS. grep shows CauseRow.product_checks is read only as 'empty or not' (gates.py:579). verify_reasons._product tests only 'check in PRODUCT_CHECKS' and never the cause table, so the 9.1 'Product tests' column is dead data and the rule is unenforced.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-05",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_run_check) with tables.support_line",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "Contract 6.1 / 14.14: expect carries metric and segment 'the sentence's own', and a value no line reads is none (relation is inside_range for rollback/pause, none otherwise). Only the share, weeks or days the sentence writes are compared with expect. expect.segment is printed by support_line and is read against nothing, so the report states a different scope from the sentence; the unread fields can hold any value.",
+  "evidence_reviewer": "cd rules && python iExpect.py and jSupport.py (rollback row built from the contract's D16-order Pass, segment platform=iOS, text 'Run a rollback of iOS 3.4 and read the move within 14 days'). expect.segment 'all' PASS and expect.segment 'platform=Android' PASS (X2, X3); support_line then prints '  - support: Daily active players for all is back inside its usual range within 14 days' and '... for platform=Android is back inside ...' for an iOS action. Also PASS: holdout with relation inside_range / outside_range (X5, X6), holdout with within_days 14 (X7), rollback with relation none or outside_range (X9, X10), rollback with share_percent 10 or duration_weeks 2 (X11, X12). Refused: the figure the sentence writes differs from expect (X13: D16 expect figure). expect.metric could not be varied (the closed set holds one metric in these fixtures).",
+  "fix_suggested": "In _run_check add: expect.metric == sentence.metric, expect.segment == sentence.segment, expect.relation == ('inside_range' if check in (rollback, pause) else 'none'), and every figure field the check does not read equals 'none' (one D16 line each, one parametrized row per field).",
+  "skeptic_evidence": "Probe v_r05.py on my own rollback and ramp rows of ev8. expect.segment 'all' and 'platform=Android' on an iOS sentence both PASS. tables.support_line then prints 'Daily active players for platform=Android is back inside its usual range within 14 days' for an iOS action. A ramp with relation inside_range or within_days 14, and a rollback with relation none or outside_range, share_percent 10 or duration_weeks 2, also PASS. Contract 6.1 says expect carries metric and segment 'the sentence's own', and 12.14 says a value no line reads is none. _run_check compares only the share, weeks or days the sentence writes. The report prints a scope the sentence does not have.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-06",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_run_check)",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "A typed run_check is matched by a regex that ends at the share/weeks or days slot and ';' or end of text; the <scope> slot is '.+?' and nothing after the match is read except the substring counts of conditions 5 and 6. A story can sit in the scope slot or in a trailing clause, and the D16 markers are applied to free text only.",
+  "evidence_reviewer": "dFree3.py E-rows on the Pass 'Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events ...': E2 a later clause 'the tutorial leaves players cold on first launch' PASS; E3 a story as the <scope> slot PASS; E5 'to win back' in a later clause PASS; E6 'so<NBSP>that' in a later clause PASS. Refused: share or weeks off by one (E4), RUN A HOLDOUT, 'Run a  holdout', '10 %'. The contract states the marker list for the free-text action only, hence minor.",
+  "fix_suggested": "Optional: constrain <scope> to the segment's value and fullmatch the later clauses of a run_check as in R2-02, so one clause check serves both forms.",
+  "skeptic_evidence": "Probe v_r06.py on my own ramp row. After the correct 'Run a ramp of iOS onboarding experiment for 10% of new iOS players for 2 weeks', a trailing clause '; the onboarding annoys new players', '; to win back players' or '; so that fewer players leave' all PASS. So does a story inside the <scope> slot. The regex ends at the weeks slot and only conditions 5 and 6 read the rest. The D16 contract names the shape as 'then ; and its statements' and states the markers for free text only. This is the same root cause as R2-02, not a broken marker rule: minor.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-10",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_shape)",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "False fail: _shape needs rest.endswith('.'), so a reasons sentence that is the contract's Pass followed by a space or a newline is refused with 'D15 shape ... no second clause'. The message does not say so.",
+  "evidence_reviewer": "lHyp.py H7 and H7b: 'A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%. ' and the same with a newline both FAIL D15 shape (H1, the Pass without the whitespace, PASSES). parse_report does not strip the text.",
+  "fix_suggested": "Test sentence.text.strip() in _shape, or strip in parse_report for every sentence.",
+  "skeptic_evidence": "Probe v_r10.py on my own reasons sentence. 'A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.' passes. The same text with a trailing space or newline fails 'D15 shape ... no second clause'. draft.parse_report keeps the text unstripped and _shape needs rest.endswith('.'). The strictness matches the docstring ('a full stop ends the text'), so only the message is misleading, and a model rarely adds trailing whitespace: a nit.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ }
+]

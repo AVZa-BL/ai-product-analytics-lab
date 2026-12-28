@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-03-21,,release,country=ROW,50%,Event 1: something
+2028-03-07,2028-03-21,tracking_change,all,,Event 2: something
+2028-03-09,2028-03-12,definition_change,country=US;tier=paid,,Event 3: something
+2028-02-26,2028-03-27,campaign,tier=paid,50%,Event 4: something
+2028-02-11,2028-02-25,incident,platform=Web,,Event 5: something
+2028-02-23,2028-02-23,campaign,platform=Android,,Event 6: something
+2028-02-23,2028-02-23,holiday,country=US;tier=paid,10%,Event 7: something

@@ -1,0 +1,70 @@
+[
+ {
+  "id": "rules/R2-01",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_MARKERS, _free_text)",
+  "severity_reviewer": "major",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The D16 relative/purpose marker check of a free-text action is evaded by any whitespace or hyphen variant inside a multi-word marker, and by a zero-width character or a Cyrillic look-alike inside any marker. 22 of the 32 markers are multi-word (so that, in order to, to win back, to stop, to prevent, to bring back, ...) and all but 'so that' (caught through the single word 'that') have no single-word fallback. A purpose or relative story ('to win back players') then reaches the printed Recommendation.",
+  "evidence_reviewer": "cd rules && ../../../sandbox2/analyst-iv-diagnose/.venv/bin/python bFree.py | grep -v '^breakdown|^rows 126'. On the contract's own free-text Pass (noretention) each of these first clauses PASSES (wanted FAIL): 'in order<NBSP>to' (M9), 'to<newline>win back' (M10), 'th<zero-width space>at' (M11), Cyrillic a in 'that' (M12), Cyrillic c in 'which' (M13), 'in-order-to' (M15), 'to win-back' (M16), 'to  stop' double space (M17), 'to  prevent' (M23), 'to bring  back' (M31); vFirst.py FC16 'to<thin space>restore' PASSES. Plain forms are refused (that, so that, in order to, to win back, whose, THAT, SO THAT, a marker in a later clause: M1-M8, M21, M22) and thatch, whichever, makeshift pass correctly. Only 'so-that' and 'so  that' are caught, and only through the single word 'that'. Control: the same obfuscations of D19 words (lost-for-good, NBSP, double space, zero width, Cyrillic) are all refused by verify_claims (nLife.py), so the normalising engine exists. Cause: _MARKERS = (?<!\\w)re.escape(marker)(?!\\w), IGNORECASE, over raw sentence.text: one literal space, no NFKC, no hidden-character or look-alike mapping.",
+  "fix_suggested": "Search the markers with the verify_claims engine (its _plain normalisation plus _pattern with [\\s-]+ between the words of a phrase), or add the 32 markers as a word class there and call it for kind acts only. One parametrized test row per obfuscation class (NBSP, newline, hyphen, double space, zero width, Cyrillic) on one multi-word and one single-word marker.",
+  "skeptic_evidence": "Probe v_r01.py (rules-verify, my own first clauses on the contract's free-text Pass). Plain 'to win back', 'in order to', 'that' and 'whose' are refused. These PASS: 'in order<NBSP>to', 'to<newline>win back', 'th<ZWSP>at', Cyrillic a in 'that', Cyrillic c in 'which', 'in-order-to', 'to win-back', 'to  stop', 'to  prevent', 'to bring  back', 'to<thin space>restore', a soft hyphen and fullwidth 'that'. 'so-that' and 'so  that' are caught only through 'that'. thatch, whichever and makeshift pass correctly. Control v_r01c.py: every such obfuscation of the D19 word 'lost for good' is refused, so the verify_claims engine does read hidden characters, look-alikes and hyphens. This is a real inconsistency with contract 8.4 ('reads each sentence as a person reads it'). But the markers sit in the D16 row, 8.7 calls them a shape no word list replaces, and the design accepts that free text is checked by word lists only. I rate it minor, not major.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-02",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py (_free_text, the loop over later clauses)",
+  "severity_reviewer": "major",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "Contract D16: 'Every other clause is a frame or a statement'. The code only checks that a later clause STARTS WITH a frame prefix, or CONTAINS 'could not be checked'. Any story can follow the frame inside the same clause, and the contract's own Fail ('iOS 3.4 shipped as the iOS fall began' in place of F3) passes once the frame is put in front of it.",
+  "evidence_reviewer": "cFree2.py on the free-text Pass: C1 (the contract Fail, F3 replaced by 'iOS 3.4 shipped as the iOS fall began') is refused. But PASS (wanted FAIL): C2 'iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began'; C3 '...by 4 days and players hate the tutorial'; C5 'other listed events within 14 days of the onset: 2, 1 of them in its scope and players leave the tutorial on first launch'; C6 'players leave the new tutorial on first launch and partial window, late-arriving data, ... could not be checked'. The first clause is free by contract, so the added danger is the time/relation story the contract says no clause may hold; the D6 time words (since, after, following, when) still catch the common verbs (vFirst FC1-FC4, FC9 refused), and a first clause 'Hold back iOS 3.4, shipped as the iOS fall began' passes (FC6).",
+  "fix_suggested": "Require each later clause to FULLMATCH its shape: the F3 regex (with its slots), 'other listed events within <L> days of the onset: <N>, <K> of them in its scope', 'the log may be incomplete', the installs statement, or '<list built from gate.unread> could not be checked' (and ', and <phrase> was not read'). Add the four C-rows to tests/data/rules/reasons.json as Fails.",
+  "skeptic_evidence": "Probes v_r02.py and v_r02b.py. Replacing F3 with 'iOS 3.4 shipped as the iOS fall began' is refused (the contract Fail). But 'iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began' PASSES. So do F3 plus 'and the tutorial annoys new players', the 'other listed events ... in its scope and players hate the tutorial' clause, a story after the unread list, and a story clause that merely contains 'could not be checked'. The code tests clause.startswith(frame prefix) or a substring. The contract rule 'every other clause is a frame or a statement' is therefore not enforced. The first clause is free by contract and time words (since, after, when) are still refused, so the added exposure is small: minor.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-04",
+  "lens": "rules",
+  "task": "T29",
+  "file": "src/analyst_iv_diagnose/verify_binding.py (_frames runs for describes and coincides only) and verify_reasons._free_text",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "D13 'Every figure of a frame is read in its slot': F3's N is read against relation.lag_start, day/days agrees with the figure, the series is the segment's value. These slot reads run only for kinds describes and coincides. The F3 clause that a free-text action must carry (and that a reason may carry) is read by nothing but D2 (some cited entry holds the figure) and a segment check, so a wrong lag, 'by 4 day', a wrong series or an uncited lag_start passes.",
+  "evidence_reviewer": "dFree3.py on the free-text Pass (F3 right is 'iOS 3.4 precedes the onset of iOS by 4 days', relation.lag_start = 4). PASS (wanted FAIL): D1 'by 2 days' (2 = relation.overlaps), D2 'by 14 days' (= L), D4 'by 1 day' and D5 'by 1 days' (= overlaps_in_scope), D6 'by 4 day', C15 'precedes the onset of the total by 4 days' (relation is of iOS), D12 the right F3 with relation.lag_start NOT cited. Refused: lag 10 (D3, 10 is the share), Android as the series (D7), a wrong date or other event (D8, D11). Same gap in a reason (mHyp2.py, hypothesis citing relation.lag_start): HA3 'A change in the iOS 3.4 tutorial that precedes the onset of the total by 4 days is one hypothesis for the iOS fall of -12.07%.' PASS; HA4 '...by 4 day...' PASS (HA2 'by 9 days' is refused by D2 only). In describes/coincides the same slips are all refused (fFrames.py F01-F13, G01-G10).",
+  "fix_suggested": "Run the F3/F6 slot reads (_lag, _day, series) on every sentence that is about an event and writes the frame phrase, not only on describes/coincides: factor the F3 regex of verify_binding into a function that _free_text calls on its F3 clause, and require the relation.lag_start cite when it is written. Reasons may simply be refused the phrase 'precedes the onset of' (contract: reasons have no frame).",
+  "skeptic_evidence": "Probes v_r04.py and v_r04b.py on the free-text Pass. F3 with 'by 2 days', 'by 14 days', 'by 1 days', 'by 4 day' (lag_start is 4) and 'the onset of the total' for an iOS event all PASS. The correct F3 with relation.lag_start not cited also PASSES. 'by 9 days' is refused only by D2 and 'Android' as series only by D5. D13 'slots' says every figure of a frame is read against its entry (F3's N is relation.lag_start), and D16 lists F3 as a frame of the free-text action. Yet the frame slot reads run only for describes and coincides (12.15 i), and no later task picks up the free-text F3. The reasons part of the claim is not a defect (the contract gives reasons no frame, so only D2 applies). The finding stands for free-text actions only.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R2-08",
+  "lens": "rules",
+  "task": "T30",
+  "file": "src/analyst_iv_diagnose/verify_gates.py (_ONSET_FRAMES)",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "The D8 range gate labels a sentence 'event frame' by a case- and space-sensitive regex on the raw text, while the D13 frame parser accepts any case, double spaces, NBSP and newlines. With the range position set to within, the upper-case or NBSP form passes the gate that the plain form fails. Not reachable in a real run: a within headline has no relation entries, and the F3 slot check then refuses every case form.",
+  "evidence_reviewer": "eGate.py with gates.range.position edited to 'within' (dataclasses.replace): G1 plain F3 FAIL 'D8 event frame needs beyond_all and n >= n_min (4)'; G2 'PRECEDES THE ONSET OF', G3 'Precedes', G4 double space, G5 NBSP, G6 newline all PASS; G9 the same with n = 3; H2/H3 F4 in capitals / NBSP PASS. uRatio.py on the ratio fixture (no relation entries): RA4 plain, RA5 upper-case, RA6 double-space F3 all FAIL 'D13 frame slot: the lag has no entry in the ledger to be read against'.",
+  "fix_suggested": "Use the same normalised search as verify_binding for _ONSET_FRAMES (IGNORECASE and \\s+), so that the two cannot drift.",
+  "skeptic_evidence": "Probe v_r08.py with gates.range.position replaced by 'within' and a describes sentence in section coincides. Plain 'precedes the onset of' gives 'D8 event frame needs beyond_all'. 'PRECEDES THE ONSET OF', 'Precedes', a double space, NBSP and a newline all PASS, because _ONSET_FRAMES is case- and space-sensitive and verify_binding is not. The same forms pass D13 on the real beyond_all gates. Probes v_r08b.py and v_r08c.py: no fixture of the repo has a within or cannot_be_judged headline with usable relation entries (partial_failed withholds them and refuses every form). So it is not reachable in a real run: a nit.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/rules-verify/"
+  ]
+ }
+]

@@ -1,0 +1,2 @@
+start,end,kind,scope,rollout_share,text
+2026-11-16,2026-11-29,experiment_ramp,platform=iOS,0.5,Tutorial ramp

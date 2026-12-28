@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-03-19,2028-03-19,tracking_change,country=US;tier=paid,,Event 1: something
+2028-03-06,2028-03-06,incident,country=US,50%,Event 2: something
+2028-03-25,2028-03-25,incident,tier=free,10%,Event 3: something
+2028-03-09,,tracking_change,all,,Event 4: something
+2028-03-06,2028-03-20,holiday,all,,Event 5: something
+2028-03-16,,holiday,all,50%,Event 6: something
+2028-03-16,,tracking_change,country=US,,Event 7: something

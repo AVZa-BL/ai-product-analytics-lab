@@ -1,0 +1,71 @@
+{
+  "lens": "numbers",
+  "findings": [
+    {
+      "id": "R2-01",
+      "severity": "major",
+      "task": "T28 (reads T26's relation)",
+      "file": "src/analyst_iv_diagnose/hypotheses.py:402-418 (_read_share) and events.py:105-110",
+      "claim": "When scope_moved is cannot_say (gross floor) the relation still publishes scope_share, so a share of 611.1% or -511.1% is printed, and the fit then reads 'same sign, size not read' (or does_not_fit) from it although CONTRACT 9.2 row 1 requires scope_moved yes for 'same sign'.",
+      "evidence": "bound2.py: iOS 1000->1055, Android 1000->954 (net +9 against gross 101), events iOS/Android/all. events table: 'ev1 ... cannot_say | 611.1', 'ev2 ... cannot_say | -511.1'. Gate line ev1: '3 FAIL; scope_moved cannot_say: 611.1% of the net change against 50.0% of the base' and, two lines lower, '6 pass; segment_holds_movement same sign, size not read (predicted by any cause confined to platform=iOS)'. ev2: '6 FAIL; segment_holds_movement does_not_fit (platform=Android moved against the net change: -511.1% of it)'. events.py:110 withholds the share only under share_floor or delta==0, never when moved == cannot_say; _fit_of (hypotheses.py:372) tests only that scope_moved exists, not that it reads yes. T26's own note for T27 ('scope_moved may be cannot_say while the share is still given, so wording must read scope_moved first') was not followed by the fit or the gate line.",
+      "fix": "In events.relations set scope_share to None when moved == 'cannot_say' (the gross floor of 4.4 then hides it as it does for splits), or at least make _read_share/_fit_of return cannot_say unless scope_moved is 'yes' for 'same sign'; and drop the share from gate line 3 when scope_moved is cannot_say."
+    },
+    {
+      "id": "R2-02",
+      "severity": "minor",
+      "task": "T32 (fit of new_players_move_with_movement; figure written by computed_table)",
+      "file": "src/analyst_iv_diagnose/hypotheses.py:449-450",
+      "claim": "The move-floor decision reads the rounded text of new_change_pct, so a fall of 9.996% (under the 10% floor) is rounded to -10.00 and the fit is 'fits' instead of cannot_say, the costlier error that 9.2 says to avoid.",
+      "evidence": "floor_round.py, day pair with 25000 new players on the base day and 22501 on the current day, tie-out passed: entry new_change_pct '-10.00', unrounded -9.995999...; fit state 'fits' ('new players changed by -10.00% against the previous transition'). With 22502 (-9.992%) the entry reads '-9.99' and the fit is 'cannot_say ... less than the move floor'; 22500 (-10.0 exactly) fits. The T32 test row pins only -10.00 and -9.99, not the unrounded side. The same pattern (a decision on Fraction(entry.text)) is in _read_share, where it is harmless because shares under the floor are withheld before rounding.",
+      "fix": "Decide on the unrounded value (carry the Fraction on the entry, or compare against the floor with the text's rounding half a unit lower: abs(Fraction(text)) - Fraction(5, 1000) >= 10), or document that gates read printed figures and add a row at -9.996."
+    },
+    {
+      "id": "R2-03",
+      "severity": "minor",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/computed_table.py:109-111 (_SHARES) and :733-734",
+      "claim": "new_change_pct is written as an entry with empty text when new_previous is 0 but is not marked withheld, so the Lifecycle table prints an empty cell and the prompt line carries no figure and no WITHHELD word, against 'a printed withheld entry is the word withheld' (CONTRACT 3.7) and 'withheld when new_previous is 0' (committed 4.8).",
+      "evidence": "blank_new.py: players file with no new player on the base day (day pair, tie-out passed). Entry E101 lifecycle ... stat=\"new_change_pct\" has text '' and withheld=False; tables.lifecycle_table prints '| new change pct |  | n/a |'; ledger.render() line: 'E101 [computed] Active players in the window, current against base, new change pct (percent):  (analyst-iv-diagnose, lifecycle|...)'. hypotheses._published treats it as unread, so the fit is correct (cannot_say, 'new players were not read').",
+      "fix": "Add ('lifecycle', 'new_change_pct') to computed_table._SHARES so withheld_ids marks the blank entry withheld (table then prints 'withheld', the prompt prints WITHHELD), and add one row to the NOT-withheld/blank test."
+    },
+    {
+      "id": "R2-04",
+      "severity": "minor",
+      "task": "T26",
+      "file": "src/analyst_iv_diagnose/events.py:96-110",
+      "claim": "A scope whose dimension is a column but whose value is in no cell (typing 'platform=ios' for 'iOS') reads as a real finding, 'scope_moved no', share_base 0.0, and the gate closes at condition 3 with 'the scope did not move with the net change', instead of 'scope not checkable' (the treatment 2.6 gives to an unknown dimension).",
+      "evidence": "typo/: the case's changelog with ev5 scope written platform=ios. diagnosis.md row: '| ev5 | 2026-11-19 | release | platform=ios | ... | none | n/a | n/a | no | no | withheld | n/a | 0 | no onset date |' and 'ev5 iOS 3.4 (release, scope platform=ios): gate.state closed at condition 3: the scope did not move with the net change'. The scope text is printed in the row, so the typo is visible, but the stated reason is false; the same scenario with platform=Windows is matched by my reference (inside=[] gives delta_in 0, moved no).",
+      "fix": "In relations() skip an event (no relation, 'scope not checkable') when some pair of its scope matches no cell, or give it scope_moved cannot_say; one parametrized row beside the not-a-column case."
+    },
+    {
+      "id": "R2-05",
+      "severity": "minor",
+      "task": "T27",
+      "file": "src/analyst_iv_diagnose/gates.py:745",
+      "claim": "Condition 4 prints lag_start as 'the lag' even when the event is in the window only through its end, so a long event reads 'lag 24 days, in the window' next to a rule of L = 14 days; the lag that put it in the window (lag_end) is not shown there.",
+      "evidence": "edge/cl_long.csv: campaign 2026-11-01..2026-11-24, scope all, onset 2026-11-25. Events table: 'lag from start 24 | lag from end 1 | in window yes'; gate line '4 pass; onset 2026-11-25, lag 24 days, in the window'. 'precedes the onset of X by 24 days' (F3, which cites lag_start) then reads against 'within 14 days'.",
+      "fix": "Print both lags in line 4 for an event with an end (`lag 24 days from its start, 1 day from its end`), or state in 4.9/9.4 that line 4 and F3 use lag_start; contract text only shows a point event."
+    }
+  ],
+  "checked_ok": [
+    "events.relations, candidates, coverage against my own csv/datetime/fractions implementation (ref.py): the case (file set A) 68 values, 0 differences; case seeds 1, 2, 3, 5, 7: 68 values each, 0 differences.",
+    "1,010 + 1,361 + 486 relation onsets in 850 hand-made scenarios (1 to 3 dimensions, with and without a (total) row, integer and decimal cells, falls and rises, one or two planted drops, leap day 2028-02-29 in the windows, year end, tie mode with equal values, 28 to 84 days of history): 83,000+ compared values (lag_start, lag_end, in_window, scope_share, scope_share_base, scope_moved, overlaps, overlaps_in_scope, n_in_L, n_window_scope, n_on_onset_day, n_days_at_least, n_days_checked, events_listed, first_date, last_date, the set of series with candidates and the absence of a relation for an unknown dimension), 0 differences.",
+    "Boundaries planted from my own onset: events at onset-15, -14, -13, -1, 0, +1, +13, +14, +15, on the base window's first day and the current window's last day, two events on one day, events with and without an end of 0 to 30 days, scopes of 0, 1 and 2 dimensions, an unknown dimension (region=EU) and an unknown value: lag 14 is in the window, lag 15 is out, a lag of 0 and negative lags print, 254 + 205 + 95 edge lags matched.",
+    "Floors on exact constants (bound.py): share exactly 10.0% (fall and rise) is yes and printed '10.0'; 9% is withheld and 'no'; -25% is shown and 'no'; |delta| == 0.1*gross is yes, just under it is cannot_say; delta 0 gives no relation family (headline not beyond_all). All as 4.4 and 4.9 say (strict under, inclusive at).",
+    "History at n_min: 28, 35, 41 days give cannot_be_judged and no relations, 42 days gives n = 4 and relations, 43 to 56 days likewise; 96 scenarios, 0 differences. not_located onset (accelerating fall from the base window's first day): relation reads onset not_located, no lags, no candidates entry, condition 4 'the onset is not located'; matches the reference.",
+    "Number formatting: computed_table.number_fact against exact half-up on 600,000 random fractions (pct1, pct2, ratio2; ties, negatives, denominators up to 999983), 0 differences.",
+    "Lifecycle flows against sets built from the players file by my own code: the case's day pair and pair before it (601/408/4192/5589 over 5997 to 5201; 965/481/4551/5536 over 6017 to 5997; quick ratios 4793/5589 and 5516/5536 printed 0.86 and 1.00; new_change_pct -37.72); the figures in T31.md and T32.md (116,229 rows, 65,207 players, 0 conflicts, 21 days, 6017/5997/5201 daily totals) recounted from the csv with a counter; 60 generated day and week pairs (first_seen on the later window's first day, one-day players, one player in every day, players first seen between the windows, empty churn, leap-day pairs, ISO week 53 pair, weekly distinct with as_given) 1,680 values, 0 differences, tie-out passed on all.",
+    "Tie-out failure: a total off by 1 and 2 on two days fails with '2 periods differ; first: 2026-11-22: the players file counts 19 and the breakdown 21', every lifecycle cell prints 'withheld (check failed: players tie-out)', blocker check_failed raised. Identity failure (a player active in both windows with first_seen on the later window's first day): table identities 'no', blocker identities_failed, flows still printed (by design).",
+    "The CLI offline on file set A (events table, 14 columns, lags, shares, chance count '11 of 14 days had 2 or more listed events in the 14 days up to them', 1 on 3 days, 2 on 7, 3 on 4 recounted), on the case's day pair with --players (Lifecycle table, tie-out passed, relations_not_computed) and on set B (week pair with mean, lifecycle_basis blocker): every printed figure equals my reference; with one (total) row changed by 1 every relation cell prints withheld with the check named.",
+    "Reader edges through the CLI: change log and players file empty, header only, 2027-02-29, duplicated player on a date, two first_seen for one player: exit 2 with the contract's phrases; events on the first and the last day print and count."
+  ],
+  "not_checked": [
+    "Already recorded by the writers, so not reported as findings, but run here for effect: (a) T32 'a players file with a missing day inside a window is not guarded': with the base day (d-7) left out of the players file, or the day d-14 left out, players_tie_out reads 'passed' and the Lifecycle table prints 'active before 0 | active after 28 | change 28 | retained 0 | resurrected 27 | churned 0' (day d-7 missing) or W0 'active before 0, retained 0, resurrected 27' (d-14 missing); a week pair whose file starts on the Wednesday of the week before the base week also passes. new_change_pct, the only lifecycle figure a fit reads, is unaffected (new does not read the earlier set), but every other flow printed is wrong while a green check stands over it; the lead may want this severity raised (scripts life_edge.py, life_edge2.py). (b) T26 'a segment value that holds ; is not told from the separators': breakdown values 'a', 'a;b', 'c' with an event on platform=a gives scope_moved yes, share 100.0, share_base 71.4 and n_window_scope 2 where the reference gives no, withheld, 35.7 and 1 (semi.py).",
+    "installs_lag, the installs and contrast entries, retention fits (T34, T35): not built, so not compared.",
+    "'The days without an entry' of the coverage: CONTRACT.md 3.9 gives coverage only events_listed, first_date, last_date and caveat; no such statistic exists, so nothing was compared.",
+    "The onset search (rank.find_onset) was compared only through the relations built on it (my own 4.3 implementation agreed on ~2,800 onsets); the rank position and p_min of T25 and earlier are not mine.",
+    "T30 frames and word lists (D13, D19) and the sentences that cite these figures: figures were not checked inside model sentences; only the entries and the tables.",
+    "A players file near the 20,000,000-byte limit and a change log of 30 events with 25 entries each were not timed or counted against the ledger limit.",
+    "Dates near date.min or date.max (events.py subtracts L days from an onset with no guard) were not tried; not realistic input."
+  ]
+}

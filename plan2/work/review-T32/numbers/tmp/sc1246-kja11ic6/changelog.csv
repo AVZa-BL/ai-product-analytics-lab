@@ -1,0 +1,7 @@
+start,end,kind,scope,rollout_share,text
+2028-02-07,,tracking_change,region=EU,50%,Event 1: something
+2028-03-12,,tracking_change,country=ROW,,Event 2: something
+2028-02-26,,holiday,country=ROW,50%,Event 3: something
+2028-01-17,,release,platform=Android,,Event 4: something
+2028-01-15,2028-02-14,definition_change,platform=Web,50%,Event 5: something
+2028-02-02,2028-02-12,release,country=ROW,,Event 6: something

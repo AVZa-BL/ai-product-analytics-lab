@@ -1,0 +1,87 @@
+[
+ {
+  "id": "pipeline/R2-01",
+  "lens": "pipeline",
+  "task": "T32",
+  "file": "src/analyst_iv_diagnose/quality.py:403 (_players_tie_out)",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "The players tie-out reads `passed` while a day of the current or base window is missing from the players file, and the lifecycle then prints flows computed from the incomplete file (T32's notes call the gap 'not guarded' but it was never run, and nobody says the check shows green).",
+  "evidence_reviewer": "Day pair 2026-11-29 against 2026-11-22, players file with every row of 2026-11-29 removed (probe p03_players.py): exit 0, `| players tie-out | passed |`, `4 passed, 0 failed, 3 not checkable`; Lifecycle prints `active after 0`, `churned 5997`, `new change pct -100.00`, `quick ratio 0.00`, `identities yes`; Not shown holds no line about it (the full file gives 5201 / 601 / -37.72). Weekly distinct headline (aggregation as_given, W46-W48, probe p09_weekly2.py): full file `passed`, active after 28435, new change pct -31.48; file without 2026-11-25 `passed`, active after 25401, new change pct -35.26, churned 21463; file ending 2026-11-27 `passed`, active after 21501, new change pct -51.32, quick ratio 0.62, while the breakdown says 28435. Cause: `if not all(day in players for day in days): continue` at quality.py:403 skips the very periods the lifecycle reads, and `_players_tie_out(players, data)` is not given the windows.",
+  "fix_suggested": "Pass the windows to `_players_tie_out` and make it `failed` (reason naming the first absent day, so WITHHOLDS withholds lifecycle with fix_tracking) when any day of the before, base or current window is absent from the file while the breakdown holds that period; one parametrized test row per window.",
+  "skeptic_evidence": "My own probes v01.py (day pair, case players file) and v02.py (weekly distinct, as_given) reproduce it. Day pair without the 2026-11-29 rows: `| players tie-out | passed |`, exit 0, Lifecycle `active after 0`, `churned 5997`, `new change pct -100.00`, `identities yes`, nothing in Not shown (the full file gives 5201). Base day 2026-11-22 removed: `active before 0`, tie-out `passed`. Weekly, file without 2026-11-25: `passed`, active after 25401 (full file 28435). File ending 2026-11-27: `passed`, active after 21501. The cause is the `continue` at quality.py:403. The skip of a period with an absent day is pinned by test `a-day-that-only-the-breakdown-has-is-not-compared` and by CONTRACT.md 14.17(b), but both are about days outside the file. Nothing requires the days of the windows that the lifecycle reads to be present. T32's notes_for_later_tasks and unverified[2] already say the gap is 'not guarded', so this is known. What is new is that it was never run, and that the check shows green.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R2-03",
+  "lens": "pipeline",
+  "task": "T32",
+  "file": "src/analyst_iv_diagnose/computed_table.py:734 and :255 (_SHARES, withheld_ids)",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "`new_change_pct` with no new players in the previous transition is written as an entry with empty text that is not marked withheld, so the Lifecycle table prints an empty cell instead of the word `withheld`, against the design's 'withheld when new_previous is 0'.",
+  "evidence_reviewer": "players file without the rows of the base day 2026-11-22 on the day pair (probe p03_players.py 'missing base day'): Lifecycle row `| new change pct |  | n/a |`; diagnosis.json entry E184 `...stat=\"new_change_pct\"` text '' value null withheld False (with a failed tie-out the same entry is withheld True only because of the check). design contract line 237: 'new_change_pct is new_vs_previous / new_previous (withheld when new_previous is 0)'. `_SHARES` (computed_table.py:255) names only split.share_of_change and relation.scope_share.",
+  "fix_suggested": "Add ('lifecycle', 'new_change_pct') to `_SHARES` so an empty entry is withheld and printed as `withheld`; one row in the existing withheld-ids test.",
+  "skeptic_evidence": "v03.py re-dates the 2,264 players first seen on 2026-11-22 to 2026-11-21, so the tie-out stays `passed` and the base day has 0 new players. The Lifecycle row reads `| new change pct |  | n/a |`. diagnosis.json E184 has text '', value null, withheld false. Design contract lines 141 and 237 say 'withheld when new_previous is 0'. `_SHARES` (computed_table.py:109) holds only split.share_of_change and relation.scope_share. v03b.py adds ('lifecycle','new_change_pct') to `_SHARES` in process only: the cell then prints `withheld` and E184 has withheld True. The test row `a-change-from-no-new-players-is-withheld` checks only the empty text, not the flag. The fit of new players is unaffected because `_published` drops an empty text.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "numbers/R2-03",
+  "lens": "numbers",
+  "task": "T32",
+  "file": "src/analyst_iv_diagnose/computed_table.py:109-111 (_SHARES) and :733-734",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "new_change_pct is written as an entry with empty text when new_previous is 0 but is not marked withheld, so the Lifecycle table prints an empty cell and the prompt line carries neither a figure nor the word WITHHELD, against 'a printed withheld entry is the word withheld' (CONTRACT.md 3.7) and 'withheld when new_previous is 0' (committed 4.8).",
+  "evidence_reviewer": "blank_new.py: a players file with no new player on the base day (day pair, tie-out passed). Entry E101 lifecycle ... stat=\"new_change_pct\" has text '' and withheld=False; tables.lifecycle_table prints '| new change pct |  | n/a |'; ledger.render() line: 'E101 [computed] Active players in the window, current against base, new change pct (percent):  (analyst-iv-diagnose, lifecycle|...)'. hypotheses._published treats it as unread, so the fit itself is right (cannot_say, 'new players were not read').",
+  "fix_suggested": "Add ('lifecycle', 'new_change_pct') to computed_table._SHARES so withheld_ids marks the blank entry withheld (the table then prints 'withheld', the prompt WITHHELD), and add a row to the test of the writer.",
+  "skeptic_evidence": "My own probe (numbers-verify/r03.py) has a day pair with 4 old players active on the base day and none new, and 5 new players on the current day; the tie-out passed. Entry E101 new_change_pct has text '' and withheld=False. tables.lifecycle_table prints '| new change pct |  | n/a |', and ledger.render() prints 'E101 [computed] ... new change pct (percent):  (analyst-iv-diagnose, ...)' with no WITHHELD. The design (4.8) says new_change_pct is 'withheld when new_previous is 0'. computed_table._SHARES holds only split.share_of_change and relation.scope_share, so withheld_ids never marks it. The test row 'a-change-from-no-new-players-is-withheld' pins only the empty text. The fit stays correct (cannot_say). The defect is an empty citable entry and a blank cell.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers-verify/"
+  ]
+ },
+ {
+  "id": "numbers/R2-02",
+  "lens": "numbers",
+  "task": "T32 (fit of new_players_move_with_movement; figure written by computed_table)",
+  "file": "src/analyst_iv_diagnose/hypotheses.py:449-450",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The move-floor decision reads the rounded text of new_change_pct, so a fall of 9.996% (under the 10% floor) is rounded to -10.00 and the fit is 'fits' instead of cannot_say, the costlier error that 9.2 says to avoid.",
+  "evidence_reviewer": "floor_round.py, day pair with 25000 new players on the base day and 22501 on the current day, tie-out passed: entry new_change_pct '-10.00' (unrounded -9.995999...); fit state 'fits' ('new players changed by -10.00% against the previous transition'). With 22502 (-9.992%) the entry reads '-9.99' and the fit is cannot_say ('installs changed by less than the move floor'); 22500 (-10.0 exactly) fits. The T32 test row pins only -10.00 and -9.99, not the unrounded side.",
+  "fix_suggested": "Decide on the unrounded value (carry the Fraction on the entry), or compare with the text's half unit taken off (abs(Fraction(text)) - Fraction(5,1000) >= 10), or document that gates read printed figures and add a row at -9.996.",
+  "skeptic_evidence": "My own probe (numbers-verify/r02.py) uses 36000 new players on the base day and 32401 on the current day, with the tie-out passed. The unrounded change is -9.9972%, under the 10% floor. The entry reads '-10.00' and _read_new_players returns 'fits'. With 32402 (-9.9944%) the entry reads '-9.99' and the fit is cannot_say. With 32400 (exactly -10) it fits, and with 32399 it fits. hypotheses.py:449-450 compares Fraction(new.text) to MOVE_FLOOR*100, so it decides on the 2-decimal text. The contract wants 'at least move_floor' and 'closed by the cheaper error', and only scope_moved is said to read the unrounded value. The band is 0.005 pp wide. tests/test_lifecycle_pipeline.py pins only -10.00 and -9.99, and that file passes (35 passed). The contract does not say which side the fit reads, so a documented choice would also close it.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R2-04",
+  "lens": "pipeline",
+  "task": "T32",
+  "file": "src/analyst_iv_diagnose/quality.py:95-97 (WITHHOLDS['partial_window'])",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "A failed partial_window also withholds the `lifecycle` family, which CONTRACT.md 3.6 does not list for that check and which none of T32's ten recorded contract changes mentions.",
+  "evidence_reviewer": "probe p10_partial.py (day pair, header data_through: 2026-11-29 14:00): `| partial window | failed | data_through 2026-11-29 14:00 is before the end of the last day 2026-11-29 |`, Lifecycle `| active before | withheld (check failed: partial window) | 6017 |` (W1 withheld, W0 printed). CONTRACT.md 3.6 row: `partial_window | the W1 entries | E` with E = movement, split, funnel, range, relation, candidates, installs, retention, contrast (no lifecycle). The tests pin it (tests/test_quality.py:39 `PARTIAL_FAMILY = (*EVERY_FAMILY, 'lifecycle')`); status/T32.result.json contract_changes (10 items) has no line on it.",
+  "fix_suggested": "Keep the behaviour (it is sensible) but record it: add `lifecycle` to the partial_window row of CONTRACT.md 3.6 and to T32's contract changes, so T34's partial_window for a retention headline copies the right table.",
+  "skeptic_evidence": "v04.py (day pair, `data_through: 2026-11-29 14:00`) gives `partial window | failed` and Lifecycle `active before | withheld (check failed: partial window) | 6017`. CONTRACT.md 3.6 line 310 lists only E for partial_window and no section 14 item amends it, so the code departs from the contract unrecorded. But the owner is wrong: the `lifecycle` family in WITHHOLDS['partial_window'], with its comment, was written by T05 (sections/T05.md:1131, and PARTIAL_FAMILY is in T05's test). It is outside T26 to T32, and T32 made no such change. No behaviour is wrong, and no later task would read the wrong table because the code already holds the row. It is a documentation drift to fix at the contract, not a T32 defect.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline-verify/"
+  ]
+ }
+]

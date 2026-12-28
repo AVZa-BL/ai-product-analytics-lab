@@ -1,0 +1,10 @@
+=== E1a: caveat wording changed in gates.TABLE_NOT_SHOWN only; ALL tests
+tests/test_events.py:201: in test_the_coverage_caveat_is_the_text_of_the_standing_blocker
+tests/test_log_pipeline.py:313: in test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset
+FAILED tests/test_events.py::test_the_coverage_caveat_is_the_text_of_the_standing_blocker
+FAILED tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset
+2 failed, 190 passed in 18.89s
+=== E1b: same change; the test_events equality test deselected AND the line `assert TABLE_NOT_SHOWN["log_coverage"][0] == log.CAVEAT` deleted from test_log_pipeline
+tests/test_log_pipeline.py:313: in test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset
+FAILED tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset
+1 failed, 190 passed, 1 deselected in 16.80s

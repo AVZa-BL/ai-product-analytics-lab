@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2026-12-13,2026-12-13,release,region=EU,,Event 1: something
+2026-11-29,,release,region=EU,,Event 2: something
+2026-11-16,,release,platform=Windows,,Event 3: something
+2026-11-02,,definition_change,platform=iOS,,Event 4: something
+2026-11-26,2026-11-29,release,platform=Android,10%,Event 5: something
+2026-10-22,,incident,region=EU,,Event 6: something
+2026-10-30,,incident,all,10%,Event 7: something

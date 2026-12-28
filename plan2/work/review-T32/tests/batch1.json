@@ -1,0 +1,257 @@
+[
+ {
+  "label": "at-least becomes more-than | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-17-1-0-14]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-22-2-0-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-24-3-1-1]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-25-2-1-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-26-2-1-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-27-2-0-10]",
+   "tests/test_events.py::test_with_no_event_in_the_window_every_day_counts"
+  ],
+  "summary": "8 failed, 67 passed in 19.26s"
+ },
+ {
+  "label": "at-least becomes more-than | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved"
+  ],
+  "summary": "1 failed, 60 passed, 14 deselected in 17.28s"
+ },
+ {
+  "label": "sliding window is 14 days not 15 | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-24-3-1-1]"
+  ],
+  "summary": "1 failed, 74 passed in 15.13s"
+ },
+ {
+  "label": "sliding window is 14 days not 15 | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 0,
+  "failed": [],
+  "summary": "61 passed, 14 deselected in 15.00s"
+ },
+ {
+  "label": "sliding window is 16 days | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-24-3-1-1]"
+  ],
+  "summary": "2 failed, 73 passed in 14.51s"
+ },
+ {
+  "label": "sliding window is 16 days | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved"
+  ],
+  "summary": "1 failed, 60 passed, 14 deselected in 17.07s"
+ },
+ {
+  "label": "days checked skip the first day | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-17-1-0-14]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-22-2-0-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-24-3-1-1]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-25-2-1-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-26-2-1-10]",
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-27-2-0-10]",
+   "tests/test_events.py::test_with_no_event_in_the_window_every_day_counts"
+  ],
+  "summary": "8 failed, 67 passed in 18.88s"
+ },
+ {
+  "label": "days checked skip the first day | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved"
+  ],
+  "summary": "1 failed, 60 passed, 14 deselected in 18.37s"
+ },
+ {
+  "label": "on-onset-day counts the day before too | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_chance_count_slides_the_window_over_the_fourteen_days[2026-11-27-2-0-10]"
+  ],
+  "summary": "1 failed, 74 passed in 22.29s"
+ },
+ {
+  "label": "on-onset-day counts the day before too | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 0,
+  "failed": [],
+  "summary": "61 passed, 14 deselected in 16.81s"
+ },
+ {
+  "label": "series without date not skipped is impossible; order reversed | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "tests/test_events.py::test_only_a_series_with_an_onset_that_is_a_date_has_candidates_and_in_the_order_given"
+  ],
+  "summary": "2 failed, 73 passed in 17.57s"
+ },
+ {
+  "label": "series without date not skipped is impossible; order reversed | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved"
+  ],
+  "summary": "1 failed, 60 passed, 14 deselected in 17.60s"
+ },
+ {
+  "label": "level needs only in_window | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[yes-no-0]",
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[yes-cannot_say-0]"
+  ],
+  "summary": "2 failed, 73 passed in 20.50s"
+ },
+ {
+  "label": "level needs only in_window | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 0,
+  "failed": [],
+  "summary": "61 passed, 14 deselected in 16.50s"
+ },
+ {
+  "label": "level needs either | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[yes-no-0]",
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[yes-cannot_say-0]",
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[no-yes-0]"
+  ],
+  "summary": "4 failed, 71 passed in 18.28s"
+ },
+ {
+  "label": "level needs either | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case"
+  ],
+  "summary": "1 failed, 60 passed, 14 deselected in 21.48s"
+ },
+ {
+  "label": "level counts cannot_say as moved | ALL TESTS",
+  "deselected": [],
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_events.py::test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved[yes-cannot_say-0]"
+  ],
+  "summary": "1 failed, 74 passed in 21.58s"
+ },
+ {
+  "label": "level counts cannot_say as moved | 5 TESTS REMOVED",
+  "deselected": [
+   "test_the_chance_count_slides_the_window_over_the_f",
+   "test_with_no_event_in_the_window_every_day_counts",
+   "test_only_a_series_with_an_onset_that_is_a_date_ha",
+   "test_the_evidence_level_is_1_only_when_the_event_i",
+   "test_a_release_in_the_week_of_the_onset_is_in_the_",
+   "test_the_coverage_caveat_is_the_text_of_the_standi"
+  ],
+  "applied": true,
+  "rc": 0,
+  "failed": [],
+  "summary": "61 passed, 14 deselected in 19.85s"
+ }
+]

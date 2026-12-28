@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-03-02,2028-03-12,campaign,country=ROW,,Event 1: something
+2028-02-26,,definition_change,all,50%,Event 2: something
+2028-03-11,2028-03-14,tracking_change,region=EU,10%,Event 3: something
+2028-02-19,2028-03-20,definition_change,tier=free,,Event 4: something
+2028-02-17,2028-02-18,tracking_change,tier=paid,,Event 5: something
+2028-02-20,,experiment_ramp,all,50%,Event 6: something
+2028-03-02,2028-03-16,experiment_ramp,platform=Web,10%,Event 7: something

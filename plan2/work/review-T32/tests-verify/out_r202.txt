@@ -1,0 +1,25 @@
+== gates 'might be incomplete'
+  kept   : 2 failed, 528 passed in 22.24s
+    ['test_the_coverage_caveat_is_the_text_of_the_standing_blocker', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+  removed: 1 failed, 528 passed, 1 deselected in 23.71s
+    ['test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+== events 'might be incomplete'
+  kept   : 3 failed, 527 passed in 19.35s
+    ['test_the_coverage_of_the_case_and_its_caveat', 'test_the_coverage_caveat_is_the_text_of_the_standing_blocker', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+  removed: 2 failed, 527 passed, 1 deselected in 21.50s
+    ['test_the_coverage_of_the_case_and_its_caveat', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+== gates '<D2>'->'<D1>'
+  kept   : 2 failed, 528 passed in 23.00s
+    ['test_the_coverage_caveat_is_the_text_of_the_standing_blocker', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+  removed: 1 failed, 528 passed, 1 deselected in 22.47s
+    ['test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+== events 'result, not a finding' -> 'result'
+  kept   : 3 failed, 527 passed in 21.73s
+    ['test_the_coverage_of_the_case_and_its_caveat', 'test_the_coverage_caveat_is_the_text_of_the_standing_blocker', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+  removed: 2 failed, 527 passed, 1 deselected in 21.37s
+    ['test_the_coverage_of_the_case_and_its_caveat', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+== gates drops 'not a finding'
+  kept   : 2 failed, 528 passed in 21.49s
+    ['test_the_coverage_caveat_is_the_text_of_the_standing_blocker', 'test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']
+  removed: 1 failed, 528 passed, 1 deselected in 20.37s
+    ['test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_wi']

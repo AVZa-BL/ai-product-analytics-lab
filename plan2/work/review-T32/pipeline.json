@@ -1,0 +1,85 @@
+{
+  "lens": "pipeline",
+  "findings": [
+    {
+      "id": "R2-01",
+      "severity": "major",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/quality.py:403 (_players_tie_out)",
+      "claim": "The players tie-out reads `passed` while a day of the current or base window is missing from the players file, and the lifecycle then prints flows computed from the incomplete file (T32's notes call the gap 'not guarded' but it was never run, and nobody says the check shows green).",
+      "evidence": "Day pair 2026-11-29 against 2026-11-22, players file with every row of 2026-11-29 removed (probe p03_players.py): exit 0, `| players tie-out | passed |`, `4 passed, 0 failed, 3 not checkable`; Lifecycle prints `active after 0`, `churned 5997`, `new change pct -100.00`, `quick ratio 0.00`, `identities yes`; Not shown holds no line about it (the full file gives 5201 / 601 / -37.72). Weekly distinct headline (aggregation as_given, W46-W48, probe p09_weekly2.py): full file `passed`, active after 28435, new change pct -31.48; file without 2026-11-25 `passed`, active after 25401, new change pct -35.26, churned 21463; file ending 2026-11-27 `passed`, active after 21501, new change pct -51.32, quick ratio 0.62, while the breakdown says 28435. Cause: `if not all(day in players for day in days): continue` at quality.py:403 skips the very periods the lifecycle reads, and `_players_tie_out(players, data)` is not given the windows.",
+      "fix": "Pass the windows to `_players_tie_out` and make it `failed` (reason naming the first absent day, so WITHHOLDS withholds lifecycle with fix_tracking) when any day of the before, base or current window is absent from the file while the breakdown holds that period; one parametrized test row per window."
+    },
+    {
+      "id": "R2-02",
+      "severity": "minor",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/quality.py:381-395 (_players_tie_out, has_total_row)",
+      "claim": "A weekly distinct table in its natural shape (`period,value`, no dimension column) can never be tied out, although it is the one weekly basis that offers a lifecycle; the lifecycle is published untied.",
+      "evidence": "probe p08_weekly.py: breakdown `period,value` with 2026-W46..W48 and the players file, aggregation as_given: `| parts sum to total | not_checkable | the breakdown has no (total) row |`, `| players tie-out | not_checkable | the breakdown has no (total) row | a players file and a matching breakdown |`, `2 passed, 0 failed, 5 not checkable`, and the Lifecycle section still prints `active after 28435`, `new change pct -31.48`, `identities yes`. The same table with platform rows and a (total) row gives `passed` (p09_weekly2.py wk_ok).",
+      "fix": "Read a table with no dimension column as all total rows in `_players_tie_out` (and `has_total_row`), or say in the reason that a distinct table needs a (total) row; the clearing input already printed ('a players file and a matching breakdown') does not name it."
+    },
+    {
+      "id": "R2-03",
+      "severity": "minor",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/computed_table.py:734 and :255 (_SHARES, withheld_ids)",
+      "claim": "`new_change_pct` with no new players in the previous transition is written as an entry with empty text that is not marked withheld, so the Lifecycle table prints an empty cell instead of the word `withheld`, against the design's 'withheld when new_previous is 0'.",
+      "evidence": "players file without the rows of the base day 2026-11-22 on the day pair (probe p03_players.py 'missing base day'): Lifecycle row `| new change pct |  | n/a |`; diagnosis.json entry E184 `...stat=\"new_change_pct\"` text '' value null withheld False (with a failed tie-out the same entry is withheld True only because of the check). design contract line 237: 'new_change_pct is new_vs_previous / new_previous (withheld when new_previous is 0)'. `_SHARES` (computed_table.py:255) names only split.share_of_change and relation.scope_share.",
+      "fix": "Add ('lifecycle', 'new_change_pct') to `_SHARES` so an empty entry is withheld and printed as `withheld`; one row in the existing withheld-ids test."
+    },
+    {
+      "id": "R2-04",
+      "severity": "minor",
+      "task": "T32",
+      "file": "src/analyst_iv_diagnose/quality.py:95-97 (WITHHOLDS['partial_window'])",
+      "claim": "A failed partial_window also withholds the `lifecycle` family, which CONTRACT.md 3.6 does not list for that check and which none of T32's ten recorded contract changes mentions.",
+      "evidence": "probe p10_partial.py (day pair, header data_through: 2026-11-29 14:00): `| partial window | failed | data_through 2026-11-29 14:00 is before the end of the last day 2026-11-29 |`, Lifecycle `| active before | withheld (check failed: partial window) | 6017 |` (W1 withheld, W0 printed). CONTRACT.md 3.6 row: `partial_window | the W1 entries | E` with E = movement, split, funnel, range, relation, candidates, installs, retention, contrast (no lifecycle). The tests pin it (tests/test_quality.py:39 `PARTIAL_FAMILY = (*EVERY_FAMILY, 'lifecycle')`); status/T32.result.json contract_changes (10 items) has no line on it.",
+      "fix": "Keep the behaviour (it is sensible) but record it: add `lifecycle` to the partial_window row of CONTRACT.md 3.6 and to T32's contract changes, so T34's partial_window for a retention headline copies the right table."
+    },
+    {
+      "id": "R2-05",
+      "severity": "minor",
+      "task": "T26",
+      "file": "src/analyst_iv_diagnose/events.py:96-128 (relations)",
+      "claim": "A scope whose value matches no cell of the breakdown (a typo such as `platform=ios`) reads as a scope that 'did not move with the net change', with no word that the scope matched nothing, whereas a scope on an unknown dimension is correctly 'scope not checkable'.",
+      "evidence": "probe p07_scope.py, changelog row `2026-11-19,,release,platform=ios,,iOS 3.4: new tutorial` on set A: relation entries scope_share '' , scope_share_base '0.0', scope_moved 'no'; gate line `ev1 iOS 3.4 (release, scope platform=ios): gate.state closed at condition 3: the scope did not move with the net change`, `3 FAIL; scope_moved no`; Not shown holds no blocker about it. The same row with `region=EU` prints `scope not checkable` (probe p06_logs.py unknown_dim) and with the correct `platform=iOS` the gate is open. Cause: `inside` is empty, delta_in 0, so `moved = 'no'` (events.py:104-108) and `scope_share_base` is 0.",
+      "fix": "When `inside` is empty make the event have no relation (as for an unknown column) or give `scope_moved` cannot_say with an unread phrase, so the gate and the table say the scope matched no cell."
+    },
+    {
+      "id": "R2-06",
+      "severity": "minor",
+      "task": "T27",
+      "file": "final.json T34 entry (writer_notes: 'events.py (+20): relations(..., installs=...) now fills installs_lag') ; src/analyst_iv_diagnose/diagnose.py:322 (_with_log)",
+      "claim": "T34 plans the installs_lag work in events.py, which T26 already built, and no task entry names the real plug-in place, `diagnose._with_log`, which calls `relations(...)` without `installs=` (only work/relay.md line 219 says so).",
+      "evidence": "grep -n installs events.py: line 80 `installs: Mapping[str, OnsetResult] | None = None`, 114 `installs_onset = (installs or {}).get(series, _NO_ONSET).onset`, 208 `(day - installs_onset).days`; diagnose.py:322 `related = relations(events, computed.windows, computed.additive, onsets)`; final.json: the string `_with_log` occurs in no task entry (T26..T38), `installs=` only in T26 and T34, T34 lists events.py in modifies_existing (+20). relay.md:219 'T34 (installs): no change to events.py is needed; pass installs={series: OnsetResult of the installs daily cohort sizes}'. Until `_with_log` passes the mapping, ev5's installs_lag on set C (contract: 0) stays absent.",
+      "fix": "Edit the T34 entry: drop events.py from modifies_existing, name `diagnose._with_log` (take the installs onsets from `computed.installs`, which must be filled before it runs) and add an assertion that ev5's installs_lag is 0 on set C."
+    },
+    {
+      "id": "R2-07",
+      "severity": "minor",
+      "task": "T27",
+      "file": "final.json T34 and T35 entries; src/analyst_iv_diagnose/premise.py:278 (_other_metric); diagnose.py:341-342",
+      "claim": "T34 and T35 each assume the other finishes the premise's retention reading: premise.py already computes other_metric_agrees (built and tested in T17), so T35's 'premise.py (+10)' has nothing to build, and the only missing piece, `_read_premise` passing None for both retention arguments, is named only by T34.",
+      "evidence": "diagnose.py:341-342 `retention_metric=None, retention_change_pp=None`; premise.py:278-288 `_other_metric` already returns `yes: ...`/`no: ...` (tests/test_premise.py:368-371 pin it); T34 note: 'read_premise gets retention_metric and retention_change_pp (the premise task completes the reading)'; T35 note: 'premise.py (+10): other_metric_agrees is computed ... the pipeline task already passes retention_metric and retention_change_pp'. On the clean replay (probe p05_replay2.py) the premise's other_metric_agrees stays `not_computable` for the brief's 'D1 retention also looks down'.",
+      "fix": "Say in T34 that it passes `retention_metric` and `retention_change_pp` into `_read_premise` (with the unit `_other_metric` expects), and drop premise.py from T35's modifies_existing unless a gap is named."
+    }
+  ],
+  "checked_ok": [
+    "Baseline: the five lens test files pass in the project venv: test_log_pipeline 82, test_lifecycle_pipeline 35, test_gate_states 78, test_end_to_end 9, test_cli 30 (234 passed; nothing else run, whole suite not run).",
+    "Gate states on file set A (own run of the case, seed 44, `--no-model`): ev1 and ev4 `closed at condition 3: the scope did not move with the net change`, ev2 and ev3 `closed at condition 4: the event does not precede the onset within 14 days`, ev5 `open`, ev6 `closed: the cause kind holiday has no product test (9.1)`: the same six strings as the column A of CONTRACT.md 7.3. Order of the six states checked on probes: ratio headline (breakdown with numerator and denominator): all six events `closed: relations are computed for additive headlines`; day pair with players: all `closed: no onset on a day pair` except the holiday, which reads the cause kind first as 7.3 orders; campaign with a pause word `closed: the campaign has no product test (9.1)`; a tracking_change in the windows closes the other event at condition 1 with `acquisition: not read` and unread `nothing` (7.4).",
+    "Relations and candidates recomputed independently (own script from breakdown.csv and the change log, no package code, probe recompute.py + cmp_relations.py + p12_rise.py): onset (fall rule with the baseline anchored at the candidate day), lag_start, lag_end, in_window, scope share (to 0.05 pt) and base share, scope_moved (share floor 10), overlaps, overlaps_in_scope, n_in_L, n_window_scope, n_on_onset_day, n_days_at_least, n_days_checked: 0 differences on the case and on 9 change-log variants (no event in the window, one event, a campaign with and without a pause word, holiday only, a release the data refutes, events on the onset day, country scopes, an experiment_ramp over the whole window) plus a rising headline. Printed case values: total onset 2026-11-25, iOS 2026-11-23, Android none; ev5 lag 4, overlaps 2 and 1 in scope, chance count 11 of 14.",
+    "Lifecycle recomputed from players.csv (own code): day pair 2026-11-29 against 2026-11-22: 5997/5201, new 601, retained 408, resurrected 4192, churned 5589, quick ratio 0.86; W0: 6017/5997, 965/481/4551/5536, 1.00; new change pct -37.72; identities yes. Weekly distinct (W46-W48, as_given): new 4411, retained 9586, resurrected 14438, churned 20482 (0.92), W0 6438/9500/14130/20331 (1.01), new change pct -31.48: all equal to the printed table. Tie-out recomputed: the 21 days of the file equal the breakdown's (total) rows (0 of 21 differ); a file short by 3 players on 2026-11-29 gives `failed` with `the players file counts 5198 and the breakdown 5201`, lifecycle withheld on both transitions, action fix_tracking allowed, exit 0.",
+    "Blockers against CONTRACT.md 7.6 (codes, order of BLOCKER_CODES, instances in log order) on set A, day pair, ratio headline, weekly distinct, tie-out failure and an onset_not_located case: check_failed first, then check_not_checkable, five_percent_unreachable, relations_not_computed (day pair and ratio), onset_not_located, log_coverage, overlaps per related event (counts equal the relation entries), experiment_ramp_overlaps, new_players_not_read (absent on a day pair, as T32 notes), lifecycle_basis (week_over_week mean with a players file; ratio with a players file), time_of_year last.",
+    "Endings and exit codes: `--no-model` alone exit 0; `--no-model` with `--replay` exit 2 (`--no-model and --replay cannot be used together`); tests/replays/clean.json (cites turned from locations into ids with the package's own run_premise and prepare) on set A, A plus change log, and A plus change log and players: exit 0, status ok, replay_origin hand-written; blockers.json: exit 1, `trimmed (1 sentence(s) not supported)`; bad change logs (unknown kind, end before start, header only, 31 events) exit 2 with the row and column named; `--retention` is an unknown flag, exit 2. Report text from a file: an event text with a pipe, backticks, an HTML tag and a link is escaped in the events table and in the gate line.",
+    "Report holds what the code owes on every run read: seven numbered gate lines per event in What coincides (format of 7.5), the coverage caveat under the events table, one blocker line per blocker under Not shown; `report.missing_blockers` compares whole stripped lines, so a model sentence (printed as `- S<n> (...): ...`) cannot stand for a Not shown line (read in report.py:522-532, not exercised with a hostile sentence)."
+  ],
+  "not_checked": [
+    "File sets B and C and the day pair with a retention table: the command has no `--retention` flag yet (`unrecognized arguments: --retention`, exit 2), so ev3's campaign state, ev5 at condition 6 on C, the installs statement, contrasts, installs_lag on C and the T35 gate strings on B and C could not be run; T34 and T35 own them.",
+    "Model sentences that cite lifecycle or relation entries (D19 words, the churn fault, product_action notice, run_check support and data-needs lines): no replay at this layer holds them, so the printing of the notice and of the final gate line was only read in code and tests, not seen in a run.",
+    "The prompt side of file-written words (event names and scopes in the gate statement) was not read against the fence rule; only the report side (escaping) was probed.",
+    "A players file near the 20,000,000-byte door limit was not timed; a 30-event change log with 3,000-character texts runs in 0.3 s and one with 20,000-character texts stops with a Question about the 400,000-character ledger limit that blames `analyst-iv-diagnose` instead of changelog.csv (judged unrealistic, not reported).",
+    "Premise reading of 'D1 retention also looks down' stays `not_computable` on every run here (T34 passes the retention arguments); not compared with the contract's `yes`.",
+    "The whole test suite and ruff/mypy were not run; no git command, no network, no model call."
+  ]
+}

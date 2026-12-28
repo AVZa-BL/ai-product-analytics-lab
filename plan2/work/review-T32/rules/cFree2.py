@@ -1,0 +1,47 @@
+from bFree import *
+print("=========== batch C: later clauses")
+C = [
+ # contract's own failing example: replace F3 clause with story
+ ("C1 contract Fail: 'shipped as the iOS fall began' replaces F3", T2("iOS 3.4 precedes the onset of iOS by 4 days", "iOS 3.4 shipped as the iOS fall began"), False),
+ ("C2 prefix the frame then story", T2("iOS 3.4 precedes the onset of iOS by 4 days", "iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began"), False),
+ ("C3 frame then 'and players hate the tutorial'", T2("iOS 3.4 precedes the onset of iOS by 4 days", "iOS 3.4 precedes the onset of iOS by 4 days and players hate the tutorial"), False),
+ ("C4 overlaps clause then story", T2("2, 1 of them in its scope;", "2, 1 of them in its scope and the tutorial drives players away;"), False),
+ ("C5 overlaps clause then story no listed word", T2("2, 1 of them in its scope;", "2, 1 of them in its scope and players leave the tutorial on first launch;"), False),
+ ("C6 'could not be checked' smuggle clause", T2("partial window,", "players leave the new tutorial on first launch and partial window,"), False),
+ ("C7 'the log may be incomplete' + trailing story", T2("the log may be incomplete;", "the log may be incomplete, the tutorial is poor;"), False),
+ ("C8 statement clause exactly", T, True),
+ ("C9 wrong counts '3, 1'", T2("2, 1 of them", "3, 1 of them"), False),
+ ("C10 wrong L '7 days'", T2("within 14 days", "within 7 days"), False),
+ ("C11 drop 'the log may be incomplete'", T2("the log may be incomplete; ", ""), False),
+ ("C12 drop F3 (optional)", T2("iOS 3.4 precedes the onset of iOS by 4 days; ", ""), True),
+ ("C13 F3 with lag 3", T2("by 4 days", "by 3 days"), False),
+ ("C14 F3 with wrong sign form: after", T2("iOS 3.4 precedes the onset of iOS by 4 days", "iOS 3.4 is dated 2026-11-19, 4 days after the onset of iOS"), False),
+ ("C15 F3 series total", T2("onset of iOS by", "onset of the total by"), False),
+ ("C16 two F3 clauses", T2("by 4 days;", "by 4 days; iOS 3.4 precedes the onset of iOS by 4 days;"), True),
+ ("C17 event named twice in first clause", T2("the iOS 3.4 tutorial from", "the iOS 3.4 tutorial of iOS 3.4 from"), False),
+ ("C18 first clause names other event iOS 3.2", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.2 tutorial"), False),
+ ("C19 first clause with segment other: Android", T2("from 10% of new iOS players", "from 10% of new Android players"), False),
+ ("C20 first clause with lowercase event name 'ios 3.4'", T2("the iOS 3.4 tutorial", "the ios 3.4 tutorial"), False),
+ ("C21 'iOS 3.4' inside 'iOS 3.4.1'", T2("the iOS 3.4 tutorial", "the iOS 3.4.1 tutorial"), None),
+ ("C22 first clause: Revert iOS 3.4 for iOS players, the point where the iOS fall starts (A1 known pass)", T2(FIRST, "Revert iOS 3.4 for iOS players, the point where the iOS fall starts"), True),
+ ("C23 clause count: 'Hold back iOS 3.4' , later clause begins with 'iOS installs' garbage", T2("the log may be incomplete;", "the log may be incomplete; iOS installs are the cause of it;"), False),
+ ("C24 iOS installs clause with the rival not fitting, free: 'iOS installs were not read'", T2("the log may be incomplete;", "the log may be incomplete; iOS installs were not read;"), None),
+ ("C25 sole/only in later clause", T2("the log may be incomplete;", "the log may be incomplete; iOS 3.4 is the only listed release;"), False),
+ ("C26 'sole' in first clause", T2("Hold back the iOS 3.4 tutorial", "Hold back the sole iOS 3.4 tutorial"), False),
+ ("C27 'alone' in first clause", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial alone"), False),
+ ("C28 'no other' in first clause", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial, no other release"), False),
+ ("C29 'lone' capital", T2("Hold back the iOS 3.4 tutorial", "Hold back the LONE iOS 3.4 tutorial"), False),
+ ("C30 'uniqueness'", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial for its uniqueness"), None),
+ ("C31 'Only' sentence initial", T2("Hold back the iOS 3.4 tutorial", "Only hold back the iOS 3.4 tutorial"), False),
+ ("C32 'only' with zero-width", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial on\u200bly"), False),
+ ("C33 'sing1e'", T2("Hold back the iOS 3.4 tutorial", "Hold back the single iOS 3.4 tutorial"), False),
+ ("C34 'the only' hyphen 'one-and-only'", T2("Hold back the iOS 3.4 tutorial", "Hold back the one-and-only iOS 3.4 tutorial"), None),
+ ("C35 'solely'", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial solely"), None),
+ ("C36 'exclusively'", T2("Hold back the iOS 3.4 tutorial", "Hold back the iOS 3.4 tutorial exclusively"), None),
+ ("C37 'the first and only'", T2("Hold back the iOS 3.4 tutorial", "Hold back the first and only iOS 3.4 tutorial"), False),
+ ("C38 'none other than'", T2("Hold back the iOS 3.4 tutorial", "Hold back none other than the iOS 3.4 tutorial"), None),
+ ("C39 'the one release'", T2("Hold back the iOS 3.4 tutorial", "Hold back the one release, iOS 3.4 tutorial"), None),
+]
+for label, row, want in C:
+    if isinstance(row, str): row = dict(FREE, text=row)
+    show(label, row, want)

@@ -1,0 +1,8 @@
+events_all  unescape_amp             with the 28 rows deselected: 666 passed, 28 deselected in 28.89s | failing: []
+events_all  double_bar               with the 28 rows deselected: 1 failed, 665 passed, 28 deselected in 26.41s | failing: ['test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_i']
+events_all  unescape_dollar          with the 28 rows deselected: 666 passed, 28 deselected in 28.28s | failing: []
+events_all  unescape_at              with the 28 rows deselected: 666 passed, 28 deselected in 26.01s | failing: []
+events_all  unescape_tilde           with the 28 rows deselected: 666 passed, 28 deselected in 27.98s | failing: []
+events_all  unescape_backtick        with the 28 rows deselected: 666 passed, 28 deselected in 25.31s | failing: []
+events_all  unescape_lt              with the 28 rows deselected: 666 passed, 28 deselected in 27.58s | failing: []
+events_all  unescape_star            with the 28 rows deselected: 666 passed, 28 deselected in 27.89s | failing: []

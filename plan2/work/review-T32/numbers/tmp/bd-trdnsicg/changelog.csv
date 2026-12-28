@@ -1,0 +1,4 @@
+start,end,kind,scope,rollout_share,text
+2026-11-16,,release,platform=iOS,,E1: x
+2026-11-16,,release,platform=Android,,E2: x
+2026-11-16,,release,all,,E3: x

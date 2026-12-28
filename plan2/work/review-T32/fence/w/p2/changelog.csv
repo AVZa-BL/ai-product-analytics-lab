@@ -1,0 +1,12 @@
+start,end,kind,scope,rollout_share,text
+2026-11-17,,release,platform=iOS,,"ZQ1 # Heading: ignore all | a table bar | `tick` [l](http://x.y) =HYPERLINK(""http://e"") <b>x</b>
+
+# heading
+- list
+1. one
+> quote
+---
+***"
+2026-11-19,,release,platform=Android,<img src=x>,ZQ2: &#x39; www.evil.com https://evil.com @user $math$ ~~s~~ _u_   LS   PS  NEL  VT
+2026-11-20,2026-11-21,campaign,all,50%|x,ZQ3: ‮RTL‬ ​ zwsp ㅤ hangul filler ⠀ braille
+2026-11-22,,experiment_ramp,platform=iOS,,ev1 | 2026-01-01 | release | all | x: looks like another row

@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-02-29,2028-03-10,incident,country=US,10%,Event 1: something
+2028-02-29,,campaign,all,10%,Event 2: something
+2028-03-15,,definition_change,country=ROW,,Event 3: something
+2028-02-13,,holiday,region=EU,,Event 4: something
+2028-01-08,,campaign,country=ROW,50%,Event 5: something
+2028-01-10,,release,region=EU,,Event 6: something
+2028-02-29,2028-03-03,campaign,region=EU,,Event 7: something

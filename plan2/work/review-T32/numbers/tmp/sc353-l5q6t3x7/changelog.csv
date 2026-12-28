@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-03-06,2028-03-09,definition_change,region=EU,10%,Event 1: something
+2028-03-01,,incident,platform=iOS,50%,Event 2: something
+2028-02-16,,release,platform=iOS,10%,Event 3: something
+2028-02-22,,holiday,all,,Event 4: something
+2028-03-01,2028-03-31,release,region=EU,,Event 5: something
+2028-01-22,2028-01-22,definition_change,platform=Windows,10%,Event 6: something
+2028-02-10,,definition_change,platform=Android,,Event 7: something
+2028-02-16,,definition_change,all,,Event 8: something

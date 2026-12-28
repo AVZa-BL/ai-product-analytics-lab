@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-02-09,,definition_change,region=EU,10%,Event 1: something
+2028-03-07,2028-03-21,holiday,country=US;tier=paid,,Event 2: something
+2028-03-08,2028-03-08,holiday,region=EU,,Event 3: something
+2028-02-18,,tracking_change,region=EU,50%,Event 4: something
+2028-01-25,2028-02-24,experiment_ramp,country=Windows,,Event 5: something
+2028-02-12,2028-02-15,tracking_change,all,50%,Event 6: something
+2028-03-08,,tracking_change,region=EU,,Event 7: something

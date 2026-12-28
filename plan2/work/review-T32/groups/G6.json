@@ -1,0 +1,36 @@
+[
+ {
+  "id": "tests/R2-02",
+  "lens": "tests",
+  "task": "T26, T27",
+  "file": "tests/test_events.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "The assertion CAVEAT == TABLE_NOT_SHOWN['log_coverage'][0] is written twice, once as a whole test. Both copies are implied by tests that stay.",
+  "evidence_reviewer": "tests/test_events.py:200-201 (test_the_coverage_caveat_is_the_text_of_the_standing_blocker, first catcher of 0 of 57 T26 mutations). The T26 section itself says it cut other copies as repeating the case's tests. tests/test_log_pipeline.py:324 has assert TABLE_NOT_SHOWN['log_coverage'][0] == log.CAVEAT. Copy experiment with the test_events test deselected and line 324 deleted. (1) Changing 'it may be incomplete' to 'it might be incomplete' in gates.TABLE_NOT_SHOWN only makes test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset fail (line 313, blocker text against the filled CAVEAT): 1 failed, 190 passed, 1 deselected. With both copies kept it is 2 failed. (2) The same change in events.CAVEAT makes test_the_coverage_of_the_case_and_its_caveat (hand-typed caveat text) and the line-313 test fail: 2 failed, 189 passed, 1 deselected.",
+  "fix_suggested": "Delete test_the_coverage_caveat_is_the_text_of_the_standing_blocker (tests/test_events.py:200-201, and the TABLE_NOT_SHOWN import if it becomes unused there) and the assert at tests/test_log_pipeline.py:324.",
+  "skeptic_evidence": "I ran mut2.py on a copy with five drift mutants: three in the gates template ('might be incomplete', '<D2>' changed to '<D1>', 'not a finding' dropped) and two in events.CAVEAT ('might be incomplete', 'not a finding' dropped). I deleted test_events.py:200-201 and test_log_pipeline.py:324. Every mutant still fails test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset, which compares the blocker text at line 313 with the filled CAVEAT. The two events.CAVEAT mutants also fail test_the_coverage_of_the_case_and_its_caveat, which holds hand-typed text. Failed counts drop from 3 to 2 and from 2 to 1, with 527 or 528 passing, so both asserts are implied by tests that stay. The suggested fix is incomplete. After the deletion, ruff check on the edited copy gives 5 errors: F401 for CAVEAT and TABLE_NOT_SHOWN in test_events.py, F401 for TABLE_NOT_SHOWN in test_log_pipeline.py, and two I001. Those imports must go too.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R2-03",
+  "lens": "tests",
+  "task": "T29",
+  "file": "tests/test_gate_seeds.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "tests/test_gate_seeds.py (3 rows, about 14 s per seed) repeats two rows of reasons.json on seed 44. Seeds 1 and 2 give the order rule the same inputs, so its docstring claim that the seeds 'change every figure of the data and none of this' is the reason it adds nothing.",
+  "evidence_reviewer": "The seed-44 row asserts order_problems({**HOLDOUT, 'prior': []}) != [] and order_problems(HOLDOUT) == [] on file set A. HOLDOUT is tests/data/rules/reasons.json row 5 (D16-order, ok true, prior holds the investigate sentence, fixture noretention). The prior-[] variant is row 7 (D16-order, ok false, prior []). Both rows are run by test_rules.py. The test is first catcher of 0 of 59 T29 mutations: the order mutations #5-#11 are caught by the reasons:9/10/12/13 D16-order-fail rows and by test_reasons_step5. Probe work/review-T32/tests/probe/seeds2.py compared the ledgers of file set A at seeds 44, 1, 2. Entries differing by family for seed 1: movement 4, split 41, range 18, premise 1, relation 12. For seed 2: movement 4, split 41, range 19, premise 1, relation 12. The 18 gate entries, 13 event entries, candidates and coverage entries are text-identical across the three seeds. The ev5 rivals, unread phrases and condition states read identical (probe/seeds.py).",
+  "fix_suggested": "Delete tests/test_gate_seeds.py and keep the two reasons.json rows. If the three-seed claim is wanted, say in the section which reading of the data an order rule could take that a seed moves. Unverified: I built no mutation in which the order rule reads a seed-dependent value, so the claim is that none exists in verify_reasons, not a mutation proof.",
+  "skeptic_evidence": "I ran seeds_probe.py on file set A at seeds 44, 1 and 2. For all six events the gate state, scope and every rival (cause kind, sources, fit state) are identical. For ev5 only scope_share (107.5, 93.9, 101.0) and scope_share_base differ, and verify_reasons._order reads neither. recipes._noretention is file set A (the four core files). The seed-44 row therefore equals reasons.json row 5 (HOLDOUT, ok true) and row 7 (the same with prior []), and test_rules runs both. None of the 59 T29 mutations names the seeds test. I also tried a seed-sensitive upstream mutation, SHARE_FLOOR from 1/10 to 19/20. It fails the seeds test at seed 1 only, but 13 other tests fail too (test_events, test_gates, test_hypotheses, test_parameters, test_end_to_end). The lead should know that design revision 7 (section 11 test table and step 5 acceptance) and final.json T29 (demo, test_files) prescribe this test. Deleting it means amending that text. It costs about 14 s per seed.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/tests-verify/"
+  ]
+ }
+]

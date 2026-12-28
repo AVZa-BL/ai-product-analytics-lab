@@ -1,0 +1,36 @@
+[
+ {
+  "id": "numbers/R2-01",
+  "lens": "numbers",
+  "task": "T28 (reads T26's relation)",
+  "file": "src/analyst_iv_diagnose/hypotheses.py:402-418 (_read_share) and events.py:105-110",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "When scope_moved is cannot_say (gross floor) the relation still publishes scope_share, so a share of 611.1% or -511.1% is printed, and the fit then reads 'same sign, size not read' (or does_not_fit) from it although CONTRACT 9.2 row 1 requires scope_moved yes for 'same sign'.",
+  "evidence_reviewer": "bound2.py: iOS 1000->1055, Android 1000->954 (net +9 against gross 101), events iOS/Android/all. Events table: 'ev1 ... cannot_say | 611.1', 'ev2 ... cannot_say | -511.1'. Gate line ev1: '3 FAIL; scope_moved cannot_say: 611.1% of the net change against 50.0% of the base' and, three lines lower, '6 pass; segment_holds_movement same sign, size not read (predicted by any cause confined to platform=iOS)'. ev2: '6 FAIL; segment_holds_movement does_not_fit (platform=Android moved against the net change: -511.1% of it)'. events.py:110 withholds the share only under share_floor or delta==0, never when moved == cannot_say; _fit_of (hypotheses.py:372) tests only that scope_moved exists, not that it reads yes. T26's own note for T27 ('scope_moved may be cannot_say while the share is still given, so wording must read scope_moved first') was not followed by the fit or by gate line 3.",
+  "fix_suggested": "In events.relations set scope_share to None when moved == 'cannot_say' (the gross floor of 4.4 then hides it as it does for splits), or at least make _read_share/_fit_of return cannot_say unless scope_moved reads 'yes' for 'same sign'; and drop the share from gate line 3 when scope_moved is cannot_say.",
+  "skeptic_evidence": "I wrote my own probe (numbers-verify/r01.py, r01b.py) with iOS 3000->3120 and Android 2000->1890 (net +10 against gross 230). The relation entries are scope_share '1200.0' and scope_moved 'cannot_say'. Gate line 3 reads 'FAIL; scope_moved cannot_say: 1200.0% of the net change...', and line 6 reads 'pass; segment_holds_movement same sign, size not read'. prep.gates.events[0].fits is also 'same sign, size not read'. The committed contract's fit table (design 9.2 row 1) allows 'same sign' only with scope_moved yes. hypotheses._fit_of tests only that scope_moved exists and is not withheld, and _read_share never reads it. T26's note to T27 (relay.md:217, scope_moved may be cannot_say while the share is given) was not followed. Part of the claim is by the letter of the design: scope_share is withheld only under share_floor, so printing the 1200.0 share is allowed. The 'same sign' fit is the actual breach. The gate still closes at condition 3, so the blast radius is the printed line 6 and the fit line of a hypothesis sentence.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/numbers-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R2-05",
+  "lens": "pipeline",
+  "task": "T26",
+  "file": "src/analyst_iv_diagnose/events.py:96-128 (relations)",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "A scope whose value matches no cell of the breakdown (a typo such as `platform=ios`) reads as a scope that 'did not move with the net change', with no word that the scope matched nothing, whereas a scope on an unknown dimension is correctly 'scope not checkable'.",
+  "evidence_reviewer": "probe p07_scope.py, changelog row `2026-11-19,,release,platform=ios,,iOS 3.4: new tutorial` on set A: relation entries scope_share '' , scope_share_base '0.0', scope_moved 'no'; gate line `ev1 iOS 3.4 (release, scope platform=ios): gate.state closed at condition 3: the scope did not move with the net change`, `3 FAIL; scope_moved no`; Not shown holds no blocker about it. The same row with `region=EU` prints `scope not checkable` (probe p06_logs.py unknown_dim) and with the correct `platform=iOS` the gate is open. Cause: `inside` is empty, delta_in 0, so `moved = 'no'` (events.py:104-108) and `scope_share_base` is 0.",
+  "fix_suggested": "When `inside` is empty make the event have no relation (as for an unknown column) or give `scope_moved` cannot_say with an unread phrase, so the gate and the table say the scope matched no cell.",
+  "skeptic_evidence": "v05.py on the case, with the log row `2026-11-19,,release,platform=ios,,iOS 3.4: new tutorial`: scope_share '' (withheld), scope_share_base '0.0', scope_moved 'no', and the gate line `ev1 ... (release, scope platform=ios): gate.state closed at condition 3: the scope did not move with the net change`. `platform=Windows` gives the same. `region=EU` gives `scope not checkable`, and `platform=iOS` gives scope_share 107.5 and an open gate. The code follows the contract's literal formula (events.py:104-108, scope_moved `no` otherwise), and the gate fails closed. But the contract is silent on a value that matches no cell. The printed reason is wrong for a typo such as `ios`, and it hides the analyst's own mistake on the main suspect event. The row does show `none ... no onset date`, which hints at it.",
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/pipeline-verify/"
+  ]
+ }
+]

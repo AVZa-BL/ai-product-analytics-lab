@@ -1,0 +1,7 @@
+start,end,kind,scope,rollout_share,text
+2028-02-21,,campaign,country=US,50%,Event 1: something
+2028-02-13,2028-02-14,experiment_ramp,country=US,,Event 2: something
+2028-03-12,,campaign,platform=iOS,50%,Event 3: something
+2028-01-23,,experiment_ramp,platform=Windows,10%,Event 4: something
+2028-02-20,,campaign,country=US,,Event 5: something
+2028-02-11,,incident,platform=Windows,,Event 6: something

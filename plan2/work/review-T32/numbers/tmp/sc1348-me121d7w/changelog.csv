@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-02-13,2028-03-14,incident,country=ROW,10%,Event 1: something
+2028-03-14,2028-03-17,release,tier=paid,,Event 2: something
+2028-02-27,2028-02-28,campaign,tier=free,,Event 3: something
+2028-02-27,,experiment_ramp,region=EU,50%,Event 4: something
+2028-01-16,2028-02-15,holiday,region=EU,50%,Event 5: something
+2028-01-30,2028-01-30,campaign,country=US;tier=paid,,Event 6: something
+2028-02-13,,experiment_ramp,tier=free,,Event 7: something

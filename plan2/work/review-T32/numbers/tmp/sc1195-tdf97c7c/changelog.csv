@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-09-19,2028-09-19,tracking_change,region=EU,10%,Event 1: something
+2028-09-04,,incident,platform=Web,,Event 2: something
+2028-10-05,,tracking_change,platform=Windows,,Event 3: something
+2028-10-02,2028-10-12,tracking_change,country=US,,Event 4: something
+2028-09-03,,definition_change,country=US,,Event 5: something
+2028-09-05,,incident,platform=Windows,10%,Event 6: something
+2028-08-27,,release,platform=Windows,50%,Event 7: something
+2028-09-07,,definition_change,platform=Web,,Event 8: something

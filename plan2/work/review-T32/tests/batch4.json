@@ -1,0 +1,177 @@
+[
+ {
+  "label": "W1 name cell: only | and \\ escaped",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[newline]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]"
+   ],
+   "summary": "15 failed, 67 passed in 15.56s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+   ],
+   "summary": "1 failed, 67 passed, 14 deselected in 16.49s"
+  }
+ },
+ {
+  "label": "W2 name cell: controls only",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]"
+   ],
+   "summary": "14 failed, 68 passed in 16.54s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+   ],
+   "summary": "2 failed, 66 passed, 14 deselected in 16.56s"
+  }
+ },
+ {
+  "label": "W3 name cell: marks only (no controls, no lead)",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[newline]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate]"
+   ],
+   "summary": "5 failed, 77 passed in 15.53s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+   ],
+   "summary": "1 failed, 67 passed, 14 deselected in 16.30s"
+  }
+ },
+ {
+  "label": "W4 name cell: no marks (controls + lead)",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]"
+   ],
+   "summary": "14 failed, 68 passed in 17.33s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+    "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+   ],
+   "summary": "2 failed, 66 passed, 14 deselected in 16.57s"
+  }
+ },
+ {
+  "label": "W5 gate scope: controls only",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[links-and-images]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backticks]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[emphasis]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backslash]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[bare-url]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[www-host]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[email-address]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[dollar-math]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[character-references]"
+   ],
+   "summary": "13 failed, 65 passed in 14.79s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+   ],
+   "summary": "1 failed, 63 passed, 14 deselected in 14.18s"
+  }
+ },
+ {
+  "label": "W6 gate scope: marks only",
+  "full": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[newline]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[lone-surrogate]"
+   ],
+   "summary": "4 failed, 74 passed in 20.05s"
+  },
+  "kept": {
+   "applied": true,
+   "rc": 1,
+   "failed": [
+    "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+   ],
+   "summary": "1 failed, 63 passed, 14 deselected in 20.04s"
+  }
+ }
+]

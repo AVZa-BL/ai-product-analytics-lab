@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2028-09-27,,incident,platform=iOS,,Event 1: something
+2028-09-08,,incident,country=US;tier=paid,10%,Event 2: something
+2028-09-28,2028-10-08,release,tier=free,10%,Event 3: something
+2028-09-08,2028-09-18,release,region=EU,,Event 4: something
+2028-08-01,2028-08-02,incident,country=Windows,50%,Event 5: something
+2028-08-16,2028-08-30,campaign,region=EU,50%,Event 6: something
+2028-09-28,2028-10-12,incident,platform=iOS,50%,Event 7: something

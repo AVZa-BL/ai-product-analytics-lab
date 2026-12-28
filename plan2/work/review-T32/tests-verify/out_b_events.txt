@@ -1,0 +1,14 @@
+events_all  double_bar                   fails= 1 bm=n others_only=['table-bar']  <<< MISSED BY block-markers
+events_all  unescape_amp                 fails= 1 bm=n others_only=['character-references']  <<< MISSED BY block-markers
+events_all  unescape_dollar              fails= 1 bm=n others_only=['dollar-math']  <<< MISSED BY block-markers
+events_all  unescape_at                  fails= 1 bm=n others_only=['email-address']  <<< MISSED BY block-markers
+events_all  unescape_tilde               fails= 1 bm=n others_only=['emphasis']  <<< MISSED BY block-markers
+events_all  unescape_underscore          fails= 0 bm=n others_only=[]
+events_all  unescape_backtick            fails= 1 bm=n others_only=['backticks']  <<< MISSED BY block-markers
+events_all  unescape_lt                  fails= 1 bm=n others_only=['html']  <<< MISSED BY block-markers
+events_all  unescape_gt                  fails= 2 bm=Y others_only=-
+events_all  unescape_star                fails= 1 bm=n others_only=['emphasis']  <<< MISSED BY block-markers
+events_all  unescape_lbracket            fails= 3 bm=n others_only=['links-and-images', 'control-zero-width-and-blank-looking', 'backslash']  <<< MISSED BY block-markers
+events_all  unescape_colon               fails= 3 bm=n others_only=['links-and-images', 'backslash', 'bare-url']  <<< MISSED BY block-markers
+events_all  unescape_bar                 fails= 1 bm=n others_only=['table-bar']  <<< MISSED BY block-markers
+events_all  unescape_backslash           fails= 1 bm=n others_only=['backslash']  <<< MISSED BY block-markers

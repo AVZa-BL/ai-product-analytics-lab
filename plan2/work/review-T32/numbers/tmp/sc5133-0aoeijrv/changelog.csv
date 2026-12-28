@@ -1,0 +1,10 @@
+start,end,kind,scope,rollout_share,text
+2028-02-22,2028-02-22,holiday,platform=Android,10%,Event 1: something
+2028-02-29,2028-03-10,incident,tier=free,,Event 2: something
+2028-02-16,,experiment_ramp,tier=free,10%,Event 3: something
+2028-02-20,2028-02-20,holiday,all,10%,Event 4: something
+2028-03-06,2028-03-06,definition_change,platform=Android,,Event 5: something
+2028-03-14,,tracking_change,platform=Android,50%,Event 6: something
+2028-02-09,2028-02-19,definition_change,tier=free,,Event 7: something
+2028-02-13,,definition_change,tier=paid,,Event 8: something
+2028-01-25,,tracking_change,all,50%,Event 9: something

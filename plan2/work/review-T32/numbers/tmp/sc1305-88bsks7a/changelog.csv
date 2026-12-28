@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-10-03,,tracking_change,all,,Event 1: something
+2028-09-05,2028-09-15,incident,country=ROW,50%,Event 2: something
+2028-09-19,,experiment_ramp,platform=iOS;country=ROW,,Event 3: something
+2028-08-25,,holiday,platform=iOS,,Event 4: something
+2028-09-20,,tracking_change,country=ROW,,Event 5: something
+2028-08-28,2028-09-27,campaign,platform=iOS;country=ROW,50%,Event 6: something
+2028-08-16,2028-09-15,tracking_change,platform=iOS;country=ROW,10%,Event 7: something
+2028-09-04,2028-09-04,experiment_ramp,all,10%,Event 8: something

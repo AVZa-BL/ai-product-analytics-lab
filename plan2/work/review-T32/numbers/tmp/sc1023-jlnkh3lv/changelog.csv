@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-10-01,2028-10-11,release,all,10%,Event 1: something
+2028-09-30,,incident,country=US;platform=Android,,Event 2: something
+2028-10-02,,tracking_change,tier=free,10%,Event 3: something
+2028-09-03,2028-09-17,definition_change,region=EU,10%,Event 4: something
+2028-08-30,,release,region=EU,10%,Event 5: something
+2028-08-04,2028-08-18,release,region=EU,,Event 6: something
+2028-08-18,2028-09-01,release,platform=iOS,50%,Event 7: something
+2028-08-30,,definition_change,tier=free,,Event 8: something

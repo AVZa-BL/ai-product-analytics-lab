@@ -1,0 +1,14 @@
+start,end,kind,scope,rollout_share,text
+2028-03-18,,experiment_ramp,all,10%,Event 1: something
+2028-02-19,2028-03-20,tracking_change,country=US,50%,Event 2: something
+2028-02-21,2028-02-24,definition_change,platform=iOS;country=ROW,50%,Event 3: something
+2028-03-05,2028-03-15,holiday,platform=Android,10%,Event 4: something
+2028-02-20,,campaign,platform=iOS;country=ROW,,Event 5: something
+2028-03-06,,definition_change,platform=iOS;country=ROW,10%,Event 6: something
+2028-02-09,,tracking_change,platform=iOS;country=ROW,10%,Event 7: something
+2028-03-07,2028-03-10,experiment_ramp,platform=Web,10%,Event 8: something
+2028-02-23,2028-02-23,tracking_change,country=US,,Event 9: something
+2028-02-16,2028-02-17,experiment_ramp,platform=Windows,,Event 10: something
+2028-02-07,2028-02-07,definition_change,platform=Windows,10%,Event 11: something
+2028-03-01,,release,platform=iOS;country=ROW,50%,Event 12: something
+2028-02-19,,tracking_change,platform=iOS,50%,Event 13: something

@@ -1,0 +1,16 @@
+metric: Daily active players
+definition: distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean of the seven daily values
+basis: day_vs_week_earlier
+aggregation: sum
+as_of: 2026-12-01
+time_zone: UTC
+retention.metric: D1 retention of installs
+retention.kind: on
+retention.return_event: any session
+retention.anchor_event: install
+retention.denominator: all_installs
+retention.window_model: calendar
+retention.lag_days: 0
+retention.ages: 1
+players.active: at least one session on the UTC calendar day
+players.first_seen: the UTC date of the first session

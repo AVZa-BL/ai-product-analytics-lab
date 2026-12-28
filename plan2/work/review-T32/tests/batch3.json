@@ -1,0 +1,320 @@
+[
+ {
+  "label": "events table: scope cell not escaped | 30 rows",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[newline]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]"
+  ],
+  "summary": "14 failed, 146 passed in 20.21s"
+ },
+ {
+  "label": "events table: scope cell not escaped | only [block-markers] rows kept",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+  ],
+  "summary": "1 failed, 131 passed, 28 deselected in 19.31s"
+ },
+ {
+  "label": "events table: name cell not escaped | 30 rows",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[newline]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]"
+  ],
+  "summary": "16 failed, 144 passed in 23.23s"
+ },
+ {
+  "label": "events table: name cell not escaped | only [block-markers] rows kept",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]"
+  ],
+  "summary": "2 failed, 130 passed, 28 deselected in 20.24s"
+ },
+ {
+  "label": "gate line: scope not escaped | 30 rows",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[links-and-images]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backticks]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[newline]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[lone-surrogate]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[emphasis]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backslash]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[bare-url]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[www-host]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[email-address]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[dollar-math]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[character-references]"
+  ],
+  "summary": "15 failed, 145 passed in 17.66s"
+ },
+ {
+  "label": "gate line: scope not escaped | only [block-markers] rows kept",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+  ],
+  "summary": "1 failed, 131 passed, 28 deselected in 18.03s"
+ },
+ {
+  "label": "gate line: condition text not escaped | 30 rows",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[links-and-images]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backticks]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[newline]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[lone-surrogate]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[emphasis]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backslash]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[bare-url]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[www-host]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[email-address]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[dollar-math]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[character-references]"
+  ],
+  "summary": "15 failed, 145 passed in 18.97s"
+ },
+ {
+  "label": "gate line: condition text not escaped | only [block-markers] rows kept",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+  ],
+  "summary": "1 failed, 131 passed, 28 deselected in 20.66s"
+ },
+ {
+  "label": "named cause row: quote not escaped | 30 rows",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[links-and-images]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backticks]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[newline]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[lone-surrogate]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[emphasis]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backslash]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[bare-url]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[www-host]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[email-address]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[dollar-math]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[character-references]"
+  ],
+  "summary": "15 failed, 145 passed in 20.11s"
+ },
+ {
+  "label": "named cause row: quote not escaped | only [block-markers] rows kept",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+  ],
+  "summary": "1 failed, 131 passed, 28 deselected in 17.91s"
+ },
+ {
+  "label": "escape_prose: no _controls | earlier batteries only (test_report, test_report_sections, test_tables)",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[table-bar]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[newline]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[lone-surrogate]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[table-bar]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[control-zero-width-and-blank-looking]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[lone-surrogate]",
+   "tests/test_report_sections.py::test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed",
+   "tests/test_tables.py::test_a_failed_check_is_a_row_with_its_reason_and_a_reason_cannot_break_the_row",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[one\\r\\ntwo\\x85three\\u2028four-one\\\\u000d\\\\u000atwo\\\\u0085three\\\\u2028four]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-control]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-paragraph-separator]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-lone-surrogate]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-zero-width-space]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-combining-grapheme-joiner]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-hangul-jungseong-filler]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-khmer-inherent-vowel]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-mongolian-variation-selector]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[an-unassigned-point-among-the-invisible-operators]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-hangul-filler]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-variation-selector]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-halfwidth-hangul-filler]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[an-unassigned-special]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-braille-blank]",
+   "tests/test_tables.py::test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-variation-selector-of-the-supplement]"
+  ],
+  "summary": "28 failed, 136 passed in 26.45s"
+ },
+ {
+  "label": "escape_prose: no _controls | T27+T28 batteries only",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[newline]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[newline]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[lone-surrogate]"
+  ],
+  "summary": "10 failed, 150 passed in 19.08s"
+ },
+ {
+  "label": "escape_prose: no _MARKS | earlier batteries only (test_report, test_report_sections, test_tables)",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[links-and-images]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[html]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backticks]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[table-bar]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[emphasis]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backslash]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bare-url]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[character-references]",
+   "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "tests/test_report_sections.py::test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate",
+   "tests/test_report_sections.py::test_the_support_line_escapes_the_words_of_a_file",
+   "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[a-set-with-no-value-and-a-word-of-a-file]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[links-and-images]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[html]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[backticks]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[table-bar]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[control-zero-width-and-blank-looking]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[emphasis]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[backslash]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[bare-url]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[www-host]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[email-address]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[dollar-math]",
+   "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[character-references]",
+   "tests/test_tables.py::test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure",
+   "tests/test_tables.py::test_a_failed_check_is_a_row_with_its_reason_and_a_reason_cannot_break_the_row",
+   "tests/test_tables.py::test_a_name_from_a_file_cannot_break_a_table",
+   "tests/test_tables.py::test_a_blocker_line_is_the_code_the_text_and_the_input_that_clears_it[a-name-from-a-file-is-escaped]",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[_open",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[[a](http://x)",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[a\\\\b-a\\\\\\\\b]"
+  ],
+  "summary": "37 failed, 127 passed in 19.66s"
+ },
+ {
+  "label": "escape_prose: no _MARKS | T27+T28 batteries only",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[html]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math]",
+   "tests/test_log_pipeline.py::test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[links-and-images]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backticks]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[table-bar]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[control-zero-width-and-blank-looking]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[emphasis]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[backslash]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[bare-url]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[www-host]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[email-address]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[dollar-math]",
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[character-references]"
+  ],
+  "summary": "27 failed, 133 passed in 16.77s"
+ },
+ {
+  "label": "escape_prose: no _LEAD | earlier batteries only (test_report, test_report_sections, test_tables)",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[2024.",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[1)",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[-",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[+",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[----\\\\---]",
+   "tests/test_tables.py::test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure[##"
+  ],
+  "summary": "6 failed, 158 passed in 16.81s"
+ },
+ {
+  "label": "escape_prose: no _LEAD | T27+T28 batteries only",
+  "applied": true,
+  "rc": 1,
+  "failed": [
+   "tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]"
+  ],
+  "summary": "1 failed, 159 passed in 18.08s"
+ }
+]

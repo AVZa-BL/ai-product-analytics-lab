@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2026-11-16,2026-11-16,experiment_ramp,platform=iOS,,Event 1: something
+2026-12-13,,tracking_change,platform=Android,50%,Event 2: something
+2026-11-29,,campaign,platform=iOS,50%,Event 3: something
+2026-11-02,,release,all,50%,Event 4: something
+2026-11-19,,holiday,platform=Android,10%,Event 5: something
+2026-11-20,,holiday,platform=iOS,10%,Event 6: something
+2026-11-17,,holiday,platform=Windows,,Event 7: something
+2026-11-19,,campaign,platform=Windows,,Event 8: something

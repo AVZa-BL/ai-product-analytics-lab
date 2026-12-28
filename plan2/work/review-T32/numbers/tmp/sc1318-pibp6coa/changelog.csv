@@ -1,0 +1,11 @@
+start,end,kind,scope,rollout_share,text
+2028-09-19,,holiday,all,,Event 1: something
+2028-09-17,2028-10-17,release,platform=Windows,,Event 2: something
+2028-10-05,,tracking_change,platform=iOS;country=ROW,50%,Event 3: something
+2028-09-08,2028-10-08,incident,platform=iOS;country=ROW,10%,Event 4: something
+2028-10-02,,incident,region=EU,10%,Event 5: something
+2028-09-04,,tracking_change,platform=iOS,50%,Event 6: something
+2028-08-25,2028-08-28,holiday,platform=Web,50%,Event 7: something
+2028-09-09,2028-09-09,holiday,platform=Windows,,Event 8: something
+2028-09-10,2028-09-11,incident,region=EU,,Event 9: something
+2028-08-03,2028-08-17,holiday,platform=Web,,Event 10: something

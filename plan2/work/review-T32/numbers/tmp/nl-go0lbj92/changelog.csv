@@ -1,0 +1,3 @@
+start,end,kind,scope,rollout_share,text
+2026-11-18,,release,platform=iOS,,A: x
+2026-11-10,,campaign,all,,B: y

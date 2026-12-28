@@ -1,0 +1,9 @@
+start,end,kind,scope,rollout_share,text
+2028-03-20,2028-04-19,holiday,platform=Web,50%,Event 1: something
+2028-02-27,,release,country=US;tier=paid,,Event 2: something
+2028-03-06,,experiment_ramp,country=ROW,,Event 3: something
+2028-03-25,,experiment_ramp,tier=paid,10%,Event 4: something
+2028-03-25,2028-03-28,release,platform=Web,,Event 5: something
+2028-02-15,2028-02-25,holiday,platform=Web,,Event 6: something
+2028-02-28,2028-03-09,experiment_ramp,country=ROW,10%,Event 7: something
+2028-03-25,2028-03-26,holiday,country=US;platform=Android,,Event 8: something

@@ -1,0 +1,8 @@
+start,end,kind,scope,rollout_share,text
+2026-11-29,2026-12-13,definition_change,platform=iOS;country=ROW,,Event 1: something
+2026-12-05,,holiday,platform=Android,,Event 2: something
+2026-11-20,,incident,platform=iOS;country=ROW,50%,Event 3: something
+2026-11-03,,tracking_change,platform=Windows,,Event 4: something
+2026-11-29,,definition_change,platform=Android,,Event 5: something
+2026-10-13,,tracking_change,platform=Windows,10%,Event 6: something
+2026-11-03,2026-12-03,tracking_change,region=EU,50%,Event 7: something
