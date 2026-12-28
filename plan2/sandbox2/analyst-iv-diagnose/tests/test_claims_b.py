@@ -102,7 +102,7 @@ def test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other() -
     assert found == {
         "verdict": (("D14", "D15"), 42),
         "direction": (("D6",), 21),
-        "share_coincidence": (("D9", "D13"), 7),
+        "share_coincidence": (("D9", "D13"), 12),
         "closed_world": (("D12",), 95),
         "premise_agreement": (("D18",), 10),
     }

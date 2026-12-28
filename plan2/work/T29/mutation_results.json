@@ -1,0 +1,7 @@
+[
+ {
+  "change": "an event frame needs no beyond_all",
+  "caught_by": "tests/test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f3-at-within]",
+  "caught": true
+ }
+]

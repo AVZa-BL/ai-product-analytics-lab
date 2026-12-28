@@ -6,7 +6,7 @@
 # Left out here: _ARM_PLACE, _arms_with_digits (a diagnosis has no arms).
 # New here: _DIRECTION, _WORDS, _BEFORE, _AFTER, _BY, _TO, _DAY, _PERIODS, _QUOTED,
 # _CHECKED_SECTIONS, _NO_FIGURE_EXEMPT, _NO_FIGURE, _signed, _word_for, _event,
-# _without_event_name, _names, _without_quotations, _periods.
+# _without_event_name, _names, _without_quotations, _periods, _FRAME_FIGURES, _in_the_frames.
 """D2 (every figure, date and period token of a sentence is a cited entry's), D3 (parsed entries
 stand only in the premise) and D4 (a figure carries the hedge of the figure it quotes).
 
@@ -26,7 +26,9 @@ the same way (`figures.scan_dates`).
 An unsigned figure right after a direction word (fell, dropped, lost, rose, gained, up, down,
 below, above; after `by` and a hedge too) is compared by magnitude, and the word must agree with
 the sign of the entry that holds it; `below` and `above` read the figure before them as well. A
-signed figure is compared as written. `A to B pp`: the unit written once after the second figure
+signed figure is compared as written. Two phrases of the frames of an event sentence are read
+as the entry holds the figure: `names at least 2` as `names 2` and `1 day after the onset of` as
+`-1 day after the onset of`. `A to B pp`: the unit written once after the second figure
 is the unit of both, and two different units are refused. A percent that stands before a word of a
 level (95% level, a 5% significance level) may be the registered alpha or the confidence level,
 which a sentence cites like any other value. A quantity written in words (ten percent, doubled,
@@ -166,6 +168,21 @@ _NO_FIGURE = (
     "no figure: the sentence writes no figure or date that a cited entry holds; quote at least "
     "one of the cited entries as it writes it"
 )
+
+
+# Two registered frames of an event sentence write a figure that no entry writes as the frame does:
+# F4 says `names at least 2` where the entry holds a plain 2, and F6 says `1 day after the onset of`
+# where the entry holds -1. The frame's words are read as the entry holds the figure.
+_FRAME_FIGURES = (
+    (re.compile(r"(?<=\bfilter names )at least\s+", re.IGNORECASE), ""),
+    (re.compile(r"(?<![\w.-])([0-9]+)(?= days? after the onset of\b)", re.IGNORECASE), r"-\1"),
+)
+
+
+def _in_the_frames(text: str) -> str:
+    for pattern, reading in _FRAME_FIGURES:
+        text = pattern.sub(reading, text)
+    return text
 
 
 def _same_hedge(one: str | None, other: str | None) -> bool:
@@ -506,7 +523,7 @@ def check_figures(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tu
             text = _without_quotations(text, [e for e in parsed if e.location.startswith("para")])
         if (names := _names(entries)) is not None:
             text = names.sub(" ", text)
-        text, tokens = _periods(text)
+        text, tokens = _periods(_in_the_frames(text))
         found: list[Refusal] = []
         if parsed and sentence.section != "premise":
             found.append(("D3", partial(outside, parsed)))

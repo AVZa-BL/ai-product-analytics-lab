@@ -2,10 +2,11 @@
 
 D7: after any check failed there is no hypothesis and no product action (an instrumentation
 hypothesis stays open when only `definition_or_tracking_change` failed), and the action that mends
-the data cites the check that failed. D8: a hypothesis, a `coincides` sentence and a product action
-need the headline beyond all its earlier changes with at least `n_min` of them, a product action
-also a smallest p of at most `p_min_act`, and `provide_data` a short history, a smallest p above
-`p_reference` or a cited check that could not run. D18: a premise sentence is written only when
+the data cites the check that failed. D8: a hypothesis, a `coincides` sentence, an event sentence of
+the frames that place an event before the onset (F3, F4) and a product action need the headline
+beyond all its earlier changes with at least `n_min` of them, a product action also a smallest p of
+at most `p_min_act`, and `provide_data` a short history, a smallest p above `p_reference` or a
+cited check that could not run. D18: a premise sentence is written only when
 the brief was read, only a premise sentence cites a premise entry, and it cites the entries of its
 own metric (the size and the direction are the headline's, the other metric's are the other's).
 
@@ -15,6 +16,7 @@ with the words that name its fault, which the rows of the rules assert.
 
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from typing import Final
 
@@ -26,6 +28,8 @@ from analyst_iv_diagnose.parameters import N_MIN, P_MIN_ACT, P_REFERENCE
 from analyst_iv_diagnose.problems import Problem
 
 _PRODUCT_ACTIONS: Final = ("run_check", "product_action")
+# The frames of an event sentence that say where the event stands against the onset: F3 and F4.
+_ONSET_FRAMES: Final = re.compile(r"\bprecedes the onset of\b|\bis one of \d+ listed events?\b")
 _MENDING_ACTIONS: Final = ("rerun_when_complete", "fix_tracking")
 # The premise statistics of the headline (the brief's size and direction) and of the other metric.
 _HEADLINE_STATS: Final = ("size_", "direction_")
@@ -86,6 +90,8 @@ def _range_gate(sentence: Sentence, gates: Gates, checks: set[str]) -> list[_Lin
         label = "coincides sentence"
     if sentence.kind == "hypothesis":
         label = "hypothesis"
+    if label is None and _ONSET_FRAMES.search(sentence.text):
+        label = "event frame"
     if sentence.action in _PRODUCT_ACTIONS:
         label = "product action"
     if label and (view.position != "beyond_all" or view.n < N_MIN):

@@ -1,0 +1,54 @@
+pytest: 8 failed, 3635 passed in 90.07s (0:01:30)
+        """The events of the log: `ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new tutorial`
+        is ev5, a release dated 2026-11-19 of the scope platform=iOS, named iOS 3.4."""
+        found = []
+        for entry in ledger:
+            if family_of(entry.location) != "event":
+                continue
+            keys = parse(entry.location).keys
+            if keys["stat"] != "description":
+                continue
+            fields = entry.text.split(" | ")
+            scope = fields[3] if len(fields) == 5 else None
+            kind = fields[2].replace("_", " ") if len(fields) > 2 else ""
+            words = frozenset(_WORD.findall(f"{kind} {fields[-1]}".casefold()))
+            found.append(
+>               _Event(keys["ev"], scope, fields[-1].partition(": ")[0], fields[1], kind, words)
+                                                                         ^^^^^^^^^
+            )
+E           IndexError: list index out of range
+
+src/analyst_iv_diagnose/verify_binding.py:162: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-premise]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-what_moved]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-range]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-where]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-coincides]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-reasons]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-conclusions]
+FAILED tests/test_table_72.py::test_a_section_takes_the_entries_of_its_cell_and_refuses_the_others[event-recommendations]
+8 failed, 3635 passed in 90.07s (0:01:30)
+ruff: All checks passed!
+check_imports: 14 imports, 0 problems
+check_headers cli.py: src/analyst_iv_diagnose/cli.py: 0 problems
+check_headers draft.py: src/analyst_iv_diagnose/draft.py: 0 problems
+check_headers inputs.py: src/analyst_iv_diagnose/inputs.py: 0 problems
+check_headers quotes.py: src/analyst_iv_diagnose/quotes.py: 0 problems
+check_headers readers/table.py: src/analyst_iv_diagnose/readers/table.py: 0 problems
+check_headers report.py: src/analyst_iv_diagnose/report.py: 0 problems
+check_headers tables.py: src/analyst_iv_diagnose/tables.py: 0 problems
+check_headers errors.py: src/analyst_iv_diagnose/errors.py: 0 problems
+check_headers vocab.py: src/analyst_iv_diagnose/vocab.py: 0 problems
+check_headers fence.py: src/analyst_iv_diagnose/fence.py: 0 problems
+check_headers ledger.py: src/analyst_iv_diagnose/ledger.py: 0 problems
+check_headers problems.py: src/analyst_iv_diagnose/problems.py: 0 problems
+check_headers readers/text.py: src/analyst_iv_diagnose/readers/text.py: 0 problems
+check_headers repair.py: src/analyst_iv_diagnose/repair.py: 0 problems
+check_headers verify_evidence.py: src/analyst_iv_diagnose/verify_evidence.py: 0 problems
+check_headers figures.py: src/analyst_iv_diagnose/figures.py: 0 problems
+check_headers verify_figures.py: src/analyst_iv_diagnose/verify_figures.py: 0 problems
+check_headers verify_claims.py: src/analyst_iv_diagnose/verify_claims.py: 0 problems
+check_headers verify.py: src/analyst_iv_diagnose/verify.py: 0 problems
+copy markers in sections: 0
+gate: FAIL

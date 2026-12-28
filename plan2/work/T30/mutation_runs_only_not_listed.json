@@ -1,0 +1,12 @@
+[
+  {
+    "name": "only not listed",
+    "change": "`only` is dropped from the singling-out words",
+    "caught_by": "tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[an enumeration about an event]",
+    "caught": true,
+    "failed": [
+      "tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[an enumeration about an event]",
+      "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:only]"
+    ]
+  }
+]

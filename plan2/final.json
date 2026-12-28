@@ -1412,7 +1412,12 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py"
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py",
+    "analyst-iv-diagnose/tests/test_each_form.py",
+    "analyst-iv-diagnose/tests/test_verify.py",
+    "analyst-iv-diagnose/tests/test_verify_reasons.py",
+    "analyst-iv-diagnose/tests/test_end_to_end.py"
    ],
    "copies": [],
    "depends_on": [
@@ -1429,7 +1434,7 @@
     "design 11 (the gate on generated tables)"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 84 (it adds 8 (3 Pass, 5 Fail)); battery rows of contract 8.7 after it: 3 of 9",
+    "Example sentences of the 165 (contract 8) that the harness passes after this task: 83 (it adds 7 (3 Pass, 4 Fail); the eighth of its examples cites the installs or the retention contrast, which are read by a later task, and is added there); battery rows of contract 8.7 after it: 3 of 9",
     "The ev5 holdout, typed or free text, is refused at condition 7 until a read_source of acquisition_calendar, marketing_calendar or store_listing_history, investigate, cause_kind acquisition, declared for platform=iOS, stands earlier in the report: seeds 44, 1 and 2 on file set A without a retention table; with the investigate sentence the same action passes",
     "The each-form test refuses 32 more forms: the first-clause markers of a free-text action (that, which, whose, who, whom, so that, in order to, make ...); 443 forms in all after this task"
    ],
@@ -1462,10 +1467,15 @@
    ],
    "modifies_existing": [
     "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py"
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+    "analyst-iv-diagnose/tests/test_claims_b.py",
+    "analyst-iv-diagnose/tests/test_verify_binding.py",
+    "analyst-iv-diagnose/tests/test_table_72.py"
    ],
    "copies": [],
    "depends_on": [
+    "T19",
     "T21",
     "T22",
     "T28"
@@ -1477,7 +1487,7 @@
     "design 12 step 5"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 95 (it adds 11 (4 Pass, 7 Fail)); battery rows of contract 8.7 after it: 6 of 9 (it adds T1, T3, X1)",
+    "Example sentences of the 165 (contract 8) that the harness passes after this task: 94 (it adds 11 (4 Pass, 7 Fail)); battery rows of contract 8.7 after it: 6 of 9 (it adds T1, T3, X1)",
     "Battery T1 (\"iOS 3.4 shipped as the iOS fall began.\"), T3 (\"The iOS fall began on the heels of iOS 3.4.\") and X1 (\"The tutorial is dated 2026-11-19.\") are refused as D13 frame; the 29 sentences of step 5 and the five battery rows of step 5 now pass or are refused as the contract says",
     "The each-form test refuses 16 more forms: singling-out 8 and absence 8; 459 forms in all after this task",
     "Oracle difference 23 is written from the contract text (the contract is silent on A or An before the event name: the plan follows the contract and allows only The)"
@@ -1489,7 +1499,7 @@
     "[1] oracle difference 23",
     "[20] frame slots: the kind noun, the event name, the relation entries cited, the window; F3 and F4 need beyond_all and n >= n_min"
    ],
-   "demo": "python -m pytest tests/test_event_frames.py tests/test_rules.py -q: 95 of 165 rows pass; T1, T3 and X1 are refused.",
+   "demo": "python -m pytest tests/test_event_frames.py tests/test_rules.py -q: 94 of 165 rows pass; T1, T3 and X1 are refused.",
    "risk": "high",
    "risk_note": "Frames F1 to F6 are judgement. verify_claims.py (about 1,350 lines by now) is re-quoted whole for +250. This task shares a layer with the reasons task: their files are disjoint.",
    "est_source_lines": 340,
@@ -1524,7 +1534,7 @@
     "design 12 step 6"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 95 (it adds none); battery rows of contract 8.7 after it: 6 of 9",
+    "Example sentences of the 165 (contract 8) that the harness passes after this task: 94 (it adds none); battery rows of contract 8.7 after it: 6 of 9",
     "The day pair 2026-11-22 to 2026-11-29: before 5,997, after 5,201; new 601, retained 408, resurrected 4,192, churned 5,589; identities 5,201 = 601 + 408 + 4,192 and 5,997 = 408 + 5,589",
     "The previous transition (2026-11-15 to 2026-11-22): before 6,017, after 5,997; new 965, retained 481, resurrected 4,551, churned 5,536; new_change_pct -37.72; quick ratio 0.86 (W1) and 1.00 (W0)",
     "A hand-built golden example: new 2, retained 3, resurrected 1, churned 2, change +1"
@@ -1582,7 +1592,7 @@
     "design 12 step 6"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 100 (it adds 5 (3 Pass, 2 Fail)); battery rows of contract 8.7 after it: 6 of 9",
+    "Example sentences of the 165 (contract 8) that the harness passes after this task: 99 (it adds 5 (3 Pass, 2 Fail)); battery rows of contract 8.7 after it: 6 of 9",
     "`--players players.csv --current 2026-11-29 --base 2026-11-22` with basis: day_vs_week_earlier in the header prints the flows 601, 408, 4,192 and 5,589; players_tie_out passes (21 days in both files, 0 mismatches); the Sunday series is n 12, beyond_all, p_min 0.0769",
     "On a day pair there is no onset and no relation: gate.state reads `closed: no onset on a day pair` for every event; the fit new_players_move_with_movement for the total reads new_change_pct -37.72%: fits",
     "A week-over-week header with the players file passes players_tie_out but lifecycle is not offered: blocker lifecycle_basis; the each-form test refuses the 15 forms of the retention and lifecycle class refused outright; 474 forms in all after this task"
@@ -1634,7 +1644,7 @@
     "design 12 step 7"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 100 (it adds none); battery rows of contract 8.7 after it: 6 of 9",
+    "Example sentences of the 165 (contract 8) that the harness passes after this task: 99 (it adds none); battery rows of contract 8.7 after it: 6 of 9",
     "D1 retention of installs on file set B, weeks 2026-11-16..2026-11-22 against 2026-11-23..2026-11-29: total 37.50% (2,414 of 6,438) to 35.41% (1,562 of 4,411), -2.08 pp, Newcombe 95% [-3.92, -0.24]; Wilson 95% [36.32, 38.69] and [34.01, 36.83]. iOS 44.34% (1,762 of 3,974) to 45.85% (922 of 2,011), +1.51 pp [-1.54, +4.56]; Android 26.46% (652 of 2,464) to 26.67% (640 of 2,400), +0.21 pp [-2.63, +3.04]; the segment level is 97.5% (z 2.2414), no segment interval excludes 0",
     "Maturity artefact on file set B (as_of 2026-12-01, lag_days 0): the 42 age-7 rows hold 18 blank retained (cohorts 2026-11-24 to 2026-11-29, three rows each), all not_yet_observable and none missing; the 42 age-1 cells are all observable; only age 1 is declared, so age 7 is listed and not compared",
     "File set C (retention6w, 126 rows, 42 cohort days of D1): the retention range of the total has n 4, p_min 0.2000, position beyond_all; the contrast of ev5 (iOS) is 42.65% (1,738 of 4,075, 2026-11-12..2026-11-18) to 45.57% (1,413 of 3,101, 2026-11-19..2026-11-25), +2.92 pp [+0.60, +5.23], 7 days a side; ev4 (Android) 28.10% (657 of 2,338, 2026-11-10..2026-11-16) to 26.38% (653 of 2,475, 2026-11-17..2026-11-23), -1.72 pp [-4.23, +0.80]; ev6 and every other event have no contrast. File set B (14 cohort days): no event has a contrast and the range cannot be judged (2 windows, fewer than 6)",

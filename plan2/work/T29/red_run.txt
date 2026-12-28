@@ -1,0 +1,118 @@
+FFF....F.FFFFFFF.FFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF               [100%]
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_reasons_step5.py _________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_reasons_step5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reasons_step5.py:19: in <module>
+    from analyst_iv_diagnose.draft import ACT_MARKERS, DraftReport, Expect, build_request
+E   ImportError: cannot import name 'ACT_MARKERS' from 'analyst_iv_diagnose.draft' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/src/analyst_iv_diagnose/draft.py)
+=================================== FAILURES ===================================
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_gate_seeds.py:41: AssertionError: assert [] != []
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_gate_seeds.py:41: AssertionError: assert [] != []
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_gate_seeds.py:41: AssertionError: assert [] != []
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert 'no problem begins with "D13 the event\'s relation is not cited"; the problems are: []' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert 'no problem begins with "D16 the event\'s gate entry is not cited"; the problems are: []' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 7'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 expect figure'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 5'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 6'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 condition 4'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 the campaign has no product test'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_rules.py:21: assert "no problem begins with 'D16 free-text action is kind acts'; the problems are: ['D2 figure: 3.4 is not -12.07 (E71) at...ence begins with `Pull iOS 3.4`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede']" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert 'no problem begins with \'D16 free text\'; the problems are: ["D14 causal wording (\'culprit\') is refused in every section and kind, a hypothesis too: write what differed, not what caused it"]' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/red/tests/test_each_form.py:76: assert "no problem begins with 'D16 free text'; the problems are: []" is None
+=========================== short test summary info ============================
+ERROR tests/test_reasons_step5.py
+FAILED tests/test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[44]
+FAILED tests/test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]
+FAILED tests/test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[2]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:5:D15-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:7:D16-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:8:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:11:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:15:D16-campaigns-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:16:D16-support-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:17:D16-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:18:D16-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:19:D16-closed-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:20:D16-campaigns-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:22:D16-free-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:that]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:which]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:whose]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:who]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:whom]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:so that]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:in order to]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:make]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:makes]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:made]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:making]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:the problem]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:the issue]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:the culprit]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:behind]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to undo]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to stop]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to restore]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to reverse]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to fix]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to prevent]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to recover]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to raise]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to improve]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to end]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to halt]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to avoid]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to protect]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to reclaim]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to bring back]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to get back]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to win back]
+51 failed, 7 passed, 525 deselected, 1 error in 52.01s

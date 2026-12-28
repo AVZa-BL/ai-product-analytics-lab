@@ -16,9 +16,10 @@
 # _FAULTS, _SEARCH, _COMPOUNDS, _RERUN, _HOLDING, _EFFECTS, _DATE, _BEFORE_FIGURE, _FROM, _TO,
 # _Line, _stat, _effect_cited, _own_text, _words, _said, _registered, _series, _declared,
 # _parameter, _faults, _unusual, _fit, _shares, _event_lemmas, _named_checks, _causes, _contrary,
-# _directions, _premise_cite, _agreement, _read, _lines.
-"""Check 4: the words of a sentence (D6, D8, D9, D12, D14, D15 and D18; the word classes of the
-contract but singling out, the coincidence words, mix and rate and retention).
+# _directions, _premise_cite, _agreement, _read, _lines, _COINCIDENCE, _ABSENCE, _ENUMERATION,
+# _FRAME_PHRASES, _about_an_event, _singling, _absence.
+"""Check 4: the words of a sentence (D6, D8, D9, D12, D13, D14, D15 and D18; the word classes of
+the contract but mix and rate and retention).
 
 A sentence is read as a person reads it. Character references are written out, a letter that is a
 symbol (a Latin letter in a box, a circle or brackets, or half of a flag) or that NFKC would cut in
@@ -59,7 +60,18 @@ first two write `the smallest p this check can give` with the `p_min` entry cite
 The verdict, proof and refutation words are refused in every sentence (D14). The fit words are
 refused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees
 with` in a `premise` sentence. A share word (`accounts for`, `is concentrated in`, `offsets`) is
-allowed only in kind `accounts` and with a `split` entry cited (D9).
+allowed only in kind `accounts` and with a `split` entry cited (D9); so is a coincidence word
+(`coincides with`, `is consistent with`, `is one of`, `precedes`), which the frames of an event
+sentence also hold (D13).
+
+A sentence is about an event when it declares one or cites an `event` entry. In such a sentence
+the frames of D13 are registered phrases, as the range phrases are (`precedes the onset of`, `is
+one of N listed events`, `N days after the onset of` and the last words of the filter, `a cause
+that is not logged cannot be found`), and a singling-out word (`only`, `sole`, `single`, `alone`,
+`no other`, `uniquely`, `unique`, `lone`) is refused. In every other sentence `the only` is
+refused, but for the enumeration `S is the only <noun> that fell` of D5. An absence form (`no
+listed event`, `nothing in the log` and the other six of the contract) is refused unless the
+sentence cites `candidates.n_on_onset_day` and it reads 0.
 
 A cause word of the closed world (D12) is a form of one lemma of a table of six classes, one for
 each cause kind. It is allowed when a cited event writes a form of the same lemma in its kind (an
@@ -309,15 +321,18 @@ WORD_CLASSES: Final[Mapping[str, WordClass]] = {
         ),
     ),
     "direction": WordClass(rules=("D6",), forms=(*sorted(UP_WORDS), *sorted(DOWN_WORDS))),
-    # The share words only; the coincidence words of the row are written where D13 is.
     "share_coincidence": WordClass(
         rules=("D9", "D13"),
         forms=(
             "accounts for", "account for", "is concentrated in", "are concentrated in",
             "offset", "offsets", "offsetting",
+            "coincides with", "coincide with", "is consistent with", "is one of", "precedes",
         ),
     ),
-    "singling_out": _empty("D13"),
+    "singling_out": WordClass(
+        rules=("D13",),
+        forms=("only", "sole", "single", "alone", "no other", "uniquely", "unique", "lone"),
+    ),
     "closed_world": WordClass(
         rules=("D12",),
         forms=tuple(f for lemmas in _LEMMAS.values() for forms in lemmas.values() for f in forms),
@@ -342,6 +357,19 @@ _UNUSUAL: Final = ("unusual", "unusually")
 _AFTER: Final = ("after", "following", "since", "afterwards", "subsequently")
 _AFTER_KINDS: Final = ("coincides", "hypothesis", "acts")
 _OWN_KINDS: Final = ("hypothesis", "acts")  # the kinds whose cause words follow the cause kind
+# The coincidence words of the share class: the frames of D13 hold them, and kind `accounts` does.
+_COINCIDENCE: Final = (
+    "coincides with",
+    "coincide with",
+    "is consistent with",
+    "is one of",
+    "precedes",
+)
+# The absence forms of D13: allowed when the count of listed events of the onset day is cited and 0.
+_ABSENCE: Final = (
+    "no listed event", "no listed events", "no event", "no events", "none of the listed",
+    "nothing in the log", "the log has no", "no logged",
+)  # fmt: skip
 _LOOSE: Final = (
     "greater than all",
     "greater than any",
@@ -574,6 +602,17 @@ _FAULTS: Final = {
         "is refused in a model sentence: write what the cited entries show, not whether a "
         "hypothesis fits",
     ),
+    "singling": (
+        "singling-out word",
+        "is refused: the log lists events and a filter finds candidates, so write the entries' "
+        "figures, not that one event is the only one",
+    ),
+    "absence": (
+        "absence form",
+        "is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write "
+        "`<N> listed events are active on <date>, the onset of <series> <metric>; the log may "
+        "be incomplete`",
+    ),
 }
 # What each part is searched with: a class whole, or the forms of a class that a rule takes apart.
 _SEARCH: Final = {
@@ -589,7 +628,13 @@ _SEARCH: Final = {
     "verdict": _pattern(tuple(f for f in WORD_CLASSES["verdict"].forms if f not in _FIT)),
     "fit": _pattern(tuple(f for f in WORD_CLASSES["verdict"].forms if f in _FIT)),
     "direction": _pattern(WORD_CLASSES["direction"].forms),
-    "share": _pattern(WORD_CLASSES["share_coincidence"].forms),
+    "share": _pattern(
+        tuple(f for f in WORD_CLASSES["share_coincidence"].forms if f not in _COINCIDENCE)
+    ),
+    "coincidence": _pattern(_COINCIDENCE),
+    "singling": _pattern(WORD_CLASSES["singling_out"].forms),
+    "the only": _pattern(("the only",)),
+    "absence": _pattern(_ABSENCE),
     "cause": _pattern(WORD_CLASSES["closed_world"].forms),
     "agree": _pattern(tuple(f for f in WORD_CLASSES["premise_agreement"].forms if f in _AGREE)),
     "disagree": _pattern(
@@ -605,6 +650,14 @@ _HOLDING: Final = re.compile(
     r"(?<!\w)holding\s[^,;:.]+?\sat\s+its\s+two[\s-]+period\s+average,\s+[^,;:]+?\s+would\s+have"
     r"\s+(?:risen|fallen|changed)\s+by\s+-?[0-9][0-9.,]*(?:\s*(?:pp|%))?"
 )
+# The phrases of the frames of D13 that hold a listed word, registered in a sentence about an event.
+_FRAME_PHRASES: Final = re.compile(
+    r"(?<!\w)(?:precedes\s+the\s+onset\s+of|is\s+one\s+of\s+[0-9]+\s+listed\s+events"
+    r"|[0-9]+\s+days?\s+after\s+the\s+onset\s+of"
+    r"|a\s+cause\s+that\s+is\s+not\s+logged\s+cannot\s+be\s+found)(?!\w)"
+)
+# `S is the only <noun> that fell`, the enumeration of D5: the one use of `the only` elsewhere.
+_ENUMERATION: Final = re.compile(r"(?<!\w)is\s+the\s+only\s+[\w -]+?\s+that\s+(?:fell|rose)(?!\w)")
 # The statistics of the entries that make the counterfactual form a registered one.
 _EFFECTS: Final = (
     "rate_effect_pp",
@@ -658,12 +711,19 @@ def _words(name: str, plain: str, own: str) -> list[str]:
     return [word for word in _used(_SEARCH[name], plain) if f" {word} " not in own]
 
 
+def _about_an_event(sentence: Sentence, entries: list[Entry]) -> bool:
+    """Whether the sentence declares an event or cites an `event` entry."""
+    return sentence.event is not None or any(family_of(e.location) == "event" for e in entries)
+
+
 def _registered(
     plain: str, sentence: Sentence, entries: list[Entry]
 ) -> tuple[str, list[tuple[str, re.Match[str]]], list[re.Match[str]]]:
     """The plain text without its registered phrases, the range phrases that it held (the kind of
     each and its match) and the `smallest p` phrases."""
     plain = _RERUN.sub(" ", _COMPOUNDS.sub(" ", plain))
+    if _about_an_event(sentence, entries):
+        plain = _FRAME_PHRASES.sub(" ", plain)
     if _effect_cited(entries):
         plain = _HOLDING.sub(" ", plain)
     value = (sentence.segment or "all").partition("=")[2].casefold()
@@ -833,18 +893,45 @@ def _fit(plain: str, sentence: Sentence, own: str) -> list[str]:
 
 
 def _shares(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
-    """A share word, allowed in kind `accounts` with a `split` entry cited."""
-    words = _words("share", plain, own)
-    if not words:
+    """A share word (D9) or a coincidence word (D13), allowed in kind `accounts` with a `split`
+    entry cited; the coincidence words of the frames of an event sentence are registered phrases."""
+    lines: list[_Line] = []
+    for name, code, what in (("share", "D9", "share word"), ("coincidence", "D13", "frame word")):
+        words = _words(name, plain, own)
+        if not words:
+            continue
+        if sentence.kind != "accounts":
+            lead = f"{what} in kind {sentence.kind}"
+        elif not any(family_of(entry.location) == "split" for entry in entries):
+            lead = f"{what} without a split"
+        else:
+            continue
+        advice = "is refused: it stands in kind `accounts` with a split entry cited"
+        if name == "coincidence":
+            advice = (
+                "is refused outside the frames of D13: it stands in kind `accounts` with a split"
+            )
+        lines.append((code, f"{lead} ({_quoted(words)}) {advice}"))
+    return lines
+
+
+def _singling(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
+    """D13. A singling-out word is refused in a sentence about an event; elsewhere `the only` is,
+    but for the enumeration of D5."""
+    if _about_an_event(sentence, entries):
+        return _said("singling", "D13", _words("singling", plain, own))
+    return _said("singling", "D13", _words("the only", _ENUMERATION.sub(" ", plain), own))
+
+
+def _absence(plain: str, entries: list[Entry], own: str) -> list[_Line]:
+    """D13. An absence form is refused unless the sentence cites the `n_on_onset_day` of its series
+    and every one it cites reads 0."""
+    counts = [
+        e for e in entries if family_of(e.location) == "candidates" and _stat(e) == "n_on_onset_day"
+    ]
+    if counts and all(e.value == 0 for e in counts):
         return []
-    if sentence.kind != "accounts":
-        lead = f"share word in kind {sentence.kind}"
-    elif not any(family_of(entry.location) == "split" for entry in entries):
-        lead = "share word without a split"
-    else:
-        return []
-    advice = "is refused: a share word stands in kind `accounts` with a split entry cited"
-    return [("D9", f"{lead} ({_quoted(words)}) {advice}")]
+    return _said("absence", "D13", _words("absence", plain, own))
 
 
 def _event_lemmas(entries: list[Entry]) -> set[str]:
@@ -1075,6 +1162,8 @@ def _read(
     lines += _said("fit", "D15", _fit(plain, sentence, own))
     lines += _directions(plain, sentence, entries)
     lines += _shares(plain, sentence, entries, own)
+    lines += _singling(plain, sentence, entries, own)
+    lines += _absence(plain, entries, own)
     lines += _causes(plain, sentence, entries)
     return lines + _agreement(plain, sentence, entries, own)
 

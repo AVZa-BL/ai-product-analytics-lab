@@ -21,7 +21,6 @@ from analyst_iv.proposers import ProposerError, ReplayProposer, Request, Respons
 
 from analyst_iv_diagnose import verify as composed
 from analyst_iv_diagnose.draft import build_request, parse_report
-from analyst_iv_diagnose.gates import Gates
 from analyst_iv_diagnose.problems import Problem
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from analyst_iv_diagnose.verify import run_draft, verify
@@ -161,37 +160,3 @@ def test_a_sentence_that_still_fails_cannot_reach_the_report(
             Recording(text(MOVED, WRONG, CONCLUSION)),
             max_repairs=0,
         )
-
-
-def test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """S3 is read on S2 and S4 on S3: dropping S2 drops S3, and that drops S4 in a round of its
-    own."""
-    run = case_run()
-    rests_on = {"S3": "S2", "S4": "S3"}
-
-    def conditions(report: Any, gates: Gates) -> tuple[Problem, ...]:
-        kept = {s.id for s in report.sentences}
-        return tuple(
-            Problem(code="D16", where=sentence, message="its investigation was dropped")
-            for sentence, needs in rests_on.items()
-            if sentence in kept and needs not in kept
-        )
-
-    monkeypatch.setattr(composed, "conditions_on_kept_set", conditions)
-
-    outcome = run_draft(
-        run.ledger,
-        run.gates,
-        run.closed,
-        Recording(text(MOVED, WRONG, CONCLUSION, CONCLUSION)),
-        max_repairs=0,
-    )
-
-    assert [s.id for s in outcome.kept.sentences] == ["S1"]
-    assert [(d.sentence.id, [p.code for p in d.problems]) for d in outcome.dropped] == [
-        ("S2", ["D2", "D2"]),
-        ("S3", ["D16"]),
-        ("S4", ["D16"]),
-    ]

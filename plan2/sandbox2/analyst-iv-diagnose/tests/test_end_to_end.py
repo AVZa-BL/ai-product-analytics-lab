@@ -346,46 +346,81 @@ def with_log() -> DiagnoseRequest:
     )
 
 
-def drafted(request: DiagnoseRequest, sentence: dict[str, Any]) -> Proposer:
-    """A replay whose one answer is this sentence, its cites turned into ids."""
+def drafted(request: DiagnoseRequest, *sentences: dict[str, Any]) -> Proposer:
+    """A replay whose one answer is these sentences, their cites turned into ids."""
     ledger = prepare(request).ledger
-    cites = [id_of(ledger, cite) for cite in sentence["cites"]]
-    return ReplayProposer({"draft": [json.dumps({"sentences": [{**sentence, "cites": cites}]})]})
+    written = [
+        {**sentence, "cites": [id_of(ledger, cite) for cite in sentence["cites"]]}
+        for sentence in sentences
+    ]
+    return ReplayProposer({"draft": [json.dumps({"sentences": written})]})
 
 
 def test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not_written(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    moved = 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"'
-    action = {
-        "section": "recommendations",
-        "text": "Hold back part of the iOS players from the release.",
-        "cites": [f'{moved}|stat="scope_moved"'],
-        "kind": "acts",
+    request = with_log()
+    run = prepare(request)
+    gate = next(held for held in run.gates.events if held.ev == "ev5")
+    entry = 'metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"'
+    platform = 'metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"'
+    cites = [
+        'event|ev="ev5"|stat="description"',
+        f'relation|{entry}|stat="overlaps"',
+        f'relation|{entry}|stat="overlaps_in_scope"',
+        'gate|ev="ev5"|stat="state"',
+        'gate|ev="ev5"|stat="unread"',
+        'parameters|name="L"|stat="value"',
+        'coverage|stat="caveat"',
+    ]
+    texts = {held.location: held.text for held in run.ledger}
+    days = texts['parameters|name="L"|stat="value"']
+    overlaps, in_scope = texts[cites[1]], texts[cites[2]]
+    text = (
+        f"Hold back part of the iOS players from {gate.name}; "
+        f"other listed events within {days} days of the onset: {overlaps}, {in_scope} of them in "
+        f"its scope; the log may be incomplete; {', '.join(gate.unread)} could not be checked."
+    )
+    plain = dict.fromkeys(("metric", "segment", "relation", "within_days"), "none")
+    typed = {
         "metric": "Daily active players",
         "windows": "W1",
         "segment": "platform=iOS",
-        "event": "ev5",
         "age": "none",
-        "cause_kind": "release_content",
         "predicts": "none",
+        "expect": {**plain, "share_percent": "none", "duration_weeks": "none"},
+    }
+    investigation = {
+        **typed,
+        "section": "recommendations",
+        "text": "Read the acquisition calendar for the iOS players.",
+        "cites": [f'split|{platform}|stat="own_change_pct"'],
+        "kind": "hypothesis",
+        "event": "none",
+        "cause_kind": "acquisition",
+        "check": "read_source acquisition_calendar",
+        "action": "investigate",
+    }
+    action = {
+        **typed,
+        "section": "recommendations",
+        "text": text,
+        "cites": cites,
+        "kind": "acts",
+        "event": "ev5",
+        "cause_kind": "release_content",
         "check": "none",
-        "expect": dict.fromkeys(
-            ("metric", "segment", "relation", "within_days", "share_percent", "duration_weeks"),
-            "none",
-        ),
         "action": "product_action",
     }
-    request = with_log()
 
-    result = run_diagnosis(request, drafted(request, action))
+    result = run_diagnosis(request, drafted(request, investigation, action))
 
     assert result.status == "ok"
     assert f"  {free_text_notice()}" in render_markdown(result.diagnosis).splitlines()
     # A report that lost the notice is a bug of the run, which is told and writes nothing.
     monkeypatch.setattr(report, "free_text_notice", lambda: "")
     with pytest.raises(RuntimeError, match="leaves out 1 line"):
-        run_diagnosis(request, drafted(request, action))
+        run_diagnosis(request, drafted(request, investigation, action))
 
 
 def test_an_acts_sentence_of_another_action_needs_no_notice() -> None:

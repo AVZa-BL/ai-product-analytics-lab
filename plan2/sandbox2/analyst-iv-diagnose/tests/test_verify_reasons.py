@@ -22,13 +22,15 @@ from analyst_iv_diagnose.draft import DraftReport, Expect
 from analyst_iv_diagnose.gates import Gates, allowed_actions
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import make
-from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
+from analyst_iv_diagnose.verify_reasons import check_reasons
 from tests.recipes import LedgerRecipe, Put, apply
 from tests.rules_harness import fixture
 from tests.test_verify_gates import METRIC, OWN_IOS, check_entry, gates_of, refused, sentence
 
 IOS = "platform=iOS"
 RANGE_POSITION = make("range", metric=METRIC, win="W1", seg="all", stat="position")
+# The entry of the relation of ev5 that a sentence of that event cites (D13).
+IN_WINDOW = make("relation", metric=METRIC, win="W1", seg=IOS, ev="ev5", stat="in_window")
 
 # The log that the case does not hold: a release that mentions an SDK, another that does not, a
 # holiday and a tracking change.
@@ -181,7 +183,7 @@ def d16(found: list[str], phrase: str | None) -> bool:
 def test_a_reason_is_typed_as_the_cause_table_says(
     fields: dict[str, Any], phrase: str | None
 ) -> None:
-    found = said([OWN_IOS], **fields)
+    found = said([OWN_IOS, IN_WINDOW], **fields)
 
     assert refused(found, phrase) if phrase else found == []
 
@@ -431,10 +433,3 @@ def test_a_problem_names_the_sentence_that_has_it() -> None:
 
     assert {problem.where for problem in found} == {"S2"}
     assert {problem.code for problem in found} == {"D15", "D16"}
-
-
-def test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate() -> None:
-    ledger = held()
-    report = DraftReport(sentences=(sentence("x", [OWN_IOS], ledger, **SPLIT),))
-
-    assert conditions_on_kept_set(report, gates_of()) == ()  # no event has a gate yet

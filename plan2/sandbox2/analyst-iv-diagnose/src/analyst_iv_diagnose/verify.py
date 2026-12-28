@@ -11,10 +11,10 @@ round. The order is the contract's: sizes, evidence, figures, binding, claims, g
 `max_repairs` times. What still fails after the last attempt is dropped, not repaired and not
 softened, and listed with the rules it broke; the sentences that are left keep their ids, because a
 reader of the report cites them. The kept report is then looked at again, because the rules do not
-all judge a sentence alone: a conclusion may cite only what the body cites, and a condition that
-an investigation is read on the kept set can fail when the sentence it rested on is gone. What
-fails then is dropped too, until nothing does. A problem that no sentence can be dropped for means
-a bug, not a model fault.
+all judge a sentence alone: a conclusion may cite only what the body cites, and a product action
+rests on an investigation of the kept set (its condition 7), which fails when the sentence it
+rested on is gone. What fails then is dropped too, until nothing does. A problem that no sentence
+can be dropped for means a bug, not a model fault.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from analyst_iv_diagnose.verify_claims import check_claims
 from analyst_iv_diagnose.verify_evidence import check_evidence
 from analyst_iv_diagnose.verify_figures import check_figures
 from analyst_iv_diagnose.verify_gates import check_gates
-from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
+from analyst_iv_diagnose.verify_reasons import check_reasons
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -100,7 +100,7 @@ def run_draft(
         on_attempt=on_attempt,
     )
     kept, dropped = result.parsed, ()
-    while left := (*verify(kept, ledger, gates, closed), *conditions_on_kept_set(kept, gates)):
+    while left := verify(kept, ledger, gates, closed):
         kept, more = drop_failed(kept, left)
         if not more:
             lines = "; ".join(problem.line() for problem in left)

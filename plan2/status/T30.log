@@ -1,0 +1,12 @@
+2026-12-28T11:19:56Z T30 start: no result, no journal; reading context
+2026-12-28T11:27:03Z T30 context done (binding/claims tests read); writing tests
+2026-12-28T11:34:52Z T30 data files written: rules/frames.json (14 rows), forms/frames.json (16 forms)
+2026-12-28T11:37:37Z T30 tests written: tests/test_event_frames.py
+2026-12-28T11:42:46Z T30 red run saved (sections/T30.red.txt: 83 failed 31 passed over 114 selected); D4/D2 frame exemptions needed in verify_figures (F4 at least, F6 magnitude)
+2026-12-28T11:52:20Z T30 code written (verify_binding, verify_claims, verify_figures frame exemptions); tests/test_event_frames.py 84 passed; running wider suites
+2026-12-28T12:37:31Z T30 red run replaced by the final one (88 failed, 32 passed)
+2026-12-28T12:40:42Z T30 cut the brief-quotation stripping of _frames (mutation 'quotations kept' was not caught and nothing needs it); added accounts row to kinds test
+2026-12-28T12:49:03Z T30 tests tightened (structural phrase 'D13 frame:', 2 duplicate rows cut, 3 rows added); full mutation run restarted with 86 changes
+2026-12-28T12:52:57Z T30 green: test_event_frames 91 passed; rules+each_form frames 30 passed; earlier tests 576 passed; rules/each_form/harness/end_to_end 605 passed; ruff clean; imports ok; headers ok
+2026-12-28T13:16:28Z T30 mutations: 87 hand-made changes, all caught (mutations.json written)
+2026-12-28T13:21:28Z T30 section expanded; check_sections 0 problems

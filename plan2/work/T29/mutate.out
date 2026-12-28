@@ -1,0 +1,60 @@
+baseline: 803 passed in 22.19s
+CAUGHT  the marker pattern has no word boundaries  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]
+CAUGHT  the marker pattern is case sensitive  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-at-the-start-of-a-sentence]
+CAUGHT  a marker is dropped from ACT_MARKERS  <-  tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to win back]
+CAUGHT  the first marker is dropped from ACT_MARKERS  <-  tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:that]
+CAUGHT  condition 7 ignores the segment of the investigation  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]
+CAUGHT  condition 7 accepts any check  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]
+CAUGHT  condition 7 accepts any read of a source  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]
+CAUGHT  condition 7 accepts any cause kind  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]
+CAUGHT  condition 7 accepts a sentence that is not an investigate action  <-  tests/test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action
+CAUGHT  condition 7 asks for the rivals that do not fit too  <-  tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]
+CAUGHT  condition 7 is never asked  <-  tests/test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action
+CAUGHT  condition 5 does not ask for the caveat cite  <-  tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-caveat]
+CAUGHT  condition 5 does not ask for the overlap counts in the words  <-  tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]
+CAUGHT  condition 5 does not ask for the log may be incomplete  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:17:D16-fail]
+CAUGHT  condition 6 asks for the first phrase of gate.unread only  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:18:D16-fail]
+CAUGHT  condition 6 asks for the last phrase of gate.unread only  <-  tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]
+CAUGHT  the installs statement is never asked for  <-  tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]
+CAUGHT  the installs statement is asked for when a rival does not fit  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]
+CAUGHT  a gate entry needs only its state cited  <-  tests/test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]
+CAUGHT  a gate entry needs only its unread cited  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:7:D16-fail]
+CAUGHT  the cause kind of the event is not compared  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]
+CAUGHT  a closed event is judged as an open one  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:19:D16-closed-fail]
+CAUGHT  the closed condition is printed with its prefix  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:20:D16-campaigns-fail]
+CAUGHT  an event-less product action is not refused  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[no-event]
+CAUGHT  a run_check is not required to be a hypothesis  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]
+CAUGHT  ramp and experiment are written like a rollback  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]
+CAUGHT  the shape does not end at the first statement  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]
+CAUGHT  the days of a rollback are not ended  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-ends-where-its-statements-begin]
+CAUGHT  the expect figures are not compared  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+CAUGHT  the weeks of the expect are not compared  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-duration-unlike-the-text]
+CAUGHT  the days of the expect are not compared  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]
+CAUGHT  the event name of a run_check is not matched  <-  tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]
+CAUGHT  a free text action may hold a typed test  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]
+CAUGHT  a free text action need not be kind acts  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]
+CAUGHT  the first clause may omit the event  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]
+CAUGHT  the first clause may name the event twice  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-names-it-twice]
+CAUGHT  the F3 frame is not allowed in a free text action  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]
+CAUGHT  the overlap clause is not allowed in a free text action  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]
+CAUGHT  the installs clause is not allowed in a free text action  <-  tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+CAUGHT  a clause that is no frame is allowed  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]
+CAUGHT  the could not be checked statement is not allowed  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]
+CAUGHT  the entries of the brief are read as locations  <-  tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]
+CAUGHT  the markers are looked for in the first clause only  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-in-a-later-clause]
+CAUGHT  the relation is asked of a hypothesis only  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+CAUGHT  the relation of the event is not asked for  <-  tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]
+CAUGHT  the relation is asked for of an event whose relation is not in the ledger  <-  tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]
+MISSED  an event frame needs no beyond_all  <-  OLD STRING FOUND 0 TIMES
+CAUGHT  the F4 frame does not need beyond_all  <-  tests/test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f4-at-within]
+CAUGHT  the F3 frame does not need beyond_all  <-  tests/test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f3-at-within]
+CAUGHT  the kept set is not checked again  <-  tests/test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it
+CAUGHT  a rollback needs the days of one week  <-  tests/test_reasons_step5.py::test_the_data_needs_line_is_written_from_the_typed_check[rollback-4]
+CAUGHT  a pause is read as a holdout  <-  tests/test_reasons_step5.py::test_the_data_needs_line_is_written_from_the_typed_check[pause-4]
+CAUGHT  the support line is not written  <-  tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+CAUGHT  the data-needs line is not written  <-  tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+CAUGHT  the lines of an event are written for a closed event too  <-  tests/test_reasons_step5.py::test_a_run_check_of_a_closed_event_prints_neither_support_nor_data_needs
+CAUGHT  the gate line of the event is not written  <-  tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+CAUGHT  a fall is read from the wrong sign  <-  tests/test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines
+CAUGHT  the prompt leaves out the order of an investigation  <-  tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks
+CAUGHT  the prompt leaves out the markers  <-  tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks

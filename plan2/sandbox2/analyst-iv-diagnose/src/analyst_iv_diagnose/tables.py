@@ -1,8 +1,8 @@
 # Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
 # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
 # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
-# New here: events_table, fit_line, support_line, window_before, gate_line, named_cause_row,
-# free_text_notice.
+# New here: events_table, fit_line, support_line, data_needs_line, window_before, gate_line,
+# named_cause_row, free_text_notice.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -36,7 +36,13 @@ from analyst_iv_diagnose.gates import (
 from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
-from analyst_iv_diagnose.parameters import DURATION_WEEKS, PARAMETERS, SHARE_PERCENT, WITHIN_DAYS
+from analyst_iv_diagnose.parameters import (
+    DURATION_WEEKS,
+    K_WEEKS,
+    PARAMETERS,
+    SHARE_PERCENT,
+    WITHIN_DAYS,
+)
 from analyst_iv_diagnose.periods import DateRange, PeriodError
 from analyst_iv_diagnose.premise import NO_EVENT, NOT_STATED
 from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
@@ -766,6 +772,21 @@ def support_line(sentence: Sentence, *, fall: bool) -> str:
         f"  - support: {scope} is {'higher' if fall else 'lower'} in the holdout than in the "
         f"exposed group after {expect.duration_weeks} weeks, with {expect.share_percent}% of the "
         "scope held out"
+    )
+
+
+def data_needs_line(check: str, *, k_weeks: int = K_WEEKS) -> str:
+    """What a typed `run_check` needs to be read, written from its check alone, as a list item
+    like the support line: a rollback or a pause needs the scope's series for `7 * k_weeks` days
+    before the action and the days after it; any other check needs the exposed and the held-out
+    counts of the scope and the metric, per day."""
+    if check in ("rollback", "pause"):
+        return (
+            f"  - data needs: a series of the scope for {7 * k_weeks} days before the action "
+            "and the days after it"
+        )
+    return (
+        "  - data needs: the exposed and the held-out counts of the scope, and the metric, per day"
     )
 
 

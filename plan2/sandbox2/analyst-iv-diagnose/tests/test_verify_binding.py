@@ -263,9 +263,9 @@ CASES: dict[str, tuple[str, list[str], dict[str, Any], str | None]] = {
         "D5 event differs",
     ),
     "the date of another event is no name": (
-        "iOS 3.4 precedes 2026-11-26.",
-        [EVENT5],
-        {"section": "coincides", "kind": "coincides", "metric": None, "event": "ev5"},
+        "iOS fell 12.07% on 2026-11-26.",
+        [split(IOS, "own_change_pct")],
+        {"segment": IOS},
         None,
     ),
     "an event name holds a segment value": (

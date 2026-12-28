@@ -148,7 +148,9 @@ def refusals(section: str, kind: str, location: str) -> list[str]:
         action=None,
     )
     found = check_binding(DraftReport(sentences=(sentence,)), ledger, CLOSED)
-    return [f"{problem.code} {problem.message}" for problem in found]
+    # A sentence that cites an event is read frame by frame (D13): that rule has its own tests
+    # (tests/test_event_frames.py), and the placeholder text here is no frame.
+    return [f"{problem.code} {problem.message}" for problem in found if problem.code != "D13"]
 
 
 @pytest.mark.parametrize("section", TABLE)

@@ -1,0 +1,23 @@
+B, C = "verify_binding.py", "verify_claims.py"
+M2 = [
+ ("the days at least A not read", B, '        ("the days with at least that many", "a", reading.count("n_days_at_least")),\n', "", "the number of days with at least that many events (A) is not read"),
+ ("F3 figure not read", B, '        lines += _slot("the number of days", given["n"], entry, sign)\n', "", "the number of days of F3 is not read against the lag"),
+ ("another event's name may begin", B, "rf\"(?:{noun})?{re.escape(event.name)}(?!\\w)\"", "rf\"(?:{noun})?(?:{'|'.join(re.escape(e.name) for e in events)})(?!\\w)\"", "a sentence about an event may begin with the name of any event"),
+ ("a clause that is no frame passes", B, "        if not found:\n            what = ", "        if not found:\n            break\n            what = ", "a clause that is no frame is left unread"),
+ ("the onset day at any lag from 0", B, "        right = lag == 0\n", "        right = lag is not None and lag >= 0\n", "the onset-day form is allowed at a lag above 0"),
+ ("daily installs clause dropped", B, 'r"the (?:daily )?installs of the scope were not read"', 'r"the installs of the scope were not read"', "`the daily installs of the scope were not read` is no clause of F4"),
+ ("rise statement dropped", B, "|rose [0-9][0-9.,]*", "|roze [0-9][0-9.,]*", "the installs statement of a rise is no clause of F4"),
+ ("installs statement dropped", B, "(_NOT_READ.fullmatch(clause) or _INSTALLS.fullmatch(clause))", "_NOT_READ.fullmatch(clause)", "the installs statement is no clause of F4"),
+ ("only coincides read", B, 'if sentence.kind not in ("describes", "coincides"):\n        return []\n    ids =', 'if sentence.kind not in ("coincides",):\n        return []\n    ids =', "a sentence of kind describes is not read frame by frame"),
+ ("acts read too", B, 'if sentence.kind not in ("describes", "coincides"):\n        return []\n    ids =', 'if sentence.kind not in ("describes", "coincides", "acts"):\n        return []\n    ids =', "a sentence of kind acts is read frame by frame too"),
+ ("a sentence about no event is read", B, "event = next((e for e in events if ids and e.id == ids[0]), None)", "event = next((e for e in events if not ids or e.id == ids[0]), None)", "a sentence that is about no event is read against the first event"),
+ ("after registered alone", C, 'r"|[0-9]+\\s+days?\\s+after\\s+the\\s+onset\\s+of"', 'r"|after"', "`after` is registered wherever it stands in an event sentence"),
+ ("precedes registered alone", C, 'r"(?<!\\w)(?:precedes\\s+the\\s+onset\\s+of|', 'r"(?<!\\w)(?:precedes|', "`precedes` is registered wherever it stands in an event sentence"),
+ ("F4 tail not registered", C, 'r"|a\\s+cause\\s+that\\s+is\\s+not\\s+logged\\s+cannot\\s+be\\s+found)(?!\\w)"', 'r")(?!\\w)"', "the last words of F4 are no registered phrase"),
+ ("coincides with not a coincidence word", C, '_COINCIDENCE: Final = (\n    "coincides with",\n    "coincide with",', '_COINCIDENCE: Final = (\n    "coincide with",', "`coincides with` is no word of the frames' class"),
+ ("coincide with not a coincidence word", C, '_COINCIDENCE: Final = (\n    "coincides with",\n    "coincide with",', '_COINCIDENCE: Final = (\n    "coincides with",', "`coincide with` is no word of the frames' class"),
+ ("enumeration exempt in an event sentence", C, '        return _said("singling", "D13", _words("singling", plain, own))\n    return', '        return _said("singling", "D13", _words("singling", _ENUMERATION.sub(" ", plain), own))\n    return', "the enumeration of D5 is allowed in a sentence about an event"),
+ ("singling-out words refused everywhere", C, '_words("the only", _ENUMERATION.sub(" ", plain), own))', '_words("singling", _ENUMERATION.sub(" ", plain), own))', "every singling-out word is refused outside a sentence about an event"),
+ ("absence form refused whatever it cites", C, "    if counts and all(e.value == 0 for e in counts):\n        return []\n    return _said(\"absence\"", "    if False:\n        return []\n    return _said(\"absence\"", "an absence form is refused even when the cited count reads 0"),
+ ("only not listed", C, '"only", "sole", "single", "alone", "no other", "uniquely", "unique", "lone"', '"sole", "single", "alone", "no other", "uniquely", "unique", "lone"', "`only` is dropped from the singling-out words"),
+]

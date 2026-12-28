@@ -10,7 +10,16 @@ taken out of the text first, a value that is an ordinary word counts only betwee
 S alone has the sign. D9: the split words are of kind `accounts`, which cites a share that is not
 withheld and has the sign the words need. D11: a segment's range is its own entry. A hypothesis
 cites an entry that its `predicts` reads, when one is written, and the entries it reads are of
-the metric it reads.
+the metric it reads. D13: a sentence about an event (it declares one, cites an `event` entry or
+writes a name or an id of one) of kind `describes` or `coincides` begins with the event's name
+(`The release` may stand before it), then at most one apposition of the event's own words, then
+only frames joined by `and`, a comma or a semicolon: `is dated <date>`, `has scope <scope>`, the
+lag (`precedes the onset of <series> by <N> days`, `is dated on the onset day of <series>`, `is
+dated <date>, <N> days after the onset of <series>`, by the sign of `lag_start`) and the filter of
+the candidates (`is one of <N> listed events, ...`). Each figure, date, scope and series of a
+frame is the one the entry it names holds; `days` reads `day` after the figure 1; the lag and the
+filter need the evidence level 1, `in_window` and `scope_moved` both `yes`; the filter ends with one
+of the three clauses about the installs, whose slots a later check reads.
 
 A problem line starts with the words that name its fault, which the rows of the rules assert; a
 sentence has at most MAX_PROBLEM_LINES lines and then one that counts the rest. A line names
@@ -20,6 +29,7 @@ entries by id and never prints a withheld entry's text or value.
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Final
@@ -74,6 +84,38 @@ _ACCOUNTS: Final = re.compile(r"\baccounts for\b", re.IGNORECASE)
 _CONCENTRATED: Final = re.compile(r"\bis concentrated in\b", re.IGNORECASE)
 _OFFSETS: Final = re.compile(r"\boffsets\b", re.IGNORECASE)
 
+_DATE: Final = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+_JOIN: Final = re.compile(r"\s*[,;]\s*|\s+and\s+")
+_END: Final = r"(?=\s*[,;]|\s+and\s|$)"  # a frame ends before a join or at the end of the text
+_WORD: Final = re.compile(r"\w+(?:[.'-]\w+)*")
+_SMALL: Final = frozenset({"a", "an", "the", "with", "and", "of", "for", "in", "on", "to"})
+_NOT_READ: Final = re.compile(r"the (?:daily )?installs of the scope were not read")
+_INSTALLS: Final = re.compile(
+    rf"[^;]+? installs (?:fell [0-9][0-9.,]*\s*% and were below|rose [0-9][0-9.,]*\s*% and were "
+    rf"above) the same weekday of the base week on [0-9]+ of the [0-9]+ days?, first on {_DATE}"
+)
+# The frames, in the order they are tried: the longer `is dated` first.
+_FRAMES: Final = (
+    (
+        "F6",
+        rf"is dated (?P<date>{_DATE}), (?P<n>[0-9]+) (?P<day>days?) after the onset of "
+        rf"(?P<series>.+?){_END}",
+    ),
+    ("F1", rf"is dated (?P<date>{_DATE})(?!\w)"),
+    ("F3", rf"is dated on the onset day of (?P<series>.+?){_END}"),
+    ("F2", rf"has scope (?P<scope>.+?){_END}"),
+    ("F3", r"precedes the onset of (?P<series>.+?) by (?P<n>[0-9]+) (?P<day>days?)(?!\w)"),
+    (
+        "F4",
+        r"is one of (?P<n>[0-9]+) listed events, (?P<k1>[0-9]+) of them within (?P<l>[0-9]+) "
+        r"(?P<ld>days?) before the onset, (?P<k2>[0-9]+) of them in a scope that moved with the "
+        r"net change; the same filter names at least (?P<k1b>[0-9]+) of the listed events on "
+        r"(?P<a>[0-9]+) of the (?P<b>[0-9]+) (?P<bd>days?) of the two windows; "
+        r"(?:(?P<installs>.+?); )?a cause that is not logged cannot be found(?!\w)",
+    ),
+)
+_FRAME_PATTERNS: Final = tuple((name, re.compile(text, re.IGNORECASE)) for name, text in _FRAMES)
+
 _Line = tuple[str, str]  # a problem line: the rule id and the message
 
 
@@ -97,11 +139,14 @@ class _Event:
     id: str
     scope: str | None
     name: str
+    dates: str
+    kind: str  # the kind's noun: `release`, `bank holiday` for bank_holiday
+    words: frozenset[str]  # the words of its kind, name and description
 
 
 def _events(ledger: Ledger) -> list[_Event]:
     """The events of the log: `ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new tutorial`
-    is ev5, of the scope platform=iOS, named iOS 3.4."""
+    is ev5, a release dated 2026-11-19 of the scope platform=iOS, named iOS 3.4."""
     found = []
     for entry in ledger:
         if family_of(entry.location) != "event":
@@ -111,7 +156,10 @@ def _events(ledger: Ledger) -> list[_Event]:
             continue
         fields = entry.text.split(" | ")
         scope = fields[3] if len(fields) == 5 else None
-        found.append(_Event(keys["ev"], scope, fields[-1].partition(": ")[0]))
+        kind = fields[2].replace("_", " ") if len(fields) > 2 else ""
+        dates = fields[1] if len(fields) > 1 else ""
+        words = frozenset(_WORD.findall(f"{kind} {fields[-1]}".casefold()))
+        found.append(_Event(keys["ev"], scope, fields[-1].partition(": ")[0], dates, kind, words))
     return found
 
 
@@ -490,9 +538,282 @@ def _prediction(sentence: Sentence, cited: list[_Cited], ledger: Ledger) -> list
     ]
 
 
+@dataclass(frozen=True)
+class _Reading:
+    """What the frames of one sentence are read against: its event, the series of the event's
+    relation (the declared segment, else `all`, else the first) and the entries a frame names."""
+
+    sentence: Sentence
+    event: _Event
+    held: list[_Cited]
+    seg: str | None
+
+    def entry(self, family: str, **keys: str) -> Entry | None:
+        if self.sentence.windows is not None and family in ("relation", "candidates"):
+            keys["win"] = self.sentence.windows
+        found = [
+            c
+            for c in self.held
+            if c.family == family and all(c.keys.get(key) == value for key, value in keys.items())
+        ]
+        found.sort(key=lambda c: c.keys.get("metric") != self.sentence.metric)
+        return found[0].entry if found else None
+
+    def relation(self, stat: str) -> Entry | None:
+        if self.seg is None:
+            return None
+        return self.entry("relation", ev=self.event.id, seg=self.seg, stat=stat)
+
+    def count(self, stat: str) -> Entry | None:
+        return None if self.seg is None else self.entry("candidates", seg=self.seg, stat=stat)
+
+
+def _held(ledger: Ledger) -> list[_Cited]:
+    """The entries that the frames read: relations, candidates, coverage and parameters."""
+    found = []
+    for entry in ledger:
+        family = family_of(entry.location)
+        if family in ("relation", "candidates", "coverage", "parameters"):
+            found.append(_Cited(entry, family, parse(entry.location).keys))
+    return found
+
+
+def _series(seg: str) -> str:
+    """How a frame names a series: `the total` for `all`, else the values of its segment."""
+    return "the total" if seg == "all" else " ".join(p.partition("=")[2] for p in seg.split(";"))
+
+
+def _slot(what: str, written: str, entry: Entry | None, sign: int = 1) -> list[_Line]:
+    """A figure of a frame is the figure of the entry it names (its magnitude, for `sign` -1)."""
+    if entry is None or entry.withheld or entry.value is None:
+        return [("D13", f"frame slot: {what} has no entry in the ledger to be read against")]
+    if float(written) == sign * entry.value:
+        return []
+    return [("D13", f"frame slot: {what} writes {written}, but {entry.id} reads {entry.text}")]
+
+
+def _day(what: str, figure: str, word: str) -> list[_Line]:
+    """`day` stands after the figure 1 and `days` after every other."""
+    right = "day" if int(figure) == 1 else "days"
+    if word.lower() == right:
+        return []
+    return [
+        (
+            "D13",
+            f"frame day: {what} writes {figure} {word}; `day` stands after the figure 1 and "
+            f"`days` after every other, so write {figure} {right}",
+        )
+    ]
+
+
+def _lag(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
+    """F3 at a lag above 0 or on the onset day (at 0) and F6 (below 0): the form that the sign of
+    `lag_start` takes, its figure, its date and its series."""
+    entry = reading.relation("lag_start")
+    lag = None if entry is None or entry.withheld else entry.value
+    if given["date"] is not None:
+        form, need, sign = "F6", "a lag below 0", -1
+        right = lag is not None and lag < 0
+    elif given["n"] is not None:
+        form, need, sign = "F3", "a lag of at least 1 day", 1
+        right = lag is not None and lag >= 1
+    else:
+        form, need, sign = "F3", "a lag of 0", 1
+        right = lag == 0
+    lines: list[_Line] = []
+    if lag is None:
+        lines += _slot("the lag", given["n"] or "0", entry)
+    elif not right:
+        lines.append(
+            (
+                "D13",
+                f"frame {form}: this form needs {need}, and the lag_start of the relation reads "
+                f"{lag:g}: write `precedes the onset of <series> by <N> days` above 0, `is dated "
+                "on the onset day of <series>` at 0 and `is dated <date>, <N> days after the "
+                "onset of <series>` below 0",
+            )
+        )
+    elif given["n"] is not None:
+        lines += _slot("the number of days", given["n"], entry, sign)
+        lines += _day("the lag", given["n"], str(given["day"]))
+    if given["date"] is not None:
+        lines += _date(reading, given["date"])
+    wanted = _series(reading.seg or reading.sentence.segment or "all")
+    if given["series"] != wanted:
+        lines.append(
+            (
+                "D13",
+                f"frame slot: the series is {given['series']}, but the relation of "
+                f"{reading.event.id} is of {wanted}",
+            )
+        )
+    return lines
+
+
+def _date(reading: _Reading, written: str) -> list[_Line]:
+    if written in reading.event.dates:
+        return []
+    return [
+        (
+            "D13",
+            f"frame slot: the date is {written}, but {reading.event.id} is dated "
+            f"{reading.event.dates}",
+        )
+    ]
+
+
+def _level(reading: _Reading) -> list[_Line]:
+    """F3 and F4 need the evidence level 1: the event in the window, and a scope that moved."""
+    lines: list[_Line] = []
+    for stat in ("in_window", "scope_moved"):
+        entry = reading.relation(stat)
+        if entry is not None and entry.text != "yes":
+            lines.append(
+                (
+                    "D13",
+                    f"not in window: the lag and the filter need the evidence level 1, and "
+                    f"{entry.id} ({stat}) does not read yes",
+                )
+            )
+    return lines
+
+
+def _filter(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
+    """F4: each figure is the entry it names, `days` after the figure 1 reads `day`, and the clause
+    of the installs is one of three."""
+    sources = (
+        ("the number of listed events", "n", reading.entry("coverage", stat="events_listed")),
+        ("the events within L days before the onset", "k1", reading.count("n_in_L")),
+        ("L", "l", reading.entry("parameters", name="L", stat="value")),
+        ("the events in a scope that moved", "k2", reading.count("n_window_scope")),
+        ("the events that `at least` repeats", "k1b", reading.count("n_in_L")),
+        ("the days with at least that many", "a", reading.count("n_days_at_least")),
+        ("the days checked", "b", reading.count("n_days_checked")),
+    )
+    lines: list[_Line] = []
+    for what, key, entry in sources:
+        lines += _slot(what, str(given[key]), entry)
+    lines += _day("the window of L days", str(given["l"]), str(given["ld"]))
+    lines += _day("the days checked", str(given["b"]), str(given["bd"]))
+    clause = given["installs"]
+    if clause is None or not (_NOT_READ.fullmatch(clause) or _INSTALLS.fullmatch(clause)):
+        lines.append(
+            (
+                "D13",
+                "installs clause: the filter's third clause is the installs statement (`<series> "
+                "installs fell <x>% and were below the same weekday of the base week on <d> of "
+                "the <w> days, first on <date>`, or rose and above), `the daily installs of the "
+                "scope were not read` or `the installs of the scope were not read`",
+            )
+        )
+    return lines
+
+
+def _frame(reading: _Reading, name: str, given: Mapping[str, str | None]) -> list[_Line]:
+    event = reading.event
+    if name == "F1":
+        return _date(reading, str(given["date"]))
+    if name == "F2":
+        if given["scope"] == event.scope:
+            return []
+        return [
+            (
+                "D13",
+                f"frame slot: the scope is {given['scope']}, but {event.id} has scope "
+                f"{event.scope}",
+            )
+        ]
+    return _lag(reading, given) if name in ("F3", "F6") else _filter(reading, given)
+
+
+def _frames(
+    sentence: Sentence,
+    cited: list[_Cited],
+    events: list[_Event],
+    written: set[str],
+    held: list[_Cited],
+) -> list[_Line]:
+    """D13. A sentence about an event, of kind `describes` or `coincides`, begins with the event's
+    name and holds at most one apposition of its own words and then frames joined by `and`, a
+    comma or a semicolon; each frame is read against the entries it names."""
+    if sentence.kind not in ("describes", "coincides"):
+        return []
+    ids = [sentence.event] if sentence.event is not None else sorted(written)
+    ids = ids or [c.keys["ev"] for c in cited if c.family == "event"]
+    event = next((e for e in events if ids and e.id == ids[0]), None)
+    if event is None:
+        return []
+    segs = {c.keys["seg"] for c in held if c.family == "relation" and c.keys["ev"] == event.id}
+    seg = next((s for s in (sentence.segment, "all") if s in segs), min(segs, default=None))
+    reading = _Reading(sentence, event, held, seg)
+    text = " ".join(sentence.text.split()).removesuffix(".")
+    noun = f"(?i:the {re.escape(event.kind)}) " if event.kind else ""
+    begin = re.compile(rf"(?:{noun})?{re.escape(event.name)}(?!\w)", re.IGNORECASE).match(text)
+    if begin is None:
+        return [
+            (
+                "D13",
+                f"frame: the sentence begins with `{text[:30]}`; a sentence about {event.id} "
+                f"begins with its name, {event.name}, which `The {event.kind}` may precede",
+            )
+        ]
+    lines: list[_Line] = []
+    pos = begin.end()
+    if text[pos : pos + 1] == ",":
+        close = text.find(",", pos + 1)
+        close = len(text) if close < 0 else close
+        words = _WORD.findall(text[pos + 1 : close].casefold())
+        if foreign := [w for w in words if w not in event.words | _SMALL]:
+            lines.append(
+                (
+                    "D13",
+                    f"frame apposition: {', '.join(foreign)} are no words of the {event.kind}'s "
+                    f"kind, name or description ({event.id})",
+                )
+            )
+        pos = close + 1
+    used: set[str] = set()
+    while True:
+        pos += len(text[pos:]) - len(text[pos:].lstrip())
+        found = [(n, m) for n, pattern in _FRAME_PATTERNS if (m := pattern.match(text, pos))]
+        if not found:
+            what = "no frame" if pos < len(text) else "no frame at all"
+            lines.append(
+                (
+                    "D13",
+                    f"frame: {what} of D13 stands at `{text[pos : pos + 30]}`; after the name "
+                    "come frames (is dated, has scope, precedes the onset of, is one of) joined "
+                    "by and, a comma or a semicolon",
+                )
+            )
+            break
+        name, match = found[0]
+        used.add(name)
+        lines += _frame(reading, name, defaultdict(lambda: None, match.groupdict()))
+        pos = match.end()
+        if pos >= len(text):
+            break
+        join = _JOIN.match(text, pos)
+        if join is None or join.end() >= len(text):
+            lines.append(
+                (
+                    "D13",
+                    f"frame: `{text[pos : pos + 30]}` follows a frame, and only `and`, a comma or "
+                    "a semicolon joins one to the next",
+                )
+            )
+            break
+        pos = join.end()
+    if used & {"F3", "F4"}:
+        lines += _level(reading)
+    return lines
+
+
 def check_binding(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tuple[Problem, ...]:
-    """Return one Problem per violation of D5, D9 and D11, each with where = the sentence id."""
+    """Return one Problem per violation of D5, D9, D11 and D13, each with where = the sentence
+    id."""
     events = _events(ledger)
+    held = _held(ledger)
     problems: list[Problem] = []
     for sentence in report.sentences:
         cited = _cited(sentence, ledger)
@@ -512,6 +833,7 @@ def check_binding(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tu
             *_split_words(sentence, cited, written),
             *_range(sentence, cited),
             *_prediction(sentence, cited, ledger),
+            *_frames(sentence, cited, events, written, held),
         ]
         if len(lines) > MAX_PROBLEM_LINES:
             rest = len(lines) - MAX_PROBLEM_LINES

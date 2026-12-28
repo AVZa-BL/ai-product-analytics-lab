@@ -3,7 +3,7 @@
 # Adapted here: REPORT_VERSION, OUTPUT_NAMES, render_markdown, _headline, _inputs, _mapping,
 # _questions, _entry, _sentence, _sentences, _attempt_line, _provenance, _attempts_json,
 # _dropped_json, _gates_json, render_json, missing_blockers, write_outputs.
-# New here: _blocks, _gate_blocks, _write_part.
+# New here: _blocks, _gate_blocks, _write_part, _fell.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.
 
@@ -32,13 +32,14 @@ from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Dropped, Sentence
 from analyst_iv_diagnose.gates import ACTIONS, EventGate, Gates
 from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import InputRecord, Ledger
-from analyst_iv_diagnose.locations import family_of, make
+from analyst_iv_diagnose.locations import family_of, make, parse
 from analyst_iv_diagnose.parameters import Parameter, Section
 from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.tables import (
     checks_table,
     code_span,
+    data_needs_line,
     events_table,
     fit_line,
     free_text_notice,
@@ -54,6 +55,7 @@ from analyst_iv_diagnose.tables import (
     parameters_table,
     range_table,
     split_tables,
+    support_line,
     window_before,
 )
 from analyst_iv_diagnose.tables import escape_prose as escape_prose  # re-exported
@@ -204,11 +206,23 @@ def _entry(ledger: Ledger, cite: str) -> str:
     return f"{entry.id} [{entry.trust}] {escape_prose(text)}"
 
 
+def _fell(diagnosis: Diagnosis) -> bool:
+    """Whether the headline fell: the sign of the change of its metric over the whole."""
+    for entry in diagnosis.ledger:
+        if family_of(entry.location) != "movement":
+            continue
+        keys = parse(entry.location).keys
+        if keys["seg"] == "all" and keys["stat"] == "change_pct":
+            return entry.value is not None and entry.value < 0
+    return False
+
+
 def _sentence(diagnosis: Diagnosis, sentence: Sentence) -> list[str]:
     """The sentence with its kind, segment and event, a line for each entry it cites (each once)
     and, for a hypothesis in Reasons, its fit line. A recommendation of a free-text action is
-    followed by the notice, and one that names an event the gates hold by the gate of that event,
-    in its final form, after a blank line."""
+    followed by the notice. One that names an event the gates hold is followed by the gate of that
+    event, in its final form, after a blank line; a typed `run_check` of an event whose gate is
+    open has its support line and its data-needs line before it."""
     tags = [
         sentence.kind,
         *(escape_prose(tag) for tag in (sentence.segment, sentence.event) if tag),
@@ -222,8 +236,14 @@ def _sentence(diagnosis: Diagnosis, sentence: Sentence) -> list[str]:
         if sentence.action == "product_action":
             lines.append(f"  {free_text_notice()}")
         if gates is not None and sentence.action in ("run_check", "product_action"):
-            if any(held.ev == sentence.event for held in gates.events):
-                lines += ["", *gate_line(gates, sentence.event, final=True)]
+            held = next((gate for gate in gates.events if gate.ev == sentence.event), None)
+            if held is not None:
+                if held.open and sentence.action == "run_check" and sentence.expect:
+                    lines += [
+                        support_line(sentence, fall=_fell(diagnosis)),
+                        data_needs_line(sentence.check or ""),
+                    ]
+                lines += ["", *gate_line(gates, held.ev, final=True)]
     return lines
 
 

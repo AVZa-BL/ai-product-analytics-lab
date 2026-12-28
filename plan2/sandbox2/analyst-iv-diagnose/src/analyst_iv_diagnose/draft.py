@@ -3,6 +3,7 @@
 # _one_of.
 # Adapted here: SECTIONS, _NONE, draft_schema, Sentence, _sentence, parse_report, check_sizes,
 # _SYSTEM, build_request.
+# New here: ACT_MARKERS.
 """The typed sentence, the closed sets of a run and the draft prompt.
 
 A sentence has fourteen fields, every one required, with `none` where a field is unused (the API
@@ -500,6 +501,16 @@ def first_lines(lines: Sequence[str]) -> list[str]:
 
 
 _CAPPED = [f"{section} {cap}" for section, cap in MAX_SENTENCES.items()]
+# The relative and purpose markers that the first clause of a free-text product action never holds
+# (D16): a clause that has them says what the action is for or what it does to the movement.
+ACT_MARKERS: Final = tuple(
+    (
+        "that, which, whose, who, whom, so that, in order to, make, makes, made, making, "
+        "the problem, the issue, the culprit, behind, to undo, to stop, to restore, to reverse, "
+        "to fix, to prevent, to recover, to raise, to improve, to end, to halt, to avoid, "
+        "to protect, to reclaim, to bring back, to get back, to win back"
+    ).split(", ")
+)
 _CAPS = f"{', '.join(_CAPPED[:-1])} and {_CAPPED[-1]}"
 _SECTION_LINES = "\n".join(
     f"- {section}: kinds {', '.join(rule.kinds)}; cites "
@@ -556,6 +567,19 @@ _SYSTEM = (
     "- Evidence: cite every sentence; quote numbers exactly as the evidence writes them; never "
     "compute (no sum, difference, ratio, rounding or conversion of your own: a number that no "
     "cited entry holds is refused). An entry marked WITHHELD is never cited.\n"
+    "- Reasons and actions: a hypothesis in reasons reads `<subject> is one hypothesis for "
+    "<object>.` and nothing more. A product action is written only for an event whose gate.state "
+    "reads open, after an investigate sentence (a read_source of a source of the rival's cause "
+    "kind, declared for the event's segment) for every rival that its gate line lists. It cites "
+    "the gate entries of the event, states both overlap counts and L, says the log may be "
+    "incomplete and names each phrase of gate.unread as not checked. A typed run_check reads "
+    "`Run a <check> of <event name> for <share>% of <scope> for <weeks> weeks` (holdout, ramp, "
+    "experiment) or `Run a <check> of <event name> and read the move within <days> days` "
+    "(rollback, pause), then `;` and its statements, and its expect repeats the share, the weeks "
+    "or the days it writes. A free-text product_action is kind acts, with check, predicts and "
+    "expect none; its first clause names the event once and no clause holds any of these words: "
+    f"{', '.join(ACT_MARKERS)}; every other clause is a frame or a statement. Code prints the "
+    "gate line and a notice beside it, which a person reads before the action is used.\n"
     "- The statement after the ledger: code writes it from the data checks, the usual range, the "
     "blockers and the change log. Say no more than it allows, and write a recommendation only "
     "with an action that it lists as allowed."

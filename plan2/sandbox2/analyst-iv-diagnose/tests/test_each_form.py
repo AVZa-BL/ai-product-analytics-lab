@@ -4,9 +4,10 @@ The forms are data copied from the contract (tests/data/forms/*.json), never rea
 of the code, so a form dropped from a list, or a list that stops being searched, fails here. A
 file holds the `frames` (the typed fields and cites of a sentence, by class) and the `forms`:
 a class, the form and the sentence it stands in (`{form}` is the form, `{Form}` the same with a
-capital for the start of a sentence). Each sentence is typed as the rules' rows are, built on the
-fixture its frame names and run through the check of the words alone; it is met when a problem
-begins with the frame's phrase. A later task adds a file and no test.
+capital for the start of a sentence; a frame may hold the `context` that its forms share). Each
+sentence is typed as the rules' rows are, built on the fixture its frame names and run through the
+check of the words and the check of the reasons and actions; it is met when a problem begins with
+the frame's phrase. A later task adds a file and no test.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from typing import Any
 import pytest
 
 from analyst_iv_diagnose.verify_claims import check_claims
+from analyst_iv_diagnose.verify_reasons import check_reasons
 from tests.rules_harness import fixture, refusal, typed
 
 FORMS = Path(__file__).parent / "data" / "forms"
@@ -44,8 +46,9 @@ def load_forms() -> dict[str, dict[str, Any]]:
         for record in data["forms"]:
             form = record["form"]
             capital = form[:1].upper() + form[1:]
-            text = record["context"].replace("{form}", form).replace("{Form}", capital)
-            frame = data["frames"][record["class"]]
+            frame = dict(data["frames"][record["class"]])
+            context = record.get("context") or frame.pop("context")
+            text = context.replace("{form}", form).replace("{Form}", capital)
             found[f"{record['class']}:{form}"] = {
                 **_PLAIN,
                 **frame,
@@ -65,7 +68,8 @@ def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
     report = typed(row)
     problems = [
         problem
-        for problem in check_claims(report, fx.ledger, fx.closed, fx.gates)
+        for check in (check_claims, check_reasons)
+        for problem in check(report, fx.ledger, fx.closed, fx.gates)
         if problem.where == report.sentences[-1].id
     ]
 
