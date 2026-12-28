@@ -1,0 +1,8 @@
+[
+ {
+  "change": "players: the columns are taken by position",
+  "caught_by": "tests/test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day",
+  "caught": true,
+  "returncode": 1
+ }
+]

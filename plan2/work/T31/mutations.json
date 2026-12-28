@@ -1,0 +1,262 @@
+[
+ {
+  "change": "players: a missing column is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]",
+  "caught": true
+ },
+ {
+  "change": "players: the missing columns are named in the reverse order",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]",
+  "caught": true
+ },
+ {
+  "change": "players: another column is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[any-other-column]",
+  "caught": true
+ },
+ {
+  "change": "players: the date and the first_seen columns are swapped",
+  "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+  "caught": true
+ },
+ {
+  "change": "players: a date cell that is not ISO is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+  "caught": true
+ },
+ {
+  "change": "players: a first_seen cell that is not ISO is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-first_seen-that-is-not-iso]",
+  "caught": true
+ },
+ {
+  "change": "players: an empty cell is shown as nothing",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-date]",
+  "caught": true
+ },
+ {
+  "change": "players: a player twice on one date is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-twice-on-one-date]",
+  "caught": true
+ },
+ {
+  "change": "players: a player on a second date is read as listed twice",
+  "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+  "caught": true
+ },
+ {
+  "change": "players: a second first_seen of a player is not refused",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-with-two-first_seen-dates]",
+  "caught": true
+ },
+ {
+  "change": "players: rows are numbered from 1",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+  "caught": true
+ },
+ {
+  "change": "players: 19 problems are kept",
+  "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught": true
+ },
+ {
+  "change": "players: 21 problems are kept",
+  "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught": true
+ },
+ {
+  "change": "players: a single problem is told with the count",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+  "caught": true
+ },
+ {
+  "change": "players: a day is returned as a plain set",
+  "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+  "caught": true
+ },
+ {
+  "change": "players: the set of the day is copied sorted at every row (quadratic)",
+  "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+  "caught": true
+ },
+ {
+  "change": "players: a first_seen is the date of the row",
+  "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the day pair is not offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-sum-additive]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a mean on days is not offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-mean-additive]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a weekly distinct headline is not offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-additive]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the mean of a week's daily values is offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-mean-additive]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a weekly distinct headline is offered on days",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-as_given-additive]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: any headline kind is offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a retention headline is offered",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the transitions come back as W0 then W1",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: W1 is read from the base window's first day",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: W0 is read from the current window's first day",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: W1 starts from the window before the base",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a new player is first seen after the day the window opens",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a resurrected player may be first seen on the day the window opens",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a resurrected player counts without the first_seen test",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: retained players are those active in either window",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: churned players are those only in the later window",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: new players are counted among those not active before",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a window is its first day only",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a window is seven days from its first day",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the players of a window are those of its last day",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the quick ratio is a float",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the quick ratio is 0 without churn",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the quick ratio leaves out the resurrected",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the quick ratio is none without any inflow",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the first identity is not asserted",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+  "caught": true
+ },
+ {
+  "change": "In lifecycle._flows, the identities field no longer asserts that the size of the earlier set equals retained plus churned.",
+  "caught_by": "an equivalent change: retained (earlier and later) and churned (earlier and not later) split the earlier set whatever the data, so no players file can fail that identity; the line stays because the contract asserts both identities.",
+  "caught": false
+ },
+ {
+  "change": "lifecycle: the identities hold when either does",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the identity compares the later set with the earlier one",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the sizes of the two sets are swapped",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: the label of a transition is always W1",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+  "caught": true
+ },
+ {
+  "change": "players: a first_seen that fails after a bad date is not counted",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[two-cells-of-one-row-are-two]",
+  "caught": true
+ },
+ {
+  "change": "players: the conflicting first_seen names the row's own date",
+  "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-with-two-first_seen-dates]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: a day with no players is an error",
+  "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+  "caught": true
+ },
+ {
+  "change": "lifecycle: no aggregation is offered on days",
+  "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-None-additive]",
+  "caught": true
+ },
+ {
+  "change": "players: the columns are taken by position",
+  "caught_by": "test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day",
+  "caught": true
+ }
+]

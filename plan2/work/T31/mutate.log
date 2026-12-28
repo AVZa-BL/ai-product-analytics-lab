@@ -1,0 +1,48 @@
+CAUGHT  players: a missing column is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]
+CAUGHT  players: the missing columns are named in the reverse order  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]
+CAUGHT  players: another column is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[any-other-column]
+CAUGHT  players: the date and the first_seen columns are swapped  <- tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds
+CAUGHT  players: a date cell that is not ISO is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]
+CAUGHT  players: a first_seen cell that is not ISO is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-first_seen-that-is-not-iso]
+CAUGHT  players: an empty cell is shown as nothing  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-date]
+CAUGHT  players: a player twice on one date is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-twice-on-one-date]
+CAUGHT  players: a player on a second date is read as listed twice  <- tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds
+CAUGHT  players: a second first_seen of a player is not refused  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-with-two-first_seen-dates]
+CAUGHT  players: rows are numbered from 1  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]
+CAUGHT  players: 19 problems are kept  <- tests/test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+CAUGHT  players: 21 problems are kept  <- tests/test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+CAUGHT  players: a single problem is told with the count  <- tests/test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]
+MISSED  players: the count of cells is the count of rows
+CAUGHT  players: a day is returned as a plain set  <- tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds
+CAUGHT  players: the set of the day is copied sorted at every row (quadratic)  <- tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds
+CAUGHT  players: a first_seen is the date of the row  <- tests/test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds
+CAUGHT  lifecycle: the day pair is not offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-sum-additive]
+CAUGHT  lifecycle: a mean on days is not offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-mean-additive]
+CAUGHT  lifecycle: a weekly distinct headline is not offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-additive]
+CAUGHT  lifecycle: the mean of a week's daily values is offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-mean-additive]
+CAUGHT  lifecycle: a weekly distinct headline is offered on days  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-as_given-additive]
+CAUGHT  lifecycle: any headline kind is offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]
+CAUGHT  lifecycle: a retention headline is offered  <- tests/test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]
+CAUGHT  lifecycle: the transitions come back as W0 then W1  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: W1 is read from the base window's first day  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: W0 is read from the current window's first day  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: W1 starts from the window before the base  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: a new player is first seen after the day the window opens  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: a resurrected player may be first seen on the day the window opens  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: a resurrected player counts without the first_seen test  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: retained players are those active in either window  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: churned players are those only in the later window  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: new players are counted among those not active before  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]
+CAUGHT  lifecycle: a window is its first day only  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]
+CAUGHT  lifecycle: a window is seven days from its first day  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: the players of a window are those of its last day  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]
+CAUGHT  lifecycle: the quick ratio is a float  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: the quick ratio is 0 without churn  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]
+CAUGHT  lifecycle: the quick ratio leaves out the resurrected  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: the quick ratio is none without any inflow  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]
+CAUGHT  lifecycle: the first identity is not asserted  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]
+MISSED  lifecycle: the second identity is not asserted
+CAUGHT  lifecycle: the identities hold when either does  <- tests/test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]
+CAUGHT  lifecycle: the identity compares the later set with the earlier one  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: the sizes of the two sets are swapped  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
+CAUGHT  lifecycle: the label of a transition is always W1  <- tests/test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it
