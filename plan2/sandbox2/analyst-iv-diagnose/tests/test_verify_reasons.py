@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import Any
 
 import pytest
 
 from analyst_iv_diagnose.draft import DraftReport, Expect
-from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.gates import Gates, allowed_actions
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
@@ -296,7 +297,7 @@ def test_a_typed_field_stands_only_in_its_place(fields: dict[str, Any], placed: 
         ),
         pytest.param(
             "run_check",
-            {},
+            {"offered": False},
             [OWN_IOS],
             RELEASE | {"check": "holdout", "section": "recommendations"},
             False,
@@ -307,7 +308,11 @@ def test_a_typed_field_stands_only_in_its_place(fields: dict[str, Any], placed: 
 def test_only_the_actions_that_the_gates_allow_are_taken(
     action: str, gate: dict[str, Any], cites: list[str], fields: dict[str, Any], allowed: bool
 ) -> None:
-    found = said(cites, gates=gates_of(**gate), **(fields | {"action": action}))
+    gates = gates_of(**{key: value for key, value in gate.items() if key != "offered"})
+    if not gate.get("offered", True):  # the case has ev5 open: shut every event
+        gates = replace(gates, events=tuple(replace(e, open=False) for e in gates.events))
+        gates = replace(gates, actions=allowed_actions(gates))
+    found = said(cites, gates=gates, **(fields | {"action": action}))
 
     assert refused(found, f"D16 action {action} is not allowed") is not allowed
 

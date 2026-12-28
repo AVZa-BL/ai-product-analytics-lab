@@ -24,7 +24,12 @@ from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.problems import Problem
 from analyst_iv_diagnose.report import Diagnosis, missing_blockers, render_json, render_markdown
-from analyst_iv_diagnose.tables import blocker_line, mapping_block, support_line
+from analyst_iv_diagnose.tables import (
+    blocker_line,
+    free_text_notice,
+    mapping_block,
+    support_line,
+)
 from tests.rules_harness import fixture, id_of
 from tests.test_report import (
     BLANK_LOOKING,
@@ -43,6 +48,7 @@ BASELINE = [
     "## Mapping",
     "## Data checks",
     "## Parameters",
+    "## Premise",
     "## What moved",
     "## Outside the usual range?",
     "## Where",
@@ -151,7 +157,7 @@ def lines_of(markdown):
 @pytest.mark.parametrize(
     ("name", "title", "after"),
     [
-        pytest.param("premise", "Premise", "Parameters", id="premise"),
+        pytest.param("premise", "Premise", None, id="premise"),
         pytest.param("what_moved", "What moved", None, id="what-moved"),
         pytest.param("range", "Outside the usual range?", None, id="range"),
         pytest.param("where", "Where", None, id="where"),
@@ -205,15 +211,15 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
     markdown = printed(case, *kept)
 
     assert headings(markdown) == [
-        *BASELINE[:4],
-        "## Premise",
-        *BASELINE[4:8],
+        *BASELINE[:9],
         "## Reasons",
         "## Conclusions",
         "## Recommendations",
-        *BASELINE[8:],
+        *BASELINE[9:],
     ]
     assert section(markdown, "Premise") == [
+        *section(plain, "Premise"),
+        "",
         "- S1 (describes): The brief and the change agree.",
         f"  - {at['agrees']} [computed] size agrees: yes: the brief's 8% and the computed -7.99% "
         "agree at the brief's rounding",
@@ -295,17 +301,20 @@ def test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_
     markdown = printed(case, *kept)
 
     assert [line for line in section(markdown, "Recommendations") if line] == [
-        f"- S{n} (acts): Do {action}."
-        for n, action in (
-            (3, "provide_data"),
-            (8, "rerun_when_complete"),
-            (7, "fix_tracking"),
-            (4, "monitor"),
-            (2, "investigate"),
-            (5, "investigate"),
-            (6, "run_check"),
-            (1, "product_action"),
-        )
+        *(
+            f"- S{n} (acts): Do {action}."
+            for n, action in (
+                (3, "provide_data"),
+                (8, "rerun_when_complete"),
+                (7, "fix_tracking"),
+                (4, "monitor"),
+                (2, "investigate"),
+                (5, "investigate"),
+                (6, "run_check"),
+                (1, "product_action"),
+            )
+        ),
+        f"  {free_text_notice()}",  # the free-text action alone is followed by the notice
     ]
 
 
@@ -390,7 +399,9 @@ def test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate(case, at):
         hypothesis(2, None, None, event="ev1"),
     )
 
-    reasons = section(printed(case, *kept, gates=replace(case.gates, events=(gate,))), "Reasons")
+    held = replace(case.gates, events=(gate, *case.gates.events[1:]))  # ev1 is the hand-made one
+
+    reasons = section(printed(case, *kept, gates=held), "Reasons")
 
     assert reasons == [
         "- S1 (hypothesis, ev1): A release could hold it.",
@@ -626,7 +637,7 @@ def test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_an
     assert (closed["metrics"], closed["events"], closed["actions"]) == (
         [METRIC],
         ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
-        ["provide_data", "investigate"],
+        ["provide_data", "investigate", "run_check", "product_action"],
     )
 
 

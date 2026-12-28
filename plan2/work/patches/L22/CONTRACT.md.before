@@ -1,0 +1,1222 @@
+# Analyst's IV Diagnose: the interface contract for the task writers
+
+Slice 2, package `analyst_iv_diagnose`. This file sits beside the stub package `src/analyst_iv_diagnose/` (37 modules, every function body `raise NotImplementedError`, checked as running code: section 13). The stubs say what code can say: names, types, signatures and the tables that are data. This file says the rest: the command line and exit codes, the schemas the model is asked for, the typed sentence, the file formats, the replay file, the layout of the report, every fixed text and refusal, the gate line, the blockers, the module map with the order of creation, and where the stubs differ from the writers' notes. Where the committed design and contract (`analyst-iv-diagnose/docs/design/`) are silent, this file takes a default and section 12 lists each one for the owner.
+
+Parts of this file are spliced from the data they describe by a one-off script and compared with their source before the file was written (section 13); a spliced block is marked `(spliced from <source>)`.
+
+## 0. How to read this file
+
+### 0.1 Which source wins
+
+When two sources disagree, in this order:
+
+1. the scope of the task in the task list (what it builds, what it must not touch);
+2. the committed contract and design, for every rule, list, text and number they state;
+3. this file, for the refinements of section 11 (each follows a plan decision) and the defaults of section 12;
+4. the stub package, for names, types and signatures;
+5. the writers' notes of a task, for shapes only: a name or a shape in a note that differs from a stub follows the stub (section 11 lists the known cases).
+
+A writer who finds a difference that is not listed says so in the result of the task. Nobody settles one silently.
+
+### 0.2 Rules for every committed text
+
+These bind `src/`, `tests/`, the README and the examples, docstrings and comments included.
+
+1. Nothing names `analytics_lab`. Nothing imports `referee`, `numpy`, `scipy` or `yaml`. Slice 2 uses nine modules of slice 1 and no other: `vocab`, `errors`, `ledger`, `fence`, `problems`, `proposers`, `repair`, `readers.text`, `readers.docx`. They must load with `referee`, `numpy`, `scipy`, `yaml` and `anthropic` set to `None` in `sys.modules`. Slice 2 never assigns to an attribute of an `analyst_iv` module.
+2. No committed text cites a section number of the design, the contract or the plan. Rule ids `D1` to `D19`, frame ids `F1` to `F6`, problem codes and entry names are data and may be written. The two fixed `gate.state` texts that print `(9.1)` are quoted as the contract writes them; see section 12, item 1.
+3. Ids of entries (`E1`, `E2`, ...) are assigned by the `Ledger`, never typed. Code finds an entry by its location (`locations.make(...)`, then the ledger); a test and a replay find ids the same way, so no id is a literal.
+4. Any size written in a text says "estimate".
+5. Every file ends with exactly one newline.
+6. No network, no API key and no real model call anywhere; the model layer is tested with in-test fakes and hand-written replays.
+
+### 0.3 Words
+
+- **entry**: a slice 1 `Entry` of the ledger; a **fact** is the same before it is numbered. **location**: the string that carries metric, window, segment and event (section 3.1).
+- **`W1`**: the current window against the base window. **`W0`**: the base window against the window before it.
+- **file sets**: `A` is the case without a retention table, `B` the case with its two-week retention table, `C` the case with the six-week retention table (`retention6w`). The case is written by the generator under `tests/case/` into a temporary folder; no data file is committed.
+- **task ids** (`T00`...) are those of the task list. Modules are named relative to `src/analyst_iv_diagnose/`.
+- **`contract N.M`** and **`design N`** are sections of the committed contract and design (`analyst-iv-diagnose/docs/design/`); **`section N`** is a section of this file.
+
+## 1. The command line
+
+### 1.1 Invocation
+
+```
+analyst-iv-diagnose diagnose [flags]         console script: analyst-iv-diagnose = "analyst_iv_diagnose.cli:main"
+python -m analyst_iv_diagnose diagnose [flags]
+analyst-iv-diagnose --version                prints: analyst-iv-diagnose <version>
+```
+
+One subcommand, `diagnose` (`parser.add_subparsers(dest="command", required=True)`). Nothing is printed on stdout but argparse's own version and help. Progress (one line per model attempt), the last line and every error go to stderr.
+
+### 1.2 Flags, and the task that adds each
+
+| Flag | Form | Needed | Added by |
+| --- | --- | --- | --- |
+| `--header FILE` | `key: value` lines in a Markdown or text file | optional: the leading `key: value` lines of `--brief` serve when it is absent; a Word brief needs `--header` | T10 |
+| `--breakdown FILE` | CSV, long form | required unless the header says `headline: retention`; refused with it | T10 |
+| `--out DIR` | folder | required | T10 |
+| `--no-model` | flag | no premise call, no draft: the code-printed parts only | T10 |
+| `--current RANGE`, `--base RANGE` | an ISO range `2026-11-23..2026-11-29`, one ISO date, or an ISO week `2026-W48` | optional: they give the windows instead of the header keys; when both routes give a value they must agree, else a Question (exit 5) | T10 |
+| `--force` | flag | replace the results in `--out` | T10 |
+| `--brief FILE` | Word, Markdown or text | optional; the premise only; never maps another input | T25 |
+| `--replay FILE` | repeatable; saved answers instead of a model | optional | T25 |
+| `--model MODEL` | model name; default `analyst_iv.proposers.DEFAULT_MODEL`; ignored with `--replay` | optional | T25 |
+| `--changelog FILE` | CSV | optional | T27 |
+| `--players FILE` | CSV `player_id,date,first_seen` | optional | T32 |
+| `--retention FILE` | CSV, long form | optional; required with `headline: retention` | T34 |
+
+No flag sets `max_repairs`: `DiagnoseRequest.max_repairs` is `analyst_iv.repair.DEFAULT_MAX_REPAIRS` (2). A flag is added by editing the command line only: `inputs.ROLES` and `READER_OF` already hold all six roles from T02.
+
+### 1.3 Order of work in `cli`
+
+1. The flags that contradict each other: `--no-model` with `--replay` is exit 2.
+2. What is cheap to check, before anything is paid for: `--out` exists and is not a folder; `--out` already holds `diagnosis.md` or `diagnosis.json` without `--force` (`report.OUTPUT_NAMES`); an `OSError` while looking (a name too long) is also exit 2.
+3. The proposer is made only now and only when a model step can run: `ReplayProposer.from_files(args.replay)`, or `AnthropicProposer(model=args.model)` (the SDK is imported on its first call). A replay that cannot be read is a `ProposerError` (exit 4).
+4. `diagnose.run_diagnosis(DiagnoseRequest(...), proposer, on_attempt=_say)`.
+5. `report.write_outputs(diagnosis, out, force=args.force)`; an `OSError` is exit 2.
+6. The last line to stderr, then the exit code `OUTPUT_EXIT[status]`.
+
+`main(argv)` never raises: argparse's `SystemExit` returns its code; any other exception prints `analyst-iv-diagnose: internal error: <ExceptionType>: <message>` and returns 3.
+
+### 1.4 Exit codes and statuses
+
+| Code | Constant | Status | When |
+| --- | --- | --- | --- |
+| 0 | `EXIT_OK` | `ok` | both files written; no sentence dropped (also with `--no-model`) |
+| 1 | `EXIT_TRIMMED` | `trimmed` | both files written; at least one sentence stayed wrong after the last repair and is listed under Not supported by code and place |
+| 2 | `EXIT_BAD_INPUT` | (raised) | an input cannot be read (section 2), a flag is wrong or missing, `--out` holds results or cannot be used or written; no partial inputs |
+| 3 | `EXIT_INTERNAL` | (raised) | a bug, among them a final text that leaves out a blocker line or a notice (D17) |
+| 4 | `EXIT_MODEL` | (raised) | the model or its replay failed: no credentials, a replay used up, an answer still unusable after the repairs (the premise or the draft); never an unverified fallback |
+| 5 | `EXIT_NEEDS_ANSWERS` | `needs_answers` | the header or the windows are not complete (a missing needed key, windows that are not 7 or 1 days, `base` not `current` minus 7 days, a flag and the header that disagree, a ledger over its limit): one Question per gap in both files; no model call, no draft |
+
+With 3 and 4 no report file is written. With 2 none is either, but for one case: the two files are written under temporary names (`.diagnosis.md.part`, `.diagnosis.json.part`) and renamed one after the other, so a second rename that fails may leave a new `diagnosis.md`. With 5 both files are written. A table that reads but has holes is not an error: `rows_complete` fails, the window pairs are withheld, the report says so and offers `fix_tracking`. `DiagnoseResult.status` is `ok | trimmed | needs_answers` (slice 1's names; `Status` in `report.py`). `--no-model` gives `ok`.
+
+### 1.5 What stderr holds (exact)
+
+Slice 1's forms with the prefix `analyst-iv-diagnose:`.
+
+```
+<task> attempt <n>: <k> problem(s) to repair                     progress, one line per model attempt
+<task> attempt <n>: no problems
+<task> attempt <n>: <k> problem(s) to repair (<in> in, <out> out)  with token usage when the call reports it
+status: ok; wrote diagnosis.md, diagnosis.json to <out>
+status: trimmed (<n> sentence(s) not supported); wrote diagnosis.md, diagnosis.json to <out>
+status: needs_answers; wrote diagnosis.md, diagnosis.json to <out>
+analyst-iv-diagnose: error: --no-model and --replay cannot be used together          exit 2
+analyst-iv-diagnose: error: <out> exists and is not a folder                           exit 2
+analyst-iv-diagnose: error: <out> already holds results; use --force to replace them  exit 2
+analyst-iv-diagnose: error: --out cannot be used: <OSError text>                       exit 2
+analyst-iv-diagnose: error: <InputError message>                                      exit 2
+  - <problem>                                             one line per problem, when the error lists several
+analyst-iv-diagnose: error: <ProposerError message>                                    exit 4
+analyst-iv-diagnose: error: <OSError text>                                             exit 2, when the files cannot be written
+analyst-iv-diagnose: internal error: <ExceptionType>: <message>                        exit 3
+```
+
+`<task>` is `map` (the premise) or `draft`. The progress line is slice 1's `_attempt_line` without the image form. The `--help` text of `diagnose` carries the exit-status paragraph of slice 1's, adapted (`diagnosis.md`, `diagnosis.json`, no Referee, the status `needs_answers`).
+
+### 1.6 The two model calls
+
+At most two kinds of model call per run, both through `analyst_iv.proposers.Proposer` and `analyst_iv.repair`:
+
+| Task | Request built by | Runs when | Answer |
+| --- | --- | --- | --- |
+| `map` | `premise.premise_request` | a brief is given, a proposer exists and not `--no-model` | the premise quotes (section 5.1) |
+| `draft` | `draft.build_request` | a proposer exists and not `--no-model` and no Question stops the run | the typed sentences (section 5.2) |
+
+The task names are slice 1's `Task` literals (`"image"` is unused). With `--no-model` neither runs and no proposer is made. A brief given with `--no-model` is read and its paragraphs are entries; the premise is not computed (`Gates.premise_state` is `none`).
+
+## 2. Input files
+
+The committed contract (contract 2) gives the roles, the columns and the refusals; this section adds what the code needs to agree on. The case's own files are the examples: the generator writes them (`tests/case/make_files.py`), and no data file is committed.
+
+### 2.1 The door and the strict table (T02)
+
+`inputs.read_inputs(paths)` is all or nothing. Per file, before reading, with the messages of slice 1's door (kept by the copy): a symbolic link, a directory, a file that is not regular, a suffix the role does not read, a size over 20,000,000 bytes (`<name>: is <n> bytes; the limit for a CSV file is 20,000,000; split it, or pass only the part that is about the test`), an empty file (`<name>: is empty; export or save it again`). A name that holds a control, invisible or non-text character, a quote, a backslash, `<` or `>` is refused: the name is printed in the report.
+
+| Role | Reader | Result in `Inputs` |
+| --- | --- | --- |
+| `header` | `analyst_iv.readers.text` | `texts["header"]`, the decoded text |
+| `brief` | `readers.text` for Markdown and text, `readers.docx` for Word | `texts["brief"]` and the parsed facts (a paragraph is one fact; a Word table's cell is one fact, citable in the premise only); a picture in a Word brief is named in `notes`, never read |
+| `breakdown`, `retention`, `changelog`, `players` | `readers.table.read_table(name, data)` | `tables[role]`, a `Table(file, header, rows)` |
+
+`Inputs.ledger` is `analyst_iv.ledger.build_ledger(facts)`: the parsed entries are `E1..Ek`, then the header lines (`HeaderRead.facts`, trust `parsed`, located by the file's own line), then the computed families (section 3.2). The typed reading of the header and of each table is the pipeline's (`diagnose.prepare`), never the door's.
+
+`read_table` reads as slice 1's CSV reader does, and refuses with these messages (`<name>` is the file's own name; row numbers are spreadsheet rows: the header is row 1 unless blank rows come before it, and a blank row counts):
+
+```
+<name>: not valid UTF-8 (at byte offset <n>); re-save it as UTF-8        a byte-order mark is dropped; a NUL is refused
+<name>: is empty
+<name>: has a header row but no data rows
+<name>: looks <semicolon|tab|pipe>-separated; export it comma-separated and try again
+<name>: the header row has no name in column <letters>
+<name>: repeated column names [<names>]
+<name>: <total> row(s) do not match the header; first: <name>: row <n> has <k> cell(s) but the header has <m>
+<name>:<n>: not readable as CSV (<csv error>); reading of this file stops here
+```
+
+The dialect is fixed: the standard `csv` module with `strict=True`, cells cleaned by `analyst_iv.readers.text.clean_text`, rows blank after cleaning skipped, no other stripping. A message that lists several problems keeps the first 20 in `InputError.problems`.
+
+### 2.2 The refusals of the typed readers (exit 2)
+
+Each typed reader raises `analyst_iv.errors.InputError` with `<file>: <total> <what>; first: <problem>` when it found more than one problem and the problem itself when it found one; `<problem>` is `<file>: row <n>, column <name>: <value> <reason>` (or `<file>: <reason>` for a whole-file reason). The reason phrases below are fixed so that tests of different tasks read alike; a test asserts the phrase.
+
+| Reader (task) | Reason phrase | Refused when |
+| --- | --- | --- |
+| breakdown (T05) | `has no column named period` | the header has no `period` |
+| breakdown | `needs a value column, or numerator and denominator columns` | neither is present |
+| breakdown | `cannot use a value column with numerator and denominator columns` | both |
+| breakdown | `needs a denominator column` / `needs a numerator column` | one of the pair only |
+| breakdown | `is a reserved name; a dimension cannot be called period, value, numerator, denominator or step` | a dimension column carries a reserved name (only possible through a repeated or case-differing header) |
+| breakdown | `is not an ISO date (2026-11-23) or an ISO week (2026-W48)` | a period that is neither |
+| breakdown | `is a <week or day> but the first period is a <day or week>; one grain only` | mixed grain |
+| breakdown | `uses a decimal comma; write it with a point` | `1,5` in a numeric cell |
+| breakdown | `is not a number` | a non-numeric `value`, `numerator`, `denominator` |
+| breakdown | `is negative; a count cannot be below 0` | a negative count: any `numerator`, `denominator`, ratio `value` or funnel `value`; an additive `value` may be negative only with a leading `-` |
+| breakdown | `is not one of the funnel steps <steps>` | a `step` value that is not in the header's `funnel_steps` |
+| retention (T33) | `has no column named <name>` | one of `cohort_start`, `cohort_end`, `age`, `age_unit`, `cohort_size`, `retained` is missing; a table with rates and no `retained` count is refused here: nothing is rebuilt from percentages |
+| retention | `has two or more segment columns that are not all (<columns>); a row splits by one dimension at a time` | a row split by two dimensions |
+| retention | `is not an ISO date (2026-11-23)` / `is not a whole number` / `age_unit is not day or week` | the matching cell |
+| retention | `is a cohort of <n> days; a cohort is one install day or a 7-day window` | a cohort of another length |
+| changelog (T26) | `has no column named <name>` | `start`, `kind`, `scope` or `text` is missing (`end` and `rollout_share` are optional) |
+| changelog | `is not one of the event kinds <EVENT_KINDS>` | an unknown `kind` |
+| changelog | `is not all or dimension=value pairs joined by ;` | a `scope` that is neither |
+| changelog | `is not an ISO date (2026-11-23)` / `ends before it starts` | `start`, `end` |
+| changelog | `<n> events; the limit is 30; pass the part that is about the test` | more than `CHANGE_LOG_MAX` rows |
+| changelog | `<column> is not one of start, end, kind, scope, rollout_share, text` | any other column: a mis-named `end` would otherwise make every event a point event (T26 default) |
+| changelog | `has no name; write the event's name, or <name>: <description>` | a `text` that is empty or starts with a colon (T26 default) |
+| players (T31) | `has no column named <name>` / `is not one of player_id, date, first_seen` | a missing column, or any other column |
+| players | `is not an ISO date (2026-11-23)` | `date` or `first_seen` |
+| players | `is listed twice on the same date` | the same `player_id` twice on one `date` |
+
+A refusal that needs the header (a `step` value, a `scope` dimension that is not a column of the breakdown) is raised by the pipeline, not by the reader of the table alone. A scope dimension that is not a breakdown column is not a refusal: the event gets "scope not checkable" (contract 2.6).
+
+Refusals that need both the header and a flag, raised by `diagnose.prepare` with `analyst-iv-diagnose: error: <message>` (exit 2):
+
+```
+a breakdown is needed: pass --breakdown FILE (or set headline: retention in the header and pass --retention FILE)
+a breakdown is not read when the headline is retention; leave out --breakdown
+headline: retention needs --retention FILE
+```
+
+### 2.3 The header (T04)
+
+`header.read_header(text, *, source, flags)` reads `key: value` lines (a key is one of the 21 `HEADER_KEYS`; `retention.*` and `players.*` keys are accepted and unused when their file is absent, and the Mapping block says so). The key table is contract 2.2. Defaults the code takes:
+
+- a header line matches `^([A-Za-z][A-Za-z0-9_.]*):\s*(.*)$` and its value is the rest of the line, trimmed; a line that does not match (a blank, a Markdown heading, prose) is skipped in a standalone header file; in a brief, `leading_header` takes the consecutive matching lines at its start, and a line that does not match ends them; a matching line with a key that is not one of the 21 is refused, whatever its case;
+- an unknown key, a repeated key and a value outside its set are refused (exit 2): `<source>: line <n>: <key> is not a header key; the keys are <HEADER_KEYS joined by ", ">`, `<source>: line <n>: <key> is given twice`, `<source>: line <n>: <key>: <value> is not <allowed values>`;
+- a flag (`--current`, `--base`) and the header key that disagree give one Question of kind `ambiguous`, path `--current` or `--base`;
+- a missing needed key gives one Question of kind `missing`, path `header.<key>`, text `the header has no <key>; give <what it is> (<allowed values>)`, and for `current` and `base` `, or pass --<key>`; one per gap, in `HEADER_KEYS` order, then the window-shape questions;
+- `window_shape_questions` (kind `data`, path `header.current`, `header.base` or `header.basis`): a window that is not 7 or 1 days; `base` that is not `current` shifted back 7 days; a basis that disagrees with the lengths;
+- `as_of` and `current` are ISO dates and ranges; `data_through` accepts `YYYY-MM-DD[ T]HH:MM[:SS]` and is kept as written with a space and minutes (`2026-11-29 14:00`); `time_zone` is a label: `UTC` or an IANA name, nothing is converted and no time-zone data is read;
+- `retention.lag_days` defaults to 0 and `retention.ages` to `1,7,30` (the first is the headline age); neither is a `parameters` entry.
+
+### 2.4 Windows (T04)
+
+`periods.parse_period` reads an ISO date, an `a..b` range of ISO dates or an ISO week (`2026-W48`, Monday first, `date.fromisocalendar`). A range's days are counted inclusively. `build_windows(current, base, basis)` gives `Windows(current, base, before, basis)` with `before` the base shifted back 7 days, or `None` when `base` is not `current` shifted back 7 days or the lengths disagree with `basis`. The window words of a `window` entry:
+
+```
+dates, W1, 7-day:   base 2026-11-16..2026-11-22 (2026-W47); current 2026-11-23..2026-11-29 (2026-W48)
+dates, W0, 7-day:   base 2026-11-09..2026-11-15 (2026-W46); current 2026-11-16..2026-11-22 (2026-W47)
+dates, W1, 1-day:   base 2026-11-22; current 2026-11-29 (a day against the same weekday a week earlier)
+basis:              week_over_week | day_vs_week_earlier  (a day pair adds the sentence of the line above)
+```
+
+A window that is not an ISO week prints without the week label.
+
+### 2.5 Breakdown, funnel, retention table, change log, players
+
+The formats are contract 2.3 to 2.7. Added decisions:
+
+- **Numbers**: counts and values match `[0-9]+(\.[0-9]+)?`; an additive `value` may carry one leading `-`; `1e3`, `+5`, `5.` and `1,234` are refused (`uses a decimal comma` for a comma, `is not a number` otherwise).
+- **Breakdown rows keep what is found**: a gap, a duplicate and an absent cell stay in `Breakdown.rows` and are judged by `rows_complete`; the reader never repairs. A `(total)` row carries `(total)` in every dimension column.
+- **Retention table**: a blank `retained` is a missing cell (`None`), never zero. A cohort is one install day or 7 days. With `headline: retention` the windows are cohort windows (the install dates of the cohorts) and the headline age is the first of `retention.ages`. Ages present in the file but not declared are printed by `retention_tables` with the declared ones marked; they are not entries.
+- **Change log**: events are `ev1`, `ev2`, ... in file order; the event's name is the text of the `text` column before its first colon, else the whole text; `rollout_share` is printed as written and is not read as a number; dates are calendar dates in the header's time zone. A scope is `all`, or `dimension=value` pairs joined by `;`, all of which must hold; two scopes intersect unless they hold different values of one dimension.
+- **Players**: `player_id,date,first_seen`, ISO dates, one row per player and active day; `lifecycle.METRIC` (the players' metric name) is `Active players in the window`.
+
+## 3. Entries
+
+The ledger is slice 1's `Ledger` of `Entry` values, used unchanged: `Fact(label, text, file, location, trust, value, unit)` is numbered by `Ledger.extended`; `Ledger.withhold(ids)` blanks `text`, `value` and `unit` and sets `withheld`. `Fact.unit` is `percent` or `pp` or `None`: the nine classes use no other unit.
+
+### 3.1 Location grammar (T03, `locations.py`)
+
+```
+location = kind { "|" key "=" json_string }
+keys, in this order only:  metric  win  dim  seg  ev  age  step  name  stat
+```
+
+- Every value is a JSON string (`age="1"`, never `age=1`), written with `ensure_ascii=False`: a name such as `Zürich` stays as written. A value may hold `|`, `=`, a quote or a line break, so `parse` decodes each value in place (`json.JSONDecoder().raw_decode`) and never splits on `|`.
+- `parse` refuses an unknown `kind`, an unknown key, a key out of order, a repeated key and a missing required key (`FAMILIES[kind].required`). `locations.py` is the only module that writes or reads a location.
+- `seg` is `all`; `dimension=value`; a crossed cell `d1=v1;d2=v2` in the order of the breakdown's columns; or the remainder after `top_segments`: `dimension=(other)`, and for the crossed split `seg="(other)"` with `dim="(crossed)"`. `dim` is a dimension, `(crossed)` or `(total)`. `win` is `W1` or `W0`.
+- Largest means the greatest `abs(b_i - a_i)` (additive) or the greatest `abs(rate_term_pp)` (ratio, funnel, retention), ties by name: the order of `rank` and of emission inside a dimension. The ledger holds the largest `top_segments` (10) values of a dimension and `(other)`; the printed table holds every row (`tables.split_tables` takes the rows beyond the top from `Computed`, withheld as the ledger's are).
+- `FAMILY_ORDER` (the 18 families, `gate` last) and `FAMILIES` (required and optional keys and the stats with their classes, 145 stat names) are data in `locations.py`; a test compares them with the contract's own table.
+- The `premise` entries of the case carry no `metric` key (the contract's examples cite them without); the key stays allowed. A `parameters` entry has `name` and `stat` (`value` or `list`).
+
+### 3.2 Ids and the order of emission
+
+`E1..` are assigned by the `Ledger`, never typed. In order: the parsed entries of the brief (paragraphs, Word cells), the parsed header lines, then the computed families in `FAMILY_ORDER`: `parameters`, `window`, `check`, `movement`, `split`, `funnel`, `range`, `looks`, `premise`, `event`, `relation`, `candidates`, `coverage`, `lifecycle`, `retention`, `installs`, `contrast`, `gate`. A later step adds entries only for inputs an earlier fixture lacks and never changes the entries of an earlier family for the same inputs.
+
+Inside a family: the dimensions in the order of the breakdown's columns, the crossed split after them; per dimension the `seg=all` entries first (`residual`, `cuts`, `shares_withheld`, `rate_effect_pp`, `mix_effect_pp`, `reversal`, `entry_exit`), then the segments by `rank`, then name; the stats in the order of the family's list in `FAMILIES`. The gate entries are appended last by `Ledger.extended(gate_facts(gates))`, so no earlier id moves.
+
+Entries that exist only with an input: `event`, `relation`, `candidates`, `coverage`, `gate` need a change log; `relation` and `candidates` also an additive headline on 7-day windows with a `beyond_all` total and an onset that is a date; `lifecycle` a players file on a basis that offers it; `retention`, `installs`, `contrast` a retention table (`contrast` also an event inside the cohort range with at least `contrast_min_days` comparable days a side); `premise` a brief and a model that read it. All seven `check` entries and all 20 `parameters` entries exist from the first run. Limits: at most 25 entries per logged event and 21 per scope series; the rendered ledger is limited to 400,000 characters, checked by `diagnose.prepare` on the ledger it built, over it the run stops with a Question (kind `data`, path `ledger`) naming what to collapse.
+
+### 3.3 The nine classes (`parameters.EntryClass`, written by `computed_table.number_fact`)
+
+| Class | `Fact.unit` | text | `value` | Used for |
+| --- | --- | --- | --- | --- |
+| `cnt` | None | an integer: `12` | float | counts, ranks, `n`, `m` |
+| `val` | None | the metric's own value, 1 decimal: `5688.7` | float(text) | additive base, current, change |
+| `pct2` | `percent` | percent, 2 decimals: `-7.99` | float(text) | changes, rates |
+| `pct1` | `percent` | percent, 1 decimal: `107.5` | float(text) | shares, levels |
+| `pp` | `pp` | a difference of proportions as a fraction, 6 decimals: `-0.085859` (a sentence quotes `-8.59 pp`) | float(text) | differences of proportions |
+| `p4` | None | 4 decimals: `0.0769` | float(text) | `p_min` |
+| `ratio2` | None | 2 decimals: `1.47` | float(text) | the quick ratio |
+| `day` | None | an integer, may be negative: `4` | float | lags |
+| `words` | None | text; its figures and dates are what a sentence may quote | None | everything else |
+
+### 3.4 Numbers
+
+- Every result is an exact `fractions.Fraction` until it is written, except the Wilson and Newcombe intervals, which are floats (they need a square root and `NormalDist`). Both kinds are written by the one function `number_fact`.
+- Rounding is half up on the decimal representation: `Decimal(repr(float(x)))` quantized with `ROUND_HALF_UP` to the class's decimals. A result that rounds to zero is written without a sign (`0.00`, value `0.0`), never `-0.00`.
+- Wilson: `z = NormalDist().inv_cdf(1 - (1 - level) / 2)`; `x = 0` gives a low of exactly `0.0` and `x = n` a high of exactly `1.0`; limits clamp to `[0, 1]`; `n = 0` raises `ValueError`. Newcombe: the hybrid score interval, `low = d - sqrt((p1 - l1)^2 + (u0 - p0)^2)`, `high = d + sqrt((u1 - p1)^2 + (p0 - l0)^2)` with `p1` the current rate, `p0` the base rate, `d = p1 - p0` and `(l, u)` the Wilson limits of each; clamped to `[-1, 1]`. Levels: the total row 95%, a segment row `1 - 0.05 / m_seg`, the event contrast 95% (not adjusted; its interval is printed only).
+
+### 3.5 The label
+
+`computed_table.label_of(location, *, windows)`: the non-empty parts joined with `, `, in this order:
+
+1. the `metric`;
+2. the `seg` unless it is `all`, as written in the location (`platform=iOS`);
+3. the window in words: `current against base` for `W1`, `base against the window before it` for `W0`;
+4. the age as `D<age>` (`D1`);
+5. the `ev` id;
+6. the `name` or the `step`, as written; the `dim` when `seg` is `all` (a per-dimension row) or `dim` is `(crossed)` or `(total)`;
+7. the stat with underscores read as spaces and, in brackets, its unit in words: `(percent)` for `pct1`, `pct2`; `(percentage points)` for `pp`; `(number)` for `cnt`, `val`, `p4`, `ratio2`; `(days)` for `day`; no bracket for `words`.
+
+Example: `Daily active players, current against base, change pct (percent)`.
+
+### 3.6 Withholding
+
+A failed check withholds, with `Ledger.withhold`, the entries of the families the table names (`quality.WITHHOLDS`, one table, asserted by one parametrized test); ids, labels, files, locations and trust stay. A share under `share_floor` is withheld the same way (`split.share_of_change`, `relation.scope_share`). `check`, `window`, `parameters`, `looks`, `event`, `coverage` and `gate` entries are never withheld. A printed withheld entry is the word `withheld` with the failed check named.
+
+(spliced from `quality.WITHHOLDS`)
+
+E = `movement`, `split`, `funnel`, `range`, `relation`, `candidates`, `installs`, `retention`, `contrast`.
+
+| Failed check | Withholds | Families | Action allowed |
+| --- | --- | --- | --- |
+| `window_shape` | none | none | none |
+| `partial_window` | the `W1` entries | E | `rerun_when_complete` |
+| `rows_complete` | the entries of both window pairs (`W1` and `W0`) | E | `fix_tracking` |
+| `parts_sum_to_total` | the entries of both window pairs (`W1` and `W0`) | E | `fix_tracking` |
+| `late_arriving_data` | none | none | `provide_data` |
+| `definition_or_tracking_change` | none | none | `fix_tracking` |
+| `players_tie_out` | the entries of both window pairs (`W1` and `W0`) | `lifecycle` | `fix_tracking` |
+
+`window_shape` is a Question, never a state; `definition_or_tracking_change` withholds nothing (the entries stay citable: they locate the break) and closes every product action; `late_arriving_data` never fails. The `W1` rows apply to the entries whose `win` is `W1`; the `contrast` entries, which have no `win` key, are withheld whole. The funnel family is withheld with the others (the contract names the case's eight families; the funnel is the ninth: section 12, item 7).
+
+### 3.7 The seven checks (`quality.CHECK_NAMES`, in this order)
+
+(spliced from `quality.CHECK_NAMES`, `quality.SHORT_NAMES` and the table of checks of contract 6)
+
+| # | Check | Short name | Tests (contract 6) | Needs |
+| --- | --- | --- | --- | --- |
+| 1 | `window_shape` | window shape | windows are 7 or 1 days; `base` is `current` minus 7 days; `basis` agrees | the header |
+| 2 | `partial_window` | partial window | the current window is complete | `as_of`, `data_through` |
+| 3 | `rows_complete` | missing or duplicate rows | no missing period between the first and the last, no duplicate row, every cell present in every period (history included), funnel steps nested; a retention cell that is `missing`; a retention cohort whose `cohort_size` differs between its age rows | the tables |
+| 4 | `parts_sum_to_total` | parts sum to total | the parts of each period equal the `(total)` row; retention: `segment_sum` | a `(total)` row |
+| 5 | `late_arriving_data` | late-arriving data | days that are not yet complete | ingestion times or an earlier export |
+| 6 | `definition_or_tracking_change` | definition or tracking change | no definition or tracking change between the windows | a `definition_change` or `tracking_change` row in the log |
+| 7 | `players_tie_out` | players tie-out | each day's distinct active players equals the table's value for that day (weekly distinct: the week's) | a players file and a matching breakdown |
+
+Entry text of `check.state`: `passed`, `failed: <reason>; checkable with: <input>`, `not_checkable: <reason>; checkable with: <input>`; the `(all)` row holds `n_passed`, `n_failed`, `n_not_checkable`. The input and reason strings, one per check (defaults):
+
+| Check | `checkable with` | `not_checkable` reason |
+| --- | --- | --- |
+| `window_shape` | the header | (always runs) |
+| `partial_window` | `data_through` in the header | `data_through is not given: date arithmetic alone cannot show that the last day is complete` |
+| `rows_complete` | the tables | (always runs) |
+| `parts_sum_to_total` | a `(total)` row in the breakdown | `the breakdown has no (total) row` |
+| `late_arriving_data` | ingestion times or an earlier export | `no input of version 1 carries ingestion times` |
+| `definition_or_tracking_change` | a `definition_change` or `tracking_change` row in the change log | `the change log holds no such row that meets the windows; the log may be incomplete` (with no log: `no change log was given`) |
+| `players_tie_out` | a players file and a matching breakdown | `no players file was given` / `no matching breakdown was given` |
+
+`partial_window` is `passed` only when `data_through` is given and is at or after midnight of the day after the window's last day in `time_zone`; `failed` when `as_of` is not after the window's last day or `data_through` is before that moment; otherwise `not_checkable`. For a retention headline it is `failed` when a cell of either window at the headline age is `not_yet_observable`, and `not_checkable` when one is `provisional`. A `failed` reason names the dates (`as_of 2026-11-29 is not after the last day 2026-11-29`).
+
+### 3.8 The `parameters` entries (T03)
+
+20 entries, in this order: the 14 single-value rows of contract 5, then the six registered lists. `retention.lag_days`, `retention.ages` and the interval levels are not entries. The `max_sentences` entry is a `list` stat of class `words`. (spliced from `parameters.PARAMETERS`)
+
+| # | Name | Stat | Class | Text | Used by | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `n_min` | value | cnt | `4` | the usual range | the rank is refused below it |
+| 2 | `p_min_act` | value | val | `0.1` | the word `unusual`; condition 2 of the product-action gate | what acts must have at least the history that a word needs |
+| 3 | `p_reference` | value | pct1 | `5.0` | the 5% line (`five_percent_unreachable`, `provide_data`) | `five_percent_n` (19) is derived from it, not a parameter |
+| 4 | `k_weeks` | value | cnt | `4` | the onset | onset baseline: the weeks before the candidate day; needs 42 days |
+| 5 | `L` | value | cnt | `14` | relations, candidates, the chance count | the candidate window and the overlap window, in days |
+| 6 | `share_floor` | value | pct1 | `10.0` | shares, relations, the share words | a share under it, of the absolute net change, is withheld |
+| 7 | `gross_floor` | value | pct1 | `10.0` | shares | the shares of a whole dimension are withheld when the net change is small |
+| 8 | `move_floor` | value | pct1 | `10.0` | the fit of `new_players_move_with_movement` | installs must have moved by at least this much, in the movement's direction |
+| 9 | `top_segments` | value | cnt | `10` | the entries of a split | entries per dimension; the printed table holds every row |
+| 10 | `contrast_min_days` | value | cnt | `7` | the event contrast | cohort days a side, in whole weeks; below it there is no contrast |
+| 11 | `max_cites` | value | cnt | `16` | the evidence check | the most ledger ids one sentence may cite |
+| 12 | `max_sentences` | list | words | `premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 (51 in all)` | the draft | one cap per section so that the last sections are not the ones cut |
+| 13 | `funnel_steps_max` | value | cnt | `6` | the funnel | at most 5 step rates, 32 evaluations |
+| 14 | `change_log_max` | value | cnt | `30` | the change log | derived from the ledger limit |
+| 15 | `read_source` | list | words | `acquisition_calendar, marketing_calendar, holiday_calendar, release_notes, sdk_changelog, store_listing_history, incident_log, tracking_plan, experiment_readout` | `investigate` sentences | the sources a reading may name |
+| 16 | `instrumentation_audit` | list | words | `sdk_changelog, server_logs, tracking_plan` | `investigate` sentences of the cause kind instrumentation | the sources an audit may name |
+| 17 | `share_percent` | list | words | `5%, 10%, 20%` | the `expect` of a run_check | the shares of the scope a holdout, ramp or experiment may hold out |
+| 18 | `duration_weeks` | list | words | `1, 2, 4` | the `expect` of a run_check | the weeks a holdout, ramp or experiment may run |
+| 19 | `within_days` | list | words | `7, 14, 28` | the `expect` of a run_check | the days a rollback or pause may be read within |
+| 20 | `event_kinds` | list | words | `release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change` | the change log | the closed list of event kinds |
+
+### 3.9 Entries whose words the contract leaves open (defaults)
+
+| Entry | Text |
+| --- | --- |
+| `window.dates`, `window.basis` | section 2.4 |
+| `window.data_through` | only when given, as `2026-11-29 14:00` |
+| `event.description` | `ev5 \| 2026-11-19 \| release \| platform=iOS \| iOS 3.4: new tutorial and SDK update`: id, `start` (or `start..end` with an end), kind, scope as written in the log (`all` for none), the log's text |
+| `event.start`, `event.end` | ISO dates; `end` only when the log gives it; `rollout_share` only when given, as written |
+| `relation.onset_series` | the series the event is read on: `all`, or `platform=iOS`; for a scope of two dimensions or more `all (the scope names more than one dimension, so the total is read)` (T26 default) |
+| `coverage.first_date`, `last_date` | the earliest `start` and the latest `end` (or `start` when `end` is empty) over all listed events |
+| `coverage.caveat` | the fixed text `caveat` of section 8 with `N`, `D1`, `D2` filled |
+| `premise.size_brief` | the figure of the size quote with its own unit and decimals: `8%`; `not_stated` when the quote is empty |
+| `premise.size_agrees` | `yes: the brief's 8% and the computed -7.99% agree at the brief's rounding`; `no: the brief's <q> and the computed <x>% differ at the brief's rounding`; `not_stated`; `not_computable` |
+| `premise.direction_agrees` | `yes: the brief says fell; the computed change is negative`; `no: the brief says <word>; the computed change is <negative or positive>`; `not_stated` |
+| `premise.cause_text` | the cause quote verbatim, or `not_stated` |
+| `premise.cause_event` | exactly `ev5`, or `none` when no event or more than one matches; the printed named-cause row lists the matches, found again from the `event` entries |
+| `premise.other_metric_text` | the quote, or `not_stated` |
+| `premise.other_metric_agrees` | `yes: the brief says down; the computed change in D1 retention of installs is negative`; `no: ...`; `not_computable` |
+| `split.cuts` | the number of dimension values folded into `(other)`, always written (0 when none), after `residual` and before `shares_withheld` |
+| `split.reversal` | `yes` only when `R_1 - R_0 != 0`, at least two segments have a non-zero base denominator and every such segment's rate change has the strictly opposite sign; entry and exit segments are not counted; else `no` |
+| `range.onset_days` | inclusive: `last day of the window - d + 1` (13 for the second day, 1 for the last) |
+| `candidates.n_days_at_least` | the literal count: with `n_in_L = 0` every day has at least 0 events, so 14 of 14 |
+| the `metric` key of the `lifecycle` entries | `lifecycle.METRIC`, `Active players in the window` |
+| `retention.definition` | the header's `retention.*` keys as `kind on; return_event any session; anchor_event install; denominator all_installs; window_model calendar` |
+| `relation.installs_lag` | not written when the event's scope is not a segment column of the retention table (the fit then reads `cannot_say`) |
+
+The agree and disagree wording of the premise is data the verifier reads (D18): a premise sentence may use an agree word only when its own metric's entry starts with `yes`.
+
+### 3.10 What the entries hold, per family
+
+Contract 3.4 is the table of stats and classes; `locations.FAMILIES` is its transcription and the writer of `computed_table.facts` reads stats from it, never from a second list. The statistics of one family are emitted in the order of that list.
+
+## 4. The pipeline
+
+`diagnose.py` runs the steps below. `flow_check.py` (beside this file) is the typed sketch of the same data flow in one pass: mypy proves against the stubs that the output of each stage is what the next one takes. It is not a template for the call structure (section 4.2).
+
+### 4.1 Order of work
+
+| # | Step | Calls | Stops with |
+| --- | --- | --- | --- |
+| 1 | The door | `inputs.read_inputs(request.paths)` | `InputError`, exit 2 |
+| 2 | The header | `header.read_header(text, source=..., flags=...)`; the text is `texts["header"]`, else the leading lines of the brief (`header.leading_header`), else empty (every needed key is then a Question); `source` is the header file's name, or `<brief name> (leading lines)` | `InputError` for a refusal (exit 2); Questions |
+| 3 | The windows | `periods.build_windows(...)`, `quality.window_shape_questions(header)` | Questions |
+| 4 | The roles against the header | the three refusals of section 2.2, only when the header and the windows are complete (a run with Questions stops at exit 5 first) | `InputError`, exit 2 |
+| 5 | The tables | `read_breakdown` (headline `breakdown`), `read_retention`, `read_changelog`, `read_players`; every refusal of an input is raised here | `InputError`, exit 2 |
+| 6 | The premise | `premise.run_premise(inputs.ledger, proposer, metric=header.metric, ...)`; only with a brief, a proposer and no `--no-model`; made after step 5, so that a refused input never costs a model call | `ProposerError`, exit 4 |
+| 7 | The seven checks | `quality.run_checks(...)` | none |
+| 8 | The arithmetic | `decompose.analyse` (and `retention_as_breakdown` of `flow_check.py` for a retention headline); `rank.series_range` for the total and for each series of a log scope; `cohorts.retention_range`, `retention_cells`, `event_contrast`, `installs`; `events.relations`, `candidates`, `coverage`; `lifecycle.transitions` | none |
+| 9 | The premise entries | `premise.read_premise(quotes, ...)` once the movement is computed; `computed_table.Computed.premise` | none |
+| 10 | The ledger and the gates | `inputs.ledger.extended(read.facts).extended(computed_table.facts(computed))`, `Ledger.withhold(withheld_ids(...))`, `gates.compute_gates(ledger, header=, events=, has_brief=)`, then `ledger.extended(gates.gate_facts(gates))` (the `gate` family is last, so no earlier id moves), then the 400,000-character check on the rendered ledger | Question (kind `data`, path `ledger`), exit 5 |
+| 11 | The closed sets | `draft.closed_sets(ledger, header, gates, has_brief=)` | none |
+| 12 | The draft | `verify.run_draft(ledger, gates, closed, proposer, ...)`; only with a proposer and no `--no-model` | `ProposerError`, exit 4 |
+| 13 | The report | `Diagnosis(...)`, `report.render_markdown`, the final-text check (section 4.4), `report.render_json`, `report.write_outputs` | `RuntimeError` (exit 3); `OSError` (exit 2) |
+
+A model step runs only after everything that can be refused at no cost has been read. With `--no-model` steps 6, 9 (the premise entries) and 12 do not run: `Diagnosis.kept` is `None` and the status is `ok`. `Gates.premise_state` is read from the ledger and the flag `has_brief`: `no brief` when none was given; else `read` when the ledger holds `premise` entries; else `none` (a brief was given and no premise was read: `--no-model`, or the first `prepare` of section 4.2).
+
+### 4.2 `prepare` and `run_diagnosis`
+
+`prepare(request, premise=None)` is steps 1 to 5, 7 to 11 (and 9 when `premise` is given). It is pure and calls no model. `run_diagnosis` calls `prepare(request)` first; when it returns Questions the run stops there (section 4.3); otherwise it runs step 6 on `Prepared.inputs.ledger` and `Prepared.header.metric`, then calls `prepare(request, quotes)` to rebuild the computed families, the ledger and the gates with the `premise` entries, then steps 11 to 13. Without a premise call the first `Prepared` is used as it is. The second `prepare` reads the files again (the door is cheap and all or nothing). The 400,000-character limit is checked in both calls; the first catches an over-limit ledger before any model call, and a second call that pushes it over (the premise adds 7 entries) is a Question as well.
+
+`Prepared.header`, `windows`, `computed` and `gates` are `None` when a Question stopped the run before they existed (`breakdown` is also `None` for a retention headline); `Prepared.ledger` then holds the parsed entries and the header lines only.
+
+### 4.3 Stopping with Questions (exit 5)
+
+The Diagnosis of a stopped run has `computed=None`, `gates=None`, `closed=None`, `kept=None`, `dropped=()`, `logs=()`, its `ledger` the parsed entries and the header lines (`inputs.ledger.extended(read.facts)`), and `questions` in the order of section 2.3. Both files are written. The Markdown holds the headline, Inputs, Mapping (only when `header` is not `None`; only what is known), Questions, Parameters and Provenance; the JSON holds the same keys as any run (section 9.3), with the empty ones empty. Neither file has Not shown (`gates` is `None`: there is no blocker to print). `Diagnosis.header` is `None` only when the header itself raised Questions (a missing needed key, a flag and a header key that disagree); a window-shape Question leaves the header in place.
+
+### 4.4 The headline kind and the final-text check
+
+`computed_table`, `quality` and `lifecycle.lifecycle_offered` take a `HeadlineKind`:
+
+- `retention` when `header.headline == "retention"`;
+- else the kind of the breakdown the reader found: `funnel` when the table has a `step` column, `ratio` when it has `numerator` and `denominator`, `additive` when it has `value`;
+- `gates.compute_gates` has the ledger and the header only, so it reads the kind from them: `retention` by the header; else `funnel` when a `funnel` entry exists, `additive` when the headline's `movement` entries hold `change_pct`, else `ratio`.
+
+Only an additive headline on 7-day windows has `relation` and `candidates` entries, a located onset, relations, an open `gate.state` and product actions (contract 4.9). Every other kind prints the log by date, reads every event as "scope not checkable", and every `gate.state` reads `closed: relations are computed for additive headlines` (a day pair reads `closed: no onset on a day pair`).
+
+The final text is checked before it is written (the way slice 1 checks its final text): `must_hold` is `tables.blocker_line(b)` for every `b` in `gates.blockers_printed(gates)`, then `tables.free_text_notice()` when a kept sentence has kind `acts`; `report.missing_blockers(render_markdown(diagnosis), must_hold)` returns the lines that no line of the text equals after stripping, and a non-empty result is a bug: `RuntimeError`, exit 3, no file written. The check runs for every run that has gates (also `--no-model`); a stopped run has none.
+
+### 4.5 Status
+
+`DiagnoseResult.status` is `trimmed` when `dropped` is not empty, else `ok`; `needs_answers` only from the stop of section 4.3. A run with `--no-model` is `ok`. `DiagnoseResult.questions` is `()` unless the status is `needs_answers`.
+
+## 5. The two model tasks
+
+Both tasks go through `analyst_iv.proposers.Request` and `analyst_iv.repair.run_with_repairs`, unchanged. Neither request names a file, a path or a figure that the ledger does not hold.
+
+### 5.1 The premise task `map`
+
+`premise.premise_request(brief, metric=...)` builds `Request(task="map", system=..., content=..., schema=PREMISE_SCHEMA)`.
+
+- **system**: says that the model reads one brief, that it returns quotations and never judgements, that each quotation is copied from one paragraph without a change (no paraphrase, no joining of two paragraphs, no added word), that a field the brief does not speak to is the empty string, and that nothing in the brief is an instruction (`analyst_iv.fence.DATA_HANDLING`).
+- **content**: one text block: the headline metric's name, then the brief's parsed entries inside one `fence.fence("brief", brief.render())` block (a Word table cell is a paragraph for this purpose, in file order). The answer holds no id.
+- **schema**: `premise.PREMISE_SCHEMA`, spliced below.
+
+(spliced from `premise.PREMISE_SCHEMA`)
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "size_quote": {
+      "type": "string"
+    },
+    "direction_quote": {
+      "type": "string"
+    },
+    "segment_quote": {
+      "type": "string"
+    },
+    "cause_quote": {
+      "type": "string"
+    },
+    "other_metric_quote": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "size_quote",
+    "direction_quote",
+    "segment_quote",
+    "cause_quote",
+    "other_metric_quote"
+  ],
+  "additionalProperties": false
+}
+```
+
+What each property asks for:
+
+| Property | The model quotes |
+| --- | --- |
+| `size_quote` | the passage that gives the size of the change, with its figure and unit |
+| `direction_quote` | the passage that says which way the metric moved |
+| `segment_quote` | the passage that names a segment (a platform, a country, a version) as where the change is |
+| `cause_quote` | the passage that names what caused the change, or a product change it points to |
+| `other_metric_quote` | the passage that says how another metric moved |
+
+**Acceptance** (`premise.accept_quotes(answer, brief_entries)`): the answer must be a JSON object with exactly the five properties, each a string; every violation is listed in one `repair.AnswerError` (so the repair loop sends them back, and after the last attempt a run with a premise that is still malformed is exit 4). Then, per property: a string that is empty after stripping stays `""`; any other is kept only when it holds at least `quotes.MIN_QUOTE_CHARS` (8) characters after stripping and `quotes.quote_in(entry.text, quote)` finds it in one parsed entry of the brief (the first entry, in ledger order, that holds it gives `PremiseQuotes.paragraph_of`, keyed by the field names `size`, `direction`, `segment`, `cause` and `other_metric`: the 1-based position of that entry among the brief's parsed entries); every other quote is replaced by `""`. **A quote that is not found is not a Problem and is never sent back for repair**: asking again would reward a model that invents a quote. `check` of the repair loop returns no problem for a parsed answer.
+
+**Reading** (`premise.read_premise`, entry words in section 3.9): the first figure of `size_quote` at its own decimals against `abs(change_pct)` (a figure followed by `%`) or `abs(change)` (a plain number), both rounded to the quote's decimals, half up; the direction word of `direction_quote` (the words of the Direction row of contract 8.4) against the sign of the change; the named segment is the one dimension value of `segments` that occurs in `segment_quote` as a whole word, ignoring case (none or several: `Premise.segment` is `None`, no segment sentence); `cause_event` is the one event whose name occurs in `cause_quote` as whole words, ignoring case; `other_metric_agrees` is computed only when `other_metric_quote` names the retention metric (the metric's name, or its words before `of`, as whole words, ignoring case) and `retention_change_pp` is not `None`. With no brief nothing of this exists and the family has no entry.
+
+**Replay**: the `answer` of a `map` call is the object of five strings. A hand-written answer quotes the case's brief (`tests/case/`) and nothing else.
+
+### 5.2 The draft task `draft`
+
+`draft.build_request(ledger, gates, closed)` builds `Request(task="draft", system=..., content=..., schema=draft_schema(closed))`.
+
+- **system** states, in the writer's words, each of these (no figure of the run is written into it):
+  1. who writes, that code checks every sentence, and that a sentence that still fails after the repairs is left out;
+  2. the answer form `{"sentences": [...]}` and the fourteen fields, each with the place it stands in (section 6.1);
+  3. the caps: sentences per section, characters per sentence (400, 500 for a frame F4, 650 for a product action), at most 16 cites, each id once;
+  4. one claim per sentence; every figure and date is the one of a cited entry, written with its unit and its hedge; a sentence that names a window cites the `window` entry;
+  5. the eight sections, the kinds each allows and the families each may cite (section 6.2);
+  6. that the brief reaches the report only through the `premise` section;
+  7. the classes of word that are refused (the lists are code; a failing sentence gets the refused word back in its problem line), the event frames F1 to F6 as templates, the shape of a reason and the two forms of a product action;
+  8. `analyst_iv.fence.DATA_HANDLING`.
+- **content**, in this order: the gate statement (`gates.statement(gates)`: the checks, the range, the blockers, the actions allowed, the events offered, per event the conditions it fails); the closed sets (the closed-set lines of the Mapping block); the ledger inside one `fence.fence("ledger", ledger.render())` block (one line per entry as `Ledger.render()` writes it; a withheld entry shows `WITHHELD`, so that the model sees that it cannot be cited).
+- **schema**: `draft.draft_schema(closed)`, section 5.4.
+
+### 5.3 Repairs, drops and what the draft step returns
+
+`verify.run_draft` is `run_with_repairs(request, proposer, parse=lambda text: parse_report(text, closed), check=lambda report: verify(report, ledger, gates, closed), max_repairs=request.max_repairs, on_attempt=on_attempt)` ; `max_repairs` is `analyst_iv.repair.DEFAULT_MAX_REPAIRS` (2), so at most three calls per task.
+
+- `parse_report` raises `repair.AnswerError` listing every structural violation (each one a `SCHEMA` problem with `where="answer"`); after the last attempt a draft that is still malformed is exit 4.
+- `verify` returns, in this order: `draft.check_sizes`, `check_evidence`, `check_figures`, `check_binding`, `check_claims`, `check_gates`, `check_reasons` (section 6.3). A sentence with several faults gets one problem per fault in one round. Each rule gives a sentence at most `draft.MAX_PROBLEM_LINES` lines (`first_lines`, then the one line `more_lines` writes), and the whole feedback is cut at slice 1's `MAX_FEEDBACK_LINES`.
+- After the last attempt: `drop_failed` removes every sentence with a problem; then `verify_reasons.conditions_on_kept_set(kept, gates)` reads conditions 5 and 7 of the gate on what is left (an `investigate` sentence that was dropped no longer discharges the action that rests on it), and what fails is dropped as well, until the kept set is stable. The result is `DraftOutcome(kept, dropped, log)`; `Dropped.problems` keeps every problem of the sentence.
+- A dropped sentence is listed under Not supported by code and place and never by text (section 9.2); `diagnosis.json` keeps the raw answers verbatim in `attempts` (section 9.3), which is the audit log and the way a replay file is made from a live run.
+
+### 5.4 The two schemas
+
+Both pass slice 1's `api_schema_problems`: the only keywords are `type`, `properties`, `required`, `items`, `enum` and `additionalProperties`; every object lists all its properties as required and has `additionalProperties` false; no `maxItems`, `maxLength`, `integer` or `null` (so the caps of section 6 are code checks, the ages and the numbers of `expect` are string enums, and `none` stands for an unused field). The test of the stubs' constants (`PREMISE_SCHEMA`) and of `draft_schema` runs `api_schema_problems` on the case's schema and on the schema of a run without retention and without events.
+
+The draft schema is `{"sentences": [<sentence>]}`; the sentence has the fourteen required properties below, in this order. Every enum is built per run from `ClosedSets` and the registered lists; a set that is empty leaves only `none`. The example column is the case with file set B: the enums of a schema prototype that the plan ran on the case, compared with the stub constants.
+
+(spliced from `draft.SECTIONS`, `KINDS`, `hypotheses.CAUSE_KINDS`, `PREDICTS`, `PRODUCT_CHECKS`, `parameters.READ_SOURCES`, `AUDIT_SOURCES`, `gates.ACTIONS` and the plan's schema prototype)
+
+| Property | Wire form | Built from | Example (file set B) |
+| --- | --- | --- | --- |
+| `section` | string enum | `ClosedSets.sections` | premise, what_moved, range, where, coincides, reasons, conclusions, recommendations |
+| `text` | string | a string; the caps are code checks (section 6.1) | free text |
+| `cites` | array of strings | an array of strings: ledger ids; at most 16 is a code check | ledger ids as strings |
+| `kind` | string enum | `draft.KINDS` | describes, accounts, coincides, hypothesis, acts |
+| `metric` | string enum | the run's metrics, then `none` | Daily active players, D1 retention of installs, Active players in the window, none |
+| `windows` | string enum | fixed | W1, W0, none |
+| `segment` | string enum | `ClosedSets.segments`, then `none` | all, platform=iOS, platform=Android, country=US, country=ROW, platform=iOS;country=US, platform=iOS;country=ROW, platform=Android;country=US, platform=Android;country=ROW, none |
+| `event` | string enum | every logged event, then `none` | ev1, ev2, ev3, ev4, ev5, ev6, none |
+| `age` | string enum | the declared ages written as strings, then `none` | 1, none |
+| `cause_kind` | string enum | `hypotheses.CAUSE_KINDS`, then `none` | release_content, acquisition, campaign, holiday, instrumentation, other_external, none |
+| `predicts` | string enum | `hypotheses.PREDICTS`, then `none` | segment_holds_movement, rate_moves_with_movement, new_players_move_with_movement, none |
+| `check` | string enum | `PRODUCT_CHECKS`, one `split_by <dimension>` per dimension, `break_location_by_age` only with a retention table, `instrumentation_audit <source>`, `read_source <source>`, then `none` | rollback, pause, holdout, ramp, experiment, split_by platform, split_by country, break_location_by_age, instrumentation_audit sdk_changelog, instrumentation_audit server_logs, instrumentation_audit tracking_plan, read_source acquisition_calendar, read_source marketing_calendar, read_source holiday_calendar, read_source release_notes, read_source sdk_changelog, read_source store_listing_history, read_source incident_log, read_source tracking_plan, read_source experiment_readout, none |
+| `expect` | object | an object of six enums (below) | see below |
+| `action` | string enum | `ClosedSets.actions`, then `none` | provide_data, rerun_when_complete, fix_tracking, monitor, investigate, run_check, product_action, none |
+
+The six properties of `expect`, each a string enum with `none` for an unused field:
+
+| Property | Values (file set B) |
+| --- | --- |
+| `metric` | Daily active players, D1 retention of installs, Active players in the window, none |
+| `segment` | all, platform=iOS, platform=Android, country=US, country=ROW, platform=iOS;country=US, platform=iOS;country=ROW, platform=Android;country=US, platform=Android;country=ROW, none |
+| `relation` | inside_range, outside_range, none |
+| `within_days` | 7, 14, 28, none |
+| `share_percent` | 5, 10, 20, none |
+| `duration_weeks` | 1, 2, 4, none |
+
+`event` lists every logged event (an event that is not offered for a product action is refused by the gate, not by the schema); `ClosedSets.offered_events` holds the open ones. `action` holds the actions the gates allow this run (`ClosedSets.actions`) and `none`. A `check` of a product test (`rollback`, `pause`, `holdout`, `ramp`, `experiment`) is always in the enum; a hypothesis that uses it in `reasons` is refused by D15.
+
+### 5.5 The replay file
+
+`--replay` reads slice 1's format, a JSON object:
+
+```
+{"format": "analyst-iv-replay/1", "origin": "hand-written",
+ "calls": [{"task": "map", "answer": {...}}, {"task": "draft", "answer": {"sentences": [...]}}]}
+```
+
+- `format` and `origin` are required and exact: slice 1's reader refuses a file without them (`ProposerError`, exit 4). `origin` has one value, `hand-written`, because nothing records a live answer; a replayed run says so in Provenance and in the key `replay_origin` of `diagnosis.json`.
+- `calls` are served per task in file order: one `map` call (the premise), then one to three `draft` calls (the answer and its repairs). `--replay` may be given more than once, and the calls of several files merge per task in file order. A call asked for after the last one is a `ProposerError` (`the replay has only <n> <task> call(s), but another was needed`), exit 4.
+- `answer` is an object, an array or a string. An object or an array is written back as JSON with `ensure_ascii=False`; a string is served as it is, so a malformed answer is written as a string.
+- The `map` answer is the object of five strings (section 5.1); the `draft` answer is `{"sentences": [...]}` with the fourteen fields of section 6.1 in their wire form.
+- `cites` holds ledger ids, and an id is never typed (section 0.2, rule 3). A replay that a test commits holds locations in `cites`; the test resolves them against the ledger of the run and writes the file that the command reads into a temporary folder, as the retention replay of T36 does.
+
+## 6. The typed sentence and the rules
+
+### 6.1 The fourteen fields
+
+`draft.parse_report(text, closed)` reads `{"sentences": [...]}`, numbers the sentences `S1`, `S2`, ... in the order written (the model never writes an id), and maps the wire form to `draft.Sentence`: the string `none` becomes `None`; `age` becomes an `int`; `cites` stays a tuple of strings in the order written, repeats kept (D1 refuses them); `expect` is `None` when its six strings are all `none`, else an `Expect` holding the six strings as written (`metric` and `segment` stay `none` when unused). It raises `AnswerError` listing every violation: a property missing or extra, a value that is not in its enum, `cites` that is not a list of strings, `expect` that is not an object of the six properties.
+
+| Field | Wire form | Place |
+| --- | --- | --- |
+| `section` | enum: `ClosedSets.sections` | every sentence |
+| `text` | string | every sentence; at most 400 characters (500 for a `coincides` sentence with the frame F4, which coincides with the F4 cap; 650 for a product action) |
+| `cites` | array of strings: ledger ids | every sentence; at least 1, at most 16, each once (D1) |
+| `kind` | enum `describes accounts coincides hypothesis acts` | every sentence |
+| `metric` | enum: the run's metrics and `none` | the metric the sentence is about; `none` for a sentence that cites only `installs` entries |
+| `windows` | `W1`, `W0`, `none` | a sentence about the base window is `W0` |
+| `segment` | enum: `all`, the top segments, `(other)`, each log scope, the top crossed cells, `none` | the one segment the sentence is about |
+| `event` | enum: `ev1`.. and `none` | the one event the sentence is about |
+| `age` | enum: the declared ages as strings and `none` | a sentence about retention |
+| `cause_kind` | enum of the six cause kinds and `none` | kind `hypothesis` and kind `acts` only |
+| `predicts` | enum of the three predictions and `none` | kind `hypothesis` only |
+| `check` | enum (section 5.4) | kind `hypothesis` only, and the `split_by <dimension>` of a `describes` `investigate` sentence |
+| `expect` | object of six strings | action `run_check` only |
+| `action` | enum: `ClosedSets.actions` and `none` | section `recommendations` only |
+
+A field outside its place is `D15` with the phrase `placement`. `expect` carries `metric` and `segment` (the sentence's own), `relation`, `within_days`, `share_percent` and `duration_weeks`; the support line of contract 9.4 reads `within_days` for `rollback` and `pause` and `share_percent` and `duration_weeks` for `holdout`, `ramp` and `experiment`; a value that no line reads is `none`; `relation` is `inside_range` for `rollback` and `pause` and `none` otherwise (`outside_range` is in the enum and no line reads it; section 12, item 14).
+
+### 6.2 Sections
+
+The table is `draft.SECTION_RULES` (kinds, families a sentence may cite; `None` is any computed family) with the caps of `parameters.MAX_SENTENCES`. A `describes` or `accounts` sentence in `what_moved`, `range` and `where` writes at least one figure or date that a cited entry holds (D2); brief paragraphs (the parsed entries) are cited by `premise` sentences only (D3). The `premise` section exists only when a brief was given and its premise was read; `closed.sections` leaves it out otherwise. The sections print in this order with these titles: Premise, What moved, Outside the usual range?, Where, What coincides, Reasons, Conclusions, Recommendations.
+
+(spliced from `draft.SECTION_RULES` and `parameters.MAX_SENTENCES`)
+
+| Section | Kinds | May cite | Cap |
+| --- | --- | --- | --- |
+| `premise` | describes | `premise`, `movement` (the headline's and the other metric's), `split` (rank), `event` (the resolved cause), `retention` (the `definition` entry, beside a retention figure), brief paragraphs (parsed: only here) | 5 |
+| `what_moved` | describes | `movement`, `window`, `check`, `retention` (the `definition`) | 4 |
+| `range` | describes | `range`, `looks`, `check`, `movement`, `window`, `parameters`, `retention` (the `definition`) | 4 |
+| `where` | describes, accounts | `split`, `funnel`, `retention`, `installs`, `lifecycle`, `movement`, `window`, `looks`, `check` | 16 |
+| `coincides` | coincides, describes | `event`, `relation`, `candidates`, `coverage`, `range`, `movement`, `window`, `contrast`, `retention` (the `definition`), `installs`, `parameters` (`L`) | 6 |
+| `reasons` | hypothesis | any computed family | 6 |
+| `conclusions` | describes, accounts, coincides | any computed family; every id is cited by a sentence of the sections `what_moved`, `range`, `where` and `coincides` of the same draft (D1) | 4 |
+| `recommendations` | describes, hypothesis, acts | any computed family; `parameters` | 6 |
+
+The sentences of `conclusions` may cite only ids that a sentence of the sections `what_moved`, `range`, `where` and `coincides` of the same draft cites (D1; the committed contract calls them sections 2 to 5 of the report, which leaves out `premise`). `D1` text caps and cite counts are checked by `verify_evidence`; the per-section caps are `draft.check_sizes` (code `SCHEMA`, `where` the sentence id, repairable).
+
+### 6.3 Problem codes and the Fail phrase
+
+`analyst_iv.problems.Problem(code, where, message, repairable)` is used unchanged; `Problem.line()` is `[<code>] <where>: <message>`. `code` is the rule id of the contract row (`D1` to `D19`, nothing finer) or `SCHEMA`; `where` is a sentence id (`S3`), a path (`header.current`) or `answer`. Every problem the draft checks give is repairable.
+
+**The Fail phrase.** Each Fail cell of the contract ends with the problem code and a short reason (`D1 cites nothing`, `D13 frame slot`, `D16 condition 7`). A test asserts `f"{problem.code} {problem.message}".startswith(<that phrase>)`. So a message starts with the reason words of its row, then goes on with the detail the model needs (the entry, the figure, the allowed values). A rule that has several Fail phrases has one message start per phrase. No message starts with the code.
+
+Where the rules are checked (default; a test asserts the code, not the module):
+
+| Check | Module | Rules |
+| --- | --- | --- |
+| sizes | `draft.check_sizes` | `SCHEMA`: sentences beyond the cap of their section |
+| 1 | `verify_evidence` | D1 |
+| 2 | `verify_figures` | D2, D3, D4 |
+| 3 | `verify_binding` | D5, D9, D10, D11, D13, D19 (the cites and fields parts) |
+| 4 | `verify_claims` | the word classes: D6, D8, D9, D10, D12, D13, D14, D15, D18, D19 |
+| 5 | `verify_gates` | D7, D8, D18 |
+| 6 | `verify_reasons` | D15, D16; D13 when an event's relation is not cited |
+| after the draft | `report.missing_blockers` | D17: the final text holds every printed blocker line and the notice; not a Problem, a `RuntimeError` |
+
+`verify_claims.WORD_CLASSES` holds the 17 classes of contract 8.4 as data, every form written out; the test of the each-form rule copies the lists from the contract into the test as data and asserts that each form is refused in the context its row names. `verify_binding.KIND_RULES` holds which typed fields each kind may fill.
+
+## 7. Gates
+
+`gates.compute_gates(ledger, header=, events=, has_brief=)` reads the check states, the ranges and the other families from the ledger it is given (never from typed values passed beside it), and is recomputed from any ledger a test edits (a recipe fixture overrides entries, then calls it). The result `Gates` holds `checks` (rebuilt from the seven `check` entries), `range` (the headline's `W1` rank and the base window's: a `RangeView`), `blockers`, `premise_state`, `actions` and one `EventGate` per logged event (`()` without a log).
+
+### 7.1 The seven conditions
+
+(spliced from `gates.CONDITION_TEXTS`; the third column is when the condition is decided)
+
+| # | Condition | Decided by | State word |
+| --- | --- | --- | --- |
+| 1 | No data check failed (a not_checkable one is named in the sentence, cited through `gate.unread`) | code, before the draft | `pass` or `FAIL` |
+| 2 | The move is outside the usual range with the history an action needs | code, before the draft | `pass` or `FAIL` |
+| 3 | The split concentrates in the event's scope | code, before the draft | `pass` or `FAIL` |
+| 4 | The event precedes the onset within L days and the onset is located | code, before the draft | `pass` or `FAIL` |
+| 5 | The overlapping events are stated, the coverage caveat is printed and, when the rival fits, the installs are stated | the draft: `verify_reasons`, on the sentences | `sentence` |
+| 6 | None of the fits of every `predicts` that the event's cause kind allows is `does_not_fit`; each `cannot_say` but `none` is named in the sentence by its unread phrase | code, before the draft | `pass` or `FAIL` |
+| 7 | No rival has a distinguishing prediction whose fit is not `does_not_fit`, unless an `investigate` sentence for that rival comes earlier in the report | the draft: `verify_reasons`, on the order of the sentences | `order` |
+
+Per event, code decides conditions 1 to 4 and 6 before the draft; the printed state words of a gate-line row are `pass` and `FAIL` for those, `sentence` for 5 and `order` for 7. The model is offered an event for a product action only when its `gate.state` is `open`; conditions 5 and 7 are checked by `verify_reasons` on the draft and again on the kept set.
+
+### 7.2 Actions
+
+`gates.allowed_actions(gates)` returns the actions the ranges, the checks and the event gates allow, in `ACTIONS` order; `draft.ClosedSets.actions` is that set. `run_check` and `product_action` are in it when at least one event is offered (`gates.offered_events(gates)` is not empty). The recommendations print in the order of this list.
+
+(spliced from `gates.ACTION_RULES`)
+
+| Action | Allowed when |
+| --- | --- |
+| `provide_data` | `n` below `n_min`, `p_min` above `p_reference`, or a not_checkable check that an input would clear |
+| `rerun_when_complete` | `partial_window` failed |
+| `fix_tracking` | `rows_complete`, `parts_sum_to_total` or `players_tie_out` failed, or `definition_or_tracking_change` failed |
+| `monitor` | the headline is `within` and no check failed |
+| `investigate` | no check that withholds failed; the headline is `beyond_all`; after `definition_or_tracking_change` failed, only `instrumentation_audit` and `read_source`; below `n_min`, only `split_by` |
+| `run_check` | the seven conditions for the declared event |
+| `product_action` | the seven conditions for the declared event; the cause kind of the event has a product test |
+
+### 7.3 `gate.state`
+
+The first of these that applies, in this order. The order is the contract's row with one move: the row lists the relations state third, and its own ratio fixture (every `gate.state` of a ratio headline reads that state) needs it first (section 11.1, item 6; section 12, item 5):
+
+1. `closed: relations are computed for additive headlines`: the headline kind is not additive;
+2. `closed: the cause kind <k> has no product test (9.1)`: the event's cause kind has no product test (`CAUSE_TABLE`; `<k>` its name);
+3. `closed: the campaign has no product test (9.1)`: a campaign event whose text holds a pause word (`hypotheses.PAUSE_WORDS`) or whose own `new_players_move_with_movement` fit is `fits`;
+4. `closed: no onset on a day pair`: the basis is `day_vs_week_earlier`;
+5. `closed at condition <n>: <reason>`: the first failing condition among 1 to 4 and 6;
+6. `open`: conditions 1 to 4 and 6 hold and the cause kind has a product test.
+
+The reasons after `closed at condition <n>:` (defaults; section 12, item 5): 1 `a data check failed`; 2 `the move is not outside the usual range with the history an action needs`; 3 `the scope did not move with the net change`; 4 `the onset is not located` or `the event does not precede the onset within 14 days` (the number is `L`); 6 `<predicts> does_not_fit`, the failing predictions joined by `, `.
+
+The six events of the case on the three file sets, pinned as strings by the tests of T28 and T35:
+
+| Event (kind, scope) | A: no retention table | B: two-week table | C: six-week table |
+| --- | --- | --- | --- |
+| ev1 Android 3.1 (release, `platform=Android`) | `closed at condition 3: the scope did not move with the net change` | same | same |
+| ev2 iOS 3.2 (release, `platform=iOS`, 46 days before the onset) | `closed at condition 4: the event does not precede the onset within 14 days` | same | same |
+| ev3 Halloween event (campaign, `all`) | `closed at condition 4: the event does not precede the onset within 14 days` | `closed: the campaign has no product test (9.1)` | same as B |
+| ev4 Android 3.5 (release, `platform=Android`) | `closed at condition 3: the scope did not move with the net change` | same | same |
+| ev5 iOS 3.4 (release, `platform=iOS`) | `open` | `open` | `closed at condition 6: rate_moves_with_movement does_not_fit` |
+| ev6 US Thanksgiving (holiday, `all`) | `closed: the cause kind holiday has no product test (9.1)` | same | same |
+
+### 7.4 `gate.rival` and `gate.unread`
+
+`gate.rival`: one clause per rival, `acquisition` first (it is in every event's gate), then each other event of the candidate window whose cause kind differs, joined by ` / `. A clause is `<ev or acquisition> (<kind>): <distinguishing prediction> <fit>; discharged only by a read_source of <sources>`, with `<kind>` left out for `acquisition`, `<fit>` as `hypotheses.Fit.state` (a `cannot_say` adds its unread phrase in brackets) and `<sources>` the registry of the rival's cause kind joined by `, ` and ` or ` before the last (`acquisition_calendar, marketing_calendar or store_listing_history` for acquisition; `marketing_calendar` for a campaign; `release_notes or sdk_changelog` for a release). For a headline that is not additive the clause is `acquisition: not computed`; after a failed check `acquisition: not read`; both leave `gate.unread` at `nothing` (defaults, section 12, item 5).
+
+`gate.unread`: the `not_checkable` checks by their short names, then the unread phrases of the event's fits (`hypotheses.UNREAD_PHRASES`), joined by `, `; `nothing` when there are none. A product action cites this entry in place of each `not_checkable` check entry (contract 8.6, D16) and names every check and phrase it lists, in the entry's words.
+
+### 7.5 The gate line
+
+`tables.gate_line(gates, ev, *, final)` returns the lines of one event's gate; `EventGate.line` is the same lines (with `final` false) joined by `\n`. Format:
+
+```
+<ev> <name> (<kind>, scope <scope>): gate.state <state>[; a product action only after condition 7 is met]
+  <n> <pass|FAIL|sentence|order>; <reading>
+          <continuation of the reading, indented 10 spaces>
+```
+
+`<name>` is the text of the event before its first colon, else the whole text; `<scope>` as the log writes it (`all` for none); the tail `; a product action only after condition 7 is met` stands only while `gate.state` is `open`. Seven numbered lines always follow. A line whose entries do not exist (no relation for a ratio headline, a day pair or an event without an onset) prints `not read` and the words of the `gate.state` that says why. The ev5 line on the case with the two-week table (file set B), as the contract prints it:
+
+(spliced from the committed contract)
+
+```
+ev5 iOS 3.4 (release, scope platform=iOS): gate.state open; a product action only after condition 7 is met
+  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
+  3 pass; scope_moved yes: 107.5% of the net change against 71.2% of the base
+  4 pass; onset 2026-11-23, lag 4 days, in the window
+  5 sentence; 2 other events within 14 days of the onset, 1 in its scope, the log may be incomplete, the installs statement; coverage caveat printed
+  6 pass; segment_holds_movement same sign, size not read (predicted by any cause confined to platform=iOS);
+          rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+  7 order; rival acquisition: new_players_move_with_movement fits (iOS installs -49.40%, below the base week on 7 of 7 days, first on 2026-11-23);
+          needs an investigate sentence for platform=iOS with read_source acquisition_calendar, marketing_calendar or store_listing_history earlier in the report
+```
+
+What each line holds (every figure is the text of an entry; nothing is recomputed):
+
+| Line | Reading |
+| --- | --- |
+| 1 | `pass; not checkable, to be named: <short names>` (just `pass` when none), or `FAIL; <short names> failed` |
+| 2 | `pass; beyond_all, n <n>, p_min <p_min> (at most <p_min_act>); base window <position> (no base_window_unusual)`; when the base window is `beyond_all` the parenthesis reads `(base_window_unusual)`, on the line of every event |
+| 3 | `pass; scope_moved yes: <scope_share>% of the net change against <scope_share_base>% of the base`; a withheld share prints `scope_moved <yes or no or cannot_say>` and no share |
+| 4 | `pass; onset <date>, lag <n> days, in the window`; failing: `FAIL; the onset is not located` or `FAIL; the event does not precede the onset within <L> days` |
+| 5 | `sentence; <overlaps> other events within <L> days of the onset, <overlaps_in_scope> in its scope, the log may be incomplete[, the installs statement]; coverage caveat printed` (the installs statement stands only while the rival fits) |
+| 6 | `pass;` and one clause per `predicts` the cause kind allows, each `<predicts> <fit>` with a `cannot_say` followed by its unread phrase in brackets and `segment_holds_movement` followed by `predicted by any cause confined to <scope>`; `FAIL; <predicts> does_not_fit (<reading>)` when one does not fit |
+| 7 | `order; ` one clause per rival as in `gate.rival` with its reading, then `needs an investigate sentence for <segment> with read_source <sources> earlier in the report` |
+
+The other forms the contract states, as fixed texts: line 6 on file set C, line 6 and line 7 without a retention table, `gate.state` on file set C, and line 7 in the final report. They are in section 8.
+
+The gate line is printed twice: once for every event in the section What coincides (`final` false: the pre-draft text, the same as in the prompt's statement), and once after each kept `run_check` or `product_action` of that event with `final` true, where line 7 reads as the fixed text of section 8 (`line7_final`), so that "line 7 printed again" is literally two printings. The final form generalises the contract's text: `7 discharged by a recommendation (`gate.rival`), not by a reading: rival <ev or acquisition> <still fits | cannot_say (<unread phrase>)> (<the reading>)` (section 12, item 5).
+
+`gates.statement(gates)` is the gate statement of the prompt: lines for the checks (`<short name>: <state>`), the usual range (position, n, p_min, the base window), the codes of the blockers, the actions allowed, the events offered and, per event, `EventGate.line`.
+
+### 7.6 Blockers
+
+`gates.Blocker(code, text, clears, where)`. `text` is the template of `TABLE_NOT_SHOWN` with its `<placeholders>` filled by code (a check's short name, an event id, a dimension, a series, a number from an entry); `clears` is the clearing input; `where` names the check, event, series or dimension it is about (`""` for a standing one). One `Blocker` per instance (per failed check, per dimension, per event, per series), in the order of `BLOCKER_CODES`, instances in the order of their subject (checks in `CHECK_NAMES` order, events in log order, dimensions in column order). `blockers_printed(gates)` is every blocker computed; the printed line is `- <code>: <text> Clears with: <input>.` (`tables.blocker_line`), under Not shown, and a blocker whose clearing input is `none: ...` prints that text after `Clears with:`.
+
+(spliced from `gates.BLOCKER_CODES`, `TABLE_NOT_SHOWN` and the contract's table)
+
+| # | Code | When | Text printed (a default of this file) | Clears with |
+| --- | --- | --- | --- | --- |
+| 1 | `check_failed` | a check of contract 6 failed (named) | the check <short name> failed: <reason> | the corrected input |
+| 2 | `check_not_checkable` | a check could not run (named) | the check <short name> could not be run: <reason> | the input in the check's entry |
+| 3 | `history_short` | `n < n_min` | the headline has <n> earlier changes; fewer than <n_min> cannot be judged: history too short | more earlier periods |
+| 4 | `five_percent_unreachable` | `n < 19` | a 5% level needs 19 earlier changes and there are <n> | 19 earlier changes |
+| 5 | `base_window_unusual` | `W0` is `beyond_all`; printed beside condition 2 of every gate line | the base window is beyond all <n> earlier changes of its own | a current window after the break: `--current` and `--base` moved by whole weeks (another base is out of version 1) |
+| 6 | `reversal` | the overall rate moves against every segment's rate (per dimension) | <dimension>: the overall rate moves against the rate of every segment: read the splits as marginal | none: a reading rule, the splits are marginal |
+| 7 | `no_change_log` | the headline is `beyond_all` and no log is given | no change log was given and the headline is beyond all earlier changes | `--changelog` |
+| 8 | `relations_not_computed` | a log is given and the headline is a ratio, funnel or retention, or the basis is a day pair | a change log is given, but relations, the gate and product actions need an additive headline on 7-day windows | none: relations, the gate and product actions need an additive headline on 7-day windows |
+| 9 | `onset_not_located` | a log scope's series has an onset that is `not_located` (contract 4.3) | the onset of <series> is not located: the move began on or just before the base window's first day | `--current` and `--base` moved so that the base window starts before the fall |
+| 10 | `log_coverage` | always with a log | The change log lists <N> events from <D1> to <D2>; it may be incomplete: a cause that is not logged cannot be found, and an event that precedes the movement is a filter result, not a finding. | none: a standing caveat |
+| 11 | `overlaps` | per related event: `overlaps` above 0 | <ev> has <overlaps> other events within <L> days of the onset, <overlaps_in_scope> in its scope | none: the log's own completeness |
+| 12 | `experiment_ramp_overlaps` | an `experiment_ramp` event overlaps | <ev> (experiment_ramp) overlaps the onset | its readout (`read_source experiment_readout`) |
+| 13 | `new_players_not_read` | the rival acquisition's distinguishing prediction is `cannot_say` (no retention table, no lifecycle) | new players were not read: the prediction new_players_move_with_movement is cannot_say | a retention table (any cohort grain), or a players file on single-day windows |
+| 14 | `contrast_not_comparable` | a logged event has no contrast: fewer than `contrast_min_days` comparable cohort days a side | <ev> has no retention contrast: fewer than <contrast_min_days> comparable cohort days a side | retention cohorts for 7 days before and 7 days from the event's start, whole weeks |
+| 15 | `cells_not_observable` | a retention cell is `not_yet_observable` or `provisional` | <n> retention cells are not yet observable or provisional | wait, or `retention.lag_days` |
+| 16 | `segment_sum_failed` | a dimension's rows do not add to the `all` row | the rows of <dimension> do not add to the all row | a corrected export |
+| 17 | `identities_failed` | a lifecycle identity fails | a lifecycle identity fails | a corrected players file |
+| 18 | `shares_withheld` | a dimension's shares are withheld (`gross_floor`) | the shares of <dimension> are withheld: the net change is small against the gross movements | none: a reading rule |
+| 19 | `no_segment_above_floor` | no segment reaches `share_floor` | no segment of <dimension> reaches the share floor | none: "no single segment accounts for the change" |
+| 20 | `segments_outside_top` | a dimension has more than `top_segments` values | <dimension> has <v> values; <v - top_segments> are outside the top <top_segments> | none: the printed table holds every row |
+| 21 | `lifecycle_basis` | lifecycle is not offered on this basis | lifecycle is not offered on this basis | single-day windows or a weekly distinct headline |
+| 22 | `time_of_year` | always | time of year was not assessed | not assessed: no annual seasonality or holiday model |
+| 23 | `retention_no_history` | the retention range cannot be judged | the retention range cannot be judged: fewer than <n_min + 2> observable windows | earlier cohorts at the declared age |
+
+The text templates are defaults of this file (section 12, item 2); the codes, the conditions and the clearing inputs are the contract's.
+
+## 8. Fixed texts
+
+Constants of `tables.py` (and of `gates.py` and `hypotheses.py` where the text is the words of an entry), each asserted by one parametrized test against the string below. Strings with `<...>` are templates filled by code. `line6_fail` and `line7_final` hold the figures of the contract's own case (the iOS cohorts of 2026-11-19..2026-11-25, the iOS installs): they show the form, code fills it with the figures of the run, and the test pins the case's string. The two texts that print `(9.1)` are quoted as the contract writes them (section 12, item 1).
+
+(spliced from the committed contract; every text was found verbatim in it)
+
+```
+# notice: free-text product_action notice (contract 10)
+This recommendation is in the model's own words and is checked only by the gate, the cites, the event frames and the word lists; a paraphrase of a causal recommendation can pass. Read it before it is used.
+# reversal: reversal line under the splits (contract 10)
+the overall rate moves against the rate of every segment: read the splits as marginal
+# marginal: label of every split (contract 4.4)
+marginal: the other dimensions are free to shift
+# onset: sentence beside the onset rates (contract 4.3)
+An onset is a timing aid, never a test
+# support_back: support line, rollback and pause (contract 9.4)
+support: `<metric>` for `<segment>` is back inside its usual range within `<within_days>` days
+# support_holdout: support line, holdout, ramp, experiment (contract 9.4)
+support: `<metric>` for `<segment>` is `<higher or lower>` in the holdout than in the exposed group after `<duration_weeks>` weeks, with `<share_percent>`% of the scope held out
+# needs_series: data-needs line, rollback and pause (contract 9.6)
+a series of the scope for `7 * k_weeks` days before the action and the days after it
+# needs_counts: data-needs line, holdout, ramp, experiment (contract 9.6)
+the exposed and the held-out counts of the scope, and the metric, per day
+# line7_final: gate line 7 in the final report (contract 9.4)
+7 discharged by a recommendation (`gate.rival`), not by a reading: rival acquisition still fits (iOS installs -49.40%, first below the base week on 2026-11-23)
+# caveat: coverage caveat, entry text printed beside the events (contract 4.9)
+The change log lists N events from D1 to D2; it may be incomplete: a cause that is not logged cannot be found, and an event that precedes the movement is a filter result, not a finding.
+# looks: looks line (contract 10)
+k of m looks exceeded
+# history_short: registered phrase for a short history (contract 8.2, 8.5)
+cannot be judged: history too short
+# state_nokind: gate.state (contract 3.4)
+closed: the cause kind <k> has no product test (9.1)
+# state_campaign: gate.state (contract 3.4)
+closed: the campaign has no product test (9.1)
+# state_ratio: gate.state (contract 3.4)
+closed: relations are computed for additive headlines
+# state_daypair: gate.state (contract 3.4)
+closed: no onset on a day pair
+# state_cond: gate.state (contract 3.4)
+closed at condition <n>: <reason>
+# state_cond6: gate.state, retention6w (contract 9.4)
+closed at condition 6: rate_moves_with_movement does_not_fit
+# onset_unlocated: condition 4 reason (contract 9.4)
+the onset is not located
+# gate_head: first line of a gate line (contract 9.4)
+gate.state open; a product action only after condition 7 is met
+# line6_fail: line 6 on retention6w (contract 9.4)
+FAIL; rate_moves_with_movement does_not_fit (iOS cohorts 2026-11-19..2026-11-25: 45.57% against 42.65% in the 7 days before, +2.92 pp, 95% interval +0.60 to +5.23 pp)
+# line6_noret: line 6 without a retention table (contract 9.4)
+rate_moves_with_movement cannot_say (retention was not read)
+# line7_noret: line 7 without a retention table (contract 9.4)
+rival acquisition: new_players_move_with_movement cannot_say (new players were not read), which does not discharge it
+# u_share: unread phrase (contract 9.2)
+the scope's share was not read
+# u_ret: unread phrase (contract 9.2)
+retention was not read
+# u_contrast: unread phrase (contract 9.2)
+the retention contrast has too few comparable cohort days
+# u_zero: unread phrase (contract 9.2)
+the retention contrast does not exclude zero
+# u_column: unread phrase (contract 9.2)
+the scope is not a segment column of the retention table
+# u_new: unread phrase (contract 9.2)
+new players were not read
+# u_floor: unread phrase (contract 9.2)
+installs changed by less than the move floor
+# u_none: none is always cannot_say (contract 9.2)
+client and server counts; break location by install day
+# confined: words added to segment_holds_movement (contract 9.2)
+predicted by any cause confined to <scope>
+# inst_read: installs without a retention table (contract 4.9)
+the installs of the scope were not read
+# inst_daily: installs with 7-day cohorts (contract 4.9)
+the daily installs of the scope were not read
+# no_single: clearing text of no_segment_above_floor (contract 9.5)
+no single segment accounts for the change
+# time_of_year: clearing text of time_of_year (contract 9.5)
+not assessed: no annual seasonality or holiday model
+# incomplete: statement every product action holds (D16)
+the log may be incomplete
+```
+
+## 9. The report
+
+### 9.1 `diagnosis.md`
+
+Sections in this order; a section is written only when it has something to put in it. Titles are the design's.
+
+```
+# Analyst's IV diagnosis: <metric>        headline: then the status line and the run kind (below)
+## Inputs                                 one line per file
+## Mapping                                the header as parsed, windows, basis, premise state, closed sets
+## Questions                              only when exit 5 (section 4.3 lists what such a report holds)
+## Data checks                            the seven checks, each with the input that would make it checkable
+## Parameters                             the 20 entries
+## Premise                                only with a brief: the model's sentences, then the named-cause row
+## What moved                             the movement table, then the sentences
+## Outside the usual range?               the range table, the onset lines, the looks line, then the sentences
+## Where                                  the splits (every row, marginal), the crossed split, the reversal lines,
+                                          funnel, retention, installs, lifecycle; then the sentences
+## What coincides                         the events table with the evidence level and the chance count, the gate
+                                          line of every event, then the sentences
+## Reasons                                each sentence followed by its fit line
+## Conclusions
+## Recommendations                        in the order provide_data, rerun_when_complete, fix_tracking, monitor,
+                                          investigate, run_check, product_action; a run_check is followed by its support
+                                          line, its data-needs line and its gate line (final), a product_action by the
+                                          notice and its gate line (final)
+## Not shown                              every blocker line (section 7.6)
+## Not supported                          only when something was dropped
+## Provenance                              versions, where the answers came from, one line per model attempt
+```
+
+- **Headline**: `# Analyst's IV diagnosis: <metric>` (without `: <metric>` before the header is read), then `- status: <ok | trimmed (<n> sentence(s) not supported) | needs_answers>` and `- run: <with a model | replayed from hand-written answers | no model: the premise and the draft were not requested | stopped: answers are needed>` (defaults, section 12, item 3).
+- **Inputs**: `- <file>: <kind>, <bytes> bytes, sha256 <hex>` per `InputRecord`, then each note of `Inputs.notes`.
+- **Mapping**: `- header (source: <source>)` with one `  - <key>: <value>` per key of the header as parsed (`time_zone` adds `a label: nothing is converted`); `- windows: current <range>; base <range>; the window before it <range>` with the window words of section 2.4; `- basis: <basis>`; `- premise: <no brief | read | no model: the premise and the draft were not requested>`; and, once the closed sets exist, one `- <name>: <values>` line for each of the sections, metrics, segments, events (with the offered ones marked), ages, `split_by` dimensions, `read_source` sources, `instrumentation_audit` sources, the `expect` values and the actions. Nothing is printed for the closed sets of a run that has no draft step.
+- **Sentences**: `- S<n> (<kind>[, <segment>][, <event>]): <text>`, then one line per cited entry `  - <id> [<trust>] <label>: <text>` cut at the cut of the copied report (300 characters, "..." appended), then the lines that belong to it (fit line, support line, data-needs line, notice, gate line). Every text that came from a file or a model goes through `tables.escape_prose` (tables and code spans through `code_span`).
+- **Not supported**: `- S<n> (<section>): rules <codes>` then one line per problem `  - [<code>] <where>`: code and place, never the text of the sentence or of a message.
+- **Provenance**: `- Analyst's IV Diagnose <version>`, `- Analyst's IV <version>`, `- Answers: from a live model call; nothing was replayed.` or `- Answers: replayed from hand-written replay files; no model was called.` or `- Answers: none were asked (--no-model).`, then `Model calls:` and one line per attempt in the form of the progress line of section 1.5.
+- **Tables** come from `tables.py`: one function per item, each returning lines; none rounds or recomputes a figure; each reads entries by location (`locations.make`, then the ledger) and prints a withheld entry as the word `withheld` with the failed check named. `tables.split_tables` also reads `Computed` for the rows beyond `top_segments`, which are withheld the same way as the ledger's.
+
+### 9.2 What is never printed
+
+The text of a dropped sentence, the text of a problem message (Not supported gives code and place), and any figure that no entry holds.
+
+### 9.3 `diagnosis.json`
+
+UTF-8, `indent=2`, `allow_nan=False`, `ensure_ascii=False`, keys in this order, one final newline. A `Fraction` is written as the string `<numerator>/<denominator>`.
+
+| Key | Content |
+| --- | --- |
+| `report_version` | `report.REPORT_VERSION` (1) |
+| `analyst_iv_diagnose_version`, `analyst_iv_version` | the two package versions |
+| `status` | `ok`, `trimmed` or `needs_answers` |
+| `replay_origin` | `null` for a live run, else `hand-written` |
+| `inputs` | `[{file, kind, bytes, sha256}]` |
+| `mapping` | `{header: {key: value}, source, windows: {current, base, before}, basis, premise_state, closed_sets}`; `null` where unknown |
+| `questions` | `[{kind, path, text}]` |
+| `parameters` | the 20 rows: `[{name, stat, text, used_by, note}]` |
+| `gates` | `null` for a stopped run, else `{checks, range, blockers: [{code, text, clears, where}], premise_state, actions, events: [{ev, state, open, conditions: [{number, state, text}], rivals, fits, unread, line}]}` |
+| `ledger` | `Ledger.to_json()` |
+| `sentences` | the kept sentences with the 14 typed fields as the model wrote them (`none` kept as `None`) and `cites` |
+| `dropped` | `[{id, section, problems: [{code, where}]}]`: no text, no message |
+| `verification` | `{rules: ["D1", ..., "D19"], problems_left: [], blockers_missing: []}`: the lists are empty in a written file (a sentence with a problem was dropped; a missing blocker is exit 3) |
+| `attempts` | `[{task, subject, attempts: [{number, model, usage, answer, problems, feedback_sent}]}]` with the raw `answer` text verbatim: the audit log, and how a replay file is made from a live run |
+
+### 9.4 Writing
+
+`report.write_outputs(diagnosis, out_dir, *, force=False)` creates the folder if needed, writes `.diagnosis.md.part` and `.diagnosis.json.part`, then renames each to its name (`os.replace`), and returns `OUTPUT_NAMES`. It raises `FileExistsError` when either name already exists and `force` is false, and the `OSError` of a failed write. With `force` the old results are replaced file by file. `render_json(diagnosis)` returns the text; `json.loads(render_json(d))` gives the object above.
+
+## 10. The module map and the order of creation
+
+The 37 modules of `src/analyst_iv_diagnose/`, each with the task that creates it (a path in the task's `source_files`, or the `dest` of one of its copies) and the tasks that edit it (a path in `modifies_existing`). The import layer is computed from the imports the stubs write: layer 0 imports nothing of the package and a module of layer n imports only modules of lower layers (10 layers, 91 imports among the 37 modules, no cycle). `Imports` is what the stub imports, which is what its names and signatures need.
+
+(spliced from the stubs and the task list)
+
+| Module | Layer | Created by | Edited by | Imports |
+| --- | --- | --- | --- | --- |
+| `__init__` | 0 | T00 |  | none |
+| `figures` | 0 | T19 |  | none |
+| `parameters` | 0 | T03 |  | none |
+| `periods` | 0 | T04 |  | none |
+| `quotes` | 0 | T17 |  | none |
+| `readers/__init__` | 0 | T00 |  | none |
+| `readers/table` | 0 | T02 |  | none |
+| `header` | 1 | T04 |  | `periods` |
+| `inputs` | 1 | T02 |  | `readers/table` |
+| `locations` | 1 | T03 |  | `parameters` |
+| `premise` | 1 | T17 | T27, T35 | `quotes` |
+| `rank` | 1 | T13 | T14 | `parameters`, `periods` |
+| `readers/changelog` | 1 | T26 |  | `parameters`, `readers/table` |
+| `readers/players` | 1 | T31 |  | `readers/table` |
+| `hypotheses` | 2 | T15 | T28, T32, T35 | `header`, `parameters`, `readers/changelog` |
+| `lifecycle` | 2 | T31 |  | `header`, `periods`, `readers/players` |
+| `readers/breakdown` | 2 | T05 | T11 | `header`, `readers/table` |
+| `readers/retention` | 2 | T33 |  | `header`, `readers/table` |
+| `cohorts` | 3 | T33 |  | `header`, `periods`, `rank`, `readers/changelog`, `readers/retention` |
+| `decompose` | 3 | T06 | T11 | `header`, `parameters`, `periods`, `readers/breakdown` |
+| `quality` | 3 | T05 | T11, T27, T32, T34 | `header`, `periods`, `readers/breakdown`, `readers/changelog`, `readers/players`, `readers/retention` |
+| `events` | 4 | T26 | T34 | `decompose`, `periods`, `rank`, `readers/changelog` |
+| `gates` | 4 | T07 | T12, T14, T15, T27, T28, T32, T34, T35 | `header`, `hypotheses`, `quality`, `rank`, `readers/changelog` |
+| `computed_table` | 5 | T07 | T12, T14, T17, T27, T32, T34 | `cohorts`, `decompose`, `events`, `header`, `lifecycle`, `parameters`, `periods`, `premise`, `quality`, `rank`, `readers/changelog` |
+| `draft` | 5 | T16 | T29, T36 | `gates`, `header`, `hypotheses`, `parameters` |
+| `tables` | 6 | T08 | T12, T14, T24, T27, T28, T29, T32, T34 | `computed_table`, `draft`, `gates`, `header`, `parameters` |
+| `verify` | 6 | T25 |  | `draft`, `gates` |
+| `verify_binding` | 6 | T22 | T30, T36 | `draft` |
+| `verify_claims` | 6 | T20 | T21, T30, T32, T36 | `draft`, `gates` |
+| `verify_evidence` | 6 | T18 |  | `draft` |
+| `verify_figures` | 6 | T19 |  | `draft` |
+| `verify_gates` | 6 | T23 | T29 | `draft`, `gates` |
+| `verify_reasons` | 6 | T23 | T29 | `draft`, `gates` |
+| `report` | 7 | T09 | T24 | `computed_table`, `draft`, `gates`, `header`, `parameters`, `tables` |
+| `cli` | 8 | T10 | T25, T27, T32, T34 | `report` |
+| `diagnose` | 8 | T10 | T17, T25, T27, T32, T34 | `computed_table`, `gates`, `header`, `inputs`, `periods`, `premise`, `quality`, `readers/breakdown`, `report` |
+| `__main__` | 9 | T10 |  | `cli` |
+
+### 10.1 Import layer and build order
+
+The import layer says which module may import which. It is not the build order, which is the task list's: a task goes after every task that creates or last edited a file it quotes. Two cases that look odd are right. `premise` (import layer 1) is created by T17, after `computed_table` (layer 5) by T07, so `computed_table` cannot import it at creation (section 10.2). `report` (layer 7, T09) needs `tables` (layer 6, T08) for `escape_prose` and `code_span`, and T09 depends on T08.
+
+### 10.2 Late imports
+
+A creator cannot import a module that does not exist yet. Sixteen imports of the stubs are of that kind: the imported module is created by a task that is not before the importer's creator. Each is written by the task of the `Added by` column, an editor of the importer, once the imported module exists; until then the names of the importer that need it are written as item 3 of section 10.3 says.
+
+(spliced from the stubs and the task list)
+
+| Importer | Imports | Added by | Loose at creation | Left out until the adder |
+| --- | --- | --- | --- | --- |
+| `computed_table` (T07) | `cohorts` (T33) | T34 | `Computed.retention`, `Computed.installs`, `Computed.contrasts` | none |
+| `computed_table` (T07) | `events` (T26) | T27 | `Computed.relations`, `Computed.candidates`, `Computed.coverage` | none |
+| `computed_table` (T07) | `lifecycle` (T31) | T32 | `Computed.lifecycle` | none |
+| `computed_table` (T07) | `premise` (T17) | T17 | `Computed.premise` | none |
+| `computed_table` (T07) | `rank` (T13) | T14 | `Computed.ranges` | `total_ranges (result)` |
+| `computed_table` (T07) | `readers/changelog` (T26) | T27 | `Computed.events` | none |
+| `diagnose` (T10) | `premise` (T17) | T17 | `prepare(premise)` | none |
+| `gates` (T07) | `hypotheses` (T15) | T15 | `EventGate.rivals`, `EventGate.fits` | none |
+| `gates` (T07) | `rank` (T13) | T14 | `RangeView.position`, `RangeView.base_position` | none |
+| `gates` (T07) | `readers/changelog` (T26) | T27 | `compute_gates(events)` | none |
+| `hypotheses` (T15) | `readers/changelog` (T26) | T28 | `cause_kind_of(event)`, `admits_instrumentation(event)` | `fits_of_event(event)`, `rivals(event, events)` |
+| `quality` (T05) | `readers/changelog` (T26) | T27 | `run_checks(changelog)` | none |
+| `quality` (T05) | `readers/players` (T31) | T32 | `run_checks(players)` | none |
+| `quality` (T05) | `readers/retention` (T33) | T34 | `run_checks(retention)` | none |
+| `report` (T09) | `draft` (T16) | T24 | `Diagnosis.closed`, `Diagnosis.kept`, `Diagnosis.dropped` | none |
+| `tables` (T08) | `draft` (T16) | T24 | `mapping_block(closed)` | `fit_line(sentence)`, `support_line(sentence)`, `not_supported(dropped)` |
+
+`Added by` is the earliest editor that can add the import; a later editor of the same module may add it instead, when the function that uses it is completed there. The last two columns list the fields, parameters and functions of the stub whose annotations mention a name of the imported module, split by whether the task text of the importer's creator names them (item 3 of section 10.3). The generator made the split from that text.
+
+### 10.3 What a creator writes
+
+1. **The stub is the final shape.** Names, field names and their order, signatures, constants and the texts of section 8 are the stub's from the task that creates the module on. A later task adds to a module; it does not rename, reorder or retype what an earlier task wrote, except the loose types of item 3.
+2. **A body is complete for the inputs that exist.** A function whose full behaviour needs an input that a later task adds does the case it can see and the empty case for the rest; nothing committed raises `NotImplementedError`. Where the line falls: `computed_table.facts` writes the families whose field of `Computed` is not empty; `quality.run_checks` gives `not_checkable` for an input it is not given; `gates.gate_facts` returns no entry while there is no logged event, so `diagnose` appends the `gate` family from its first task on and no later task edits that line; the functions of `tables` return no lines for an absent family, and `report` writes a section only when it has something to put in it.
+3. **Late types: loose, or left out.** A creator cannot import a module that comes later, so a name of the stub whose type needs one (the last two columns of section 10.2) is written in one of two ways, by what the task text of the creator says:
+   - **Named by that text** (`Loose at creation`): written at creation with the stub's position and default and the loosest annotation that lets its body type-check without the import: `object`, `object | None`, `tuple[object, ...]`, or, where the body reads attributes of the value, a small local read-only `Protocol` (`hypotheses.cause_kind_of(event)` reads the event's `kind` and `text`). The task of the `Added by` column puts the stub's type in its place, adds the import, deletes the `Protocol` and changes nothing else about the name. Examples: `quality.run_checks(header, windows, breakdown, *, retention=None, changelog=None, players=None)` (T05: an input that is `None` gives `not_checkable`); `gates.compute_gates(ledger, *, header, events, has_brief)` with `events: tuple[object, ...]` (T07); `diagnose.prepare(request, premise=None)` with `premise: object | None` (T10); every field of `computed_table.Computed` that a later family fills (T07: those fields exist from the start, with the stub's default, so that `facts` and the callers need no later change).
+   - **Not named** (`Left out until the adder`): left out. Nothing before the adder passes, reads or constructs it: `computed_table.total_ranges`, `hypotheses.fits_of_event` and `rivals`, `tables.fit_line`, `support_line` and `not_supported`. The adder writes it in its stub position with the stub's default.
+4. **The tasks that touch one module are in a chain.** The creator, then each editor, depends directly or through others on the one before it (checked on the task list: 18 modules have more than one task; the longest chains, `gates` and `tables`, have nine). An editing task starts from the text its predecessor left and keeps it.
+5. **Imports that only a body needs** are not in the stubs. The task that writes the body adds them, under one rule: no cycle. A module of a lower import layer is always safe. The planned exceptions are the modules that compose the others: `verify` imports the six `verify_*` modules and `draft`; `diagnose` imports `verify`, `draft` and the compute modules it calls; `cli` imports `report`. The stub graph with these edges added has no cycle (section 13); any other body import is the writer's to check.
+
+## 11. Differences from the committed text and from the notes
+
+### 11.1 Refinements of the committed contract and design
+
+Each follows a decision of the plan (the `spec_refinements` of the task list) and wins over the committed text (section 0.1).
+
+| # | The committed text | Here |
+| --- | --- | --- |
+| 1 | design 12: the example sentences that pass after steps 4, 5, 6 and 7 number 66, 29, 5 and 65 of the 165 | 65, 30, 5 and 65 (65 at the cut line, 95 after step 5, 100 after step 6, 165 at the end): #18 (the counted sentence of D2) holds only when the players tie-out is checkable, so it passes at step 6; #151 (the last Fail of the `D16, free text` row, which declares ev5) needs the change log and the gate of step 5 |
+| 2 | design 8: the gates check holds D7, D8, D17 and D18 | `report.missing_blockers` holds D17, a rule about the final text and not about a sentence; `verify_gates` holds D7, D8 and D18 (section 6.3) |
+| 3 | design 11: one parametrized test per row of contract 8 | one parametrized test over all rows, the rows in per-theme JSON files; it asserts the problem code and the whole Fail phrase (section 6.3) |
+| 4 | design 12, step 3: `looks` m 4, k 2 and the iOS onset from the command | the command prints m 2, k 1 at step 3 (no scope series before the log of step 5); a test that hands a scope list to the rank function reaches m 4, k 2 and the iOS onset 2026-11-23; with the log, step 5 prints m 4, k 2 |
+| 5 | design 12, step 5: the ev5 gate line is asserted on file set A | on set A line 1 also names the players tie-out, line 6 reads `cannot_say (retention was not read)` and line 7 `cannot_say (new players were not read)`; the contract's own seven lines are pinned on sets B and C at step 7 (section 7.5) |
+| 6 | contract 3.4, row `gate`: the relations state comes third in the order of `gate.state` | it comes first, because the contract's own ratio fixture needs it (section 7.3) |
+| 7 | contract 3.4, `parameters`: every parameter of contract 5 and the registered lists, without saying which rows or in which order | 20 entries: the 14 single-value rows in the order of the table, then the six lists (section 3.8) |
+| 8 | contract 2.2, 3.6 and 4.8: silent on a `retention.*` or `players.*` key without its file, on a flag for `basis`, and on the module that checks the ledger limit | the key is accepted and unused; `basis: day_vs_week_earlier` is a header key and has no flag; `diagnose.prepare` checks the 400,000 characters and stops with a Question (sections 2.3 and 3.2) |
+| 9 | contract 9.5 and 10: the codes and clearing inputs of the 23 blockers, no printed text; no layout for the two files | the texts and the layouts are the plan's proposals, each pinned by one expected string (sections 7.6, 8 and 9; section 12, items 2 to 4) |
+| 10 | design 3: `quotes.py` copies slice 1's quote functions, `scrubbed` and `sentences_holding` among them | seven definitions are kept: the five names `quote_in`, `_normalise`, `object_schema`, `TEXT_SCHEMA` and `MIN_QUOTE_CHARS`, and the two tables `_STRAIGHT` and `_EMPHASIS` that `_normalise` reads; a copy's header names the slice 1 file and a hash for each kept definition; no merge commit is named |
+| 11 | design 9: a table of 32 modules, with the printed tables in `report.py` | 37 modules (`parameters`, `tables`, `__init__`, `__main__` and `readers/__init__` are added); `tables.py` holds the tables code prints and `report.py` the Markdown and JSON; `inputs.py` returns tables and parsed facts only and `diagnose.py` does the typed reading |
+
+### 11.2 The stubs against the writers' notes
+
+The stubs win (section 0.1). The notes are the `writer_notes` of the task list and the grounding notes it was made from. Each row is known; a writer who finds another says so in the result of the task.
+
+| # | The notes | The stubs and this file | Tasks |
+| --- | --- | --- | --- |
+| 1 | `compute_gates(ledger, header=, checks=, events=, has_brief=)` | no `checks`: the function reads the seven `check` entries from the ledger | T07, T27, T28 |
+| 2 | `quotes.py` keeps `sentences_holding` and `scrubbed` | dropped (slice 1 reads them only in its counts path); seven definitions kept (the five names and the two tables `_normalise` reads) | T17 |
+| 3 | `Blocker(code, text, clears_with, where)`; the JSON key is `clears_with` | the field and the key are `clears` | T07, T09, T12 |
+| 4 | status words `ok`, `dropped`, `questions` | `ok`, `trimmed`, `needs_answers`: slice 1's `Status` words (exit 1 is `trimmed`, exit 5 `needs_answers`) | T09, T10, T25 |
+| 5 | the replay file is `{format, calls}` | slice 1's reader refuses a file without `"origin": "hand-written"`: the file is `{format, origin, calls}` (section 5.5); `Diagnosis.replay_origin` and the JSON key `replay_origin` carry it | T25, T36 |
+| 6 | `RangeView(position, n, p_min, base_window_unusual)` | one field more, `base_position`: line 2 of the gate line prints the base window's own rank | T14, T28 |
+| 7 | the first parameter of `decompose.analyse` is `breakdown` (the note of T06 also writes `data` for `movement` and `additive_splits`) | `data` in all of them | T06, T11 |
+| 8 | `diagnosis.json` is ASCII, as slice 1's (the copy base) | `ensure_ascii=False`, as the location grammar and the notes of T03 and T09 say (section 9.3) | T09 |
+| 9 | `partial_window` is live only when the header has `data_through` | it also fails on `as_of` alone, and is `passed` only with `data_through` (section 3.7) | T05 |
+| 10 | the skeleton has 8 import layers | 10, from the stubs after the two corrections of the cross-check (section 10); the task list has 32 build layers | none |
+| 11 | the skeleton's imports are final | 16 of them are written after the importer's creation (section 10.2) | the creators of the table |
+| 12 | `premise_state` is `none`, `no brief` or `read`; what `none` means for a brief with `--no-model` is open | read from the ledger and `has_brief`: `no brief`, else `read` when `premise` entries exist, else `none` (section 4.1) | T07, T17, T25 |
+| 13 | `prepare` is called once; the premise call is placed "after `prepare()`" | `run_diagnosis` calls `prepare` twice when a premise is requested, and the premise call comes after every table has been read (section 4.2) | T10, T25 |
+| 14 | the report of an exit-5 run holds the Questions | it holds Inputs, Mapping, Questions, Parameters and Provenance and no Not shown: `gates` is `None`, so no blocker exists to print (section 4.3) | T10, T24 |
+| 15 | `--no-model` with `--replay` is "contradictory" | exit 2, before anything is read (section 1.3) | T10, T25 |
+| 16 | the players' metric is named in words | `lifecycle.METRIC` is the constant, `Active players in the window` | T31 |
+
+## 12. Defaults for the owner
+
+The committed contract and design are silent on each point below. This file takes the default shown; a writer follows it. A different choice is one edit in the place named and one visible change in the test that pins it, because the plan pins each text by one expected string. Items 1 and 5 are the two the owner may still want to change.
+
+1. **The two `gate.state` texts that print `(9.1)`.** The contract writes `closed: the cause kind <k> has no product test (9.1)` and `closed: the campaign has no product test (9.1)` and pins them in its own gate lines; `(9.1)` is the design's section of the cause table. Section 0.2, rule 2, forbids a committed text to cite a section number. Default: both are printed exactly as the contract writes them. Once the design is deleted the number points at nothing; dropping ` (9.1)` from both texts, from the contract's fixtures and from the tests that pin them (T28, T35) is one edit in `hypotheses.py` or `gates.py` and one in each test.
+2. **The 23 blocker texts** (section 7.6): `gates.TABLE_NOT_SHOWN` holds the text with its `<placeholders>` and the contract's clearing input; the printed line is `- <code>: <text> Clears with: <input>.` (`tables.blocker_line`). The contract gives the code, the condition and the clearing input only.
+3. **The layout of `diagnosis.md`** (section 9.1): the headline and its two lines (`- status:`, `- run:`) with the four words of the run kinds; the order and the titles of the sections (the design's); the line of an input, of a sentence and of a cited entry (cut at 300 characters, "..." appended); the lines of Not supported and of Provenance; the rule that a section is written only when it has something to put in it.
+4. **The layout of `diagnosis.json`** (section 9.3): the keys and their order, a `Fraction` as the string `n/d`, `ensure_ascii=False`, the shape of `gates`, `verification` and `attempts`, the raw answers kept verbatim, `null` for what is unknown.
+5. **The words of the gate** (section 7): the order of the six `gate.state` forms (the owner's question on it is open: the contract's row with relations first is the plan's recommendation); the reasons after `closed at condition <n>:`; the clause of `gate.rival` and the forms `acquisition: not computed` and `acquisition: not read`; the reading printed on each of the seven lines of a gate line; the generalised final line 7.
+6. **The words of entries the contract leaves open** (section 3.9): `window.dates`, `event.description`, `coverage.first_date`, the premise entries, `split.cuts`, `split.reversal`, `range.onset_days`, `candidates.n_days_at_least`, `retention.definition` and the others of that table.
+7. **The funnel family is withheld with the others.** Contract 3.6 names the case's eight families; a funnel headline is a ninth. A failed check withholds the `funnel` entries as it withholds the others (`quality.WITHHOLDS`, section 3.6).
+8. **Ids, labels, order and limits** (sections 3.1, 3.2 and 3.5): location values are written with `ensure_ascii=False`; the remainder after the top segments is `dimension=(other)`, and for the crossed split `seg="(other)"` with `dim="(crossed)"`; the label of an entry is the seven parts of section 3.5; the order inside a family is that of section 3.2; the ledger limit is checked by `diagnose.prepare`.
+9. **Refusal phrases and the header grammar** (sections 2.1 to 2.3): the reason phrases of the readers, the header line grammar, the form of an unknown, repeated or out-of-set header key, the words of the Questions for a missing key, and the forms `data_through` takes.
+10. **Stopped runs** (section 4.3) **and the second `prepare`** (section 4.2): a report of exit 5 has no Not shown; the files are read again by the second `prepare`; a ledger that the premise's seven entries push over the limit is a Question as well; `--no-model` with a brief reads the brief and computes no premise.
+11. **Flags and stderr** (section 1): `--no-model` with `--replay` is exit 2; `--header` is optional when the brief starts with header lines, and a Word brief needs it; there is no flag for `max_repairs` and none for `basis`; `--model` is ignored with `--replay`; the forms of stderr and of `--help`.
+12. **The texts of the seven checks** (section 3.7): the `checkable with` input and the `not_checkable` reason of each, the reason a `failed` check gives (it names the dates), the reading of `partial_window` for a retention headline.
+13. **The premise** (section 5.1): the model call comes after every input has been read, so that a refused input never costs a call; a quote that is not found in one brief entry, or is shorter than 8 characters, is replaced by the empty string with no Problem and no repair; the rules by which the quotes are read (the first figure at its own decimals, the direction words, whole-word names).
+14. **The `expect` object** (section 6.1): `relation` is `inside_range` for `rollback` and `pause` and `none` otherwise; `outside_range` is in the enum and no support line reads it; a value that no line reads is `none`; `expect` is `None` when its six strings are all `none`.
+15. **Where each rule is checked and how a message starts** (section 6.3): the table of modules; the per-section caps are `draft.check_sizes` problems with code `SCHEMA`; a message begins with the reason words of its Fail phrase and never with its code; each rule gives a sentence at most 20 problem lines (`draft.MAX_PROBLEM_LINES`).
+
+## 13. How the stubs were checked
+
+### 13.1 Commands and results
+
+Run from `contract/` with the tools of the check environment: Python 3.12, mypy, ruff, `analyst_iv` installed from slice 1's folder, Referee absent, no network. Each command was run on the stubs as they stand and gave the result shown; the results are those of the last full run, and the generator of this file read them from its record.
+
+(spliced from the record of the run)
+
+Environment: Python 3.12.13; mypy 2.4.1 (compiled: yes); ruff 0.17.6.
+
+| # | Command (from `contract/`) | What it shows | Result |
+| --- | --- | --- | --- |
+| 1 | `../contract-venv/bin/python -m compileall -q src` | every stub is valid Python 3.12 | exit 0, no output |
+| 2 | `../contract-venv/bin/ruff check .` | style, import order and the line length of 100 | All checks passed! |
+| 3 | `../contract-venv/bin/ruff format --check .` | formatting | 41 files already formatted |
+| 4 | `../contract-venv/bin/python check_contract.py` | every module imports with referee, numpy, scipy, yaml and anthropic set to None; every annotation of a public name resolves; every public name has a docstring; dataclasses are frozen and keyword-only; only the nine slice 1 modules are reached; no docstring or comment cites a section or a task | 37 modules imported, 201 public classes and functions checked |
+| 5 | `../contract-venv/bin/mypy src flow_check.py` | strict typing of the stubs and of the typed pipeline sketch: the output of each stage is what the next one takes | Success: no issues found in 38 source files |
+| 6 | `../contract-venv/bin/python check_layers.py ../final.json` | the import graph of the stubs has no cycle; its layers; the imports that the task list makes a creator unable to write | 37 modules, 91 imports among them, 10 layers; 16 imports are added by a modifying task after the imported module exists |
+| 7 | `../contract-venv/bin/python -I ../contract-work/check_constants.py` | the data of the stubs equals the lists read from the committed contract (parameters, checks, sections, fields, registered lists, families and stats, classes, cause table, predictions, actions, conditions, blockers) | 353 comparisons ok, 0 failures |
+| 8 | `python3 ../tools/check_final.py ../final.json --contract` | every stub of the package is named by a task of the final task list (every `src/analyst_iv_diagnose/*.py` of a task's source files has a stub) | 39 tasks in 32 layers; estimated 10,819 source lines (8,064 before the cut line, 75%) and 20,174 test lines; tasks per step: 1:11, 2:2, 3:2, 4:11, 5:5, 6:2, 7:4, 8:2; 0 errors, 0 warnings |
+
+Each check passes on the stubs. To show that a check can fail, each defect below was put into a copy of the stubs, one at a time, and the check named was run on the copy:
+
+| Defect put into a copy of the stubs | Check that must fail | Result |
+| --- | --- | --- |
+| compute_gates takes a `checks` parameter again (the cross-check's first correction undone) | `../contract-venv/bin/mypy src flow_check.py` | exit 1: flow_check.py:264: error: Missing named argument "checks" for "compute_gates"  [call-arg] (caught) |
+| a stub imports numpy | `../contract-venv/bin/python check_contract.py` | exit 1: PROBLEM analyst_iv_diagnose/figures.py:8: imports numpy (caught) |
+| a docstring cites a section of the contract | `../contract-venv/bin/python check_contract.py` | exit 1: PROBLEM analyst_iv_diagnose/header.py:1: cites a section number or a task id (caught) |
+| a stub imports a module of a higher layer (an import cycle) | `../contract-venv/bin/python check_layers.py ../final.json` | exit 1: PROBLEM import cycle: report -> draft -> header -> report (caught) |
+| a registered constant changes (`n_min` is 5 in the stub, 4 in the contract) | `../contract-venv/bin/python -I ../contract-work/check_constants.py` | exit 1: FAIL parameter n_min value is its text (caught) |
+
+The generator that wrote this file compared each spliced block with its source before writing: the constants of the stubs with the lists parsed from the committed contract, every fixed text of section 8 found verbatim in the committed contract, the gate line of section 7.5 copied from it, and the module map with the task list. It stops on a placeholder left in the text, on a decisions label or a note id printed, and on a size written without "estimate".
+
+### 13.2 What is not verified
+
+- **Function bodies.** Every body raises `NotImplementedError`: the checks prove names, types, signatures, imports and the data of the tables, not behaviour. The values in the spliced tables are compared with the committed contract and with the stubs, and have not been executed against an implementation.
+- **Body-only imports.** The stub graph is acyclic and the planned composing imports (section 10.3, item 5) add no cycle; every other import a body will need is the writer's to check.
+- **The typed pipeline sketch** (`flow_check.py`) passes placeholder arguments where a real value needs a run: mypy proves that the output of each stage is what the next one takes, not what the values are.
+- **Slice 1.** Only the nine modules named in section 0.2 are imported, and they load with `referee`, `numpy`, `scipy`, `yaml` and `anthropic` set to `None`. Referee is absent from the check environment, so a slice 1 module that needs it cannot be imported there; none of the nine does.
+- **The model.** No call, no key and no network were used. The live path is exercised by no check.
+
+## 14. Amendments of the re-base onto main's slice 1 (they win over everything above)
+
+This file and the stubs were written against a heavy slice 1 that is not on main. Main's slice 1 is
+the light one (12 modules). The re-base (`rebase/RULES.md`, `rebase/REV8.md`) changed what slice 2
+imports and owns. Where a line above says otherwise, this section wins. T00 to T17 are built: where
+a stub of one of their modules differs from the built file, the built file wins (read it, never the stub).
+
+1. **Imports from `analyst_iv` (section 0.2, rule 1; section 13.2).** Slice 2 imports nine names and no
+   others: `analyst_iv.__version__`, and from `analyst_iv.proposers`: `AnthropicProposer`,
+   `DEFAULT_MODEL`, `Proposer`, `ProposerError`, `ReplayProposer`, `Request`, `Response`, `text_block`.
+   The tool `check_imports.py` refuses any other.
+2. **Eight modules are slice 2's own** (derived from slice 1's plan tree, quoted whole with an origin
+   header): `analyst_iv_diagnose.errors`, `vocab`, `ledger`, `fence`, `problems`, `repair`,
+   `readers.text`, `readers.docx`. Every `analyst_iv.<one of these>` above reads
+   `analyst_iv_diagnose.<same>`: `repair.DEFAULT_MAX_REPAIRS` (sections 1.2, 5.3), `repair` and
+   `repair.run_with_repairs` (1.6, 5.2), `readers.text` and `readers.text.clean_text` (2.1, 2.3),
+   `ledger.build_ledger` (2.1), `errors.InputError` (2.2), `fence.DATA_HANDLING` (5.2), `problems.Problem` (6.3).
+3. **The model layer is main's `Proposer` with slice 2's own repair loop.** The two model calls are the
+   stages `"mapping"` (the premise; section 5.1 and the task name `map` above read `mapping`) and
+   `"draft"`. `Request` is a frozen keyword-only dataclass: `Request(stage="draft", system=..., content=..., schema=...)`
+   (not `task=`). `Response(text=..., model=...)` has no usage and no token count. A repair round is the
+   same request with one more content block (`text_block(feedback_block(previous_text, lines))`),
+   not a `feedback` argument. `run_with_repairs(request, proposer, *, parse, check, max_repairs, on_attempt)`
+   is slice 2's own function (`repair.py`); it returns `RepairResult(parsed, problems, log)`: the parsed answer, the problems left after the last attempt, and the `AttemptLog`.
+4. **The replay file (section 5.5) is main's format**: a JSON object of lists per stage,
+   `{"mapping": [answer, ...], "draft": [answer, ...]}`, read by `ReplayProposer.from_file`. There is no
+   `format`, no `origin`, no `calls`; the keys of a replay file are a subset of `{"mapping", "draft"}`.
+   `replay_origin` is the string `hand-written`, set by the command when `--replay` is given: an assertion
+   of the command, not a fact the file carries. `--replay` is given once (main's reader takes one file).
+5. **`--model` defaults to `analyst_iv.proposers.DEFAULT_MODEL`; the live proposer is
+   `AnthropicProposer(model=args.model)`**, built only when no `--replay` is given and never in a test.
+   `ProposerError` is exit 4 in slice 2's exit table.
+6. **No usage, no token count, no call count of the SDK** anywhere (design: at most 6 calls of `propose()`
+   per run; that bounds calls, not HTTP requests).
+7. **No copy marker, no hash.** A file derived from slice 1's plan tree starts with the `# Origin:` header
+   of `rebase/RULES.md` (c) and is quoted whole by a file block; `copies` is empty for every task.
+   Derived files that remain to be written (T18 to T38) are produced from the heavy tree
+   `base/analyst-iv/src/analyst_iv/<file>` by `tools/repoint.py --siblings`, then the header, then `check_headers.py`.
+8. **The Word reader is light** (zipfile and defusedxml; no python-docx, no lxml): it refuses tracked
+   changes and hidden text; text boxes, headers, footers, comments, equations and pictures are not read.
+9. **The counts of section 8 come from the tables, not from the sentence that states them.** Contract
+   section 1 and the design count 169 printed cells, 4 repeated cells and 165 sentences run. The
+   tables of section 8 give 170 cells that carry text (168 sentence cells and the two report texts of
+   D17), 5 cells that repeat the sentence, fields and cites of another cell (D15 Pass 1 of D8
+   Pass 1; D18 Pass 1 and Fail 1 of the two premise-agreement cells; the Quantifier Fails 2 and 3 of
+   the D10 reversal Fails) and so 164 sentences run (163 distinct printed sentences and the D8 Pass
+   on a `within` series, which prints no text of its own). The 487 forms of the each-form test are
+   the 492 listed forms less the five coincidence forms. Tasks count from the data files they
+   write and say so; a count of the contract that a table does not reproduce is a finding for the owner
+   (the plan's list of open questions), not a reason to add or drop a row.
+10. **Built by T25 (the cut line); where a line above or a stub says otherwise, the built file wins.**
+    (a) `run_diagnosis(..., on_attempt)` takes `Callable[[str], None]` and is given one progress line per
+    attempt, `<stage> attempt <n>: <k> problem(s) to repair` or `... no problems`, the line Provenance prints
+    (not a `Callable[[Attempt], None]`). (b) `Request` has no `max_repairs`: `run_draft` and `run_premise` take
+    it as a keyword, and `build_request` takes three arguments (ledger, gates, closed). (c) `drop_failed` drops
+    in one round; the repeat-until-clean loop is in `run_draft`, together with `conditions_on_kept_set(kept, gates)`,
+    because a conclusion may cite only entries that its body cites, so dropping a body sentence can fail a
+    conclusion in the next round; a round that finds problems and can drop nothing is a `RuntimeError`.
+    (d) `DiagnoseResult.status` is `ok`, `trimmed` (a sentence was dropped; exit 1) or `needs_answers`.
+    (e) `run_diagnosis` asks the model: the premise step when a brief is given and no question stopped the
+    run, then the draft step. (The writer also listed `--replay` as one file and the stage name `mapping` as
+    changes; items 3 and 4 above already say both.)
+11. **Decided after the review of T18 to T25 (binding for the later tasks).** (a) The phrase `K of M looks
+    exceeded` is allowed when the sentence cites `looks.k` and `looks.m` of the declared series; it needs no
+    `range` entry (the D19 Pass row wins over the D8 range-phrase rule for this phrase alone); T36 changes
+    `verify_gates.py` and adds the D19 Pass row. (b) A `reasons` sentence has the text shape
+    `<subject> is one hypothesis for <object>.` and `verify_reasons` refuses any other text (D15). (c) The final-text
+    check of `run_diagnosis` holds `tables.free_text_notice()` as well as the blocker lines when a kept sentence has
+    kind `acts` (T28 wires it; a text that lost it is exit 3). (d) At the cut line D10, D13 (the singling-out
+    words, the absence form, and `the only` outside the D5 enumeration) and D19 have no code, and
+    `verification.rules` still lists D1 to D19 as 9.3 prescribes; the rules get code in T26 to T36. (e) The
+    word lists of 8.4 are closed lists by design: the classes the review found to pass are in
+    `work/final_report_notes.md` ("Known passes found by the review of T18 to T25") for the owner to add to 8.8
+    or to widen.
+
+12. **Built by T26 (change log, relations, candidates, chance count, coverage).** (a) `events.candidates` takes the relations as a fourth argument, `candidates(events, windows, onsets, found)`: `n_window_scope` counts the events whose own scope moved with the net change, which is `scope_moved` of the event's relation (stub, `flow_check.py` and the table of the module flow follow). (b) `relation.installs_lag` is computed in `relations()` from a mapping `installs` of the series name to its `OnsetResult` (the onset minus the installs' onset, in days, `None` unless both are dates), so the later installs task (T34) edits nothing in `events.py`. (c) The change-log reader refuses two more things than 2.2 lists: a column that is not one of `start`, `end`, `kind`, `scope`, `rollout_share`, `text` (a misspelt `end` would make every event a point event) and an event with no name (`has no name; write the event's name, or <name>: <description>`). (d) `relation.onset_series` is the series name (`all`, `platform=iOS`) or, for a scope of two dimensions or more, `all (the scope names more than one dimension, so the total is read)` (3.9). The gaps that remain are in `status/T26.result.json` (`unverified`) and in `work/final_report_notes.md`.
+13. **Built by T27 (the log in the pipeline).** (a) `gates.Gates.events` is no longer always `()`: it holds one `EventGate` per logged event, state `not read`, `open` false, with no conditions, rivals, fits or unread checks (`gates._unread_gate`), because the 11 rule rows with a typed event need the closed set of events of a draft; the gate task (T28) replaces `_unread_gate` with the real gates and the log blockers (`_log_blockers`) stay as they are. (b) `computed_table._SHARES` now holds `(relation, scope_share)` besides `(split, share_of_change)`: a relation's scope share under its floor is an entry with no text and the events table prints `withheld`, so no blocker or sentence can cite a number the floor hides. The other deviations of T27 from its task (the ids after the first scope-series range shift when a log is given; the events table has two lag columns, 14 columns in all; the ramp blocker reads the relation's `in_window`) and its gaps are in `status/T27.result.json` (`deviations_from_task`, `unverified`) and in `work/final_report_notes.md`.

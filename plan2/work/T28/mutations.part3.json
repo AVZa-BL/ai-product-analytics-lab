@@ -1,0 +1,26 @@
+[
+ {
+  "n": 61,
+  "change": "the notice is worded another way (without the notice test)",
+  "caught_by": "test_gate_states.py::test_a_kept_action_is_followed_by_the_gate_line_of_its_event_and_a_free_text_one_by_a_notice",
+  "caught": true
+ },
+ {
+  "n": 62,
+  "change": "the rival and unread entries of an event are written in the other order (without the order test)",
+  "caught_by": "(no test failed)",
+  "caught": false
+ },
+ {
+  "n": 63,
+  "change": "the gate entries are written for the events in reverse (without the order test)",
+  "caught_by": "(no test failed)",
+  "caught": false
+ },
+ {
+  "n": 64,
+  "change": "a ratio headline is read as additive",
+  "caught_by": "test_gate_states.py::test_a_ratio_headline_has_no_relations_and_says_the_rival_was_not_computed",
+  "caught": true
+ }
+]

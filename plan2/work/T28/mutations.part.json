@@ -1,0 +1,14 @@
+[
+ {
+  "n": 65,
+  "change": "the prediction none is read as a fit too (without the fits test)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_is_no_column_of_the_table_has_no_relation_and_no_share",
+  "caught": true
+ },
+ {
+  "n": 66,
+  "change": "the fits of an event are read in the opposite order (without the fits test)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_is_no_column_of_the_table_has_no_relation_and_no_share",
+  "caught": true
+ }
+]

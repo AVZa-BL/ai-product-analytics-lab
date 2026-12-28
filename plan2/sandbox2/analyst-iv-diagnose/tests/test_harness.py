@@ -31,17 +31,15 @@ def test_a_value_outside_the_closed_sets_of_the_run_is_an_error_not_a_pass() -> 
         typed({**ROW, "segment": "platform=Windows"})
 
 
-def test_a_run_check_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow() -> (
-    None
-):
+def test_a_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow() -> None:
     expect = {**dict.fromkeys(("metric", "segment", "relation", "within_days"), "none")}
     expect |= {"share_percent": "10", "duration_weeks": "2"}
-    row = {**ROW, "section": "recommendations", "kind": "hypothesis", "action": "run_check"}
+    row = {**ROW, "section": "recommendations", "kind": "hypothesis", "action": "monitor"}
 
     sentence = typed({**row, "expect": expect}).sentences[-1]
 
-    assert "run_check" not in fixture("case").closed.actions
-    assert (sentence.action, sentence.expect.share_percent) == ("run_check", "10")
+    assert "monitor" not in fixture("case").closed.actions  # the case is beyond all earlier changes
+    assert (sentence.action, sentence.expect.share_percent) == ("monitor", "10")
 
 
 def test_a_cite_is_the_location_of_an_entry_and_becomes_its_id() -> None:

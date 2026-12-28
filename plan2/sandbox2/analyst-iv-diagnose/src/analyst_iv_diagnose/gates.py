@@ -12,12 +12,14 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 from typing import Final, Literal, cast
 
+from analyst_iv_diagnose import hypotheses
+from analyst_iv_diagnose.computed_table import words_fact
 from analyst_iv_diagnose.events import coverage
-from analyst_iv_diagnose.header import Header
-from analyst_iv_diagnose.hypotheses import Fit, Rival
+from analyst_iv_diagnose.header import Header, HeadlineKind
+from analyst_iv_diagnose.hypotheses import CAUSE_TABLE, Fit, Rival, cause_kind_of, relation_of
 from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse
-from analyst_iv_diagnose.parameters import L_DAYS, N_MIN, P_REFERENCE, TOP_SEGMENTS
+from analyst_iv_diagnose.parameters import L_DAYS, N_MIN, P_MIN_ACT, P_REFERENCE, TOP_SEGMENTS
 from analyst_iv_diagnose.quality import (
     CHECK_NAMES,
     SHORT_NAMES,
@@ -232,6 +234,38 @@ TABLE_NOT_SHOWN: Final[Mapping[BlockerCode, tuple[str, str]]] = {
 }
 
 
+# The seven conditions of the gate, in order; the line printed for an event adds its readings.
+CONDITION_TEXTS: Final[tuple[str, ...]] = (
+    "No data check failed (a not_checkable one is named in the sentence, cited through "
+    "`gate.unread`)",
+    "The move is outside the usual range with the history an action needs",
+    "The split concentrates in the event's scope",
+    "The event precedes the onset within L days and the onset is located",
+    "The overlapping events are stated, the coverage caveat is printed and, when the rival "
+    "fits, the installs are stated",
+    "None of the fits of every `predicts` that the event's cause kind allows is `does_not_fit`; "
+    "each `cannot_say` but `none` is named in the sentence by its unread phrase",
+    "No rival has a distinguishing prediction whose fit is not `does_not_fit`, unless an "
+    "`investigate` sentence for that rival comes earlier in the report",
+)
+# The words of `gate.state` that no condition gives, and the reasons of the conditions that code
+# decides before the draft (the number of days is L).
+STATE_RELATIONS: Final = "closed: relations are computed for additive headlines"
+STATE_DAY_PAIR: Final = "closed: no onset on a day pair"
+STATE_OPEN_TAIL: Final = "; a product action only after condition 7 is met"
+_STATE_NO_TEST: Final = "closed: the cause kind {} has no product test (9.1)"
+_STATE_NO_CAMPAIGN_TEST: Final = "closed: the campaign has no product test (9.1)"
+_REASONS: Final[Mapping[int, str]] = {
+    1: "a data check failed",
+    2: "the move is not outside the usual range with the history an action needs",
+    3: "the scope did not move with the net change",
+}
+_NOT_LOCATED: Final = "the onset is not located"
+_NOT_BEFORE: Final = f"the event does not precede the onset within {L_DAYS} days"
+_RIVAL_NOT_COMPUTED: Final = "acquisition: not computed"
+_RIVAL_NOT_READ: Final = "acquisition: not read"
+
+
 @dataclass(frozen=True, kw_only=True)
 class Blocker:
     """Something code cannot read, with the input that would clear it."""
@@ -273,7 +307,13 @@ class EventGate:
     rivals: tuple[Rival, ...]
     fits: tuple[Fit, ...]
     unread: tuple[str, ...]  # the not_checkable checks by short name, then the unread phrases
-    line: str  # the gate line as printed before the draft
+    line: str  # the line of the prompt: id, kind and state, in the words of code alone
+    # What the printed gate line says of the event, which is the log's own words, and the words of
+    # `gate.rival`; the line above holds none of the first three.
+    kind: str = ""
+    name: str = ""
+    scope: str = ""
+    rival: str = ""
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -301,11 +341,13 @@ def compute_gates(
     """Read every family but `gate` from the ledger; recomputed after any ledger edit."""
     checks = _checks(ledger)
     view, range_blockers = _range(ledger, header, has_log=bool(events))
+    event_gates = _event_gates(ledger, header, events, checks, view)
     found = [
         *_check_blockers(checks),
         *range_blockers,
         *_dimension_blockers(ledger),
         *_log_blockers(ledger, header, events),
+        *_new_players_blocker(event_gates),
         _blocker("time_of_year"),
     ]
     gates = Gates(
@@ -315,14 +357,22 @@ def compute_gates(
         blockers=tuple(sorted(found, key=lambda blocker: BLOCKER_CODES.index(blocker.code))),
         premise_state=_premise_state(ledger, has_brief),
         actions=(),  # read from the rest of the gates, below
-        events=tuple(_unread_gate(event) for event in events),
+        events=event_gates,
     )
     return replace(gates, actions=allowed_actions(gates))
 
 
 def gate_facts(gates: Gates) -> tuple[Fact, ...]:
     """Three `gate` entries per event (state, rival, unread), appended with Ledger.extended."""
-    return ()  # no event has a gate yet
+    return tuple(
+        words_fact(make("gate", ev=gate.ev, stat=stat), text)
+        for gate in gates.events
+        for stat, text in (
+            ("state", gate.state),
+            ("rival", gate.rival),
+            ("unread", ", ".join(gate.unread) or "nothing"),
+        )
+    )
 
 
 def allowed_actions(gates: Gates) -> tuple[Action, ...]:
@@ -517,19 +567,259 @@ def _range(ledger: Ledger, header: Header, *, has_log: bool) -> tuple[RangeView,
     return view, found
 
 
-def _unread_gate(event: Event) -> EventGate:
-    """The gate of a logged event before its conditions are read: it lists the event, which the
-    closed sets of the draft need, and offers nothing."""
+def product_test_state(event: Event, fits: tuple[Fit, ...]) -> str | None:
+    """The `gate.state` that closes an event for want of a product test, or None when it has one.
+
+    A cause kind has one when the cause table lists a check that tests it. A campaign is offered
+    none when its text holds a pause word or when its own prediction of new players fits."""
+    cause = cause_kind_of(event)
+    if not CAUSE_TABLE[cause].product_checks:
+        return _STATE_NO_TEST.format(cause)
+    own = [fit for fit in fits if fit.predicts == "new_players_move_with_movement"]
+    if cause == "campaign" and (
+        hypotheses.pauses(event) or any(fit.state == "fits" for fit in own)
+    ):
+        return _STATE_NO_CAMPAIGN_TEST
+    return None
+
+
+def _headline_kind(ledger: Ledger, header: Header) -> HeadlineKind:
+    """What the headline is: a retention by its header, a rate by the change in points of its
+    movement, else an additive count. Only an additive one has relations."""
+    if header.headline == "retention":
+        return "retention"
+    for entry in ledger:
+        if family_of(entry.location) != "movement":
+            continue
+        keys = parse(entry.location).keys
+        if keys["metric"] == header.metric and keys["seg"] == "all" and keys["stat"] == "change_pp":
+            return "ratio"
+    return "additive"
+
+
+def _event_gates(
+    ledger: Ledger,
+    header: Header,
+    events: tuple[Event, ...],
+    checks: tuple[Check, ...],
+    view: RangeView,
+) -> tuple[EventGate, ...]:
+    """The gate of every logged event, read from the entries of the ledger and the other gates."""
+    kind = _headline_kind(ledger, header)
+    day_pair = header.basis == "day_vs_week_earlier"
+    return tuple(
+        _event_gate(ledger, event, events, checks, view, kind=kind, day_pair=day_pair)
+        for event in events
+    )
+
+
+def _event_gate(
+    ledger: Ledger,
+    event: Event,
+    events: tuple[Event, ...],
+    checks: tuple[Check, ...],
+    view: RangeView,
+    *,
+    kind: HeadlineKind,
+    day_pair: bool,
+) -> EventGate:
+    failed = [check for check in checks if check.state == "failed"]
+    related = relation_of(ledger, event.id)
+    fits = hypotheses.fits_of_event(ledger, event, headline_kind=kind)
+    if kind != "additive" or day_pair:
+        rivals, rival = (), _RIVAL_NOT_COMPUTED
+    elif failed:
+        rivals, rival = (), _RIVAL_NOT_READ
+    else:
+        rivals = hypotheses.rivals(ledger, event, events)
+        rival = _rival_words(rivals)
+    # for each condition code decides: whether it holds, the reason if not, what it read
+    decided = {
+        1: _checks_read(checks, failed),
+        2: _range_read(view),
+        3: _scope_read(related),
+        4: _onset_read(related),
+        6: _fits_read(fits),
+    }
+    state = _state(event, fits, decided, kind=kind, day_pair=day_pair)
+    conditions = [
+        Condition(
+            number=number,
+            state="pass" if ok else "FAIL",
+            text=f"not read ({state})" if reading is None else reading,
+        )
+        for number, (ok, _, reading) in sorted(decided.items())
+    ]
+    conditions.insert(
+        4, Condition(number=5, state="sentence", text=_overlaps_read(related, rivals))
+    )
+    conditions.append(Condition(number=7, state="order", text=_order_read(event, rivals, rival)))
     return EventGate(
         ev=event.id,
-        conditions=(),
-        state="not read",
-        open=False,
-        rivals=(),
-        fits=(),
-        unread=(),
-        line=f"{event.id}: the gate is not read",
+        conditions=tuple(conditions),
+        state=state,
+        open=state == "open",
+        rivals=rivals,
+        fits=fits,
+        unread=_unread(checks, fits) if rivals else (),  # nothing is read for a closed headline
+        line=f"{event.id} ({event.kind}): gate.state {state}"
+        + (STATE_OPEN_TAIL if state == "open" else ""),
+        kind=event.kind,
+        name=event.name,
+        scope=event.scope.text(),
+        rival=rival,
     )
+
+
+def _state(
+    event: Event,
+    fits: tuple[Fit, ...],
+    decided: Mapping[int, tuple[bool, str, str | None]],
+    *,
+    kind: HeadlineKind,
+    day_pair: bool,
+) -> str:
+    """The first of these that applies: relations that the headline has not, a cause kind or a
+    campaign with no product test, a day pair, the first of the conditions that fails, else open."""
+    if kind != "additive":
+        return STATE_RELATIONS
+    if (closed := product_test_state(event, fits)) is not None:
+        return closed
+    if day_pair:
+        return STATE_DAY_PAIR
+    for number, (ok, reason, _) in sorted(decided.items()):
+        if not ok:
+            return f"closed at condition {number}: {reason}"
+    return "open"
+
+
+def _checks_read(checks: tuple[Check, ...], failed: list[Check]) -> tuple[bool, str, str | None]:
+    if failed:
+        return False, _REASONS[1], f"{_names(failed)} failed"
+    unseen = [check for check in checks if check.state == "not_checkable"]
+    return True, "", f"not checkable, to be named: {_names(unseen)}" if unseen else ""
+
+
+def _names(checks: Iterable[Check]) -> str:
+    return ", ".join(SHORT_NAMES[check.name] for check in checks)
+
+
+def _range_read(view: RangeView) -> tuple[bool, str, str | None]:
+    p_min = "not read" if view.p_min is None else f"{float(view.p_min):.4f}"
+    asked = f"{float(P_MIN_ACT):g}"
+    seen = f"{view.position}, n {view.n}, p_min {p_min}"
+    needs = f"needs beyond_all, n of at least {N_MIN}, p_min of at most {asked}"
+    if (
+        view.position == "beyond_all"
+        and view.n >= N_MIN
+        and view.p_min is not None
+        and view.p_min <= P_MIN_ACT
+    ):
+        base = "base_window_unusual" if view.base_window_unusual else "no base_window_unusual"
+        return True, "", f"{seen} (at most {asked}); base window {view.base_position} ({base})"
+    return False, _REASONS[2], f"{seen} ({needs})"
+
+
+def _scope_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
+    moved = related.get("scope_moved")
+    if moved is None or moved.withheld:  # no relation: the scope names no column of the table
+        return False, hypotheses.SHARE_NOT_READ, None
+    reading = f"scope_moved {moved.text}"
+    share, base = related.get("scope_share"), related.get("scope_share_base")
+    if share is not None and share.text and base is not None and base.text:
+        reading += f": {share.text}% of the net change against {base.text}% of the base"
+    return moved.text == "yes", _REASONS[3], reading
+
+
+def _onset_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
+    onset = related.get("onset")
+    if onset is None:  # no relation, so no onset was read
+        return False, _NOT_LOCATED, None
+    if not onset.text[:1].isdigit():  # `none` and `not_located` are no dates
+        return False, _NOT_LOCATED, _NOT_LOCATED
+    if related["in_window"].text != "yes":
+        return False, _NOT_BEFORE, _NOT_BEFORE
+    return True, "", f"onset {onset.text}, lag {related['lag_start'].text} days, in the window"
+
+
+def _fits_read(fits: tuple[Fit, ...]) -> tuple[bool, str, str | None]:
+    refused = [fit for fit in fits if fit.state == "does_not_fit"]
+    shown = refused or fits
+    reason = ", ".join(f"{fit.predicts} does_not_fit" for fit in refused)
+    return not refused, reason, ";\n".join(hypotheses.fit_words(fit) for fit in shown)
+
+
+def _overlaps_read(related: Mapping[str, Entry], rivals: tuple[Rival, ...]) -> str:
+    near, in_scope = related.get("overlaps"), related.get("overlaps_in_scope")
+    said = []
+    if near is not None and near.text and in_scope is not None:
+        said.append(
+            f"{near.text} other events within {L_DAYS} days of the onset, "
+            f"{in_scope.text} in its scope"
+        )
+    said.append("the log may be incomplete")
+    if any(rival.fit.state == "fits" for rival in rivals):
+        said.append("the installs statement")
+    return ", ".join(said) + "; coverage caveat printed"
+
+
+def rival_name(rival: Rival) -> str:
+    """`acquisition`, or the id of an event of the log with its cause kind."""
+    return rival.ev if rival.ev == "acquisition" else f"{rival.ev} ({rival.cause_kind})"
+
+
+def _order_read(event: Event, rivals: tuple[Rival, ...], words: str) -> str:
+    if not rivals:
+        return f"rival {words}"
+    clauses = []
+    for rival in rivals:
+        clause = f"rival {rival_name(rival)}: {hypotheses.fit_words(rival.fit)}"
+        if rival.fit.state == "cannot_say":
+            clause += ", which does not discharge it"
+        if rival.fit.state != "does_not_fit":
+            sources = _alternatives(rival.sources)
+            clause += (
+                f";\nneeds an investigate sentence for {event.scope.text()} with read_source "
+                f"{sources} earlier in the report"
+            )
+        clauses.append(clause)
+    return ";\n".join(clauses)
+
+
+def _rival_words(rivals: tuple[Rival, ...]) -> str:
+    """`gate.rival`: a clause for each rival, joined by ` / `."""
+    return " / ".join(
+        f"{rival_name(rival)}: {rival.predicts} {_state_words(rival.fit)}; "
+        f"discharged only by a read_source of {_alternatives(rival.sources)}"
+        for rival in rivals
+    )
+
+
+def _state_words(read: Fit) -> str:
+    return f"{read.state} ({read.unread})" if read.state == "cannot_say" else read.state
+
+
+def _alternatives(sources: tuple[str, ...]) -> str:
+    """`a, b or c`."""
+    return ", ".join(sources[:-1]) + " or " + sources[-1] if len(sources) > 1 else sources[0]
+
+
+def _unread(checks: tuple[Check, ...], fits: tuple[Fit, ...]) -> tuple[str, ...]:
+    """The not_checkable checks by their short names, then the unread phrases of the fits."""
+    phrases = [fit.unread for fit in fits if fit.unread is not None]
+    unseen = [SHORT_NAMES[check.name] for check in checks if check.state == "not_checkable"]
+    return (*unseen, *dict.fromkeys(phrases))
+
+
+def _new_players_blocker(gates: tuple[EventGate, ...]) -> list[Blocker]:
+    """One blocker while the rival acquisition of any event cannot say whether new players moved
+    with the movement."""
+    unread = any(
+        rival.ev == "acquisition" and rival.fit.state == "cannot_say"
+        for gate in gates
+        for rival in gate.rivals
+    )
+    return [_blocker("new_players_not_read")] if unread else []
 
 
 def _log_blockers(ledger: Ledger, header: Header, events: tuple[Event, ...]) -> list[Blocker]:

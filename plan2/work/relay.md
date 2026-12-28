@@ -261,3 +261,29 @@ Where it differs from its task entry:
 Contract changes:
 - {"name": "gates.Gates.events", "was": "always () until the gate task", "now": "one EventGate per logged event with state 'not read', open False, no conditions, rivals, fits or unread checks (gates._unread_gate)", "why": "the closed set of events of a draft is read from gates.events; without it the 11 event rows of the rules cannot name ev4 or ev5 (S1: event must be one of none). T28 replaces _unread_gate with the real gates."}
 - {"name": "computed_table._SHARES", "was": "{(split, share_of_change)}", "now": "{(split, share_of_change), (relation, scope_share)}", "why": "a relation's scope share under its floor is an entry with no text, withheld like a split's share, so the events table prints `withheld` and no blocker or sentence can cite a number the floor hides"}
+
+## From T28
+(The rival, the gate and the six event gate states; 87 tests; contract changes: 5)
+
+For later tasks:
+- T29 reads Condition texts (gates.CONDITION_TEXTS, EventGate.conditions), EventGate.rivals, and checks conditions 5 and 7 on the kept set; conditions_on_kept_set still returns ().
+- Order after a kept run_check: support line, then data-needs line, then the final-form gate line (report._sentence), and the notice follows a product_action before its gate line.
+- statement() prints only the one-liner EventGate.line; tables.gate_line splits Condition.text on newline and escapes each piece, continuation lines indented 10 spaces.
+- Rival of every event is acquisition first (cannot_say, new players not read), so new_players_not_read appears once for any run that has a log on an additive headline.
+- The final line 7 joins several rivals with '; ' and says 'needs an investigate sentence for <scope of the gated event>' for every rival that is not does_not_fit: both forms are this task's own wording.
+- The parent renames the chat as the CLAUDE.md rule asks; this subagent has no session-title tool. No git command was run in the sandbox.
+
+Where it differs from its task entry:
+- Each of src hypotheses.py, gates.py, tables.py, report.py, diagnose.py and tests/test_end_to_end.py is re-quoted whole in Step 3 or 1 (last quote wins); the section quotes each file once.
+- Four existing test files outside the task's list had to change and are re-quoted whole in Step 3: tests/test_report_sections.py (baseline gains the Premise section, the recommendations carry the notice, the closed sets now allow run_check and product_action), tests/test_log_pipeline.py (the log table is the first part of What coincides), tests/test_verify_reasons.py (the no-product-test row closes every event first), tests/test_harness.py (the row's disallowed action is monitor, because run_check is now allowed on the case); they are in the commit step.
+- The notice is printed and required for action == product_action, not for every kept sentence of kind acts.
+- The named cause row (Premise, before the premise sentences) is printed only when the brief states a cause.
+- EventGate.line is the prompt-safe one-liner; the printed gate line is tables.gate_line (report only).
+- The notice test and the distinguishing/entries-order/fits candidates are discussed under cuts; one test was cut (78 rows in test_gate_states.py, 87 collected with test_end_to_end.py).
+
+Contract changes:
+- {"name": "gates.EventGate", "was": "ev, state, open, fits, rivals, unread, conditions, and line = the joined gate lines", "now": "adds defaulted fields kind, name, scope and rival; line is the prompt-safe one-liner '<ev> (<event kind>): gate.state <state>[; a product action only after condition 7 is met]' in code's own words (statement() prints it); the log's own words are printed only by tables.gate_line, escaped", "why": "the prompt must never hold the log's words outside a fence, while the report's gate line prints them escaped"}
+- {"name": "new public names", "was": "gates and hypotheses had a stub gate per event", "now": "gates.CONDITION_TEXTS, gates.product_test_state, gates.rival_name, hypotheses.distinguishing, fits_of_event, rivals, relation_of, fit_words, fit_reading, pauses; tables.gate_line, named_cause_row, free_text_notice", "why": "later tasks read the seven conditions, the fits and rivals, and the printed gate line and notice"}
+- {"name": "hypotheses.fit (event path)", "was": "event argument read only the scope", "now": "reads the event's relation entries scope_moved/scope_share/scope_share_base; no relation gives cannot_say with the share phrase", "why": "condition 6 and the segment prediction are read from the relation, never from a made-up share"}
+- {"name": "free-text notice", "was": "contract 10: a kept sentence of kind acts must be followed by the notice", "now": "printed beside, and required in the final text for, a kept sentence whose action is product_action only", "why": "every recommendation is kind acts, so keying on kind would require the notice for a monitor or provide_data and stop runs that carry no free-text causal claim"}
+- {"name": "hypotheses imports", "was": "a local _Event Protocol", "now": "imports Event from readers.changelog", "why": "one event type; the local protocol no longer fits what the rivals read"}

@@ -3,7 +3,7 @@
 # Adapted here: REPORT_VERSION, OUTPUT_NAMES, render_markdown, _headline, _inputs, _mapping,
 # _questions, _entry, _sentence, _sentences, _attempt_line, _provenance, _attempts_json,
 # _dropped_json, _gates_json, render_json, missing_blockers, write_outputs.
-# New here: _blocks, _write_part.
+# New here: _blocks, _gate_blocks, _write_part.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.
 
@@ -41,10 +41,13 @@ from analyst_iv_diagnose.tables import (
     code_span,
     events_table,
     fit_line,
+    free_text_notice,
     funnel_table,
+    gate_line,
     looks_line,
     mapping_block,
     movement_table,
+    named_cause_row,
     not_shown,
     not_supported,
     onset_lines,
@@ -121,7 +124,13 @@ def render_markdown(diagnosis: Diagnosis) -> str:
         ("Questions", _questions(diagnosis)),
         ("Data checks", checks_table(ledger) if _holds(ledger, "check") else []),
         ("Parameters", parameters_table(_parameter_ledger(diagnosis.parameters))),
-        ("Premise", _sentences(diagnosis, "premise")),
+        (
+            "Premise",
+            _blocks(
+                [] if diagnosis.gates is None else named_cause_row(ledger, diagnosis.gates),
+                _sentences(diagnosis, "premise"),
+            ),
+        ),
         (
             "What moved",
             _blocks(
@@ -143,7 +152,12 @@ def render_markdown(diagnosis: Diagnosis) -> str:
             _blocks(split_tables(ledger, diagnosis.computed), _sentences(diagnosis, "where")),
         ),
         ("Funnel", funnel_table(ledger)),
-        ("What coincides", _blocks(events_table(ledger), _sentences(diagnosis, "coincides"))),
+        (
+            "What coincides",
+            _blocks(
+                events_table(ledger), *_gate_blocks(diagnosis), _sentences(diagnosis, "coincides")
+            ),
+        ),
         ("Reasons", _sentences(diagnosis, "reasons")),
         ("Conclusions", _sentences(diagnosis, "conclusions")),
         ("Recommendations", _sentences(diagnosis, "recommendations")),
@@ -172,6 +186,12 @@ def _blocks(*blocks: list[str]) -> list[str]:
     return lines
 
 
+def _gate_blocks(diagnosis: Diagnosis) -> list[list[str]]:
+    """The gate line of every event of the log, a block for each."""
+    gates = diagnosis.gates
+    return [] if gates is None else [gate_line(gates, g.ev, final=False) for g in gates.events]
+
+
 def _entry(ledger: Ledger, cite: str) -> str:
     """A cited entry as the reader sees it: id, trust, then its label and text, which are cut at
     ENTRY_TEXT_CHARS. What a file wrote in them is escaped; the JSON holds the whole entry."""
@@ -186,15 +206,24 @@ def _entry(ledger: Ledger, cite: str) -> str:
 
 def _sentence(diagnosis: Diagnosis, sentence: Sentence) -> list[str]:
     """The sentence with its kind, segment and event, a line for each entry it cites (each once)
-    and, for a hypothesis in Reasons, its fit line."""
+    and, for a hypothesis in Reasons, its fit line. A recommendation of a free-text action is
+    followed by the notice, and one that names an event the gates hold by the gate of that event,
+    in its final form, after a blank line."""
     tags = [
         sentence.kind,
         *(escape_prose(tag) for tag in (sentence.segment, sentence.event) if tag),
     ]
     lines = [f"- {sentence.id} ({', '.join(tags)}): {escape_prose(sentence.text)}"]
     lines += [f"  - {_entry(diagnosis.ledger, cite)}" for cite in sentence.distinct_cites]
-    if sentence.section == "reasons" and diagnosis.gates is not None:
-        lines.append(fit_line(diagnosis.ledger, diagnosis.gates, sentence))
+    gates = diagnosis.gates
+    if sentence.section == "reasons" and gates is not None:
+        lines.append(fit_line(diagnosis.ledger, gates, sentence))
+    if sentence.section == "recommendations":
+        if sentence.action == "product_action":
+            lines.append(f"  {free_text_notice()}")
+        if gates is not None and sentence.action in ("run_check", "product_action"):
+            if any(held.ev == sentence.event for held in gates.events):
+                lines += ["", *gate_line(gates, sentence.event, final=True)]
     return lines
 
 

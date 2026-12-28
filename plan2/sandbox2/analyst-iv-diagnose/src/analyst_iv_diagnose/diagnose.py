@@ -46,7 +46,7 @@ from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
 from analyst_iv_diagnose.readers.changelog import Event, read_changelog
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
-from analyst_iv_diagnose.tables import blocker_line
+from analyst_iv_diagnose.tables import blocker_line, free_text_notice
 from analyst_iv_diagnose.verify import run_draft
 
 LEDGER_CHARACTERS: Final[int] = 400_000  # the most that the rendered ledger may hold
@@ -230,6 +230,8 @@ def run_diagnosis(
     )
     if prepared.gates is not None:
         must_hold = tuple(blocker_line(blocker) for blocker in blockers_printed(prepared.gates))
+        if kept is not None and any(s.action == "product_action" for s in kept.sentences):
+            must_hold += (free_text_notice(),)  # the notice stands beside a free-text action
         lost = missing_blockers(render_markdown(diagnosis), must_hold)
         if lost:
             raise RuntimeError(

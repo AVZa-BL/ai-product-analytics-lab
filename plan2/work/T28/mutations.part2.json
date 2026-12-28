@@ -1,0 +1,20 @@
+[
+ {
+  "n": 55,
+  "change": "the quote of the named cause row is not escaped",
+  "caught_by": "test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+  "caught": true
+ },
+ {
+  "n": 56,
+  "change": "the fits of the named cause row are not escaped",
+  "caught_by": "test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+  "caught": true
+ },
+ {
+  "n": 57,
+  "change": "the event name of the named cause row is not escaped",
+  "caught_by": "test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[block-markers]",
+  "caught": true
+ }
+]

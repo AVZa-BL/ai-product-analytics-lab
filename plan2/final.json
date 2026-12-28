@@ -1354,11 +1354,16 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
-    "analyst-iv-diagnose/tests/test_end_to_end.py"
+    "analyst-iv-diagnose/tests/test_end_to_end.py",
+    "analyst-iv-diagnose/tests/test_report_sections.py",
+    "analyst-iv-diagnose/tests/test_log_pipeline.py",
+    "analyst-iv-diagnose/tests/test_verify_reasons.py",
+    "analyst-iv-diagnose/tests/test_harness.py"
    ],
    "copies": [],
    "depends_on": [
     "T15",
+    "T26",
     "T27"
    ],
    "contract_refs": [

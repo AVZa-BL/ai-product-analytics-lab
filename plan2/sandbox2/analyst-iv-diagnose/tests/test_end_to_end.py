@@ -18,8 +18,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from analyst_iv.proposers import ProposerError, ReplayProposer, Request, Response
+from analyst_iv.proposers import Proposer, ProposerError, ReplayProposer, Request, Response
 
+from analyst_iv_diagnose import report
 from analyst_iv_diagnose.cli import main
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, prepare, run_diagnosis
 from analyst_iv_diagnose.draft import ClosedSets, closed_sets
@@ -27,6 +28,8 @@ from analyst_iv_diagnose.gates import Gates
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.premise import run_premise
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
+from analyst_iv_diagnose.report import render_markdown
+from analyst_iv_diagnose.tables import free_text_notice
 from tests.case_data import file_set
 from tests.rules_harness import id_of
 
@@ -329,3 +332,69 @@ def test_the_request_says_how_many_repairs_and_no_model_means_no_question() -> N
     # With no_model a proposer is not asked: its replay is empty, and asking it would raise.
     asked = run_diagnosis(replace(request, no_model=True), ReplayProposer({}))
     assert (asked.status, asked.diagnosis.logs, asked.diagnosis.kept) == ("ok", (), None)
+
+
+def with_log() -> DiagnoseRequest:
+    """The case's files and its change log, with no brief: a run that has an event to name."""
+    files = file_set("A")
+    return DiagnoseRequest(
+        paths={role: files[role] for role in ("header", "breakdown", "changelog")},
+        current=None,
+        base=None,
+        no_model=False,
+        max_repairs=0,
+    )
+
+
+def drafted(request: DiagnoseRequest, sentence: dict[str, Any]) -> Proposer:
+    """A replay whose one answer is this sentence, its cites turned into ids."""
+    ledger = prepare(request).ledger
+    cites = [id_of(ledger, cite) for cite in sentence["cites"]]
+    return ReplayProposer({"draft": [json.dumps({"sentences": [{**sentence, "cites": cites}]})]})
+
+
+def test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not_written(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    moved = 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"'
+    action = {
+        "section": "recommendations",
+        "text": "Hold back part of the iOS players from the release.",
+        "cites": [f'{moved}|stat="scope_moved"'],
+        "kind": "acts",
+        "metric": "Daily active players",
+        "windows": "W1",
+        "segment": "platform=iOS",
+        "event": "ev5",
+        "age": "none",
+        "cause_kind": "release_content",
+        "predicts": "none",
+        "check": "none",
+        "expect": dict.fromkeys(
+            ("metric", "segment", "relation", "within_days", "share_percent", "duration_weeks"),
+            "none",
+        ),
+        "action": "product_action",
+    }
+    request = with_log()
+
+    result = run_diagnosis(request, drafted(request, action))
+
+    assert result.status == "ok"
+    assert f"  {free_text_notice()}" in render_markdown(result.diagnosis).splitlines()
+    # A report that lost the notice is a bug of the run, which is told and writes nothing.
+    monkeypatch.setattr(report, "free_text_notice", lambda: "")
+    with pytest.raises(RuntimeError, match="leaves out 1 line"):
+        run_diagnosis(request, drafted(request, action))
+
+
+def test_an_acts_sentence_of_another_action_needs_no_notice() -> None:
+    request = with_log()
+    ask_for_data = next(
+        s for s in saved("clean")["draft"][0]["sentences"] if s["action"] == "provide_data"
+    )
+
+    result = run_diagnosis(request, drafted(request, {**ask_for_data, "kind": "acts"}))
+
+    assert result.status == "ok"
+    assert free_text_notice() not in render_markdown(result.diagnosis)

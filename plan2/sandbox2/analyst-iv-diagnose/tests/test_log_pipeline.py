@@ -544,9 +544,8 @@ def test_the_command_reads_the_log_and_prints_it_under_what_coincides(capsys, tm
     ledger = prepare(ask(files, log=given)).ledger
     blockers = [line.split(":")[0] for line in section(markdown, "Not shown")]
     assert ("## What coincides" in headings(markdown)) is given
-    assert (tables.events_table(ledger) if given else []) == (
-        section(markdown, "What coincides") if given else []
-    )
+    events = tables.events_table(ledger) if given else []
+    assert events == (section(markdown, "What coincides")[: len(events)] if given else [])
     assert section(markdown, "Outside the usual range?")[-1] == (
         "2 of 4 looks exceeded" if given else "1 of 2 looks exceeded"
     )
