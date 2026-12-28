@@ -1,0 +1,434 @@
+{
+ "0": {
+  "change": "verify_gates.py: D7 reads a check that could not run as a failed one",
+  "caught_by": "tests/test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[a-check-that-could-not-run-closes-nothing]",
+  "caught": true,
+  "tail": "1 failed, 6 passed in 21.76s"
+ },
+ "1": {
+  "change": "verify_gates.py: D7 keeps an instrumentation hypothesis open after any failed check",
+  "caught_by": "tests/test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-is-closed-by-another-failure]",
+  "caught": true,
+  "tail": "1 failed, 9 passed in 19.89s"
+ },
+ "2": {
+  "change": "verify_gates.py: D7 closes every hypothesis, instrumentation included",
+  "caught_by": "tests/test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-stays-open-after-a-changed-definition]",
+  "caught": true,
+  "tail": "1 failed, 8 passed in 19.57s"
+ },
+ "3": {
+  "change": "verify_gates.py: D7 keeps instrumentation open when the changed definition is one of several failures",
+  "caught_by": "tests/test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-is-closed-when-another-check-failed-too]",
+  "caught": true,
+  "tail": "1 failed, 10 passed in 21.19s"
+ },
+ "4": {
+  "change": "verify_gates.py: D7 refuses only the typed product action",
+  "caught_by": "tests/test_verify_gates.py::test_no_product_action_stands_after_a_failed_check_and_it_is_one_problem[free-text]",
+  "caught": true,
+  "tail": "1 failed, 12 passed in 18.78s"
+ },
+ "5": {
+  "change": "verify_gates.py: D7 asks for a failed check's citation when none failed for that action",
+  "caught_by": "tests/test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[a-rerun-that-no-failed-check-asks-for-is-for-the-rule-of-the-allowed-actions]",
+  "caught": true,
+  "tail": "1 failed, 19 passed in 19.42s"
+ },
+ "6": {
+  "change": "verify_gates.py: D7 accepts the citation of any failed check for a mending action",
+  "caught_by": "tests/test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-fix-cites-a-failed-check-that-is-run-again-not-fixed]",
+  "caught": true,
+  "tail": "1 failed, 18 passed in 21.33s"
+ },
+ "7": {
+  "change": "verify_gates.py: D7 never asks the mending action to cite the failed check",
+  "caught_by": "tests/test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-rerun-names-no-check]",
+  "caught": true,
+  "tail": "1 failed, 15 passed in 17.26s"
+ },
+ "8": {
+  "change": "verify_gates.py: D8 lets the edge of the range explain",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[edge]",
+  "caught": true,
+  "tail": "1 failed, 24 passed in 20.46s"
+ },
+ "9": {
+  "change": "verify_gates.py: D8 drops the n >= n_min part",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+  "caught": true,
+  "tail": "1 failed, 22 passed in 20.01s"
+ },
+ "10": {
+  "change": "verify_gates.py: D8 drops the position part",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[within]",
+  "caught": true,
+  "tail": "1 failed, 23 passed in 25.09s"
+ },
+ "11": {
+  "change": "verify_gates.py: D8 boundary: n equal to n_min refused",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[n-min-is-the-shortest-history-that-can-be-judged]",
+  "caught": true,
+  "tail": "1 failed, 21 passed in 22.73s"
+ },
+ "12": {
+  "change": "verify_gates.py: D8 boundary: n one below n_min accepted",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+  "caught": true,
+  "tail": "1 failed, 22 passed in 22.64s"
+ },
+ "13": {
+  "change": "verify_gates.py: D8 does not gate a coincides sentence",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[a-coincidence-within]",
+  "caught": true,
+  "tail": "1 failed, 28 passed in 23.98s"
+ },
+ "14": {
+  "change": "verify_gates.py: D8 does not gate a hypothesis",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+  "caught": true,
+  "tail": "1 failed, 22 passed in 22.55s"
+ },
+ "15": {
+  "change": "verify_gates.py: D8 boundary: a product action at p_min_act refused",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[p-min-act-itself]",
+  "caught": true,
+  "tail": "1 failed, 30 passed in 21.93s"
+ },
+ "16": {
+  "change": "verify_gates.py: D8 accepts a product action whose p_min no entry says",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[a-p-min-that-no-entry-says]",
+  "caught": true,
+  "tail": "1 failed, 32 passed in 17.61s"
+ },
+ "17": {
+  "change": "verify_gates.py: D8 reads p_min_act for a hypothesis instead of a product action",
+  "caught_by": "tests/test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[only-a-product-action-needs-the-smallest-p-to-be-low]",
+  "caught": true,
+  "tail": "1 failed, 26 passed in 21.92s"
+ },
+ "18": {
+  "change": "verify_gates.py: D8 boundary: p_min at 5% asks for data",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-smallest-p-of-5-percent-asks-for-nothing]",
+  "caught": true,
+  "tail": "1 failed, 36 passed in 23.42s"
+ },
+ "19": {
+  "change": "verify_gates.py: D8 treats an unread p_min as above 5%",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-p-min-that-no-entry-says-is-not-above-5-percent]",
+  "caught": true,
+  "tail": "1 failed, 39 passed in 26.60s"
+ },
+ "20": {
+  "change": "verify_gates.py: D8 provide_data drops the short history",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-history-below-n-min]",
+  "caught": true,
+  "tail": "1 failed, 38 passed in 22.09s"
+ },
+ "21": {
+  "change": "verify_gates.py: D8 provide_data accepts any cited check",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-passed]",
+  "caught": true,
+  "tail": "1 failed, 42 passed in 22.41s"
+ },
+ "22": {
+  "change": "verify_gates.py: D8 provide_data ignores a cited check that could not run",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-could-not-run]",
+  "caught": true,
+  "tail": "1 failed, 40 passed in 20.39s"
+ },
+ "23": {
+  "change": "verify_gates.py: D8 provide_data reads no check as unable to run",
+  "caught_by": "tests/test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-could-not-run]",
+  "caught": true,
+  "tail": "1 failed, 40 passed in 23.89s"
+ },
+ "24": {
+  "change": "verify_gates.py: D18 lets a premise sentence stand on a brief that was not read",
+  "caught_by": "tests/test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[a-brief-that-was-not-read]",
+  "caught": true,
+  "tail": "1 failed, 50 passed in 20.13s"
+ },
+ "25": {
+  "change": "verify_gates.py: D18 lets any section cite a premise entry",
+  "caught_by": "tests/test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[a-premise-entry-outside-the-premise-section]",
+  "caught": true,
+  "tail": "1 failed, 48 passed in 24.20s"
+ },
+ "26": {
+  "change": "verify_gates.py: D18 does not read the size and direction against the headline",
+  "caught_by": "tests/test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[the-size-of-the-headline-in-a-sentence-of-another-metric]",
+  "caught": true,
+  "tail": "1 failed, 46 passed in 23.85s"
+ },
+ "27": {
+  "change": "verify_gates.py: D18 does not read the other metric's entries against the other metric",
+  "caught_by": "tests/test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[the-other-metric-in-a-sentence-of-the-headline]",
+  "caught": true,
+  "tail": "1 failed, 47 passed in 17.70s"
+ },
+ "28": {
+  "change": "verify_gates.py: D18 reads the headline from the base window's range",
+  "caught_by": null,
+  "caught": false,
+  "tail": "166 passed in 20.63s"
+ },
+ "29": {
+  "change": "verify_reasons.py: placement refuses the split_by investigation's check",
+  "caught_by": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-split-by-investigation]",
+  "caught": true,
+  "tail": "1 failed, 69 passed in 18.43s"
+ },
+ "30": {
+  "change": "verify_reasons.py: placement refuses a hypothesis's check",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+  "caught": true,
+  "tail": "1 failed, 51 passed in 18.45s"
+ },
+ "31": {
+  "change": "verify_reasons.py: placement lets any check stand in an investigate description",
+  "caught_by": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-product-test-in-an-investigation]",
+  "caught": true,
+  "tail": "1 failed, 70 passed in 28.03s"
+ },
+ "32": {
+  "change": "verify_reasons.py: placement lets predicts stand anywhere",
+  "caught_by": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-prediction-in-a-description]",
+  "caught": true,
+  "tail": "1 failed, 72 passed in 21.00s"
+ },
+ "33": {
+  "change": "verify_reasons.py: placement refuses a cause kind in an action",
+  "caught_by": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]",
+  "caught": true,
+  "tail": "1 failed, 76 passed in 21.39s"
+ },
+ "34": {
+  "change": "verify_reasons.py: placement lets cause_kind stand anywhere",
+  "caught_by": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-a-description]",
+  "caught": true,
+  "tail": "1 failed, 74 passed in 28.41s"
+ },
+ "35": {
+  "change": "verify_reasons.py: D15 a hypothesis needs no check",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-check]",
+  "caught": true,
+  "tail": "1 failed, 57 passed in 24.68s"
+ },
+ "36": {
+  "change": "verify_reasons.py: D15 lets a product test stand as a reason's check",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-reason]",
+  "caught": true,
+  "tail": "1 failed, 58 passed in 24.93s"
+ },
+ "37": {
+  "change": "verify_reasons.py: D15 names an investigation's product test as one in reasons",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]",
+  "caught": true,
+  "tail": "1 failed, 59 passed in 22.44s"
+ },
+ "38": {
+  "change": "verify_reasons.py: D15 a hypothesis needs no cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 60 passed in 16.08s"
+ },
+ "39": {
+  "change": "verify_reasons.py: D15 predicts read against the wrong side of the table",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+  "caught": true,
+  "tail": "1 failed, 51 passed in 19.65s"
+ },
+ "40": {
+  "change": "verify_reasons.py: D15 any predicts for any cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-prediction-that-the-cause-kind-does-not-allow]",
+  "caught": true,
+  "tail": "1 failed, 61 passed in 22.34s"
+ },
+ "41": {
+  "change": "verify_reasons.py: D15 any investigation for any cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-source-of-another-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 63 passed in 17.65s"
+ },
+ "42": {
+  "change": "verify_reasons.py: D15 splits every cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-holiday-is-not-split]",
+  "caught": true,
+  "tail": "1 failed, 64 passed in 18.32s"
+ },
+ "43": {
+  "change": "verify_reasons.py: D15 break location for every cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-instrumentation-hypothesis-has-no-break-location]",
+  "caught": true,
+  "tail": "1 failed, 65 passed in 25.62s"
+ },
+ "44": {
+  "change": "verify_reasons.py: D15 any source for any cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-source-of-another-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 63 passed in 19.06s"
+ },
+ "45": {
+  "change": "verify_reasons.py: D15 audits any source",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-audit-of-a-source-that-is-not-audited]",
+  "caught": true,
+  "tail": "1 failed, 65 passed in 17.14s"
+ },
+ "46": {
+  "change": "verify_reasons.py: D15 lets an acquisition declare an event",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-with-an-event]",
+  "caught": true,
+  "tail": "1 failed, 66 passed in 18.94s"
+ },
+ "47": {
+  "change": "verify_reasons.py: D15 an SDK in the text admits nothing",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+  "caught": true,
+  "tail": "1 failed, 53 passed in 26.82s"
+ },
+ "48": {
+  "change": "verify_reasons.py: D15 a tracking change admits nothing",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]",
+  "caught": true,
+  "tail": "1 failed, 54 passed in 19.97s"
+ },
+ "49": {
+  "change": "verify_reasons.py: D15 an instrumentation hypothesis with no event is admitted",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[instrumentation-with-no-event]",
+  "caught": true,
+  "tail": "1 failed, 56 passed in 15.87s"
+ },
+ "50": {
+  "change": "verify_reasons.py: D15 a cause kind that declares an event may declare none",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-release-without-an-event]",
+  "caught": true,
+  "tail": "1 failed, 67 passed in 16.00s"
+ },
+ "51": {
+  "change": "verify_reasons.py: D15 an event of another cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-of-another-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 68 passed in 17.33s"
+ },
+ "52": {
+  "change": "verify_reasons.py: log reads the event's text from the first field",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+  "caught": true,
+  "tail": "1 failed, 53 passed in 20.55s"
+ },
+ "53": {
+  "change": "verify_reasons.py: D15 does not read an investigation as a reason",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]",
+  "caught": true,
+  "tail": "1 failed, 59 passed in 17.98s"
+ },
+ "54": {
+  "change": "verify_reasons.py: D16 takes an action that the gates do not allow",
+  "caught_by": "tests/test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-monitor-beyond-all]",
+  "caught": true,
+  "tail": "1 failed, 78 passed in 15.74s"
+ },
+ "55": {
+  "change": "verify_reasons.py: D16 lets a plain action carry an expectation",
+  "caught_by": "tests/test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[provide-data-with-an-expectation]",
+  "caught": true,
+  "tail": "1 failed, 99 passed in 17.33s"
+ },
+ "56": {
+  "change": "verify_reasons.py: D16 lets a plain action carry a cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[provide_data-with-a-cause]",
+  "caught": true,
+  "tail": "1 failed, 95 passed in 19.01s"
+ },
+ "57": {
+  "change": "verify_reasons.py: D16 monitor takes a cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[monitor-with-a-cause]",
+  "caught": true,
+  "tail": "1 failed, 98 passed in 20.99s"
+ },
+ "58": {
+  "change": "verify_reasons.py: D16 a split_by investigation may be a hypothesis",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis-with-no-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 89 passed in 20.86s"
+ },
+ "59": {
+  "change": "verify_reasons.py: D16 a split_by investigation may carry a cause kind",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 85 passed in 25.83s"
+ },
+ "60": {
+  "change": "verify_reasons.py: D16 a split_by investigation may carry a prediction",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-prediction]",
+  "caught": true,
+  "tail": "1 failed, 90 passed in 20.77s"
+ },
+ "61": {
+  "change": "verify_reasons.py: D16 an investigation that is no split_by may be a description",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-that-is-a-description]",
+  "caught": true,
+  "tail": "1 failed, 88 passed in 16.85s"
+ },
+ "62": {
+  "change": "verify_reasons.py: D16 reads a changed definition that did not fail",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-is-a-description]",
+  "caught": true,
+  "tail": "1 failed, 84 passed in 17.37s"
+ },
+ "63": {
+  "change": "verify_reasons.py: D16 any investigation after a changed definition",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-split-by-after-a-changed-definition]",
+  "caught": true,
+  "tail": "1 failed, 90 passed in 19.12s"
+ },
+ "64": {
+  "change": "verify_reasons.py: D16 no read_source after a changed definition",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-still-read]",
+  "caught": true,
+  "tail": "1 failed, 92 passed in 18.45s"
+ },
+ "65": {
+  "change": "verify_reasons.py: D16 reads no investigation",
+  "caught_by": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind]",
+  "caught": true,
+  "tail": "1 failed, 85 passed in 16.96s"
+ },
+ "66": {
+  "change": "verify_gates.py: the problem names the first sentence whatever sentence has it",
+  "caught_by": "tests/test_verify_gates.py::test_a_problem_names_the_sentence_that_has_it_and_the_sentences_without_one_give_none",
+  "caught": true,
+  "tail": "1 failed, 21 passed in 25.35s"
+ },
+ "67": {
+  "change": "verify_gates.py: D7 refuses every sentence after a failed check",
+  "caught_by": "tests/test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[a-description-is-not-refused]",
+  "caught": true,
+  "tail": "1 failed, 7 passed in 19.40s"
+ },
+ "68": {
+  "change": "verify_gates.py: a cited paragraph of the brief is read as a computed entry",
+  "caught_by": "tests/test_verify_gates.py::test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check",
+  "caught": true,
+  "tail": "1 failed, 20 passed in 17.52s"
+ },
+ "69": {
+  "change": "verify_gates.py: a cited id that no entry holds is read",
+  "caught_by": "tests/test_verify_gates.py::test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check",
+  "caught": true,
+  "tail": "1 failed, 20 passed in 19.77s"
+ },
+ "70": {
+  "change": "verify_reasons.py: the problem names the first sentence whatever sentence has it",
+  "caught_by": "tests/test_verify_reasons.py::test_a_problem_names_the_sentence_that_has_it",
+  "caught": true,
+  "tail": "1 failed, 105 passed in 16.56s"
+ },
+ "71": {
+  "change": "verify_reasons.py: the conditions of an event give a problem before any event has a gate",
+  "caught_by": "tests/test_verify_reasons.py::test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate",
+  "caught": true,
+  "tail": "1 failed, 106 passed in 19.54s"
+ }
+}

@@ -1,0 +1,6 @@
+2026-12-27T18:43:47Z start: no result, no journal; reading context
+2026-12-27T18:50:46Z context read; design decided: no support_line (T29 adds), fit_line segment path, closed lines in mapping_block, JSON via asdict; next: write tests
+2026-12-27T19:01:11Z tests written: tests/test_report_sections.py
+2026-12-27T19:03:32Z red run saved: sections/T24.red.txt (38 failed incl. missing sections, JSON sentences, closed lines; 59 pass)
+2026-12-27T19:06:16Z code written: tables.py (is_blank import, closed sets, fit_line, not_supported), report.py (sections, JSON)
+2026-12-27T19:07:41Z green: sections+report+tables tests 149 passed, ruff clean on my files, check_imports/check_headers ok

@@ -1,6 +1,7 @@
 # Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
 # Kept as written there: _INVISIBLE, _MARKS, _LEAD, _escape, escape_prose, _protect.
-# Adapted here: _controls, code_span (was _code).
+# Adapted here: _controls, code_span (was _code), not_supported (was _not_supported).
+# New here: fit_line.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -17,13 +18,16 @@ import unicodedata
 from collections.abc import Iterator, Mapping, Sequence
 from typing import Final
 
+from analyst_iv_diagnose import hypotheses
 from analyst_iv_diagnose.computed_table import Computed, number_fact, ratio_cells
 from analyst_iv_diagnose.decompose import AdditiveRow, AdditiveSplit
+from analyst_iv_diagnose.draft import ClosedSets, Dropped, Sentence
+from analyst_iv_diagnose.figures import is_blank
 from analyst_iv_diagnose.gates import REVERSAL_READING, Blocker, Gates, blockers_printed
 from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
-from analyst_iv_diagnose.parameters import PARAMETERS
+from analyst_iv_diagnose.parameters import DURATION_WEEKS, PARAMETERS, SHARE_PERCENT, WITHIN_DAYS
 from analyst_iv_diagnose.periods import DateRange
 from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
 
@@ -144,37 +148,6 @@ _MARKS = re.compile(r"[\\`*~\[\]<>|&]|(?<![^\W_])_|_(?![^\W_])")
 # What starts a heading, a list item or a thematic break at the start of a line (CommonMark needs
 # a space or the end of the line after a marker, so -3.5% and 0.5/0.5 are left as they are).
 _LEAD = re.compile(r"^(?:#{1,6}(?=\s|$)|[-+](?=[\s-]|$)|\d{1,9}[.)](?=\s|$))")
-# The characters that draw as nothing or as a blank: the ranges of default-ignorable code points of
-# Unicode that hold a code point outside the format category (the Hangul fillers, which are
-# letters, marks such as the variation selectors, and code points that are reserved), written once
-# as ranges because the standard library has no such property; the format characters (category
-# Cf: the soft hyphen, the zero-width space and joiners, the controls of the direction of text and
-# the musical controls among them); and the Braille blank, a symbol that is drawn as a blank.
-# Slice 1 keeps a longer table next to its reader of figures, which this project does not import:
-# it lists the format characters too.
-_IGNORABLE = frozenset(
-    code
-    for low, high in (
-        (0x034F, 0x034F),  # combining grapheme joiner
-        (0x115F, 0x1160),  # Hangul choseong and jungseong fillers
-        (0x17B4, 0x17B5),  # Khmer inherent vowels
-        (0x180B, 0x180F),  # Mongolian free variation selectors and vowel separator
-        (0x2060, 0x206F),  # word joiner, invisible operators, isolates, deprecated controls
-        (0x3164, 0x3164),  # Hangul filler
-        (0xFE00, 0xFE0F),  # variation selectors
-        (0xFFA0, 0xFFA0),  # halfwidth Hangul filler
-        (0xFFF0, 0xFFF8),  # unassigned
-        (0xE0000, 0xE0FFF),  # tags and variation selectors supplement
-    )
-    for code in range(low, high + 1)
-)
-_BRAILLE_BLANK = "\N{BRAILLE PATTERN BLANK}"
-
-
-def _is_blank(char: str) -> bool:
-    """True for a character that draws as nothing or as a blank: a code point of the table, a format
-    character (category Cf) or the Braille blank."""
-    return ord(char) in _IGNORABLE or char == _BRAILLE_BLANK or unicodedata.category(char) == "Cf"
 
 
 def _escape(char: str) -> str:
@@ -186,10 +159,10 @@ def _escape(char: str) -> str:
 
 def _controls(text: str) -> str:
     """Control, line-break and surrogate characters, and every character that draws as nothing or as
-    a blank (`_is_blank`: zero-width and format characters, the Hangul fillers, variation selectors
+    a blank (`is_blank`: zero-width and format characters, the Hangul fillers, variation selectors
     and the Braille blank), become \\uXXXX (\\UXXXXXXXX above U+FFFF)."""
     return "".join(
-        _escape(char) if unicodedata.category(char) in _INVISIBLE or _is_blank(char) else char
+        _escape(char) if unicodedata.category(char) in _INVISIBLE or is_blank(char) else char
         for char in text
     )
 
@@ -270,9 +243,9 @@ def _range_words(window: DateRange) -> str:
     return window.iso() if label is None else f"{window.iso()} ({label})"
 
 
-def mapping_block(header: Header, closed: object | None, *, header_source: str) -> list[str]:
-    """The header as parsed, the windows, the basis. `closed`, the closed sets of the run, is not
-    printed yet: nothing is, for a run that has no draft."""
+def mapping_block(header: Header, closed: ClosedSets | None, *, header_source: str) -> list[str]:
+    """The header as parsed, the windows, the basis and, for a run that drafts, the closed sets
+    that its draft may use. A run that asked no model has none to print."""
     values: dict[str, str | None] = {
         "metric": header.metric,
         "headline": header.headline,
@@ -313,7 +286,38 @@ def mapping_block(header: Header, closed: object | None, *, header_source: str) 
     lines.append(
         f"- basis: {header.basis}{_DAY_PAIR if header.basis == 'day_vs_week_earlier' else ''}"
     )
-    return lines
+    return lines + ([] if closed is None else _closed_sets(closed))
+
+
+def _words(values: Sequence[object]) -> str:
+    """The values of a closed set, written as they are in the schema; `none` for a set with none."""
+    return ", ".join(escape_prose(str(value)) for value in values) or "none"
+
+
+def _closed_sets(closed: ClosedSets) -> list[str]:
+    """One line for each set that a draft takes its words from. An event that a product action may
+    name is marked; a word that a file wrote (a metric, a segment, a dimension) is escaped."""
+    events = [f"{ev} (offered)" if ev in closed.offered_events else ev for ev in closed.events]
+    expect = (
+        f"relation inside_range, outside_range; within_days {_words(WITHIN_DAYS)}; "
+        f"share_percent {_words(SHARE_PERCENT)}; duration_weeks {_words(DURATION_WEEKS)}"
+    )
+    sets = (
+        ("sections", closed.sections),
+        ("metrics", closed.metrics),
+        ("segments", closed.segments),
+        ("events", events),
+        ("ages", closed.ages),
+        ("split_by", closed.dimensions),
+        ("read_source", closed.read_sources),
+        ("instrumentation_audit", closed.audit_sources),
+        ("actions", closed.actions),
+    )
+    return [
+        "- closed sets",
+        *(f"  - {name}: {_words(values)}" for name, values in sets),
+        f"  - expect: {expect}",
+    ]
 
 
 # ----------------------------------------------------------------------------- checks, parameters
@@ -592,3 +596,54 @@ def blocker_line(blocker: Blocker) -> str:
 def not_shown(gates: Gates) -> list[str]:
     """Every blocker with its clearing input."""
     return [blocker_line(blocker) for blocker in blockers_printed(gates)]
+
+
+# ----------------------------------------------------------------------------- model sentences
+
+# What `none` would be tested by: it predicts nothing, so no entry can fit it.
+_NO_PREDICTION: Final[str] = "a test needs client and server counts; break location by install day"
+
+
+def fit_line(ledger: Ledger, gates: Gates, sentence: Sentence) -> str:
+    """The fit of a hypothesis, as a list item like the entries under it (a line that is no item
+    would join the last of them when the page is drawn): its cause kind and prediction, the fit as
+    code reads it, the entries that the fit read and the check. The fit of a sentence that names
+    an event is the one that the gate of that event holds, which reads the event's relation; any
+    other is read here from the entries of the segment the sentence declares (`all` when it
+    declares none). A prediction that is `none` is always `cannot_say`, and the line names what
+    would test it. An event that the gates do not hold, or one that holds no fit of the
+    prediction, is a bug of the run and raises KeyError."""
+    predicts = sentence.predicts or "none"
+    if sentence.event is not None and predicts != "none":
+        held = {(gate.ev, f.predicts): f for gate in gates.events for f in gate.fits}
+        fit = held[(sentence.event, predicts)]
+    else:  # the headline kind is read only for an event
+        fit = hypotheses.fit(
+            ledger,
+            predicts,
+            scope=sentence.segment or "all",
+            event=sentence.event,
+            headline_kind="additive",
+        )
+    detail = _NO_PREDICTION if predicts == "none" else fit.detail
+    state = f"{fit.state} ({escape_prose(detail)})" if detail else fit.state
+    return (
+        f"  - Fit: {sentence.cause_kind or 'none'}, {predicts}: {state}; "
+        f"entries read: {', '.join(fit.reads) or 'none'}; "
+        f"check: {escape_prose(sentence.check or 'none')}"
+    )
+
+
+def not_supported(dropped: tuple[Dropped, ...]) -> list[str]:
+    """The sentences that failed a check after the repairs, each by its number, its section and the
+    rules it broke, then one line for the place of each problem. Never the text of a sentence or the
+    words of a problem: a model wrote both."""
+    lines: list[str] = []
+    for item in dropped:
+        sentence = item.sentence
+        codes = ", ".join(dict.fromkeys(problem.code for problem in item.problems))
+        lines.append(f"- {sentence.id} ({sentence.section}): rules {codes}")
+        lines += [
+            f"  - [{problem.code}] {escape_prose(problem.where)}" for problem in item.problems
+        ]
+    return lines

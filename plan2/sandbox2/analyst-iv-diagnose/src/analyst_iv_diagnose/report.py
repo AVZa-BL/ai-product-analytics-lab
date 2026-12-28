@@ -1,16 +1,18 @@
 # Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
-# Kept as written there: Status, _section.
+# Kept as written there: Status, _section, ENTRY_TEXT_CHARS.
 # Adapted here: REPORT_VERSION, OUTPUT_NAMES, render_markdown, _headline, _inputs, _mapping,
-# _questions, _attempt_line, _provenance, _attempts_json, _gates_json, render_json,
-# missing_blockers, write_outputs.
+# _questions, _entry, _sentence, _sentences, _attempt_line, _provenance, _attempts_json,
+# _dropped_json, _gates_json, render_json, missing_blockers, write_outputs.
+# New here: _blocks.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.
 
 Every table is printed by `tables` from ledger entries; this module orders the sections and writes
 a line of its own only where no table fits: the headline, Inputs, Questions, the lines that follow
-the Mapping block and Provenance. A section is written only when it has something to put in it. A
-string that a file wrote reaches the Markdown through `escape_prose` or `code_span`, and the JSON
-holds it as it is. A run that stopped for answers prints what it knows.
+the Mapping block, the sentences of the draft with the entries they cite, and Provenance. A section
+is written only when it has something to put in it. A string that a file or a model wrote reaches
+the Markdown through `escape_prose` or `code_span`, and the JSON holds it as it is. A run that
+stopped for answers prints what it knows.
 """
 
 from __future__ import annotations
@@ -26,21 +28,24 @@ from analyst_iv import __version__ as ANALYST_IV_VERSION
 
 from analyst_iv_diagnose import __version__ as VERSION
 from analyst_iv_diagnose.computed_table import Computed, number_fact, words_fact
-from analyst_iv_diagnose.gates import EventGate, Gates
+from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Dropped, Sentence
+from analyst_iv_diagnose.gates import ACTIONS, EventGate, Gates
 from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import InputRecord, Ledger
 from analyst_iv_diagnose.locations import family_of, make
-from analyst_iv_diagnose.parameters import Parameter
+from analyst_iv_diagnose.parameters import Parameter, Section
 from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.tables import (
     checks_table,
     code_span,
+    fit_line,
     funnel_table,
     looks_line,
     mapping_block,
     movement_table,
     not_shown,
+    not_supported,
     onset_lines,
     parameters_table,
     range_table,
@@ -51,6 +56,11 @@ from analyst_iv_diagnose.tables import escape_prose as escape_prose  # re-export
 Status = Literal["ok", "trimmed", "needs_answers"]
 REPORT_VERSION: Final[int] = 1
 OUTPUT_NAMES: Final[tuple[str, str]] = ("diagnosis.md", "diagnosis.json")
+# A cited entry is printed up to this many characters, then cut.
+ENTRY_TEXT_CHARS = 300
+_CUT = "..."
+# The rules of the verifier, which a draft that was kept has passed: D1 to D19.
+_RULES: Final[tuple[str, ...]] = tuple(f"D{n}" for n in range(1, 20))
 
 _NO_MODEL: Final[str] = "no model: the premise and the draft were not requested"
 # The kinds of run, by what the run did: what the headline says and what Provenance says.
@@ -82,9 +92,9 @@ class Diagnosis:
     ledger: Ledger
     computed: Computed | None  # the typed splits: the printed table holds rows beyond the top
     gates: Gates | None
-    closed: object | None  # the closed sets of a run that drafts
-    kept: object | None  # the draft that passed the checks; None for a run that asked no model
-    dropped: tuple[object, ...]  # the sentences that did not
+    closed: ClosedSets | None  # the closed sets of a run that drafts
+    kept: DraftReport | None  # the draft that passed the checks; None for a run that asked no model
+    dropped: tuple[Dropped, ...]  # the sentences that did not
     questions: tuple[Question, ...]
     logs: tuple[AttemptLog, ...]  # the premise task, then the draft
     parameters: tuple[Parameter, ...]  # the rows the run used: the 14 values, then the six lists
@@ -109,11 +119,34 @@ def render_markdown(diagnosis: Diagnosis) -> str:
         ("Questions", _questions(diagnosis)),
         ("Data checks", checks_table(ledger) if _holds(ledger, "check") else []),
         ("Parameters", parameters_table(_parameter_ledger(diagnosis.parameters))),
-        ("What moved", movement_table(ledger) if _holds(ledger, "movement") else []),
-        ("Outside the usual range?", _usual_range(ledger)),
-        ("Where", split_tables(ledger, diagnosis.computed)),
+        ("Premise", _sentences(diagnosis, "premise")),
+        (
+            "What moved",
+            _blocks(
+                movement_table(ledger) if _holds(ledger, "movement") else [],
+                _sentences(diagnosis, "what_moved"),
+            ),
+        ),
+        (
+            "Outside the usual range?",
+            _blocks(
+                range_table(ledger),
+                onset_lines(ledger),
+                looks_line(ledger),
+                _sentences(diagnosis, "range"),
+            ),
+        ),
+        (
+            "Where",
+            _blocks(split_tables(ledger, diagnosis.computed), _sentences(diagnosis, "where")),
+        ),
         ("Funnel", funnel_table(ledger)),
+        ("What coincides", _sentences(diagnosis, "coincides")),
+        ("Reasons", _sentences(diagnosis, "reasons")),
+        ("Conclusions", _sentences(diagnosis, "conclusions")),
+        ("Recommendations", _sentences(diagnosis, "recommendations")),
         ("Not shown", [] if diagnosis.gates is None else not_shown(diagnosis.gates)),
+        ("Not supported", not_supported(diagnosis.dropped)),
         ("Provenance", _provenance(diagnosis)),
     )
     lines = [*_headline(diagnosis), ""]
@@ -128,13 +161,50 @@ def _holds(ledger: Ledger, family: str) -> bool:
     return any(family_of(entry.location) == family for entry in ledger)
 
 
-def _usual_range(ledger: Ledger) -> list[str]:
-    """The range table, the onsets and the looks, a blank line between those that have lines."""
+def _blocks(*blocks: list[str]) -> list[str]:
+    """The blocks that have lines, one blank line between them."""
     lines: list[str] = []
-    for block in (range_table(ledger), onset_lines(ledger), looks_line(ledger)):
+    for block in blocks:
         if block:
             lines += ["", *block] if lines else block
     return lines
+
+
+def _entry(ledger: Ledger, cite: str) -> str:
+    """A cited entry as the reader sees it: id, trust, then its label and text, which are cut at
+    ENTRY_TEXT_CHARS. What a file wrote in them is escaped; the JSON holds the whole entry."""
+    entry = ledger.get(cite)
+    if entry is None:  # the verifier refuses a cite that is no entry before a draft is kept
+        raise KeyError(f"{cite} is not in the ledger")
+    text = f"{entry.label}: {entry.text}" if entry.label else entry.text
+    if len(text) > ENTRY_TEXT_CHARS:
+        text = text[:ENTRY_TEXT_CHARS] + _CUT
+    return f"{entry.id} [{entry.trust}] {escape_prose(text)}"
+
+
+def _sentence(diagnosis: Diagnosis, sentence: Sentence) -> list[str]:
+    """The sentence with its kind, segment and event, a line for each entry it cites (each once)
+    and, for a hypothesis in Reasons, its fit line."""
+    tags = [
+        sentence.kind,
+        *(escape_prose(tag) for tag in (sentence.segment, sentence.event) if tag),
+    ]
+    lines = [f"- {sentence.id} ({', '.join(tags)}): {escape_prose(sentence.text)}"]
+    lines += [f"  - {_entry(diagnosis.ledger, cite)}" for cite in sentence.distinct_cites]
+    if sentence.section == "reasons" and diagnosis.gates is not None:
+        lines.append(fit_line(diagnosis.ledger, diagnosis.gates, sentence))
+    return lines
+
+
+def _sentences(diagnosis: Diagnosis, section: Section) -> list[str]:
+    """The kept sentences of one section, in the order of the answer. Recommendations come in the
+    order of their actions (D16), and in the order of the answer within one action."""
+    if diagnosis.kept is None:
+        return []
+    found = diagnosis.kept.in_section(section)
+    if section == "recommendations":
+        found = tuple(sorted(found, key=lambda sentence: ACTIONS.index(sentence.action)))
+    return [line for sentence in found for line in _sentence(diagnosis, sentence)]
 
 
 def _status(diagnosis: Diagnosis) -> Status:
@@ -282,7 +352,7 @@ def _mapping_json(diagnosis: Diagnosis) -> dict[str, Any]:
     return {
         **known,
         "premise_state": None if gates is None else gates.premise_state,
-        "closed_sets": None,
+        "closed_sets": None if diagnosis.closed is None else asdict(diagnosis.closed),
     }
 
 
@@ -292,8 +362,8 @@ def _event_json(event: EventGate) -> dict[str, Any]:
         "state": event.state,
         "open": event.open,
         "conditions": [asdict(condition) for condition in event.conditions],
-        "rivals": list(event.rivals),
-        "fits": list(event.fits),
+        "rivals": [asdict(rival) for rival in event.rivals],
+        "fits": [asdict(fit) for fit in event.fits],
         "unread": list(event.unread),
         "line": event.line,
     }
@@ -332,6 +402,19 @@ def _attempts_json(diagnosis: Diagnosis) -> list[dict[str, Any]]:
     ]
 
 
+def _dropped_json(diagnosis: Diagnosis) -> list[dict[str, Any]]:
+    """The dropped sentences by number, section and the code and place of each problem: not their
+    text, and not the words of a problem. The raw answers are in `attempts`."""
+    return [
+        {
+            "id": item.sentence.id,
+            "section": item.sentence.section,
+            "problems": [{"code": p.code, "where": p.where} for p in item.problems],
+        }
+        for item in diagnosis.dropped
+    ]
+
+
 def _default(value: object) -> str:
     """What `json.dumps` cannot write itself: a Fraction is the string `numerator/denominator`."""
     if isinstance(value, Fraction):
@@ -347,6 +430,7 @@ def render_json(diagnosis: Diagnosis) -> str:
     dropped, verification and attempts. A run that stopped has the same keys, with gates null.
     The text of a file or a model is written as it is; a lone surrogate, which UTF-8 cannot write,
     is written as the JSON escape that reads back as the same string."""
+    kept = diagnosis.kept
     document = {
         "report_version": REPORT_VERSION,
         "analyst_iv_diagnose_version": VERSION,
@@ -365,9 +449,13 @@ def render_json(diagnosis: Diagnosis) -> str:
         ],
         "gates": None if diagnosis.gates is None else _gates_json(diagnosis.gates),
         "ledger": diagnosis.ledger.to_json(),
-        "sentences": [],
-        "dropped": [],
-        "verification": {"rules": [], "problems_left": [], "blockers_missing": []},
+        "sentences": [] if kept is None else [asdict(sentence) for sentence in kept.sentences],
+        "dropped": _dropped_json(diagnosis),
+        "verification": {
+            "rules": [] if kept is None else list(_RULES),
+            "problems_left": [],
+            "blockers_missing": [],
+        },
         "attempts": _attempts_json(diagnosis),
     }
     text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False, default=_default)

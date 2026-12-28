@@ -21,6 +21,7 @@ from analyst_iv.proposers import Response
 
 from analyst_iv_diagnose.computed_table import Computed, facts, withheld_ids
 from analyst_iv_diagnose.decompose import analyse
+from analyst_iv_diagnose.draft import Dropped, Sentence
 from analyst_iv_diagnose.gates import (
     Condition,
     EventGate,
@@ -29,6 +30,7 @@ from analyst_iv_diagnose.gates import (
     compute_gates,
 )
 from analyst_iv_diagnose.header import read_header
+from analyst_iv_diagnose.hypotheses import Fit, Rival
 from analyst_iv_diagnose.ledger import InputRecord, Ledger
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import build_windows, parse_period
@@ -62,6 +64,26 @@ RECORDS = (
     InputRecord(file="breakdown.csv", sha256=HASH[::-1], bytes=56_789, kind="csv"),
 )
 QUESTION = Question(kind="missing", path="header.as_of", text="the header has no as_of; give it")
+DROPPED = Dropped(
+    sentence=Sentence(
+        id="S1",
+        section="where",
+        text="a sentence",
+        cites=(),
+        kind="describes",
+        metric=None,
+        windows=None,
+        segment=None,
+        event=None,
+        age=None,
+        cause_kind=None,
+        predicts=None,
+        check=None,
+        expect=None,
+        action=None,
+    ),
+    problems=(Problem(code="D5", where="S1", message="a segment is not cited"),),
+)
 NO_MODEL = "no model: the premise and the draft were not requested"
 STOPPED = ["- status: needs_answers", "- run: stopped: answers are needed"]
 RETENTION_UNUSED = "- not used: `retention.*` (no retention table was read)"
@@ -249,7 +271,7 @@ def test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_h
             id="replayed",
         ),
         pytest.param(
-            {"no_model": False, "dropped": (object(), object())},
+            {"no_model": False, "dropped": (DROPPED, DROPPED)},
             "trimmed (2 sentence(s) not supported)",
             "with a model",
             "trimmed",
@@ -489,6 +511,22 @@ def test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in
 
 # ----------------------------------------------------------------------------- JSON
 
+NOT_READ = Fit(
+    predicts="new_players_move_with_movement",
+    state="cannot_say",
+    unread="new players were not read",
+    reads=(),
+    scope="all",
+    detail="new players were not read",
+)
+OPPOSITE = Fit(
+    predicts="rate_moves_with_movement",
+    state="does_not_fit",
+    unread=None,
+    reads=("E71", "E73"),
+    scope="platform=iOS",
+    detail="the point estimate has the opposite sign",
+)
 EVENT = EventGate(
     ev="ev1",
     conditions=(
@@ -496,8 +534,16 @@ EVENT = EventGate(
     ),
     state="closed at condition 2: the base window is unusual",
     open=False,
-    rivals=("acquisition",),  # stand-ins for the typed rivals and fits of later tasks
-    fits=("cannot_say",),
+    rivals=(
+        Rival(
+            ev="acquisition",
+            cause_kind="acquisition",
+            predicts="new_players_move_with_movement",
+            fit=NOT_READ,
+            sources=("acquisition_calendar", "marketing_calendar"),
+        ),
+    ),
+    fits=(OPPOSITE,),
     unread=("players tie-out",),
     line="ev1: 1 pass; 2 FAIL",
 )
@@ -517,6 +563,8 @@ KEYS = {
     "range": "position n p_min base_position base_window_unusual",
     "blocker": "code text clears where",
     "event": "ev state open conditions rivals fits unread line",
+    "rival": "ev cause_kind predicts fit sources",
+    "fit": "predicts state unread reads scope detail",
     "condition": "number state text",
     "ledger": "id label text value unit file location trust withheld",
     "verification": "rules problems_left blockers_missing",
@@ -546,6 +594,9 @@ def test_the_json_has_the_keys_of_the_contract_in_order(run):
         (data["gates"]["blockers"][0], "blocker"),
         (event, "event"),
         (event["conditions"][0], "condition"),
+        (event["rivals"][0], "rival"),
+        (event["rivals"][0]["fit"], "fit"),
+        (event["fits"][0], "fit"),
         (data["ledger"][0], "ledger"),
         (data["verification"], "verification"),
         (data["attempts"][0], "log"),
@@ -649,8 +700,32 @@ def test_the_json_holds_what_the_report_says(run, versions):
             "conditions": [
                 {"number": 1, "state": "pass", "text": "the headline is beyond all earlier changes"}
             ],
-            "rivals": ["acquisition"],
-            "fits": ["cannot_say"],
+            "rivals": [
+                {
+                    "ev": "acquisition",
+                    "cause_kind": "acquisition",
+                    "predicts": "new_players_move_with_movement",
+                    "fit": {
+                        "predicts": "new_players_move_with_movement",
+                        "state": "cannot_say",
+                        "unread": "new players were not read",
+                        "reads": [],
+                        "scope": "all",
+                        "detail": "new players were not read",
+                    },
+                    "sources": ["acquisition_calendar", "marketing_calendar"],
+                }
+            ],
+            "fits": [
+                {
+                    "predicts": "rate_moves_with_movement",
+                    "state": "does_not_fit",
+                    "unread": None,
+                    "reads": ["E71", "E73"],
+                    "scope": "platform=iOS",
+                    "detail": "the point estimate has the opposite sign",
+                }
+            ],
             "unread": ["players tie-out"],
             "line": "ev1: 1 pass; 2 FAIL",
         }
