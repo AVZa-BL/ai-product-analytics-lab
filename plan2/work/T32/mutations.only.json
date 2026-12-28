@@ -1,0 +1,14 @@
+[
+ {
+  "change": "gates: a failed identity is never said",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "gates: an identity that holds is said to fail",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open",
+  "caught": true,
+  "run": "mine"
+ }
+]

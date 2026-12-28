@@ -18,10 +18,12 @@ from analyst_iv_diagnose.events import coverage
 from analyst_iv_diagnose.header import Header, HeadlineKind
 from analyst_iv_diagnose.hypotheses import CAUSE_TABLE, Fit, Rival, cause_kind_of, relation_of
 from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
+from analyst_iv_diagnose.lifecycle import lifecycle_offered
 from analyst_iv_diagnose.locations import family_of, make, parse
 from analyst_iv_diagnose.parameters import L_DAYS, N_MIN, P_MIN_ACT, P_REFERENCE, TOP_SEGMENTS
 from analyst_iv_diagnose.quality import (
     CHECK_NAMES,
+    NO_PLAYERS_FILE,
     SHORT_NAMES,
     WITHHOLDS,
     Check,
@@ -347,6 +349,7 @@ def compute_gates(
         *range_blockers,
         *_dimension_blockers(ledger),
         *_log_blockers(ledger, header, events),
+        *_lifecycle_blockers(ledger, header, checks),
         *_new_players_blocker(event_gates),
         _blocker("time_of_year"),
     ]
@@ -809,6 +812,30 @@ def _unread(checks: tuple[Check, ...], fits: tuple[Fit, ...]) -> tuple[str, ...]
     phrases = [fit.unread for fit in fits if fit.unread is not None]
     unseen = [SHORT_NAMES[check.name] for check in checks if check.state == "not_checkable"]
     return (*unseen, *dict.fromkeys(phrases))
+
+
+def _lifecycle_blockers(ledger: Ledger, header: Header, checks: tuple[Check, ...]) -> list[Blocker]:
+    """What the players file adds: a basis that offers no lifecycle (said only when a players file
+    was read, that is, when the tie-out was not refused for want of one) and an identity of the
+    flows that fails in an entry that was not withheld."""
+    found = []
+    tie_out = next((c for c in checks if c.name == "players_tie_out"), None)
+    read = tie_out is not None and (tie_out.state, tie_out.reason) != (
+        "not_checkable",
+        NO_PLAYERS_FILE,
+    )
+    offered = lifecycle_offered(header.basis, header.aggregation, _headline_kind(ledger, header))
+    if read and not offered:
+        found.append(_blocker("lifecycle_basis"))
+    if any(
+        family_of(entry.location) == "lifecycle"
+        and not entry.withheld
+        and parse(entry.location).keys["stat"] == "identities"
+        and entry.text == "no"
+        for entry in ledger
+    ):
+        found.append(_blocker("identities_failed"))
+    return found
 
 
 def _new_players_blocker(gates: tuple[EventGate, ...]) -> list[Blocker]:

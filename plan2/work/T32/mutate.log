@@ -1,0 +1,51 @@
+CAUGHT  [mine] tie-out: a day that differs passes and one that agrees fails  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: a week is compared by its first day only  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]
+CAUGHT  [mine] tie-out: a week counts the sum of its days, not the union  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]
+CAUGHT  [mine] tie-out: a day that the file lacks is read as no players  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: no period in both files passes  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-day-in-both-files]
+CAUGHT  [mine] tie-out: many periods are told as the first alone  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]
+CAUGHT  [mine] tie-out: the periods are not sorted before the first is named  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]
+CAUGHT  [mine] tie-out: a rate breakdown is compared  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]
+CAUGHT  [mine] tie-out: a breakdown with no total row is not refused  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]
+CAUGHT  [mine] tie-out: every row is compared, not the total row  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: a cell that is not whole is written as a fraction  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-cell-that-is-not-whole-is-written-as-a-decimal]
+CAUGHT  [mine] tie-out: a single difference carries the count too  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]
+CAUGHT  [mine] tie-out: the two counts of a difference are swapped  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]
+CAUGHT  [mine] pipeline: the players file is not given to the checks  <- tests/test_lifecycle_pipeline.py::test_a_day_that_does_not_tie_out_withholds_the_lifecycle_and_allows_fix_tracking
+CAUGHT  [mine] pipeline: the transitions are not given to the run  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: the entries are written on a basis that offers no lifecycle  <- tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle
+CAUGHT  [mine] writer: the base transition has the previous figures of the current one  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: the two transitions are read the other way round  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: the change is before less after  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: the change in new players is over the new players now  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: a change from no new players is no entry  <- tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]
+CAUGHT  [mine] writer: the change from no new players is not guarded  <- tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]
+CAUGHT  [mine] writer: the previous quick ratio is the current one  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: the identities read yes when they fail  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] writer: a flow is told against the previous one the other way round  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] gates: a basis with no lifecycle is never said  <- tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle
+CAUGHT  [whole suite] gates: a basis with no lifecycle is said without a players file  <- tests/test_case_files.py::test_another_seed_changes_the_simulated_files_and_nothing_else
+CAUGHT  [mine] gates: a file is read only when its tie-out passed  <- tests/test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so
+CAUGHT  [mine] gates: a failed identity is never said  <- tests/test_lifecycle_pipeline.py::test_a_failed_identity_is_a_blocker_that_a_corrected_file_clears
+CAUGHT  [mine] gates: an identity that holds is said to fail  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open
+CAUGHT  [mine] gates: the blockers of the lifecycle are not asked for  <- tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle
+CAUGHT  [mine] fit: the sign is read the other way round  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
+CAUGHT  [mine] fit: a change at the move floor is not read  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]
+CAUGHT  [mine] fit: the move floor is read as percent  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[under-the-move-floor]
+CAUGHT  [mine] fit: a segment is read from the whole  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[a-segment]
+CAUGHT  [mine] fit: the entries read are the new players only  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read
+CAUGHT  [mine] fit: the base transition is read  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
+CAUGHT  [whole suite] fit: the movement of an age is read too  <- tests/test_case_files.py::test_another_seed_changes_the_simulated_files_and_nothing_else
+CAUGHT  [mine] table: the two windows are in the other order  <- tests/test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where
+CAUGHT  [mine] table: a withheld cell does not say which check  <- tests/test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld
+CAUGHT  [mine] table: the statistic is written with its underscores  <- tests/test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where
+CAUGHT  [mine] report: the lifecycle is not printed  <- tests/test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld
+CAUGHT  [mine] report: the lifecycle comes after the events  <- tests/test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where
+CAUGHT  [mine] command: the players file has no flag  <- tests/test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where
+CAUGHT  [mine] words: one form of the list is not refused  <- tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:settled]
+CAUGHT  [mine] words: churn is refused with the check cited  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:3:D19-lifecycle-pass]
+CAUGHT  [mine] words: churn is never refused  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:5:D19-lifecycle-fail]
+CAUGHT  [mine] words: churned is not a form of churn  <- tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:5:D19-lifecycle-fail]
+CAUGHT  [mine] words: the words are refused in a sentence that cites no flow  <- tests/test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-dates]
+CAUGHT  [mine] words: the check of the lifecycle is not run  <- tests/test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-flows]
+CAUGHT  [mine] words: the problem carries another rule  <- tests/test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-flows]

@@ -17,7 +17,7 @@ from typing import Final, Literal
 from analyst_iv_diagnose.header import HeadlineKind
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, parse
-from analyst_iv_diagnose.parameters import L_DAYS, SHARE_FLOOR, EventKind
+from analyst_iv_diagnose.parameters import L_DAYS, MOVE_FLOOR, SHARE_FLOOR, EventKind
 from analyst_iv_diagnose.readers.changelog import Event
 
 CauseKind = Literal[
@@ -61,6 +61,7 @@ PRODUCT_CHECKS: Final[tuple[str, ...]] = ("rollback", "pause", "holdout", "ramp"
 SHARE_NOT_READ: Final = "the scope's share was not read"
 RETENTION_NOT_READ: Final = "retention was not read"
 NEW_PLAYERS_NOT_READ: Final = "new players were not read"
+UNDER_MOVE_FLOOR: Final = "installs changed by less than the move floor"
 # The seven phrases a cannot_say fit may carry; `none` has no phrase.
 UNREAD_PHRASES: Final[tuple[str, ...]] = (
     SHARE_NOT_READ,
@@ -69,7 +70,7 @@ UNREAD_PHRASES: Final[tuple[str, ...]] = (
     "the retention contrast does not exclude zero",
     "the scope is not a segment column of the retention table",
     NEW_PLAYERS_NOT_READ,
-    "installs changed by less than the move floor",
+    UNDER_MOVE_FLOOR,
 )
 # A campaign whose text holds one of these is offered no product test.
 PAUSE_WORDS: Final[tuple[str, ...]] = (
@@ -300,6 +301,8 @@ def fit(
         else:
             found, share, base = relation_of(ledger, event), "scope_share", "scope_share_base"
         return _read_share(scope, _published(found.get(share)), _published(found.get(base)))
+    if predicts == "new_players_move_with_movement":
+        return _read_new_players(ledger, scope)
     return _cannot_say(predicts, scope, _NOT_READ[predicts])
 
 
@@ -418,6 +421,40 @@ def _read_share(scope: str, share: Entry | None, base: Entry | None) -> Fit:
         reads=reads,
         scope=scope,
         detail=detail,
+    )
+
+
+def _read_new_players(ledger: Ledger, scope: str) -> Fit:
+    """New players move with the movement when the new players of the current window changed, from
+    the previous transition, by at least the move floor in the direction of the headline. The
+    players file has no segment, so only the whole is read."""
+    predicts: Predicts = "new_players_move_with_movement"
+    found: dict[str, Entry | None] = {"new": None, "moved": None}
+    for entry in ledger if scope == "all" else ():
+        family = family_of(entry.location)
+        if family not in ("lifecycle", "movement"):
+            continue
+        keys = parse(entry.location).keys
+        if keys["win"] != "W1" or keys["seg"] != "all":
+            continue
+        if family == "lifecycle" and keys["stat"] == "new_change_pct":
+            found["new"] = _published(entry)
+        elif family == "movement" and keys["stat"] == "change_pct":
+            found["moved"] = _published(entry)
+    new, moved = found["new"], found["moved"]
+    if new is None or moved is None:
+        return _cannot_say(predicts, scope, NEW_PLAYERS_NOT_READ)
+    reads = (new.id, moved.id)
+    change, movement = Fraction(new.text), Fraction(moved.text)
+    if abs(change) < MOVE_FLOOR * 100:  # the entries are in percent, the floor is a fraction
+        return _cannot_say(predicts, scope, UNDER_MOVE_FLOOR, reads)
+    return Fit(
+        predicts=predicts,
+        state="fits" if change * movement > 0 else "does_not_fit",
+        unread=None,
+        reads=reads,
+        scope=scope,
+        detail=f"new players changed by {new.text}% against the previous transition",
     )
 
 

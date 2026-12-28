@@ -69,6 +69,8 @@ _ROLE_FLAGS: Final[Mapping[Role, str]] = {
     "changelog": "CSV: one row for each event that may have moved the metric (start, end, kind,"
     " scope, rollout_share, text); read for the events table, the relations and the blockers"
     " of the log",
+    "players": "CSV: player_id,date,first_seen, one row for each player and active day; read for"
+    " the lifecycle of the players (new, retained, resurrected, churned) and the players tie-out",
 }
 
 

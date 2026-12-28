@@ -263,7 +263,7 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
     ]
     assert section(markdown, "Recommendations") == [
         "- S8 (acts): Give the change log.",
-        f"  - {at['unchecked']} [computed] (all), n not checkable (number): 4",
+        f"  - {at['unchecked']} [computed] (all), n not checkable (number): 3",
     ]
 
 

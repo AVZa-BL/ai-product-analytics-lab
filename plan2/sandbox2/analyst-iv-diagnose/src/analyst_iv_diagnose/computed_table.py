@@ -26,6 +26,7 @@ from analyst_iv_diagnose.decompose import (
 from analyst_iv_diagnose.events import Candidates, Coverage, Relation
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.ledger import Fact, Ledger
+from analyst_iv_diagnose.lifecycle import METRIC, Transition, lifecycle_offered
 from analyst_iv_diagnose.locations import (
     FAMILIES,
     FAMILY_ORDER,
@@ -68,7 +69,7 @@ class Computed:
     relations: tuple[Relation, ...] = ()
     candidates: tuple[Candidates, ...] = ()
     coverage: Coverage | None = None
-    lifecycle: tuple[object, ...] | None = None
+    lifecycle: tuple[Transition, Transition] | None = None  # the current window's, then the base's
     retention: tuple[object, ...] = ()
     installs: tuple[object, ...] = ()
     contrasts: tuple[object, ...] = ()
@@ -78,7 +79,6 @@ class Computed:
 # result given in one of them is refused: leaving it out of the ledger without a word would move
 # the ids of every later entry when that step comes.
 NOT_YET: Final[Mapping[str, str]] = {
-    "lifecycle": "lifecycle",
     "retention": "retention",
     "installs": "installs",
     "contrasts": "contrast",
@@ -704,6 +704,41 @@ def _premise(computed: Computed) -> list[Fact]:
     return _entries("premise", {}, values)
 
 
+def _lifecycle(computed: Computed) -> list[Fact]:
+    """The flows of the two transitions; only the current one has the figures of the one before
+    it. A basis that offers no lifecycle, or a run with no players file, has none."""
+    found = computed.lifecycle
+    if found is None or not lifecycle_offered(
+        computed.header.basis, computed.header.aggregation, computed.movements[0].kind
+    ):
+        return []
+    current, base = found
+    written: list[Fact] = []
+    for transition, previous in ((current, base), (base, None)):
+        values: dict[str, object] = {
+            "active_before": transition.active_before,
+            "active_after": transition.active_after,
+            "change": transition.active_after - transition.active_before,
+            "quick_ratio": transition.quick_ratio,
+            "identities": "yes" if transition.identities else "no",
+        }
+        for flow in ("new", "retained", "resurrected", "churned"):
+            values[flow] = getattr(transition, flow)
+            if previous is not None:
+                values[f"{flow}_previous"] = getattr(previous, flow)
+                values[f"{flow}_vs_previous"] = getattr(transition, flow) - getattr(previous, flow)
+        if previous is not None:
+            values["quick_ratio_previous"] = previous.quick_ratio
+            # a change from no new players at all is no percent
+            values["new_change_pct"] = (
+                Fraction(transition.new - previous.new, previous.new) if previous.new else _BLANK
+            )
+        written += _entries(
+            "lifecycle", {"metric": METRIC, "win": transition.win, "seg": "all"}, values
+        )
+    return written
+
+
 _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
     "parameters": _parameters,
     "window": _windows,
@@ -718,4 +753,5 @@ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
     "relation": _relations,
     "candidates": _candidates,
     "coverage": _coverage,
+    "lifecycle": _lifecycle,
 }

@@ -36,6 +36,7 @@ from analyst_iv_diagnose.gates import Gates, blockers_printed, compute_gates, ga
 from analyst_iv_diagnose.header import Header, HeaderRead, leading_header, read_header
 from analyst_iv_diagnose.inputs import Inputs, Role, read_inputs
 from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.lifecycle import transitions
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import Windows, build_windows
 from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise, run_premise
@@ -44,6 +45,7 @@ from analyst_iv_diagnose.quality import Check, run_checks, window_shape_question
 from analyst_iv_diagnose.rank import Direction, Kind, OnsetResult, find_onset, series_range
 from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
 from analyst_iv_diagnose.readers.changelog import Event, read_changelog
+from analyst_iv_diagnose.readers.players import read_players
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
 from analyst_iv_diagnose.tables import blocker_line, free_text_notice
@@ -136,7 +138,14 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
     if breakdown.kind == "additive" and header.aggregation is None:
         return replace(stopped, questions=(_NEEDS_AGGREGATION,))
     events = read_changelog(inputs.tables["changelog"]) if "changelog" in inputs.tables else None
-    checks = run_checks(header, windows, breakdown, changelog=events)
+    players = read_players(inputs.tables["players"]) if "players" in inputs.tables else None
+    checks = run_checks(
+        header,
+        windows,
+        breakdown,
+        changelog=events,
+        players=None if players is None else players[0],
+    )
     stopped = replace(stopped, checks=checks)
     try:
         analysis = analyse(breakdown, windows, header)
@@ -158,6 +167,7 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
         funnel=analysis.funnel,
         daily=analysis.daily,
         denominators=analysis.denominators,
+        lifecycle=None if players is None else transitions(*players, windows),
     )
     if events:
         computed = _with_log(computed, events)
@@ -241,9 +251,7 @@ def run_diagnosis(
     return DiagnoseResult(status=status, diagnosis=diagnosis, questions=prepared.questions)
 
 
-def _progress(
-    stage: str, say: Callable[[str], None] | None
-) -> Callable[[Attempt], None] | None:
+def _progress(stage: str, say: Callable[[str], None] | None) -> Callable[[Attempt], None] | None:
     """The callback of one model task: the line that Provenance prints for the attempt too."""
     if say is None:
         return None

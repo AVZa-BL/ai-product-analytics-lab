@@ -374,3 +374,41 @@ Where it differs from its task entry:
 
 Contract changes:
 - {"name": "readers.players.read_players: a second refusal", "was": "the contract lists three refusals for the players file: a missing or another column, a date or first_seen that is not ISO, and a player twice on one date", "now": "also refuses a player_id with two different first_seen dates: '<file>: row <n>, column first_seen: <value> is not <first>, the first_seen of <player_id> in an earlier row' (the row of the later one)", "why": "the flows read one first_seen per player; a reader that kept the last would make new, resurrected and the identities depend on the order of the rows (the reader must not guess). The case has none (checked: 65,207 players, 0 conflicts). Added as a row of the players refusals in CONTRACT.md 2.2; no stub signature changes."}
+
+## From T32
+(Lifecycle in the pipeline: players tie-out and the day pair; 35 tests; contract changes: 10)
+
+For later tasks:
+- T34: extend the D19 scope to the retention and contrast cites, and place the Retention and Installs sections consistently with Lifecycle (now after Funnel, before What coincides).
+- T36: the distinguishable-from rules, cohort-quality and 'the release hit everyone' words are not read; examples after T32 are 99 of 165 and the battery is at 6 of 9 (this task adds none).
+- Later editors of quality, computed_table, diagnose, cli, gates, hypotheses, tables, report and verify_claims must quote them whole from the version of this task; tests/test_report_sections.py too.
+- The case's fixtures with a players file (set B and day_pair) pass the tie-out, so (all) n not checkable is 3 there; a later check that changes this must change that row.
+- The players file window-day gap is not guarded (a day with no row reads as no one active); the tie-out compares only the periods whose every day the file holds.
+- The fit reads the whole only (the players file has no segment) and the new-players rival still needs a day pair or a lifecycle-offering basis to be read.
+- On a day pair rivals are not computed, so the blocker new_players_not_read stays absent there; on other bases it comes from T28's code and the fit of this task.
+- Whole suite after T32: 3747 passed (3693 before, +55 new rows, -1 row of the NOT_YET test).
+
+Where it differs from its task entry:
+- tests/test_report_sections.py is modified (n not checkable 4 -> 3) and quoted whole in Step 3; it is not in the task's test_files list.
+- The new fit tests live in tests/test_lifecycle_pipeline.py instead of extending the rows of tests/test_hypotheses.py (those rows still hold).
+- The metric key of the lifecycle entries is lifecycle.METRIC ('Active players in the window'), not the working value 'players' of the oracle export; the five rows of lifecycle.json cite it.
+- The task's rows #162-#165 are the export rows 108-111 (two D19 pass, two D19 fail) plus the D2 count row 17: five rows in all (3 pass, 2 fail), giving 99 of 165.
+- The event ev6 (holiday) on a day pair reads the closed 'cause kind holiday has no product test' state, not the day-pair state, since the gates read the cause kind before the day pair (an existing order of T28); the test pins it.
+- The day-pair state texts and the codes of the two blockers already existed from T28; this task only raises the blockers.
+- lifecycle_basis is raised whenever a players file was read on a basis that does not offer a lifecycle, also when its tie-out failed or could not compare; the transitions are computed whenever a file is read, but the entries are written only where lifecycle_offered says so.
+- The words of D19 and the churn fault apply only to a sentence that cites a lifecycle entry; retention and contrast cites are left to T34 and T36.
+- identities_failed is exercised by a players file in which one player is first seen after being active (retained and new at once), not by a ledger edit.
+- The tests import DAY_PAIR and HOLIDAY from tests/test_gate_states.py instead of retyping them.
+- Step 2 quotes selected lines of the red run (52 failed, 583 passed) taken against a private copy of the package at the T31 state, which is the state at that point of the plan.
+
+Contract changes:
+- {"name": "Computed.lifecycle", "was": "tuple[object, ...] | None, family listed in NOT_YET", "now": "tuple[Transition, Transition] | None; 'lifecycle' leaves NOT_YET and has a writer in _WRITERS", "why": "the flows exist (T31) and the ledger now carries them; one row of the parametrized NOT_YET test goes with it"}
+- {"name": "quality.run_checks(players=)", "was": "object | None", "now": "Players | None (the reader's dict[date, frozenset[str]])", "why": "the tie-out reads the sets"}
+- {"name": "players_tie_out check", "was": "always not_checkable", "now": "passed / failed / not_checkable by the file; failed withholds family lifecycle with action fix_tracking; reasons: 'no players file was given', 'no breakdown was given', 'the breakdown is not a count of players', 'the breakdown has no (total) row', 'the players file holds no period of the breakdown', '<period>: the players file counts N and the breakdown M', 'K periods differ; first: <period>: ...'", "why": "contract 6 players_tie_out; a week is the union of its days; only periods whose every day the file holds are compared"}
+- {"name": "quality.NO_PLAYERS_FILE", "was": "absent", "now": "constant 'no players file was given'", "why": "the gates tell a file that was read from none"}
+- {"name": "cli --players", "was": "flag text of an unused role", "now": "'CSV: player_id,date,first_seen, one row for each player and active day; read for the lifecycle of the players (new, retained, resurrected, churned) and the players tie-out'", "why": "the file is now read, so the Mapping line 'not used: players.*' is true only when it is not given"}
+- {"name": "tables.lifecycle_table and the report section Lifecycle", "was": "absent", "now": "table of the flows (rows by statistic, columns current against base and base against the window before it), section Lifecycle between Funnel and What coincides; also listed in the 'New here' lists of the headers of tables.py and verify_claims.py", "why": "design 12 step 6 prints the flows through report.render_markdown"}
+- {"name": "gates blockers identities_failed and lifecycle_basis", "was": "in the code table, never raised", "now": "lifecycle_basis when a players file was read (the tie-out reason is not 'no players file was given') and the basis does not offer a lifecycle; identities_failed when an entry identities reads no and is not withheld", "why": "contract 9.5"}
+- {"name": "hypotheses.fit('new_players_move_with_movement')", "was": "cannot_say (new players not read)", "now": "reads lifecycle W1 all new_change_pct and the headline's movement W1 all change_pct: fits when both have the same sign and the change is at least the move floor, does_not_fit when opposite, cannot_say (new constant UNDER_MOVE_FLOOR) under the floor, NEW_PLAYERS_NOT_READ when missing or when the scope is not all", "why": "contract 4.8, the fit of the acquisition rival"}
+- {"name": "verify_claims WORD_CLASSES['retention_lifecycle']", "was": "absent", "now": "15 forms (hazard, survival, churn faster, lifetime, left the game, players left, quit, lost for good, gone for good, abandoned, individual players, individual users, final, settled, locked), rule D19, read only in a sentence citing a lifecycle entry; plus the faults 'retention word' and 'churn without the check' (churn or churned needs the late-arriving data check among the cited checks)", "why": "contract 8.4 class retention and lifecycle, D19"}
+- {"name": "tests/test_report_sections.py baseline", "was": "(all), n not checkable (number): 4", "now": "3", "why": "the case's players file now ties out, so the players tie-out passes in the fixtures built from set B"}

@@ -78,3 +78,9 @@ Layer 18: T23 built (result cached); the T24 writer stalled from 19:09 on 12-27 
 ## Layer 24 (T31) done, 2026-12-28 13:56 UTC
 - T31 (players reader and lifecycle flows): 50 new tests, 51 of 52 changes refused (1 equivalent, recorded), 1 contract change (CONTRACT.md 14 item 16: a player with two first_seen dates is refused). Gate PASS 3,693 passed (work/gate-L24.out) = 3,643 + 50 exactly; check_sections 131 blocks 0 problems; stale_terms 0; check_final/check_coverage 0/0; check_deps 23; check_contract exit 0. final.json needed no change for T31. Relay has the T31 notes.
 - Next: backup, then layer 25 = T32 (wf-build3.js args {layers:[25]}); T32 is alone in its layer. After T32: partial replay in the background (bash work/replay_b.sh f T00 ... T32) and a review.
+
+- 13:58 UTC: backup 6ba80bf (layer 24). LAYER 25 (T32) launched: run wf_400a67ca-dab, task wf9gxpoyt (args {layers:[25]}). Resume: Workflow({scriptPath: P2/wf-build3.js, resumeFromRunId: "wf_400a67ca-dab", args:{layers:[25]}}). T32 is alone in its layer. After T32 (and its gate and backup): partial replay in the background (bash work/replay_b.sh f T00 ... T32) and a review. If the loader fails ("overview has N entries"), relaunch FRESH.
+
+## Layer 25 (T32) done, 2026-12-28 14:56 UTC
+- T32 (lifecycle in the pipeline): 55 new rows/tests, 51 of 51 changes refused, 10 contract changes (CONTRACT.md 14 item 17). Gate PASS 3,747 passed (work/gate-L25.out) = 3,693 + 54, explained per file. check_sections 134 blocks 0 problems; stale_terms 0; check_final/check_coverage 0/0; check_deps 29 (+6 of the known kind); check_contract exit 0. final.json: T32 modifies_existing + test_report_sections.py (L25 before-copy). Relay has the T32 notes.
+- Next: backup; then the partial replay (bash work/replay_b.sh f T00 ... T32, background; do not build or edit the sandbox while it runs) and a read-only review of T26 to T32 (wf-review-b.js); then layer 26 = T33 (args {layers:[26]}).

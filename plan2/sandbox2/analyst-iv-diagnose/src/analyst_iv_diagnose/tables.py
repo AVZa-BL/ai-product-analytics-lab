@@ -2,7 +2,7 @@
 # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
 # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
 # New here: events_table, fit_line, support_line, data_needs_line, window_before, gate_line,
-# named_cause_row, free_text_notice.
+# named_cause_row, free_text_notice, lifecycle_table.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -35,7 +35,8 @@ from analyst_iv_diagnose.gates import (
 )
 from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import Entry, Ledger
-from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
+from analyst_iv_diagnose.lifecycle import METRIC
+from analyst_iv_diagnose.locations import FAMILIES, family_of, make, parse, stat_class
 from analyst_iv_diagnose.parameters import (
     DURATION_WEEKS,
     K_WEEKS,
@@ -605,6 +606,28 @@ def funnel_table(ledger: Ledger) -> list[str]:
     return _table(["step", *_FUNNEL_HEADS.values()], rows) if rows else []
 
 
+def lifecycle_table(ledger: Ledger) -> list[str]:
+    """The `lifecycle` entries: a row for each statistic the run holds, the current window's
+    transition beside the base window's. Empty when the run has none."""
+    found = _index(ledger)
+    present = {keys["stat"] for _, keys in _entries_of(ledger, "lifecycle")}
+    rows = [
+        [
+            stat.replace("_", " "),
+            *(
+                _show(
+                    found.get(make("lifecycle", metric=METRIC, win=win, seg="all", stat=stat)),
+                    _held_by(found, "lifecycle", win),
+                )
+                for win in _WINDOW_WORDS
+            ),
+        ]
+        for stat in FAMILIES["lifecycle"].stats
+        if stat in present
+    ]
+    return _table(["statistic", *_WINDOW_WORDS.values()], rows) if rows else []
+
+
 def looks_line(ledger: Ledger) -> list[str]:
     """`<k> of <m> looks exceeded` from the `looks` entries; empty when the run has none."""
     counts = {keys["stat"]: entry.text for entry, keys in _entries_of(ledger, "looks")}
@@ -765,8 +788,7 @@ def support_line(sentence: Sentence, *, fall: bool) -> str:
     scope = f"{escape_prose(expect.metric)} for {escape_prose(expect.segment)}"
     if sentence.check in ("rollback", "pause"):
         return (
-            f"  - support: {scope} is back inside its usual range within "
-            f"{expect.within_days} days"
+            f"  - support: {scope} is back inside its usual range within {expect.within_days} days"
         )
     return (
         f"  - support: {scope} is {'higher' if fall else 'lower'} in the holdout than in the "

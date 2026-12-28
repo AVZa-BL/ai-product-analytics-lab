@@ -20,6 +20,7 @@ from analyst_iv_diagnose.periods import (
 from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown, Row
 from analyst_iv_diagnose.readers.changelog import Event
+from analyst_iv_diagnose.readers.players import Players
 
 CheckName = Literal[
     "window_shape",
@@ -49,6 +50,7 @@ SHORT_NAMES: Final[Mapping[CheckName, str]] = {
     "definition_or_tracking_change": "definition or tracking change",
     "players_tie_out": "players tie-out",
 }
+NO_PLAYERS_FILE: Final = "no players file was given"  # why `players_tie_out` cannot run
 CheckState = Literal["passed", "failed", "not_checkable"]
 CheckAction = Literal["rerun_when_complete", "fix_tracking", "provide_data", "investigate"]
 
@@ -126,13 +128,13 @@ def run_checks(
     *,
     retention: object | None = None,
     changelog: tuple[Event, ...] | None = None,
-    players: object | None = None,
+    players: Players | None = None,
 ) -> tuple[Check, ...]:
     """Run the seven checks in CHECK_NAMES order; an absent input gives not_checkable.
 
     The windows are built before the checks run, so `window_shape` has passed by then; the
-    retention table and the players file are not read by any check yet. `changelog` is the rows of
-    the change log, `None` when no log was given.
+    retention table is not read by any check yet. `changelog` is the rows of the change log,
+    `None` when no log was given, and `players` the players file as read, `None` when none was.
     """
     return (
         _check("window_shape", "passed"),
@@ -145,7 +147,7 @@ def run_checks(
             "no input of version 1 carries ingestion times",
         ),
         _definition_or_tracking_change(changelog, windows),
-        _check("players_tie_out", "not_checkable", "no players file was given"),
+        _players_tie_out(players, breakdown),
     )
 
 
@@ -374,3 +376,49 @@ def _definition_or_tracking_change(changelog: tuple[Event, ...] | None, windows:
             return _check("definition_or_tracking_change", "failed", reason)
     reason = "the change log holds no such row that meets the windows; the log may be incomplete"
     return _check("definition_or_tracking_change", "not_checkable", reason)
+
+
+def _players_tie_out(players: Players | None, data: Breakdown | None) -> Check:
+    """Each period of the (total) row that the players file covers whole: the players active in
+    it, each counted once, are the cell. A week is the union of its seven days, not their sum. A
+    period with a day that the file does not hold is not compared, and one that only the file
+    holds has no row to compare."""
+    if players is None:
+        return _check("players_tie_out", "not_checkable", NO_PLAYERS_FILE)
+    if data is None:
+        return _check("players_tie_out", "not_checkable", "no breakdown was given")
+    if data.kind != "additive":
+        return _check("players_tie_out", "not_checkable", "the breakdown is not a count of players")
+    if not data.has_total_row():
+        return _check("players_tie_out", "not_checkable", "the breakdown has no (total) row")
+    total_dims = (TOTAL,) * len(data.dimensions)
+    cells: dict[date | str, Fraction] = {}
+    for row in data.rows:
+        if row.dims == total_dims and row.value is not None:
+            cells.setdefault(row.period, row.value)  # a repeated total row is rows_complete's
+    differing: list[str] = []
+    compared = 0
+    for period, cell in sorted(cells.items()):
+        days = (period,) if isinstance(period, date) else parse_period(period).dates()
+        if not all(day in players for day in days):
+            continue
+        compared += 1
+        counted = len(frozenset().union(*(players[day] for day in days)))
+        if cell != counted:
+            shown = f"{cell}" if cell.denominator == 1 else f"{float(cell)}"
+            differing.append(
+                f"{_label_of(period)}: the players file counts {counted} and the breakdown {shown}"
+            )
+    if not compared:
+        reason = "the players file holds no period of the breakdown"
+        return _check("players_tie_out", "not_checkable", reason)
+    if not differing:
+        return _check("players_tie_out", "passed")
+    if len(differing) == 1:
+        return _check("players_tie_out", "failed", differing[0])
+    reason = f"{len(differing)} periods differ; first: {differing[0]}"
+    return _check("players_tie_out", "failed", reason)
+
+
+def _label_of(period: date | str) -> str:
+    return period.isoformat() if isinstance(period, date) else period

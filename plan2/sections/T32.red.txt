@@ -1,0 +1,63 @@
+FFFFFFFFFFFFF.FFFFFFFFFFFFF.F.FFFFF..................................... [ 11%]
+............................................................FFFFF....... [ 22%]
+........................................................................ [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 56%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 90%]
+............................................FFFFFFFFFFFFFFF              [100%]
+=========================== short test summary info ============================
+FAILED tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+FAILED tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[new-players-against-ten]
+FAILED tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]
+FAILED tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[no-quick-ratio-without-churn]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-agrees]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-cell-that-is-not-whole-is-written-as-a-decimal]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-only-the-breakdown-has-is-not-compared]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-day-in-both-files]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-that-adds-up-its-days-differs]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-with-days-the-file-lacks-is-not-compared]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-table]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]
+FAILED tests/test_lifecycle_pipeline.py::test_a_day_that_does_not_tie_out_withholds_the_lifecycle_and_allows_fix_tracking
+FAILED tests/test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld
+FAILED tests/test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open
+FAILED tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle
+FAILED tests/test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so
+FAILED tests/test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-opposite-sign]
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[under-the-move-floor]
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[no-lifecycle]
+FAILED tests/test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read
+FAILED tests/test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where
+FAILED tests/test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-dates]
+FAILED tests/test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-flows]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:1:D2-counts-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:2:D19-lifecycle-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:3:D19-lifecycle-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:4:D19-lifecycle-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:5:D19-lifecycle-fail]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:hazard]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:survival]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:churn faster]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:lifetime]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:left the game]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:players left]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:quit]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:lost for good]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:gone for good]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:abandoned]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:individual players]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:individual users]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:final]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:settled]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:locked]
+52 failed, 583 passed in 25.07s

@@ -1573,7 +1573,8 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py"
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+    "analyst-iv-diagnose/tests/test_report_sections.py"
    ],
    "copies": [],
    "depends_on": [

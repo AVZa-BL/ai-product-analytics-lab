@@ -45,6 +45,7 @@ from analyst_iv_diagnose.tables import (
     free_text_notice,
     funnel_table,
     gate_line,
+    lifecycle_table,
     looks_line,
     mapping_block,
     movement_table,
@@ -154,6 +155,7 @@ def render_markdown(diagnosis: Diagnosis) -> str:
             _blocks(split_tables(ledger, diagnosis.computed), _sentences(diagnosis, "where")),
         ),
         ("Funnel", funnel_table(ledger)),
+        ("Lifecycle", lifecycle_table(ledger)),
         (
             "What coincides",
             _blocks(
