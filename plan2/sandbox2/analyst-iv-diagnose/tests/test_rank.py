@@ -30,6 +30,7 @@ from analyst_iv_diagnose.rank import (
     reachable_n,
     series_range,
 )
+from analyst_iv_diagnose.readers.changelog import Event, Scope
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from analyst_iv_diagnose.report import render_markdown
 from analyst_iv_diagnose.tables import looks_line, onset_lines, range_table
@@ -543,6 +544,17 @@ def unusual(n):
 
 
 NO_LOG = "no change log was given and the headline is beyond all earlier changes"
+LOGGED = Event(
+    id="ev1",
+    start=date(2026, 11, 19),
+    end=date(2026, 11, 19),
+    end_given=False,
+    kind="release",
+    scope=Scope(pairs=()),
+    rollout_share=None,
+    text="App 3.4: a release",
+    name="App 3.4",
+)
 
 
 @pytest.mark.parametrize(
@@ -570,7 +582,7 @@ NO_LOG = "no change log was given and the headline is beyond all earlier changes
             id="a-base-window-on-the-edge",
         ),
         pytest.param({("W1", "position"): "edge"}, (), [five(12)], id="a-change-on-the-edge"),
-        pytest.param({}, (object(),), [five(12)], id="a-log-is-given"),
+        pytest.param({}, (LOGGED,), [five(12)], id="a-log-is-given"),
     ],
 )
 def test_the_four_blockers_of_the_range(case, texts, events, expected):

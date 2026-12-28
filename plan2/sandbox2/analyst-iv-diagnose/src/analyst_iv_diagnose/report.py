@@ -39,6 +39,7 @@ from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.tables import (
     checks_table,
     code_span,
+    events_table,
     fit_line,
     funnel_table,
     looks_line,
@@ -142,7 +143,7 @@ def render_markdown(diagnosis: Diagnosis) -> str:
             _blocks(split_tables(ledger, diagnosis.computed), _sentences(diagnosis, "where")),
         ),
         ("Funnel", funnel_table(ledger)),
-        ("What coincides", _sentences(diagnosis, "coincides")),
+        ("What coincides", _blocks(events_table(ledger), _sentences(diagnosis, "coincides"))),
         ("Reasons", _sentences(diagnosis, "reasons")),
         ("Conclusions", _sentences(diagnosis, "conclusions")),
         ("Recommendations", _sentences(diagnosis, "recommendations")),

@@ -1,0 +1,359 @@
+[
+ {
+  "n": 0,
+  "change": "a change on the current window's last day does not meet the windows",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-current-windows-last-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 1,
+  "change": "a change that ends on the base window's first day does not meet the windows",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 2,
+  "change": "a change of any earlier date meets the windows",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-day-before-the-base-window]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 3,
+  "change": "the windows run from the current window's first day",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 4,
+  "change": "a release breaks the series",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[checks-failed]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 5,
+  "change": "a tracking change does not break the series",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 6,
+  "change": "a change with no end given is dated as an interval",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 7,
+  "change": "the reason names the kind with its underscore",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 8,
+  "change": "an empty log reads as no log",
+  "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[a-log-without-the-row]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 9,
+  "change": "the log is not given to the data checks",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[a-log-without-the-row]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 10,
+  "change": "an event with 2 others near its onset is not a blocker",
+  "caught_by": "tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 11,
+  "change": "the overlaps blocker needs more than one other event",
+  "caught_by": "tests/test_log_pipeline.py::test_one_other_event_near_the_onset_is_an_overlap",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 12,
+  "change": "every experiment ramp of the log is a blocker",
+  "caught_by": "tests/test_log_pipeline.py::test_an_experiment_ramp_in_the_candidate_window_is_a_blocker[a-ramp-long-before]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 13,
+  "change": "a release in the candidate window is a ramp blocker",
+  "caught_by": "tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 14,
+  "change": "a series with an onset date has the onset-not-located blocker",
+  "caught_by": "tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 15,
+  "change": "the onset-not-located blocker of a series is written once for each of its events",
+  "caught_by": "tests/test_log_pipeline.py::test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[a-scope-series]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 16,
+  "change": "the total is named all in the onset blocker",
+  "caught_by": "tests/test_log_pipeline.py::test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[the-total-read-by-the-events-of-all]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 17,
+  "change": "a day pair has relations",
+  "caught_by": "tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-day-pair]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 18,
+  "change": "a ratio headline has relations",
+  "caught_by": "tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 19,
+  "change": "a retention headline has relations",
+  "caught_by": "tests/test_log_pipeline.py::test_a_retention_headline_has_no_relations_by_the_header_alone",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 20,
+  "change": "a withheld entry of the relations is read by the blockers",
+  "caught_by": "tests/test_log_pipeline.py::test_a_failed_check_withholds_the_relations_and_never_the_events_or_the_coverage",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 21,
+  "change": "the gates list no event of the log",
+  "caught_by": "tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 22,
+  "change": "the coverage blocker ends on the first date of the log",
+  "caught_by": "tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 23,
+  "change": "the onset of a relation is searched in the direction of a rise",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[onset]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 24,
+  "change": "the ranges of the scope series come before the total's",
+  "caught_by": "",
+  "caught": false,
+  "tier": "wider"
+ },
+ {
+  "n": 25,
+  "change": "relations are read for a headline within the usual range",
+  "caught_by": "tests/test_log_pipeline.py::test_a_headline_within_the_usual_range_has_no_relations_and_still_lists_its_events",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 26,
+  "change": "relations are read for a ratio headline",
+  "caught_by": "",
+  "caught": false,
+  "tier": "wider"
+ },
+ {
+  "n": 27,
+  "change": "a scope series the table has no days for is read",
+  "caught_by": "tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 28,
+  "change": "the range of the total is written again for an event of all",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[looks-m]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 29,
+  "change": "a series that two events name has its range written twice",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[looks-m]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 30,
+  "change": "the premise reads events by their ids alone",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[the-named-cause]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 31,
+  "change": "a scope series is read with no onset",
+  "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:4:D13-absence-fail]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 32,
+  "change": "a scope share under its floor keeps its text",
+  "caught_by": "tests/test_log_pipeline.py::test_an_event_with_no_onset_date_has_only_the_scope_entries_and_a_small_share_is_withheld",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 33,
+  "change": "a scope share of 0 is written as an entry with no text",
+  "caught_by": "",
+  "caught": false,
+  "tier": "wider"
+ },
+ {
+  "n": 34,
+  "change": "an end that the log does not give is written",
+  "caught_by": "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 35,
+  "change": "the event's line holds its name, not its text",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[description]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 36,
+  "change": "the relations are written before the events",
+  "caught_by": "",
+  "caught": false,
+  "tier": "wider"
+ },
+ {
+  "n": 37,
+  "change": "a relation is written for the earlier window",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[series]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 38,
+  "change": "the rollout share of an event is not written",
+  "caught_by": "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 39,
+  "change": "the candidates count the events of the scope as those of the window",
+  "caught_by": "tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[listed-in-L]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 40,
+  "change": "an event is at level 1 when either holds",
+  "caught_by": "tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 41,
+  "change": "a withheld relation has a level",
+  "caught_by": "tests/test_log_pipeline.py::test_a_failed_check_withholds_the_relations_and_never_the_events_or_the_coverage",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 42,
+  "change": "a series with no onset date has no chance count",
+  "caught_by": "tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 43,
+  "change": "the cells of the log are not escaped",
+  "caught_by": "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 44,
+  "change": "a name with the divider in it is cut",
+  "caught_by": "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 45,
+  "change": "the two lags are shown the other way round",
+  "caught_by": "tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 46,
+  "change": "a run with no log has a table of the heads alone",
+  "caught_by": "tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[without-it]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 47,
+  "change": "the caveat follows the table with no blank line",
+  "caught_by": "tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 48,
+  "change": "the chance count names the events as the days",
+  "caught_by": "tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 49,
+  "change": "the page has no section of what coincides",
+  "caught_by": "tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[with-the-log]",
+  "caught": true,
+  "tier": "mine"
+ },
+ {
+  "n": 50,
+  "change": "the flag of the log has another name",
+  "caught_by": "tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[with-the-log]",
+  "caught": true,
+  "tier": "mine"
+ }
+]

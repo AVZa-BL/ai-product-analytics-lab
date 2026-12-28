@@ -1,0 +1,51 @@
+0 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-current-windows-last-day] | a change on the current window's last day does not meet the windows
+2 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-day-before-the-base-window] | a change of any earlier date meets the windows
+1 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day] | a change that ends on the base window's first day does not meet the windows
+4 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[checks-failed] | a release breaks the series
+5 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day] | a tracking change does not break the series
+3 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day] | the windows run from the current window's first day
+8 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[a-log-without-the-row] | an empty log reads as no log
+7 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day] | the reason names the kind with its underscore
+6 CAUGHT mine tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-base-windows-first-day] | a change with no end given is dated as an interval
+10 CAUGHT mine tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset | an event with 2 others near its onset is not a blocker
+11 CAUGHT mine tests/test_log_pipeline.py::test_one_other_event_near_the_onset_is_an_overlap | the overlaps blocker needs more than one other event
+9 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[a-log-without-the-row] | the log is not given to the data checks
+13 CAUGHT mine tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset | a release in the candidate window is a ramp blocker
+14 CAUGHT mine tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset | a series with an onset date has the onset-not-located blocker
+12 CAUGHT mine tests/test_log_pipeline.py::test_an_experiment_ramp_in_the_candidate_window_is_a_blocker[a-ramp-long-before] | every experiment ramp of the log is a blocker
+16 CAUGHT mine tests/test_log_pipeline.py::test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[the-total-read-by-the-events-of-all] | the total is named all in the onset blocker
+17 CAUGHT mine tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-day-pair] | a day pair has relations
+15 CAUGHT mine tests/test_log_pipeline.py::test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[a-scope-series] | the onset-not-located blocker of a series is written once for each of its events
+19 CAUGHT mine tests/test_log_pipeline.py::test_a_retention_headline_has_no_relations_by_the_header_alone | a retention headline has relations
+20 CAUGHT mine tests/test_log_pipeline.py::test_a_failed_check_withholds_the_relations_and_never_the_events_or_the_coverage | a withheld entry of the relations is read by the blockers
+18 CAUGHT mine tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio] | a ratio headline has relations
+23 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[onset] | the onset of a relation is searched in the direction of a rise
+22 CAUGHT mine tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset | the coverage blocker ends on the first date of the log
+21 CAUGHT mine tests/test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset | the gates list no event of the log
+25 CAUGHT mine tests/test_log_pipeline.py::test_a_headline_within_the_usual_range_has_no_relations_and_still_lists_its_events | relations are read for a headline within the usual range
+28 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[looks-m] | the range of the total is written again for an event of all
+26 SURVIVED wider 402 passed in 17.00s | relations are read for a ratio headline
+24 SURVIVED wider 402 passed in 18.65s | the ranges of the scope series come before the total's
+29 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[looks-m] | a series that two events name has its range written twice
+31 CAUGHT mine tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:4:D13-absence-fail] | a scope series is read with no onset
+27 CAUGHT mine tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio] | a scope series the table has no days for is read
+34 CAUGHT mine tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text | an end that the log does not give is written
+32 CAUGHT mine tests/test_log_pipeline.py::test_an_event_with_no_onset_date_has_only_the_scope_entries_and_a_small_share_is_withheld | a scope share under its floor keeps its text
+30 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[the-named-cause] | the premise reads events by their ids alone
+37 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[series] | a relation is written for the earlier window
+35 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[description] | the event's line holds its name, not its text
+40 CAUGHT mine tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count | an event is at level 1 when either holds
+38 CAUGHT mine tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text | the rollout share of an event is not written
+43 CAUGHT mine tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text | the cells of the log are not escaped
+33 SURVIVED wider 402 passed in 19.88s | a scope share of 0 is written as an entry with no text
+41 CAUGHT mine tests/test_log_pipeline.py::test_a_failed_check_withholds_the_relations_and_never_the_events_or_the_coverage | a withheld relation has a level
+46 CAUGHT mine tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[without-it] | a run with no log has a table of the heads alone
+44 CAUGHT mine tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text | a name with the divider in it is cut
+49 CAUGHT mine tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[with-the-log] | the page has no section of what coincides
+47 CAUGHT mine tests/test_log_pipeline.py::test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio] | the caveat follows the table with no blank line
+36 SURVIVED wider 402 passed in 19.14s | the relations are written before the events
+50 CAUGHT mine tests/test_log_pipeline.py::test_the_command_reads_the_log_and_prints_it_under_what_coincides[with-the-log] | the flag of the log has another name
+39 CAUGHT mine tests/test_log_pipeline.py::test_the_log_of_the_case_gives_the_figures_of_the_contract[listed-in-L] | the candidates count the events of the scope as those of the window
+42 CAUGHT mine tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count | a series with no onset date has no chance count
+45 CAUGHT mine tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count | the two lags are shown the other way round
+48 CAUGHT mine tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count | the chance count names the events as the days

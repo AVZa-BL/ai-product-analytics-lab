@@ -230,3 +230,34 @@ Contract changes:
 - {"name": "relation.installs_lag", "was": "accepted by relations() and unused until the retention pipeline task; comment 'None until the installs are read'", "now": "computed in relations(): onset minus the installs' onset in days, None unless both are dates; installs is a Mapping[series, OnsetResult] keyed as the relation's series ('all' or 'dim=value')", "why": "the arithmetic needs only the two OnsetResult values and no cohorts, so the later installs task passes the mapping and edits nothing here"}
 - {"name": "changelog refusals (CONTRACT.md 2.2 table)", "was": "missing column, unknown kind, bad scope, bad date or end before start, more than 30 events", "now": "also: '<column> is not one of start, end, kind, scope, rollout_share, text' for any other column, and 'has no name; write the event's name, or <name>: <description>' for an empty text or one with nothing before its first colon", "why": "the contract leaves both open: a misspelt end column would silently make every event a point event, and an event with no name cannot be matched by the premise"}
 - {"name": "relation.onset_series words (CONTRACT.md 3.9)", "was": "not defined", "now": "the series name ('all' or 'platform=iOS') when the event is read on one series; 'all (the scope names more than one dimension, so the total is read)' for a scope of two dimensions or more", "why": "the contract says the total is read, flagged, for such a scope but gives no words"}
+
+## From T27
+(The log in the pipeline: events, relations, coverage and the log blockers; 95 tests; contract changes: 2)
+
+For later tasks:
+- the parent must rename this chat to `✅ [done] <original title>` (a subagent has no session-title tool); the plan commit message has no attribution trailers and no git was run
+- T28 (the gates): gates.compute_gates(ledger, header=, events=, has_brief=) now takes real Events and Gates.events holds one unread EventGate per event; replace gates._unread_gate with the real conditions, rivals, fits and unread checks and set gate_facts; the log blockers (`_log_blockers`) and the check's failed state are already live, do not add them again
+- computed_table.facts() NOT_YET now holds only lifecycle, retention, installs and contrasts; event, relation, candidates and coverage are written after the premise in that order
+- entry keys: event `ev`+stat (description 'evN | start[..end] | kind | scope | text', start, end only when the log gives it, rollout_share only when given); relation `metric`=headline metric, `win`=W1, `seg`=the series of the event, `ev`, stat; candidates `win`=W1, `seg`; coverage stat events_listed, first_date, last_date, caveat. The relation's installs_lag is passed through as events.relations gives it (None until the installs onsets are handed to relations())
+- diagnose._with_log writes relations and candidates only for an additive headline on 7-day windows whose total W1 range is beyond_all; scope-series range entries are written for the distinct single-pair scopes present in computed.daily; installs onsets, once they exist, must be passed to events.relations in _with_log
+- tables.events_table(ledger) returns the 14-column table, a blank line and the caveat, [] when no log; the report section 'What coincides' prints it above the model's coincides sentences
+- the case now has a log: any later test that counts the case's entries, ids after the first scope-series range, or the looks (m 4, k 2 with the log, 2 and 1 without) must use the log-aware values; the checks of the case are 0 failed, 3 passed, 4 not checkable with the log
+- tests/test_log_pipeline.py has helpers ask, case(log=), relation, candidates, texts, event, with_row, log_blockers that a later test may import
+
+Where it differs from its task entry:
+- premise.py is unchanged: read_premise already takes the (id, name) pairs of the events and computes cause_event, so it is left out of the FILE blocks and of git add; diagnose._read_premise passes the pairs from the log
+- the task lists no source files and eight modified ones; seven are changed (quality, computed_table, gates, diagnose, tables, report, cli) and each is re-quoted whole in Step 3, the last quote winning
+- three existing test files also had to change because the case now reads its log: tests/test_report_sections.py (the baseline gains '## What coincides', the closed events of the JSON are ev1..ev6), tests/test_rank.py (a real Event instead of the sentinel object() passed as the log) and tests/test_verify_claims.py (for_segment removed since the pipeline writes the iOS range itself; iOS figures -12.07%, median 0.58%, '2 of 4 looks exceeded.'); each is re-quoted whole in Step 3 and listed under Modify
+- gates._unread_gate is a stopgap that lists each logged event as a gate that is not read (state 'not read'); the rule rows with a typed event need it, and T28 must replace it
+- experiment_ramp_overlaps reads 'an experiment_ramp event overlaps the onset' as the ramp's relation saying in_window = yes (the candidate window), not the wider overlap window
+- the onsets of the relations are searched in the direction of the headline's movement; the range entries of the scope series use the series' own direction (the case's Android series rose, so it has no fall and its two events have reduced relations)
+- the entries of a run with a log keep their ids up to the first range entry of a scope series; the scope series ranges are written after the total's, so ids after them (looks, premise, ...) shift when a log is given
+- the events table has two lag columns (from start, from end) because an interval has two lags, so it has 14 columns
+- the F1w battery row's why is 'D1 cite withheld' (the real problem text) and O3's is 'D2 spelled quantity'
+- a relation entry whose scope share is under the floor prints `withheld` (relation entries carry no floor reason), not `withheld (share floor)`
+- the 1-event wording of the overlaps blocker is the contract's template: 'ev1 has 1 other events within 14 days of the onset, 1 in its scope'
+- collected_tests counts the 82 items of test_log_pipeline.py plus the 13 rows of events.json, which tests/test_rules.py collects
+
+Contract changes:
+- {"name": "gates.Gates.events", "was": "always () until the gate task", "now": "one EventGate per logged event with state 'not read', open False, no conditions, rivals, fits or unread checks (gates._unread_gate)", "why": "the closed set of events of a draft is read from gates.events; without it the 11 event rows of the rules cannot name ev4 or ev5 (S1: event must be one of none). T28 replaces _unread_gate with the real gates."}
+- {"name": "computed_table._SHARES", "was": "{(split, share_of_change)}", "now": "{(split, share_of_change), (relation, scope_share)}", "why": "a relation's scope share under its floor is an entry with no text, withheld like a split's share, so the events table prints `withheld` and no blocker or sentence can cite a number the floor hides"}

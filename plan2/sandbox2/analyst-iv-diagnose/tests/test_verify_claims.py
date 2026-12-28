@@ -527,24 +527,6 @@ def test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p(
     assert (not found) if start is None else refused(found, start)
 
 
-def for_segment(ledger: Ledger, seg: str) -> Ledger:
-    """The ledger with the entries of the range of all players written again for a segment."""
-    again = [
-        Fact(
-            label=e.label,
-            text=e.text,
-            file=e.file,
-            location=make("range", **{**parse(e.location).keys, "seg": seg}),
-            trust=e.trust,
-            value=e.value,
-            unit=e.unit,
-        )
-        for e in ledger
-        if e.location.startswith("range|")
-    ]
-    return ledger.extended(again)
-
-
 @pytest.mark.parametrize(
     ("changes", "cites_segment", "is_refused"),
     [
@@ -557,10 +539,10 @@ def for_segment(ledger: Ledger, seg: str) -> Ledger:
 def test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes(
     changes: str, cites_segment: str, is_refused: bool
 ) -> None:
-    held = for_segment(fixture("case").ledger, IOS)
+    held = fixture("case").ledger
     text = (
-        f"The change of -7.99% is larger than all 12 {changes}, measured from the median of the "
-        f"12 and this change, 0.49%; {SMALLEST}."
+        f"The change of -12.07% is larger than all 12 {changes}, measured from the median of the "
+        f"12 and this change, 0.58%; {SMALLEST}."
     )
     cites = tuple(series(stat, seg=cites_segment) for stat in ("current", "n", "median", "p_min"))
 
@@ -570,8 +552,8 @@ def test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_chang
 
 
 def test_a_looks_phrase_needs_an_entry_of_the_series_of_its_own_segment() -> None:
-    held = for_segment(fixture("case").ledger, IOS)
-    looks = "1 of 2 looks exceeded."
+    held = fixture("case").ledger
+    looks = "2 of 4 looks exceeded."
 
     assert (
         said(looks, (series("n", seg=IOS), LOOKS_M), ledger=held, **RANGE | {"segment": IOS}) == []

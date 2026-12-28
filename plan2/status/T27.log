@@ -1,0 +1,9 @@
+2026-12-28T07:32:21Z started T27 (fresh)
+tests: events.json rows written (13)
+tests: test_log_pipeline.py first draft written
+red run saved (78 failed 85 passed)
+code written (quality, computed_table, gates, diagnose, tables, report, cli; premise unchanged)
+green: tests 79 + rules 84 pass; touched test_report_sections, test_rank, test_verify_claims
+green: tests 83 + rules 84; mutations run (first pass), simplified _scope_series, red re-recorded with final tests against pre-T27 sources
+mutations: 62 changes, 58 refused, 4 left (equivalent or no data); mutations.json written
+section expanded; check_sections 0 problems; sweep of 35 pipeline test files passed one at a time

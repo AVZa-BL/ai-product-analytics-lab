@@ -23,6 +23,7 @@ from analyst_iv_diagnose.decompose import (
     RatioSplit,
     TotalEffects,
 )
+from analyst_iv_diagnose.events import Candidates, Coverage, Relation
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.ledger import Fact, Ledger
 from analyst_iv_diagnose.locations import (
@@ -38,6 +39,7 @@ from analyst_iv_diagnose.periods import DateRange, Windows
 from analyst_iv_diagnose.premise import Premise
 from analyst_iv_diagnose.quality import WITHHOLDS, Check
 from analyst_iv_diagnose.rank import Kind, SeriesRange, count_looks, series_range
+from analyst_iv_diagnose.readers.changelog import Event
 from analyst_iv_diagnose.vocab import Unit
 
 FILE: Final[str] = "analyst-iv-diagnose"  # the `file` of every computed entry
@@ -62,10 +64,10 @@ class Computed:
     # The range entry sets beyond the total's pair: the log's scopes, the retention totals.
     ranges: tuple[SeriesRange, ...] = ()
     premise: Premise | None = None
-    events: tuple[object, ...] = ()
-    relations: tuple[object, ...] = ()
-    candidates: tuple[object, ...] = ()
-    coverage: object | None = None
+    events: tuple[Event, ...] = ()
+    relations: tuple[Relation, ...] = ()
+    candidates: tuple[Candidates, ...] = ()
+    coverage: Coverage | None = None
     lifecycle: tuple[object, ...] | None = None
     retention: tuple[object, ...] = ()
     installs: tuple[object, ...] = ()
@@ -76,10 +78,6 @@ class Computed:
 # result given in one of them is refused: leaving it out of the ledger without a word would move
 # the ids of every later entry when that step comes.
 NOT_YET: Final[Mapping[str, str]] = {
-    "events": "event",
-    "relations": "relation",
-    "candidates": "candidates",
-    "coverage": "coverage",
     "lifecycle": "lifecycle",
     "retention": "retention",
     "installs": "installs",
@@ -108,7 +106,9 @@ _CROSSED: Final[str] = "(crossed)"
 # The statistics of a crossed cell; a dimension's segment has them all.
 _CROSSED_STATS: Final[frozenset[str]] = frozenset({"change", "own_change_pct", "share_of_change"})
 _BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor
-_SHARES: Final[frozenset[tuple[str, str]]] = frozenset({("split", "share_of_change")})
+_SHARES: Final[frozenset[tuple[str, str]]] = frozenset(
+    {("split", "share_of_change"), ("relation", "scope_share")}
+)
 # The statements of the premise that restate a figure or the sign of the movement: a check that
 # withholds the movement withholds them too, or they would print what it withholds.
 _RESTATES: Final[frozenset[str]] = frozenset(
@@ -620,6 +620,81 @@ def _looks(computed: Computed) -> list[Fact]:
     return _entries("looks", {}, values) if looks.m else []
 
 
+def _events(computed: Computed) -> list[Fact]:
+    """The log's rows in file order: one line that holds the row, and its dates and share as the
+    file gives them (the end only when the file gives it)."""
+    written = []
+    for event in computed.events:
+        days = f"{event.start}..{event.end}" if event.end_given else f"{event.start}"
+        line = f"{event.id} | {days} | {event.kind} | {event.scope.text()} | {event.text}"
+        values = {
+            "description": line,
+            "start": f"{event.start}",
+            "end": f"{event.end}" if event.end_given else None,
+            "rollout_share": event.rollout_share,
+        }
+        written += _entries("event", {"ev": event.id}, values)
+    return written
+
+
+def _relations(computed: Computed) -> list[Fact]:
+    """Each event against the movement of the series its scope names; a share under its floor is
+    an entry with no text. What the onset does not give (a lag, the overlaps) has no entry."""
+    written = []
+    for found in computed.relations:
+        keys = {
+            "metric": computed.header.metric,
+            "win": "W1",
+            "seg": found.series,
+            "ev": found.ev,
+        }
+        values = {
+            "onset_series": found.onset_series,
+            "onset": found.onset.onset,
+            "lag_start": found.lag_start,
+            "lag_end": found.lag_end,
+            "in_window": found.in_window,
+            "scope_share": _BLANK if found.scope_share is None else found.scope_share,
+            "scope_share_base": found.scope_share_base,
+            "scope_moved": found.scope_moved,
+            "overlaps": found.overlaps,
+            "overlaps_in_scope": found.overlaps_in_scope,
+            "installs_lag": found.installs_lag,
+        }
+        written += _entries("relation", keys, values)
+    return written
+
+
+def _candidates(computed: Computed) -> list[Fact]:
+    """How many events are listed near the onset of each series that has one, and how often that
+    many are listed by chance."""
+    written = []
+    for found in computed.candidates:
+        values = {
+            "n_in_L": found.n_in_L,
+            "n_window_scope": found.n_window_scope,
+            "n_on_onset_day": found.n_on_onset_day,
+            "n_days_at_least": found.n_days_at_least,
+            "n_days_checked": found.n_days_checked,
+        }
+        written += _entries("candidates", {"win": "W1", "seg": found.seg}, values)
+    return written
+
+
+def _coverage(computed: Computed) -> list[Fact]:
+    """What the log lists and its caveat; a run with no log has none."""
+    found = computed.coverage
+    if found is None:
+        return []
+    values = {
+        "events_listed": found.events_listed,
+        "first_date": f"{found.first_date}",
+        "last_date": f"{found.last_date}",
+        "caveat": found.caveat,
+    }
+    return _entries("coverage", {}, values)
+
+
 def _premise(computed: Computed) -> list[Fact]:
     """What the brief says, read against the run: seven statements in the family's order. A run
     with no premise has none."""
@@ -639,4 +714,8 @@ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
     "range": _ranges,
     "looks": _looks,
     "premise": _premise,
+    "event": _events,
+    "relation": _relations,
+    "candidates": _candidates,
+    "coverage": _coverage,
 }

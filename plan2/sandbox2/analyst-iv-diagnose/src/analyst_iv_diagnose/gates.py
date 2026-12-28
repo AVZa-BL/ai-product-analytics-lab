@@ -12,11 +12,12 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 from typing import Final, Literal, cast
 
+from analyst_iv_diagnose.events import coverage
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.hypotheses import Fit, Rival
 from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse
-from analyst_iv_diagnose.parameters import N_MIN, P_REFERENCE, TOP_SEGMENTS
+from analyst_iv_diagnose.parameters import L_DAYS, N_MIN, P_REFERENCE, TOP_SEGMENTS
 from analyst_iv_diagnose.quality import (
     CHECK_NAMES,
     SHORT_NAMES,
@@ -26,6 +27,7 @@ from analyst_iv_diagnose.quality import (
     CheckState,
 )
 from analyst_iv_diagnose.rank import Position
+from analyst_iv_diagnose.readers.changelog import Event, Scope
 
 Action = Literal[
     "provide_data",
@@ -294,7 +296,7 @@ _CHECK_TEXT: Final = re.compile(
 
 
 def compute_gates(
-    ledger: Ledger, *, header: Header, events: tuple[object, ...], has_brief: bool
+    ledger: Ledger, *, header: Header, events: tuple[Event, ...], has_brief: bool
 ) -> Gates:
     """Read every family but `gate` from the ledger; recomputed after any ledger edit."""
     checks = _checks(ledger)
@@ -303,6 +305,7 @@ def compute_gates(
         *_check_blockers(checks),
         *range_blockers,
         *_dimension_blockers(ledger),
+        *_log_blockers(ledger, header, events),
         _blocker("time_of_year"),
     ]
     gates = Gates(
@@ -312,7 +315,7 @@ def compute_gates(
         blockers=tuple(sorted(found, key=lambda blocker: BLOCKER_CODES.index(blocker.code))),
         premise_state=_premise_state(ledger, has_brief),
         actions=(),  # read from the rest of the gates, below
-        events=(),
+        events=tuple(_unread_gate(event) for event in events),
     )
     return replace(gates, actions=allowed_actions(gates))
 
@@ -512,6 +515,85 @@ def _range(ledger: Ledger, header: Header, *, has_log: bool) -> tuple[RangeView,
     if view.position == "beyond_all" and not has_log:
         found.append(_blocker("no_change_log"))
     return view, found
+
+
+def _unread_gate(event: Event) -> EventGate:
+    """The gate of a logged event before its conditions are read: it lists the event, which the
+    closed sets of the draft need, and offers nothing."""
+    return EventGate(
+        ev=event.id,
+        conditions=(),
+        state="not read",
+        open=False,
+        rivals=(),
+        fits=(),
+        unread=(),
+        line=f"{event.id}: the gate is not read",
+    )
+
+
+def _log_blockers(ledger: Ledger, header: Header, events: tuple[Event, ...]) -> list[Blocker]:
+    """What a change log adds: its caveat always, the headline that has no relations, the series
+    of its scopes whose onset is not located, the events with others near the onset and the
+    experiment ramps in the candidate window. The relations and the ranges are read as their
+    entries say them; an entry that a failed check withheld says nothing. A run with no log has
+    none of these (its own blocker is `no_change_log`)."""
+    if not events:
+        return []
+    covered = coverage(events)
+    found = [
+        _blocker(
+            "log_coverage",
+            fill={
+                "N": str(covered.events_listed),
+                "D1": f"{covered.first_date}",
+                "D2": f"{covered.last_date}",
+            },
+        )
+    ]
+    related: dict[str, dict[str, str]] = {}  # event -> relation stat -> text
+    onsets: dict[str, str] = {}  # series -> the onset of the current window
+    additive = True
+    for entry in ledger:
+        family = family_of(entry.location)
+        if family is None:  # an entry parsed from an input
+            continue
+        keys = parse(entry.location).keys
+        if family == "movement" and keys["metric"] == header.metric and keys["seg"] == "all":
+            additive = additive and keys["stat"] != "change_pp"
+        elif entry.withheld or keys.get("win") != "W1":
+            continue
+        elif family == "relation":
+            related.setdefault(keys["ev"], {})[keys["stat"]] = entry.text
+        elif family == "range" and keys["metric"] == header.metric and keys["stat"] == "onset":
+            onsets[keys["seg"]] = entry.text
+    if header.basis == "day_vs_week_earlier" or header.headline == "retention" or not additive:
+        found.append(_blocker("relations_not_computed"))
+    seen: set[str] = set()
+    for event in events:
+        series = _series_of(event.scope)
+        if onsets.get(series) == "not_located" and series not in seen:
+            seen.add(series)
+            words = "the total" if series == "all" else series
+            found.append(_blocker("onset_not_located", series, {"series": words}))
+    for event in events:
+        read = related.get(event.id, {})
+        if int(read.get("overlaps", "0")) > 0:
+            fill = {
+                "ev": event.id,
+                "overlaps": read["overlaps"],
+                "L": str(L_DAYS),
+                "overlaps_in_scope": read["overlaps_in_scope"],
+            }
+            found.append(_blocker("overlaps", event.id, fill))
+        if event.kind == "experiment_ramp" and read.get("in_window") == "yes":
+            found.append(_blocker("experiment_ramp_overlaps", event.id, {"ev": event.id}))
+    return found
+
+
+def _series_of(scope: Scope) -> str:
+    """The series an event is read on: its one `dimension=value`, else the total."""
+    return scope.text() if len(scope.pairs) == 1 else "all"
 
 
 def _premise_state(ledger: Ledger, has_brief: bool) -> Literal["none", "no brief", "read"]:

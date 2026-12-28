@@ -25,11 +25,13 @@ from analyst_iv_diagnose.computed_table import (
     change_texts,
     facts,
     segment_names,
+    total_ranges,
     withheld_ids,
 )
 from analyst_iv_diagnose.decompose import analyse
 from analyst_iv_diagnose.draft import closed_sets
 from analyst_iv_diagnose.errors import InputError
+from analyst_iv_diagnose.events import candidates, coverage, relations
 from analyst_iv_diagnose.gates import Gates, blockers_printed, compute_gates, gate_facts
 from analyst_iv_diagnose.header import Header, HeaderRead, leading_header, read_header
 from analyst_iv_diagnose.inputs import Inputs, Role, read_inputs
@@ -39,7 +41,9 @@ from analyst_iv_diagnose.periods import Windows, build_windows
 from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise, run_premise
 from analyst_iv_diagnose.problems import Question, QuestionKind
 from analyst_iv_diagnose.quality import Check, run_checks, window_shape_questions
+from analyst_iv_diagnose.rank import Direction, Kind, OnsetResult, find_onset, series_range
 from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
+from analyst_iv_diagnose.readers.changelog import Event, read_changelog
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
 from analyst_iv_diagnose.tables import blocker_line
@@ -131,7 +135,8 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
     stopped = replace(stopped, breakdown=breakdown)
     if breakdown.kind == "additive" and header.aggregation is None:
         return replace(stopped, questions=(_NEEDS_AGGREGATION,))
-    checks = run_checks(header, windows, breakdown)
+    events = read_changelog(inputs.tables["changelog"]) if "changelog" in inputs.tables else None
+    checks = run_checks(header, windows, breakdown, changelog=events)
     stopped = replace(stopped, checks=checks)
     try:
         analysis = analyse(breakdown, windows, header)
@@ -154,11 +159,15 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
         daily=analysis.daily,
         denominators=analysis.denominators,
     )
+    if events:
+        computed = _with_log(computed, events)
     if premise is not None:
         computed = replace(computed, premise=_read_premise(premise, computed))
     ledger = parsed.extended(facts(computed))
     ledger = ledger.withhold(withheld_ids(ledger, computed))
-    gates = compute_gates(ledger, header=header, events=(), has_brief="brief" in request.paths)
+    gates = compute_gates(
+        ledger, header=header, events=events or (), has_brief="brief" in request.paths
+    )
     ledger = ledger.extended(gate_facts(gates))
     size = len(ledger.render())
     if size > LEDGER_CHARACTERS:
@@ -262,9 +271,55 @@ def _read_header(inputs: Inputs, request: DiagnoseRequest) -> HeaderRead:
     return read_header(text, source=source, flags=flags)
 
 
+def _with_log(computed: Computed, events: tuple[Event, ...]) -> Computed:
+    """The run with its change log: the events, the range of each series that an event's scope
+    names, and, for an additive headline on 7-day windows that is beyond all earlier changes, the
+    relations and the candidates. An onset is searched in the direction of the headline's change."""
+    movement = computed.movements[0]
+    kind: Kind = "additive" if movement.kind == "additive" else "rate"
+    day_grain = computed.windows.basis == "week_over_week"
+    ranges = []
+    for seg in dict.fromkeys(event.scope.text() for event in events):
+        # the total has its range already, and a scope of two dimensions names no series
+        if seg == "all" or seg not in computed.daily:
+            continue
+        rates = computed.denominators.get(seg) if kind == "rate" else None
+        try:
+            ranges.append(
+                series_range(
+                    movement.metric,
+                    "W1",
+                    seg,
+                    kind,
+                    computed.daily[seg],
+                    computed.windows,
+                    denominators=rates,
+                    with_onset=day_grain,
+                )
+            )
+        except ValueError:  # a day missing, an older window of 0
+            continue
+    computed = replace(
+        computed, events=events, coverage=coverage(events), ranges=(*computed.ranges, *ranges)
+    )
+    head = next((r for r in total_ranges(computed) if r.win == "W1"), None)
+    if kind != "additive" or not day_grain or head is None or head.rank.position != "beyond_all":
+        return computed
+    way: Direction = "fall" if head.rank.current < 0 else "rise"
+    onsets: dict[str, OnsetResult] = {"all": head.onset} if head.onset is not None else {}
+    for found in ranges:
+        onsets[found.seg] = find_onset(computed.daily[found.seg], computed.windows, direction=way)
+    related = relations(events, computed.windows, computed.additive, onsets)
+    return replace(
+        computed,
+        relations=related,
+        candidates=candidates(events, computed.windows, onsets, related),
+    )
+
+
 def _read_premise(quotes: PremiseQuotes, computed: Computed) -> Premise:
-    """The quotes read against the headline's change and the segments that the ledger holds. The
-    events and the retention change are passed when the run computes them."""
+    """The quotes read against the headline's change, the segments that the ledger holds and the
+    events of the log. The retention change is passed when the run computes it."""
     change_pct, change = change_texts(computed.movements[0])
     return read_premise(
         quotes,
@@ -272,7 +327,7 @@ def _read_premise(quotes: PremiseQuotes, computed: Computed) -> Premise:
         change_pct=change_pct,
         change=change,
         segments=segment_names(computed),
-        events=(),
+        events=tuple((event.id, event.name) for event in computed.events),
         retention_metric=None,
         retention_change_pp=None,
     )

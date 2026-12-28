@@ -19,6 +19,7 @@ from analyst_iv_diagnose.periods import (
 )
 from analyst_iv_diagnose.problems import Question
 from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown, Row
+from analyst_iv_diagnose.readers.changelog import Event
 
 CheckName = Literal[
     "window_shape",
@@ -111,6 +112,8 @@ _NEEDS: Final[Mapping[str, str]] = {
     "definition_or_tracking_change": "a definition_change or tracking_change row in the change log",
     "players_tie_out": "a players file and a matching breakdown",
 }
+# the kinds of the log that break a series
+_CHANGES: Final = ("definition_change", "tracking_change")
 _WINDOW_LENGTHS: Final = (1, 7)  # days
 _BASIS_DAYS: Final = {"week_over_week": 7, "day_vs_week_earlier": 1}
 _WEEK = 7
@@ -122,13 +125,14 @@ def run_checks(
     breakdown: Breakdown | None,
     *,
     retention: object | None = None,
-    changelog: object | None = None,
+    changelog: tuple[Event, ...] | None = None,
     players: object | None = None,
 ) -> tuple[Check, ...]:
     """Run the seven checks in CHECK_NAMES order; an absent input gives not_checkable.
 
     The windows are built before the checks run, so `window_shape` has passed by then; the
-    retention table and the players file are not read by any check yet.
+    retention table and the players file are not read by any check yet. `changelog` is the rows of
+    the change log, `None` when no log was given.
     """
     return (
         _check("window_shape", "passed"),
@@ -140,7 +144,7 @@ def run_checks(
             "not_checkable",
             "no input of version 1 carries ingestion times",
         ),
-        _definition_or_tracking_change(changelog),
+        _definition_or_tracking_change(changelog, windows),
         _check("players_tie_out", "not_checkable", "no players file was given"),
     )
 
@@ -353,10 +357,20 @@ def _parts_sum_to_total(data: Breakdown | None) -> Check:
     return _check("parts_sum_to_total", "failed", reason)
 
 
-def _definition_or_tracking_change(changelog: object | None) -> Check:
-    reason = (
-        "no change log was given"
-        if changelog is None
-        else "the change log holds no such row that meets the windows; the log may be incomplete"
-    )
+def _definition_or_tracking_change(changelog: tuple[Event, ...] | None, windows: Windows) -> Check:
+    """Failed for the first definition or tracking change whose days meet the two windows (the
+    base window's first day to the current window's last); a log with no such row cannot show that
+    there was none, so that is not_checkable too. The reason names ids, kinds and dates only."""
+    if changelog is None:
+        return _check("definition_or_tracking_change", "not_checkable", "no change log was given")
+    first, last = windows.base.first, windows.current.last
+    for event in changelog:
+        if event.kind in _CHANGES and event.start <= last and event.end >= first:
+            days = f"{event.start}..{event.end}" if event.end_given else f"{event.start}"
+            reason = (
+                f"{event.id} is a {event.kind.replace('_', ' ')} dated {days},"
+                f" which meets the windows {first}..{last}"
+            )
+            return _check("definition_or_tracking_change", "failed", reason)
+    reason = "the change log holds no such row that meets the windows; the log may be incomplete"
     return _check("definition_or_tracking_change", "not_checkable", reason)

@@ -46,6 +46,7 @@ BASELINE = [
     "## What moved",
     "## Outside the usual range?",
     "## Where",
+    "## What coincides",
     "## Not shown",
     "## Provenance",
 ]
@@ -154,10 +155,10 @@ def lines_of(markdown):
         pytest.param("what_moved", "What moved", None, id="what-moved"),
         pytest.param("range", "Outside the usual range?", None, id="range"),
         pytest.param("where", "Where", None, id="where"),
-        pytest.param("coincides", "What coincides", "Where", id="coincides"),
-        pytest.param("reasons", "Reasons", "Where", id="reasons"),
-        pytest.param("conclusions", "Conclusions", "Where", id="conclusions"),
-        pytest.param("recommendations", "Recommendations", "Where", id="recommendations"),
+        pytest.param("coincides", "What coincides", None, id="coincides"),
+        pytest.param("reasons", "Reasons", "What coincides", id="reasons"),
+        pytest.param("conclusions", "Conclusions", "What coincides", id="conclusions"),
+        pytest.param("recommendations", "Recommendations", "What coincides", id="recommendations"),
     ],
 )
 def test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section(
@@ -206,12 +207,11 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
     assert headings(markdown) == [
         *BASELINE[:4],
         "## Premise",
-        *BASELINE[4:7],
-        "## What coincides",
+        *BASELINE[4:8],
         "## Reasons",
         "## Conclusions",
         "## Recommendations",
-        *BASELINE[7:],
+        *BASELINE[8:],
     ]
     assert section(markdown, "Premise") == [
         "- S1 (describes): The brief and the change agree.",
@@ -241,6 +241,8 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
         "share base (percent): 71.2",  # S4 cites each entry once, in order
     ]
     assert section(markdown, "What coincides") == [
+        *section(plain, "What coincides"),
+        "",
         "- S5 (coincides, platform=iOS, ev1): ev1 is dated 2026-11-23.",
         f"  - {at['dates']} [computed] current against base, dates: base 2026-11-16..2026-11-22 "
         "(2026-W47); current 2026-11-23..2026-11-29 (2026-W48)",
@@ -623,7 +625,7 @@ def test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_an
     ]
     assert (closed["metrics"], closed["events"], closed["actions"]) == (
         [METRIC],
-        [],
+        ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
         ["provide_data", "investigate"],
     )
 

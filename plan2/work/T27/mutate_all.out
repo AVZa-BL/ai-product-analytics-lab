@@ -1,0 +1,62 @@
+0 CAUGHT 1 | a change on the current window's last day does not meet the windows
+1 CAUGHT 2 | a change that ends on the base window's first day does not meet the windows
+2 CAUGHT 2 | a change of any earlier date meets the windows
+4 CAUGHT 8 | a release breaks the series
+5 CAUGHT 2 | a tracking change does not break the series
+3 CAUGHT 2 | the windows run from the current window's first day
+7 CAUGHT 2 | the reason names the kind with its underscore
+6 CAUGHT 1 | a change with no end given is dated as an interval
+8 CAUGHT 1 | an empty log reads as no log
+10 CAUGHT 2 | an event with 2 others near its onset is not a blocker
+9 CAUGHT 1 | the log is not given to the data checks
+11 CAUGHT 1 | the overlaps blocker needs more than one other event
+13 CAUGHT 4 | a release in the candidate window is a ramp blocker
+14 CAUGHT 7 | a series with an onset date has the onset-not-located blocker
+12 CAUGHT 1 | every experiment ramp of the log is a blocker
+16 CAUGHT 1 | the total is named all in the onset blocker
+17 CAUGHT 1 | a day pair has relations
+15 CAUGHT 2 | the onset-not-located blocker of a series is written once for each of its events
+19 CAUGHT 1 | a retention headline has relations
+20 CAUGHT 2 | a withheld entry of the relations is read by the blockers
+18 CAUGHT 1 | a ratio headline has relations
+22 CAUGHT 1 | the coverage blocker ends on the first date of the log
+21 CAUGHT 12 | the gates list no event of the log
+23 CAUGHT 24 | the onset of a relation is searched in the direction of a rise
+25 CAUGHT 1 | relations are read for a headline within the usual range
+26 SURVIVED 0 | relations are read for a ratio headline
+24 SURVIVED 0 | the ranges of the scope series come before the total's
+28 CAUGHT 13 | the range of the total is written again for an event of all
+27 CAUGHT 1 | a scope series the table has no days for is read
+29 CAUGHT 5 | a series that two events name has its range written twice
+31 CAUGHT 1 | a scope series is read with no onset
+32 CAUGHT 3 | a scope share under its floor keeps its text
+30 CAUGHT 1 | the premise reads events by their ids alone
+34 CAUGHT 1 | an end that the log does not give is written
+33 SURVIVED 0 | a scope share of 0 is written as an entry with no text
+35 CAUGHT 4 | the event's line holds its name, not its text
+37 CAUGHT 33 | a relation is written for the earlier window
+36 SURVIVED 0 | the relations are written before the events
+38 CAUGHT 1 | the rollout share of an event is not written
+40 CAUGHT 1 | an event is at level 1 when either holds
+39 CAUGHT 3 | the candidates count the events of the scope as those of the window
+41 CAUGHT 1 | a withheld relation has a level
+42 CAUGHT 1 | a series with no onset date has no chance count
+43 CAUGHT 16 | the cells of the log are not escaped
+44 CAUGHT 1 | a name with the divider in it is cut
+45 CAUGHT 1 | the two lags are shown the other way round
+46 CAUGHT 1 | a run with no log has a table of the heads alone
+47 CAUGHT 3 | the caveat follows the table with no blank line
+48 CAUGHT 1 | the chance count names the events as the days
+50 CAUGHT 1 | the flag of the log has another name
+49 CAUGHT 1 | the page has no section of what coincides
+51 CAUGHT 3 | the line of an interval event holds its start only
+53 CAUGHT 2 | the end of an event is written from its start
+52 CAUGHT 1 | the start of an event is written from its end
+54 CAUGHT 1 | the coverage counts one event too many
+56 CAUGHT 1 | the last date of the log is written from its first
+55 CAUGHT 1 | the first date of the log is written from its last
+57 CAUGHT 2 | the caveat is written in capitals
+59 CAUGHT 2 | the check words a missing log differently
+58 CAUGHT 1 | a run with no log reads an empty log
+60 SURVIVED 0 | the range of the total is written after the range of the series
+61 CAUGHT 1 | a change after the current window meets the windows

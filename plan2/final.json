@@ -1293,10 +1293,12 @@
     "analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/premise.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
-    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py"
+    "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+    "analyst-iv-diagnose/tests/test_report_sections.py",
+    "analyst-iv-diagnose/tests/test_rank.py",
+    "analyst-iv-diagnose/tests/test_verify_claims.py"
    ],
    "copies": [],
    "depends_on": [
