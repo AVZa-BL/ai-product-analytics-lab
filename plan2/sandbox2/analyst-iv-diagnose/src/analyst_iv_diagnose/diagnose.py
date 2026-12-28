@@ -1,8 +1,10 @@
 """The pipeline: read, premise, compute, gates, draft, verify, report.
 
 `prepare` is the part that needs no model: the files, the header, the windows, the breakdown, the
-checks, the arithmetic, the ledger and the gates. `run_diagnosis` puts what it returns into the
-`Diagnosis` that the report prints and looks at the final text before anything is written.
+checks, the arithmetic, the ledger and the gates. `run_diagnosis` asks the model its two questions
+when it has one (the quotes of the brief, then the draft, which the checks verify, repair and trim),
+puts what it gets into the `Diagnosis` that the report prints and looks at the final text before
+anything is written.
 
 A run that cannot go on for want of answers stops where it is. The `Prepared` that it returns holds
 what exists by then and the questions; its ledger holds the parsed entries and the lines of the
@@ -26,6 +28,7 @@ from analyst_iv_diagnose.computed_table import (
     withheld_ids,
 )
 from analyst_iv_diagnose.decompose import analyse
+from analyst_iv_diagnose.draft import closed_sets
 from analyst_iv_diagnose.errors import InputError
 from analyst_iv_diagnose.gates import Gates, blockers_printed, compute_gates, gate_facts
 from analyst_iv_diagnose.header import Header, HeaderRead, leading_header, read_header
@@ -33,13 +36,14 @@ from analyst_iv_diagnose.inputs import Inputs, Role, read_inputs
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import Windows, build_windows
-from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise
+from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise, run_premise
 from analyst_iv_diagnose.problems import Question, QuestionKind
 from analyst_iv_diagnose.quality import Check, run_checks, window_shape_questions
 from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
-from analyst_iv_diagnose.repair import Attempt
+from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
 from analyst_iv_diagnose.tables import blocker_line
+from analyst_iv_diagnose.verify import run_draft
 
 LEDGER_CHARACTERS: Final[int] = 400_000  # the most that the rendered ledger may hold
 
@@ -166,23 +170,53 @@ def run_diagnosis(
     request: DiagnoseRequest,
     proposer: Proposer | None = None,
     *,
-    on_attempt: Callable[[Attempt], None] | None = None,
+    on_attempt: Callable[[str], None] | None = None,
 ) -> DiagnoseResult:
-    """Run the whole pipeline; no proposer or no_model skips the premise and the draft."""
+    """Run the whole pipeline; no proposer or no_model skips the premise and the draft.
+
+    The premise is asked only when a brief was given, and the draft whenever the files give no
+    question. `on_attempt` is given one line of progress as each model attempt ends."""
+    model = None if request.no_model else proposer
     prepared = prepare(request)
+    logs: tuple[AttemptLog, ...] = ()
+    stopped = prepared.header is None or prepared.gates is None  # a question stops the run
+    if model is not None and "brief" in request.paths and not stopped:
+        quotes, log = run_premise(
+            prepared.inputs.ledger,
+            model,
+            metric=prepared.header.metric,
+            max_repairs=request.max_repairs,
+            on_attempt=_progress("mapping", on_attempt),
+        )
+        prepared, logs = prepare(request, quotes), (log,)
+    closed = kept = None
+    dropped = ()
+    if model is not None and prepared.header is not None and prepared.gates is not None:
+        closed = closed_sets(
+            prepared.ledger, prepared.header, prepared.gates, has_brief="brief" in request.paths
+        )
+        outcome = run_draft(
+            prepared.ledger,
+            prepared.gates,
+            closed,
+            model,
+            max_repairs=request.max_repairs,
+            on_attempt=_progress("draft", on_attempt),
+        )
+        kept, dropped, logs = outcome.kept, outcome.dropped, (*logs, outcome.log)
     diagnosis = Diagnosis(
         header=prepared.header,
         records=prepared.inputs.records,
         ledger=prepared.ledger,
         computed=prepared.computed,
         gates=prepared.gates,
-        closed=None,
-        kept=None,
-        dropped=(),
+        closed=closed,
+        kept=kept,
+        dropped=dropped,
         questions=prepared.questions,
-        logs=(),
+        logs=logs,
         parameters=PARAMETERS,
-        no_model=request.no_model or proposer is None,
+        no_model=model is None,
         notes=prepared.inputs.notes,
     )
     if prepared.gates is not None:
@@ -192,11 +226,23 @@ def run_diagnosis(
             raise RuntimeError(
                 f"the final text leaves out {len(lost)} line(s) it must print: {lost}"
             )
-    return DiagnoseResult(
-        status="needs_answers" if prepared.questions else "ok",
-        diagnosis=diagnosis,
-        questions=prepared.questions,
-    )
+    status: Status = "needs_answers" if prepared.questions else "trimmed" if dropped else "ok"
+    return DiagnoseResult(status=status, diagnosis=diagnosis, questions=prepared.questions)
+
+
+def _progress(
+    stage: str, say: Callable[[str], None] | None
+) -> Callable[[Attempt], None] | None:
+    """The callback of one model task: the line that Provenance prints for the attempt too."""
+    if say is None:
+        return None
+
+    def line(attempt: Attempt) -> None:
+        found = len(attempt.problems)
+        outcome = f"{found} problem(s) to repair" if found else "no problems"
+        say(f"{stage} attempt {attempt.number}: {outcome}")
+
+    return line
 
 
 def _read_header(inputs: Inputs, request: DiagnoseRequest) -> HeaderRead:

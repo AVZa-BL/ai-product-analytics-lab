@@ -1190,3 +1190,15 @@ a stub of one of their modules differs from the built file, the built file wins 
    the 492 listed forms less the five coincidence forms. Tasks count from the data files they
    write and say so; a count of the contract that a table does not reproduce is a finding for the owner
    (the plan's list of open questions), not a reason to add or drop a row.
+10. **Built by T25 (the cut line); where a line above or a stub says otherwise, the built file wins.**
+    (a) `run_diagnosis(..., on_attempt)` takes `Callable[[str], None]` and is given one progress line per
+    attempt, `<stage> attempt <n>: <k> problem(s) to repair` or `... no problems`, the line Provenance prints
+    (not a `Callable[[Attempt], None]`). (b) `Request` has no `max_repairs`: `run_draft` and `run_premise` take
+    it as a keyword, and `build_request` takes three arguments (ledger, gates, closed). (c) `drop_failed` drops
+    in one round; the repeat-until-clean loop is in `run_draft`, together with `conditions_on_kept_set(kept, gates)`,
+    because a conclusion may cite only entries that its body cites, so dropping a body sentence can fail a
+    conclusion in the next round; a round that finds problems and can drop nothing is a `RuntimeError`.
+    (d) `DiagnoseResult.status` is `ok`, `trimmed` (a sentence was dropped; exit 1) or `needs_answers`.
+    (e) `run_diagnosis` asks the model: the premise step when a brief is given and no question stopped the
+    run, then the draft step. (The writer also listed `--replay` as one file and the stage name `mapping` as
+    changes; items 3 and 4 above already say both.)

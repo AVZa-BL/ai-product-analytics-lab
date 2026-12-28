@@ -2,10 +2,13 @@
 # Kept as written there: _say, _listed.
 # Adapted here: EXIT_OK, EXIT_TRIMMED, EXIT_BAD_INPUT, EXIT_INTERNAL, EXIT_MODEL,
 # EXIT_NEEDS_ANSWERS, OUTPUT_EXIT (was _EXIT), build_parser, _diagnose (was _readout), main.
+# New here: _proposer.
 """`analyst-iv-diagnose diagnose`: one flag per input role, the exit codes and the status line.
 
-It does three things and nothing else: it checks what is cheap to check (the flags, then --out)
-before anything is paid for, runs `diagnose.run_diagnosis` and writes the two files it returns.
+It does four things and nothing else: it checks what is cheap to check (the flags, then --out)
+before anything is paid for, makes the proposer that a model step will ask (a replay file, or the
+live model; none with --no-model), runs `diagnose.run_diagnosis` and writes the two files it
+returns.
 Every status of the run is an exit status, so that a script can tell a complete diagnosis from a
 trimmed one and from a stop for answers. Nothing is ever printed on stdout (but the version and the
 help, which are argparse's own): progress, the last line and every error go to stderr.
@@ -16,8 +19,17 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Final
+
+from analyst_iv.proposers import (
+    DEFAULT_MODEL,
+    AnthropicProposer,
+    Proposer,
+    ProposerError,
+    ReplayProposer,
+)
 
 from analyst_iv_diagnose import __version__
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, run_diagnosis
@@ -47,6 +59,8 @@ _ROLE_FLAGS: Final[Mapping[Role, str]] = {
     "header": "key: value lines in a Markdown or text file: what the metric is and which windows",
     "breakdown": "CSV, long form, one row per period and segment; needed unless the header says"
     " headline: retention",
+    "brief": "Word, Markdown or text: what the person who asked believes about the move, read for"
+    " the premise only (it maps no other input)",
 }
 
 
@@ -99,6 +113,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="ask no model: write the parts that code prints",
     )
     command.add_argument(
+        "--replay",
+        metavar="FILE",
+        help="saved answers instead of a model: a JSON object of lists, one for each task"
+        " (mapping, draft); cannot be used with --no-model",
+    )
+    command.add_argument(
+        "--model",
+        metavar="MODEL",
+        default=DEFAULT_MODEL,
+        help=f"the model to ask (default {DEFAULT_MODEL}); ignored with --replay",
+    )
+    command.add_argument(
         "--out",
         required=True,
         metavar="DIR",
@@ -117,7 +143,20 @@ def _listed(problems: Iterable[str]) -> list[str]:
     return [f"  - {problem}" for problem in problems]
 
 
+def _proposer(args: argparse.Namespace) -> Proposer | None:
+    """The proposer that a model step will ask: none with --no-model, else the replay file or the
+    live model (the SDK is imported on its first call, so no key is looked for here)."""
+    if args.no_model:
+        return None
+    if args.replay is not None:
+        return ReplayProposer.from_file(args.replay)
+    return AnthropicProposer(model=args.model)
+
+
 def _diagnose(args: argparse.Namespace) -> int:
+    if args.no_model and args.replay is not None:
+        _say("analyst-iv-diagnose: error: --no-model and --replay cannot be used together")
+        return EXIT_BAD_INPUT
     out = Path(args.out)
     # What is cheap to check comes first: a run that cannot be written must not be paid for.
     try:
@@ -143,14 +182,20 @@ def _diagnose(args: argparse.Namespace) -> int:
         max_repairs=DEFAULT_MAX_REPAIRS,
     )
     try:
-        result = run_diagnosis(request)
+        result = run_diagnosis(request, _proposer(args), on_attempt=_say)
     except InputError as error:
         # The message names the first problem; a file with several has them all listed.
         several = error.problems if len(error.problems) > 1 else ()
         _say(f"analyst-iv-diagnose: error: {error}", *_listed(several))
         return EXIT_BAD_INPUT
+    except ProposerError as error:  # the model or its replay failed: nothing is written
+        _say(f"analyst-iv-diagnose: error: {error}")
+        return EXIT_MODEL
+    diagnosis = result.diagnosis
+    if args.replay is not None:  # the command says so: the file holds no record of its origin
+        diagnosis = replace(diagnosis, replay_origin="hand-written")
     try:
-        written = write_outputs(result.diagnosis, out, force=args.force)
+        written = write_outputs(diagnosis, out, force=args.force)
     except OSError as error:  # --out cannot be written (results that appeared meanwhile too)
         _say(f"analyst-iv-diagnose: error: {error}")
         return EXIT_BAD_INPUT

@@ -1,0 +1,4 @@
+34 CAUGHT ['tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]'] | diagnose.py: the premise is asked although a question stopped the run
+35 CAUGHT ['tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]'] | diagnose.py: the draft is asked although a question stopped the run
+36 CAUGHT ['tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing'] | cli.py: a failed model or replay is not caught as a model error
+37 CAUGHT ['tests/test_cli.py::test_the_flags_choose_the_proposer[none-with-no-model]'] | cli.py: --no-model still makes a proposer

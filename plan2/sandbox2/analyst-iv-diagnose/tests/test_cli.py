@@ -14,11 +14,12 @@ import json
 import subprocess
 import sys
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import pytest
+from analyst_iv.proposers import DEFAULT_MODEL, Request, Response
 
 from analyst_iv_diagnose import __version__, cli
 from analyst_iv_diagnose.cli import main
@@ -26,7 +27,6 @@ from analyst_iv_diagnose.diagnose import DiagnoseRequest
 from analyst_iv_diagnose.errors import InputError
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from tests.case_data import edited, file_set
-from tests.test_report import DROPPED
 
 BOTH_FILES = ["diagnosis.json", "diagnosis.md"]
 # What the report prints for the case: the movement, iOS's share of it and the crossed cells.
@@ -36,6 +36,22 @@ PRINTED = (
     "| platform=iOS;country=US | -289.0 | -11.54 | 63.6 |",
     "| platform=iOS;country=ROW | -199.4 | -12.91 | 43.9 |",
 )
+
+
+class NoLiveModel:
+    """Stands in for AnthropicProposer, which no test builds or calls: it keeps the model name it
+    was made with, and asking it anything fails the test."""
+
+    def __init__(self, *, model: str) -> None:
+        self.model = model
+
+    def propose(self, request: Request) -> Response:
+        raise AssertionError("a test asked a live model")
+
+
+@pytest.fixture(autouse=True)
+def no_live_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "AnthropicProposer", NoLiveModel)
 
 
 def command(files: dict[str, Path], out: Path, *more: str) -> list[str]:
@@ -51,6 +67,12 @@ def command(files: dict[str, Path], out: Path, *more: str) -> list[str]:
         str(out),
         *more,
     ]
+
+
+def modelled(files: dict[str, Path], out: Path, *more: str) -> list[str]:
+    """The same run with the brief and a model (the flags in `more` say which)."""
+    flags = ["--brief", str(files["brief"]), *more]
+    return [arg for arg in command(files, out, *flags) if arg != "--no-model"]
 
 
 def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
@@ -107,25 +129,6 @@ def needs_answers(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     return Case(command(files, out), 5, (line,), BOTH_FILES)
 
 
-def trimmed(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
-    """No run drops a sentence until a model writes some: a run of the case that says it dropped
-    one, to see the status that the command turns that into."""
-    real = cli.run_diagnosis
-
-    def one_dropped(*args: Any, **kwargs: Any) -> Any:
-        result = real(*args, **kwargs)
-        return replace(
-            result, status="trimmed", diagnosis=replace(result.diagnosis, dropped=(DROPPED,))
-        )
-
-    patch.setattr(cli, "run_diagnosis", one_dropped)
-    line = (
-        "status: trimmed (1 sentence(s) not supported);"
-        f" wrote diagnosis.md, diagnosis.json to {out}"
-    )
-    return Case(command(file_set("A"), out), 1, (line,), BOTH_FILES)
-
-
 def unreadable_input(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     """Two rows wider than the header: the message, then every problem on a line of its own."""
     (tmp / "breakdown.csv").write_text("period,value\n2026-11-23,1,2\n2026-11-24,1,2\n")
@@ -170,16 +173,43 @@ def internal_error(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     return Case(command(file_set("A"), out), 3, tail, None)
 
 
+def needs_answers_with_a_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """The questions stop the run before any model step: a replay with nothing in it is not asked,
+    so this is a 5 and not a 4."""
+    files = edited(file_set("A"), "header", without("as_of:"), tmp)
+    (tmp / "replay.json").write_text('{"mapping": [], "draft": []}')
+    line = f"status: needs_answers; wrote diagnosis.md, diagnosis.json to {out}"
+    return Case(modelled(files, out, "--replay", str(tmp / "replay.json")), 5, (line,), BOTH_FILES)
+
+
+def no_model_with_a_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """Two flags that contradict each other, found before the replay file is looked for."""
+    argv = command(file_set("A"), out, "--replay", str(tmp / "missing.json"))
+    tail = ("analyst-iv-diagnose: error: --no-model and --replay cannot be used together",)
+    return Case(argv, 2, tail, None)
+
+
+def unreadable_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """A replay file that is not there: the model side failed, which is a 4, and nothing is
+    written."""
+    argv = modelled(file_set("A"), out, "--replay", str(tmp / "missing.json"))
+    missing = tmp / "missing.json"
+    tail = (f"analyst-iv-diagnose: error: {missing}: cannot be read as a replay file: ",)
+    return Case(argv, 4, tail, None)
+
+
 @pytest.mark.parametrize(
     "build",
     [
         needs_answers,
-        trimmed,
+        needs_answers_with_a_replay,
         unreadable_input,
         unreadable_input_once,
         out_name_too_long,
         unwritable_out,
         internal_error,
+        no_model_with_a_replay,
+        unreadable_replay,
     ],
     ids=lambda build: build.__name__,
 )
@@ -216,9 +246,10 @@ def test_what_argparse_refuses_is_status_2(capsys: pytest.CaptureFixture[str]) -
     ("flags", "expected"),
     [
         pytest.param(
-            "--header h.md --breakdown b.csv --current 2026-W48 --base 2026-W47 --no-model",
+            "--header h.md --brief br.md --breakdown b.csv --current 2026-W48 --base 2026-W47"
+            " --no-model",
             DiagnoseRequest(
-                paths={"header": "h.md", "breakdown": "b.csv"},
+                paths={"header": "h.md", "brief": "br.md", "breakdown": "b.csv"},
                 current="2026-W48",
                 base="2026-W47",
                 no_model=True,
@@ -254,6 +285,44 @@ def test_every_flag_reaches_the_request(
 
     assert (status, stdout, asked) == (2, "", [expected])
     assert stderr == "analyst-iv-diagnose: error: stop here\n"
+
+
+@pytest.mark.parametrize(
+    ("flags", "chosen"),
+    [
+        pytest.param("", ("live", DEFAULT_MODEL), id="a-live-model-by-default"),
+        pytest.param("--model other", ("live", "other"), id="a-named-model"),
+        pytest.param("--no-model", None, id="none-with-no-model"),
+        pytest.param("--replay {file} --model other", ("ReplayProposer", None), id="a-replay"),
+    ],
+)
+def test_the_flags_choose_the_proposer(
+    capsys: pytest.CaptureFixture[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    flags: str,
+    chosen: tuple[str, str | None] | None,
+) -> None:
+    (tmp_path / "replay.json").write_text('{"draft": []}')
+    asked: list[Any] = []
+
+    def stop(*args: Any, **kwargs: Any) -> None:
+        asked.append(args[1])
+        raise InputError("stop here")
+
+    monkeypatch.setattr(cli, "run_diagnosis", stop)
+    flags = flags.format(file=tmp_path / "replay.json").split()
+
+    assert run(capsys, "diagnose", *flags, "--out", str(tmp_path / "o"))[0] == 2
+
+    (proposer,) = asked
+    if proposer is None:
+        described = None
+    elif isinstance(proposer, NoLiveModel):
+        described = ("live", proposer.model)
+    else:
+        described = (type(proposer).__name__, None)
+    assert described == chosen
 
 
 # ----------------------------------------------------------------------------- the streams

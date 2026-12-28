@@ -160,3 +160,32 @@ Where it differs from its task entry:
 ## From the lead (after layer 18)
 - A task that changes the type of a field that earlier tests fill with a stand-in (T24: `Diagnosis.dropped` from `tuple[object, ...]` to `tuple[Dropped, ...]`) must search every test and every section for the stand-in before it reports green: `grep -rn "dropped=(1" tests`. The whole suite found `tests/test_cli.py::test_exit_statuses[trimmed]` (status 3 instead of 1); the lead fixed it by quoting `test_cli.py` whole in T24 with `DROPPED` from `tests/test_report.py`. A task that edits an earlier task's file quotes it whole in its own section and lists it in `modifies_existing`.
 - T25 (and any later task) that edits `tests/test_cli.py` starts from the file as the sandbox holds it now (it imports `DROPPED` from `tests.test_report`), not from T10's quote.
+
+## From T25
+(The six checks composed, the model steps and the offline end to end (cut line); 42 tests; contract changes: 7)
+
+For later tasks:
+- tests/test_end_to_end.py holds the helpers: saved(name), case_run(brief=True) (cached Run(ledger, gates, closed)), with_ids(answer, brief=True), answer_text(name, number=0), written(replay, folder, brief=True), command(out, replay, *more, brief=True), run(capsys, *argv), read_outputs, section, progress_of; case_run(brief=False) has different ids (no brief entries).
+- replays hold cites as locations; resolve them with rules_harness.id_of(ledger, location). Ledger with premise quotes is E1-E148; ids shift only after premise entries when a later task adds entries.
+- run_draft calls conditions_on_kept_set(kept, gates) on the kept report each round; T29/T30 fill it in (the test uses a fake); a round that finds problems and can drop nothing raises RuntimeError.
+- T27 adds --changelog; before it the report's Not shown prints no_change_log clears-with --changelog for a flag that does not exist.
+- the progress line format is written in diagnose._progress and report._attempt_line, tied only by an equality assertion in the clean end-to-end test.
+- sentence ids are S1..Sn by position in the answer; dropped sentences leave gaps; set A blockers printed: check_not_checkable x4, five_percent_unreachable, no_change_log, time_of_year.
+- no test builds AnthropicProposer: test_cli replaces cli.AnthropicProposer with a stand-in by autouse fixture; any new CLI test that does not use test_cli's fixture must do the same.
+
+Where it differs from its task entry:
+- diagnose.py, cli.py and tests/test_cli.py are quoted whole again in this section (last quote wins); cli.py header gains '# New here: _proposer.'
+- slice 1's test_verify.py (8 tests) is reduced and adapted: 5 have a counterpart (3 in test_verify.py, tamper table as test_tamper.py with 3 rows, hand-written draft as the replay tests in test_end_to_end.py), 3 go with evidence; test_verify.py also holds 2 new tests (order of checks, conditions on the kept report).
+- the monkeypatched trimmed case of tests/test_cli.py is removed in favour of the real trimmed end-to-end run; test_cli gains a NoLiveModel stand-in for AnthropicProposer (autouse), 3 exit-status cases and test_the_flags_choose_the_proposer (4 rows): 19 rows become 25.
+- the replay-location helpers (saved, case_run, with_ids, answer_text, written) live in tests/test_end_to_end.py and are imported by test_verify.py and test_tamper.py.
+- no --changelog flag yet (T27); the blockers replay's dropped sentence uses D2 and D12 (a cause with no event).
+- tests/test_tamper.py has 3 rows, not the six forms that the design names, with evidence in cuts.
+
+Contract changes:
+- {"name": "run_diagnosis on_attempt", "was": "Callable[[Attempt], None]", "now": "Callable[[str], None] given one progress line per attempt ('<stage> attempt <n>: <k> problem(s) to repair' or 'no problems', the line Provenance prints)", "why": "the contract passes on_attempt=_say, which prints a line; an end-to-end test holds stderr progress equal to Provenance's Model calls lines"}
+- {"name": "--replay", "was": "repeatable, ReplayProposer.from_files", "now": "one FILE, ReplayProposer.from_file (main has no from_files); format is main's JSON object of lists with keys mapping and draft, no format/origin/calls fields", "why": "slice 1 on main only has from_file; origin is stamped hand-written by the command whenever --replay is given"}
+- {"name": "stage name of the premise", "was": "map", "now": "mapping", "why": "progress lines and the replay key use main's stage name"}
+- {"name": "Request.max_repairs", "was": "a field of the request to the model", "now": "a keyword of run_draft/run_premise (Request has no such field); build_request takes 3 args (ledger, gates, closed)", "why": "main's Request has no max_repairs"}
+- {"name": "drop_failed", "was": "drops until stable", "now": "single round (as slice 1 wrote it); the repeat-until-clean loop lives in run_draft together with conditions_on_kept_set", "why": "a conclusion may cite only entries the body cites, so dropping a body sentence can fail a conclusion in the next round"}
+- {"name": "DiagnoseResult.status", "was": "ok or needs_answers", "now": "trimmed when sentences were dropped (exit 1)", "why": "the command's exit statuses and status line report a trimmed run"}
+- {"name": "who asks the model steps", "was": "nobody (prepare only)", "now": "run_diagnosis asks the premise (brief given, no question stopped the run) and the draft", "why": "the cut line: the pipeline runs offline end to end on replays"}

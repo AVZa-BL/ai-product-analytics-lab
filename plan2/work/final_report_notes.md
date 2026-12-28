@@ -21,6 +21,8 @@ ASSUMED (Q1 to Q4 and the 15 defaults) with how to overturn each; contract chang
   corrected). T12: ten (NOT_YET shrinks; `_entries(whole=)`; ratio/effects/funnel writers; movement_table rate columns; split_tables ratio printing;
   funnel_table; REVERSAL_READING + reversal blocker per dimension incl. crossed; Funnel section; `_ASKED` questions) PLUS the revision's changes
   (top cut for ratio dimensions: `(other)` row, `cuts` for ratio dimensions, blocker `segments_outside_top` for ratio dimensions).
+  T25: seven, recorded as item 10 of CONTRACT.md section 14 (on_attempt takes a progress line; Request has no max_repairs; drop_failed is one round and the
+  loop is in run_draft; DiagnoseResult.status gains trimmed; run_diagnosis asks the model steps) and two already in items 3 and 4 (one --replay file, stage `mapping`).
 
 ## Defects found on the way (and what was done)
 * Nine Verify defects of the design workflow: fixed before the build.

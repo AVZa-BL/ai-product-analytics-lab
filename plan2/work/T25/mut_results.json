@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "change": "verify.py: the size limits are not checked",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 2,
+  "change": "verify.py: the check of reasons is not run",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 3,
+  "change": "verify.py: the check of gates runs before the check of claims",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 4,
+  "change": "verify.py: the check of binding is given the gates where it asks for the closed sets",
+  "caught_by": "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-number]",
+  "caught": true
+ },
+ {
+  "n": 5,
+  "change": "verify.py: the check of claims is given the closed sets and the gates the wrong way round",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 8,
+  "change": "verify.py: the repair loop checks the size limits only",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 11,
+  "change": "verify.py: the conditions on the kept set are not read",
+  "caught_by": "",
+  "caught": false
+ },
+ {
+  "n": 12,
+  "change": "verify.py: a kept report that cannot be mended by dropping is handed on (the bug is not raised)",
+  "caught_by": "",
+  "caught": false
+ }
+]

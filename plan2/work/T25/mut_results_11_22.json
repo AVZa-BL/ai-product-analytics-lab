@@ -1,0 +1,14 @@
+[
+ {
+  "n": 11,
+  "change": "verify.py: the conditions on the kept set are not read",
+  "caught_by": "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+  "caught": true
+ },
+ {
+  "n": 22,
+  "change": "diagnose.py: the premise is asked with the default number of repairs, not the request's",
+  "caught_by": "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question",
+  "caught": true
+ }
+]

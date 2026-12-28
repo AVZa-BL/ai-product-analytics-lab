@@ -24,3 +24,9 @@ Layer 18: T23 built (result cached); the T24 writer stalled from 19:09 on 12-27 
 - check_sections 107 blocks, 0 problems; stale_terms 0; check_final and check_coverage 0 and 0; check_deps: 9 hits, all false positives (later tasks modified T07/T08/T09/T10 files).
 - Open for later: T23 note: T18's `fixture()` keeps the base fixture's gates for a recipe row (short, tiny, within, lean), so D8-within and D16-lean rows cannot fail until the harness recomputes gates for such recipes (fix in the harness when a row needs it; decide at T25/T26 or in the critique). `KIND_RULES` still read by nothing.
 - Next: Workflow({scriptPath: P2/wf-build3.js, args: {layers: [19]}}) = T25 (cut line). Then partial replay (bash work/replay_b.sh NAME T00 ... T25, apply --rewrite output) and a review.
+
+## Layer 19 (T25, the cut line) done, 2026-12-28 03:05 UTC
+- T25: 42 tests + 65 rule rows run, 40 of 40 mutations refused; edits diagnose.py, cli.py, test_cli.py (quoted whole; its monkeypatched `trimmed` case is replaced by the real trimmed end-to-end run). Gate PASS 3,251 passed (work/gate-L19.out); check_imports 13 imports 0 problems; check_sections 113 blocks 0 problems; stale_terms 0; check_final / check_coverage 0 and 0; check_deps 11 hits, all the known false-positive kind.
+- Seven contract changes of T25 recorded as item 10 of contract/CONTRACT.md section 14 and in work/final_report_notes.md (backup work/patches/L18/CONTRACT.md.before-T25). Relay has the T25 notes.
+- Unverified (T25): AnthropicProposer never built in a test (stand-in); both replay files are hand-written; conditions_on_kept_set returns () until T29/T30; no real subprocess run of `python -m analyst_iv_diagnose --replay`.
+- Next: partial replay `bash work/replay_b.sh c T00 ... T25` (log work/partial-c/log.txt; apply rewritten.md output to the sections), a read-only review of T18-T25 (work/review-T25/), then layer 20 = T26.
