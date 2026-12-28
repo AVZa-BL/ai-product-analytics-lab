@@ -253,8 +253,8 @@ def distinguishing(kind: CauseKind) -> tuple[Predicts, ...]:
 
 def relation_of(ledger: Ledger, ev: str) -> dict[str, Entry]:
     """The entries of the relation of one event in the current window, by statistic; none for an
-    event that has no relation (a headline that is not additive, a day pair, a scope that names no
-    column of the table)."""
+    event that has no relation (a headline that is not additive, a day pair, a scope that matches
+    no cell of the breakdown)."""
     found: dict[str, Entry] = {}
     for entry in ledger:
         if family_of(entry.location) != "relation":
@@ -298,9 +298,14 @@ def fit(
     if predicts == "segment_holds_movement":
         if event is None:
             found, share, base = _split_of(ledger, scope), "share_of_change", "share_base"
+            moved = True  # a segment has no scope_moved: its share is all there is to read
         else:
             found, share, base = relation_of(ledger, event), "scope_share", "scope_share_base"
-        return _read_share(scope, _published(found.get(share)), _published(found.get(base)))
+            reading = found.get("scope_moved")
+            moved = reading is not None and reading.text == "yes"
+        return _read_share(
+            scope, _published(found.get(share)), _published(found.get(base)), moved=moved
+        )
     if predicts == "new_players_move_with_movement":
         return _read_new_players(ledger, scope)
     return _cannot_say(predicts, scope, _NOT_READ[predicts])
@@ -399,9 +404,10 @@ def _published(entry: Entry | None) -> Entry | None:
     return entry if entry is not None and entry.text else None
 
 
-def _read_share(scope: str, share: Entry | None, base: Entry | None) -> Fit:
+def _read_share(scope: str, share: Entry | None, base: Entry | None, *, moved: bool) -> Fit:
     """A segment holds the movement when its share of the net change is above its share of the
-    base; it does not when it moved against the net change by at least the share floor."""
+    base, and for an event only when its scope moved with the net change (`moved`); it does not
+    when it moved against the net change by at least the share floor."""
     if share is None:  # under the share floor, so withheld, or no such segment
         return _cannot_say("segment_holds_movement", scope, SHARE_NOT_READ)
     reads = tuple(entry.id for entry in (share, base) if entry is not None)
@@ -409,7 +415,7 @@ def _read_share(scope: str, share: Entry | None, base: Entry | None) -> Fit:
     if percent <= -SHARE_FLOOR * 100:  # the entries are in percent, the floor is a fraction
         state: FitState = "does_not_fit"
         detail = f"{scope} moved against the net change: {share.text}% of it"
-    elif base is not None and percent > Fraction(base.text):
+    elif moved and base is not None and percent > Fraction(base.text):
         state = "same sign, size not read"
         detail = f"predicted by any cause confined to {scope}"
     else:  # a crossed cell has no share of the base
@@ -424,12 +430,24 @@ def _read_share(scope: str, share: Entry | None, base: Entry | None) -> Fit:
     )
 
 
+# The entries the fit of the new players reads, by the name it gives them: the percent that is
+# printed, the two counts it is made from, and the headline's own percent.
+_NEW_PLAYERS: Final = {
+    ("lifecycle", "new_change_pct"): "change",
+    ("lifecycle", "new"): "new",
+    ("lifecycle", "new_previous"): "previous",
+    ("movement", "change_pct"): "moved",
+}
+
+
 def _read_new_players(ledger: Ledger, scope: str) -> Fit:
     """New players move with the movement when the new players of the current window changed, from
     the previous transition, by at least the move floor in the direction of the headline. The
-    players file has no segment, so only the whole is read."""
+    floor is decided on the two counts, which are exact, not on the percent printed from them,
+    which is rounded: a fall of 9.996% is printed -10.00 and is under the floor. The players file
+    has no segment, so only the whole is read."""
     predicts: Predicts = "new_players_move_with_movement"
-    found: dict[str, Entry | None] = {"new": None, "moved": None}
+    found: dict[str, Entry | None] = dict.fromkeys(_NEW_PLAYERS.values())
     for entry in ledger if scope == "all" else ():
         family = family_of(entry.location)
         if family not in ("lifecycle", "movement"):
@@ -437,24 +455,22 @@ def _read_new_players(ledger: Ledger, scope: str) -> Fit:
         keys = parse(entry.location).keys
         if keys["win"] != "W1" or keys["seg"] != "all":
             continue
-        if family == "lifecycle" and keys["stat"] == "new_change_pct":
-            found["new"] = _published(entry)
-        elif family == "movement" and keys["stat"] == "change_pct":
-            found["moved"] = _published(entry)
-    new, moved = found["new"], found["moved"]
-    if new is None or moved is None:
+        if role := _NEW_PLAYERS.get((family, keys["stat"])):
+            found[role] = _published(entry)
+    change, new, previous, moved = found.values()
+    if change is None or new is None or previous is None or moved is None:
         return _cannot_say(predicts, scope, NEW_PLAYERS_NOT_READ)
-    reads = (new.id, moved.id)
-    change, movement = Fraction(new.text), Fraction(moved.text)
-    if abs(change) < MOVE_FLOOR * 100:  # the entries are in percent, the floor is a fraction
+    reads = (change.id, new.id, previous.id, moved.id)
+    gained = Fraction(new.text) - Fraction(previous.text)
+    if abs(gained) < MOVE_FLOOR * Fraction(previous.text):
         return _cannot_say(predicts, scope, UNDER_MOVE_FLOOR, reads)
     return Fit(
         predicts=predicts,
-        state="fits" if change * movement > 0 else "does_not_fit",
+        state="fits" if gained * Fraction(moved.text) > 0 else "does_not_fit",
         unread=None,
         reads=reads,
         scope=scope,
-        detail=f"new players changed by {new.text}% against the previous transition",
+        detail=f"new players changed by {change.text}% against the previous transition",
     )
 
 

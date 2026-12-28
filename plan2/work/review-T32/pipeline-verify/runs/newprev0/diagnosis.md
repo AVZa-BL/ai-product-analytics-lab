@@ -143,7 +143,7 @@ marginal: the other dimensions are free to shift
 | churned | 5589 | 5536 |
 | churned previous | 5536 | n/a |
 | churned vs previous | 53 | n/a |
-| new change pct |  | n/a |
+| new change pct | withheld | n/a |
 | quick ratio | 0.86 | 1.00 |
 | quick ratio previous | 1.00 | n/a |
 | identities | yes | yes |

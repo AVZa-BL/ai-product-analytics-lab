@@ -1,0 +1,22 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-rddcoy9a
+rows 126 case rows compared 42 differences 0
+[base rollback] PASS
+[X expect.segment=all] FAIL
+      D16 expect segment: it holds all, write platform=iOS
+    sentence.segment = platform=iOS | support:   - support: Daily active players for all is back inside its usual range within 14 days
+[X expect.segment=platform=Android] FAIL
+      D16 expect segment: it holds platform=Android, write platform=iOS
+    sentence.segment = platform=iOS | support:   - support: Daily active players for platform=Android is back inside its usual range within 14 days
+[base ramp] PASS
+[X ramp, relation inside_range] FAIL
+      D16 expect relation: it holds inside_range, write none
+[X ramp, within_days 14] FAIL
+      D16 expect within_days: it holds 14, write none
+[X rollback, relation none] FAIL
+      D16 expect relation: it holds none, write inside_range
+[X rollback, relation outside_range] FAIL
+      D16 expect relation: it holds outside_range, write inside_range
+[X rollback, share_percent 10] FAIL
+      D16 expect share_percent: it holds 10, write none
+[X rollback, duration_weeks 2] FAIL
+      D16 expect duration_weeks: it holds 2, write none

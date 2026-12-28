@@ -18,6 +18,7 @@ _KINDS: Final[dict[str, EventKind]] = {kind: kind for kind in EVENT_KINDS}
 _BAD_DATE = "is not an ISO date (2026-11-23)"
 _BAD_SCOPE = "is not all or dimension=value pairs joined by ;"
 _NO_NAME = "has no name; write the event's name, or <name>: <description>"
+_HOLDS_BAR = "holds ' | ', which separates the parts of an event"
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -51,9 +52,16 @@ class Event:
     name: str  # the text before its first colon, else the whole text
 
 
+def event_name(text: str) -> str:
+    """The name of an event: its text before the first colon, trimmed, or the whole text when it
+    has no colon. The reader, the tables and the verifiers all take it from here."""
+    return text.partition(":")[0].strip()
+
+
 def read_changelog(table: Table) -> tuple[Event, ...]:
     """Type the rows; raises InputError for a missing or unknown column, an unknown kind, a bad
-    scope or date, an end before its start, a text with no name, or more than 30 events."""
+    scope or date, an end before its start, a text with no name, a scope or a text that holds
+    ` | `, or more than 30 events."""
     file, columns = table.file, table.header
     for name in _REQUIRED:
         if name not in columns:
@@ -80,12 +88,17 @@ def read_changelog(table: Table) -> tuple[Event, ...]:
         kind = _KINDS.get(record["kind"])
         if kind is None:
             failures.append(("kind", f"is not one of the event kinds {', '.join(EVENT_KINDS)}"))
-        pairs = _pairs(record["scope"])
+        scope, text = _one_line(record["scope"]), _one_line(record["text"])
+        pairs = _pairs(scope)
         if pairs is None:
             failures.append(("scope", _BAD_SCOPE))
-        name = record["text"].partition(":")[0].strip()
+        elif _holds_bar(scope):
+            failures.append(("scope", _HOLDS_BAR))
+        name = event_name(text)
         if not name:
             failures.append(("text", _NO_NAME))
+        elif _holds_bar(text):
+            failures.append(("text", _HOLDS_BAR))
         for column, reason in failures:
             found += 1
             if found <= _MAX_PROBLEMS:
@@ -102,7 +115,7 @@ def read_changelog(table: Table) -> tuple[Event, ...]:
                     kind=kind,
                     scope=Scope(pairs=pairs),
                     rollout_share=record.get("rollout_share") or None,
-                    text=record["text"],
+                    text=text,
                     name=name,
                 )
             )
@@ -111,6 +124,19 @@ def read_changelog(table: Table) -> tuple[Event, ...]:
         message = first if found == 1 else f"{file}: {found} cell(s) cannot be read; first: {first}"
         raise InputError(message, problems=problems)
     return tuple(events)
+
+
+def _one_line(cell: str) -> str:
+    """The cell with each run of white space, a line break of any kind among it, as one space, so
+    that the ledger, the tables and the verifiers hold the words that the model is shown."""
+    return " ".join(cell.split())
+
+
+def _holds_bar(cell: str) -> bool:
+    """Whether the cell would be cut where it is not, when the event is written as one line whose
+    parts are joined by ` | `: it holds one, or it begins with `| ` or ends with ` |` and so makes
+    one with the joint beside it."""
+    return " | " in f" {cell} "
 
 
 def _day(text: str, column: str, failures: list[tuple[str, str]]) -> date | None:

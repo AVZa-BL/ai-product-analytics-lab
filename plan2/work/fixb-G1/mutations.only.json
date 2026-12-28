@@ -1,0 +1,9 @@
+[
+ {
+  "task": "T32",
+  "change": "an event's scope counts as moved unless it did not (`yes` or `cannot_say` both read as moved)",
+  "caught": true,
+  "caught_by": "test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[cannot_say]",
+  "last": "1 failed, 33 passed in 14.21s"
+ }
+]

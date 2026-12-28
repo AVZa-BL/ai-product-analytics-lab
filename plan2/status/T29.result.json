@@ -20,7 +20,7 @@
   "analyst-iv-diagnose/tests/test_verify_reasons.py",
   "analyst-iv-diagnose/tests/test_end_to_end.py"
  ],
- "collected_tests": 54,
+ "collected_tests": 80,
  "examples_passing": 83,
  "red_confirmed": true,
  "green": true,
@@ -321,6 +321,101 @@
    "change": "the prompt leaves out the markers",
    "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
    "caught": true
+  },
+  {
+   "change": "a product check is read against the checks of the cause table and not against the event kinds that each offers",
+   "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+   "caught": true
+  },
+  {
+   "change": "the product check is not read against the cause table at all",
+   "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+   "caught": true
+  },
+  {
+   "change": "expect.metric is not compared with the sentence's metric",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]",
+   "caught": true
+  },
+  {
+   "change": "expect.segment is not compared with the sentence's segment",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-another-segment]",
+   "caught": true
+  },
+  {
+   "change": "expect.relation is not read",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-relation]",
+   "caught": true
+  },
+  {
+   "change": "a check that holds a share out is expected to bring the metric back inside its range",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+   "caught": true
+  },
+  {
+   "change": "a rollback or a pause expects no relation",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+   "caught": true
+  },
+  {
+   "change": "the days of a check that reads none are not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]",
+   "caught": true
+  },
+  {
+   "change": "the share of a check that reads none is not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-share]",
+   "caught": true
+  },
+  {
+   "change": "the weeks of a check that reads none are not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-weeks]",
+   "caught": true
+  },
+  {
+   "change": "the scope slot is any text, as it was",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-story-in-the-scope-slot]",
+   "caught": true
+  },
+  {
+   "change": "the scope slot is any one word between `new` and `players`",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-scope-of-another-segment]",
+   "caught": true
+  },
+  {
+   "change": "a typed test may go on after its last slot with no `;`",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+   "caught": true
+  },
+  {
+   "change": "the clauses after the first `;` of a typed test are not read",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]",
+   "caught": true
+  },
+  {
+   "change": "a clause that opens with a frame is not accepted (the installs statement and the counts)",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+   "caught": true
+  },
+  {
+   "change": "the clauses after the first of a free-text action are not read",
+   "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+   "caught": true
+  },
+  {
+   "change": "the white space around a reasons sentence is read as part of it",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[white-space-around-the-sentence-is-no-text]",
+   "caught": true
+  },
+  {
+   "change": "the prompt does not say what the scope of a typed test is",
+   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+   "caught": true
+  },
+  {
+   "change": "the prompt does not say which relation an expect holds",
+   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+   "caught": true
   }
  ],
  "cuts": [
@@ -370,6 +465,24 @@
    "was": "drafted(request, sentence)",
    "now": "drafted(request, *sentences)",
    "why": "the kept free-text action needs the investigation of its rival before it"
+  },
+  {
+   "name": "verify_reasons._run_check (typed run_check)",
+   "was": "ended at the share, weeks or days slot, took any text for <scope>, read the figures of expect only",
+   "now": "the check must be a key of CAUSE_TABLE[cause kind].product_checks whose event kinds hold the kind of the event (D16 `the check <c> does not test a <kind>`); <scope> is `new <value of the sentence's segment> players` (`new players` for all); after the first `;` only frames and statements (as a free-text action); expect holds the sentence's metric and segment, the relation inside_range for a rollback or a pause and none for any other check, and none in every figure the check does not read (one D16 line per field)",
+   "why": "a holdout of a campaign or a pause of an experiment ramp passed; expect.segment was read against nothing, so the support line could print another segment than the sentence's; a story could sit in the scope or in a trailing clause"
+  },
+  {
+   "name": "verify_reasons._shape",
+   "was": "read the sentence text as written",
+   "now": "reads it without the white space around it",
+   "why": "a trailing space or line break failed D15 shape"
+  },
+  {
+   "name": "verify_reasons._statements",
+   "was": "did not exist (the clause rule was inside _free_text)",
+   "now": "one helper that reads the clauses after the first part of an action, for a typed run_check and a free-text action",
+   "why": "one place for the clause rule"
   }
  ],
  "deviations_from_task": [
@@ -381,22 +494,28 @@
   "Closed event: only the state-derived line (condition N: reason, or the closed: reason) is reported; shape, cites and conditions 5-7 are not checked for it.",
   "Files outside the task entry's modifies list were changed: verify.py, tests/test_verify.py, tests/test_verify_reasons.py (stub removal per the lead's decision; plus the D15 cases now cite the relation of ev5 for D13), tests/test_each_form.py, tests/test_end_to_end.py (free-text action must now meet D16: investigation of the rival first, gate/relation/L/caveat cites, counts, unread phrases).",
   "test_gate_seeds.py asserts only the order rule on seeds 44, 1, 2 (file set A), about 14 s per seed.",
-  "collected_tests is 54 (3 + 51) for the two new test files; the 23 rows of reasons.json and 32 forms of act_markers.json run in the existing test_rules.py and test_each_form.py (109 items in the section's selection). Each-form: 32 more forms (443 in all at this build state; the sandbox now also holds the 16 forms of the concurrent task, 459)."
+  "collected_tests is 80 (3 + 77) for the two new test files; the 23 rows of reasons.json and 32 forms of act_markers.json run in the existing test_rules.py and test_each_form.py (135 items in the section's selection). Each-form: 32 more forms (443 in all at this build state; the sandbox now also holds the 16 forms of the concurrent task, 459).",
+  "Group G3 (review of T32): the rows of the new Fail cases of the typed run_check (scope, clause, expect fields, kind of event) are parametrized rows of test_reasons_step5.py, not rows of reasons.json, because the shape test already varies the Pass row field by field and a rule row would hold a copy of each; the 23 rows of reasons.json are unchanged."
  ],
  "notes_for_later_tasks": [
   "T30: any sentence that declares an event whose relation entries exist in the ledger now needs one cited relation entry (D13 'the event's relation is not cited'); F3 sentences cite relation.lag_start anyway. F3/F4 text with a declared or undeclared event is now range-gated (needs beyond_all and n >= n_min).",
   "tests/test_each_form.py now also runs check_reasons; a frame without a reasons-section shape can show extra D15 problems, which is harmless because a row needs one problem that starts with its phrase.",
-  "Step 2 and Step 4 outputs of T29 count '525 deselected' items, which include the rows and forms of files of later tasks that exist in the shared tree; re-record at the replay.",
+  "Step 2 and Step 4 outputs of T29 count '545 deselected' items, which include the rows and forms of files of later tasks that exist in the shared tree; re-record at the replay.",
   "The installs statement, the does_not_fit rival and every rival fit other than cannot_say are only reachable through hand-built gates until T34/T35 add the installs and retention-contrast entries; their rows in reasons.json (the contract examples citing INST) can then be added.",
   "tests/test_end_to_end.py::drafted takes several sentences now; replays in tests/replays are unchanged.",
   "run_draft no longer composes conditions_on_kept_set; anything that still imports it will fail.",
-  "The parent renames the chat as the project rule asks; this subagent has no session-title tool and ran no git command in the sandbox."
+  "The parent renames the chat as the project rule asks; this subagent has no session-title tool and ran no git command in the sandbox.",
+  "G3: tests/test_reasons_step5.py now imports LedgerRecipe, Put and apply from tests/recipes.py (T18's file, unchanged); a row of the typed run_check that is meant to be accepted must hold the segment's value in its scope (`new iOS players`) and an expect with the sentence's metric and segment and the relation of its check (inside_range for a rollback or a pause). G4 (R2-02) hardened `_statements` once for both forms, in T30."
  ],
  "unverified": [
   "The installs statement, a rival with fit 'fits' and a rival with fit 'does_not_fit' were checked only on gates edited by hand; no run of the case's files reaches them (the acquisition rival always cannot say until installs are read).",
   "The order rule was run on three seeds of file set A only (change log, no retention table); sets B and C were not run, and only the order was asserted.",
   "How a real model words a typed run_check or a free-text action (and whether the 32 markers catch an implied purpose) was not tried; the prompt bullet is checked only by its fragments.",
-  "The whole suite was not run (task rule); run files: test_gate_seeds, test_reasons_step5, test_rules, test_each_form, test_verify, test_verify_reasons, test_verify_gates, test_draft, test_tables, test_report, test_report_sections, test_end_to_end, test_gate_states, test_harness, test_independence, test_fence, test_gate_actions, test_diagnose, test_cli, test_log_pipeline, test_hypotheses, test_gates, test_verify_claims, test_verify_binding, test_verify_figures and the concurrent task's test_event_frames, all green at the last run of each (those before the last simplification of the rules were rerun for the files that import verify_reasons: test_rules, test_each_form, test_verify_reasons, test_verify_gates, test_draft, test_end_to_end, test_event_frames).",
-  "Mutations are 59 hand-made changes, not exhaustive; the replay of the plan (fresh executor with the real pre-T29 files) was not done, the red run was recorded on a private copy of the tree with T29's source changes backed out."
+  "The whole suite was not run by the writer (task rule); the G3 fixer ran it after its change: 3794 passed, ruff clean. The writer's run files were: test_gate_seeds, test_reasons_step5, test_rules, test_each_form, test_verify, test_verify_reasons, test_verify_gates, test_draft, test_tables, test_report, test_report_sections, test_end_to_end, test_gate_states, test_harness, test_independence, test_fence, test_gate_actions, test_diagnose, test_cli, test_log_pipeline, test_hypotheses, test_gates, test_verify_claims, test_verify_binding, test_verify_figures and the concurrent task's test_event_frames, all green at the last run of each (those before the last simplification of the rules were rerun for the files that import verify_reasons: test_rules, test_each_form, test_verify_reasons, test_verify_gates, test_draft, test_end_to_end, test_event_frames).",
+  "Mutations are 78 hand-made changes (59 and the 19 of the G3 fixes), not exhaustive; the replay of the plan (fresh executor with the real pre-T29 files) was not done, the red run was recorded on a private copy of the tree with T29's source changes backed out.",
+  "G3: the scope slot of a typed share check is `new <value> players` (`new players` for `all`, `new iOS US players` for a segment of two pairs); only `new iOS players` (platform=iOS) is reached by a fixture, since D5 binds the segment of a sentence to the scope of its event; the other two spellings of _scope are untested.",
+  "G3: the clauses after the first `;` of a typed run_check are read with the rule of a free-text action (a frame, `the log may be incomplete`, or the words `could not be checked`), so a story that follows a frame in the same clause still passes both (R2-02, group G4), and a last clause `the log may be incomplete.` that ends in a full stop is refused as no statement, as it is for free text; neither is tested. Closed in T30, which reads each clause in its whole shape and takes the full stop off the last.",
+  "G3: no real model was tried with the new prompt text (scope, relation, none in unread figures); the prompt is checked by its fragments, and the model is not told which checks test which event kinds (the repair line names the fault only).",
+  "G3: no example, form or replay was refused by the stricter typed run_check: old and new verify_reasons were run over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms and pass the same cases (one Fail row prints a shorter tuple in its message); the replays hold no run_check."
  ]
 }

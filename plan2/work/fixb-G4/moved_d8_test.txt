@@ -1,0 +1,23 @@
+@pytest.mark.parametrize(
+    ("text", "gates", "refused"),
+    [
+        pytest.param("iOS 3.4 precedes the onset of iOS by 4 days.", {"position": "within"}, True),
+        pytest.param("iOS 3.4 precedes the onset of iOS by 4 days.", {"n": 3}, True),
+        pytest.param("iOS 3.4 precedes the onset of iOS by 4 days.", {}, False),
+        pytest.param("iOS 3.4 is one of 6 listed events.", {"position": "within"}, True),
+        pytest.param("iOS 3.4 is dated 2026-11-19.", {"position": "within"}, False),
+    ],
+    ids=["f3-at-within", "f3-short-history", "f3-beyond-all", "f4-at-within", "f1-at-within"],
+)
+def test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all(
+    text: str, gates: dict[str, Any], refused: bool
+) -> None:
+    made = fixture("case")
+    cite = make("event", ev="ev5", stat="description")
+    held = sentence(text, [cite], made.ledger, section="where", event="ev5")
+
+    found = check_gates(DraftReport(sentences=(held,)), made.ledger, gates_of(**gates))
+
+    assert any(p.message.startswith("event frame needs beyond_all") for p in found) is refused
+
+

@@ -1,0 +1,152 @@
+=== v_r01
+-- control
+[base] PASS
+[A1 plain 'to win back'] FAIL
+      D16 free text: relative or purpose marker `to win back`
+[A2 plain 'in order to'] FAIL
+      D16 free text: relative or purpose marker `in order to`
+[A3 plain 'that'] FAIL
+      D16 free text: relative or purpose marker `that`
+[A4 plain 'whose'] FAIL
+      D16 free text: relative or purpose marker `whose`
+-- variants
+[in order<NBSP>to] FAIL
+      D16 free text: relative or purpose marker `in order to`
+[to<newline>win back] FAIL
+      D16 free text: relative or purpose marker `to win back`
+[th<ZWSP>at] FAIL
+      D16 free text: relative or purpose marker `that`
+[Cyrillic a in that] FAIL
+      D16 free text: relative or purpose marker `that`
+[Cyrillic c in which] FAIL
+      D16 free text: relative or purpose marker `which`
+[in-order-to] FAIL
+      D16 free text: relative or purpose marker `in order to`
+[to win-back] FAIL
+      D16 free text: relative or purpose marker `to win back`
+[to  stop (2 spaces)] FAIL
+      D16 free text: relative or purpose marker `to stop`
+[to  prevent] FAIL
+      D16 free text: relative or purpose marker `to prevent`
+[to bring  back] FAIL
+      D16 free text: relative or purpose marker `to bring back`
+[to<tab>restore] FAIL
+      D16 free text: relative or purpose marker `to restore`
+[to<thin space>restore] FAIL
+      D16 free text: relative or purpose marker `to restore`
+[to<U+00AD soft hyphen>stop] FAIL
+      D16 free text: relative or purpose marker `to stop`
+[so-that] FAIL
+      D16 free text: relative or purpose marker `that`
+      D16 free text: relative or purpose marker `so that`
+[so  that] FAIL
+      D16 free text: relative or purpose marker `that`
+      D16 free text: relative or purpose marker `so that`
+[Cyrillic o in 'to stop' (t-o)] FAIL
+      D16 free text: relative or purpose marker `to stop`
+[fullwidth 'that'] FAIL
+      D16 free text: relative or purpose marker `that`
+-- not markers
+[thatch] PASS
+[whichever] PASS
+[makeshift] PASS
+=== v_r02
+[base] PASS
+[S1 F3 replaced by 'shipped as the iOS fall began'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 shipped as the iOS fall began'
+[S2 F3 + 'and the tutorial annoys new players'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days and the tutorial annoys new players'
+[S3 F3 + ', and new players dislike the tutorial'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days, and new players dislike the tutorial'
+[S4 F3 + 'and iOS 3.4 shipped as the iOS fall began'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days and iOS 3.4 shipped as the iOS fall began'
+[S5 log may be incomplete + story] FAIL
+      D6 quantifier ('weak') is refused: write the figure of the cited entry, not a share or a size in words
+      D16 free text: a clause that is no frame or statement: 'the log may be incomplete and onboarding is the weak spot'
+[S6 'could not be checked' clause with story] FAIL
+      D6 quantifier ('weak') is refused: write the figure of the cited entry, not a share or a size in words
+      D16 free text: a clause that is no frame or statement: 'partial window, late-arriving data, definition or tracking change and players tie-out could no
+[S7 story clause containing 'could not be checked'] FAIL
+      D14 causal wording ('the reason') is refused in every section and kind, a hypothesis too: write what differed, not what caused it
+      D16 free text: a clause that is no frame or statement: 'the tutorial is the reason players leave and could not be checked'
+[S8 plain story clause] FAIL
+      D16 free text: a clause that is no frame or statement: 'the tutorial annoys players'
+[S9 'other listed events' frame + story] FAIL
+      D16 free text: a clause that is no frame or statement: 'other listed events within 14 days of the onset: 2, 1 of them in its scope and players hate th
+=== v_r02b
+[T1 story after unread list] FAIL
+      D16 free text: a clause that is no frame or statement: 'partial window, late-arriving data, definition or tracking change and players tie-out could no
+[T2 story clause containing 'could not be checked'] FAIL
+      D16 free text: a clause that is no frame or statement: 'the tutorial annoys new players and could not be checked'
+[T3 F3 prefix + story] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days and then the tutorial annoys new players'
+[T4 F3 + ' and iOS 3.4 arrived with the fall'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days and iOS 3.4 arrived with the iOS fall'
+[T5 whole second clause a story starting with 'other listed events within '] FAIL
+      D16 free text: a clause that is no frame or statement: 'other listed events within a day the tutorial annoys players'
+      D16 condition 5: state `other listed events within 14 days of the onset: 2, 1 of them in its scope`
+[T6 contract Fail] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 shipped as the iOS fall began'
+[T7 contract Fail with frame prefix] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began'
+=== v_r04
+[base] PASS
+cites: ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps"', 'relation|metric="Daily activ
+[A1 by 2 days] FAIL
+      D13 frame slot: the number of days writes 2, but E215 reads 4
+[A2 by 14 days] FAIL
+      D13 frame slot: the number of days writes 14, but E215 reads 4
+[A3 by 4 day] FAIL
+      D13 frame day: the lag writes 4 day; `day` stands after the figure 1 and `days` after every other, so write 4 days
+[A4 by 1 days] FAIL
+      D13 frame slot: the number of days writes 1, but E215 reads 4
+      D13 frame day: the lag writes 1 days; `day` stands after the figure 1 and `days` after every other, so write 1 day
+[A5 by 9 days] FAIL
+      D2 figure: 9 is not 2 (E221), 1 (E222), 14 (E25), 6 (E246) and 7 more at the stated rounding; it is a figure of E262, which the sentence does not cite
+      D13 frame slot: the number of days writes 9, but E215 reads 4
+[A6 series total] FAIL
+      D13 frame slot: the series is the total, but the relation of ev5 is of iOS
+[A7 series Android] FAIL
+      D5 text names a segment that is not the declared one: Android; the sentence declares platform=iOS
+      D13 frame slot: the series is Android, but the relation of ev5 is of iOS
+[A8 right F3 but lag_start not cited (cite list without relation.lag_start)] PASS
+-- same slips as a describes sentence (control: should be refused)
+None None
+=== v_r04b
+[N1 right F3, relation.lag_start NOT cited] FAIL
+      D16 free text: the lag is not cited: cite relation.lag_start of ev5
+[N2 'by 4 days' -> 'by 1 days'] FAIL
+      D13 frame slot: the number of days writes 1, but E215 reads 4
+      D13 frame day: the lag writes 1 days; `day` stands after the figure 1 and `days` after every other, so write 1 day
+[HA0 plain] PASS
+[HA1 F3 in a reason, right (cites lag)] FAIL
+      D15 frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on the onset day of` stand in a sentence about an event
+[HA2 F3 in reason, 'by 9 days'] FAIL
+      D2 figure: 9 is not 6 (E246), -12.07 (E71), 4 (E215) at the stated rounding; it is a figure of E262, which the sentence does not cite; cite that entry
+      D15 frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on the onset day of` stand in a sentence about an event
+[HA3 F3 in reason, series 'the total', wrong] FAIL
+      D15 frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on the onset day of` stand in a sentence about an event
+[HA4 F3 in reason, 'by 4 day'] FAIL
+      D15 frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on the onset day of` stand in a sentence about an event
+[HA5 F3 in reason, lag 2 (overlaps) with lag cited] FAIL
+      D15 frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on the onset day of` stand in a sentence about an event
+=== v_r08
+range position: beyond_all n 12
+[G0 beyond_all real gates plain F3] PASS
+[G1 within, plain F3] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G2 UPPER F3 within] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G2 UPPER F3 beyond_all] PASS
+[G3 Capital 'Precedes' within] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G3 Capital 'Precedes' beyond_all] PASS
+[G4 double space within] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G4 double space beyond_all] PASS
+[G5 NBSP within] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G5 NBSP beyond_all] PASS
+[G6 newline within] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G6 newline beyond_all] PASS

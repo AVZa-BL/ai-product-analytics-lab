@@ -1,0 +1,7 @@
+model sees: ['E152 [computed] ev1, description: ev1 | 2026-11-19 | release | platform=iOS | Stage 4 hotfix: canary group (analyst-iv-diagnose, event|ev="ev1"|stat="description")']
+'Stage 4 hotfix precedes the onset of iOS by 4 days.'
+     D13 frame: the sentence begins with `Stage 4 hotfix precedes the on`; a sentence about ev1 begins with its name, Stage 4
+hotfix, which `The release` may precede
+'Stage 4\nhotfix precedes the onset of iOS by 4 days.'
+     D13 frame: the sentence begins with `Stage 4 hotfix precedes the on`; a sentence about ev1 begins with its name, Stage 4
+hotfix, which `The release` may precede

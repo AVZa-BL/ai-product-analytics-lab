@@ -1,0 +1,364 @@
+{
+ "id": "T26",
+ "title": "Change-log reader, relations, candidates, chance count and coverage",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/events.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_changelog.py",
+  "analyst-iv-diagnose/tests/test_events.py"
+ ],
+ "collected_tests": 75,
+ "examples_passing": 65,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "two scopes intersect only when they hold different values of one dimension (inverted)",
+   "caught_by": "test_changelog.py::test_two_scopes_intersect_unless_they_hold_different_values_of_one_dimension[all-platform=iOS-True]",
+   "caught": true
+  },
+  {
+   "change": "a scope is written with a comma between its pairs",
+   "caught_by": "test_changelog.py::test_a_scope_reads_back_as_the_log_wrote_it[scope2-platform=iOS;country=US]",
+   "caught": true
+  },
+  {
+   "change": "a log with no text column is read",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[no-text]",
+   "caught": true
+  },
+  {
+   "change": "a column that is not read is accepted",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-column-that-is-not-read]",
+   "caught": true
+  },
+  {
+   "change": "the cap refuses 30 events instead of 31",
+   "caught_by": "test_changelog.py::test_thirty_events_are_read_and_a_thirty_first_is_refused",
+   "caught": true
+  },
+  {
+   "change": "rows are numbered from 1",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+   "caught": true
+  },
+  {
+   "change": "an end on the start day is refused",
+   "caught_by": "test_changelog.py::test_a_rollout_share_is_kept_as_written_and_an_end_is_kept_when_given",
+   "caught": true
+  },
+  {
+   "change": "end_given always true",
+   "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+   "caught": true
+  },
+  {
+   "change": "an end that is given is dropped",
+   "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+   "caught": true
+  },
+  {
+   "change": "any kind is accepted",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+   "caught": true
+  },
+  {
+   "change": "a dimension may be repeated in a scope",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[two-values-of-one-dimension]",
+   "caught": true
+  },
+  {
+   "change": "a scope pair with no value is accepted",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-value]",
+   "caught": true
+  },
+  {
+   "change": "a scope pair with no dimension is accepted",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-dimension]",
+   "caught": true
+  },
+  {
+   "change": "the name keeps the blanks before its colon",
+   "caught_by": "test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order",
+   "caught": true
+  },
+  {
+   "change": "a refusal keeps 19 problems",
+   "caught_by": "test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught": true
+  },
+  {
+   "change": "one problem is worded as several",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+   "caught": true
+  },
+  {
+   "change": "ids follow the row number",
+   "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+   "caught": true
+  },
+  {
+   "change": "an empty rollout share is kept as an empty text",
+   "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+   "caught": true
+  },
+  {
+   "change": "a day pair has relations",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-day-pair-has-no-relation]",
+   "caught": true
+  },
+  {
+   "change": "the first split is read instead of the finest",
+   "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+   "caught": true
+  },
+  {
+   "change": "the gross floor is inclusive",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-55-share3-yes]",
+   "caught": true
+  },
+  {
+   "change": "the share floor is exclusive for moved",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+   "caught": true
+  },
+  {
+   "change": "a scope that moved against the net change is moved",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+   "caught": true
+  },
+  {
+   "change": "a share at exactly the floor is withheld",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+   "caught": true
+  },
+  {
+   "change": "no share is withheld under the floor",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a net change of 0 is not cannot_say",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[0-0-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "change": "the gross movement is the scope's alone",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-share4-cannot_say]",
+   "caught": true
+  },
+  {
+   "change": "the base share is read from the changes",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the cells outside the scope are read as inside",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "an event whose scope names no column is related",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
+   "caught": true
+  },
+  {
+   "change": "a scope of two dimensions is read on a series of its own",
+   "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+   "caught": true
+  },
+  {
+   "change": "the candidate window runs on after the onset",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the lag from the start has the other sign",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the lag from the end is read from the start",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "an event that starts on the last day is not in the window",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "an event that ends on the first day is not in the window",
+   "caught_by": "test_events.py::test_the_edges_of_the_candidate_window_and_of_the_overlap_window",
+   "caught": true
+  },
+  {
+   "change": "the overlap window stops at the onset",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the overlap window starts at the onset",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "an event overlaps itself",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "every overlap is in scope",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the installs lag has the other sign",
+   "caught_by": "test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs1-series_onsets1-3]",
+   "caught": true
+  },
+  {
+   "change": "the installs are read on the total",
+   "caught_by": "test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs0-series_onsets0-0]",
+   "caught": true
+  },
+  {
+   "change": "every event with a relation counts as moved",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "a series with no onset date has candidates",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "the candidates are the events of the overlap window",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "the events on the onset day are all of the window",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "the chance count needs more events than observed",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "the chance count runs over the current window only",
+   "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+   "caught": true
+  },
+  {
+   "change": "the log ends at its latest start",
+   "caught_by": "test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+   "caught": true
+  },
+  {
+   "change": "the log begins at its earliest end",
+   "caught_by": "test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+   "caught": true
+  },
+  {
+   "change": "the caveat words differ from the standing blocker's",
+   "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+   "caught": true
+  },
+  {
+   "change": "level 1 needs only one of the two",
+   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a series with no onset entry reads as not located",
+   "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+   "caught": true
+  },
+  {
+   "change": "the total read for a scope of two dimensions is not flagged",
+   "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+   "caught": true
+  },
+  {
+   "change": "the caveat counts one event too many",
+   "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+   "caught": true
+  },
+  {
+   "change": "a table with no dimension has relations",
+   "caught_by": "test_events.py::test_a_table_with_no_dimension_has_no_relation",
+   "caught": true
+  },
+  {
+   "change": "the last kind of the closed list is not read",
+   "caught_by": "test_changelog.py::test_every_event_kind_of_the_closed_list_is_read",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "test_each_event_kind_of_the_closed_list_is_read, 7 rows, replaced by one row that reads all seven kinds in order (test_every_event_kind_of_the_closed_list_is_read); the change that drops the last kind from the lookup (EVENT_KINDS[:-1]) still fails it, and the unknown-kind row holds the list in its message",
+  "the refusal row start-not-a-day (2026-02-30): it checks parse_day, which tests/test_periods.py holds (a 2026-02-29 refusal row); no change to the reader told it from the start-not-iso row",
+  "the candidates assertions at the end of the release-in-the-onset-week test (n_in_L, n_window_scope, n_on_onset_day, chance count 8 of 14): the case candidates test and the chance-count table hold them; the five changes to candidates (every event counts as moved, the overlap window as candidate window, the onset-day count, the chance count's at-least and its days) are all still refused by the case candidates test",
+  "the caveat startswith line in the log-span test: the case coverage test holds the whole caveat, and the change that counts one event too many is refused by it",
+  "a leap-year test of the start date (2028-02-29 read, 2027-02-29 refused), dropped before the first run for the same reason as the 2026-02-30 row"
+ ],
+ "contract_changes": [
+  {
+   "name": "events.candidates",
+   "was": "candidates(events, windows, onsets)",
+   "now": "candidates(events, windows, onsets, found), found being the relations",
+   "why": "n_window_scope counts the listed events whose own scope moved with the net change, which is scope_moved of the event's relation; the three old arguments cannot give it. The stub in contract/src, flow_check.py and CONTRACT.md are updated; T27 passes the relations it has just computed."
+  },
+  {
+   "name": "relation.installs_lag",
+   "was": "accepted by relations() and unused until the retention pipeline task; comment 'None until the installs are read'",
+   "now": "computed in relations(): onset minus the installs' onset in days, None unless both are dates; installs is a Mapping[series, OnsetResult] keyed as the relation's series ('all' or 'dim=value')",
+   "why": "the arithmetic needs only the two OnsetResult values and no cohorts, so the later installs task passes the mapping and edits nothing here"
+  },
+  {
+   "name": "changelog refusals (CONTRACT.md 2.2 table)",
+   "was": "missing column, unknown kind, bad scope, bad date or end before start, more than 30 events",
+   "now": "also: '<column> is not one of start, end, kind, scope, rollout_share, text' for any other column, and 'has no name; write the event's name, or <name>: <description>' for an empty text or one with nothing before its first colon",
+   "why": "the contract leaves both open: a misspelt end column would silently make every event a point event, and an event with no name cannot be matched by the premise"
+  },
+  {
+   "name": "relation.onset_series words (CONTRACT.md 3.9)",
+   "was": "not defined",
+   "now": "the series name ('all' or 'platform=iOS') when the event is read on one series; 'all (the scope names more than one dimension, so the total is read)' for a scope of two dimensions or more",
+   "why": "the contract says the total is read, flagged, for such a scope but gives no words"
+  }
+ ],
+ "deviations_from_task": [
+  "installs_lag is implemented now in events.py (the task said the argument is accepted and unused until the retention pipeline task); the installs task needs no edit of events.py",
+  "candidates() takes the relations as a fourth argument (see contract_changes); the stub, flow_check.py and CONTRACT.md were updated",
+  "the reader refuses an unknown column and a text with no name, and trims the blanks around the name (the text before its first colon); none is in the contract's phrase list, all are recorded in CONTRACT.md",
+  "no earlier file is edited, so no earlier file is quoted again"
+ ],
+ "notes_for_later_tasks": [
+  "T27: pass onsets in the direction of the headline's movement (find_onset(..., direction='fall') for a fall); the case's Android series rose and has no fall, which is why ev1 and ev4 are reduced relations. Key onsets and installs by series: 'all' and 'dim=value'.",
+  "T27: relations(events, windows, analysis.additive, onsets, installs=...) returns () for a day pair or no split, and omits any event whose scope names a dimension that is not a breakdown column: the log table must say 'scope not checkable' for exactly the events that have no Relation. It returns relations in log order.",
+  "T27: candidates(events, windows, onsets, relations) gives one entry per onsets entry whose onset is a date, in mapping order; pass only series the pipeline wants (all and the dimension values).",
+  "T27: coverage(events) assumes a non-empty log (read_changelog never returns one). events.CAVEAT is the sentence with <N>, <D1>, <D2>, equal to gates.TABLE_NOT_SHOWN['log_coverage'][0] (a test holds the equality).",
+  "T27: scope_share is withheld (None) only under the share floor or for a net change of 0; scope_moved may be 'cannot_say' while the share is still given, so wording must read scope_moved first. The reduced relation (no onset date) has in_window 'no', lags, overlaps and installs_lag None, and the three scope stats.",
+  "The relation's onset field is the OnsetResult as given (onsets.get(series)); a series missing from the mapping reads as OnsetResult('none', None, 0), which prints as no onset.",
+  "T34 (installs): no change to events.py is needed; pass installs={series: OnsetResult of the installs' daily cohort sizes}.",
+  "Each pytest process writes the case files once (about 15 s), so the two T26 test files run in about 15 s together."
+ ],
+ "unverified": [
+  "tables of three dimensions or more (the finest split read as the crossed cells of all three) were not tried",
+  "a segment value that holds ';' or '=' is not told from the separators when a split row's name is read into pairs; no test or case has one",
+  "the direction in which an onset was searched is not checked here; the callers must pass the headline's direction",
+  "installs_lag was tried on onsets written in the test only, not on a retention table",
+  "nothing calls relations, candidates or coverage from the pipeline yet, so no entry, no gate and no log table is shown to use them from a run",
+  "coverage() of an empty log raises and candidates() counts base.first to current.last without looking at the basis; neither is tested",
+  "the shares of the case were checked against a sum of the breakdown's rows made by a throwaway script, not kept as a test"
+ ]
+}

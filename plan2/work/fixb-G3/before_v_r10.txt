@@ -1,0 +1,9 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-n080a62w
+rows 126 case rows compared 42 differences 0
+[H1 exact] PASS
+[H2 trailing space] FAIL  <<< wanted PASS
+      D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause
+[H3 trailing newline] FAIL  <<< wanted PASS
+      D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause
+[H4 leading space] PASS
+'A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%. '

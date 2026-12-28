@@ -47,9 +47,9 @@
 | parts sum to total | passed |  |  |
 | late-arriving data | not_checkable | no input of version 1 carries ingestion times | ingestion times or an earlier export |
 | definition or tracking change | not_checkable | the change log holds no such row that meets the windows; the log may be incomplete | a definition_change or tracking_change row in the change log |
-| players tie-out | passed |  |  |
+| players tie-out | failed | 2026-11-22: the players file has no row of this day and the breakdown counts 5997 | a players file and a matching breakdown |
 
-4 passed, 0 failed, 3 not checkable
+3 passed, 1 failed, 3 not checkable
 
 ## Parameters
 
@@ -128,25 +128,25 @@ marginal: the other dimensions are free to shift
 
 | statistic | current against base | base against the window before it |
 | --- | --- | --- |
-| active before | 0 | 6017 |
-| active after | 5201 | 0 |
-| change | 5201 | -6017 |
-| new | 601 | 0 |
-| new previous | 0 | n/a |
-| new vs previous | 601 | n/a |
-| retained | 0 | 0 |
-| retained previous | 0 | n/a |
-| retained vs previous | 0 | n/a |
-| resurrected | 4600 | 0 |
-| resurrected previous | 0 | n/a |
-| resurrected vs previous | 4600 | n/a |
-| churned | 0 | 6017 |
-| churned previous | 6017 | n/a |
-| churned vs previous | -6017 | n/a |
-| new change pct |  | n/a |
-| quick ratio | n/a | 0.00 |
-| quick ratio previous | 0.00 | n/a |
-| identities | yes | yes |
+| active before | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| active after | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| change | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| new | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| new previous | withheld (check failed: players tie-out) | n/a |
+| new vs previous | withheld (check failed: players tie-out) | n/a |
+| retained | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| retained previous | withheld (check failed: players tie-out) | n/a |
+| retained vs previous | withheld (check failed: players tie-out) | n/a |
+| resurrected | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| resurrected previous | withheld (check failed: players tie-out) | n/a |
+| resurrected vs previous | withheld (check failed: players tie-out) | n/a |
+| churned | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| churned previous | withheld (check failed: players tie-out) | n/a |
+| churned vs previous | withheld (check failed: players tie-out) | n/a |
+| new change pct | withheld (check failed: players tie-out) | n/a |
+| quick ratio | n/a | withheld (check failed: players tie-out) |
+| quick ratio previous | withheld (check failed: players tie-out) | n/a |
+| identities | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
 
 ## What coincides
 
@@ -162,7 +162,7 @@ marginal: the other dimensions are free to shift
 The change log lists 6 events from 2026-09-17 to 2026-11-26; it may be incomplete: a cause that is not logged cannot be found, and an event that precedes the movement is a filter result, not a finding.
 
 ev1 Android 3.1 (release, scope platform=Android): gate.state closed: no onset on a day pair
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: no onset on a day pair)
   4 FAIL; not read (closed: no onset on a day pair)
@@ -172,7 +172,7 @@ ev1 Android 3.1 (release, scope platform=Android): gate.state closed: no onset o
   7 order; rival acquisition: not computed
 
 ev2 iOS 3.2 (release, scope platform=iOS): gate.state closed: no onset on a day pair
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: no onset on a day pair)
   4 FAIL; not read (closed: no onset on a day pair)
@@ -182,7 +182,7 @@ ev2 iOS 3.2 (release, scope platform=iOS): gate.state closed: no onset on a day 
   7 order; rival acquisition: not computed
 
 ev3 Halloween event (campaign, scope all): gate.state closed: no onset on a day pair
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: no onset on a day pair)
   4 FAIL; not read (closed: no onset on a day pair)
@@ -192,7 +192,7 @@ ev3 Halloween event (campaign, scope all): gate.state closed: no onset on a day 
   7 order; rival acquisition: not computed
 
 ev4 Android 3.5 (release, scope platform=Android): gate.state closed: no onset on a day pair
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: no onset on a day pair)
   4 FAIL; not read (closed: no onset on a day pair)
@@ -202,7 +202,7 @@ ev4 Android 3.5 (release, scope platform=Android): gate.state closed: no onset o
   7 order; rival acquisition: not computed
 
 ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed: no onset on a day pair
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: no onset on a day pair)
   4 FAIL; not read (closed: no onset on a day pair)
@@ -212,7 +212,7 @@ ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed: no onset on a day 
   7 order; rival acquisition: not computed
 
 ev6 US Thanksgiving (holiday, scope all): gate.state closed: the cause kind holiday has no product test (9.1)
-  1 pass; not checkable, to be named: partial window, late-arriving data, definition or tracking change
+  1 FAIL; players tie-out failed
   2 pass; beyond_all, n 12, p_min 0.0769 (at most 0.1); base window within (no base_window_unusual)
   3 FAIL; not read (closed: the cause kind holiday has no product test (9.1))
   4 FAIL; not read (closed: the cause kind holiday has no product test (9.1))
@@ -222,6 +222,7 @@ ev6 US Thanksgiving (holiday, scope all): gate.state closed: the cause kind holi
 
 ## Not shown
 
+- check_failed: the check players tie-out failed: 2026-11-22: the players file has no row of this day and the breakdown counts 5997. Clears with: the corrected input.
 - check_not_checkable: the check partial window could not be run: data_through is not given: date arithmetic alone cannot show that the last day is complete. Clears with: data_through in the header.
 - check_not_checkable: the check late-arriving data could not be run: no input of version 1 carries ingestion times. Clears with: ingestion times or an earlier export.
 - check_not_checkable: the check definition or tracking change could not be run: the change log holds no such row that meets the windows; the log may be incomplete. Clears with: a definition_change or tracking_change row in the change log.

@@ -1,0 +1,50 @@
+[
+ {
+  "task": "T26",
+  "change": "an event's name ends at the first colon followed by a space, not at the first colon",
+  "caught_by": "tests/test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the names of the events are taken out of the text in file order",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the longest name is taken first and of two events with one name the first in the file",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "of the names, the declared event's is taken first and the longest not first",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the shortest name is taken first",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "check 3 reads an event's name up to the first colon followed by a space",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "check 2 reads an event's name up to the first colon followed by a space",
+  "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+  "caught": true
+ },
+ {
+  "task": "T32",
+  "change": "the named-cause row takes the scope of an event for its name",
+  "caught_by": "tests/test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named]",
+  "caught": true
+ }
+]

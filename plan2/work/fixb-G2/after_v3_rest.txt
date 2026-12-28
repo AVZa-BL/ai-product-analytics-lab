@@ -1,0 +1,21 @@
+[R2-04 colon no space] reader name='Hotfix 02'  verifier name='Hotfix 02'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Hotfix 02:00-04:00 maintenance: DB migration'
+   sentence 'Hotfix 02 precedes the onset of iOS by 4 days.'
+        (no problems)
+   sentence 'Hotfix 02 precedes the onset of iOS by 4 days.'
+        (no problems)
+[R2-04 name with colon no space, no description] reader name='Hotfix v3'  verifier name='Hotfix v3'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Hotfix v3:beta rollout'
+   sentence 'Hotfix v3 precedes the onset of iOS by 4 days.'
+        (no problems)
+   sentence 'Hotfix v3 precedes the onset of iOS by 4 days.'
+        (no problems)
+=== space before colon
+[R2-04 space before colon] reader name='Nightly 9'  verifier name='Nightly 9'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Nightly 9 : retry patch'
+   sentence 'Nightly 9 precedes the onset of iOS by 4 days.'
+        (no problems)
+   sentence 'Nightly 9  precedes the onset of iOS by 4 days.'
+        (no problems)
+   sentence 'Nightly 9   precedes the onset of iOS by 4 days.'
+        (no problems)

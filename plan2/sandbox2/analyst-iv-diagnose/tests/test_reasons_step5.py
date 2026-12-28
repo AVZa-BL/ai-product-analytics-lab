@@ -24,6 +24,7 @@ from analyst_iv_diagnose.tables import data_needs_line
 from analyst_iv_diagnose.verify import run_draft
 from analyst_iv_diagnose.verify_gates import check_gates
 from analyst_iv_diagnose.verify_reasons import check_reasons
+from tests.recipes import LedgerRecipe, Put, apply
 from tests.rules_harness import Fixture, fixture, id_of, refusal, run, typed
 from tests.test_verify_gates import METRIC, gates_of, sentence
 
@@ -41,6 +42,7 @@ ROLLBACK = {
     "check": "rollback",
     "expect": {
         **HOLDOUT["expect"],
+        "relation": "inside_range",
         "within_days": "14",
         "share_percent": "none",
         "duration_weeks": "none",
@@ -102,6 +104,61 @@ def judged(row: dict[str, Any], changes: dict[str, Any], why: str | None) -> str
             {**ROLLBACK, "text": ROLLBACK["text"].replace("14 days;", "14 days and compare;")},
             "D16 shape",
             id="a-rollback-ends-where-its-statements-begin",
+        ),
+        pytest.param(
+            {"text": HOLDOUT["text"].replace("new iOS players", "new iOS players that dislike it")},
+            "D16 shape",
+            id="a-story-in-the-scope-slot",
+        ),
+        pytest.param(
+            {"text": HOLDOUT["text"].replace("new iOS players", "new Windows players")},
+            "D16 shape",
+            id="the-scope-of-another-segment",
+        ),
+        pytest.param(
+            {"text": HOLDOUT["text"].replace("; the log", "; players leave it cold; the log")},
+            "D16 typed test: a clause that is no frame or statement",
+            id="a-clause-that-is-no-statement",
+        ),
+        pytest.param(
+            {"expect": {**HOLDOUT["expect"], "metric": "none"}},
+            "D16 expect metric",
+            id="an-expectation-of-no-metric",
+        ),
+        pytest.param(
+            {"expect": {**HOLDOUT["expect"], "segment": "platform=Android"}},
+            "D16 expect segment",
+            id="an-expectation-of-another-segment",
+        ),
+        pytest.param(
+            {"expect": {**HOLDOUT["expect"], "relation": "inside_range"}},
+            "D16 expect relation",
+            id="a-holdout-reads-no-relation",
+        ),
+        pytest.param(
+            {**ROLLBACK, "expect": {**ROLLBACK["expect"], "relation": "none"}},
+            "D16 expect relation",
+            id="a-rollback-reads-the-move-inside-the-range",
+        ),
+        pytest.param(
+            {**ROLLBACK, "expect": {**ROLLBACK["expect"], "relation": "outside_range"}},
+            "D16 expect relation",
+            id="no-line-reads-outside-the-range",
+        ),
+        pytest.param(
+            {"expect": {**HOLDOUT["expect"], "within_days": "14"}},
+            "D16 expect within_days",
+            id="a-holdout-reads-no-days",
+        ),
+        pytest.param(
+            {**ROLLBACK, "expect": {**ROLLBACK["expect"], "share_percent": "10"}},
+            "D16 expect share_percent",
+            id="a-rollback-reads-no-share",
+        ),
+        pytest.param(
+            {**ROLLBACK, "expect": {**ROLLBACK["expect"], "duration_weeks": "2"}},
+            "D16 expect duration_weeks",
+            id="a-rollback-reads-no-weeks",
         ),
         pytest.param(
             {"kind": "acts"}, "D16 a run_check is a hypothesis", id="a-run-check-is-a-hypothesis"
@@ -167,6 +224,47 @@ def test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_a
     assert judged(FREE, changes, why) is None
 
 
+# The checks that test each kind of event, as the cause table lists them.
+TESTS = {
+    "release": ("rollback", "holdout", "ramp", "experiment", "pause"),
+    "experiment_ramp": ("rollback", "holdout", "ramp", "experiment"),
+    "campaign": ("pause",),
+}
+
+
+@pytest.mark.parametrize(
+    ("kind", "check"),
+    [
+        pytest.param(kind, check, id=f"{check}-of-a-{kind}")
+        for kind in TESTS
+        for check in TESTS["release"]
+    ],
+)
+def test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists(
+    kind: str, check: str
+) -> None:
+    made = fixture("noretention")
+    place = make("event", ev="ev5", stat="description")
+    text = next(entry.text for entry in made.ledger if entry.location == place)
+    put = Put(location=place, text=text.replace("| release |", f"| {kind} |"))
+    ledger = apply(made.ledger, LedgerRecipe(put=(put,)), windows=made.windows)
+    shaped = ROLLBACK if check in ("rollback", "pause") else HOLDOUT
+    row = {
+        **HOLDOUT,
+        **shaped,
+        "check": check,
+        "cause_kind": "campaign" if kind == "campaign" else "release_content",
+        "text": shaped["text"].replace(shaped["check"], check, 1),
+    }
+    report = typed(row)
+
+    found = check_reasons(report, ledger, made.closed, made.gates)
+
+    said = [f"{p.code} {p.message}" for p in found if p.where == report.sentences[-1].id]
+    refused = [f"D16 the check {check} does not test a {kind}"]
+    assert said == ([] if check in TESTS[kind] else refused)
+
+
 def without(ending: str) -> list[str]:
     """The cites of the holdout row but the one that ends so."""
     return [cite for cite in HOLDOUT["cites"] if not cite.endswith(ending)]
@@ -202,7 +300,10 @@ def test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence(
     assert judged(HOLDOUT, changes, why) is None
 
 
-INSTALLS = "; iOS installs fell 49.40%; other"
+INSTALLS = (
+    "; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 "
+    "days, first on 2026-11-23; other"
+)
 
 
 @pytest.mark.parametrize(
@@ -410,6 +511,8 @@ def test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks(
         "Run a <check> of <event name> and read the move within <days> days",
         "the log may be incomplete",
         "an investigate sentence",
+        "<scope> is `new <value> players`",
+        "the relation inside_range for a rollback or a pause and none for any other check",
         *ACT_MARKERS,
     ):
         assert fragment in system, fragment

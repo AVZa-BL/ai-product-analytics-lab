@@ -1,0 +1,33 @@
+CAUGHT  [mine] tie-out: a day that differs passes and one that agrees fails  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: a week is compared by its first day only  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]
+CAUGHT  [mine] tie-out: a week counts the sum of its days, not the union  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]
+CAUGHT  [mine] tie-out: a day that the file lacks is read as no players  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: no period in both files passes  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-day-in-both-files]
+CAUGHT  [mine] tie-out: many periods are told as the first alone  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]
+CAUGHT  [mine] tie-out: the periods are not sorted before the first is named  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]
+CAUGHT  [mine] tie-out: a rate breakdown is compared  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]
+CAUGHT  [mine] tie-out: a breakdown with no total row is not refused  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]
+CAUGHT  [mine] tie-out: every row is compared, not the total row  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: a cell that is not whole is written as a fraction  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-cell-that-is-not-whole-is-written-as-a-decimal]
+CAUGHT  [mine] tie-out: a single difference carries the count too  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]
+CAUGHT  [mine] tie-out: the two counts of a difference are swapped  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]
+CAUGHT  [mine] writer: a change from no new players is no entry  <- tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]
+CAUGHT  [mine] gates: a file is read only when its tie-out passed  <- tests/test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so
+CAUGHT  [mine] fit: the sign is read the other way round  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
+CAUGHT  [mine] fit: a change at the move floor is not read  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]
+CAUGHT  [mine] fit: the move floor is read as percent  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]
+CAUGHT  [mine] fit: a segment is read from the whole  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[a-segment]
+CAUGHT  [mine] fit: the entries read are the new players only  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read
+CAUGHT  [mine] fit: a headline that did not move is a move with the new players  <- tests/test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it
+CAUGHT  [mine] fit: the base transition is read  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
+CAUGHT  [mine] tie-out: no day of the windows is read  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]
+CAUGHT  [mine] tie-out: the day before the base is not read  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]
+CAUGHT  [mine] tie-out: the base day is not read  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]
+CAUGHT  [mine] tie-out: the current day is not read  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]
+CAUGHT  [mine] tie-out: a day that the file lacks fails wherever it is  <- tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
+CAUGHT  [mine] tie-out: the last day that the file lacks is named, not the first  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]
+CAUGHT  [mine] tie-out: a day of no players needs a row  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]
+CAUGHT  [mine] tie-out: a lacking day is named in place of its period  <- tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]
+CAUGHT  [mine] writer: a change from no new players is not withheld  <- tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]
+CAUGHT  [mine] fit: the move floor is read from the printed percent  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]
+CAUGHT  [mine] fit: the move floor is taken of the new players, not of the previous ones  <- tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]

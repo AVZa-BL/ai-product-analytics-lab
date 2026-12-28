@@ -166,7 +166,7 @@
  },
  {
   "change": "fit: the move floor is read as percent",
-  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[under-the-move-floor]",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
   "caught": true
  },
  {
@@ -252,6 +252,91 @@
  {
   "change": "fit: a headline that did not move is a move with the new players",
   "caught_by": "test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it",
+  "caught": true
+ },
+ {
+  "change": "a share above the share of the base reads as the same sign whether or not the scope moved",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "an event's scope counts as moved unless it cannot say (`no` reads as moved)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "an event's scope counts as moved unless it did not (`cannot_say` reads as moved)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "an event's fit is read as moved without reading `scope_moved`",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "a segment, which has no `scope_moved`, is read as not moved",
+  "caught_by": "test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "the named-cause row prints the scope of an event for its name",
+  "caught_by": "test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: no day of the windows is read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the day before the base is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the base day is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the current day is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a day that the file lacks fails wherever it is",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the last day that the file lacks is named, not the first",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a day of no players needs a row",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a lacking day is named in place of its period",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+  "caught": true
+ },
+ {
+  "change": "writer: a change from no new players is not withheld",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+  "caught": true
+ },
+ {
+  "change": "fit: the move floor is read from the printed percent",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+  "caught": true
+ },
+ {
+  "change": "fit: the move floor is taken of the new players, not of the previous ones",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
   "caught": true
  }
 ]

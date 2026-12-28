@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_changelog.py",
   "analyst-iv-diagnose/tests/test_events.py"
  ],
- "collected_tests": 75,
+ "collected_tests": 86,
  "examples_passing": 65,
  "red_confirmed": true,
  "green": true,
@@ -149,7 +149,7 @@
   },
   {
    "change": "the gross movement is the scope's alone",
-   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-share4-cannot_say]",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
    "caught": true
   },
   {
@@ -163,7 +163,7 @@
    "caught": true
   },
   {
-   "change": "an event whose scope names no column is related",
+   "change": "an event whose scope matches no cell (names no column, or a value no row holds) is related",
    "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
    "caught": true
   },
@@ -301,6 +301,71 @@
    "change": "the last kind of the closed list is not read",
    "caught_by": "test_changelog.py::test_every_event_kind_of_the_closed_list_is_read",
    "caught": true
+  },
+  {
+   "change": "a share that cannot be judged (a net change under the gross floor) is still given",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "change": "a share that cannot be judged is withheld only when it has the sign of the net change (a negative one is still given)",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[54--45-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "change": "every scope that did not move has no share, not only one that cannot be judged",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+   "caught": true
+  },
+  {
+   "change": "a scope is dropped only when one of its values is in no cell, not when no one cell holds all of them",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[two-values-that-no-cell-holds-together]",
+   "caught": true
+  },
+  {
+   "change": "a scope value is matched without its case (`ios` reads as `iOS`)",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-value-in-another-case]",
+   "caught": true
+  },
+  {
+   "change": "an event's name ends at the first colon followed by a space, and not at the first colon",
+   "caught_by": "test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02]",
+   "caught": true
+  },
+  {
+   "change": "a cell's runs of white space and its line breaks are kept",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+   "caught": true
+  },
+  {
+   "change": "the scope is read without its runs of white space made one space",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-separator-a-tab-and-runs-of-spaces]",
+   "caught": true
+  },
+  {
+   "change": "the event keeps the text of the cell as written and only its name is read from the text with one space for each run",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+   "caught": true
+  },
+  {
+   "change": "a cell is refused for ` | ` only when it holds one (not when it begins with `| ` or ends with ` |`)",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-at-the-end-of-the-scope]",
+   "caught": true
+  },
+  {
+   "change": "a scope that holds ` | ` is read",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-scope]",
+   "caught": true
+  },
+  {
+   "change": "a text that holds ` | ` is read",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-text]",
+   "caught": true
+  },
+  {
+   "change": "the text is tested for ` | ` before its line breaks are made spaces",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-after-a-line-break]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -308,7 +373,8 @@
   "the refusal row start-not-a-day (2026-02-30): it checks parse_day, which tests/test_periods.py holds (a 2026-02-29 refusal row); no change to the reader told it from the start-not-iso row",
   "the candidates assertions at the end of the release-in-the-onset-week test (n_in_L, n_window_scope, n_on_onset_day, chance count 8 of 14): the case candidates test and the chance-count table hold them; the five changes to candidates (every event counts as moved, the overlap window as candidate window, the onset-day count, the chance count's at-least and its days) are all still refused by the case candidates test",
   "the caveat startswith line in the log-span test: the case coverage test holds the whole caveat, and the change that counts one event too many is refused by it",
-  "a leap-year test of the start date (2028-02-29 read, 2027-02-29 refused), dropped before the first run for the same reason as the 2026-02-30 row"
+  "a leap-year test of the start date (2028-02-29 read, 2027-02-29 refused), dropped before the first run for the same reason as the 2026-02-30 row",
+  "the row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test, a copy of the row a-scope-value-in-another-case (platform=ios): every change that the first row refused (the check removed, a scope matched on a looser key) the other rows refuse as well, and the case-insensitive match that only the `ios` row refuses is the case it adds"
  ],
  "contract_changes": [
   {
@@ -334,23 +400,51 @@
    "was": "not defined",
    "now": "the series name ('all' or 'platform=iOS') when the event is read on one series; 'all (the scope names more than one dimension, so the total is read)' for a scope of two dimensions or more",
    "why": "the contract says the total is read, flagged, for such a scope but gives no words"
+  },
+  {
+   "name": "relation.scope_share withheld when scope_moved is cannot_say; a scope that matches no cell has no relation (contract 4.9, 2.6)",
+   "was": "scope_share withheld only under share_floor or for a net change of 0, so a scope under the gross floor printed a share such as 611.1% or -511.1% beside scope_moved cannot_say; only a scope naming a dimension that is not a column had no relation, and a scope naming a value that no cell holds read scope_moved no with a share base of 0.0",
+   "now": "scope_share is also withheld whenever scope_moved is cannot_say (the gross floor), as the shares of a split are; an event whose scope matches no cell of the finest split (a dimension that is not a column, a value that no row holds, a typo such as platform=ios, or values that no one cell holds together) has no relation, like a scope on an unknown dimension, and the log table prints scope not checkable for it",
+   "why": "a share that cannot be judged is no reading of the net change, and the fit of segment_holds_movement read same sign (or does_not_fit) from it; a typo closed the gate at condition 3 with the reason that the scope did not move"
+  },
+  {
+   "name": "changelog cells read with white space as one space (CONTRACT.md 2.2, the text and scope columns)",
+   "was": "the text and scope cells were kept as written, so a line break, a tab or a run of spaces stayed in the name and in the description line",
+   "now": "each run of white space (a line feed, U+2028, a tab, spaces) in the text and in the scope is read as one space, so the ledger, the log table and every check hold the words that the model is shown (ledger.one_line)",
+   "why": "the model is shown an event's name with a line break as a space, so a sentence that writes it as shown was refused by a check that held the raw name and could not be repaired (review finding R2-05)"
+  },
+  {
+   "name": "changelog refusal: a text or a scope that holds ' | ' (CONTRACT.md 2.2 table)",
+   "was": "not refused; the event's description line (id | days | kind | scope | text) was cut at the wrong place by the log table and by four checks that split it again",
+   "now": "refused in the usual form, <file>: row N, column text (or scope): <cell> holds ' | ', which separates the parts of an event; the test is on the cell padded with a space on each side, so a cell that begins with '| ' or ends with ' |' is refused too",
+   "why": "the description line then splits exactly into its five parts, wherever it is split (review finding R2-03); a bar with no spaces around it stays allowed and is escaped by the tables"
+  },
+  {
+   "name": "readers.changelog.event_name (the name rule)",
+   "was": "the reader took the text before the first colon; the checks of verify_binding and verify_figures took the text before the first ': ' of the description line",
+   "now": "one function, event_name(text) = the text before its first colon, trimmed, or the whole text when it has no colon; the reader, the events table (through the gates) and both checks call it. The contract's rule is the reader's, so a name such as 'Maintenance 02:00-04:00 UTC: DB migration' is 'Maintenance 02' in the log table and in every check",
+   "why": "an event with a time of day or a colon with no space in its name had two names, so no sentence about it could pass (review finding R2-04); a sentence that writes the long form of such a name ('Hotfix 02:00-04:00 maintenance precedes ...') is now refused (D13), as the contract's rule gives"
   }
  ],
  "deviations_from_task": [
   "installs_lag is implemented now in events.py (the task said the argument is accepted and unused until the retention pipeline task); the installs task needs no edit of events.py",
   "candidates() takes the relations as a fourth argument (see contract_changes); the stub, flow_check.py and CONTRACT.md were updated",
   "the reader refuses an unknown column and a text with no name, and trims the blanks around the name (the text before its first colon); none is in the contract's phrase list, all are recorded in CONTRACT.md",
-  "no earlier file is edited, so no earlier file is quoted again"
+  "no earlier file is edited, so no earlier file is quoted again",
+  "G2 fixes of the review (R2-03, R2-04, R2-05): the reader reads the text and the scope with white space as one space, refuses a text or scope that holds ' | ', and gives event_name; tests/test_log_pipeline.py (quoted by T27 and T28) has one row text changed from 'a | b' to 'a|b'; verify_binding.py and verify_figures.py (T30) and tables.py (T32) import or take the name from it"
  ],
  "notes_for_later_tasks": [
   "T27: pass onsets in the direction of the headline's movement (find_onset(..., direction='fall') for a fall); the case's Android series rose and has no fall, which is why ev1 and ev4 are reduced relations. Key onsets and installs by series: 'all' and 'dim=value'.",
-  "T27: relations(events, windows, analysis.additive, onsets, installs=...) returns () for a day pair or no split, and omits any event whose scope names a dimension that is not a breakdown column: the log table must say 'scope not checkable' for exactly the events that have no Relation. It returns relations in log order.",
+  "T27: relations(events, windows, analysis.additive, onsets, installs=...) returns () for a day pair or no split, and omits any event whose scope matches no cell of the finest split (a dimension that is not a breakdown column, a value that no row holds, or values that no one cell holds together): the log table must say 'scope not checkable' for exactly the events that have no Relation. It returns relations in log order.",
   "T27: candidates(events, windows, onsets, relations) gives one entry per onsets entry whose onset is a date, in mapping order; pass only series the pipeline wants (all and the dimension values).",
   "T27: coverage(events) assumes a non-empty log (read_changelog never returns one). events.CAVEAT is the sentence with <N>, <D1>, <D2>, equal to gates.TABLE_NOT_SHOWN['log_coverage'][0] (a test holds the equality).",
-  "T27: scope_share is withheld (None) only under the share floor or for a net change of 0; scope_moved may be 'cannot_say' while the share is still given, so wording must read scope_moved first. The reduced relation (no onset date) has in_window 'no', lags, overlaps and installs_lag None, and the three scope stats.",
+  "T27: scope_share is withheld (None) under the share floor and whenever scope_moved is 'cannot_say' (a net change of 0 or under the gross floor), so a share is never given beside cannot_say; scope_share_base is always given. The reduced relation (no onset date) has in_window 'no', lags, overlaps and installs_lag None, and the three scope stats.",
   "The relation's onset field is the OnsetResult as given (onsets.get(series)); a series missing from the mapping reads as OnsetResult('none', None, 0), which prints as no onset.",
   "T34 (installs): no change to events.py is needed; pass installs={series: OnsetResult of the installs' daily cohort sizes}.",
-  "Each pytest process writes the case files once (about 15 s), so the two T26 test files run in about 15 s together."
+  "Each pytest process writes the case files once (about 15 s), so the two T26 test files run in about 15 s together.",
+  "readers.changelog.event_name is the one rule for the name of an event: call it, and do not partition the description line again. The description line of an event splits exactly on ' | ' into its five fields (id, days, kind, scope, text) because the reader refuses a text or scope with ' | '.",
+  "T27 quotes tests/test_log_pipeline.py with the row text 'iOS ramp: a|b staged' (no spaces around the bar) since 'a | b' is now refused by the reader; T28 quotes the same file whole.",
+  "The refusal of a bar is new for any later test that writes a log row whose text or scope has ' | ' in it: write the bar with no spaces, or expect the refusal."
  ],
  "unverified": [
   "tables of three dimensions or more (the finest split read as the crossed cells of all three) were not tried",
@@ -359,6 +453,8 @@
   "installs_lag was tried on onsets written in the test only, not on a retention table",
   "nothing calls relations, candidates or coverage from the pipeline yet, so no entry, no gate and no log table is shown to use them from a run",
   "coverage() of an empty log raises and candidates() counts base.first to current.last without looking at the basis; neither is tested",
-  "the shares of the case were checked against a sum of the breakdown's rows made by a throwaway script, not kept as a test"
+  "the shares of the case were checked against a sum of the breakdown's rows made by a throwaway script, not kept as a test",
+  "the committed contract (the changelog columns and the event entry's description) says nothing of the white-space rule or of the refusal of ' | '; both are recorded as contract changes and CONTRACT.md was not edited here",
+  "a log text with a vertical tab, a form feed or U+0085 was not run (the table reader removes or the same split reads them); the rows run a line feed, U+2028, a tab and runs of spaces"
  ]
 }

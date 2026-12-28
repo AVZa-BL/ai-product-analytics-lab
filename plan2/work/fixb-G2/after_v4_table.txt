@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T32/fence-verify/v4_table.py", line 17, in <module>
+    res = run_diagnosis(request(d), None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py", line 199, in run_diagnosis
+    prepared = prepare(request)
+               ^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py", line 140, in prepare
+    events = read_changelog(inputs.tables["changelog"]) if "changelog" in inputs.tables else None
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py", line 125, in read_changelog
+    raise InputError(message, problems=problems)
+analyst_iv_diagnose.errors.InputError: changelog.csv: row 2, column text: Build 12: login fix | cache purge holds ' | ', which separates the parts of an event

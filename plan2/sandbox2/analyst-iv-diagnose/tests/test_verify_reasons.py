@@ -202,6 +202,7 @@ def test_a_reason_is_typed_as_the_cause_table_says(
             None,
             id="a-thousands-comma-is-no-clause",
         ),
+        pytest.param(f" {SHAPED} \n", None, id="white-space-around-the-sentence-is-no-text"),
         pytest.param(SHAPED.removesuffix("."), "D15 shape", id="no-full-stop"),
         pytest.param(SHAPED.replace("%.", "%; it is the best one."), "D15 shape", id="a-semicolon"),
         pytest.param(SHAPED.replace(" of ", ": "), "D15 shape", id="a-colon"),

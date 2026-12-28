@@ -4,12 +4,15 @@ The case's own log is the fixture of the reading. Every refusal is a small file 
 that each expected message is typed by hand, apart from the code.
 """
 
+import csv
+import io
 from datetime import date
 
 import pytest
 
 from analyst_iv_diagnose.errors import InputError
-from analyst_iv_diagnose.readers.changelog import Event, Scope, read_changelog
+from analyst_iv_diagnose.ledger import one_line
+from analyst_iv_diagnose.readers.changelog import Event, Scope, event_name, read_changelog
 from analyst_iv_diagnose.readers.table import read_table
 from tests.case_data import file_set
 
@@ -18,10 +21,18 @@ HEAD = "start,end,kind,scope,rollout_share,text\n"
 KINDS = "release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change"
 BAD_SCOPE = "is not all or dimension=value pairs joined by ;"
 BAD_DATE = "is not an ISO date (2026-11-23)"
+BAR = "holds ' | ', which separates the parts of an event"
 
 
 def read(text: str) -> tuple[Event, ...]:
     return read_changelog(read_table(NAME, text.encode()))
+
+
+def log_row(scope: str, text: str) -> str:
+    """A log of one event with these scope and text cells, quoted as a CSV writer quotes them."""
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerow(["2026-11-02", "", "release", scope, "", text])
+    return HEAD + out.getvalue()
 
 
 def refusal(text: str) -> InputError:
@@ -119,11 +130,11 @@ def test_the_case_log_is_read_in_file_order():
 def test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order():
     (event,) = read(
         "text,scope,kind,start\n"
-        "Beta :  wave 1: iOS first,platform=iOS;country=US,experiment_ramp,2026-11-02\n"
+        "Beta : wave 1: iOS first,platform=iOS;country=US,experiment_ramp,2026-11-02\n"
     )
     assert (event.end, event.end_given, event.rollout_share) == (date(2026, 11, 2), False, None)
     assert event.scope.pairs == (("platform", "iOS"), ("country", "US"))
-    assert event.text == "Beta :  wave 1: iOS first"
+    assert event.text == "Beta : wave 1: iOS first"
     assert event.name == "Beta"  # up to the first colon, trimmed
 
 
@@ -143,6 +154,47 @@ def test_a_rollout_share_is_kept_as_written_and_an_end_is_kept_when_given():
 def test_every_event_kind_of_the_closed_list_is_read():
     rows = "".join(f"2026-11-02,,{kind},all,,Name\n" for kind in KINDS.split(", "))
     assert [e.kind for e in read(HEAD + rows)] == KINDS.split(", ")
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("Maintenance 02:00-04:00 UTC: DB migration", "Maintenance 02"),
+        ("Hotfix v3:beta rollout", "Hotfix v3"),
+    ],
+)
+def test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows(text, name):
+    (event,) = read(log_row("all", text))
+    assert event.name == event_name(text) == name
+
+
+@pytest.mark.parametrize(
+    ("scope", "text", "read_scope", "read_text", "name"),
+    [
+        pytest.param(
+            "platform=iOS",
+            "Stage 4\nhotfix: canary group",
+            (("platform", "iOS"),),
+            "Stage 4 hotfix: canary group",
+            "Stage 4 hotfix",
+            id="a-line-break",
+        ),
+        pytest.param(
+            "platform=Smart\nTV",
+            "Stage 4\u2028hotfix:\t canary   group",
+            (("platform", "Smart TV"),),
+            "Stage 4 hotfix: canary group",
+            "Stage 4 hotfix",
+            id="a-line-separator-a-tab-and-runs-of-spaces",
+        ),
+    ],
+)
+def test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space(
+    scope, text, read_scope, read_text, name
+):
+    (event,) = read(log_row(scope, text))
+    assert (event.scope.pairs, event.text, event.name) == (read_scope, read_text, name)
+    assert one_line(event.text) == event.text  # what the model is shown is what the verifiers hold
 
 
 @pytest.mark.parametrize(
@@ -279,6 +331,26 @@ def test_two_scopes_intersect_unless_they_hold_different_values_of_one_dimension
             f"{NAME}: row 2, column text: : only a description has no name;"
             " write the event's name, or <name>: <description>",
             id="no-name-before-the-colon",
+        ),
+        pytest.param(
+            HEAD + "2026-11-02,,release,all,,iOS 3.4: new tutorial | SDK update\n",
+            f"{NAME}: row 2, column text: iOS 3.4: new tutorial | SDK update {BAR}",
+            id="a-bar-in-the-text",
+        ),
+        pytest.param(
+            HEAD + '2026-11-02,,release,all,,"Name\n| more"\n',
+            f"{NAME}: row 2, column text: Name\n| more {BAR}",
+            id="a-bar-after-a-line-break",
+        ),
+        pytest.param(
+            HEAD + "2026-11-02,,release,platform=iOS | wk2,,Name\n",
+            f"{NAME}: row 2, column scope: platform=iOS | wk2 {BAR}",
+            id="a-bar-in-the-scope",
+        ),
+        pytest.param(
+            HEAD + "2026-11-02,,release,platform=iOS |,,Name\n",
+            f"{NAME}: row 2, column scope: platform=iOS | {BAR}",
+            id="a-bar-at-the-end-of-the-scope",
         ),
     ],
 )

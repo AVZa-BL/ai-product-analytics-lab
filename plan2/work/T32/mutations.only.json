@@ -1,13 +1,199 @@
 [
  {
-  "change": "gates: a failed identity is never said",
-  "caught_by": "test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears",
+  "change": "tie-out: a day that differs passes and one that agrees fails",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
   "caught": true,
   "run": "mine"
  },
  {
-  "change": "gates: an identity that holds is said to fail",
-  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open",
+  "change": "tie-out: a week is compared by its first day only",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a week counts the sum of its days, not the union",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a day that the file lacks is read as no players",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: no period in both files passes",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-day-in-both-files]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: many periods are told as the first alone",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the periods are not sorted before the first is named",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a rate breakdown is compared",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a breakdown with no total row is not refused",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: every row is compared, not the total row",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a cell that is not whole is written as a fraction",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-cell-that-is-not-whole-is-written-as-a-decimal]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a single difference carries the count too",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the two counts of a difference are swapped",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "writer: a change from no new players is no entry",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "gates: a file is read only when its tie-out passed",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the sign is read the other way round",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: a change at the move floor is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the move floor is read as percent",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: a segment is read from the whole",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[a-segment]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the entries read are the new players only",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: a headline that did not move is a move with the new players",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the base transition is read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: no day of the windows is read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the day before the base is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the base day is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the current day is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a day that the file lacks fails wherever it is",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: the last day that the file lacks is named, not the first",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a day of no players needs a row",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "tie-out: a lacking day is named in place of its period",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "writer: a change from no new players is not withheld",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the move floor is read from the printed percent",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]",
+  "caught": true,
+  "run": "mine"
+ },
+ {
+  "change": "fit: the move floor is taken of the new players, not of the previous ones",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor]",
   "caught": true,
   "run": "mine"
  }

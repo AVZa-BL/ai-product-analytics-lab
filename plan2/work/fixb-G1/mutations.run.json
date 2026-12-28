@@ -1,0 +1,9 @@
+[
+ {
+  "task": "T26",
+  "change": "a share that cannot be judged is withheld only when it is a share of the same sign (a negative one is still given)",
+  "caught": true,
+  "caught_by": "test_the_floors_of_the_share_of_a_scope[54--45-None-cannot_say]",
+  "last": "1 failed, 13 passed in 14.06s"
+ }
+]

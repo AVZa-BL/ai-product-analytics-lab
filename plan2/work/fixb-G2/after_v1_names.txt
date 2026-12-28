@@ -1,0 +1,12 @@
+[identical names] ev1 name='Zeta build 7': 'Zeta build 7 precedes the onset of iOS by 6 days.'
+      (no problems)
+[identical names] ev2 name='Zeta build 7': 'Zeta build 7 precedes the onset of iOS by 4 days.'
+      (no problems)
+[prefix names] ev1 name='Zeta build 7': 'Zeta build 7 precedes the onset of iOS by 6 days.'
+      (no problems)
+[prefix names] ev2 name='Zeta build 7.1': 'Zeta build 7.1 precedes the onset of iOS by 4 days.'
+      (no problems)
+[longer first] ev1 name='Zeta build 7.1': 'Zeta build 7.1 precedes the onset of iOS by 6 days.'
+      (no problems)
+[longer first] ev2 name='Zeta build 7': 'Zeta build 7 precedes the onset of iOS by 4 days.'
+      (no problems)

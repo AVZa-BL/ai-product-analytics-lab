@@ -1,0 +1,29 @@
+[R2-03 pipe in description] reader name='Build 12'  verifier name='cache purge'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Build 12: login fix | cache purge'
+   sentence 'Build 12 precedes the onset of iOS by 4 days.'
+        D13 frame: the sentence begins with `Build 12 precedes the onset of`; a sentence about ev1 begins with its name, cache purge, which `The release` may precede
+   sentence 'cache purge precedes the onset of iOS by 4 days.'
+        (no problems)
+[R2-04 colon no space] reader name='Hotfix 02'  verifier name='Hotfix 02:00-04:00 maintenance'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Hotfix 02:00-04:00 maintenance: DB migration'
+   sentence 'Hotfix 02 precedes the onset of iOS by 4 days.'
+        D2 figure: 02 is not 1 (E177), 4 (E156) at the stated rounding; it is a figure of E38, which the sentence does not cite; cite that entry, or change the number
+        D13 frame: the sentence begins with `Hotfix 02 precedes the onset o`; a sentence about ev1 begins with its name, Hotfix 02:00-04:00 maintenance, which `The release` may precede
+   sentence 'Hotfix 02:00-04:00 maintenance precedes the onset of iOS by 4 days.'
+        (no problems)
+[R2-04 name with colon no space, no description] reader name='Hotfix v3'  verifier name='Hotfix v3:beta rollout'
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Hotfix v3:beta rollout'
+   sentence 'Hotfix v3 precedes the onset of iOS by 4 days.'
+        D13 frame: the sentence begins with `Hotfix v3 precedes the onset o`; a sentence about ev1 begins with its name, Hotfix v3:beta rollout, which `The release` may precede
+   sentence 'Hotfix v3:beta rollout precedes the onset of iOS by 4 days.'
+        (no problems)
+=== space before colon
+[R2-04 space before colon] reader name='Nightly 9'  verifier name='Nightly 9 '
+   description entry: 'ev1 | 2026-11-19 | release | platform=iOS | Nightly 9 : retry patch'
+   sentence 'Nightly 9 precedes the onset of iOS by 4 days.'
+        D2 figure: 9 is not 1 (E177), 4 (E156) at the stated rounding; quote the figure as the evidence writes it
+        D13 frame: the sentence begins with `Nightly 9 precedes the onset o`; a sentence about ev1 begins with its name, Nightly 9 , which `The release` may precede
+   sentence 'Nightly 9  precedes the onset of iOS by 4 days.'
+        D13 frame: the sentence begins with `Nightly 9 precedes the onset o`; a sentence about ev1 begins with its name, Nightly 9 , which `The release` may precede
+   sentence 'Nightly 9   precedes the onset of iOS by 4 days.'
+        D13 frame: the sentence begins with `Nightly 9 precedes the onset o`; a sentence about ev1 begins with its name, Nightly 9 , which `The release` may precede

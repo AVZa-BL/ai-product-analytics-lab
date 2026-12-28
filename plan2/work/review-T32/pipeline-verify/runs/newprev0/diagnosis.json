@@ -2702,7 +2702,7 @@
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new_change_pct\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E185",

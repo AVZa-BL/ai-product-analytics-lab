@@ -19,7 +19,10 @@ dated <date>, <N> days after the onset of <series>`, by the sign of `lag_start`)
 the candidates (`is one of <N> listed events, ...`). Each figure, date, scope and series of a
 frame is the one the entry it names holds; `days` reads `day` after the figure 1; the lag and the
 filter need the evidence level 1, `in_window` and `scope_moved` both `yes`; the filter ends with one
-of the three clauses about the installs, whose slots a later check reads.
+of the three clauses about the installs, whose slots a later check reads. The check of reasons and
+actions reads the F3 clause of an action by `lag_frame`, the way a sentence about the event is read,
+and the check of the gates finds the frames that place an event before the onset by
+`BEFORE_ONSET`, in the same normal text.
 
 A problem line starts with the words that name its fault, which the rows of the rules assert; a
 sentence has at most MAX_PROBLEM_LINES lines and then one that counts the rest. A line names
@@ -46,6 +49,7 @@ from analyst_iv_diagnose.draft import (
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, parse
 from analyst_iv_diagnose.problems import Problem
+from analyst_iv_diagnose.readers.changelog import event_name
 from analyst_iv_diagnose.verify_figures import _without_quotations
 
 # The typed fields each kind may fill; every other restricted field must be `none`.
@@ -90,10 +94,11 @@ _END: Final = r"(?=\s*[,;]|\s+and\s|$)"  # a frame ends before a join or at the 
 _WORD: Final = re.compile(r"\w+(?:[.'-]\w+)*")
 _SMALL: Final = frozenset({"a", "an", "the", "with", "and", "of", "for", "in", "on", "to"})
 _NOT_READ: Final = re.compile(r"the (?:daily )?installs of the scope were not read")
-_INSTALLS: Final = re.compile(
+INSTALLS: Final = re.compile(
     rf"[^;]+? installs (?:fell [0-9][0-9.,]*\s*% and were below|rose [0-9][0-9.,]*\s*% and were "
     rf"above) the same weekday of the base week on [0-9]+ of the [0-9]+ days?, first on {_DATE}"
 )
+_PRECEDES: Final = "precedes the onset of"
 # The frames, in the order they are tried: the longer `is dated` first.
 _FRAMES: Final = (
     (
@@ -104,7 +109,7 @@ _FRAMES: Final = (
     ("F1", rf"is dated (?P<date>{_DATE})(?!\w)"),
     ("F3", rf"is dated on the onset day of (?P<series>.+?){_END}"),
     ("F2", rf"has scope (?P<scope>.+?){_END}"),
-    ("F3", r"precedes the onset of (?P<series>.+?) by (?P<n>[0-9]+) (?P<day>days?)(?!\w)"),
+    ("F3", rf"{_PRECEDES} (?P<series>.+?) by (?P<n>[0-9]+) (?P<day>days?)(?!\w)"),
     (
         "F4",
         r"is one of (?P<n>[0-9]+) listed events, (?P<k1>[0-9]+) of them within (?P<l>[0-9]+) "
@@ -115,8 +120,20 @@ _FRAMES: Final = (
     ),
 )
 _FRAME_PATTERNS: Final = tuple((name, re.compile(text, re.IGNORECASE)) for name, text in _FRAMES)
+# The frames that place an event before the onset (F3 above 0 and F4), and the two forms of F3 that
+# no reason may hold: searched in the text as `squeezed` gives it, in any case.
+BEFORE_ONSET: Final = re.compile(
+    rf"\b{_PRECEDES}\b|\bis one of \d+ listed events?\b", re.IGNORECASE
+)
+LAG_WORDS: Final = re.compile(rf"\b(?:{_PRECEDES}|is dated on the onset day of)\b", re.IGNORECASE)
 
 _Line = tuple[str, str]  # a problem line: the rule id and the message
+
+
+def squeezed(text: str) -> str:
+    """The text with each run of white space (a no-break space, a line break) as one space: the
+    text that the frames are read in."""
+    return " ".join(text.split())
 
 
 @dataclass(frozen=True)
@@ -159,7 +176,7 @@ def _events(ledger: Ledger) -> list[_Event]:
         kind = fields[2].replace("_", " ") if len(fields) > 2 else ""
         dates = fields[1] if len(fields) > 1 else ""
         words = frozenset(_WORD.findall(f"{kind} {fields[-1]}".casefold()))
-        found.append(_Event(keys["ev"], scope, fields[-1].partition(": ")[0], dates, kind, words))
+        found.append(_Event(keys["ev"], scope, event_name(fields[-1]), dates, kind, words))
     return found
 
 
@@ -176,11 +193,13 @@ def _names(
 ) -> tuple[list[_Line], set[str]]:
     """The segments and events that the text writes and the sentence does not declare, and the
     events it writes. The quotations of the brief are the brief's words, and the names of the events
-    are taken out of the text first, so that the `iOS` of `iOS 3.4` is no segment."""
+    are taken out of the text first, so that the `iOS` of `iOS 3.4` is no segment. The longest
+    name is taken first, so that `iOS 3.4.1` is not read as `iOS 3.4`, and of events that carry one
+    name the declared one is, so that a name that two events share is the declared event's."""
     lines: list[_Line] = []
     text = _without_quotations(sentence.text, brief)
     written: set[str] = set()
-    for event in events:
+    for event in sorted(events, key=lambda e: (-len(e.name), e.id != sentence.event)):
         if _whole(event.name).search(text):
             written.add(event.id)
             text = _whole(event.name).sub(" ", text)
@@ -696,7 +715,7 @@ def _filter(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
     lines += _day("the window of L days", str(given["l"]), str(given["ld"]))
     lines += _day("the days checked", str(given["b"]), str(given["bd"]))
     clause = given["installs"]
-    if clause is None or not (_NOT_READ.fullmatch(clause) or _INSTALLS.fullmatch(clause)):
+    if clause is None or not (_NOT_READ.fullmatch(clause) or INSTALLS.fullmatch(clause)):
         lines.append(
             (
                 "D13",
@@ -726,6 +745,40 @@ def _frame(reading: _Reading, name: str, given: Mapping[str, str | None]) -> lis
     return _lag(reading, given) if name in ("F3", "F6") else _filter(reading, given)
 
 
+def _reading(sentence: Sentence, event: _Event, held: list[_Cited]) -> _Reading:
+    """The frames of the sentence are read against the series of the event's relation: the
+    sentence's own segment, else `all`, else the first."""
+    segs = {c.keys["seg"] for c in held if c.family == "relation" and c.keys["ev"] == event.id}
+    seg = next((s for s in (sentence.segment, "all") if s in segs), min(segs, default=None))
+    return _Reading(sentence, event, held, seg)
+
+
+def _begin(event: _Event, text: str) -> re.Match[str] | None:
+    """The name of the event at the start of a text, which `The <kind>` may precede."""
+    noun = f"(?i:the {re.escape(event.kind)}) " if event.kind else ""
+    return re.compile(rf"(?:{noun})?{re.escape(event.name)}(?!\w)", re.IGNORECASE).match(text)
+
+
+def lag_frame(sentence: Sentence, ledger: Ledger, ev: str, clause: str) -> list[_Line] | None:
+    """The D13 lines of a clause that is the F3 frame of the event `ev` (its name, then
+    `precedes the onset of <series> by <N> days` or `is dated on the onset day of <series>`, and
+    nothing else), read as a sentence about the event reads it: the figure against the lag, `day`
+    or `days`, the series (the evidence level is the gate's, which an action needs open). None when
+    the clause is no F3 frame, however much of it is."""
+    event = next((e for e in _events(ledger) if e.id == ev), None)
+    text = squeezed(clause).removesuffix(".")
+    begin = None if event is None else _begin(event, text)
+    if event is None or begin is None:
+        return None
+    rest = text[begin.end() :].lstrip()
+    for name, pattern in _FRAME_PATTERNS:
+        if name == "F3" and (match := pattern.fullmatch(rest)):
+            reading = _reading(sentence, event, _held(ledger))
+            given = defaultdict(lambda: None, match.groupdict())
+            return _lag(reading, given)
+    return None
+
+
 def _frames(
     sentence: Sentence,
     cited: list[_Cited],
@@ -743,12 +796,9 @@ def _frames(
     event = next((e for e in events if ids and e.id == ids[0]), None)
     if event is None:
         return []
-    segs = {c.keys["seg"] for c in held if c.family == "relation" and c.keys["ev"] == event.id}
-    seg = next((s for s in (sentence.segment, "all") if s in segs), min(segs, default=None))
-    reading = _Reading(sentence, event, held, seg)
-    text = " ".join(sentence.text.split()).removesuffix(".")
-    noun = f"(?i:the {re.escape(event.kind)}) " if event.kind else ""
-    begin = re.compile(rf"(?:{noun})?{re.escape(event.name)}(?!\w)", re.IGNORECASE).match(text)
+    reading = _reading(sentence, event, held)
+    text = squeezed(sentence.text).removesuffix(".")
+    begin = _begin(event, text)
     if begin is None:
         return [
             (

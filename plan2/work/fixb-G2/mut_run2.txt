@@ -1,0 +1,8 @@
+1 T26 CAUGHT tests/test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02] | an event's name ends at the first colon followed by a space, not at the first colon
+9 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names] | the names of the events are taken out of the text in file order
+10 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names] | the longest name is taken first and of two events with one name the first in the file
+11 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter] | of the names, the declared event's is taken first and the longest not first
+12 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first] | the shortest name is taken first
+13 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name] | check 3 reads an event's name up to the first colon followed by a space
+14 T30 CAUGHT tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name] | check 2 reads an event's name up to the first colon followed by a space
+15 T32 CAUGHT tests/test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named] | the named-cause row takes the scope of an event for its name

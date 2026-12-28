@@ -1,0 +1,287 @@
+[
+ {
+  "change": "tie-out: a day that differs passes and one that agrees fails",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a week is compared by its first day only",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a week counts the sum of its days, not the union",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-week-counts-the-players-of-its-days-once]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a day that the file lacks is read as no players",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "tie-out: no period in both files passes",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-day-in-both-files]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: many periods are told as the first alone",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the periods are not sorted before the first is named",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[two-days-differ-and-the-first-is-named]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a rate breakdown is compared",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a breakdown with no total row is not refused",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: every row is compared, not the total row",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a cell that is not whole is written as a fraction",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-cell-that-is-not-whole-is-written-as-a-decimal]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: a single difference carries the count too",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]",
+  "caught": true
+ },
+ {
+  "change": "tie-out: the two counts of a difference are swapped",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-day-that-differs]",
+  "caught": true
+ },
+ {
+  "change": "pipeline: the players file is not given to the checks",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_day_that_does_not_tie_out_withholds_the_lifecycle_and_allows_fix_tracking",
+  "caught": true
+ },
+ {
+  "change": "pipeline: the transitions are not given to the run",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: the entries are written on a basis that offers no lifecycle",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle",
+  "caught": true
+ },
+ {
+  "change": "writer: the base transition has the previous figures of the current one",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: the two transitions are read the other way round",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: the change is before less after",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: the change in new players is over the new players now",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: a change from no new players is no entry",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+  "caught": true
+ },
+ {
+  "change": "writer: the change from no new players is not guarded",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+  "caught": true
+ },
+ {
+  "change": "writer: the previous quick ratio is the current one",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: the identities read yes when they fail",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "writer: a flow is told against the previous one the other way round",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+  "caught": true
+ },
+ {
+  "change": "gates: a basis with no lifecycle is never said",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle",
+  "caught": true
+ },
+ {
+  "change": "gates: a basis with no lifecycle is said without a players file",
+  "caught_by": "test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+  "caught": true
+ },
+ {
+  "change": "gates: a file is read only when its tie-out passed",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so",
+  "caught": true
+ },
+ {
+  "change": "gates: a failed identity is never said",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears",
+  "caught": true
+ },
+ {
+  "change": "gates: an identity that holds is said to fail",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open",
+  "caught": true
+ },
+ {
+  "change": "gates: the blockers of the lifecycle are not asked for",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle",
+  "caught": true
+ },
+ {
+  "change": "fit: the sign is read the other way round",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]",
+  "caught": true
+ },
+ {
+  "change": "fit: a change at the move floor is not read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]",
+  "caught": true
+ },
+ {
+  "change": "fit: the move floor is read as percent",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[under-the-move-floor]",
+  "caught": true
+ },
+ {
+  "change": "fit: a segment is read from the whole",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[a-segment]",
+  "caught": true
+ },
+ {
+  "change": "fit: the entries read are the new players only",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read",
+  "caught": true
+ },
+ {
+  "change": "fit: the base transition is read",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]",
+  "caught": true
+ },
+ {
+  "change": "table: the two windows are in the other order",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where",
+  "caught": true
+ },
+ {
+  "change": "table: a withheld cell does not say which check",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld",
+  "caught": true
+ },
+ {
+  "change": "table: the statistic is written with its underscores",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where",
+  "caught": true
+ },
+ {
+  "change": "report: the lifecycle is not printed",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld",
+  "caught": true
+ },
+ {
+  "change": "report: the lifecycle comes after the events",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where",
+  "caught": true
+ },
+ {
+  "change": "command: the players file has no flag",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_command_reads_the_players_and_prints_the_lifecycle_after_where",
+  "caught": true
+ },
+ {
+  "change": "words: one form of the list is not refused",
+  "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:settled]",
+  "caught": true
+ },
+ {
+  "change": "words: churn is refused with the check cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:3:D19-lifecycle-pass]",
+  "caught": true
+ },
+ {
+  "change": "words: churn is never refused",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:5:D19-lifecycle-fail]",
+  "caught": true
+ },
+ {
+  "change": "words: churned is not a form of churn",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[lifecycle:5:D19-lifecycle-fail]",
+  "caught": true
+ },
+ {
+  "change": "words: the words are refused in a sentence that cites no flow",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-dates]",
+  "caught": true
+ },
+ {
+  "change": "words: the check of the lifecycle is not run",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-flows]",
+  "caught": true
+ },
+ {
+  "change": "words: the problem carries another rule",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows[about-the-flows]",
+  "caught": true
+ },
+ {
+  "change": "fit: a headline that did not move is a move with the new players",
+  "caught_by": "test_lifecycle_pipeline.py::test_a_headline_that_did_not_move_has_no_new_players_moving_with_it",
+  "caught": true
+ },
+ {
+  "change": "a share above the share of the base reads as the same sign whether or not the scope moved",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "an event's scope counts as moved unless it cannot say (`no` reads as moved)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "an event's scope counts as moved unless it did not (`cannot_say` reads as moved)",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "an event's fit is read as moved without reading `scope_moved`",
+  "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+  "caught": true
+ },
+ {
+  "change": "a segment, which has no `scope_moved`, is read as not moved",
+  "caught_by": "test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+  "caught": true
+ },
+ {
+  "change": "the named-cause row prints the scope of an event for its name",
+  "caught_by": "test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named]",
+  "caught": true
+ }
+]

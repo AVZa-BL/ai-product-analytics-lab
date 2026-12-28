@@ -1,0 +1,10 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-ex0c_qg1
+rows 126 case rows compared 42 differences 0
+[base] PASS
+[E1 trailing clause, story (no marker)] PASS  <<< wanted FAIL
+[E2 story in scope slot] PASS  <<< wanted FAIL
+[E3 purpose marker 'to win back' in trailing clause] PASS  <<< wanted FAIL
+[E4 marker 'so that' trailing] PASS  <<< wanted FAIL
+[E5 marker 'so that' trailing] PASS  <<< wanted FAIL
+[E6 trailing 'that' plain] PASS  <<< wanted FAIL
+[E7 in-scope 'in order to' scope slot] PASS  <<< wanted FAIL

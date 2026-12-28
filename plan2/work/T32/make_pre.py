@@ -37,9 +37,12 @@ edit("quality.py",
     retention table and the players file are not read by any check yet. `changelog` is the rows of
     the change log, `None` when no log was given.
 """),
- ("        _players_tie_out(players, breakdown),\n", '        _check("players_tie_out", "not_checkable", "no players file was given"),\n'))
+ ("        _players_tie_out(players, breakdown, windows),\n", '        _check("players_tie_out", "not_checkable", "no players file was given"),\n'))
 cut("quality.py", "\n\ndef _players_tie_out(")
 edit("computed_table.py",
+ ('# a value written as an entry with no text: a share under its floor, a change from no one\n_BLANK: Final[str] = ""\n', '_BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor\n'),
+ ('{("split", "share_of_change"), ("relation", "scope_share"), ("lifecycle", "new_change_pct")}', '{("split", "share_of_change"), ("relation", "scope_share")}'),
+ ('"""The ids of the entries a failed check withholds and of those written with no text."""', '"""The ids of the entries a failed check or a share floor withholds."""'),
  ("from analyst_iv_diagnose.lifecycle import METRIC, Transition, lifecycle_offered\n", ""),
  ("    lifecycle: tuple[Transition, Transition] | None = None  # the current window's, then the base's\n", "    lifecycle: tuple[object, ...] | None = None\n"),
  ('NOT_YET: Final[Mapping[str, str]] = {\n', 'NOT_YET: Final[Mapping[str, str]] = {\n    "lifecycle": "lifecycle",\n'),
@@ -67,7 +70,7 @@ edit("hypotheses.py",
  ('UNDER_MOVE_FLOOR: Final = "installs changed by less than the move floor"\n', ""),
  ("    UNDER_MOVE_FLOOR,\n)", '    "installs changed by less than the move floor",\n)'),
  ('    if predicts == "new_players_move_with_movement":\n        return _read_new_players(ledger, scope)\n', ""))
-cut("hypotheses.py", "def _read_new_players(", "def _split_of(")
+cut("hypotheses.py", "# The entries the fit of the new players reads", "def _split_of(")
 edit("tables.py",
  ("# named_cause_row, free_text_notice, lifecycle_table.", "# named_cause_row, free_text_notice."),
  ("from analyst_iv_diagnose.lifecycle import METRIC\n", ""),

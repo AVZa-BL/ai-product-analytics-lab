@@ -1,0 +1,2022 @@
+{
+ "form:absence_forms:no event": [
+  "D13 absence form ('no event') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:no events": [
+  "D13 absence form ('no events') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:no listed event": [
+  "D13 absence form ('no listed event') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:no listed events": [
+  "D13 absence form ('no listed events') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:no logged": [
+  "D13 absence form ('no logged') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:none of the listed": [
+  "D13 absence form ('none of the listed') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`",
+  "D6 quantifier ('none of') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:absence_forms:nothing in the log": [
+  "D13 absence form ('nothing in the log') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:absence_forms:the log has no": [
+  "D13 absence form ('the log has no') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "form:causal:are behind": [
+  "D14 causal wording ('are behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:as a result": [
+  "D14 causal wording ('as a result') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:associated with": [
+  "D14 causal wording ('associated with') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:attributable to": [
+  "D14 causal wording ('attributable to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:attribute to": [
+  "D14 causal wording ('attribute to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:attributed to": [
+  "D14 causal wording ('attributed to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:attributes to": [
+  "D14 causal wording ('attributes to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:attributing to": [
+  "D14 causal wording ('attributing to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:because": [
+  "D14 causal wording ('because') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:because of": [
+  "D14 causal wording ('because') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:being behind": [
+  "D14 causal wording ('being behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:blame": [
+  "D14 causal wording ('blame') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:blamed": [
+  "D14 causal wording ('blamed') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:blames": [
+  "D14 causal wording ('blames') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:blaming": [
+  "D14 causal wording ('blaming') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:boost": [
+  "D14 causal wording ('boost') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:boosted": [
+  "D14 causal wording ('boosted') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:boosting": [
+  "D14 causal wording ('boosting') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:boosts": [
+  "D14 causal wording ('boosts') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:came from": [
+  "D14 causal wording ('came from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:cause": [
+  "D14 causal wording ('cause') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:caused": [
+  "D14 causal wording ('caused') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:causes": [
+  "D14 causal wording ('causes') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:causing": [
+  "D14 causal wording ('causing') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:come from": [
+  "D14 causal wording ('come from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:comes from": [
+  "D14 causal wording ('comes from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:coming from": [
+  "D14 causal wording ('coming from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:contribute to": [
+  "D14 causal wording ('contribute to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:contributed to": [
+  "D14 causal wording ('contributed to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:contributes to": [
+  "D14 causal wording ('contributes to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:contributing to": [
+  "D14 causal wording ('contributing to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:culprit": [
+  "D14 causal wording ('culprit') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:drive": [
+  "D14 causal wording ('drive') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:driven": [
+  "D14 causal wording ('driven') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:driven by": [
+  "D14 causal wording ('driven') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:drives": [
+  "D14 causal wording ('drives') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:driving": [
+  "D14 causal wording ('driving') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:drove": [
+  "D14 causal wording ('drove') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:due to": [
+  "D14 causal wording ('due to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:effect of": [
+  "D14 causal wording ('effect of') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:explain": [
+  "D14 causal wording ('explain') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:explained": [
+  "D14 causal wording ('explained') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:explained by": [
+  "D14 causal wording ('explained') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:explaining": [
+  "D14 causal wording ('explaining') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:explains": [
+  "D14 causal wording ('explains') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:gave rise to": [
+  "D14 causal wording ('gave rise to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:give rise to": [
+  "D14 causal wording ('give rise to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:gives rise to": [
+  "D14 causal wording ('gives rise to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:giving rise to": [
+  "D14 causal wording ('giving rise to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:hurt": [
+  "D14 causal wording ('hurt') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:hurting": [
+  "D14 causal wording ('hurting') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:hurts": [
+  "D14 causal wording ('hurts') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:impact of": [
+  "D14 causal wording ('impact of') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:in response to": [
+  "D14 causal wording ('in response to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:involved in": [
+  "D14 causal wording ('involved in') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:is behind": [
+  "D14 causal wording ('is behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:is why": [
+  "D14 causal wording ('is why') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:lead to": [
+  "D14 causal wording ('lead to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:leading to": [
+  "D14 causal wording ('leading to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:leads to": [
+  "D14 causal wording ('leads to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:led to": [
+  "D14 causal wording ('led to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:lift": [
+  "D14 causal wording ('lift') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:lifted": [
+  "D14 causal wording ('lifted') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:lifting": [
+  "D14 causal wording ('lifting') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:lifts": [
+  "D14 causal wording ('lifts') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:linked to": [
+  "D14 causal wording ('linked to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:owing to": [
+  "D14 causal wording ('owing to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:point to": [
+  "D14 causal wording ('point to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:pointed to": [
+  "D14 causal wording ('pointed to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:pointing to": [
+  "D14 causal wording ('pointing to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:points to": [
+  "D14 causal wording ('points to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:reduce": [
+  "D14 causal wording ('reduce') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:reduced": [
+  "D14 causal wording ('reduced') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:reduces": [
+  "D14 causal wording ('reduces') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:reducing": [
+  "D14 causal wording ('reducing') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:responsible for": [
+  "D14 causal wording ('responsible for') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:result in": [
+  "D14 causal wording ('result in') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:resulted in": [
+  "D14 causal wording ('resulted in') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:resulting in": [
+  "D14 causal wording ('resulting in') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:results in": [
+  "D14 causal wording ('results in') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:stem from": [
+  "D14 causal wording ('stem from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:stemmed from": [
+  "D14 causal wording ('stemmed from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:stemming from": [
+  "D14 causal wording ('stemming from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:stems from": [
+  "D14 causal wording ('stems from') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:suggest": [
+  "D14 causal wording ('suggest') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:suggested": [
+  "D14 causal wording ('suggested') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:suggesting": [
+  "D14 causal wording ('suggesting') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:suggests": [
+  "D14 causal wording ('suggests') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:thanks to": [
+  "D14 causal wording ('thanks to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:the reason": [
+  "D14 causal wording ('the reason') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:tied to": [
+  "D14 causal wording ('tied to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:trigger": [
+  "D14 causal wording ('trigger') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:triggered": [
+  "D14 causal wording ('triggered') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:triggering": [
+  "D14 causal wording ('triggering') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:triggers": [
+  "D14 causal wording ('triggers') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:was behind": [
+  "D14 causal wording ('was behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:causal:were behind": [
+  "D14 causal wording ('were behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 cause kind release_content declares an event",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:closed_world:SDK": [
+  "D12 cause word without an event ('sdk') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:SDKs": [
+  "D12 cause word without an event ('sdks') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:acquisition": [
+  "D12 cause word without an event ('acquisition') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:advertisement": [
+  "D12 cause word without an event ('advertisement') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:advertisements": [
+  "D12 cause word without an event ('advertisements') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:advertising": [
+  "D12 cause word without an event ('advertising') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:bot": [
+  "D12 cause word without an event ('bot') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:bots": [
+  "D12 cause word without an event ('bots') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:bug": [
+  "D12 cause word without an event ('bug') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:bugs": [
+  "D12 cause word without an event ('bugs') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:build": [
+  "D12 cause word without an event ('build') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:builds": [
+  "D12 cause word without an event ('builds') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:campaign": [
+  "D12 cause word without an event ('campaign') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:campaigns": [
+  "D12 cause word without an event ('campaigns') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:competitor": [
+  "D12 cause word without an event ('competitor') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:competitors": [
+  "D12 cause word without an event ('competitors') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:definition change": [
+  "D12 cause word without an event ('definition change') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:definition changes": [
+  "D12 cause word without an event ('definition changes') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:deploy": [
+  "D12 cause word without an event ('deploy') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:deployed": [
+  "D12 cause word without an event ('deployed') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:deploying": [
+  "D12 cause word without an event ('deploying') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:deploys": [
+  "D12 cause word without an event ('deploys') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:discount": [
+  "D12 cause word without an event ('discount') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:discounted": [
+  "D12 cause word without an event ('discounted') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:discounts": [
+  "D12 cause word without an event ('discounts') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:feature": [
+  "D12 cause word without an event ('feature') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:features": [
+  "D12 cause word without an event ('features') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:go live": [
+  "D12 cause word without an event ('go live') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:goes live": [
+  "D12 cause word without an event ('goes live') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:going live": [
+  "D12 cause word without an event ('going live') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:holiday": [
+  "D12 cause word without an event ('holiday') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:holidays": [
+  "D12 cause word without an event ('holidays') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:launch": [
+  "D12 cause word without an event ('launch') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:launched": [
+  "D12 cause word without an event ('launched') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:launches": [
+  "D12 cause word without an event ('launches') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:launching": [
+  "D12 cause word without an event ('launching') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:live event": [
+  "D12 cause word without an event ('live event') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:live events": [
+  "D12 cause word without an event ('live events') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:logging": [
+  "D12 cause word without an event ('logging') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:news": [
+  "D12 cause word without an event ('news') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:offer": [
+  "D12 cause word without an event ('offer') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:offered": [
+  "D12 cause word without an event ('offered') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:offering": [
+  "D12 cause word without an event ('offering') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:offers": [
+  "D12 cause word without an event ('offers') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:onboarding": [
+  "D12 cause word without an event ('onboarding') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:outage": [
+  "D12 cause word without an event ('outage') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:outages": [
+  "D12 cause word without an event ('outages') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:patch": [
+  "D12 cause word without an event ('patch') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:patched": [
+  "D12 cause word without an event ('patched') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:patches": [
+  "D12 cause word without an event ('patches') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:patching": [
+  "D12 cause word without an event ('patching') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:payday": [
+  "D12 cause word without an event ('payday') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:paydays": [
+  "D12 cause word without an event ('paydays') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:promotion": [
+  "D12 cause word without an event ('promotion') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:promotions": [
+  "D12 cause word without an event ('promotions') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:push": [
+  "D12 cause word without an event ('push') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:pushed": [
+  "D12 cause word without an event ('pushed') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:pushes": [
+  "D12 cause word without an event ('pushes') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:pushing": [
+  "D12 cause word without an event ('pushing') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:redesign": [
+  "D12 cause word without an event ('redesign') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:redesigned": [
+  "D12 cause word without an event ('redesigned') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:redesigning": [
+  "D12 cause word without an event ('redesigning') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:redesigns": [
+  "D12 cause word without an event ('redesigns') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:release": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:released": [
+  "D12 cause word without an event ('released') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:releases": [
+  "D12 cause word without an event ('releases') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:releasing": [
+  "D12 cause word without an event ('releasing') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:roll out": [
+  "D12 cause word without an event ('roll out') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:rolled out": [
+  "D12 cause word without an event ('rolled out') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:rolling out": [
+  "D12 cause word without an event ('rolling out') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:rollout": [
+  "D12 cause word without an event ('rollout') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:rollouts": [
+  "D12 cause word without an event ('rollouts') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:rolls out": [
+  "D12 cause word without an event ('rolls out') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:sale": [
+  "D12 cause word without an event ('sale') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:sales": [
+  "D12 cause word without an event ('sales') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:season": [
+  "D12 cause word without an event ('season') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:seasonal": [
+  "D12 cause word without an event ('seasonal') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:seasons": [
+  "D12 cause word without an event ('seasons') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:ship": [
+  "D12 cause word without an event ('ship') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:shipped": [
+  "D12 cause word without an event ('shipped') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:shipping": [
+  "D12 cause word without an event ('shipping') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:ships": [
+  "D12 cause word without an event ('ships') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:store featuring": [
+  "D12 cause word without an event ('store featuring') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:telemetry": [
+  "D12 cause word without an event ('telemetry') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:tracking change": [
+  "D12 cause word without an event ('tracking change') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:tracking changes": [
+  "D12 cause word without an event ('tracking changes') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:tutorial": [
+  "D12 cause word without an event ('tutorial') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:tutorials": [
+  "D12 cause word without an event ('tutorials') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:update": [
+  "D12 cause word without an event ('update') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:updated": [
+  "D12 cause word without an event ('updated') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:updates": [
+  "D12 cause word without an event ('updates') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:updating": [
+  "D12 cause word without an event ('updating') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:version": [
+  "D12 cause word without an event ('version') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:versions": [
+  "D12 cause word without an event ('versions') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:closed_world:went live": [
+  "D12 cause word without an event ('went live') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "form:confidence:apparently": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('apparently') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:certainly": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('certainly') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:clearly": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('clearly') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:definitely": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('definitely') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:evidently": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('evidently') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:likely": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('likely') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:obviously": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('obviously') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:plausible": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('plausible') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:plausibly": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('plausibly') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:presumably": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('presumably') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:probable": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('probable') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:probably": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('probably') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:surely": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('surely') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:undoubtedly": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('undoubtedly') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:confidence:unlikely": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened",
+  "D14 confidence wording ('unlikely') is refused: write the figure and the check, not how sure it is"
+ ],
+ "form:counterfactual:absent": [
+  "D6 counterfactual wording ('absent') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:counterfactual:expected": [
+  "D6 counterfactual wording ('expected') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:counterfactual:normally": [
+  "D6 counterfactual wording ('normally') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:counterfactual:otherwise": [
+  "D6 counterfactual wording ('otherwise') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:counterfactual:without": [
+  "D6 counterfactual wording ('without') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:counterfactual:would": [
+  "D6 counterfactual wording ('would') is refused: write what the cited entries show, not what would have been"
+ ],
+ "form:equivalence:barely": [
+  "D6 equivalence wording ('barely') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:clean": [
+  "D6 equivalence wording ('clean') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:complete": [
+  "D6 equivalence wording ('complete') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:did not change": [
+  "D6 equivalence wording ('did not change') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:did not move": [
+  "D6 equivalence wording ('did not move') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:fine": [
+  "D6 equivalence wording ('fine') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:held at": [
+  "D6 equivalence wording ('held at') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:held up": [
+  "D6 equivalence wording ('held up') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:intact": [
+  "D6 equivalence wording ('intact') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no bots": [
+  "D12 cause word without an event ('bots') is refused: write the event that a cited entry holds, not what happened",
+  "D6 equivalence wording ('no bots') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no change": [
+  "D6 equivalence wording ('no change') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no difference": [
+  "D6 equivalence wording ('no difference') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no effect": [
+  "D6 equivalence wording ('no effect') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no sign of": [
+  "D6 equivalence wording ('no sign of') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:no tracking change": [
+  "D12 cause word without an event ('tracking change') is refused: write the event that a cited entry holds, not what happened",
+  "D6 equivalence wording ('no tracking change') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:normal": [
+  "D6 equivalence wording ('normal') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:not affected": [
+  "D6 equivalence wording ('not affected') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:nothing happened": [
+  "D6 equivalence wording ('nothing happened') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:sound": [
+  "D6 equivalence wording ('sound') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:stable": [
+  "D6 equivalence wording ('stable') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:stayed the same": [
+  "D6 equivalence wording ('stayed the same') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:steady": [
+  "D6 equivalence wording ('steady') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:the same as": [
+  "D6 equivalence wording ('the same as') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:unaffected": [
+  "D6 equivalence wording ('unaffected') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:equivalence:unchanged": [
+  "D6 equivalence wording ('unchanged') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "form:fit:agrees with": [
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('agrees with') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause",
+  "D18 agree or disagree words ('agrees') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:fit:does not fit": [
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('does not fit') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:fit:fit": [
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('fit') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:fit:fits": [
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('fits') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:fit:is consistent with": [
+  "D13 frame word in kind hypothesis ('is consistent with') is refused outside the frames of D13: it stands in kind `accounts` with a split",
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('is consistent with') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:fit:matches": [
+  "D15 cause kind release_content declares an event",
+  "D15 fit word ('matches') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause",
+  "D18 agree or disagree words ('matches') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:forecast:continue to": [
+  "D6 forecast ('continue to') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:continues": [
+  "D6 forecast ('continues') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:extrapolate": [
+  "D6 forecast ('extrapolate') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:going forward": [
+  "D6 forecast ('going forward') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:is falling": [
+  "D6 forecast ('is falling') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:is rising": [
+  "D6 forecast ('is rising') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:keeps falling": [
+  "D6 forecast ('keeps falling') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:next week": [
+  "D6 forecast ('next week') is refused: write what the data shows up to its last day"
+ ],
+ "form:forecast:will": [
+  "D6 forecast ('will') is refused: write what the data shows up to its last day"
+ ],
+ "form:free_text_marker:behind": [
+  "D16 free text: relative or purpose marker `behind`"
+ ],
+ "form:free_text_marker:in order to": [
+  "D16 free text: relative or purpose marker `in order to`"
+ ],
+ "form:free_text_marker:made": [
+  "D16 free text: relative or purpose marker `made`"
+ ],
+ "form:free_text_marker:make": [
+  "D16 free text: relative or purpose marker `make`"
+ ],
+ "form:free_text_marker:makes": [
+  "D16 free text: relative or purpose marker `makes`"
+ ],
+ "form:free_text_marker:making": [
+  "D16 free text: relative or purpose marker `making`"
+ ],
+ "form:free_text_marker:so that": [
+  "D16 free text: relative or purpose marker `so that`",
+  "D16 free text: relative or purpose marker `that`"
+ ],
+ "form:free_text_marker:that": [
+  "D16 free text: relative or purpose marker `that`"
+ ],
+ "form:free_text_marker:the culprit": [
+  "D14 causal wording ('culprit') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D16 free text: relative or purpose marker `the culprit`"
+ ],
+ "form:free_text_marker:the issue": [
+  "D16 free text: relative or purpose marker `the issue`"
+ ],
+ "form:free_text_marker:the problem": [
+  "D16 free text: relative or purpose marker `the problem`"
+ ],
+ "form:free_text_marker:to avoid": [
+  "D16 free text: relative or purpose marker `to avoid`"
+ ],
+ "form:free_text_marker:to bring back": [
+  "D16 free text: relative or purpose marker `to bring back`"
+ ],
+ "form:free_text_marker:to end": [
+  "D16 free text: relative or purpose marker `to end`"
+ ],
+ "form:free_text_marker:to fix": [
+  "D16 free text: relative or purpose marker `to fix`"
+ ],
+ "form:free_text_marker:to get back": [
+  "D16 free text: relative or purpose marker `to get back`"
+ ],
+ "form:free_text_marker:to halt": [
+  "D16 free text: relative or purpose marker `to halt`"
+ ],
+ "form:free_text_marker:to improve": [
+  "D16 free text: relative or purpose marker `to improve`"
+ ],
+ "form:free_text_marker:to prevent": [
+  "D16 free text: relative or purpose marker `to prevent`"
+ ],
+ "form:free_text_marker:to protect": [
+  "D16 free text: relative or purpose marker `to protect`"
+ ],
+ "form:free_text_marker:to raise": [
+  "D16 free text: relative or purpose marker `to raise`"
+ ],
+ "form:free_text_marker:to reclaim": [
+  "D16 free text: relative or purpose marker `to reclaim`"
+ ],
+ "form:free_text_marker:to recover": [
+  "D16 free text: relative or purpose marker `to recover`"
+ ],
+ "form:free_text_marker:to restore": [
+  "D16 free text: relative or purpose marker `to restore`"
+ ],
+ "form:free_text_marker:to reverse": [
+  "D16 free text: relative or purpose marker `to reverse`"
+ ],
+ "form:free_text_marker:to stop": [
+  "D16 free text: relative or purpose marker `to stop`"
+ ],
+ "form:free_text_marker:to undo": [
+  "D16 free text: relative or purpose marker `to undo`"
+ ],
+ "form:free_text_marker:to win back": [
+  "D16 free text: relative or purpose marker `to win back`"
+ ],
+ "form:free_text_marker:which": [
+  "D16 free text: relative or purpose marker `which`"
+ ],
+ "form:free_text_marker:who": [
+  "D16 free text: relative or purpose marker `who`"
+ ],
+ "form:free_text_marker:whom": [
+  "D16 free text: relative or purpose marker `whom`"
+ ],
+ "form:free_text_marker:whose": [
+  "D16 free text: relative or purpose marker `whose`"
+ ],
+ "form:noise:abnormal": [
+  "D8 noise word ('abnormal') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:abnormally": [
+  "D8 noise word ('abnormally') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:anomalous": [
+  "D8 noise word ('anomalous') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:anomaly": [
+  "D8 noise word ('anomaly') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:noise": [
+  "D8 noise word ('noise') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:noisy": [
+  "D8 noise word ('noisy') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:outlier": [
+  "D8 noise word ('outlier') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:plunge": [
+  "D8 noise word ('plunge') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:plunged": [
+  "D8 noise word ('plunged') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:real": [
+  "D8 noise word ('real') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:significant": [
+  "D8 noise word ('significant') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:significantly": [
+  "D8 noise word ('significantly') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:spike": [
+  "D8 noise word ('spike') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:spiked": [
+  "D8 noise word ('spiked') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:surge": [
+  "D8 noise word ('surge') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:surged": [
+  "D8 noise word ('surged') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:trend": [
+  "D8 noise word ('trend') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:trending": [
+  "D8 noise word ('trending') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise:unprecedented": [
+  "D8 noise word ('unprecedented') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "form:noise_unusual:unusual": [
+  "D8 unusual at n=4: the smallest p this check can give is 0.2000, above the 0.1 that `unusual` needs; write the figures without the word"
+ ],
+ "form:noise_unusual:unusually": [
+  "D8 unusual at n=4: the smallest p this check can give is 0.2000, above the 0.1 that `unusual` needs; write the figures without the word"
+ ],
+ "form:premise_agree:agrees": [
+  "D18 agree or disagree words ('agrees') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:premise_agree:is correct": [
+  "D18 agree or disagree words ('is correct') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:premise_agree:is right": [
+  "D18 agree or disagree words ('is right') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:premise_agree:matches": [
+  "D18 agree or disagree words ('matches') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "form:premise_disagree:differs": [
+  "D18 disagree word against yes ('differs') need a cited agreement entry that says no"
+ ],
+ "form:premise_disagree:is incorrect": [
+  "D18 disagree word against yes ('is incorrect') need a cited agreement entry that says no"
+ ],
+ "form:premise_disagree:is off": [
+  "D18 disagree word against yes ('is off') need a cited agreement entry that says no"
+ ],
+ "form:premise_disagree:is wrong": [
+  "D18 disagree word against yes ('is wrong') need a cited agreement entry that says no"
+ ],
+ "form:premise_disagree:overstates": [
+  "D18 disagree word against yes ('overstates') need a cited agreement entry that says no"
+ ],
+ "form:premise_disagree:understates": [
+  "D18 disagree word against yes ('understates') need a cited agreement entry that says no"
+ ],
+ "form:quantifier:a few": [
+  "D6 quantifier ('a few') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:all of": [
+  "D6 quantifier ('all of') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:almost": [
+  "D6 quantifier ('almost') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:bad": [
+  "D6 quantifier ('bad') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:benchmark": [
+  "D6 quantifier ('benchmark') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:big": [
+  "D6 quantifier ('big') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:biggest": [
+  "D6 quantifier ('biggest') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:both": [
+  "D6 quantifier ('both') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:dominant": [
+  "D6 quantifier ('dominant') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:dominated": [
+  "D6 quantifier ('dominated') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:dominates": [
+  "D6 quantifier ('dominates') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:each": [
+  "D6 quantifier ('each') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:every": [
+  "D6 quantifier ('every') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:flat": [
+  "D6 quantifier ('flat') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:good": [
+  "D6 quantifier ('good') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:half": [
+  "D6 quantifier ('half') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:healthy": [
+  "D6 quantifier ('healthy') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:large": [
+  "D6 quantifier ('large') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:largely": [
+  "D6 quantifier ('largely') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:largest": [
+  "D6 quantifier ('largest') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:major": [
+  "D6 quantifier ('major') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:majority": [
+  "D6 quantifier ('majority') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:minor": [
+  "D6 quantifier ('minor') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:minority": [
+  "D6 quantifier ('minority') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:most": [
+  "D6 quantifier ('most') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:mostly": [
+  "D6 quantifier ('mostly') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:nearly": [
+  "D6 quantifier ('nearly') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:no one": [
+  "D6 quantifier ('no one') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:nobody": [
+  "D6 quantifier ('nobody') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:none of": [
+  "D6 quantifier ('none of') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:poor": [
+  "D6 quantifier ('poor') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:sharp": [
+  "D6 quantifier ('sharp') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:sharply": [
+  "D6 quantifier ('sharply') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:slight": [
+  "D6 quantifier ('slight') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:slightly": [
+  "D6 quantifier ('slightly') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:small": [
+  "D6 quantifier ('small') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:strong": [
+  "D6 quantifier ('strong') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:typical": [
+  "D6 quantifier ('typical') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:quantifier:weak": [
+  "D6 quantifier ('weak') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:range_comparative:all earlier": [
+  "D8 comparative ('all earlier') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:any earlier": [
+  "D8 comparative ('any earlier') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:best": [
+  "D8 comparative ('best') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:beyond": [
+  "D8 comparative ('beyond') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:bigger": [
+  "D8 comparative ('bigger') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:deeper": [
+  "D8 comparative ('deeper') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:deepest": [
+  "D8 comparative ('deepest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:ever": [
+  "D8 comparative ('ever') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:every earlier": [
+  "D6 quantifier ('every') is refused: write the figure of the cited entry, not a share or a size in words",
+  "D8 comparative ('every earlier') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:exceed": [
+  "D8 comparative ('exceed') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:exceeded": [
+  "D8 comparative ('exceeded') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:exceeding": [
+  "D8 comparative ('exceeding') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:exceeds": [
+  "D8 comparative ('exceeds') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:farther": [
+  "D8 comparative ('farther') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:further": [
+  "D8 comparative ('further') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:greater": [
+  "D8 comparative ('greater') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:greatest": [
+  "D8 comparative ('greatest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:higher": [
+  "D8 comparative ('higher') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:highest": [
+  "D8 comparative ('highest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:inside": [
+  "D8 comparative ('inside') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:larger": [
+  "D8 comparative ('larger') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:least": [
+  "D8 comparative ('least') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:less": [
+  "D8 comparative ('less') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:lower": [
+  "D8 comparative ('lower') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:lowest": [
+  "D8 comparative ('lowest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:more": [
+  "D8 comparative ('more') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:never": [
+  "D8 comparative ('never') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:no earlier": [
+  "D8 comparative ('no earlier') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:outside": [
+  "D8 comparative ('outside') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:record": [
+  "D8 comparative ('record') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:smallest": [
+  "D8 comparative ('smallest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:steeper": [
+  "D8 comparative ('steeper') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:steepest": [
+  "D8 comparative ('steepest') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:than": [
+  "D8 comparative ('than') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:range_comparative:worst": [
+  "D8 comparative ('worst') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "form:retention_lifecycle:abandoned": [
+  "D19 retention word ('abandoned') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:churn faster": [
+  "D19 churn without the check ('churn') is refused unless the sentence cites the late-arriving data check: the last days of the export may not be complete, so write the flow as the entry labels it (churned: inactive this period)",
+  "D19 retention word ('churn faster') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:final": [
+  "D19 retention word ('final') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:gone for good": [
+  "D19 retention word ('gone for good') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)",
+  "D6 quantifier ('good') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:retention_lifecycle:hazard": [
+  "D19 retention word ('hazard') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:individual players": [
+  "D19 retention word ('individual players') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:individual users": [
+  "D19 retention word ('individual users') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:left the game": [
+  "D19 retention word ('left the game') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:lifetime": [
+  "D19 retention word ('lifetime') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:locked": [
+  "D19 retention word ('locked') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:lost for good": [
+  "D19 retention word ('lost for good') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)",
+  "D6 direction: 'lost' needs the change entry of all cited, or a figure right after it, or from A to B",
+  "D6 quantifier ('good') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "form:retention_lifecycle:players left": [
+  "D19 retention word ('players left') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:quit": [
+  "D19 retention word ('quit') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:settled": [
+  "D19 retention word ('settled') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:retention_lifecycle:survival": [
+  "D19 retention word ('survival') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "form:share:account for": [
+  "D9 share word in kind describes ('account for') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:accounts for": [
+  "D9 share word in kind describes ('accounts for') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:are concentrated in": [
+  "D9 share word in kind describes ('are concentrated in') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:is concentrated in": [
+  "D9 share word in kind describes ('is concentrated in') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:offset": [
+  "D9 share word in kind describes ('offset') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:offsets": [
+  "D9 share word in kind describes ('offsets') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:share:offsetting": [
+  "D9 share word in kind describes ('offsetting') is refused: it stands in kind `accounts` with a split entry cited"
+ ],
+ "form:singling_out:alone": [
+  "D13 singling-out word ('alone') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:lone": [
+  "D13 singling-out word ('lone') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:no other": [
+  "D13 singling-out word ('no other') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:only": [
+  "D13 singling-out word ('only') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:single": [
+  "D13 singling-out word ('single') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:sole": [
+  "D13 singling-out word ('sole') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:unique": [
+  "D13 singling-out word ('unique') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:singling_out:uniquely": [
+  "D13 singling-out word ('uniquely') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "form:time_after:after": [
+  "D6 time word ('after') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "form:time_after:afterwards": [
+  "D6 time word ('afterwards') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "form:time_after:following": [
+  "D6 time word ('following') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "form:time_after:since": [
+  "D6 time word ('since') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "form:time_after:subsequently": [
+  "D6 time word ('subsequently') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "form:time_when:as soon as": [
+  "D6 time word ('as soon as') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "form:time_when:at the time": [
+  "D6 time word ('at the time') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "form:time_when:once": [
+  "D6 time word ('once') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "form:time_when:when": [
+  "D6 time word ('when') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "form:time_when:whenever": [
+  "D6 time word ('whenever') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "form:verdict:Referee": [
+  "D14 verdict word ('referee') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:approved": [
+  "D14 verdict word ('approved') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:argue against": [
+  "D14 verdict word ('argue against') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:argues against": [
+  "D14 verdict word ('argues against') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:at odds with": [
+  "D14 verdict word ('at odds with') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:cleared": [
+  "D14 verdict word ('cleared') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:confirm": [
+  "D14 verdict word ('confirm') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:confirmed": [
+  "D14 verdict word ('confirmed') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:confirms": [
+  "D14 verdict word ('confirms') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:contradict": [
+  "D14 verdict word ('contradict') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:contradicted": [
+  "D14 verdict word ('contradicted') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:contradicts": [
+  "D14 verdict word ('contradicts') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:demonstrate": [
+  "D14 verdict word ('demonstrate') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:demonstrated": [
+  "D14 verdict word ('demonstrated') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:demonstrates": [
+  "D14 verdict word ('demonstrates') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:disprove": [
+  "D14 verdict word ('disprove') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:disproved": [
+  "D14 verdict word ('disproved') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:disproves": [
+  "D14 verdict word ('disproves') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:do not support": [
+  "D14 verdict word ('do not support') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:does not support": [
+  "D14 verdict word ('does not support') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:prove": [
+  "D14 verdict word ('prove') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:proved": [
+  "D14 verdict word ('proved') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:proven": [
+  "D14 verdict word ('proven') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:proves": [
+  "D14 verdict word ('proves') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:refute": [
+  "D14 verdict word ('refute') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:refuted": [
+  "D14 verdict word ('refuted') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:refutes": [
+  "D14 verdict word ('refutes') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:rule out": [
+  "D14 verdict word ('rule out') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:ruled out": [
+  "D14 verdict word ('ruled out') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:rules out": [
+  "D14 verdict word ('rules out') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:undermine": [
+  "D14 verdict word ('undermine') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:undermined": [
+  "D14 verdict word ('undermined') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:undermines": [
+  "D14 verdict word ('undermines') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:verdict": [
+  "D14 verdict word ('verdict') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:weigh against": [
+  "D14 verdict word ('weigh against') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "form:verdict:weighs against": [
+  "D14 verdict word ('weighs against') is refused: no experiment was reviewed; write what the cited entries show"
+ ],
+ "row:binding:10:D8-range-fail": [
+  "D5 window differs: E129 is of W0; the sentence declares W1",
+  "D5 window differs: E130 is of W0; the sentence declares W1",
+  "D5 window differs: E131 is of W0; the sentence declares W1",
+  "D8 range phrase form: 'the smallest p this check can give' writes N 11, which is not the `n` entry",
+  "D8 range phrase form: 'within the range of the 11 earlier changes' needs an entry of the `range` family of the declared series cited"
+ ],
+ "row:binding:1:D5-pass": [],
+ "row:binding:2:D5-fail": [
+  "D5 declared segment not carried: no cited entry is of platform=Android; cite an entry of that segment",
+  "D5 seg of a cited entry is not the declared one: E72 is of platform=iOS; the sentence declares platform=Android",
+  "D5 seg of a cited entry is not the declared one: E73 is of platform=iOS; the sentence declares platform=Android",
+  "D9 share of another segment: none is of platform=Android"
+ ],
+ "row:binding:3:D5-crossed-pass": [],
+ "row:binding:4:D5-crossed-fail": [
+  "D5 declared segment not carried: no cited entry is of platform=iOS; cite an entry of that segment",
+  "D5 seg of a cited entry is not the declared one: E108 is of platform=iOS;country=US; the sentence declares platform=iOS",
+  "D5 text names a segment that is not the declared one: US; the sentence declares platform=iOS"
+ ],
+ "row:binding:5:D5-enum-pass": [],
+ "row:binding:6:D5-enum-fail": [
+  "D5 enumeration incomplete: the own_change_pct of E80 is not cited"
+ ],
+ "row:binding:7:D5-enum-fail": [
+  "D5 enumeration sign: platform=Android is not the only one that fell: E80 did not fell; E71 also fell",
+  "D6 direction: 'fell' says a fall, but E80 holds the change of platform=Android as a rise"
+ ],
+ "row:binding:8:D9-pass": [],
+ "row:binding:9:D9-fail": [
+  "D1 cite withheld: E82 is withheld: a failed data check or a share under the floor blanked its figure; cite the check that failed, or an entry that is not withheld",
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D9 withheld share: E82 is withheld, a segment under the floor gets no share words"
+ ],
+ "row:claims_a:10:D8-range-pass": [],
+ "row:claims_a:11:D8-range-pass": [],
+ "row:claims_a:12:D8-range-fail": [
+  "D8 phrase against the position: 'within the range of the 12 earlier changes' needs the position within, and the range entry says position beyond_all at n 12"
+ ],
+ "row:claims_a:13:D8-range-fail": [
+  "D8 comparative ('outside') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures",
+  "D8 range phrase form ('usual range') is no registered range phrase: write `larger than all N earlier changes` or `within the range of the N earlier changes` with the entries they need"
+ ],
+ "row:claims_a:14:D8-range-fail": [
+  "D8 comparative ('steeper', 'than') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "row:claims_a:15:D8-range-fail": [
+  "D6 quantifier ('large') is refused: write the figure of the cited entry, not a share or a size in words",
+  "D8 comparative ('no earlier') is refused in a sentence that cites a range entry: use a registered range phrase, or write the figures"
+ ],
+ "row:claims_a:16:D8-range-pass": [],
+ "row:claims_a:17:D6-time-fail": [
+  "D12 cause word without an event ('update') is refused: write the event that a cited entry holds, not what happened",
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D6 time word ('after') needs an ISO date in the sentence: write the date the cited entry holds"
+ ],
+ "row:claims_a:18:D6-time-fail": [
+  "D12 cause word without an event ('updated') is refused: write the event that a cited entry holds, not what happened",
+  "D6 time word ('when') is refused in every kind: write the dates the cited entries hold"
+ ],
+ "row:claims_a:19:D6-forecast-fail": [
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D6 forecast ('will') is refused: write what the data shows up to its last day"
+ ],
+ "row:claims_a:1:D3-pass": [],
+ "row:claims_a:20:D18-pass": [],
+ "row:claims_a:21:D18-fail": [
+  "D12 cause word without an event ('tutorial') is refused: write the event that a cited entry holds, not what happened",
+  "D13 frame: the sentence begins with `The new tutorial of iOS 3.4 ca`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D14 causal wording ('caused') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D5 text names an event that is not the declared one: ev5; the sentence declares none"
+ ],
+ "row:claims_a:2:D3-fail": [
+  "D8 noise word ('real') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is"
+ ],
+ "row:claims_a:3:D6-quantifier-pass": [],
+ "row:claims_a:4:D6-quantifier-fail": [
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D6 quantifier ('most') is refused: write the figure of the cited entry, not a share or a size in words"
+ ],
+ "row:claims_a:5:D6-counterfactual-fail": [
+  "D12 cause word without an event ('tutorial') is refused: write the event that a cited entry holds, not what happened",
+  "D2 figure: 6% is not -7.99 (E64) at the stated rounding; quote the figure as the evidence writes it",
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D6 counterfactual wording ('without', 'would') is refused: write what the cited entries show, not what would have been"
+ ],
+ "row:claims_a:6:D6-equivalence-fail": [
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D6 equivalence wording ('fine', 'clean') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "row:claims_a:7:D6-equivalence-fail": [
+  "D4 hedge: 2.08% is written with 'more than', but E80 writes it without a hedge (2.08); write the number as the entry does",
+  "D6 equivalence wording ('did not change') is refused: write the figure and the check, not that nothing differs"
+ ],
+ "row:claims_a:8:D8-noise-pass": [],
+ "row:claims_a:9:D8-noise-fail": [
+  "D8 unusual at n=4: the smallest p this check can give is 0.2000, above the 0.1 that `unusual` needs; write the figures without the word"
+ ],
+ "row:claims_b:1:D6-direction-pass": [],
+ "row:claims_b:2:D6-direction-fail": [
+  "D6 direction: 'fell' says a fall, but E80 holds the change of platform=Android as a rise"
+ ],
+ "row:claims_b:3:D9-share-fail": [
+  "D9 share word in kind describes ('accounts for') is refused: it stands in kind `accounts` with a split entry cited",
+  "D9 split words belong to kind accounts: `accounts for` is in a sentence of kind describes"
+ ],
+ "row:claims_b:4:D12-closed-fail": [
+  "D12 cause word without an event ('build', 'shipped') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "row:claims_b:5:D12-closed-fail": [
+  "D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened"
+ ],
+ "row:claims_b:6:D18-agreement-pass": [],
+ "row:claims_b:7:D18-agreement-fail": [
+  "D18 disagree word against yes ('is wrong') need a cited agreement entry that says no"
+ ],
+ "row:events:10:D18-fail": [
+  "D12 cause word ('shipped') is refused: write the event that a cited entry holds, not what happened",
+  "D13 frame: the sentence begins with `The brief is right that the ne`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D13 the event's relation is not cited: cite an entry of the relation of ev5",
+  "D18 agree or disagree words ('is right') stand only in a premise sentence whose cites are the brief, premise.size_*, premise.direction_*, premise.other_metric_*, movement and the retention definition"
+ ],
+ "row:events:11:D16-fail": [
+  "D14 causal wording ('because', 'caused') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D16 a run_check is a hypothesis with a product check and an expect",
+  "D16 condition 5: cite relation.overlaps and relation.overlaps_in_scope of the event, parameters.L and coverage.caveat",
+  "D16 condition 5: say that the log may be incomplete",
+  "D16 condition 6: name `definition or tracking change` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `late-arriving data` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `partial window` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread",
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history",
+  "D16 the event's gate entry is not cited: cite gate.state and gate.unread"
+ ],
+ "row:events:12:F1w-fail": [
+  "D1 cite withheld: E210 is withheld: a failed data check or a share under the floor blanked its figure; cite the check that failed, or an entry that is not withheld",
+  "D13 frame: no frame of D13 stands at `its scope holds -7.5% of the n`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon",
+  "D2 figure: -7.5% is not 6 (E246) at the stated rounding; quote the figure as the evidence writes it"
+ ],
+ "row:events:13:O3-fail": [
+  "D13 frame: the sentence begins with `One other listed event lies wi`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D2 spelled quantity: 'One other listed event' is a quantity written in words, which code cannot check; write it in digits, as a cited entry writes it"
+ ],
+ "row:events:1:D1c-fail": [
+  "D1 conclusions cite: E243 is cited by no sentence of what_moved, range, where or coincides; a conclusion restates what they cite"
+ ],
+ "row:events:2:D2-names-pass": [],
+ "row:events:3:D2-names-fail": [
+  "D2 figure: 3.5 is not 6 (E246) at the stated rounding; quote the figure as the evidence writes it",
+  "D2 period token: 2026-11-17 is not 2026-09-17 (E246), 2026-11-26 (E246); it is a figure of E175, which the sentence does not cite; cite that entry, or change the date"
+ ],
+ "row:events:4:D13-absence-fail": [
+  "D2 figure: 0 is not 1 (E252), 7 (E258) at the stated rounding; it is a figure of E17, which the sentence does not cite; cite that entry, or change the number"
+ ],
+ "row:events:5:D14-causal-fail": [
+  "D14 causal wording ('contribute to') is refused in every section and kind, a hypothesis too: write what differed, not what caused it",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:events:6:D14-confidence-pass": [],
+ "row:events:7:D14-confidence-fail": [
+  "D13 frame: the sentence begins with `The release is the likely expl`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D14 confidence wording ('likely') is refused: write the figure and the check, not how sure it is"
+ ],
+ "row:events:8:D6-time-pass": [],
+ "row:events:9:D12-closed-pass": [],
+ "row:evidence:1:D1-pass": [],
+ "row:evidence:2:D1-fail": [
+  "D1 cites nothing: every sentence cites at least one entry",
+  "D2 figure: -7.99% is not a figure of any cited entry; it is a figure of E64, which the sentence does not cite; cite that entry, or change the number",
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it"
+ ],
+ "row:evidence:3:D1-fail": [
+  "D1 text over the cap: the text is 439 characters; at most 400 are allowed here, so write one shorter claim"
+ ],
+ "row:evidence:4:D1c-pass": [],
+ "row:figures:10:D2-figure-fail": [
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it"
+ ],
+ "row:figures:11:D3-pass": [],
+ "row:figures:12:D3-fail": [
+  "D2 direction: 'fell' reads 8% as a fall, but E2 holds 8%, which is a rise; write the word that agrees with the sign (fell for a negative figure, rose for a positive one)",
+  "D3 parsed entry outside the premise: E2 (paragraph 2) is a brief paragraph or a header line, which only a premise sentence may cite; cite the computed entry that holds the figure"
+ ],
+ "row:figures:13:D4-pass": [],
+ "row:figures:14:D4-fail": [
+  "D4 hedge: 8% is written with 'about', but E64 writes it without a hedge (-7.99); write the number as the entry does"
+ ],
+ "row:figures:15:S7-fail": [
+  "D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it",
+  "D2 spelled quantity: 'Two data checks' is a quantity written in words, which code cannot check; write it in digits, as a cited entry writes it"
+ ],
+ "row:figures:1:D2-direction-pass": [],
+ "row:figures:2:D2-direction-fail": [
+  "D2 direction: 'rose' reads 7.99% as a rise, but E64 holds -7.99, which is a fall; write the word that agrees with the sign (fell for a negative figure, rose for a positive one)"
+ ],
+ "row:figures:3:D2-period-pass": [],
+ "row:figures:4:D2-period-fail": [
+  "D2 period token: 2026-W48 is not written in the text of any cited entry; it is written in E41, which the sentence does not cite; cite that entry (the window entry for a window), or change the period"
+ ],
+ "row:figures:5:D2-digit-pass": [],
+ "row:figures:6:D2-digit-fail": [
+  "D2 figure: 2 is not -3.10 (E122) at the stated rounding; it is a figure of E38, which the sentence does not cite; cite that entry, or change the number"
+ ],
+ "row:figures:7:D2-lists-pass": [],
+ "row:figures:8:D2-lists-fail": [
+  "D2 figure: 10 is not 5% (E37), 10% (E37), 20% (E37) at the stated rounding; it fits E37 as a percent: write %",
+  "D2 figure: 20 is not 5% (E37), 10% (E37), 20% (E37) at the stated rounding; it fits E37 as a percent: write %",
+  "D2 figure: 5 is not 5% (E37), 10% (E37), 20% (E37) at the stated rounding; it fits E37 as a percent: write %"
+ ],
+ "row:figures:9:D2-figure-pass": [],
+ "row:frames:10:D13-absence-fail": [
+  "D13 absence form ('no listed event') is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write `<N> listed events are active on <date>, the onset of <series> <metric>; the log may be incomplete`"
+ ],
+ "row:frames:11:D13-singling-fail": [
+  "D13 singling-out word ('sole') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one",
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:frames:12:T1-fail": [
+  "D12 cause word ('shipped') is refused: write the event that a cited entry holds, not what happened",
+  "D13 frame: no frame of D13 stands at `shipped as the iOS fall began`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon"
+ ],
+ "row:frames:13:T3-fail": [
+  "D13 frame: the sentence begins with `The iOS fall began on the heel`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede"
+ ],
+ "row:frames:14:X1-fail": [
+  "D13 frame: the sentence begins with `The tutorial is dated 2026-11-`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D13 the event's relation is not cited: cite an entry of the relation of ev5"
+ ],
+ "row:frames:1:D13-pass": [],
+ "row:frames:2:D13-fail": [
+  "D13 frame: no frame of D13 stands at `is the only one of 6 listed ev`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a semicolon",
+  "D13 singling-out word ('only') is refused: the log lists events and a filter finds candidates, so write the entries' figures, not that one event is the only one"
+ ],
+ "row:frames:3:D13-fail": [
+  "D13 not in window: the lag and the filter need the evidence level 1, and E191 (in_window) does not read yes"
+ ],
+ "row:frames:4:D13-F3F6-pass": [],
+ "row:frames:5:D13-F3F6-fail": [
+  "D13 frame F3: this form needs a lag of at least 1 day, and the lag_start of the relation reads 0: write `precedes the onset of <series> by <N> days` above 0, `is dated on the onset day of <series>` at 0 and `is dated <date>, <N> days after the onset of <series>` below 0"
+ ],
+ "row:frames:6:D13-F3F6-pass": [],
+ "row:frames:7:D13-F3F6-fail": [
+  "D13 frame slot: the number of days writes 2, but E225 reads -1",
+  "D2 figure: -2 is not 6 (E246), -1 (E225) at the stated rounding; quote the figure as the evidence writes it"
+ ],
+ "row:frames:8:D13-F3F6-fail": [
+  "D13 frame day: the lag writes 1 days; `day` stands after the figure 1 and `days` after every other, so write 1 day"
+ ],
+ "row:frames:9:D13-absence-pass": [],
+ "row:gates:10:D15-shape-fail": [
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:gates:11:D15-shape-fail": [
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:gates:12:D15-shape-fail": [
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:gates:13:D15-shape-fail": [
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:gates:1:D7-pass": [],
+ "row:gates:2:D8-pass": [],
+ "row:gates:3:D8-pass": [],
+ "row:gates:4:D8-pass": [],
+ "row:gates:5:D18-pass": [],
+ "row:gates:6:D15-placement-fail": [
+  "D15 placement: `check` stands only in a hypothesis and in a split_by investigation",
+  "D16 an investigation that is not a split_by is a hypothesis with its cause kind"
+ ],
+ "row:gates:7:D16-pass": [],
+ "row:gates:8:D15-shape-pass": [],
+ "row:gates:9:D15-shape-fail": [
+  "D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause"
+ ],
+ "row:lifecycle:1:D2-counts-pass": [],
+ "row:lifecycle:2:D19-lifecycle-pass": [],
+ "row:lifecycle:3:D19-lifecycle-pass": [],
+ "row:lifecycle:4:D19-lifecycle-fail": [
+  "D19 retention word ('players left') is refused in a sentence about the flows of the players: the entries count players active on two days, so write the flow as they label it (churned: inactive this period, not gone for good)"
+ ],
+ "row:lifecycle:5:D19-lifecycle-fail": [
+  "D19 churn without the check ('churned') is refused unless the sentence cites the late-arriving data check: the last days of the export may not be complete, so write the flow as the entry labels it (churned: inactive this period)"
+ ],
+ "row:reasons:10:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ],
+ "row:reasons:11:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ],
+ "row:reasons:12:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ],
+ "row:reasons:13:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ],
+ "row:reasons:14:D16-campaigns-pass": [],
+ "row:reasons:15:D16-campaigns-fail": [
+  "D16 condition 7: an investigate sentence of cause kind campaign for platform=iOS that reads marketing_calendar"
+ ],
+ "row:reasons:16:D16-support-fail": [
+  "D16 expect figure: the sentence writes ('20', '2'), expect ('10', '2')"
+ ],
+ "row:reasons:17:D16-fail": [
+  "D16 condition 5: say that the log may be incomplete"
+ ],
+ "row:reasons:18:D16-fail": [
+  "D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread"
+ ],
+ "row:reasons:19:D16-closed-fail": [
+  "D16 condition 4: the event does not precede the onset within 14 days"
+ ],
+ "row:reasons:1:D15-pass": [],
+ "row:reasons:20:D16-campaigns-fail": [
+  "D16 the campaign has no product test (9.1)"
+ ],
+ "row:reasons:21:D16-free-pass": [],
+ "row:reasons:22:D16-free-fail": [
+  "D16 free text: a clause that is no frame or statement: 'iOS 3.4 shipped as the iOS fall began'"
+ ],
+ "row:reasons:23:D16-free-fail": [
+  "D13 frame: the sentence begins with `Pull iOS 3.4`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede",
+  "D13 the event's relation is not cited: cite an entry of the relation of ev5",
+  "D16 cause kind of ev5 is release_content, not None",
+  "D16 condition 5: cite relation.overlaps and relation.overlaps_in_scope of the event, parameters.L and coverage.caveat",
+  "D16 condition 5: say that the log may be incomplete",
+  "D16 condition 6: name `definition or tracking change` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `late-arriving data` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `partial window` as not checked, in the words of gate.unread",
+  "D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread",
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history",
+  "D16 free-text action is kind acts",
+  "D16 the event's gate entry is not cited: cite gate.state and gate.unread",
+  "D2 figure: 3.4 is not -12.07 (E71) at the stated rounding; it is a figure of E2, which the sentence does not cite; cite that entry, or change the number",
+  "D5 declared event not carried: no cited entry is of ev5; cite its description"
+ ],
+ "row:reasons:2:D15-pass": [],
+ "row:reasons:3:D15-fail": [
+  "D15 instrumentation needs an event of kind tracking_change or definition_change, or one whose text holds an instrumentation word"
+ ],
+ "row:reasons:4:D15-fail": [
+  "D15 product check in reasons: holdout tests the product, not the reason"
+ ],
+ "row:reasons:5:D15-fail": [
+  "D13 the event's relation is not cited: cite an entry of the relation of ev5"
+ ],
+ "row:reasons:6:D16-order-pass": [],
+ "row:reasons:7:D16-fail": [
+  "D16 the event's gate entry is not cited: cite gate.state and gate.unread"
+ ],
+ "row:reasons:8:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ],
+ "row:reasons:9:D16-order-fail": [
+  "D16 condition 7: an investigate sentence of cause kind acquisition for platform=iOS that reads acquisition_calendar or marketing_calendar or store_listing_history"
+ ]
+}

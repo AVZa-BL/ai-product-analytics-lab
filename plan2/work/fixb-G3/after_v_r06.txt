@@ -1,0 +1,17 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-k_qulytd
+rows 126 case rows compared 42 differences 0
+[base] PASS
+[E1 trailing clause, story (no marker)] FAIL
+      D16 typed test: a clause that is no frame or statement: 'the onboarding annoys new players.'
+[E2 story in scope slot] FAIL
+      D16 shape: write `Run a ramp of iOS onboarding experiment for <share>% of new iOS players for <weeks> weeks`, then `;` and its statements
+[E3 purpose marker 'to win back' in trailing clause] FAIL
+      D16 typed test: a clause that is no frame or statement: 'to win back players.'
+[E4 marker 'so that' trailing] FAIL
+      D16 typed test: a clause that is no frame or statement: 'so\xa0that fewer players leave.'
+[E5 marker 'so that' trailing] FAIL
+      D16 typed test: a clause that is no frame or statement: 'so that fewer players leave.'
+[E6 trailing 'that' plain] FAIL
+      D16 typed test: a clause that is no frame or statement: 'players that leave.'
+[E7 in-scope 'in order to' scope slot] FAIL
+      D16 shape: write `Run a ramp of iOS onboarding experiment for <share>% of new iOS players for <weeks> weeks`, then `;` and its statements

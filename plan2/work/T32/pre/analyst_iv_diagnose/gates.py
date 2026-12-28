@@ -722,7 +722,7 @@ def _range_read(view: RangeView) -> tuple[bool, str, str | None]:
 
 def _scope_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
     moved = related.get("scope_moved")
-    if moved is None or moved.withheld:  # no relation: the scope names no column of the table
+    if moved is None or moved.withheld:  # no relation: the scope matches no cell of the table
         return False, hypotheses.SHARE_NOT_READ, None
     reading = f"scope_moved {moved.text}"
     share, base = related.get("scope_share"), related.get("scope_share_base")

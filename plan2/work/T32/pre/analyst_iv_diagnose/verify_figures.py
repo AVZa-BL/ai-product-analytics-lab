@@ -95,6 +95,7 @@ from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, parse
 from analyst_iv_diagnose.problems import Problem
 from analyst_iv_diagnose.quotes import MIN_QUOTE_CHARS, quote_in
+from analyst_iv_diagnose.readers.changelog import event_name
 from analyst_iv_diagnose.vocab import Unit
 
 _NAMED = 4  # figures that a message names before it only counts the rest
@@ -255,7 +256,7 @@ def _event(entry: Entry) -> tuple[str, str] | None:
     if parse(entry.location).keys.get("stat") != "description":
         return None
     fields = entry.text.split(" | ")
-    return (fields[0], fields[-1].partition(": ")[0]) if len(fields) > 1 else None
+    return (fields[0], event_name(fields[-1])) if len(fields) > 1 else None
 
 
 def _without_event_name(entry: Entry) -> str:

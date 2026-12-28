@@ -1,0 +1,116 @@
+[
+ {
+  "n": 1,
+  "change": "a product check is read against the checks of the cause table and not against the event kinds that each offers",
+  "caught_by": "tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+  "caught": true
+ },
+ {
+  "n": 2,
+  "change": "the product check is not read against the cause table at all",
+  "caught_by": "tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+  "caught": true
+ },
+ {
+  "n": 3,
+  "change": "expect.metric is not compared with the sentence's metric",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]",
+  "caught": true
+ },
+ {
+  "n": 4,
+  "change": "expect.segment is not compared with the sentence's segment",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-another-segment]",
+  "caught": true
+ },
+ {
+  "n": 5,
+  "change": "expect.relation is not read",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-relation]",
+  "caught": true
+ },
+ {
+  "n": 6,
+  "change": "a check that holds a share out is expected to bring the metric back inside its range",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+  "caught": true
+ },
+ {
+  "n": 7,
+  "change": "a rollback or a pause expects no relation",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+  "caught": true
+ },
+ {
+  "n": 8,
+  "change": "the days of a check that reads none are not required to be none",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]",
+  "caught": true
+ },
+ {
+  "n": 9,
+  "change": "the share of a check that reads none is not required to be none",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-share]",
+  "caught": true
+ },
+ {
+  "n": 10,
+  "change": "the weeks of a check that reads none are not required to be none",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-weeks]",
+  "caught": true
+ },
+ {
+  "n": 11,
+  "change": "the scope slot is any text, as it was",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-story-in-the-scope-slot]",
+  "caught": true
+ },
+ {
+  "n": 12,
+  "change": "the scope slot is any one word between `new` and `players`",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-scope-of-another-segment]",
+  "caught": true
+ },
+ {
+  "n": 13,
+  "change": "a typed test may go on after its last slot with no `;`",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+  "caught": true
+ },
+ {
+  "n": 14,
+  "change": "the clauses after the first `;` of a typed test are not read",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]",
+  "caught": true
+ },
+ {
+  "n": 15,
+  "change": "a clause that opens with a frame is not accepted (the installs statement and the counts)",
+  "caught_by": "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+  "caught": true
+ },
+ {
+  "n": 16,
+  "change": "the clauses after the first of a free-text action are not read",
+  "caught_by": "tests/test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+  "caught": true
+ },
+ {
+  "n": 17,
+  "change": "the white space around a reasons sentence is read as part of it",
+  "caught_by": "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[white-space-around-the-sentence-is-no-text]",
+  "caught": true
+ },
+ {
+  "n": 18,
+  "change": "the prompt does not say what the scope of a typed test is",
+  "caught_by": "tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ },
+ {
+  "n": 19,
+  "change": "the prompt does not say which relation an expect holds",
+  "caught_by": "tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ }
+]

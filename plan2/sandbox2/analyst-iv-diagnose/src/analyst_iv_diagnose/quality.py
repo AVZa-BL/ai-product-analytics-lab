@@ -147,7 +147,7 @@ def run_checks(
             "no input of version 1 carries ingestion times",
         ),
         _definition_or_tracking_change(changelog, windows),
-        _players_tie_out(players, breakdown),
+        _players_tie_out(players, breakdown, windows),
     )
 
 
@@ -378,11 +378,13 @@ def _definition_or_tracking_change(changelog: tuple[Event, ...] | None, windows:
     return _check("definition_or_tracking_change", "not_checkable", reason)
 
 
-def _players_tie_out(players: Players | None, data: Breakdown | None) -> Check:
+def _players_tie_out(players: Players | None, data: Breakdown | None, windows: Windows) -> Check:
     """Each period of the (total) row that the players file covers whole: the players active in
     it, each counted once, are the cell. A week is the union of its seven days, not their sum. A
-    period with a day that the file does not hold is not compared, and one that only the file
-    holds has no row to compare."""
+    period that holds a day of the three windows that the file has no row for fails when the
+    breakdown counts players in it, since the flows read that day as no one; another period with
+    a day that the file does not hold is not compared, and one that only the file holds has no
+    row to compare."""
     if players is None:
         return _check("players_tie_out", "not_checkable", NO_PLAYERS_FILE)
     if data is None:
@@ -396,28 +398,39 @@ def _players_tie_out(players: Players | None, data: Breakdown | None) -> Check:
     for row in data.rows:
         if row.dims == total_dims and row.value is not None:
             cells.setdefault(row.period, row.value)  # a repeated total row is rows_complete's
+    read = {
+        day for window in (windows.before, windows.base, windows.current) for day in window.dates()
+    }
     differing: list[str] = []
     compared = 0
     for period, cell in sorted(cells.items()):
         days = (period,) if isinstance(period, date) else parse_period(period).dates()
+        shown = f"{cell}" if cell.denominator == 1 else f"{float(cell)}"
+        absent = next((day for day in days if day in read and day not in players), None)
+        if absent is not None and cell:
+            where = "this day" if period == absent else absent.isoformat()
+            differing.append(
+                f"{_label_of(period)}: the players file has no row of {where}"
+                f" and the breakdown counts {shown}"
+            )
+            continue
         if not all(day in players for day in days):
             continue
         compared += 1
         counted = len(frozenset().union(*(players[day] for day in days)))
         if cell != counted:
-            shown = f"{cell}" if cell.denominator == 1 else f"{float(cell)}"
             differing.append(
                 f"{_label_of(period)}: the players file counts {counted} and the breakdown {shown}"
             )
+    if len(differing) == 1:
+        return _check("players_tie_out", "failed", differing[0])
+    if differing:
+        reason = f"{len(differing)} periods differ; first: {differing[0]}"
+        return _check("players_tie_out", "failed", reason)
     if not compared:
         reason = "the players file holds no period of the breakdown"
         return _check("players_tie_out", "not_checkable", reason)
-    if not differing:
-        return _check("players_tie_out", "passed")
-    if len(differing) == 1:
-        return _check("players_tie_out", "failed", differing[0])
-    reason = f"{len(differing)} periods differ; first: {differing[0]}"
-    return _check("players_tie_out", "failed", reason)
+    return _check("players_tie_out", "passed")
 
 
 def _label_of(period: date | str) -> str:

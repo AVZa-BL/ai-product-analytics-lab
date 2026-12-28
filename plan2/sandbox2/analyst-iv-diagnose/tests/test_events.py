@@ -302,7 +302,8 @@ def test_the_edges_of_the_candidate_window_and_of_the_overlap_window():
         (-91, -9, None, "no"),  # just under it: withheld
         (-110, 10, F(-1, 10), "no"),  # kept at the floor, against the net change
         (-45, 55, F(11, 2), "yes"),  # the net change is exactly the gross floor of the movements
-        (-45, 54, F(6), "cannot_say"),  # just under it: the share is no reading of the net change
+        (-45, 54, None, "cannot_say"),  # just under it: a share of 600% reads nothing, so none
+        (54, -45, None, "cannot_say"),  # the same against the net change: no share of -500%
         (-50, 50, None, "cannot_say"),  # a net change of 0 has no share
         (0, 0, None, "cannot_say"),  # nothing moved at all
     ],
@@ -326,6 +327,22 @@ def test_the_floors_of_the_share_of_a_scope(ios, android, share, moved):
             ("platform", "country"),
             ["ev2"],
             id="a-scope-dimension-that-is-not-a-column",
+        ),
+        pytest.param(
+            (event(1, "2026-11-19", scope=(("platform", "ios"),)), event(2, "2026-11-19")),
+            WINDOWS,
+            CELLS,
+            ("platform", "country"),
+            ["ev2"],
+            id="a-scope-value-in-another-case",
+        ),
+        pytest.param(
+            (event(1, "2026-11-19", scope=IOS + (("country", "ROW"),)), event(2, "2026-11-19")),
+            WINDOWS,
+            {("iOS", "US"): (100, 80), ("Android", "ROW"): (40, 40)},
+            ("platform", "country"),
+            ["ev2"],
+            id="two-values-that-no-cell-holds-together",
         ),
         pytest.param(
             (event(1, "2026-11-19", scope=IOS + (("country", "US"),)), event(2, "2026-11-19")),

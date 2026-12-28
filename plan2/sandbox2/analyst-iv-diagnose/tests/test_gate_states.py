@@ -181,11 +181,14 @@ def test_the_six_events_of_the_case_have_these_gate_states_and_only_ev5_is_offer
             [], "ev1", SCOPE_MOVED, 3, "FAIL; scope_moved no", id="the-scope-did-not-move"
         ),
         pytest.param(
-            [put(relation("platform=iOS", "ev5", "scope_moved"), "cannot_say")],
+            [
+                put(relation("platform=iOS", "ev5", "scope_moved"), "cannot_say"),
+                put(relation("platform=iOS", "ev5", "scope_share"), ""),
+            ],
             "ev5",
             SCOPE_MOVED,
             3,
-            "FAIL; scope_moved cannot_say: 107.5% of the net change against 71.2% of the base",
+            "FAIL; scope_moved cannot_say",
             id="the-scope-cannot-say",
         ),
         pytest.param(
@@ -424,6 +427,20 @@ def test_the_fit_of_an_event_reads_the_entries_of_its_relation_and_nothing_else(
         ids[relation("platform=iOS", "ev5", "scope_share_base")],
     )
     assert share.scope == "platform=iOS"
+
+
+@pytest.mark.parametrize("moved", ["no", "cannot_say"])
+def test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign(moved):
+    # the share of ev5 (107.5%) is above its share of the base (71.2%), but the scope is not moved
+    gates = gates_with(put(relation("platform=iOS", "ev5", "scope_moved"), moved))
+
+    share = gate_of(gates, "ev5").fits[0]
+
+    assert (share.predicts, share.state, share.unread) == (
+        "segment_holds_movement",
+        "cannot_say",
+        SHARE,
+    )
 
 
 @pytest.mark.parametrize("kind_", CAUSE_KINDS)

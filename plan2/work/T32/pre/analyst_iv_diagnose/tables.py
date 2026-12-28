@@ -867,11 +867,7 @@ def named_cause_row(ledger: Ledger, gates: Gates) -> list[str]:
     )
     if quote is None or resolved is None or quote.text == NOT_STATED:
         return []
-    names = {}
-    for entry, keys in _entries_of(ledger, "event"):
-        if keys["stat"] == "description":
-            ev, *_, text = entry.text.split(" | ", 4)
-            names[ev] = text.partition(":")[0].strip()
+    names = {gate.ev: gate.name for gate in gates.events}  # as the reader named them
     row = f'- named cause: "{escape_prose(quote.text)}"; resolved event: '
     if resolved.text == NO_EVENT:
         matches = [ev for ev, name in names.items() if quote_in(quote.text, name)]

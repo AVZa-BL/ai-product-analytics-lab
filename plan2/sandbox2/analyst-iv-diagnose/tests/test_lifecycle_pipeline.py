@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import functools
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from fractions import Fraction
 from pathlib import Path
 
@@ -18,10 +18,12 @@ import pytest
 
 from analyst_iv_diagnose import hypotheses, tables
 from analyst_iv_diagnose.cli import main
-from analyst_iv_diagnose.computed_table import facts
+from analyst_iv_diagnose.computed_table import facts, withheld_ids
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, run_diagnosis
+from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.lifecycle import METRIC, Transition
 from analyst_iv_diagnose.locations import family_of, make
+from analyst_iv_diagnose.periods import build_windows, parse_period
 from analyst_iv_diagnose.quality import run_checks
 from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown, Row
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
@@ -123,10 +125,14 @@ def test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_di
         )  # fmt: skip
 
     both = (transition("W1", 5, churned), transition("W0", previous_new, 5))
+    computed = replace(day_pair().computed, lifecycle=both)
 
-    written = {f.location: f.text for f in facts(replace(day_pair().computed, lifecycle=both))}
+    ledger = Ledger().extended(facts(computed))
 
-    assert written.get(at("W1", stat)) == text
+    assert {e.location: e.text for e in ledger}.get(at("W1", stat)) == text
+    ids = withheld_ids(ledger, computed)
+    held = {e.location for e in ledger if e.id in ids and family_of(e.location) == "lifecycle"}
+    assert held == ({at("W1", stat)} if text == "" else set())
 
 
 # ----------------------------------------------------------------------------- the tie-out
@@ -247,6 +253,74 @@ def test_the_tie_out_compares_the_periods_that_both_files_have(players, breakdow
     )
 
 
+def windows_of(current: str, base: str, basis: str):
+    found = build_windows(parse_period(current), parse_period(base), basis)
+    assert found is not None
+    return found
+
+
+DAYS = windows_of("2026-11-29", "2026-11-22", "day_vs_week_earlier")  # the day pair, with 11-15
+WEEKS = windows_of("2026-W48", "2026-W47", "week_over_week")  # the weeks 46 to 48
+D15, D22, D25, D26, D29 = (date(2026, 11, day) for day in (15, 22, 25, 26, 29))
+THE_DAYS = {D15: 1, D22: 1, D29: 1}
+THE_WEEKS = {"2026-W46": 1, "2026-W47": 1, "2026-W48": 1}
+THREE_WEEKS = tuple(date(2026, 11, 9) + timedelta(days=n) for n in range(21))
+
+
+def player_a_on(*days: date) -> dict[date, frozenset[str]]:
+    return {day: frozenset("a") for day in days}
+
+
+@pytest.mark.parametrize(
+    ("windows", "players", "breakdown", "state", "reason"),
+    [
+        pytest.param(
+            DAYS, player_a_on(D22, D29), counts(THE_DAYS), "failed",
+            "2026-11-15: the players file has no row of this day and the breakdown counts 1",
+            id="the-day-before-the-base",
+        ),
+        pytest.param(
+            DAYS, player_a_on(D15, D29), counts(THE_DAYS), "failed",
+            "2026-11-22: the players file has no row of this day and the breakdown counts 1",
+            id="the-base-day",
+        ),
+        pytest.param(
+            DAYS, player_a_on(D15, D22), counts(THE_DAYS), "failed",
+            "2026-11-29: the players file has no row of this day and the breakdown counts 1",
+            id="the-current-day",
+        ),
+        pytest.param(
+            DAYS, player_a_on(D22), counts(THE_DAYS), "failed",
+            "2 periods differ; first: 2026-11-15: the players file has no row of this day and the"
+            " breakdown counts 1",
+            id="two-days-and-the-first-is-named",
+        ),
+        pytest.param(
+            WEEKS,
+            player_a_on(*(day for day in THREE_WEEKS if day not in (D25, D26))),
+            counts(THE_WEEKS, grain="week"),
+            "failed",
+            "2026-W48: the players file has no row of 2026-11-25 and the breakdown counts 1",
+            id="a-day-of-a-week-and-the-first-is-named",
+        ),
+        pytest.param(
+            DAYS, player_a_on(D15, D29), counts({D15: 1, D22: 0, D29: 1}), "passed", "",
+            id="a-day-without-players-needs-no-row",
+        ),
+    ],
+)  # fmt: skip
+def test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks(
+    windows, players, breakdown, state, reason
+):
+    found = run_checks(day_pair().header, windows, breakdown, players=players)
+    check = next(c for c in found if c.name == "players_tie_out")
+
+    assert (check.state, check.reason) == (state, reason)
+    assert (check.withholds, check.action) == (
+        (("lifecycle",), "fix_tracking") if state == "failed" else ((), None)
+    )
+
+
 def without_one_row(text: str) -> str:
     """The players file without its first row of the last day of the current week."""
     lines = text.splitlines(keepends=True)
@@ -359,10 +433,22 @@ def test_a_player_first_seen_after_being_active_fails_an_identity_that_a_correct
 
 
 def new_players_fit(
-    put: str | None, *, remove: bool = False, scope: str = "all", movement: str | None = None
+    counts: tuple[int, int, str] | None,
+    *,
+    remove: bool = False,
+    scope: str = "all",
+    movement: str | None = None,
 ):
-    diagnosis = day_pair()
-    puts = {at("W1", "new_change_pct"): put, HEADLINE: movement}
+    """The fit with the new players of the current window and of the one before it put into the
+    ledger, as `(new, previous, the percent printed from them)`; the day pair's own when None."""
+    puts = {HEADLINE: movement}
+    if counts is not None:
+        new, previous, printed = counts
+        puts |= {
+            at("W1", "new"): str(new),
+            at("W1", "new_previous"): str(previous),
+            at("W1", "new_change_pct"): printed,
+        }
     recipe = recipes.LedgerRecipe(
         put=tuple(
             recipes.Put(location=where, text=text)
@@ -371,6 +457,7 @@ def new_players_fit(
         ),
         remove=(recipes.Where(families=("lifecycle",)),) if remove else (),
     )
+    diagnosis = day_pair()
     ledger = recipes.apply(diagnosis.ledger, recipe, windows=diagnosis.computed.windows)
     return ledger, hypotheses.fit(
         ledger,
@@ -381,28 +468,43 @@ def new_players_fit(
     )
 
 
+# A fall of 2,499 players from 25,000 is -9.996%: under the floor of 10%, though printed -10.00.
 @pytest.mark.parametrize(
-    ("put", "remove", "scope", "state", "unread"),
+    ("counts", "remove", "scope", "state", "unread"),
     [
-        pytest.param("-37.72", False, "all", "fits", None, id="the-sign-of-the-movement"),
-        pytest.param("-10.00", False, "all", "fits", None, id="at-the-move-floor"),
-        pytest.param("10.00", False, "all", "does_not_fit", None, id="the-opposite-sign"),
-        pytest.param("-9.99", False, "all", "cannot_say", FLOOR, id="under-the-move-floor"),
-        pytest.param("", False, "all", "cannot_say", NEW_PLAYERS, id="a-change-from-no-one"),
+        pytest.param(None, False, "all", "fits", None, id="the-sign-of-the-movement"),
+        pytest.param((90, 100, "-10.00"), False, "all", "fits", None, id="at-the-move-floor"),
+        pytest.param(
+            (22501, 25000, "-10.00"),
+            False,
+            "all",
+            "cannot_say",
+            FLOOR,
+            id="printed-as-the-floor-but-under-it",
+        ),
+        pytest.param(
+            (110, 100, "10.00"), False, "all", "does_not_fit", None, id="the-opposite-sign"
+        ),
+        pytest.param(
+            (9001, 10000, "-9.99"), False, "all", "cannot_say", FLOOR, id="under-the-move-floor"
+        ),
+        pytest.param(
+            (5, 0, ""), False, "all", "cannot_say", NEW_PLAYERS, id="a-change-from-no-one"
+        ),
         pytest.param(None, True, "all", "cannot_say", NEW_PLAYERS, id="no-lifecycle"),
-        pytest.param("-37.72", False, "platform=iOS", "cannot_say", NEW_PLAYERS, id="a-segment"),
+        pytest.param(None, False, "platform=iOS", "cannot_say", NEW_PLAYERS, id="a-segment"),
     ],
 )
 def test_the_fit_of_new_players_reads_their_change_against_the_movement(
-    put, remove, scope, state, unread
+    counts, remove, scope, state, unread
 ):
-    _, found = new_players_fit(put, remove=remove, scope=scope)
+    _, found = new_players_fit(counts, remove=remove, scope=scope)
 
     assert (found.state, found.unread) == (state, unread)
 
 
 def test_a_headline_that_did_not_move_has_no_new_players_moving_with_it():
-    _, found = new_players_fit("-37.72", movement="0.00")
+    _, found = new_players_fit(None, movement="0.00")
 
     assert (found.state, found.unread) == ("does_not_fit", None)
 
@@ -410,7 +512,12 @@ def test_a_headline_that_did_not_move_has_no_new_players_moving_with_it():
 def test_the_fit_of_new_players_names_the_entries_it_read():
     ledger, found = new_players_fit(None)
 
-    assert [ledger.get(i).location for i in found.reads] == [at("W1", "new_change_pct"), HEADLINE]
+    assert [ledger.get(i).location for i in found.reads] == [
+        at("W1", "new_change_pct"),
+        at("W1", "new"),
+        at("W1", "new_previous"),
+        HEADLINE,
+    ]
     assert "-37.72" in found.detail
 
 

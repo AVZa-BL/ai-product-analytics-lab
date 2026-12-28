@@ -1,12 +1,13 @@
-FFFFFFFFFFFFF.FFFFFFFFFFFFF.F.FFFFF..................................... [ 11%]
-............................................................FFFFF....... [ 22%]
-........................................................................ [ 34%]
-........................................................................ [ 45%]
-........................................................................ [ 56%]
-........................................................................ [ 68%]
-........................................................................ [ 79%]
-........................................................................ [ 90%]
-............................................FFFFFFFFFFFFFFF              [100%]
+FFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFF.F.FFFFF.............................. [ 10%]
+.......................................................................F [ 21%]
+FFFF.................................................................... [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+........................................................................ [ 76%]
+........................................................................ [ 87%]
+................................................................FFFFFFFF [ 98%]
+FFFFFFF                                                                  [100%]
 =========================== short test summary info ============================
 FAILED tests/test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous
 FAILED tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[new-players-against-ten]
@@ -24,6 +25,12 @@ FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_t
 FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-table]
 FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[no-total-row]
 FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_compares_the_periods_that_both_files_have[a-rate-is-not-a-count-of-players]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[two-days-and-the-first-is-named]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]
+FAILED tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]
 FAILED tests/test_lifecycle_pipeline.py::test_a_day_that_does_not_tie_out_withholds_the_lifecycle_and_allows_fix_tracking
 FAILED tests/test_lifecycle_pipeline.py::test_a_failed_check_prints_the_flows_as_withheld
 FAILED tests/test_lifecycle_pipeline.py::test_the_day_pair_ties_out_and_no_event_of_it_is_open
@@ -32,6 +39,7 @@ FAILED tests/test_lifecycle_pipeline.py::test_a_players_file_that_does_not_tie_o
 FAILED tests/test_lifecycle_pipeline.py::test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears
 FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-sign-of-the-movement]
 FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[at-the-move-floor]
+FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]
 FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[the-opposite-sign]
 FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[under-the-move-floor]
 FAILED tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[no-lifecycle]
@@ -60,4 +68,4 @@ FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[ret
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:final]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:settled]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_lifecycle:locked]
-52 failed, 583 passed in 25.07s
+59 failed, 596 passed in 24.81s

@@ -41,7 +41,7 @@ class Relation:
     in_window: YesNo
     lag_start: int | None  # days from the event's start to the onset; only when onset is a date
     lag_end: int | None  # likewise from the event's end
-    scope_share: Fraction | None  # None = withheld under share_floor
+    scope_share: Fraction | None  # None = withheld under share_floor or scope_moved cannot_say
     scope_share_base: Fraction
     scope_moved: Literal["yes", "no", "cannot_say"]
     overlaps: int | None
@@ -82,32 +82,32 @@ def relations(
     """Relate each event to the onset of its scope's series, in log order.
 
     The scope is read on the finest split, the crossed cells of a table with two dimensions or
-    more. An event whose scope names a dimension that is not a column has no relation (its scope
-    is not checkable), and a day pair has none at all. `onsets` and `installs` are keyed by series:
-    `all` or `dimension=value`.
+    more. An event whose scope matches no cell (it names a dimension that is not a column, or a
+    value that no row holds) has no relation (its scope is not checkable), and a day pair has none
+    at all. A scope whose share of the net change cannot be judged (`scope_moved` is `cannot_say`)
+    has no share. `onsets` and `installs` are keyed by series: `all` or `dimension=value`.
     """
     if windows.basis != "week_over_week" or not splits:
         return ()
     cells = [(dict(_pairs(row.seg)), row.base, row.change) for row in splits[-1].rows]
-    columns = {name for pairs, _, _ in cells for name in pairs}
     delta = sum((change for _, _, change in cells), start=Fraction(0))
     base_total = sum((base for _, base, _ in cells), start=Fraction(0))
     found = []
     for event in events:
-        if any(name not in columns for name, _ in event.scope.pairs):
-            continue
         inside = [
             (base, change)
             for pairs, base, change in cells
-            if all(pairs[name] == value for name, value in event.scope.pairs)
+            if all(pairs.get(name) == value for name, value in event.scope.pairs)
         ]
+        if not inside:
+            continue
         delta_in = sum((change for _, change in inside), start=Fraction(0))
         gross = abs(delta_in) + abs(delta - delta_in)
         if delta == 0 or abs(delta) < GROSS_FLOOR * gross:
             moved = "cannot_say"
         else:
             moved = "yes" if delta_in / delta >= SHARE_FLOOR else "no"
-        withheld = delta == 0 or abs(delta_in) < SHARE_FLOOR * abs(delta)
+        withheld = moved == "cannot_say" or abs(delta_in) < SHARE_FLOOR * abs(delta)
         series, words = _series(event.scope)
         onset = onsets.get(series, _NO_ONSET)
         day = onset.onset if isinstance(onset.onset, date) else None

@@ -1,0 +1,2700 @@
+..FFF.FFF.F...FFF.FFF.F.FFF.FFF.FFFFFF......FFFFFFFFFFFFFFF...FFF.FFF.FF [ 49%]
+..F..FFFF.FFFFF.FF..FFF..FFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFF.FFFFFFF [ 98%]
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[another noun before the name] _
+
+name = 'another noun before the name'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[an article before the name] _
+
+name = 'an article before the name'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[another event's name] __
+
+name = "another event's name"
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[an apposition of other words] _
+
+name = 'an apposition of other words'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame apposition')
+
+tests/test_event_frames.py:351: AssertionError
+____ test_a_sentence_about_an_event_is_read_frame_by_frame[two appositions] ____
+
+name = 'two appositions'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+__ test_a_sentence_about_an_event_is_read_frame_by_frame[F1 of another date] ___
+
+name = 'F1 of another date'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+__ test_a_sentence_about_an_event_is_read_frame_by_frame[F2 of another scope] __
+
+name = 'F2 of another scope'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[frames joined by but] __
+
+name = 'frames joined by but'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[a word after the last frame] _
+
+name = 'a word after the last frame'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[a frame of the lag with no figure] _
+
+name = 'a frame of the lag with no figure'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 with another figure] _
+
+name = 'F3 with another figure'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of another series] __
+
+name = 'F3 of another series'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 with no lag to read] _
+
+name = 'F3 with no lag to read'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+____ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of the total] ____
+
+name = 'F3 of the total'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 1, days] _
+
+name = 'F3 at a lag of 1, days'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame day')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 4, day] _
+
+name = 'F3 at a lag of 4, day'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame day')
+
+tests/test_event_frames.py:351: AssertionError
+___ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 0] ____
+
+name = 'F3 at a lag of 0'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F3')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[the onset day at a lag below 0] _
+
+name = 'the onset day at a lag below 0'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F3')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[the onset day at a lag of 4] _
+
+name = 'the onset day at a lag of 4'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F3')
+
+tests/test_event_frames.py:351: AssertionError
+__ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag below 0] __
+
+name = 'F3 at a lag below 0'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F3')
+
+tests/test_event_frames.py:351: AssertionError
+___ test_a_sentence_about_an_event_is_read_frame_by_frame[F6 at a lag of 0] ____
+
+name = 'F6 at a lag of 0'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F6')
+
+tests/test_event_frames.py:351: AssertionError
+___ test_a_sentence_about_an_event_is_read_frame_by_frame[F6 at a lag of 4] ____
+
+name = 'F6 at a lag of 4'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame F6')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of an event that is not in the window] _
+
+name = 'F3 of an event that is not in the window'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 not in window')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of a scope that did not move] _
+
+name = 'F3 of a scope that did not move'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 not in window')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 of an event that is not in the window] _
+
+name = 'F4 of an event that is not in the window'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 not in window')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 of a scope that did not move] _
+
+name = 'F4 of a scope that did not move'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 not in window')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 with another clause for the installs] _
+
+name = 'F4 with another clause for the installs'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 installs clause')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 with an installs statement that falls and is above] _
+
+name = 'F4 with an installs statement that falls and is above'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 installs clause')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 without a clause for the installs] _
+
+name = 'F4 without a clause for the installs'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 installs clause')
+
+tests/test_event_frames.py:351: AssertionError
+_ test_a_sentence_about_an_event_is_read_frame_by_frame[F4 without its last words] _
+
+name = 'F4 without its last words'
+
+    @pytest.mark.parametrize("name", CASES)
+    def test_a_sentence_about_an_event_is_read_frame_by_frame(name: str) -> None:
+        text, fields, phrase = CASES[name]
+    
+        found = binding(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:351: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[N] ____________
+
+changes = {'n': 7}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[K1] ___________
+
+changes = {'k1': 3}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[L] ____________
+
+changes = {'l': 7}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[K2] ___________
+
+changes = {'k2': 2}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+________ test_each_figure_of_the_filter_is_the_entry_it_names[K1 again] ________
+
+changes = {'k1b': 3}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[A] ____________
+
+changes = {'a': 12}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+___________ test_each_figure_of_the_filter_is_the_entry_it_names[B] ____________
+
+changes = {'b': 13}, phrase = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame slot')
+
+tests/test_event_frames.py:374: AssertionError
+______ test_each_figure_of_the_filter_is_the_entry_it_names[day after L] _______
+
+changes = {'ld': 'day'}, phrase = 'D13 frame day'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame day')
+
+tests/test_event_frames.py:374: AssertionError
+______ test_each_figure_of_the_filter_is_the_entry_it_names[day after B] _______
+
+changes = {'bd': 'day'}, phrase = 'D13 frame day'
+
+    @pytest.mark.parametrize(
+        ("changes", "phrase"),
+        [
+            ({"n": 7}, "D13 frame slot"),  # coverage.events_listed
+            ({"k1": 3}, "D13 frame slot"),  # candidates.n_in_L
+            ({"l": 7}, "D13 frame slot"),  # parameters.L
+            ({"k2": 2}, "D13 frame slot"),  # candidates.n_window_scope
+            ({"k1b": 3}, "D13 frame slot"),  # the K1 that `at least` repeats
+            ({"a": 12}, "D13 frame slot"),  # candidates.n_days_at_least
+            ({"b": 13}, "D13 frame slot"),  # candidates.n_days_checked
+            ({"ld": "day"}, "D13 frame day"),
+            ({"bd": "day"}, "D13 frame day"),
+        ],
+        ids=["N", "K1", "L", "K2", "K1 again", "A", "B", "day after L", "day after B"],
+    )
+    def test_each_figure_of_the_filter_is_the_entry_it_names(
+        changes: dict[str, Any], phrase: str
+    ) -> None:
+        found = binding(f"iOS 3.4 {filter_frame(**changes)}.", cites=FILTER)
+    
+>       assert refused(found, phrase)
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame day')
+
+tests/test_event_frames.py:374: AssertionError
+_ test_the_frames_bind_the_kinds_describes_and_coincides_only[coincides-coincides-True] _
+
+kind = 'coincides', section = 'coincides', is_read = True
+
+    @pytest.mark.parametrize(
+        ("kind", "section", "is_read"),
+        [
+            ("coincides", "coincides", True),
+            ("describes", "coincides", True),
+            ("accounts", "where", False),
+            ("hypothesis", "reasons", False),
+            ("acts", "recommendations", False),
+        ],
+    )
+    def test_the_frames_bind_the_kinds_describes_and_coincides_only(
+        kind: str, section: str, is_read: bool
+    ) -> None:
+        found = binding("iOS 3.4 shipped as the iOS fall began.", kind=kind, section=section)
+    
+>       assert refused(found, "D13 frame:") is is_read
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:395: AssertionError
+_ test_the_frames_bind_the_kinds_describes_and_coincides_only[describes-coincides-True] _
+
+kind = 'describes', section = 'coincides', is_read = True
+
+    @pytest.mark.parametrize(
+        ("kind", "section", "is_read"),
+        [
+            ("coincides", "coincides", True),
+            ("describes", "coincides", True),
+            ("accounts", "where", False),
+            ("hypothesis", "reasons", False),
+            ("acts", "recommendations", False),
+        ],
+    )
+    def test_the_frames_bind_the_kinds_describes_and_coincides_only(
+        kind: str, section: str, is_read: bool
+    ) -> None:
+        found = binding("iOS 3.4 shipped as the iOS fall began.", kind=kind, section=section)
+    
+>       assert refused(found, "D13 frame:") is is_read
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:395: AssertionError
+_ test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[declares and cites] _
+
+fields = {}
+cites = ['event|ev="ev5"|stat="description"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|sta...overage|stat="caveat"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_start"']
+is_about_an_event = True
+
+    @pytest.mark.parametrize(
+        ("fields", "cites", "is_about_an_event"),
+        [
+            ({}, LAG, True),  # it declares an event and cites its entries
+            ({"event": None}, [EVENT], True),  # it cites an event entry and declares none
+            ({"event": "ev5"}, [relation("lag_start")], True),  # it declares one, cites no entry of it
+            ({"event": None}, [relation("lag_start")], False),  # no event, no entry, no name
+        ],
+        ids=["declares and cites", "cites only", "declares only", "neither"],
+    )
+    def test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry(
+        fields: dict[str, Any], cites: list[str], is_about_an_event: bool
+    ) -> None:
+        found = binding("iOS fell 12.07%.", cites, **fields)
+    
+>       assert refused(found, "D13 frame:") is is_about_an_event
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:413: AssertionError
+_ test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[cites only] _
+
+fields = {'event': None}, cites = ['event|ev="ev5"|stat="description"']
+is_about_an_event = True
+
+    @pytest.mark.parametrize(
+        ("fields", "cites", "is_about_an_event"),
+        [
+            ({}, LAG, True),  # it declares an event and cites its entries
+            ({"event": None}, [EVENT], True),  # it cites an event entry and declares none
+            ({"event": "ev5"}, [relation("lag_start")], True),  # it declares one, cites no entry of it
+            ({"event": None}, [relation("lag_start")], False),  # no event, no entry, no name
+        ],
+        ids=["declares and cites", "cites only", "declares only", "neither"],
+    )
+    def test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry(
+        fields: dict[str, Any], cites: list[str], is_about_an_event: bool
+    ) -> None:
+        found = binding("iOS fell 12.07%.", cites, **fields)
+    
+>       assert refused(found, "D13 frame:") is is_about_an_event
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:413: AssertionError
+_ test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[declares only] _
+
+fields = {'event': 'ev5'}
+cites = ['relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_start"']
+is_about_an_event = True
+
+    @pytest.mark.parametrize(
+        ("fields", "cites", "is_about_an_event"),
+        [
+            ({}, LAG, True),  # it declares an event and cites its entries
+            ({"event": None}, [EVENT], True),  # it cites an event entry and declares none
+            ({"event": "ev5"}, [relation("lag_start")], True),  # it declares one, cites no entry of it
+            ({"event": None}, [relation("lag_start")], False),  # no event, no entry, no name
+        ],
+        ids=["declares and cites", "cites only", "declares only", "neither"],
+    )
+    def test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry(
+        fields: dict[str, Any], cites: list[str], is_about_an_event: bool
+    ) -> None:
+        found = binding("iOS fell 12.07%.", cites, **fields)
+    
+>       assert refused(found, "D13 frame:") is is_about_an_event
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:413: AssertionError
+_________ test_a_sentence_that_writes_the_name_of_an_event_is_about_it _________
+
+    def test_a_sentence_that_writes_the_name_of_an_event_is_about_it() -> None:
+        found = binding("iOS 3.4 fell 12.07%.", [relation("lag_start")], event=None)
+    
+>       assert refused(found, "D13 frame:")
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame:')
+
+tests/test_event_frames.py:419: AssertionError
+_ test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names] __
+
+name = 'equal names'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5758/test_a_sentence_begins_with_th0')
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_a_sentence_begins_with_the_name_the_reader_gave_its_event(name: str, tmp_path) -> None:
+        rows, ev, written, phrase = NAMES[name]
+        files = edited(
+            file_set("A"),
+            "changelog",
+            lambda text: "".join([text.rstrip(), "\n", *(f"{row}\n" for row in rows)]),
+            tmp_path,
+        )
+        run = prepare(ask(files), QUOTES)
+        assert run.gates is not None and run.header is not None
+        held = run.ledger
+        lag = make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="lag_start")
+        cites = [
+            make("event", ev=ev, stat="description"),
+            make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="in_window"),
+            CAVEAT,
+            lag,
+        ]
+        days = next(entry.text for entry in held if entry.location == lag)
+        text = f"{written} precedes the onset of iOS by {days} days."
+        report = DraftReport(sentences=(sentence(text, cites, held, event=ev),))
+        closed = closed_sets(held, run.header, run.gates, has_brief=True)
+    
+        found = [f"{p.code} {p.message}" for p in verify(report, held, run.gates, closed)]
+    
+        if phrase is None:
+>           assert found == []
+E           AssertionError: assert ['D5 text nam...declares ev8'] == []
+E             
+E             Left contains one more item: 'D5 text names an event that is not the declared one: ev7; the sentence declares ev8'
+E             Use -v to get more diff
+
+tests/test_event_frames.py:480: AssertionError
+_ test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first] _
+
+name = 'a name that begins another name, first'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5758/test_a_sentence_begins_with_th1')
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_a_sentence_begins_with_the_name_the_reader_gave_its_event(name: str, tmp_path) -> None:
+        rows, ev, written, phrase = NAMES[name]
+        files = edited(
+            file_set("A"),
+            "changelog",
+            lambda text: "".join([text.rstrip(), "\n", *(f"{row}\n" for row in rows)]),
+            tmp_path,
+        )
+        run = prepare(ask(files), QUOTES)
+        assert run.gates is not None and run.header is not None
+        held = run.ledger
+        lag = make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="lag_start")
+        cites = [
+            make("event", ev=ev, stat="description"),
+            make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="in_window"),
+            CAVEAT,
+            lag,
+        ]
+        days = next(entry.text for entry in held if entry.location == lag)
+        text = f"{written} precedes the onset of iOS by {days} days."
+        report = DraftReport(sentences=(sentence(text, cites, held, event=ev),))
+        closed = closed_sets(held, run.header, run.gates, has_brief=True)
+    
+        found = [f"{p.code} {p.message}" for p in verify(report, held, run.gates, closed)]
+    
+        if phrase is None:
+>           assert found == []
+E           AssertionError: assert ['D5 text nam...declares ev8'] == []
+E             
+E             Left contains one more item: 'D5 text names an event that is not the declared one: ev7; the sentence declares ev8'
+E             Use -v to get more diff
+
+tests/test_event_frames.py:480: AssertionError
+_ test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter] _
+
+name = 'the name that is longer, written for the event of the shorter'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5758/test_a_sentence_begins_with_th3')
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_a_sentence_begins_with_the_name_the_reader_gave_its_event(name: str, tmp_path) -> None:
+        rows, ev, written, phrase = NAMES[name]
+        files = edited(
+            file_set("A"),
+            "changelog",
+            lambda text: "".join([text.rstrip(), "\n", *(f"{row}\n" for row in rows)]),
+            tmp_path,
+        )
+        run = prepare(ask(files), QUOTES)
+        assert run.gates is not None and run.header is not None
+        held = run.ledger
+        lag = make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="lag_start")
+        cites = [
+            make("event", ev=ev, stat="description"),
+            make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="in_window"),
+            CAVEAT,
+            lag,
+        ]
+        days = next(entry.text for entry in held if entry.location == lag)
+        text = f"{written} precedes the onset of iOS by {days} days."
+        report = DraftReport(sentences=(sentence(text, cites, held, event=ev),))
+        closed = closed_sets(held, run.header, run.gates, has_brief=True)
+    
+        found = [f"{p.code} {p.message}" for p in verify(report, held, run.gates, closed)]
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused(['D2 figure: .1 is not 8 (E270), 4 (E239) at the stated rounding; it is a figure of E22, which the sentence does not cite; cite that entry, or change the number'], 'D5 text names an event that is not the declared one: ev8')
+
+tests/test_event_frames.py:482: AssertionError
+_ test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name] _
+
+name = 'a time of day in the name'
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5758/test_a_sentence_begins_with_th4')
+
+    @pytest.mark.parametrize("name", NAMES)
+    def test_a_sentence_begins_with_the_name_the_reader_gave_its_event(name: str, tmp_path) -> None:
+        rows, ev, written, phrase = NAMES[name]
+        files = edited(
+            file_set("A"),
+            "changelog",
+            lambda text: "".join([text.rstrip(), "\n", *(f"{row}\n" for row in rows)]),
+            tmp_path,
+        )
+        run = prepare(ask(files), QUOTES)
+        assert run.gates is not None and run.header is not None
+        held = run.ledger
+        lag = make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="lag_start")
+        cites = [
+            make("event", ev=ev, stat="description"),
+            make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="in_window"),
+            CAVEAT,
+            lag,
+        ]
+        days = next(entry.text for entry in held if entry.location == lag)
+        text = f"{written} precedes the onset of iOS by {days} days."
+        report = DraftReport(sentences=(sentence(text, cites, held, event=ev),))
+        closed = closed_sets(held, run.header, run.gates, has_brief=True)
+    
+        found = [f"{p.code} {p.message}" for p in verify(report, held, run.gates, closed)]
+    
+        if phrase is None:
+>           assert found == []
+E           AssertionError: assert ['D2 figure: ...e the number'] == []
+E             
+E             Left contains one more item: 'D2 figure: 02 is not 7 (E258), 4 (E237) at the stated rounding; it is a figure of E38, which the sentence does not cite; cite that entry, or change the number'
+E             Use -v to get more diff
+
+tests/test_event_frames.py:480: AssertionError
+_ test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F6 registers after] _
+
+name = 'F6 registers after'
+
+    @pytest.mark.parametrize("name", SAID)
+    def test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them(
+        name: str,
+    ) -> None:
+        text, fields, phrase = SAID[name]
+    
+        found = claims(text, **fields)
+    
+        if phrase is None:
+>           assert found == []
+E           assert ['D6 time wor...entries hold'] == []
+E             
+E             Left contains one more item: "D6 time word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold"
+E             Use -v to get more diff
+
+tests/test_event_frames.py:530: AssertionError
+_ test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[precedes outside F3] _
+
+name = 'precedes outside F3'
+
+    @pytest.mark.parametrize("name", SAID)
+    def test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them(
+        name: str,
+    ) -> None:
+        text, fields, phrase = SAID[name]
+    
+        found = claims(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:532: AssertionError
+_ test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F4 registers is one of and its last words] _
+
+name = 'F4 registers is one of and its last words'
+
+    @pytest.mark.parametrize("name", SAID)
+    def test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them(
+        name: str,
+    ) -> None:
+        text, fields, phrase = SAID[name]
+    
+        found = claims(text, **fields)
+    
+        if phrase is None:
+>           assert found == []
+E           assert ['D14 causal ...at caused it'] == []
+E             
+E             Left contains one more item: "D14 causal wording ('cause') is refused in every section and kind, a hypothesis too: write what differed, not what caused it"
+E             Use -v to get more diff
+
+tests/test_event_frames.py:530: AssertionError
+_ test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[is one of outside F4] _
+
+name = 'is one of outside F4'
+
+    @pytest.mark.parametrize("name", SAID)
+    def test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them(
+        name: str,
+    ) -> None:
+        text, fields, phrase = SAID[name]
+    
+        found = claims(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:532: AssertionError
+_ test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F3 in a sentence about no event] _
+
+name = 'F3 in a sentence about no event'
+
+    @pytest.mark.parametrize("name", SAID)
+    def test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them(
+        name: str,
+    ) -> None:
+        text, fields, phrase = SAID[name]
+    
+        found = claims(text, **fields)
+    
+        if phrase is None:
+            assert found == []
+        else:
+>           assert refused(found, phrase)
+E           AssertionError: assert False
+E            +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:532: AssertionError
+_ test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[coincides with] _
+
+word = 'coincides with'
+
+    @pytest.mark.parametrize(
+        "word", ["coincides with", "coincide with", "is consistent with", "is one of", "precedes"]
+    )
+    def test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only(word: str) -> None:
+        text = f"iOS {word} -8.59 pp of the -7.99% change."
+        cites = [make("split", metric=M, win="W1", dim="platform", seg=IOS, stat="share_of_change")]
+    
+        describes = claims(text, cites, **WHERE)
+        accounts = claims(text, cites, **{**WHERE, "kind": "accounts"})
+    
+>       assert refused(describes, "D13 frame word")
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:545: AssertionError
+_ test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[coincide with] _
+
+word = 'coincide with'
+
+    @pytest.mark.parametrize(
+        "word", ["coincides with", "coincide with", "is consistent with", "is one of", "precedes"]
+    )
+    def test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only(word: str) -> None:
+        text = f"iOS {word} -8.59 pp of the -7.99% change."
+        cites = [make("split", metric=M, win="W1", dim="platform", seg=IOS, stat="share_of_change")]
+    
+        describes = claims(text, cites, **WHERE)
+        accounts = claims(text, cites, **{**WHERE, "kind": "accounts"})
+    
+>       assert refused(describes, "D13 frame word")
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:545: AssertionError
+_ test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[is consistent with] _
+
+word = 'is consistent with'
+
+    @pytest.mark.parametrize(
+        "word", ["coincides with", "coincide with", "is consistent with", "is one of", "precedes"]
+    )
+    def test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only(word: str) -> None:
+        text = f"iOS {word} -8.59 pp of the -7.99% change."
+        cites = [make("split", metric=M, win="W1", dim="platform", seg=IOS, stat="share_of_change")]
+    
+        describes = claims(text, cites, **WHERE)
+        accounts = claims(text, cites, **{**WHERE, "kind": "accounts"})
+    
+>       assert refused(describes, "D13 frame word")
+E       assert False
+E        +  where False = refused(["D15 fit word ('is consistent with') is refused in a model sentence: write what the cited entries show, not whether a hypothesis fits"], 'D13 frame word')
+
+tests/test_event_frames.py:545: AssertionError
+_ test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[is one of] _
+
+word = 'is one of'
+
+    @pytest.mark.parametrize(
+        "word", ["coincides with", "coincide with", "is consistent with", "is one of", "precedes"]
+    )
+    def test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only(word: str) -> None:
+        text = f"iOS {word} -8.59 pp of the -7.99% change."
+        cites = [make("split", metric=M, win="W1", dim="platform", seg=IOS, stat="share_of_change")]
+    
+        describes = claims(text, cites, **WHERE)
+        accounts = claims(text, cites, **{**WHERE, "kind": "accounts"})
+    
+>       assert refused(describes, "D13 frame word")
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:545: AssertionError
+_ test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[precedes] _
+
+word = 'precedes'
+
+    @pytest.mark.parametrize(
+        "word", ["coincides with", "coincide with", "is consistent with", "is one of", "precedes"]
+    )
+    def test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only(word: str) -> None:
+        text = f"iOS {word} -8.59 pp of the -7.99% change."
+        cites = [make("split", metric=M, win="W1", dim="platform", seg=IOS, stat="share_of_change")]
+    
+        describes = claims(text, cites, **WHERE)
+        accounts = claims(text, cites, **{**WHERE, "kind": "accounts"})
+    
+>       assert refused(describes, "D13 frame word")
+E       AssertionError: assert False
+E        +  where False = refused([], 'D13 frame word')
+
+tests/test_event_frames.py:545: AssertionError
+_ test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[an enumeration about an event] _
+
+text = 'iOS is the only platform that fell.'
+fields = {'event': 'ev5', 'kind': 'describes', 'section': 'where'}
+is_refused = True
+
+    @pytest.mark.parametrize(
+        ("text", "fields", "is_refused"),
+        [
+            ("iOS is the only platform that fell.", WHERE, False),
+            ("iOS is the only platform that fell.", {**WHERE, "event": "ev5"}, True),
+            ("The only change is iOS.", WHERE, True),
+            ("The change is only iOS.", WHERE, False),
+            ("The release is single.", WHERE, False),
+            ("The release is single.", {**WHERE, "event": "ev5"}, True),
+            ("The release is single.", {**WHERE, "event": "ev5", "cites": LAG[1:]}, True),
+            ("The release is single.", {**WHERE, "cites": [EVENT]}, True),
+        ],
+        ids=[
+            "an enumeration",
+            "an enumeration about an event",
+            "the only, elsewhere",
+            "only, elsewhere",
+            "single, elsewhere",
+            "single, about an event",
+            "single, an event declared and no entry cited",
+            "single, an entry cited and no event declared",
+        ],
+    )
+    def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere(
+        text: str, fields: dict[str, Any], is_refused: bool
+    ) -> None:
+        found = claims(text, **fields)
+    
+>       assert refused(found, "D13 singling-out word") is is_refused
+E       assert False is True
+E        +  where False = refused(["D6 direction: 'fell' needs the change entry of platform=iOS cited, or a figure right after it, or from A to B"], 'D13 singling-out word')
+
+tests/test_event_frames.py:577: AssertionError
+_ test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[the only, elsewhere] _
+
+text = 'The only change is iOS.'
+fields = {'event': None, 'kind': 'describes', 'section': 'where'}
+is_refused = True
+
+    @pytest.mark.parametrize(
+        ("text", "fields", "is_refused"),
+        [
+            ("iOS is the only platform that fell.", WHERE, False),
+            ("iOS is the only platform that fell.", {**WHERE, "event": "ev5"}, True),
+            ("The only change is iOS.", WHERE, True),
+            ("The change is only iOS.", WHERE, False),
+            ("The release is single.", WHERE, False),
+            ("The release is single.", {**WHERE, "event": "ev5"}, True),
+            ("The release is single.", {**WHERE, "event": "ev5", "cites": LAG[1:]}, True),
+            ("The release is single.", {**WHERE, "cites": [EVENT]}, True),
+        ],
+        ids=[
+            "an enumeration",
+            "an enumeration about an event",
+            "the only, elsewhere",
+            "only, elsewhere",
+            "single, elsewhere",
+            "single, about an event",
+            "single, an event declared and no entry cited",
+            "single, an entry cited and no event declared",
+        ],
+    )
+    def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere(
+        text: str, fields: dict[str, Any], is_refused: bool
+    ) -> None:
+        found = claims(text, **fields)
+    
+>       assert refused(found, "D13 singling-out word") is is_refused
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 singling-out word')
+
+tests/test_event_frames.py:577: AssertionError
+_ test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, about an event] _
+
+text = 'The release is single.'
+fields = {'event': 'ev5', 'kind': 'describes', 'section': 'where'}
+is_refused = True
+
+    @pytest.mark.parametrize(
+        ("text", "fields", "is_refused"),
+        [
+            ("iOS is the only platform that fell.", WHERE, False),
+            ("iOS is the only platform that fell.", {**WHERE, "event": "ev5"}, True),
+            ("The only change is iOS.", WHERE, True),
+            ("The change is only iOS.", WHERE, False),
+            ("The release is single.", WHERE, False),
+            ("The release is single.", {**WHERE, "event": "ev5"}, True),
+            ("The release is single.", {**WHERE, "event": "ev5", "cites": LAG[1:]}, True),
+            ("The release is single.", {**WHERE, "cites": [EVENT]}, True),
+        ],
+        ids=[
+            "an enumeration",
+            "an enumeration about an event",
+            "the only, elsewhere",
+            "only, elsewhere",
+            "single, elsewhere",
+            "single, about an event",
+            "single, an event declared and no entry cited",
+            "single, an entry cited and no event declared",
+        ],
+    )
+    def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere(
+        text: str, fields: dict[str, Any], is_refused: bool
+    ) -> None:
+        found = claims(text, **fields)
+    
+>       assert refused(found, "D13 singling-out word") is is_refused
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 singling-out word')
+
+tests/test_event_frames.py:577: AssertionError
+_ test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, an event declared and no entry cited] _
+
+text = 'The release is single.'
+fields = {'cites': ['relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="in_window"', 'coverage|s...yers"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_start"'], 'event': 'ev5', 'kind': 'describes', 'section': 'where'}
+is_refused = True
+
+    @pytest.mark.parametrize(
+        ("text", "fields", "is_refused"),
+        [
+            ("iOS is the only platform that fell.", WHERE, False),
+            ("iOS is the only platform that fell.", {**WHERE, "event": "ev5"}, True),
+            ("The only change is iOS.", WHERE, True),
+            ("The change is only iOS.", WHERE, False),
+            ("The release is single.", WHERE, False),
+            ("The release is single.", {**WHERE, "event": "ev5"}, True),
+            ("The release is single.", {**WHERE, "event": "ev5", "cites": LAG[1:]}, True),
+            ("The release is single.", {**WHERE, "cites": [EVENT]}, True),
+        ],
+        ids=[
+            "an enumeration",
+            "an enumeration about an event",
+            "the only, elsewhere",
+            "only, elsewhere",
+            "single, elsewhere",
+            "single, about an event",
+            "single, an event declared and no entry cited",
+            "single, an entry cited and no event declared",
+        ],
+    )
+    def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere(
+        text: str, fields: dict[str, Any], is_refused: bool
+    ) -> None:
+        found = claims(text, **fields)
+    
+>       assert refused(found, "D13 singling-out word") is is_refused
+E       assert False is True
+E        +  where False = refused(["D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened"], 'D13 singling-out word')
+
+tests/test_event_frames.py:577: AssertionError
+_ test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, an entry cited and no event declared] _
+
+text = 'The release is single.'
+fields = {'cites': ['event|ev="ev5"|stat="description"'], 'event': None, 'kind': 'describes', 'section': 'where'}
+is_refused = True
+
+    @pytest.mark.parametrize(
+        ("text", "fields", "is_refused"),
+        [
+            ("iOS is the only platform that fell.", WHERE, False),
+            ("iOS is the only platform that fell.", {**WHERE, "event": "ev5"}, True),
+            ("The only change is iOS.", WHERE, True),
+            ("The change is only iOS.", WHERE, False),
+            ("The release is single.", WHERE, False),
+            ("The release is single.", {**WHERE, "event": "ev5"}, True),
+            ("The release is single.", {**WHERE, "event": "ev5", "cites": LAG[1:]}, True),
+            ("The release is single.", {**WHERE, "cites": [EVENT]}, True),
+        ],
+        ids=[
+            "an enumeration",
+            "an enumeration about an event",
+            "the only, elsewhere",
+            "only, elsewhere",
+            "single, elsewhere",
+            "single, about an event",
+            "single, an event declared and no entry cited",
+            "single, an entry cited and no event declared",
+        ],
+    )
+    def test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere(
+        text: str, fields: dict[str, Any], is_refused: bool
+    ) -> None:
+        found = claims(text, **fields)
+    
+>       assert refused(found, "D13 singling-out word") is is_refused
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 singling-out word')
+
+tests/test_event_frames.py:577: AssertionError
+_ test_an_absence_form_is_refused_unless_the_cited_count_of_the_onset_day_reads_zero[it reads 1] _
+
+zero = 1, is_refused = True
+
+    @pytest.mark.parametrize(
+        ("zero", "is_refused"), [(0, False), (1, True)], ids=["it reads 0", "it reads 1"]
+    )
+    def test_an_absence_form_is_refused_unless_the_cited_count_of_the_onset_day_reads_zero(
+        zero: int, is_refused: bool
+    ) -> None:
+        text = "No listed event is dated on 2026-11-23, the onset of iOS daily active players."
+        onset = make("range", metric=M, win="W1", seg=IOS, stat="onset")
+    
+        found = claims(text, [candidates("n_on_onset_day"), onset, CAVEAT], zero=zero, **WHERE)
+    
+>       assert refused(found, "D13 absence form") is is_refused
+E       AssertionError: assert False is True
+E        +  where False = refused([], 'D13 absence form')
+
+tests/test_event_frames.py:606: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D13 frame slot'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame slot'; the problems are: []" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D13 frame slot')
+
+tests/test_event_frames.py:672: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[day-after-a-figure-above-1] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D13 frame day'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D13 frame day'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame day'; the problems are: []" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D13 frame day')
+
+tests/test_event_frames.py:672: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[another-series] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D13 frame slot: the series'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D13 frame slot: the series'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame slot: the series'; the problems are: []" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D13 frame slot: the series')
+
+tests/test_event_frames.py:672: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'cites': ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation...tive players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps_in_scope"', 'parameters|name="L"|stat="value"', ...]}
+why = 'D16 free text: the lag is not cited'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D16 free text: the lag is not cited'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 free text: the lag is not cited'; the problems are: []" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'cites': ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation...tive players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps_in_scope"', 'parameters|name="L"|stat="value"', ...]}, 'D16 free text: the lag is not cited')
+
+tests/test_event_frames.py:672: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[read-in-any-case-and-any-white-space] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = None
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "a Pass row gave problems: D16 free text: a clause that is no frame or statement: 'iOS 3.4 PRECEDES  THE\\xa0ONSET OF iOS BY 4 DAYS'" is None
+E        +  where "a Pass row gave problems: D16 free text: a clause that is no frame or statement: 'iOS 3.4 PRECEDES  THE\\xa0ONSET OF iOS BY 4 DAYS'" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, None)
+
+tests/test_event_frames.py:672: AssertionError
+_ test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[in-a-typed-test-another-figure] _
+
+row = {'action': 'run_check', 'age': 'none', 'cause_kind': 'release_content', 'check': 'holdout', ...}
+changes = {'cites': ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D13 frame slot'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 2 days"),
+                "D13 frame slot",
+                id="a-lag-of-another-figure",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("by 4 days", "by 4 day"),
+                "D13 frame day",
+                id="day-after-a-figure-above-1",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text("onset of iOS by", "onset of the total by"),
+                "D13 frame slot: the series",
+                id="another-series",
+            ),
+            pytest.param(
+                FREE,
+                {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+                "D16 free text: the lag is not cited",
+                id="the-lag-is-not-cited",
+            ),
+            pytest.param(
+                FREE,
+                in_free_text(
+                    "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+                ),
+                None,
+                id="read-in-any-case-and-any-white-space",
+            ),
+            pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+            pytest.param(
+                HOLDOUT,
+                {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+                "D13 frame slot",
+                id="in-a-typed-test-another-figure",
+            ),
+        ],
+    )
+    def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+        row: dict[str, Any], changes: dict[str, Any], why: str | None
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D13 frame slot'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame slot'; the problems are: []" = judged({'action': 'run_check', 'age': 'none', 'cause_kind': 'release_content', 'check': 'holdout', ...}, {'cites': ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D13 frame slot')
+
+tests/test_event_frames.py:672: AssertionError
+_____ test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form _____
+
+    def test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form() -> None:
+        made = fixture("noretention")
+        zero = Put(location=LAG_CITE, text="0", value=0.0)
+        held = apply(made.ledger, LedgerRecipe(put=(zero,)), windows=made.windows)
+        text = FREE["text"].replace(F3, "iOS 3.4 is dated on the onset day of iOS")
+        report = typed({**FREE, "text": text})
+    
+        found = check_reasons(report, held, made.closed, made.gates)
+    
+>       assert [p for p in found if p.where == report.sentences[-1].id] == []
+E       assert [Problem(code...airable=True)] == []
+E         
+E         Left contains one more item: Problem(code='D16', where='S2', message="free text: a clause that is no frame or statement: 'iOS 3.4 is dated on the onset day of iOS'", repairable=True)
+E         Use -v to get more diff
+
+tests/test_event_frames.py:684: AssertionError
+_ test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+changes = {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D16 free text: a clause that is no frame or statement'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("; the log", f"; {STATEMENT} and players hate it; the log"),
+                NO_CLAUSE,
+                id="a-story-after-the-installs",
+            ),
+            pytest.param(
+                HOLDOUT,
+                {
+                    "text": HOLDOUT["text"].replace(
+                        "2, 1 of them in its scope",
+                        "2, 1 of them in its scope and the tutorial annoys new players",
+                    )
+                },
+                "D16 typed test: a clause that is no frame or statement",
+                id="a-story-after-the-counts-of-a-typed-test",
+            ),
+        ],
+    )
+    def test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape(
+        row: dict[str, Any], changes: dict[str, Any], why: str
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: ['D2 figure: 49.40%...246), 2026-11-26 (E246); it is a figure of E2, which the sentence does not cite; cite that entry, or change the date']" is None
+E        +  where "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: ['D2 figure: 49.40%...246), 2026-11-26 (E246); it is a figure of E2, which the sentence does not cite; cite that entry, or change the date']" = judged({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, {'text': 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D16 free text: a clause that is no frame or statement')
+
+tests/test_event_frames.py:712: AssertionError
+_ test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test] _
+
+row = {'action': 'run_check', 'age': 'none', 'cause_kind': 'release_content', 'check': 'holdout', ...}
+changes = {'text': 'Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the o...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}
+why = 'D16 typed test: a clause that is no frame or statement'
+
+    @pytest.mark.parametrize(
+        ("row", "changes", "why"),
+        [
+            pytest.param(
+                FREE,
+                in_free_text("; the log", f"; {STATEMENT} and players hate it; the log"),
+                NO_CLAUSE,
+                id="a-story-after-the-installs",
+            ),
+            pytest.param(
+                HOLDOUT,
+                {
+                    "text": HOLDOUT["text"].replace(
+                        "2, 1 of them in its scope",
+                        "2, 1 of them in its scope and the tutorial annoys new players",
+                    )
+                },
+                "D16 typed test: a clause that is no frame or statement",
+                id="a-story-after-the-counts-of-a-typed-test",
+            ),
+        ],
+    )
+    def test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape(
+        row: dict[str, Any], changes: dict[str, Any], why: str
+    ) -> None:
+>       assert judged(row, changes, why) is None
+E       assert "no problem begins with 'D16 typed test: a clause that is no frame or statement'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 typed test: a clause that is no frame or statement'; the problems are: []" = judged({'action': 'run_check', 'age': 'none', 'cause_kind': 'release_content', 'check': 'holdout', ...}, {'text': 'Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the o...te-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.'}, 'D16 typed test: a clause that is no frame or statement')
+
+tests/test_event_frames.py:712: AssertionError
+_______ test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset] ________
+
+frame = 'precedes the onset of iOS by 4 days'
+
+    @pytest.mark.parametrize(
+        "frame",
+        ["precedes the onset of iOS by 4 days", "IS DATED ON THE\u00a0ONSET DAY OF iOS"],
+        ids=["the-lag-before-the-onset", "the-onset-day-in-capitals-and-a-no-break-space"],
+    )
+    def test_a_reason_has_no_frame_of_the_lag(frame: str) -> None:
+        text = f"A tutorial change that {frame} is one hypothesis for the iOS fall of -12.07%."
+    
+>       assert judged(REASON, {"text": text}, "D15 frame in a reason") is None
+E       assert "no problem begins with 'D15 frame in a reason'; the problems are: ['D2 figure: 4 is not 6 (E246), -12.07 (E71) at the stated rounding; it is a figure of E21, which the sentence does not cite; cite that entry, or change the number']" is None
+E        +  where "no problem begins with 'D15 frame in a reason'; the problems are: ['D2 figure: 4 is not 6 (E246), -12.07 (E71) at the stated rounding; it is a figure of E21, which the sentence does not cite; cite that entry, or change the number']" = judged({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, {'text': 'A tutorial change that precedes the onset of iOS by 4 days is one hypothesis for the iOS fall of -12.07%.'}, 'D15 frame in a reason')
+
+tests/test_event_frames.py:723: AssertionError
+_ test_a_reason_has_no_frame_of_the_lag[the-onset-day-in-capitals-and-a-no-break-space] _
+
+frame = 'IS DATED ON THE\xa0ONSET DAY OF iOS'
+
+    @pytest.mark.parametrize(
+        "frame",
+        ["precedes the onset of iOS by 4 days", "IS DATED ON THE\u00a0ONSET DAY OF iOS"],
+        ids=["the-lag-before-the-onset", "the-onset-day-in-capitals-and-a-no-break-space"],
+    )
+    def test_a_reason_has_no_frame_of_the_lag(frame: str) -> None:
+        text = f"A tutorial change that {frame} is one hypothesis for the iOS fall of -12.07%."
+    
+>       assert judged(REASON, {"text": text}, "D15 frame in a reason") is None
+E       assert "no problem begins with 'D15 frame in a reason'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 frame in a reason'; the problems are: []" = judged({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, {'text': 'A tutorial change that IS DATED ON THE\xa0ONSET DAY OF iOS is one hypothesis for the iOS fall of -12.07%.'}, 'D15 frame in a reason')
+
+tests/test_event_frames.py:723: AssertionError
+_ test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space] _
+
+text = 'iOS 3.4 PRECEDES\xa0THE ONSET OF iOS by 4 days.'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "iOS 3.4 PRECEDES\u00a0THE ONSET OF iOS by 4 days.",
+            "iOS 3.4 IS ONE\u00a0OF 6 listed events.",
+        ],
+        ids=["f3-in-capitals-and-a-no-break-space", "f4-in-capitals-and-a-no-break-space"],
+    )
+    def test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for(
+        text: str,
+    ) -> None:
+        made = fixture("case")
+        held = gated(text, [EVENT], made.ledger, section="where", event="ev5")
+    
+        found = check_gates(DraftReport(sentences=(held,)), made.ledger, gates_of(position="within"))
+    
+>       assert any(p.message.startswith("event frame needs beyond_all") for p in found)
+E       assert False
+E        +  where False = any(<generator object test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for.<locals>.<genexpr> at 0x7f2328730380>)
+
+tests/test_event_frames.py:742: AssertionError
+_ test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f4-in-capitals-and-a-no-break-space] _
+
+text = 'iOS 3.4 IS ONE\xa0OF 6 listed events.'
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "iOS 3.4 PRECEDES\u00a0THE ONSET OF iOS by 4 days.",
+            "iOS 3.4 IS ONE\u00a0OF 6 listed events.",
+        ],
+        ids=["f3-in-capitals-and-a-no-break-space", "f4-in-capitals-and-a-no-break-space"],
+    )
+    def test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for(
+        text: str,
+    ) -> None:
+        made = fixture("case")
+        held = gated(text, [EVENT], made.ledger, section="where", event="ev5")
+    
+        found = check_gates(DraftReport(sentences=(held,)), made.ledger, gates_of(position="within"))
+    
+>       assert any(p.message.startswith("event frame needs beyond_all") for p in found)
+E       assert False
+E        +  where False = any(<generator object test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for.<locals>.<genexpr> at 0x7f2328731970>)
+
+tests/test_event_frames.py:742: AssertionError
+_______ test_a_listed_form_is_refused_in_its_context[singling_out:only] ________
+
+name = 'singling_out:only'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_______ test_a_listed_form_is_refused_in_its_context[singling_out:sole] ________
+
+name = 'singling_out:sole'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+______ test_a_listed_form_is_refused_in_its_context[singling_out:single] _______
+
+name = 'singling_out:single'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_______ test_a_listed_form_is_refused_in_its_context[singling_out:alone] _______
+
+name = 'singling_out:alone'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_____ test_a_listed_form_is_refused_in_its_context[singling_out:no other] ______
+
+name = 'singling_out:no other'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_____ test_a_listed_form_is_refused_in_its_context[singling_out:uniquely] ______
+
+name = 'singling_out:uniquely'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+______ test_a_listed_form_is_refused_in_its_context[singling_out:unique] _______
+
+name = 'singling_out:unique'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_______ test_a_listed_form_is_refused_in_its_context[singling_out:lone] ________
+
+name = 'singling_out:lone'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, [Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_ test_a_listed_form_is_refused_in_its_context[absence_forms:no listed event] __
+
+name = 'absence_forms:no listed event'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+_ test_a_listed_form_is_refused_in_its_context[absence_forms:no listed events] _
+
+name = 'absence_forms:no listed events'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+_____ test_a_listed_form_is_refused_in_its_context[absence_forms:no event] _____
+
+name = 'absence_forms:no event'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+____ test_a_listed_form_is_refused_in_its_context[absence_forms:no events] _____
+
+name = 'absence_forms:no events'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+_ test_a_listed_form_is_refused_in_its_context[absence_forms:none of the listed] _
+
+name = 'absence_forms:none of the listed'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert 'no problem begins with \'D13 absence form\'; the problems are: ["D6 quantifier (\'none of\') is refused: write the figure of the cited entry, not a share or a size in words"]' is None
+E        +  where 'no problem begins with \'D13 absence form\'; the problems are: ["D6 quantifier (\'none of\') is refused: write the figure of the cited entry, not a share or a size in words"]' = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [Problem(code='D6', where='S1', message="quantifier ('none of') is refused: write the figure of the cited entry, not a share or a size in words", repairable=True)])
+
+tests/test_each_form.py:76: AssertionError
+_ test_a_listed_form_is_refused_in_its_context[absence_forms:nothing in the log] _
+
+name = 'absence_forms:nothing in the log'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+__ test_a_listed_form_is_refused_in_its_context[absence_forms:the log has no] __
+
+name = 'absence_forms:the log has no'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+____ test_a_listed_form_is_refused_in_its_context[absence_forms:no logged] _____
+
+name = 'absence_forms:no logged'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_listed_form_is_refused_in_its_context(name: str) -> None:
+        row = ROWS[name]
+        fx = fixture(row["fixture"])
+        report = typed(row)
+        problems = [
+            problem
+            for check in (check_claims, check_reasons)
+            for problem in check(report, fx.ledger, fx.closed, fx.gates)
+            if problem.where == report.sentences[-1].id
+        ]
+    
+>       assert refusal(row, problems) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, [])
+
+tests/test_each_form.py:76: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass] _________
+
+name = 'frames:1:D13-pass'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "a Pass row gave problems: D4 hedge: 2 is written with 'at least', but E238 writes it without a hedge (2); write the n...usal wording ('cause') is refused in every section and kind, a hypothesis too: write what differed, not what caused it" is None
+E        +  where "a Pass row gave problems: D4 hedge: 2 is written with 'at least', but E238 writes it without a hedge (2); write the n...usal wording ('cause') is refused in every section and kind, a hypothesis too: write what differed, not what caused it" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D4', where='S1', message="hedge: 2 is written with 'at least', but E238 writes it without a hedge (2); ...e') is refused in every section and kind, a hypothesis too: write what differed, not what caused it", repairable=True)))
+E        +    where (Problem(code='D4', where='S1', message="hedge: 2 is written with 'at least', but E238 writes it without a hedge (2); ...e') is refused in every section and kind, a hypothesis too: write what differed, not what caused it", repairable=True)) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:2:D13-fail] _________
+
+name = 'frames:2:D13-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 frame'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:3:D13-fail] _________
+
+name = 'frames:3:D13-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 not in window'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 not in window'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+______ test_a_row_is_met_by_the_checks_that_exist[frames:5:D13-F3F6-fail] ______
+
+name = 'frames:5:D13-F3F6-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 frame F3'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame F3'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+______ test_a_row_is_met_by_the_checks_that_exist[frames:6:D13-F3F6-pass] ______
+
+name = 'frames:6:D13-F3F6-pass'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "a Pass row gave problems: D2 figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative: quote it ...own, below); D6 time word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold" is None
+E        +  where "a Pass row gave problems: D2 figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative: quote it ...own, below); D6 time word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)))
+E        +    where (Problem(code='D2', where='S1', message='figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+______ test_a_row_is_met_by_the_checks_that_exist[frames:7:D13-F3F6-fail] ______
+
+name = 'frames:7:D13-F3F6-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert 'no problem begins with \'D13 frame slot\'; the problems are: [\'D2 figure: 2 is not 6 (E246), -1 (E225) at the stated...mber\', "D6 time word (\'after\') is refused in a sentence of kind coincides: write the dates the cited entries hold"]' is None
+E        +  where 'no problem begins with \'D13 frame slot\'; the problems are: [\'D2 figure: 2 is not 6 (E246), -1 (E225) at the stated...mber\', "D6 time word (\'after\') is refused in a sentence of kind coincides: write the dates the cited entries hold"]' = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='figure: 2 is not 6 (E246), -1 (E225) at the stated rounding; it is a figure o...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)))
+E        +    where (Problem(code='D2', where='S1', message='figure: 2 is not 6 (E246), -1 (E225) at the stated rounding; it is a figure o...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+______ test_a_row_is_met_by_the_checks_that_exist[frames:8:D13-F3F6-fail] ______
+
+name = 'frames:8:D13-F3F6-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert 'no problem begins with \'D13 frame day\'; the problems are: [\'D2 figure: 1 is not 6 (E246), -1 (E225) at the stated ...low)\', "D6 time word (\'after\') is refused in a sentence of kind coincides: write the dates the cited entries hold"]' is None
+E        +  where 'no problem begins with \'D13 frame day\'; the problems are: [\'D2 figure: 1 is not 6 (E246), -1 (E225) at the stated ...low)\', "D6 time word (\'after\') is refused in a sentence of kind coincides: write the dates the cited entries hold"]' = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, (Problem(code='D2', where='S1', message='figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)))
+E        +    where (Problem(code='D2', where='S1', message='figure: 1 is not 6 (E246), -1 (E225) at the stated rounding; E225 is negative...e word ('after') is refused in a sentence of kind coincides: write the dates the cited entries hold", repairable=True)) = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[frames:10:D13-absence-fail] ____
+
+name = 'frames:10:D13-absence-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 absence form'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 absence form'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+___ test_a_row_is_met_by_the_checks_that_exist[frames:11:D13-singling-fail] ____
+
+name = 'frames:11:D13-singling-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" is None
+E        +  where "no problem begins with 'D13 singling-out word'; the problems are: ['D15 shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause']" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...}, (Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True),))
+E        +    where (Problem(code='D15', where='S1', message='shape: write `<subject> is one hypothesis for <object>.` with a subject, an object and no second clause', repairable=True),) = run({'action': 'none', 'age': 'none', 'cause_kind': 'release_content', 'check': 'read_source release_notes', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:12:T1-fail] _________
+
+name = 'frames:12:T1-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert 'no problem begins with \'D13 frame\'; the problems are: ["D12 cause word (\'shipped\') is refused: write the event that a cited entry holds, not what happened"]' is None
+E        +  where 'no problem begins with \'D13 frame\'; the problems are: ["D12 cause word (\'shipped\') is refused: write the event that a cited entry holds, not what happened"]' = refusal({'action': 'none', 'age': 'none', 'battery': 'T1', 'cause_kind': 'none', ...}, (Problem(code='D12', where='S1', message="cause word ('shipped') is refused: write the event that a cited entry holds, not what happened", repairable=True),))
+E        +    where (Problem(code='D12', where='S1', message="cause word ('shipped') is refused: write the event that a cited entry holds, not what happened", repairable=True),) = run({'action': 'none', 'age': 'none', 'battery': 'T1', 'cause_kind': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:13:T3-fail] _________
+
+name = 'frames:13:T3-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D13 frame'; the problems are: []" is None
+E        +  where "no problem begins with 'D13 frame'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'battery': 'T3', 'cause_kind': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'battery': 'T3', 'cause_kind': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:14:X1-fail] _________
+
+name = 'frames:14:X1-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert 'no problem begins with \'D13 frame\'; the problems are: ["D13 the event\'s relation is not cited: cite an entry of the relation of ev5"]' is None
+E        +  where 'no problem begins with \'D13 frame\'; the problems are: ["D13 the event\'s relation is not cited: cite an entry of the relation of ev5"]' = refusal({'action': 'none', 'age': 'none', 'battery': 'X1', 'cause_kind': 'none', ...}, (Problem(code='D13', where='S1', message="the event's relation is not cited: cite an entry of the relation of ev5", repairable=True),))
+E        +    where (Problem(code='D13', where='S1', message="the event's relation is not cited: cite an entry of the relation of ev5", repairable=True),) = run({'action': 'none', 'age': 'none', 'battery': 'X1', 'cause_kind': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail] _________
+
+name = 'frames:15:C2-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" = refusal({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:16:C3-fail] _________
+
+name = 'frames:16:C3-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" = refusal({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:17:C5-fail] _________
+
+name = 'frames:17:C5-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" = refusal({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+________ test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail] _________
+
+name = 'frames:18:C6-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" is None
+E        +  where "no problem begins with 'D16 free text: a clause that is no frame or statement'; the problems are: []" = refusal({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[another noun before the name]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[an article before the name]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[another event's name]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[an apposition of other words]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[two appositions]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F1 of another date]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F2 of another scope]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[frames joined by but]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[a word after the last frame]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[a frame of the lag with no figure]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 with another figure]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of another series]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 with no lag to read]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of the total]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 1, days]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 4, day]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag of 0]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[the onset day at a lag below 0]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[the onset day at a lag of 4]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 at a lag below 0]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F6 at a lag of 0]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F6 at a lag of 4]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of an event that is not in the window]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F3 of a scope that did not move]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 of an event that is not in the window]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 of a scope that did not move]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 with another clause for the installs]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 with an installs statement that falls and is above]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 without a clause for the installs]
+FAILED tests/test_event_frames.py::test_a_sentence_about_an_event_is_read_frame_by_frame[F4 without its last words]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[N]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[K1]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[L]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[K2]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[K1 again]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[A]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[B]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[day after L]
+FAILED tests/test_event_frames.py::test_each_figure_of_the_filter_is_the_entry_it_names[day after B]
+FAILED tests/test_event_frames.py::test_the_frames_bind_the_kinds_describes_and_coincides_only[coincides-coincides-True]
+FAILED tests/test_event_frames.py::test_the_frames_bind_the_kinds_describes_and_coincides_only[describes-coincides-True]
+FAILED tests/test_event_frames.py::test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[declares and cites]
+FAILED tests/test_event_frames.py::test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[cites only]
+FAILED tests/test_event_frames.py::test_a_sentence_is_about_an_event_when_it_declares_one_or_cites_its_entry[declares only]
+FAILED tests/test_event_frames.py::test_a_sentence_that_writes_the_name_of_an_event_is_about_it
+FAILED tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]
+FAILED tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first]
+FAILED tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter]
+FAILED tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]
+FAILED tests/test_event_frames.py::test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F6 registers after]
+FAILED tests/test_event_frames.py::test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[precedes outside F3]
+FAILED tests/test_event_frames.py::test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F4 registers is one of and its last words]
+FAILED tests/test_event_frames.py::test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[is one of outside F4]
+FAILED tests/test_event_frames.py::test_a_frame_registers_the_words_it_holds_and_no_other_sentence_may_write_them[F3 in a sentence about no event]
+FAILED tests/test_event_frames.py::test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[coincides with]
+FAILED tests/test_event_frames.py::test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[coincide with]
+FAILED tests/test_event_frames.py::test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[is consistent with]
+FAILED tests/test_event_frames.py::test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[is one of]
+FAILED tests/test_event_frames.py::test_a_coincidence_word_stands_in_the_frames_or_in_kind_accounts_only[precedes]
+FAILED tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[an enumeration about an event]
+FAILED tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[the only, elsewhere]
+FAILED tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, about an event]
+FAILED tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, an event declared and no entry cited]
+FAILED tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[single, an entry cited and no event declared]
+FAILED tests/test_event_frames.py::test_an_absence_form_is_refused_unless_the_cited_count_of_the_onset_day_reads_zero[it reads 1]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[day-after-a-figure-above-1]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[another-series]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[read-in-any-case-and-any-white-space]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[in-a-typed-test-another-figure]
+FAILED tests/test_event_frames.py::test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form
+FAILED tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]
+FAILED tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test]
+FAILED tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset]
+FAILED tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-onset-day-in-capitals-and-a-no-break-space]
+FAILED tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]
+FAILED tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f4-in-capitals-and-a-no-break-space]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:only]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:sole]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:single]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:alone]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:no other]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:uniquely]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:unique]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[singling_out:lone]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:no listed event]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:no listed events]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:no event]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:no events]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:none of the listed]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:nothing in the log]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:the log has no]
+FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[absence_forms:no logged]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:2:D13-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:3:D13-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:5:D13-F3F6-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:6:D13-F3F6-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:7:D13-F3F6-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:8:D13-F3F6-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:10:D13-absence-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:11:D13-singling-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:12:T1-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:13:T3-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:14:X1-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:16:C3-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:17:C5-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]
+110 failed, 36 passed, 559 deselected in 18.55s

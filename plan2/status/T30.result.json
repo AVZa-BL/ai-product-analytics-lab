@@ -5,16 +5,19 @@
  "source_files": [
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
-  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py"
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py"
  ],
  "test_files": [
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/frames.json",
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/forms/frames.json",
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_claims_b.py",
-  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_binding.py"
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_binding.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/forms/act_marker_variants.json"
  ],
- "collected_tests": 121,
+ "collected_tests": 155,
  "examples_passing": 95,
  "red_confirmed": true,
  "green": true,
@@ -455,6 +458,86 @@
    "change": "`only` is dropped from the singling-out words",
    "caught_by": "tests/test_event_frames.py::test_a_singling_out_word_is_refused_in_a_sentence_about_an_event_and_the_only_elsewhere[an enumeration about an event]",
    "caught": true
+  },
+  {
+   "change": "the names of the events are taken out of the sentence in file order, not longest first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+   "caught": true
+  },
+  {
+   "change": "the longest name is taken first and of two events that carry one name the first in the file, not the declared one",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+   "caught": true
+  },
+  {
+   "change": "the names are taken declared event first and not longest first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter]",
+   "caught": true
+  },
+  {
+   "change": "the shortest name is taken first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first]",
+   "caught": true
+  },
+  {
+   "change": "check 3 reads an event's name up to the first colon followed by a space",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+   "caught": true
+  },
+  {
+   "change": "check 2 reads an event's name up to the first colon followed by a space",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+   "caught": true
+  },
+  {
+   "change": "the markers of a free-text action are looked for in the raw text, not in every reading of it",
+   "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[marker_variant:to\\u200bwin back]",
+   "caught": true
+  },
+  {
+   "change": "a clause that begins with the counts is a statement, whatever follows",
+   "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test]",
+   "caught": true
+  },
+  {
+   "change": "a clause that names what could not be checked may hold other words besides",
+   "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]",
+   "caught": true
+  },
+  {
+   "change": "a clause that begins with the installs statement is one, whatever follows",
+   "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]",
+   "caught": true
+  },
+  {
+   "change": "the lag of an action is not cited and no line says so",
+   "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]",
+   "caught": true
+  },
+  {
+   "change": "the lines that read the F3 clause of an action are dropped",
+   "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure]",
+   "caught": true
+  },
+  {
+   "change": "a reason may write the frames of the lag",
+   "caught_by": "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset]",
+   "caught": true
+  },
+  {
+   "change": "the F3 clause of an action is read as a prefix: what follows the frame is not looked at",
+   "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail]",
+   "caught": true
+  },
+  {
+   "change": "the frames that place an event before the onset are searched in the case of the text",
+   "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+   "caught": true
+  },
+  {
+   "change": "the frames that place an event before the onset are searched in the text as written, white space and all",
+   "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -480,6 +563,30 @@
    "was": "`N days after the onset of <series>` was compared with the signed lag_start (-1), so `1 day` was refused as 'not -1'",
    "now": "the N before `days after the onset of` is read as -N, i.e. the magnitude of the negative lag as contract 8.3 says (`F6's <N> is the magnitude of relation.lag_start`)",
    "why": "the contract's F6 Pass row 'US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total.' must pass check 2 while the entry holds -1"
+  },
+  {
+   "name": "D16 free text: the relative and purpose markers (verify_reasons._MARKERS)",
+   "was": "each of the 32 markers of ACT_MARKERS was looked for as it is written (whole word, any case): a no-break, thin or zero-width space, a line break, a hyphen or a second space inside a multi-word marker, and a zero-width character or a look-alike letter (Cyrillic a, o, c) inside any marker, hid it",
+   "now": "the markers are looked for with the engine of check 4 (`_pattern` and `_readings` of verify_claims: whole words, white space or a hyphen between the words, the text in every reading of its blank characters, look-alike letters read as the Latin ones); one list, ACT_MARKERS, one engine, no second copy",
+   "why": "contract 8.4 reads each sentence as a person reads it and the words of D19 are refused in these variants; the markers of the D16 row passed them (finding R2-01)"
+  },
+  {
+   "name": "D16 free text and typed test: every clause after the first (verify_reasons._statements)",
+   "was": "a clause passed when it began with a frame prefix (`<name> precedes the onset of `, `other listed events within `, `<value> installs `) or held `could not be checked`, so a story could follow a frame or sit in a list in the same clause; F3 was read by check 2 only",
+   "now": "each clause is matched whole against one of: F3 (read as a sentence about the event is, by verify_binding.lag_frame, and `relation.lag_start` of the event is cited), `other listed events within <L> days of the onset: <N>, <K> of them in its scope`, `the log may be incomplete`, the installs statement (verify_binding.INSTALLS), or names of checks and phrases of what was not read with `could not be checked` once, commas and `and`; a full stop at the end of the last clause is taken off first",
+   "why": "contract D16: every other clause is a frame or a statement; F3 cites relation.lag_start; a story after a frame, after the counts or before the list of what could not be checked passed (findings R2-02 and R2-04)"
+  },
+  {
+   "name": "D15 a reason has no frame of the lag (verify_reasons._reason)",
+   "was": "a sentence of `reasons` that wrote `precedes the onset of <series> by <N> days` or `is dated on the onset day of <series>` passed the shape of D15 and no frame read its figures",
+   "now": "D15 `frame in a reason: a reason has no frame`: a reason that writes either form (in any case and any white space) is refused; F4 and F6 hold a comma and are refused by the shape already",
+   "why": "a reason has no frame, so no slot of D13 is read in it; the figure would stand unread (finding R2-04); not in the contract: add to the D15 row"
+  },
+  {
+   "name": "D8 the frames that place an event before the onset (verify_gates)",
+   "was": "found with a case- and space-sensitive pattern (`precedes the onset of`, `is one of <N> listed events`)",
+   "now": "found with verify_binding.BEFORE_ONSET in the text that verify_binding.squeezed gives, in any case and any white space, the way the frames are read",
+   "why": "capitals or a no-break space put an F3 or F4 sentence out of the reach of the range gate (finding R2-08)"
   }
  ],
  "deviations_from_task": [
@@ -490,14 +597,23 @@
   "The five coincidence forms are tested in tests/test_event_frames.py (one parametrized test) and not as new records of tests/data/forms (which holds the 8 singling-out and 8 absence forms, 16 records).",
   "`The` + the kind's noun may precede the event's name (not `A`/`An`); the date of F1/F6 is read against the event's date, F2's scope against its scope; F5 and the installs statement's own slots are left to later tasks.",
   "examples_passing 95 = the 76 reported by earlier tasks + 8 rows of T29 (parallel) + the 11 contract example rows of this task (frames.json has 14 rows: the 11 and the battery rows T1, T3, X1); without T29's rows the count is 87. The count was not recomputed by a tool.",
-  "The pytest runs of the section select T30's rows with -k in test_rules.py and test_each_form.py, so that rows of the parallel task do not enter the red and green runs."
+  "The pytest runs of the section select T30's rows with -k in test_rules.py and test_each_form.py, so that rows of the parallel task do not enter the red and green runs.",
+  "G2 fix of the review (R2-01, R2-04): verify_binding.py and verify_figures.py take an event's name from readers.changelog.event_name, and verify_binding._names tries the longest name first and the declared event first among equal names; tests/test_event_frames.py has one more test of 7 rows",
+  "Review fix (group G4 of the review of T32): this task now also changes verify_reasons.py and verify_gates.py (made by T23, last quoted by T29), because their new text reads functions that T30 adds to verify_binding.py (`lag_frame`, `squeezed`, `INSTALLS`, `LAG_WORDS`, `BEFORE_ONSET`); T29's section keeps the text of the two files as it was. Its tests are in test_event_frames.py, frames.json and act_marker_variants.json, since a row that needs the new code cannot stand in a file that T29 runs.",
+  "The four rows C2, C3, C5 and C6 of the review stand in tests/data/rules/frames.json, not in reasons.json: reasons.json is run at T29, where the clauses are read by their first words and these rows would not fail.",
+  "The D8 rows with capitals and a no-break space are a new test of test_event_frames.py (2 rows) and not two more rows of the T29 test of the same name, which stays as T29 quotes it.",
+  "tests/test_reasons_step5.py (T29's file) writes the whole installs statement in its constant INSTALLS (the clause of the rows `fits-stated` and `fits-stated-in-free-text`), since a clause that opens with `iOS installs` must now be the statement; T29's section quotes it so, and the rows pass at T29 and at T30."
  ],
  "notes_for_later_tasks": [
   "T36 (installs statement slots, F5 contrast): extend `_FRAMES` / `_FRAME_PATTERNS` and `_filter` in verify_binding.py; `_INSTALLS` and `_NOT_READ` today read the shape only, and `_Reading` holds the held entries (`_held`: relation, candidates, coverage, parameters; add `installs` and `contrast` there).",
   "T34 (installs entries): once the `installs` family exists, add the contract rows that need it (the F4 Pass with the installs statement, the installs-clause Fail, the slot-swap Fail) to tests/data/rules/frames.json; F4 sentences typed in test_event_frames.py use the clauses `the installs of the scope were not read`, `the daily installs ...` and a statement.",
   "Problem lines of D13 start with `D13 frame:` (shape), `D13 frame apposition`, `D13 frame F3`, `D13 frame F6`, `D13 frame slot`, `D13 frame day`, `D13 not in window`, `D13 installs clause`; claims: `D13 singling-out word`, `D13 absence form`, `D13 frame word in kind ...`. Rows of other tasks that name an event sentence need the frame form (name first, then frames).",
   "The check of words reads a sentence as about an event when it declares one or cites an `event` entry (not when it only writes a name, which check 3 reads).",
-  "Chat renaming: the project rule says to rename the chat `✅ [done] <original title>` after full success; a subagent has no session-title tool, so the parent session must do it (or the user: `/rename ✅ [done] <original title>`)."
+  "Chat renaming: the project rule says to rename the chat `✅ [done] <original title>` after full success; a subagent has no session-title tool, so the parent session must do it (or the user: `/rename ✅ [done] <original title>`).",
+  "An event's name is readers.changelog.event_name(text), also in verify_binding._events and verify_figures._event; verify_binding._names tries the longest name first and, among equal names, the event that the sentence declares, so a later check that reads names must not blank them in file order.",
+  "verify_reasons._statements reads every clause after the first of a free-text action and a typed test in its whole shape (F3 via verify_binding.lag_frame, `_COUNTS`, `the log may be incomplete`, `INSTALLS`, and `_unchecked`); a task that adds a statement to an action (T34/T35: the installs figures, the retention contrast) adds its shape there and a row of frames.json.",
+  "The vocabulary of `_unchecked` is SHORT_NAMES and UNREAD_PHRASES, not the gate's own list: the row D16-campaigns writes `players tie-out` where that fixture's gate does not list it. `_holds` asks that every phrase of `gate.unread` is named.",
+  "A reason that writes `precedes the onset of` or `is dated on the onset day of` has a D15 line (`frame in a reason`); a later reasons row must not write either."
  ],
  "unverified": [
   "Frame grammar where the contract is silent: the small words an apposition may add (a, an, the, with, and, of, for, in, on, to), F2's scope text, and the series text of a crossed segment (values joined by a space) were not compared with a log written in other words or run on a crossed-segment relation.",
@@ -505,6 +621,10 @@
   "A sentence that writes an event's name and declares and cites no event is read by check 3 but not by the singling-out check of check 4.",
   "examples_passing 95 of 165 assumes T29 adds 8 rows (94 if it adds 7); not recounted by a tool.",
   "No real model call, network or API key was used; the changes of the mutation list are hand-made and not exhaustive.",
-  "tests/test_end_to_end.py and tests/test_harness.py passed in the shared sandbox (605 passed with test_rules and test_each_form), but the whole suite was not run, as instructed."
+  "tests/test_end_to_end.py and tests/test_harness.py passed in the shared sandbox (605 passed with test_rules and test_each_form), but the whole suite was not run, as instructed.",
+  "a sentence that writes the name shared by two events, declares none and cites none is read as about the first of them in the file; the case holds no two events with one name, and only the rows of the names test add them",
+  "Review fix of group G4: a phrase of F3 inside the first clause of a free-text action (`..., as it precedes the onset of iOS by 2 days`) is read by no frame; probed on the free-text row, it passes with a figure that the ledger holds elsewhere. The contract leaves the first clause free; closing it needs a line of the D16 row (the lag stands in a clause of its own).",
+  "Review fix of group G4: the clause of names alone (`retention was not read` with no `could not be checked`) was refused before and still is; no test holds it. A marker is looked for in the readings of check 4 only, so a character that is neither a blank, a mark nor in its look-alike table is not read as a letter of the marker.",
+  "Review fix of group G4: the contract lines that this fix makes true or leaves silent are the D16 free-text row (464: `Every other clause is a frame or a statement`, the markers) and the D15 row (461: no line says a reason has no frame of the lag); neither was edited."
  ]
 }

@@ -1,0 +1,62 @@
+[
+ {
+  "task": "T30",
+  "change": "the markers of a free-text action are looked for in the raw text, not in every reading of it",
+  "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[marker_variant:to\\u200bwin back]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "a clause that begins with the counts is a statement, whatever follows",
+  "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "a clause that names what could not be checked may hold other words besides",
+  "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "a clause that begins with the installs statement is one, whatever follows",
+  "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the lag of an action is not cited and no line says so",
+  "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the lines that read the F3 clause of an action are dropped",
+  "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "a reason may write the frames of the lag",
+  "caught_by": "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the F3 clause of an action is read as a prefix: what follows the frame is not looked at",
+  "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the frames that place an event before the onset are searched in the case of the text",
+  "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+  "caught": true
+ },
+ {
+  "task": "T30",
+  "change": "the frames that place an event before the onset are searched in the text as written, white space and all",
+  "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+  "caught": true
+ }
+]

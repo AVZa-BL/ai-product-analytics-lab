@@ -16,7 +16,6 @@ with the words that name its fault, which the rows of the rules assert.
 
 from __future__ import annotations
 
-import re
 from fractions import Fraction
 from typing import Final
 
@@ -26,10 +25,9 @@ from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import Location, family_of, parse
 from analyst_iv_diagnose.parameters import N_MIN, P_MIN_ACT, P_REFERENCE
 from analyst_iv_diagnose.problems import Problem
+from analyst_iv_diagnose.verify_binding import BEFORE_ONSET, squeezed
 
 _PRODUCT_ACTIONS: Final = ("run_check", "product_action")
-# The frames of an event sentence that say where the event stands against the onset: F3 and F4.
-_ONSET_FRAMES: Final = re.compile(r"\bprecedes the onset of\b|\bis one of \d+ listed events?\b")
 _MENDING_ACTIONS: Final = ("rerun_when_complete", "fix_tracking")
 # The premise statistics of the headline (the brief's size and direction) and of the other metric.
 _HEADLINE_STATS: Final = ("size_", "direction_")
@@ -90,7 +88,7 @@ def _range_gate(sentence: Sentence, gates: Gates, checks: set[str]) -> list[_Lin
         label = "coincides sentence"
     if sentence.kind == "hypothesis":
         label = "hypothesis"
-    if label is None and _ONSET_FRAMES.search(sentence.text):
+    if label is None and BEFORE_ONSET.search(squeezed(sentence.text)):
         label = "event frame"
     if sentence.action in _PRODUCT_ACTIONS:
         label = "product action"

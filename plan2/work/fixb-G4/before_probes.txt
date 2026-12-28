@@ -1,0 +1,67 @@
+=== v_r02
+[base] PASS
+[S1 F3 replaced by 'shipped as the iOS fall began'] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 shipped as the iOS fall began'
+[S2 F3 + 'and the tutorial annoys new players'] PASS  <<< wanted FAIL
+[S3 F3 + ', and new players dislike the tutorial'] PASS  <<< wanted FAIL
+[S4 F3 + 'and iOS 3.4 shipped as the iOS fall began'] PASS  <<< wanted FAIL
+[S5 log may be incomplete + story] FAIL
+      D6 quantifier ('weak') is refused: write the figure of the cited entry, not a share or a size in words
+      D16 free text: a clause that is no frame or statement: 'the log may be incomplete and onboarding is the weak spot'
+[S6 'could not be checked' clause with story] FAIL
+      D6 quantifier ('weak') is refused: write the figure of the cited entry, not a share or a size in words
+[S7 story clause containing 'could not be checked'] FAIL
+      D14 causal wording ('the reason') is refused in every section and kind, a hypothesis too: write what differed, not what caused it
+[S8 plain story clause] FAIL
+      D16 free text: a clause that is no frame or statement: 'the tutorial annoys players'
+[S9 'other listed events' frame + story] PASS  <<< wanted FAIL
+=== v_r02b
+[T1 story after unread list] PASS  <<< wanted FAIL
+[T2 story clause containing 'could not be checked'] PASS  <<< wanted FAIL
+[T3 F3 prefix + story] PASS  <<< wanted FAIL
+[T4 F3 + ' and iOS 3.4 arrived with the fall'] PASS  <<< wanted FAIL
+[T5 whole second clause a story starting with 'other listed events within '] FAIL
+      D16 condition 5: state `other listed events within 14 days of the onset: 2, 1 of them in its scope`
+[T6 contract Fail] FAIL
+      D16 free text: a clause that is no frame or statement: 'iOS 3.4 shipped as the iOS fall began'
+[T7 contract Fail with frame prefix] PASS  <<< wanted FAIL
+=== v_r04
+[base] PASS
+cites: ['event|ev="ev5"|stat="description"', 'gate|ev="ev5"|stat="state"', 'gate|ev="ev5"|stat="unread"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps_in_scope"', 'parameters|name="L"|stat="value"', 'coverage|stat="caveat"', 'parameters|name="share_percent"|stat="list"', 'parameters|name="duration_weeks"|stat="list"', 'relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_start"']
+[A1 by 2 days] PASS  <<< wanted FAIL
+[A2 by 14 days] PASS  <<< wanted FAIL
+[A3 by 4 day] PASS  <<< wanted FAIL
+[A4 by 1 days] PASS  <<< wanted FAIL
+[A5 by 9 days] FAIL
+      D2 figure: 9 is not 2 (E221), 1 (E222), 14 (E25), 6 (E246) and 7 more at the stated rounding; it is a figure of E262, which the sentence does not cite
+[A6 series total] PASS  <<< wanted FAIL
+[A7 series Android] FAIL
+      D5 text names a segment that is not the declared one: Android; the sentence declares platform=iOS
+[A8 right F3 but lag_start not cited (cite list without relation.lag_start)] PASS
+-- same slips as a describes sentence (control: should be refused)
+None None
+=== v_r04b
+[N1 right F3, relation.lag_start NOT cited] PASS  <<< wanted FAIL
+[N2 'by 4 days' -> 'by 1 days'] PASS  <<< wanted FAIL
+[HA0 plain] PASS
+[HA1 F3 in a reason, right (cites lag)] PASS
+[HA2 F3 in reason, 'by 9 days'] FAIL
+      D2 figure: 9 is not 6 (E246), -12.07 (E71), 4 (E215) at the stated rounding; it is a figure of E262, which the sentence does not cite; cite that entry
+[HA3 F3 in reason, series 'the total', wrong] PASS  <<< wanted FAIL
+[HA4 F3 in reason, 'by 4 day'] PASS  <<< wanted FAIL
+[HA5 F3 in reason, lag 2 (overlaps) with lag cited] PASS  <<< wanted FAIL
+=== v_r08
+range position: beyond_all n 12
+[G0 beyond_all real gates plain F3] PASS
+[G1 within, plain F3] FAIL
+      D8 event frame needs beyond_all and n >= n_min (4): the headline is within with n = 12
+[G2 UPPER F3 within] PASS
+[G2 UPPER F3 beyond_all] PASS
+[G3 Capital 'Precedes' within] PASS
+[G3 Capital 'Precedes' beyond_all] PASS
+[G4 double space within] PASS
+[G4 double space beyond_all] PASS
+[G5 NBSP within] PASS
+[G5 NBSP beyond_all] PASS
+[G6 newline within] PASS
+[G6 newline beyond_all] PASS

@@ -105,9 +105,10 @@ _DAY_PAIR: Final[str] = " (a day against the same weekday a week earlier)"
 _CROSSED: Final[str] = "(crossed)"
 # The statistics of a crossed cell; a dimension's segment has them all.
 _CROSSED_STATS: Final[frozenset[str]] = frozenset({"change", "own_change_pct", "share_of_change"})
-_BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor
+# a value written as an entry with no text: a share under its floor, a change from no one
+_BLANK: Final[str] = ""
 _SHARES: Final[frozenset[tuple[str, str]]] = frozenset(
-    {("split", "share_of_change"), ("relation", "scope_share")}
+    {("split", "share_of_change"), ("relation", "scope_share"), ("lifecycle", "new_change_pct")}
 )
 # The statements of the premise that restate a figure or the sign of the movement: a check that
 # withholds the movement withholds them too, or they would print what it withholds.
@@ -245,7 +246,7 @@ def facts(computed: Computed) -> tuple[Fact, ...]:
 
 
 def withheld_ids(ledger: Ledger, computed: Computed) -> tuple[str, ...]:
-    """The ids of the entries a failed check or a share floor withholds."""
+    """The ids of the entries a failed check withholds and of those written with no text."""
     ids = []
     for entry in ledger:
         family = family_of(entry.location)

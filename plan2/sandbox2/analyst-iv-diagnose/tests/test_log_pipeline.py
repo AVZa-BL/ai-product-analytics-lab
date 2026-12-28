@@ -455,7 +455,7 @@ def test_a_headline_within_the_usual_range_has_no_relations_and_still_lists_its_
 
 
 def test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text(tmp_path):
-    row = "2026-11-20,2026-11-24,experiment_ramp,platform=iOS,25%,iOS ramp: a | b staged"
+    row = "2026-11-20,2026-11-24,experiment_ramp,platform=iOS,25%,iOS ramp: a|b staged"
     prepared = prepare(ask(with_row(tmp_path, row)), QUOTES)
     entries = texts(prepared.ledger)
     table = next(r for r in tables.events_table(prepared.ledger) if r.startswith("| ev7 "))
@@ -469,7 +469,7 @@ def test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text(tmp_path
     )
     assert table.startswith(
         "| ev7 | 2026-11-20..2026-11-24 | experiment_ramp | platform=iOS |"
-        r" iOS ramp: a \| b staged |"
+        r" iOS ramp: a\|b staged |"
     )
 
 

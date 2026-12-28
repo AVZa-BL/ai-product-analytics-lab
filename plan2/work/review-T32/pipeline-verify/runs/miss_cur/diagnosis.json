@@ -245,9 +245,9 @@
       },
       {
         "name": "players_tie_out",
-        "state": "passed",
-        "reason": "",
-        "needs": ""
+        "state": "failed",
+        "reason": "2026-11-29: the players file has no row of this day and the breakdown counts 5201",
+        "needs": "a players file and a matching breakdown"
       }
     ],
     "range": {
@@ -258,6 +258,12 @@
       "base_window_unusual": false
     },
     "blockers": [
+      {
+        "code": "check_failed",
+        "text": "the check players tie-out failed: 2026-11-29: the players file has no row of this day and the breakdown counts 5201",
+        "clears": "the corrected input",
+        "where": "players_tie_out"
+      },
       {
         "code": "check_not_checkable",
         "text": "the check partial window could not be run: data_through is not given: date arithmetic alone cannot show that the last day is complete",
@@ -304,7 +310,7 @@
     "premise_state": "no brief",
     "actions": [
       "provide_data",
-      "investigate"
+      "fix_tracking"
     ],
     "events": [
       {
@@ -314,8 +320,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -377,8 +383,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -440,8 +446,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -503,8 +509,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -566,8 +572,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -629,8 +635,8 @@
         "conditions": [
           {
             "number": 1,
-            "state": "pass",
-            "text": "not checkable, to be named: partial window, late-arriving data, definition or tracking change"
+            "state": "FAIL",
+            "text": "players tie-out failed"
           },
           {
             "number": 2,
@@ -1255,7 +1261,7 @@
     {
       "id": "E53",
       "label": "players_tie_out, state",
-      "text": "passed",
+      "text": "failed: 2026-11-29: the players file has no row of this day and the breakdown counts 5201; checkable with: a players file and a matching breakdown",
       "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
@@ -1266,8 +1272,8 @@
     {
       "id": "E54",
       "label": "(all), n passed (number)",
-      "text": "4",
-      "value": 4.0,
+      "text": "3",
+      "value": 3.0,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "check|name=\"(all)\"|stat=\"n_passed\"",
@@ -1277,8 +1283,8 @@
     {
       "id": "E55",
       "label": "(all), n failed (number)",
-      "text": "0",
-      "value": 0.0,
+      "text": "1",
+      "value": 1.0,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "check|name=\"(all)\"|stat=\"n_failed\"",
@@ -2531,310 +2537,310 @@
     {
       "id": "E169",
       "label": "Active players in the window, current against base, active before (number)",
-      "text": "5997",
-      "value": 5997.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"active_before\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E170",
       "label": "Active players in the window, current against base, active after (number)",
-      "text": "0",
-      "value": 0.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"active_after\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E171",
       "label": "Active players in the window, current against base, change (number)",
-      "text": "-5997",
-      "value": -5997.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"change\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E172",
       "label": "Active players in the window, current against base, new (number)",
-      "text": "0",
-      "value": 0.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E173",
       "label": "Active players in the window, current against base, new previous (number)",
-      "text": "965",
-      "value": 965.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E174",
       "label": "Active players in the window, current against base, new vs previous (number)",
-      "text": "-965",
-      "value": -965.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new_vs_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E175",
       "label": "Active players in the window, current against base, retained (number)",
-      "text": "0",
-      "value": 0.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"retained\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E176",
       "label": "Active players in the window, current against base, retained previous (number)",
-      "text": "481",
-      "value": 481.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"retained_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E177",
       "label": "Active players in the window, current against base, retained vs previous (number)",
-      "text": "-481",
-      "value": -481.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"retained_vs_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E178",
       "label": "Active players in the window, current against base, resurrected (number)",
-      "text": "0",
-      "value": 0.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"resurrected\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E179",
       "label": "Active players in the window, current against base, resurrected previous (number)",
-      "text": "4551",
-      "value": 4551.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"resurrected_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E180",
       "label": "Active players in the window, current against base, resurrected vs previous (number)",
-      "text": "-4551",
-      "value": -4551.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"resurrected_vs_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E181",
       "label": "Active players in the window, current against base, churned (number)",
-      "text": "5997",
-      "value": 5997.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"churned\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E182",
       "label": "Active players in the window, current against base, churned previous (number)",
-      "text": "5536",
-      "value": 5536.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"churned_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E183",
       "label": "Active players in the window, current against base, churned vs previous (number)",
-      "text": "461",
-      "value": 461.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"churned_vs_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E184",
       "label": "Active players in the window, current against base, new change pct (percent)",
-      "text": "-100.00",
-      "value": -100.0,
-      "unit": "percent",
+      "text": "",
+      "value": null,
+      "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"new_change_pct\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E185",
       "label": "Active players in the window, current against base, quick ratio (number)",
-      "text": "0.00",
-      "value": 0.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"quick_ratio\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E186",
       "label": "Active players in the window, current against base, quick ratio previous (number)",
-      "text": "1.00",
-      "value": 1.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"quick_ratio_previous\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E187",
       "label": "Active players in the window, current against base, identities",
-      "text": "yes",
+      "text": "",
       "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W1\"|seg=\"all\"|stat=\"identities\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E188",
       "label": "Active players in the window, base against the window before it, active before (number)",
-      "text": "6017",
-      "value": 6017.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"active_before\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E189",
       "label": "Active players in the window, base against the window before it, active after (number)",
-      "text": "5997",
-      "value": 5997.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"active_after\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E190",
       "label": "Active players in the window, base against the window before it, change (number)",
-      "text": "-20",
-      "value": -20.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"change\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E191",
       "label": "Active players in the window, base against the window before it, new (number)",
-      "text": "965",
-      "value": 965.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"new\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E192",
       "label": "Active players in the window, base against the window before it, retained (number)",
-      "text": "481",
-      "value": 481.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"retained\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E193",
       "label": "Active players in the window, base against the window before it, resurrected (number)",
-      "text": "4551",
-      "value": 4551.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"resurrected\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E194",
       "label": "Active players in the window, base against the window before it, churned (number)",
-      "text": "5536",
-      "value": 5536.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"churned\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E195",
       "label": "Active players in the window, base against the window before it, quick ratio (number)",
-      "text": "1.00",
-      "value": 1.0,
+      "text": "",
+      "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"quick_ratio\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E196",
       "label": "Active players in the window, base against the window before it, identities",
-      "text": "yes",
+      "text": "",
       "value": null,
       "unit": null,
       "file": "analyst-iv-diagnose",
       "location": "lifecycle|metric=\"Active players in the window\"|win=\"W0\"|seg=\"all\"|stat=\"identities\"",
       "trust": "computed",
-      "withheld": false
+      "withheld": true
     },
     {
       "id": "E197",

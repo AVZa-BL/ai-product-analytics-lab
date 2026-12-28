@@ -1,0 +1,7 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-kvuluv8v
+rows 126 case rows compared 42 differences 0
+[H1 exact] PASS
+[H2 trailing space] PASS
+[H3 trailing newline] PASS
+[H4 leading space] PASS
+'A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%. '

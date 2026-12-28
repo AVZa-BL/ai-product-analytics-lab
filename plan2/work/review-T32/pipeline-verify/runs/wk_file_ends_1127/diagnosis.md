@@ -46,9 +46,9 @@
 | parts sum to total | passed |  |  |
 | late-arriving data | not_checkable | no input of version 1 carries ingestion times | ingestion times or an earlier export |
 | definition or tracking change | not_checkable | no change log was given | a definition_change or tracking_change row in the change log |
-| players tie-out | passed |  |  |
+| players tie-out | failed | 2026-W48: the players file has no row of 2026-11-28 and the breakdown counts 28435 | a players file and a matching breakdown |
 
-4 passed, 0 failed, 3 not checkable
+3 passed, 1 failed, 3 not checkable
 
 ## Parameters
 
@@ -96,28 +96,29 @@ residual: 0.0; values beyond the top: 0; shares withheld: no
 
 | statistic | current against base | base against the window before it |
 | --- | --- | --- |
-| active before | 30068 | 29831 |
-| active after | 21501 | 30068 |
-| change | -8567 | 237 |
-| new | 3134 | 6438 |
-| new previous | 6438 | n/a |
-| new vs previous | -3304 | n/a |
-| retained | 7796 | 9500 |
-| retained previous | 9500 | n/a |
-| retained vs previous | -1704 | n/a |
-| resurrected | 10571 | 14130 |
-| resurrected previous | 14130 | n/a |
-| resurrected vs previous | -3559 | n/a |
-| churned | 22272 | 20331 |
-| churned previous | 20331 | n/a |
-| churned vs previous | 1941 | n/a |
-| new change pct | -51.32 | n/a |
-| quick ratio | 0.62 | 1.01 |
-| quick ratio previous | 1.01 | n/a |
-| identities | yes | yes |
+| active before | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| active after | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| change | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| new | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| new previous | withheld (check failed: players tie-out) | n/a |
+| new vs previous | withheld (check failed: players tie-out) | n/a |
+| retained | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| retained previous | withheld (check failed: players tie-out) | n/a |
+| retained vs previous | withheld (check failed: players tie-out) | n/a |
+| resurrected | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| resurrected previous | withheld (check failed: players tie-out) | n/a |
+| resurrected vs previous | withheld (check failed: players tie-out) | n/a |
+| churned | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| churned previous | withheld (check failed: players tie-out) | n/a |
+| churned vs previous | withheld (check failed: players tie-out) | n/a |
+| new change pct | withheld (check failed: players tie-out) | n/a |
+| quick ratio | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
+| quick ratio previous | withheld (check failed: players tie-out) | n/a |
+| identities | withheld (check failed: players tie-out) | withheld (check failed: players tie-out) |
 
 ## Not shown
 
+- check_failed: the check players tie-out failed: 2026-W48: the players file has no row of 2026-11-28 and the breakdown counts 28435. Clears with: the corrected input.
 - check_not_checkable: the check partial window could not be run: data_through is not given: date arithmetic alone cannot show that the last day is complete. Clears with: data_through in the header.
 - check_not_checkable: the check late-arriving data could not be run: no input of version 1 carries ingestion times. Clears with: ingestion times or an earlier export.
 - check_not_checkable: the check definition or tracking change could not be run: no change log was given. Clears with: a definition_change or tracking_change row in the change log.

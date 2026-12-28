@@ -1,0 +1,11 @@
+2026-12-28T18:14:42Z start G5: read findings, no prior journal
+2026-12-28T18:17:55Z reproduced: v01 (day pair, missing cur/base day: passed, active after 0), v02 (weekly as_given missing Wed / ends 11-27: passed), v03 and r03 (new_change_pct blank, not withheld), r02 (36000/32401 -9.9972 -> fits). pipeline/R2-04 not a behaviour (record only). Design: windows to _players_tie_out; fit reads integers new and new_previous for the floor (Entry has no data field)
+2026-12-28T18:21:23Z baseline whole suite: 
+2026-12-28T18:22:14Z baseline whole suite: 3821 passed in 69s (work/fixb-G5/baseline.txt)
+2026-12-28T18:23:47Z test red: tests/test_lifecycle_pipeline.py edited: writer test (withheld flag), new test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks (6 rows), fit rows put new/new_previous/new_change_pct (8 rows) + names-the-entries; 8 fail for the right reasons on old code (old tie-out passes, fit says fits at 9.996, reads 2 entries, blank not withheld)
+2026-12-28T18:24:34Z fix 1 green (a): quality._players_tie_out(players, data, windows): a period with a day of the three windows that the file has no row for fails when the cell is non-zero; v01 v02 probes now fail naming the day and withhold lifecycle; full-file output identical
+2026-12-28T18:25:01Z fix 2 green (b): ('lifecycle','new_change_pct') in computed_table._SHARES; r03 and v03 now print withheld / WITHHELD and E184 withheld true
+2026-12-28T18:26:02Z fix 3 green (c): hypotheses._read_new_players decides the floor on the integers new and new_previous (reads now change, new, previous, moved); r02: 32401 -> cannot_say, 32400 fits, 32399 fits, 32402 cannot_say; tests/test_lifecycle_pipeline.py 42 passed
+2026-12-28T18:27:26Z whole suite green after fixes a b c: 3828 passed (3821 + 7), ruff check clean
+2026-12-28T18:30:24Z mutations: 35 run (mutate.py stale entries updated for tie-out/fit; 11 new), all caught; mutations.json 57 -> 68; T32.result.json mutations identical
+2026-12-28T18:32:12Z red remade: make_pre.py updated (windows arg, _SHARES, hypotheses cut), Step 2 command run against pre-T32 copy (work/T32/pre): 59 failed, 596 passed; sections/T32.red.txt replaced (old kept in work/fixb-G5/T32.red.before.txt); template line numbers to shift: 10-11->11-12, 15-16->16-17, 40->48, 43-47->51-55, 48->56, 63->71

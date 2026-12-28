@@ -1,0 +1,12 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-bgzo60ex
+rows 126 case rows compared 42 differences 0
+ev5 release [('acquisition', 'acquisition', 'cannot_say', ('acquisition_calendar', 'marketing_calendar', 'store_listing_history')), ('ev7', 'campaign', 'cannot_say', ('marketing_calendar',))]
+ev7 campaign [('acquisition', 'acquisition', 'cannot_say', ('acquisition_calendar', 'marketing_calendar', 'store_listing_history')), ('ev4', 'release_content', 'cannot_say', ('release_notes', 'sdk_changelog')), ('ev5', 'release_content', 'cannot_say', ('release_notes', 'sdk_changelog')), ('ev8', 'release_content', 'cannot_say', ('release_notes', 'sdk_changelog'))]
+ev8 experiment_ramp [('acquisition', 'acquisition', 'cannot_say', ('acquisition_calendar', 'marketing_calendar', 'store_listing_history')), ('ev7', 'campaign', 'cannot_say', ('marketing_calendar',))]
+[Q1 pause of campaign ev7 (table allows)] PASS
+[Q2 holdout of campaign ev7 (table: pause only)] PASS  <<< wanted FAIL
+[Q3 rollback of campaign ev7 (table: pause only)] PASS  <<< wanted FAIL
+[Q4 ramp of campaign ev7] PASS  <<< wanted FAIL
+[Q5 pause of experiment_ramp ev8 (table: pause=release only)] PASS  <<< wanted FAIL
+[Q6 ramp of experiment_ramp ev8 (allowed)] PASS
+[Q7 rollback of experiment_ramp ev8 (allowed)] PASS

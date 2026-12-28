@@ -6,7 +6,11 @@ are the rules that those do not reach: how a sentence about an event begins, whi
 and how they are joined, each slot of a frame read against the entry it names (a lag, the six
 figures of the filter, the series, the singular of `day`), the evidence level that F3 and F4 need,
 the installs clause of F4, the kinds the frames bind, what makes a sentence a sentence about an
-event, and the words of the check of words that the frames register or that stand outside them.
+event, the name that the reader gives an event and every check reads the same, the words of the
+check of words that the frames register or that stand outside them, and the frames of a product
+action: the lag of its F3 clause read in its slots, each of its later clauses one frame or one
+statement in its whole shape, no frame of the lag in a reason, and the gate that reads a frame as
+the frames are read.
 A sentence is built by hand on the case's ledger, with one entry changed where a rule reads it;
 each case says one thing and asserts the phrase that starts its problem line.
 """
@@ -18,13 +22,22 @@ from typing import Any
 
 import pytest
 
-from analyst_iv_diagnose.draft import DraftReport, Sentence
+from analyst_iv_diagnose.diagnose import prepare
+from analyst_iv_diagnose.draft import DraftReport, Sentence, closed_sets
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import make
+from analyst_iv_diagnose.verify import verify
 from analyst_iv_diagnose.verify_binding import check_binding
 from analyst_iv_diagnose.verify_claims import check_claims
+from analyst_iv_diagnose.verify_gates import check_gates
+from analyst_iv_diagnose.verify_reasons import check_reasons
+from tests.case_data import edited, file_set
 from tests.recipes import LedgerRecipe, Put, Where, apply
-from tests.rules_harness import fixture
+from tests.rules_harness import fixture, typed
+from tests.test_log_pipeline import QUOTES, ask
+from tests.test_reasons_step5 import FREE, HOLDOUT, REASONS, judged
+from tests.test_verify_gates import gates_of
+from tests.test_verify_gates import sentence as gated
 
 M = "Daily active players"
 IOS = "platform=iOS"
@@ -406,6 +419,69 @@ def test_a_sentence_that_writes_the_name_of_an_event_is_about_it() -> None:
     assert refused(found, "D13 frame:")
 
 
+# --- the name of an event is the reader's in the ledger and in every check ---------------------
+
+ZETA = "2026-11-19,,release,platform=iOS,,Zeta build 7"
+# (the rows added to the log of the case, the event the sentence is about, the name it begins with,
+# the phrase of the problem it gives or None for no problem). The rows are ev7 and ev8.
+NAMES = {
+    "equal names": ([f"{ZETA}: a", f"{ZETA}: b"], "ev8", "Zeta build 7", None),
+    "a name that begins another name, first": (
+        [f"{ZETA}: a", f"{ZETA}.1: b"], "ev8", "Zeta build 7.1", None,
+    ),
+    "a name that begins another name, last": (
+        [f"{ZETA}.1: a", f"{ZETA}: b"], "ev8", "Zeta build 7", None,
+    ),
+    "the name that is longer, written for the event of the shorter": (
+        [f"{ZETA}: a", f"{ZETA}.1: b"], "ev7", "Zeta build 7.1",
+        "D5 text names an event that is not the declared one: ev8",
+    ),
+    "a time of day in the name": (
+        ["2026-11-19,,release,platform=iOS,,Hotfix 02:00-04:00 maintenance: DB migration"],
+        "ev7", "Hotfix 02", None,
+    ),
+    "a colon with no space after it in the name": (
+        ["2026-11-19,,release,platform=iOS,,Hotfix v3:beta rollout"], "ev7", "Hotfix v3", None,
+    ),
+    "a line break in the name": (
+        ['2026-11-19,,release,platform=iOS,,"Stage 4\nhotfix: canary group"'],
+        "ev7", "Stage 4 hotfix", None,
+    ),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_sentence_begins_with_the_name_the_reader_gave_its_event(name: str, tmp_path) -> None:
+    rows, ev, written, phrase = NAMES[name]
+    files = edited(
+        file_set("A"),
+        "changelog",
+        lambda text: "".join([text.rstrip(), "\n", *(f"{row}\n" for row in rows)]),
+        tmp_path,
+    )
+    run = prepare(ask(files), QUOTES)
+    assert run.gates is not None and run.header is not None
+    held = run.ledger
+    lag = make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="lag_start")
+    cites = [
+        make("event", ev=ev, stat="description"),
+        make("relation", metric=M, win="W1", seg=IOS, ev=ev, stat="in_window"),
+        CAVEAT,
+        lag,
+    ]
+    days = next(entry.text for entry in held if entry.location == lag)
+    text = f"{written} precedes the onset of iOS by {days} days."
+    report = DraftReport(sentences=(sentence(text, cites, held, event=ev),))
+    closed = closed_sets(held, run.header, run.gates, has_brief=True)
+
+    found = [f"{p.code} {p.message}" for p in verify(report, held, run.gates, closed)]
+
+    if phrase is None:
+        assert found == []
+    else:
+        assert refused(found, phrase)
+
+
 # --- the words that the frames register, and the words that stand outside them -----------------
 
 WHERE = {"event": None, "section": "where", "kind": "describes"}
@@ -528,3 +604,139 @@ def test_an_absence_form_is_refused_unless_the_cited_count_of_the_onset_day_read
     found = claims(text, [candidates("n_on_onset_day"), onset, CAVEAT], zero=zero, **WHERE)
 
     assert refused(found, "D13 absence form") is is_refused
+
+
+# --- the frames of a product action and of a reason, and the gate that reads them -------------
+
+F3 = "iOS 3.4 precedes the onset of iOS by 4 days"
+LAG_CITE = relation("lag_start")
+NO_CLAUSE = "D16 free text: a clause that is no frame or statement"
+REASON = next(row for row in REASONS if row["id"] == "D15" and row["ok"])
+TYPED_F3 = {
+    "text": HOLDOUT["text"].replace("; other", f"; {F3}; other", 1),
+    "cites": [*HOLDOUT["cites"], LAG_CITE],
+}
+
+
+def in_free_text(old: str, new: str) -> dict[str, Any]:
+    return {"text": FREE["text"].replace(old, new, 1)}
+
+
+@pytest.mark.parametrize(
+    ("row", "changes", "why"),
+    [
+        pytest.param(
+            FREE,
+            in_free_text("by 4 days", "by 2 days"),
+            "D13 frame slot",
+            id="a-lag-of-another-figure",
+        ),
+        pytest.param(
+            FREE,
+            in_free_text("by 4 days", "by 4 day"),
+            "D13 frame day",
+            id="day-after-a-figure-above-1",
+        ),
+        pytest.param(
+            FREE,
+            in_free_text("onset of iOS by", "onset of the total by"),
+            "D13 frame slot: the series",
+            id="another-series",
+        ),
+        pytest.param(
+            FREE,
+            {"cites": [cite for cite in FREE["cites"] if cite != LAG_CITE]},
+            "D16 free text: the lag is not cited",
+            id="the-lag-is-not-cited",
+        ),
+        pytest.param(
+            FREE,
+            in_free_text(
+                "precedes the onset of iOS by 4 days", "PRECEDES  THE\u00a0ONSET OF iOS BY 4 DAYS"
+            ),
+            None,
+            id="read-in-any-case-and-any-white-space",
+        ),
+        pytest.param(HOLDOUT, TYPED_F3, None, id="in-a-typed-test"),
+        pytest.param(
+            HOLDOUT,
+            {**TYPED_F3, "text": TYPED_F3["text"].replace("by 4 days", "by 2 days")},
+            "D13 frame slot",
+            id="in-a-typed-test-another-figure",
+        ),
+    ],
+)
+def test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is(
+    row: dict[str, Any], changes: dict[str, Any], why: str | None
+) -> None:
+    assert judged(row, changes, why) is None
+
+
+def test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form() -> None:
+    made = fixture("noretention")
+    zero = Put(location=LAG_CITE, text="0", value=0.0)
+    held = apply(made.ledger, LedgerRecipe(put=(zero,)), windows=made.windows)
+    text = FREE["text"].replace(F3, "iOS 3.4 is dated on the onset day of iOS")
+    report = typed({**FREE, "text": text})
+
+    found = check_reasons(report, held, made.closed, made.gates)
+
+    assert [p for p in found if p.where == report.sentences[-1].id] == []
+
+
+@pytest.mark.parametrize(
+    ("row", "changes", "why"),
+    [
+        pytest.param(
+            FREE,
+            in_free_text("; the log", f"; {STATEMENT} and players hate it; the log"),
+            NO_CLAUSE,
+            id="a-story-after-the-installs",
+        ),
+        pytest.param(
+            HOLDOUT,
+            {
+                "text": HOLDOUT["text"].replace(
+                    "2, 1 of them in its scope",
+                    "2, 1 of them in its scope and the tutorial annoys new players",
+                )
+            },
+            "D16 typed test: a clause that is no frame or statement",
+            id="a-story-after-the-counts-of-a-typed-test",
+        ),
+    ],
+)
+def test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape(
+    row: dict[str, Any], changes: dict[str, Any], why: str
+) -> None:
+    assert judged(row, changes, why) is None
+
+
+@pytest.mark.parametrize(
+    "frame",
+    ["precedes the onset of iOS by 4 days", "IS DATED ON THE\u00a0ONSET DAY OF iOS"],
+    ids=["the-lag-before-the-onset", "the-onset-day-in-capitals-and-a-no-break-space"],
+)
+def test_a_reason_has_no_frame_of_the_lag(frame: str) -> None:
+    text = f"A tutorial change that {frame} is one hypothesis for the iOS fall of -12.07%."
+
+    assert judged(REASON, {"text": text}, "D15 frame in a reason") is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "iOS 3.4 PRECEDES\u00a0THE ONSET OF iOS by 4 days.",
+        "iOS 3.4 IS ONE\u00a0OF 6 listed events.",
+    ],
+    ids=["f3-in-capitals-and-a-no-break-space", "f4-in-capitals-and-a-no-break-space"],
+)
+def test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for(
+    text: str,
+) -> None:
+    made = fixture("case")
+    held = gated(text, [EVENT], made.ledger, section="where", event="ev5")
+
+    found = check_gates(DraftReport(sentences=(held,)), made.ledger, gates_of(position="within"))
+
+    assert any(p.message.startswith("event frame needs beyond_all") for p in found)

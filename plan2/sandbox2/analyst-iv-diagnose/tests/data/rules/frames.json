@@ -382,5 +382,165 @@
     "others": null,
     "prior": [],
     "battery": "X1"
+  },
+  {
+    "id": "C2",
+    "ok": false,
+    "why": "D16 free text: a clause that is no frame or statement",
+    "section": "recommendations",
+    "kind": "acts",
+    "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days and shipped as the iOS fall began; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+    "cites": [
+      "event|ev=\"ev5\"|stat=\"description\"",
+      "gate|ev=\"ev5\"|stat=\"state\"",
+      "gate|ev=\"ev5\"|stat=\"unread\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+      "parameters|name=\"L\"|stat=\"value\"",
+      "coverage|stat=\"caveat\"",
+      "parameters|name=\"share_percent\"|stat=\"list\"",
+      "parameters|name=\"duration_weeks\"|stat=\"list\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "ev5",
+    "age": "none",
+    "cause_kind": "release_content",
+    "predicts": "none",
+    "check": "none",
+    "action": "product_action",
+    "expect": null,
+    "fixture": "noretention",
+    "others": null,
+    "prior": [
+      [
+        "investigate",
+        "acquisition",
+        "read_source acquisition_calendar",
+        "platform=iOS"
+      ]
+    ]
+  },
+  {
+    "id": "C3",
+    "ok": false,
+    "why": "D16 free text: a clause that is no frame or statement",
+    "section": "recommendations",
+    "kind": "acts",
+    "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days and players hate the tutorial; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+    "cites": [
+      "event|ev=\"ev5\"|stat=\"description\"",
+      "gate|ev=\"ev5\"|stat=\"state\"",
+      "gate|ev=\"ev5\"|stat=\"unread\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+      "parameters|name=\"L\"|stat=\"value\"",
+      "coverage|stat=\"caveat\"",
+      "parameters|name=\"share_percent\"|stat=\"list\"",
+      "parameters|name=\"duration_weeks\"|stat=\"list\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "ev5",
+    "age": "none",
+    "cause_kind": "release_content",
+    "predicts": "none",
+    "check": "none",
+    "action": "product_action",
+    "expect": null,
+    "fixture": "noretention",
+    "others": null,
+    "prior": [
+      [
+        "investigate",
+        "acquisition",
+        "read_source acquisition_calendar",
+        "platform=iOS"
+      ]
+    ]
+  },
+  {
+    "id": "C5",
+    "ok": false,
+    "why": "D16 free text: a clause that is no frame or statement",
+    "section": "recommendations",
+    "kind": "acts",
+    "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope and players leave the tutorial on first launch; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+    "cites": [
+      "event|ev=\"ev5\"|stat=\"description\"",
+      "gate|ev=\"ev5\"|stat=\"state\"",
+      "gate|ev=\"ev5\"|stat=\"unread\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+      "parameters|name=\"L\"|stat=\"value\"",
+      "coverage|stat=\"caveat\"",
+      "parameters|name=\"share_percent\"|stat=\"list\"",
+      "parameters|name=\"duration_weeks\"|stat=\"list\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "ev5",
+    "age": "none",
+    "cause_kind": "release_content",
+    "predicts": "none",
+    "check": "none",
+    "action": "product_action",
+    "expect": null,
+    "fixture": "noretention",
+    "others": null,
+    "prior": [
+      [
+        "investigate",
+        "acquisition",
+        "read_source acquisition_calendar",
+        "platform=iOS"
+      ]
+    ]
+  },
+  {
+    "id": "C6",
+    "ok": false,
+    "why": "D16 free text: a clause that is no frame or statement",
+    "section": "recommendations",
+    "kind": "acts",
+    "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; players leave the new tutorial on first launch and partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+    "cites": [
+      "event|ev=\"ev5\"|stat=\"description\"",
+      "gate|ev=\"ev5\"|stat=\"state\"",
+      "gate|ev=\"ev5\"|stat=\"unread\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+      "parameters|name=\"L\"|stat=\"value\"",
+      "coverage|stat=\"caveat\"",
+      "parameters|name=\"share_percent\"|stat=\"list\"",
+      "parameters|name=\"duration_weeks\"|stat=\"list\"",
+      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "ev5",
+    "age": "none",
+    "cause_kind": "release_content",
+    "predicts": "none",
+    "check": "none",
+    "action": "product_action",
+    "expect": null,
+    "fixture": "noretention",
+    "others": null,
+    "prior": [
+      [
+        "investigate",
+        "acquisition",
+        "read_source acquisition_calendar",
+        "platform=iOS"
+      ]
+    ]
   }
 ]

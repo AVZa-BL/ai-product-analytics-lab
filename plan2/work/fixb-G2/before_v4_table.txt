@@ -1,0 +1,8 @@
+[pipe in text]
+    | ev1 | 2026-11-19 | release | platform=iOS | Build 12: login fix \| cache purge | 2026-11-23 | 4 | 4 | yes | yes | 107.5 | 0 | 1 | 11 of 14 days had 1 or more listed events in the 14 days up to them |
+    ev1 Build 12 (release, scope platform=iOS): gate.state open; a product action only after condition 7 is met
+    reader: name='Build 12' scope='platform=iOS'
+[pipe in scope]
+    | ev1 | 2026-11-19 | release | platform=iOS | wk2 \| Build 12: login fix | n/a | n/a | n/a | n/a | n/a | n/a | n/a | scope not checkable | n/a |
+    ev1 Build 12 (release, scope platform=iOS \| wk2): gate.state closed at condition 3: the scope's share was not read
+    reader: name='Build 12' scope='platform=iOS | wk2'

@@ -1,0 +1,14 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-ukes5aov
+rows 126 case rows compared 42 differences 0
+[base rollback] PASS
+[X expect.segment=all] PASS  <<< wanted FAIL
+    sentence.segment = platform=iOS | support:   - support: Daily active players for all is back inside its usual range within 14 days
+[X expect.segment=platform=Android] PASS  <<< wanted FAIL
+    sentence.segment = platform=iOS | support:   - support: Daily active players for platform=Android is back inside its usual range within 14 days
+[base ramp] PASS
+[X ramp, relation inside_range] PASS  <<< wanted FAIL
+[X ramp, within_days 14] PASS  <<< wanted FAIL
+[X rollback, relation none] PASS  <<< wanted FAIL
+[X rollback, relation outside_range] PASS  <<< wanted FAIL
+[X rollback, share_percent 10] PASS  <<< wanted FAIL
+[X rollback, duration_weeks 2] PASS  <<< wanted FAIL
