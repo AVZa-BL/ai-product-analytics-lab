@@ -1,0 +1,9 @@
+== (none)
+  with seeds test   : 770 passed in 51.14s
+    []
+  without seeds test: 767 passed in 20.76s
+    []
+
+real	1m12.822s
+user	1m11.826s
+sys	0m0.887s

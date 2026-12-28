@@ -1,0 +1,198 @@
+{
+ "group": "G2",
+ "findings": [
+  {
+   "id": "fence/R2-01",
+   "outcome": "fixed",
+   "note": "verify_binding._names now sorts the events by (-len(name), id != the declared event): the longest name first, and among equal names the declared event first, so only that event's name is blanked and written names are attributed to the declared event. Probe before: D5 'ev1; the sentence declares ev2' for equal names and for a name that begins another name, in one file order only. After: no problems in either order. No refusal in the reader (decision d). Test: test_a_sentence_begins_with_the_name_the_reader_gave_its_event (equal names, prefix first, prefix last, the longer name written for the shorter event)."
+  },
+  {
+   "id": "fence/R2-03",
+   "outcome": "fixed",
+   "note": "Decision c: readers.changelog refuses a text or scope that holds ' | ' (tested on the cell padded with a space each side, so a cell that begins '| ' or ends ' |' is refused too) with '<file>: row N, column text|scope: <raw cell> holds ' | ', which separates the parts of an event'. The description line now splits exactly into its 5 fields wherever it is split, so computed_table, verify_claims._own_text, verify_reasons._log and tables.events_table (split(' | ', 4)) are unchanged. tables.named_cause_row no longer re-parses the ledger: it takes names from gates.events. New contract change (see contract_changes)."
+  },
+  {
+   "id": "fence/R2-04",
+   "outcome": "fixed",
+   "note": "One name rule, readers.changelog.event_name(text) = text.partition(':')[0].strip() (no colon: the whole text). The reader calls it; verify_binding._events and verify_figures._event call it instead of partition(': '); named_cause_row takes the reader's name from the gates. Probes before: 'cache purge' vs 'Build 12', 'Hotfix 02:00-04:00 maintenance' vs 'Hotfix 02', 'Hotfix v3:beta rollout' vs 'Hotfix v3', 'Nightly 9 ' with a trailing space. After: reader name equals verifier name for all."
+  },
+  {
+   "id": "fence/R2-05",
+   "outcome": "fixed",
+   "note": "Decision b: the reader reads the text and scope cells with every run of white space (line feed, U+2028, tab, spaces) as one space (' '.join(cell.split())), so the name the checks hold is the name the model is shown (ledger.one_line(event.text) == event.text is asserted). Refusal messages still show the raw cell. Probe before: D13 for a sentence that wrote 'Stage 4 hotfix'; after: no problems for both sentence forms."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows (new, 2 rows): a time of day in the name and a colon with no space after it; guards the name rule of the contract and that the reader's name is event_name(text).",
+  "tests/test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space (new, 2 rows): a line feed, U+2028, a tab and runs of spaces in text, a line feed in scope; guards that the name matches what ledger.one_line shows the model.",
+  "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it (4 rows added, 19 -> 23): a-bar-in-the-text, a-bar-after-a-line-break, a-bar-in-the-scope, a-bar-at-the-end-of-the-scope; guard the new refusal and its padded test.",
+  "tests/test_changelog.py second test: input 'Beta :  wave 1: iOS first' became 'Beta : wave 1: iOS first' (and its expected text) so it keeps one purpose after the white-space rule.",
+  "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event (new, 7 rows): equal names, a name that begins another (first and last in the file), the longer name written for the shorter event (D5), a time of day, a colon with no space, a line break; runs prepare and verify end to end.",
+  "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text (changed): row text 'a | b' -> 'a|b' and table cell 'a \\\\| b' -> 'a\\\\|b', because the reader now refuses ' | '; still guards the escape of a bar.",
+  "Counts: test_changelog.py 9 tests / 36 rows -> 11 / 44; test_event_frames.py 10 tests / 91 rows -> 11 / 98; T26 collected 78 -> 86; T30 collected 121 -> 128; whole suite 3752 -> 3767."
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3767 passed in 75.70s (0:01:15)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T26",
+   "change": "an event's name ends at the first colon followed by a space, and not at the first colon",
+   "caught_by": "test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a cell's runs of white space and its line breaks are kept",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "the scope is read without its runs of white space made one space",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-separator-a-tab-and-runs-of-spaces]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "the event keeps the text of the cell as written and only its name is read from the text with one space for each run",
+   "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a cell is refused for ' | ' only when it holds one (not when it begins with '| ' or ends with ' |')",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-at-the-end-of-the-scope]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a scope that holds ' | ' is read",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-scope]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a text that holds ' | ' is read",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-text]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "the text is tested for ' | ' before its line breaks are made spaces",
+   "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-after-a-line-break]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "the names of the events are taken out of the sentence in file order, not longest first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "the longest name is taken first and of two events that carry one name the first in the file, not the declared one",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "the names are taken declared event first and not longest first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "the shortest name is taken first",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "check 3 reads an event's name up to the first colon followed by a space",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "check 2 reads an event's name up to the first colon followed by a space",
+   "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "the named-cause row prints the scope of an event for its name",
+   "caught_by": "test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named]",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_changelog.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_log_pipeline.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T26.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T32.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T26/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T30/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G2.log"
+ ],
+ "tasks_touched": [
+  "T26",
+  "T27",
+  "T28",
+  "T30",
+  "T32"
+ ],
+ "sections_regenerated": [
+  "T26.md (embed from T26.tpl.md, exit 0, 86 passed)",
+  "T30.md (embed from T30.tpl.md, exit 0, 98 passed in test_event_frames)",
+  "T32.md (embed from T32.tpl.md, exit 0, 57 changes)",
+  "T27.md and T28.md were NOT re-expanded: patched by exact string (the log_pipeline row text 'a | b' -> 'a|b' and its table assertion; the T27 narrative row also in T27.tpl.md), because a re-expand of T27.tpl.md would quote the T28-era file and a re-expand of T28 would refresh the hypotheses.py block wrongly"
+ ],
+ "contract_changes": [
+  "The text and scope cells of the change log are read with each run of white space (a line break of any kind among it) as one space; the ledger, the log table and every check hold the words the model is shown.",
+  "A text or scope that holds ' | ' (tested on the cell padded with a space each side, so one that begins '| ' or ends ' |' counts) is refused with '<file>: row N, column text|scope: <cell> holds ' | ', which separates the parts of an event'. A bar with no spaces stays allowed and is escaped by the tables. The committed contract (the text and scope columns and the event entry's description format) is silent on both and was not edited.",
+  "readers.changelog.event_name(text) is the one name rule (the text before its first colon, trimmed; no colon: the whole text, as the contract says). The reader, the events table (via gates.events) and the verifiers verify_binding and verify_figures call it; the verifiers move from partition(': ') to it. Consequence: a name with a time of day or a colon with no space ('Maintenance 02:00-04:00 UTC: ...' is 'Maintenance 02') is that short name in every check, so a sentence that writes its long form is now refused (D13)."
+ ],
+ "cuts": [
+  "None new. The two name rows of test_changelog.py partly repeat rows of the T30 pipeline test, but they guard the contract rule at T26 time (the reader already used partition(':'), so they pass before the fix, by design).",
+  "Not done on purpose: the reader does not refuse equal names or a name that begins another (decision d); the verifier handles them."
+ ],
+ "unverified": [
+  "The replay, the gate and assemble were not run (lead's step). The whole suite, ruff check, check_sections --latest-per-file (134 blocks, 0 problems), stale_terms (0), check_imports (0 problems) and check_headers for tables.py, verify_figures.py and verify_claims.py (0 problems) were run on the sandbox and sections as they stand.",
+  "T26.red.txt and T30.red.txt were remade by running the Step 2 command on a private copy of the sandbox shaped as the tree before the task (T26: without events.py and readers/changelog.py; T30: with the T19/T21/T22 quotes of verify_figures/claims/binding and without the T32 data files), not by the replay tool. The T27 quote of test_log_pipeline.py was patched by hand and was not replayed against the new reader.",
+  "Earlier quotes of other test files that read a change log whose text or scope holds ' | ' would now be refused by the T26 reader; the sections for T26-T32 hold no such row besides the patched one (grep), but no replay confirmed it for every frozen quote.",
+  "Only a line feed, U+2028, a tab and runs of spaces were run in log cells; a vertical tab, a form feed, U+0085 and U+2029 were not (the table reader removes the first three, and str.split reads U+2029).",
+  "A sentence that writes a name shared by two events and declares and cites no event is read as about the first of them in the file; the case has no two events with one name and only the rows of the names test add them.",
+  "The committed contract and design were not edited; contract 2.6 and the event description format say nothing of the white-space rule or the new refusal (the design's 'name is the text before its first colon' agrees with the rule).",
+  "Pre-existing and not mine: ruff format --check would reformat 4 files (for example verify_reasons.py); only ruff check is the gate."
+ ],
+ "final_json_notes": [
+  "No change to final.json is needed for source_files or modifies_existing of T26, T30 and T32: no file is created, and every changed file is already created by or listed as modified in those tasks (T26: readers/changelog.py and tests/test_changelog.py; T30: verify_binding.py, verify_figures.py, tests/test_event_frames.py; T32: tables.py). tests/test_log_pipeline.py is already quoted by T27 and T28.",
+  "check_deps now reports 31 missing, the 29 known plus 2 of the known kind: 'T19 verify_figures.py: imports readers.changelog (made by T26)' and 'T22 verify_binding.py: imports readers.changelog (made by T26)'. Both files are created at T19/T22 but last quoted at T30, which reaches T26 through T28; neither depends_on can name T26 (a later task), so I left depends_on unchanged. The lead should accept these two hits with the others, or add T26 to T30's depends_on if check_final wants it explicit."
+ ],
+ "notes_for_later_tasks": [
+  "Call readers.changelog.event_name for the name of an event; do not partition the description line or the text again.",
+  "The description line of an event (id | days | kind | scope | text) splits exactly on ' | ' into 5 fields, because the reader refuses a text or scope holding ' | '. A test that writes a log row with ' | ' in a text or scope must write the bar with no spaces or expect the refusal.",
+  "verify_binding._names tries the longest name first and the declared event first among equal names; a later check that blanks names out of a sentence must keep that order.",
+  "The rename of the chat to '✅ [done] <original title>' could not be done here: a subagent has no session-title tool, so the parent or user should run /rename ✅ [done] <original title>."
+ ]
+}

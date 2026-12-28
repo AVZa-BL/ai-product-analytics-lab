@@ -338,5 +338,10 @@
   "change": "fit: the move floor is taken of the new players, not of the previous ones",
   "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
   "caught": true
+ },
+ {
+  "change": "tie-out: the check is handed the base window for the one before it",
+  "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+  "caught": true
  }
 ]

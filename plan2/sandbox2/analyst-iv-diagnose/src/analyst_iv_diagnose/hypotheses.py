@@ -399,8 +399,8 @@ def _cannot_say(
 
 
 def _published(entry: Entry | None) -> Entry | None:
-    """The entry when it has a text: a share under its floor and an entry that a failed check
-    withheld have none."""
+    """The entry when it has a text: a share under its floor, a change from no new players and an
+    entry that a failed check withheld have none."""
     return entry if entry is not None and entry.text else None
 
 
@@ -461,12 +461,12 @@ def _read_new_players(ledger: Ledger, scope: str) -> Fit:
     if change is None or new is None or previous is None or moved is None:
         return _cannot_say(predicts, scope, NEW_PLAYERS_NOT_READ)
     reads = (change.id, new.id, previous.id, moved.id)
-    gained = Fraction(new.text) - Fraction(previous.text)
-    if abs(gained) < MOVE_FLOOR * Fraction(previous.text):
+    difference = Fraction(new.text) - Fraction(previous.text)
+    if abs(difference) < MOVE_FLOOR * Fraction(previous.text):
         return _cannot_say(predicts, scope, UNDER_MOVE_FLOOR, reads)
     return Fit(
         predicts=predicts,
-        state="fits" if gained * Fraction(moved.text) > 0 else "does_not_fit",
+        state="fits" if difference * Fraction(moved.text) > 0 else "does_not_fit",
         unread=None,
         reads=reads,
         scope=scope,

@@ -1,0 +1,155 @@
+{
+ "group": "G1",
+ "findings": [
+  {
+   "id": "numbers/R2-01",
+   "outcome": "fixed",
+   "note": "events.relations now withholds scope_share whenever scope_moved is cannot_say (net change 0 or under the gross floor), so gate line 3 no longer prints 611.1% or -511.1%. hypotheses.fit reads same sign for an event's segment_holds_movement only when its relation's scope_moved reads yes (contract 9.2 row 1); no or cannot_say gives cannot_say with the share phrase. A segment has no scope_moved and reads as before. Probe before: line 3 '1200.0% of the net change against 60.0% of the base' and fit 'same sign, size not read' / 'does_not_fit' (-1100.0%); after: no share, fit cannot_say."
+  },
+  {
+   "id": "pipeline/R2-05",
+   "outcome": "fixed",
+   "note": "A scope that matches no cell (a value in another case such as platform=ios, a value no row holds such as platform=Windows, or values that no one cell holds together) now takes the unknown-dimension path: no relation, the events table says 'scope not checkable', gate condition 3 reads 'the scope's share was not read', the rival fit reads the same words. Before: scope_moved no, share base 0.0, gate closed at condition 3 with 'the scope did not move with the net change'. Case figures checked identical with work/fixb-G1/dump.py before and after (ledger texts, events table, gate lines and blockers) for file sets A, B, C, the day pair and a region=EU row; only the typo and Windows rows differ, as intended. The printed words are the existing unknown-dimension words, not a new 'matches no cell' sentence (see unverified)."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_events.py::test_the_floors_of_the_share_of_a_scope: row (-45, 54) now expects no share with cannot_say (was a share of 600%), new row (54, -45, None, cannot_say) guards the same under the gross floor against the net change; 7 -> 8 rows. Guards: a share printed beside a scope whose movement cannot be judged.",
+  "tests/test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation: new rows a-scope-value-in-another-case (platform=ios) and two-values-that-no-cell-holds-together (iOS plus country=ROW on cells that never hold the pair); 3 -> 5 rows. Guards: a scope matching no cell given a relation (share base 0, scope not moved, closing the gate with the wrong reason). test_events.py 39 -> 42 rows, test_changelog 36, collected 78 (was 75).",
+  "tests/test_gate_states.py::test_the_first_condition_that_fails_closes_the_event_with_its_reason[the-scope-cannot-say]: the ledger is now the real shape (scope_moved cannot_say and a blank scope_share) with the reading 'FAIL; scope_moved cannot_say'; was a published share of 107.5%.",
+  "tests/test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no|cannot_say] (new, 2 rows): ev5's share (107.5%) above its base share (71.2%) with scope_moved put to no or cannot_say reads cannot_say with the share phrase, never same sign. test_gate_states.py 78 -> 80 rows, 28 -> 29 tests; T28 collected 87 -> 89."
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3752 passed in 73.29s (0:01:13)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T26",
+   "change": "a share that cannot be judged (a net change under the gross floor) is still given",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a share that cannot be judged is withheld only when it has the sign of the net change (a negative one is still given)",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[54--45-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "every scope that did not move has no share, not only one that cannot be judged",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a scope is dropped only when one of its values is in no cell, not when no one cell holds all of them",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[two-values-that-no-cell-holds-together]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "a scope value is matched without its case (ios reads as iOS)",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-value-in-another-case]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "an event whose scope matches no cell (names no column, or a value no row holds) is related (reworded entry; the check removed)",
+   "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "the gross movement is the scope's alone (old entry, id changed to the None row)",
+   "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "a share above the share of the base reads as the same sign whether or not the scope moved",
+   "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "an event's scope counts as moved unless it cannot say (no reads as moved)",
+   "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "an event's scope counts as moved unless it did not (cannot_say reads as moved)",
+   "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[cannot_say]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "an event's fit is read as moved without reading scope_moved",
+   "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "a segment, which has no scope_moved, is read as not moved",
+   "caught_by": "test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/events.py",
+  "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+  "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py (comment only)",
+  "sandbox2/analyst-iv-diagnose/tests/test_events.py",
+  "sandbox2/analyst-iv-diagnose/tests/test_gate_states.py",
+  "work/T26/mutations.json",
+  "work/T32/mutations.json",
+  "status/T26.result.json",
+  "status/T28.result.json",
+  "status/T32.result.json",
+  "sections/T26.tpl.md",
+  "sections/T26.md",
+  "sections/T26.red.txt",
+  "sections/T28.tpl.md",
+  "sections/T28.md",
+  "sections/T32.md",
+  "status/fixb-G1.log"
+ ],
+ "tasks_touched": [
+  "T26",
+  "T28",
+  "T32"
+ ],
+ "sections_regenerated": [
+  "T26.md (T26.tpl.md edited, expanded with embed.py, exit 0, 0 other diff than my change)",
+  "T32.md (T32.tpl.md re-expanded, exit 0; diff only the gates comment, the hypotheses guard hunks and the mutation count 51 -> 56)",
+  "T28.md NOT re-expanded (a re-expansion would pull later-era text into its frozen quotes: 331 lines of diff): T28.tpl.md and T28.md got the same exact-string prose edits; into T28.md only the tests/test_gate_states.py block (now the sandbox file), the frozen hypotheses.py block (T28-era text plus the guard, applied by patch with one hunk by hand; checked to differ from the sandbox file only in the T32 regions, as before) and the Step 4 output (87 -> 89 passed, [ 80%]) were spliced",
+  "T26.red.txt remade in a copy of the project without events.py and readers/changelog.py: same 2 collection errors, the import line of test_events.py is now 20 (was 19)"
+ ],
+ "contract_changes": [
+  "Relation family, statistic scope_share (committed contract 4.9 row and relation family row ~line 138, 'withheld under share_floor'; 4.4/4.9 gross floor): scope_share is also withheld whenever scope_moved is cannot_say (net change 0 or under the gross floor), as the shares of a split are. scope_share_base is still given.",
+  "Contract 2.6 ('A scope dimension that is not a column of the breakdown gives scope not checkable'): an event whose scope matches no cell of the finest split also has no relation and reads scope not checkable. That covers a dimension that is not a column, a value no row holds (typo or other case), and values that no one cell holds together.",
+  "Contract 9.2 row 1 (no text change): segment_holds_movement reads same sign for an event only when its scope_moved reads yes and its share is above its share of the base; the code now enforces it. A segment (no scope_moved) is unchanged."
+ ],
+ "cuts": [
+  "Row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test: a copy of a-scope-value-in-another-case (platform=ios). Evidence: all 7 new events.py mutants are still caught without it (check removed -> a-scope-dimension-that-is-not-a-column; per-value instead of per-cell -> two-values-that-no-cell-holds-together; case-insensitive match -> the ios row). The lead asked one row per case; the ios row stands for 'value in no cell' and 'other case'. Not covered: nothing else was found that only the Windows row would catch."
+ ],
+ "unverified": [
+  "Printed words: the lead asked that a scope matching no cell be named in the printed reason; I re-used the unknown-dimension words (events table 'scope not checkable', gate condition 3 'the scope's share was not read'), so no sentence says 'matches no cell'. Gates only see the ledger and cannot tell why a relation is absent; a distinct phrase would need a new wording in tables/gates and a contract item.",
+  "Committed contract text now contradicts the code in three places: 4.9 scope_share row (~line 247) and the relation family row (~line 138) say withheld only under share_floor; 2.6 (line 84) names only a dimension that is not a column. Not edited (contract is the lead's).",
+  "The gate's own reason for a cannot_say scope still reads 'the scope did not move with the net change' (existing _REASONS[3], pinned by the T28 test SCOPE_MOVED); not changed. The line-3 reading now prints no share for it.",
+  "T28.md was patched by splicing, not re-expanded, so its replay was not run; the hypotheses.py block was patched by script (hunk 2 by hand) and compared to the sandbox file, not replayed. T28.red.txt (a collection error at test_gate_states.py:22) was not remade: new rows cannot change an ImportError, but I did not run it.",
+  "The new T32 mutation entries are caught by T28's test_gate_states.py and T15's test_hypotheses.py, not by T32's own test files (T32's Step 4 runs lifecycle, rules, each_form and report_sections); they are caught by the whole-suite run of Step 8, not by the T32-only runs.",
+  "The pre-existing frozen RUN output in T28.md Step 4 second command says 209 passed; the current sandbox gives 208 for those four files (later-era state). Not touched, not caused by this fix as far as I checked (no test of those files was edited).",
+  "Tables of 3 or more dimensions, and segment values holding ';' or '=' were not tried (T26 Limits). No replay, gate or assemble was run (the lead's). check_deps reports the same 29 missing, no new hit."
+ ],
+ "final_json_notes": [
+  "No change to modifies_existing or depends_on for T26, T28 or T32: no new file, no new import across tasks. hypotheses.py's guard sits in T28-owned code (T28's quote is patched, T32's quote is whole), and tests/test_gate_states.py (T28) depends on the guard in hypotheses.py at T28's own point, which the patched T28 block provides."
+ ],
+ "notes_for_later_tasks": [
+  "work/relay.md lines 214 and 217 (T26 notes) are now false: 'omits any event whose scope names a dimension that is not a breakdown column' is now 'matches no cell of the finest split', and 'scope_moved may be cannot_say while the share is still given' is now 'scope_share is withheld whenever scope_moved is cannot_say'. status/T26.result.json notes_for_later_tasks carry the new text; relay.md was not edited (lead's file).",
+  "Consumers of the relation (T29 to T38): do not expect a published scope_share beside scope_moved cannot_say; an event whose scope matches no cell has no relation at all, so its fits read 'the scope's share was not read' and its table row 'scope not checkable'.",
+  "hypotheses.fit for an event now reads scope_moved from the relation; a test that builds a ledger by hand with a published scope_share must also give scope_moved yes, or the fit reads cannot_say for same sign.",
+  "To re-expand T27 or T28 templates wholesale would pull later-era text into their frozen quotes (839 and 331 diff lines); T26.tpl.md and T32.tpl.md re-expand clean."
+ ]
+}

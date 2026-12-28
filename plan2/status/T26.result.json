@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_changelog.py",
   "analyst-iv-diagnose/tests/test_events.py"
  ],
- "collected_tests": 86,
+ "collected_tests": 85,
  "examples_passing": 65,
  "red_confirmed": true,
  "green": true,
@@ -374,7 +374,8 @@
   "the candidates assertions at the end of the release-in-the-onset-week test (n_in_L, n_window_scope, n_on_onset_day, chance count 8 of 14): the case candidates test and the chance-count table hold them; the five changes to candidates (every event counts as moved, the overlap window as candidate window, the onset-day count, the chance count's at-least and its days) are all still refused by the case candidates test",
   "the caveat startswith line in the log-span test: the case coverage test holds the whole caveat, and the change that counts one event too many is refused by it",
   "a leap-year test of the start date (2028-02-29 read, 2027-02-29 refused), dropped before the first run for the same reason as the 2026-02-30 row",
-  "the row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test, a copy of the row a-scope-value-in-another-case (platform=ios): every change that the first row refused (the check removed, a scope matched on a looser key) the other rows refuse as well, and the case-insensitive match that only the `ios` row refuses is the case it adds"
+  "the row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test, a copy of the row a-scope-value-in-another-case (platform=ios): every change that the first row refused (the check removed, a scope matched on a looser key) the other rows refuse as well, and the case-insensitive match that only the `ios` row refuses is the case it adds",
+  "test_the_coverage_caveat_is_the_text_of_the_standing_blocker (1 row; CAVEAT == TABLE_NOT_SHOWN['log_coverage'][0]) and the same assertion in tests/test_log_pipeline.py (T27, T28), with their imports: the caveat of events.py worded another way is still refused by test_the_coverage_of_the_case_and_its_caveat (typed text) and by test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (the blocker's text against the filled CAVEAT), the blocker of gates.py worded another way by the second alone; five drift mutants (gates.py: 'might be incomplete', '<D2>' written '<D1>', 'not a finding' dropped; events.py: 'might be incomplete', 'not a finding' dropped) failed one test fewer than with the copies kept and none passed; at T26's own gate only the typed text holds events.CAVEAT, the blocker being gates.py's and its test T27's"
  ],
  "contract_changes": [
   {
@@ -437,7 +438,7 @@
   "T27: pass onsets in the direction of the headline's movement (find_onset(..., direction='fall') for a fall); the case's Android series rose and has no fall, which is why ev1 and ev4 are reduced relations. Key onsets and installs by series: 'all' and 'dim=value'.",
   "T27: relations(events, windows, analysis.additive, onsets, installs=...) returns () for a day pair or no split, and omits any event whose scope matches no cell of the finest split (a dimension that is not a breakdown column, a value that no row holds, or values that no one cell holds together): the log table must say 'scope not checkable' for exactly the events that have no Relation. It returns relations in log order.",
   "T27: candidates(events, windows, onsets, relations) gives one entry per onsets entry whose onset is a date, in mapping order; pass only series the pipeline wants (all and the dimension values).",
-  "T27: coverage(events) assumes a non-empty log (read_changelog never returns one). events.CAVEAT is the sentence with <N>, <D1>, <D2>, equal to gates.TABLE_NOT_SHOWN['log_coverage'][0] (a test holds the equality).",
+  "T27: coverage(events) assumes a non-empty log (read_changelog never returns one). events.CAVEAT is the sentence with <N>, <D1>, <D2>, equal to gates.TABLE_NOT_SHOWN['log_coverage'][0]; the test of the case's blockers in tests/test_log_pipeline.py (T27) holds the blocker's text against CAVEAT with its figures filled in.",
   "T27: scope_share is withheld (None) under the share floor and whenever scope_moved is 'cannot_say' (a net change of 0 or under the gross floor), so a share is never given beside cannot_say; scope_share_base is always given. The reduced relation (no onset date) has in_window 'no', lags, overlaps and installs_lag None, and the three scope stats.",
   "The relation's onset field is the OnsetResult as given (onsets.get(series)); a series missing from the mapping reads as OnsetResult('none', None, 0), which prints as no onset.",
   "T34 (installs): no change to events.py is needed; pass installs={series: OnsetResult of the installs' daily cohort sizes}.",

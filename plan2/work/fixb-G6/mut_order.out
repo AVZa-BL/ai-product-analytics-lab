@@ -1,0 +1,35 @@
+== (none)
+  with seeds test   : 770 passed in 52.50s
+    []
+  without seeds test: 767 passed in 21.83s
+    []
+== drop the check (condition 7 never reported)
+  with seeds test   : 12 failed, 758 passed in 48.50s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:8:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:11:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:15:D16-campaigns-fail]', 'test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action', 'test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[44]', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[2]']
+  without seeds test: 9 failed, 758 passed in 21.70s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:8:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:11:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:15:D16-campaigns-fail]', 'test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action', 'test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it']
+== drop the rival's source test (any investigate sentence of the kind discharges)
+  with seeds test   : 2 failed, 768 passed in 51.92s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]']
+  without seeds test: 2 failed, 765 passed in 21.57s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]']
+== drop the segment test (another segment's investigation discharges)
+  with seeds test   : 1 failed, 769 passed in 51.95s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]']
+  without seeds test: 1 failed, 766 passed in 22.71s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]']
+== drop the cause-kind test (an investigation of another kind discharges)
+  with seeds test   : 1 failed, 769 passed in 49.48s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]']
+  without seeds test: 1 failed, 766 passed in 22.74s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]']
+== an unreadable rival is skipped as if it did not fit (does_not_fit test widened to cannot_say)
+  with seeds test   : 12 failed, 758 passed in 50.57s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:8:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:11:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:15:D16-campaigns-fail]', 'test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action', 'test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[44]', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]', 'test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[2]']
+  without seeds test: 9 failed, 758 passed in 20.97s
+    ['test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:8:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:11:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]', 'test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:15:D16-campaigns-fail]', 'test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action', 'test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it']
+== seed-dependent: order waived when the event's scope_share is under 100
+  with seeds test   : 1 failed, 769 passed in 49.66s
+    ['test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]']
+  without seeds test: 767 passed in 22.90s
+    []

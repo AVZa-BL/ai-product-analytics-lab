@@ -1,0 +1,174 @@
+{
+ "group": "G5",
+ "findings": [
+  {
+   "id": "pipeline/R2-01",
+   "outcome": "fixed",
+   "note": "quality._players_tie_out now takes the windows. A period that holds a day of the before, base or current window with no row in the players file fails when the breakdown counts players in it. The reason names the first absent day: '<period>: the players file has no row of <this day|YYYY-MM-DD> and the breakdown counts N'. A failed tie-out withholds lifecycle with fix_tracking, as it already did for a count mismatch. Reproduced first: day pair (missing 11-29 or 11-22) and weekly distinct as_given (missing Wed or file ending 11-27) read 'passed' and printed wrong flows. Now 'failed' and the lifecycle cells print 'withheld (check failed: players tie-out)'. Output is byte-identical (md5 of diagnosis.md and diagnosis.json, old tree against new tree) on three case sets whose files hold every window day: day pair, set A, and set A with the players file of set B. Two further sets (B, C) exit 2 in the old and the new tree alike, so they were not compared. One rule goes beyond the lead's text: a day with no row whose breakdown cell is 0 is not failed, since a day with no players needs no row. A test row guards it and a mutation kills the removal. Periods outside the three windows keep the earlier rule: compared only when every day is in the file."
+  },
+  {
+   "id": "pipeline/R2-03",
+   "outcome": "fixed",
+   "note": "('lifecycle','new_change_pct') added to computed_table._SHARES, so the blank entry written for a change from no new players (new_previous 0) is held by withheld_ids. The Lifecycle table prints 'withheld' and the prompt line carries WITHHELD. Reproduced first: blank cell, withheld False, no WITHHELD. The writer test now builds a Ledger and asserts the withheld lifecycle ids for the blank row (a-change-from-no-new-players-is-withheld) and for the others (none)."
+  },
+  {
+   "id": "numbers/R2-03",
+   "outcome": "fixed",
+   "note": "Same defect and same fix as pipeline/R2-03; one change closes both. The comment above _SHARES and the withheld_ids docstring now say 'a change from no one'."
+  },
+  {
+   "id": "numbers/R2-02",
+   "outcome": "fixed",
+   "note": "hypotheses._read_new_players decides the move floor on the exact counts, not on the rounded percent text. It reads the four entries lifecycle new_change_pct, new, new_previous and the headline's movement change_pct, in that order, and compares |new - new_previous| with MOVE_FLOOR * new_previous. Reproduced first: 36000 against 32401 is -9.9972%, printed -10.00, which fit as 'fits'. Now: 32401 gives cannot_say, 32400 (exactly 10%) fits, 32402 cannot_say, 32399 fits. The fit's reads grow from 2 to 4 ids, and the names-entries test is updated for it. The test helper new_players_fit now writes new, new_previous and the percent."
+  },
+  {
+   "id": "pipeline/R2-04",
+   "outcome": "not fixed on purpose",
+   "note": "Code unchanged: a failed partial_window withholds lifecycle (W1) as well. Tests already pin it (PARTIAL_FAMILY in tests/test_quality.py). The drift is in the contract text only. One sentence added to T32's template where withholding is described, and the contract change reported below."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks (new, 6 rows: the-day-before-the-base, the-base-day, the-current-day, two-days-and-the-first-is-named, a-day-of-a-week-and-the-first-is-named, a-day-without-players-needs-no-row). Guards that each of the three windows is read, that the first lacking day is named, that a week reports its day, that a zero cell needs no row, and that the check withholds lifecycle with fix_tracking. The last row passes on the old code and guards over-strictness.",
+  "tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor (changed): builds a Ledger and asserts that withheld_ids holds the lifecycle new_change_pct entry exactly for the blank row. Guards that a change from no one is withheld.",
+  "tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement (changed, 8 rows): helper new_players_fit now writes new, new_previous and the printed percent. Rows added or changed: at-the-move-floor (90 against 100, -10.00, fits), printed-as-the-floor-but-under-it (22501 against 25000, printed -10.00, cannot_say), the-opposite-sign, under-the-move-floor, a-change-from-no-one, no-lifecycle, a-segment. Guards that the floor is decided on the exact value and that exactly 10% fits.",
+  "tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read (changed): expects reads [new_change_pct, new, new_previous, headline movement].",
+  "tests/test_lifecycle_pipeline.py::test_a_headline_that_did_not_move... (changed): uses new_players_fit(None, movement='0.00'), so it follows the helper's new signature.",
+  "sections/T32.red.txt: remade against the pre-T32 copy; 59 failed, 596 passed (was 52 and 583). 3 rows still pass there: no-file, a-change-from-no-one, a-segment."
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3828 passed in 85.58s (0:01:25)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T32",
+   "change": "tie-out: no day of the windows is read",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: the day before the base is not read",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: the base day is not read",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: the current day is not read",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: a day that the file lacks fails wherever it is",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: the last day that the file lacks is named, not the first",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: a day of no players needs a row",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: a lacking day is named in place of its period",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "tie-out: the check is handed the base window for the one before it",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "writer: a change from no new players is not withheld",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "fit: the move floor is read from the printed percent",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "fit: the move floor is taken of the new players, not of the previous ones",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+   "caught": true
+  },
+  {
+   "task": "T32",
+   "change": "fit: the move floor is read as percent (re-expressed for the new code)",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_lifecycle_pipeline.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T32.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutate.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/make_pre.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G5.log"
+ ],
+ "tasks_touched": [
+  "T32"
+ ],
+ "sections_regenerated": [
+  "T32"
+ ],
+ "contract_changes": [
+  "Amend 14.17(b) and the committed contract line ~306 (the players_tie_out row of 3.7 / the 'seven checks' table, line 331 of the working copy). players_tie_out also fails when a period that holds a day of the before, base or current window has no row in the players file and the breakdown counts players in that period. Reason: '<period>: the players file has no row of <this day|YYYY-MM-DD> and the breakdown counts N'; the day is the first absent one. A zero cell needs no row. Periods outside the three windows are still compared only when every day of them is in the file. The effect stays as for a mismatch: lifecycle withheld, action fix_tracking.",
+  "Amend 14.17(f) and the committed contract line ~529 (the fit of new_players_move_with_movement). The fit reads lifecycle W1 all new_change_pct, new and new_previous, plus the headline's change_pct, so reads holds four ids with new_change_pct first. The move floor is decided on the exact counts |new - new_previous| >= move_floor * new_previous, not on the rounded percent. At exactly 10% it fits, and a fall printed as -10.00 that is really -9.996% is cannot_say.",
+  "Sections 3.7 and 4.8: the lifecycle new_change_pct entry that is blank (new_previous 0) is withheld, printed as the word withheld in the Lifecycle table and as WITHHELD in the prompt line. It is listed beside the other blank shares, computed_table._SHARES.",
+  "Section 3.6, partial_window row (line 310 of the working copy; committed line ~301): add the family lifecycle (W1 entries only) to the families a failed partial_window withholds. The code and its tests (PARTIAL_FAMILY) already do this. Also the fixture partial_failed (committed line 18) lists the withheld families without lifecycle (and funnel)."
+ ],
+ "cuts": [
+  "One test row considered and dropped: the hypotheses fit does not need a separate row for 'exactly 10% with a printed -10.00 that is not exactly 10%' beyond printed-as-the-floor-but-under-it and at-the-move-floor. Together they pin both sides of the floor and both fit mutations (printed percent, floor taken of the new players) die on the first.",
+  "No end-to-end test of a missing day through the pipeline: run_checks is the only caller of the tie-out, the new test calls it with the real windows type, and a mutation that hands it the wrong window is caught there. The withholding and printing of a failed tie-out stay pinned by the two tests of the mismatch fixture. The run through the command was done by hand before and after the fix and is listed under unverified.",
+  "No change to verify_binding._READS or _prediction: the prediction needs any one cited entry, so the added reads do not alter it.",
+  "No change to final.json is needed: all three source files and the test file are already in T32's modifies_existing or test_files."
+ ],
+ "unverified": [
+  "A weekly distinct headline on 7-day windows is not run through the pipeline by a test. It is covered at the check by the week rows of the tie-out test, and the pipeline run was done only by my probe (a file missing a Wednesday, and a file ending 2026-11-27).",
+  "The exemption of a lacking day whose breakdown cell is 0 is my addition beyond the lead's text; if the lead wants every lacking day to fail, one condition (`and cell`) and one test row change.",
+  "_read_share still compares share and base as rounded text (class 'floor or compare on printed figure'). I did not touch it. It is safe for the floor because the writer withholds shares under the floor, but it was not re-audited.",
+  "The 'exactly today's output' comparison covered three case sets (day pair, A, and A with the players of B). Sets B and C exit 2 in the old tree and the new tree alike, so they were not compared. The whole suite, including tests/data rules and forms, replays and end-to-end tests, is green.",
+  "ruff format --check flags 2 files that were unformatted before this change (for example tests/test_parameters.py); they are outside it. ruff check is clean.",
+  "tools/check_headers.py was not run: none of the four changed files carries an '# Origin:' header. The three source files and the test file are T32-modified files, not derived ones.",
+  "The contract and design documents and final.json were not edited, as instructed; the committed contract lines named under contract_changes still contradict the code until the lead amends them.",
+  "The commit step (T32 Step 6) was not run, and the replay, gate and assemble were not run; the lead does those.",
+  "The chat was not renamed. The session this subagent can see is the lead's, its title already starts with '✅ [done]', and its work (R3 and later) is still in progress, so the CLAUDE.md rule on finished chats does not apply here."
+ ],
+ "final_json_notes": [],
+ "notes_for_later_tasks": [
+  "T33-T38: quality.run_checks now passes windows to _players_tie_out; any later task that builds a Windows value for the checks must give it the real three windows, since a day of any of them that the players file lacks fails the check.",
+  "hypotheses._read_new_players needs lifecycle new_change_pct, new and new_previous for W1/all together with the headline movement. A test that puts a percent into a ledger for the fit must put the two counts beside it (the test helper new_players_fit does this).",
+  "computed_table._SHARES now has three blank-means-withheld pairs: split share_of_change, relation scope_share and lifecycle new_change_pct. A later task that adds a stat which can be blank must decide whether to add its pair there.",
+  "The CONTRACT.md lines to amend are 310, 331, ~529 and the partial_window fixture line; see contract_changes.",
+  "Whole suite after G5: 3828 passed (3821 before, plus 7 new rows). check_deps still reports the 34 known hits, the same list as after G4; no new import was added.",
+  "T32.red.txt is the Step 2 run against the pre-T32 copy built by work/T32/make_pre.py; if any later group edits tests/test_lifecycle_pipeline.py, remake it with that script."
+ ]
+}

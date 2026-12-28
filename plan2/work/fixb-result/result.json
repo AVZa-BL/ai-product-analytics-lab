@@ -1,0 +1,1033 @@
+{
+ "fixed": [
+  {
+   "group": "G1",
+   "findings": [
+    {
+     "id": "numbers/R2-01",
+     "outcome": "fixed",
+     "note": "events.relations now withholds scope_share whenever scope_moved is cannot_say (net change 0 or under the gross floor), so gate line 3 no longer prints 611.1% or -511.1%. hypotheses.fit reads same sign for an event's segment_holds_movement only when its relation's scope_moved reads yes (contract 9.2 row 1); no or cannot_say gives cannot_say with the share phrase. A segment has no scope_moved and reads as before. Probe before: line 3 '1200.0% of the net change against 60.0% of the base' and fit 'same sign, size not read' / 'does_not_fit' (-1100.0%); after: no share, fit cannot_say."
+    },
+    {
+     "id": "pipeline/R2-05",
+     "outcome": "fixed",
+     "note": "A scope that matches no cell (a value in another case such as platform=ios, a value no row holds such as platform=Windows, or values that no one cell holds together) now takes the unknown-dimension path: no relation, the events table says 'scope not checkable', gate condition 3 reads 'the scope's share was not read', the rival fit reads the same words. Before: scope_moved no, share base 0.0, gate closed at condition 3 with 'the scope did not move with the net change'. Case figures checked identical with work/fixb-G1/dump.py before and after (ledger texts, events table, gate lines and blockers) for file sets A, B, C, the day pair and a region=EU row; only the typo and Windows rows differ, as intended. The printed words are the existing unknown-dimension words, not a new 'matches no cell' sentence (see unverified)."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_events.py::test_the_floors_of_the_share_of_a_scope: row (-45, 54) now expects no share with cannot_say (was a share of 600%), new row (54, -45, None, cannot_say) guards the same under the gross floor against the net change; 7 -> 8 rows. Guards: a share printed beside a scope whose movement cannot be judged.",
+    "tests/test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation: new rows a-scope-value-in-another-case (platform=ios) and two-values-that-no-cell-holds-together (iOS plus country=ROW on cells that never hold the pair); 3 -> 5 rows. Guards: a scope matching no cell given a relation (share base 0, scope not moved, closing the gate with the wrong reason). test_events.py 39 -> 42 rows, test_changelog 36, collected 78 (was 75).",
+    "tests/test_gate_states.py::test_the_first_condition_that_fails_closes_the_event_with_its_reason[the-scope-cannot-say]: the ledger is now the real shape (scope_moved cannot_say and a blank scope_share) with the reading 'FAIL; scope_moved cannot_say'; was a published share of 107.5%.",
+    "tests/test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no|cannot_say] (new, 2 rows): ev5's share (107.5%) above its base share (71.2%) with scope_moved put to no or cannot_say reads cannot_say with the share phrase, never same sign. test_gate_states.py 78 -> 80 rows, 28 -> 29 tests; T28 collected 87 -> 89."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3752 passed in 73.29s (0:01:13)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T26",
+     "change": "a share that cannot be judged (a net change under the gross floor) is still given",
+     "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a share that cannot be judged is withheld only when it has the sign of the net change (a negative one is still given)",
+     "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[54--45-None-cannot_say]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "every scope that did not move has no share, not only one that cannot be judged",
+     "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a scope is dropped only when one of its values is in no cell, not when no one cell holds all of them",
+     "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[two-values-that-no-cell-holds-together]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a scope value is matched without its case (ios reads as iOS)",
+     "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-value-in-another-case]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "an event whose scope matches no cell (names no column, or a value no row holds) is related (reworded entry; the check removed)",
+     "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "the gross movement is the scope's alone (old entry, id changed to the None row)",
+     "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "a share above the share of the base reads as the same sign whether or not the scope moved",
+     "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "an event's scope counts as moved unless it cannot say (no reads as moved)",
+     "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "an event's scope counts as moved unless it did not (cannot_say reads as moved)",
+     "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[cannot_say]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "an event's fit is read as moved without reading scope_moved",
+     "caught_by": "test_gate_states.py::test_a_scope_that_did_not_move_with_the_net_change_is_never_read_as_the_same_sign[no]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "a segment, which has no scope_moved, is read as not moved",
+     "caught_by": "test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base[ios-holds-107-percent-of-the-change-against-71-of-the-base]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/events.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py (comment only)",
+    "sandbox2/analyst-iv-diagnose/tests/test_events.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_gate_states.py",
+    "work/T26/mutations.json",
+    "work/T32/mutations.json",
+    "status/T26.result.json",
+    "status/T28.result.json",
+    "status/T32.result.json",
+    "sections/T26.tpl.md",
+    "sections/T26.md",
+    "sections/T26.red.txt",
+    "sections/T28.tpl.md",
+    "sections/T28.md",
+    "sections/T32.md",
+    "status/fixb-G1.log"
+   ],
+   "tasks_touched": [
+    "T26",
+    "T28",
+    "T32"
+   ],
+   "sections_regenerated": [
+    "T26.md (T26.tpl.md edited, expanded with embed.py, exit 0, 0 other diff than my change)",
+    "T32.md (T32.tpl.md re-expanded, exit 0; diff only the gates comment, the hypotheses guard hunks and the mutation count 51 -> 56)",
+    "T28.md NOT re-expanded (a re-expansion would pull later-era text into its frozen quotes: 331 lines of diff): T28.tpl.md and T28.md got the same exact-string prose edits; into T28.md only the tests/test_gate_states.py block (now the sandbox file), the frozen hypotheses.py block (T28-era text plus the guard, applied by patch with one hunk by hand; checked to differ from the sandbox file only in the T32 regions, as before) and the Step 4 output (87 -> 89 passed, [ 80%]) were spliced",
+    "T26.red.txt remade in a copy of the project without events.py and readers/changelog.py: same 2 collection errors, the import line of test_events.py is now 20 (was 19)"
+   ],
+   "contract_changes": [
+    "Relation family, statistic scope_share (committed contract 4.9 row and relation family row ~line 138, 'withheld under share_floor'; 4.4/4.9 gross floor): scope_share is also withheld whenever scope_moved is cannot_say (net change 0 or under the gross floor), as the shares of a split are. scope_share_base is still given.",
+    "Contract 2.6 ('A scope dimension that is not a column of the breakdown gives scope not checkable'): an event whose scope matches no cell of the finest split also has no relation and reads scope not checkable. That covers a dimension that is not a column, a value no row holds (typo or other case), and values that no one cell holds together.",
+    "Contract 9.2 row 1 (no text change): segment_holds_movement reads same sign for an event only when its scope_moved reads yes and its share is above its share of the base; the code now enforces it. A segment (no scope_moved) is unchanged."
+   ],
+   "cuts": [
+    "Row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test: a copy of a-scope-value-in-another-case (platform=ios). Evidence: all 7 new events.py mutants are still caught without it (check removed -> a-scope-dimension-that-is-not-a-column; per-value instead of per-cell -> two-values-that-no-cell-holds-together; case-insensitive match -> the ios row). The lead asked one row per case; the ios row stands for 'value in no cell' and 'other case'. Not covered: nothing else was found that only the Windows row would catch."
+   ],
+   "unverified": [
+    "Printed words: the lead asked that a scope matching no cell be named in the printed reason; I re-used the unknown-dimension words (events table 'scope not checkable', gate condition 3 'the scope's share was not read'), so no sentence says 'matches no cell'. Gates only see the ledger and cannot tell why a relation is absent; a distinct phrase would need a new wording in tables/gates and a contract item.",
+    "Committed contract text now contradicts the code in three places: 4.9 scope_share row (~line 247) and the relation family row (~line 138) say withheld only under share_floor; 2.6 (line 84) names only a dimension that is not a column. Not edited (contract is the lead's).",
+    "The gate's own reason for a cannot_say scope still reads 'the scope did not move with the net change' (existing _REASONS[3], pinned by the T28 test SCOPE_MOVED); not changed. The line-3 reading now prints no share for it.",
+    "T28.md was patched by splicing, not re-expanded, so its replay was not run; the hypotheses.py block was patched by script (hunk 2 by hand) and compared to the sandbox file, not replayed. T28.red.txt (a collection error at test_gate_states.py:22) was not remade: new rows cannot change an ImportError, but I did not run it.",
+    "The new T32 mutation entries are caught by T28's test_gate_states.py and T15's test_hypotheses.py, not by T32's own test files (T32's Step 4 runs lifecycle, rules, each_form and report_sections); they are caught by the whole-suite run of Step 8, not by the T32-only runs.",
+    "The pre-existing frozen RUN output in T28.md Step 4 second command says 209 passed; the current sandbox gives 208 for those four files (later-era state). Not touched, not caused by this fix as far as I checked (no test of those files was edited).",
+    "Tables of 3 or more dimensions, and segment values holding ';' or '=' were not tried (T26 Limits). No replay, gate or assemble was run (the lead's). check_deps reports the same 29 missing, no new hit."
+   ],
+   "final_json_notes": [
+    "No change to modifies_existing or depends_on for T26, T28 or T32: no new file, no new import across tasks. hypotheses.py's guard sits in T28-owned code (T28's quote is patched, T32's quote is whole), and tests/test_gate_states.py (T28) depends on the guard in hypotheses.py at T28's own point, which the patched T28 block provides."
+   ],
+   "notes_for_later_tasks": [
+    "work/relay.md lines 214 and 217 (T26 notes) are now false: 'omits any event whose scope names a dimension that is not a breakdown column' is now 'matches no cell of the finest split', and 'scope_moved may be cannot_say while the share is still given' is now 'scope_share is withheld whenever scope_moved is cannot_say'. status/T26.result.json notes_for_later_tasks carry the new text; relay.md was not edited (lead's file).",
+    "Consumers of the relation (T29 to T38): do not expect a published scope_share beside scope_moved cannot_say; an event whose scope matches no cell has no relation at all, so its fits read 'the scope's share was not read' and its table row 'scope not checkable'.",
+    "hypotheses.fit for an event now reads scope_moved from the relation; a test that builds a ledger by hand with a published scope_share must also give scope_moved yes, or the fit reads cannot_say for same sign.",
+    "To re-expand T27 or T28 templates wholesale would pull later-era text into their frozen quotes (839 and 331 diff lines); T26.tpl.md and T32.tpl.md re-expand clean."
+   ]
+  },
+  {
+   "group": "G2",
+   "findings": [
+    {
+     "id": "fence/R2-01",
+     "outcome": "fixed",
+     "note": "verify_binding._names now sorts the events by (-len(name), id != the declared event): the longest name first, and among equal names the declared event first, so only that event's name is blanked and written names are attributed to the declared event. Probe before: D5 'ev1; the sentence declares ev2' for equal names and for a name that begins another name, in one file order only. After: no problems in either order. No refusal in the reader (decision d). Test: test_a_sentence_begins_with_the_name_the_reader_gave_its_event (equal names, prefix first, prefix last, the longer name written for the shorter event)."
+    },
+    {
+     "id": "fence/R2-03",
+     "outcome": "fixed",
+     "note": "Decision c: readers.changelog refuses a text or scope that holds ' | ' (tested on the cell padded with a space each side, so a cell that begins '| ' or ends ' |' is refused too) with '<file>: row N, column text|scope: <raw cell> holds ' | ', which separates the parts of an event'. The description line now splits exactly into its 5 fields wherever it is split, so computed_table, verify_claims._own_text, verify_reasons._log and tables.events_table (split(' | ', 4)) are unchanged. tables.named_cause_row no longer re-parses the ledger: it takes names from gates.events. New contract change (see contract_changes)."
+    },
+    {
+     "id": "fence/R2-04",
+     "outcome": "fixed",
+     "note": "One name rule, readers.changelog.event_name(text) = text.partition(':')[0].strip() (no colon: the whole text). The reader calls it; verify_binding._events and verify_figures._event call it instead of partition(': '); named_cause_row takes the reader's name from the gates. Probes before: 'cache purge' vs 'Build 12', 'Hotfix 02:00-04:00 maintenance' vs 'Hotfix 02', 'Hotfix v3:beta rollout' vs 'Hotfix v3', 'Nightly 9 ' with a trailing space. After: reader name equals verifier name for all."
+    },
+    {
+     "id": "fence/R2-05",
+     "outcome": "fixed",
+     "note": "Decision b: the reader reads the text and scope cells with every run of white space (line feed, U+2028, tab, spaces) as one space (' '.join(cell.split())), so the name the checks hold is the name the model is shown (ledger.one_line(event.text) == event.text is asserted). Refusal messages still show the raw cell. Probe before: D13 for a sentence that wrote 'Stage 4 hotfix'; after: no problems for both sentence forms."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows (new, 2 rows): a time of day in the name and a colon with no space after it; guards the name rule of the contract and that the reader's name is event_name(text).",
+    "tests/test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space (new, 2 rows): a line feed, U+2028, a tab and runs of spaces in text, a line feed in scope; guards that the name matches what ledger.one_line shows the model.",
+    "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it (4 rows added, 19 -> 23): a-bar-in-the-text, a-bar-after-a-line-break, a-bar-in-the-scope, a-bar-at-the-end-of-the-scope; guard the new refusal and its padded test.",
+    "tests/test_changelog.py second test: input 'Beta :  wave 1: iOS first' became 'Beta : wave 1: iOS first' (and its expected text) so it keeps one purpose after the white-space rule.",
+    "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event (new, 7 rows): equal names, a name that begins another (first and last in the file), the longer name written for the shorter event (D5), a time of day, a colon with no space, a line break; runs prepare and verify end to end.",
+    "tests/test_log_pipeline.py::test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text (changed): row text 'a | b' -> 'a|b' and table cell 'a \\\\| b' -> 'a\\\\|b', because the reader now refuses ' | '; still guards the escape of a bar.",
+    "Counts: test_changelog.py 9 tests / 36 rows -> 11 / 44; test_event_frames.py 10 tests / 91 rows -> 11 / 98; T26 collected 78 -> 86; T30 collected 121 -> 128; whole suite 3752 -> 3767."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3767 passed in 75.70s (0:01:15)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T26",
+     "change": "an event's name ends at the first colon followed by a space, and not at the first colon",
+     "caught_by": "test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a cell's runs of white space and its line breaks are kept",
+     "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "the scope is read without its runs of white space made one space",
+     "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-separator-a-tab-and-runs-of-spaces]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "the event keeps the text of the cell as written and only its name is read from the text with one space for each run",
+     "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a cell is refused for ' | ' only when it holds one (not when it begins with '| ' or ends with ' |')",
+     "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-at-the-end-of-the-scope]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a scope that holds ' | ' is read",
+     "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-scope]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "a text that holds ' | ' is read",
+     "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-text]",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "the text is tested for ' | ' before its line breaks are made spaces",
+     "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-after-a-line-break]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "the names of the events are taken out of the sentence in file order, not longest first",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "the longest name is taken first and of two events that carry one name the first in the file, not the declared one",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[equal names]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "the names are taken declared event first and not longest first",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[the name that is longer, written for the event of the shorter]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "the shortest name is taken first",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a name that begins another name, first]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "check 3 reads an event's name up to the first colon followed by a space",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "check 2 reads an event's name up to the first colon followed by a space",
+     "caught_by": "tests/test_event_frames.py::test_a_sentence_begins_with_the_name_the_reader_gave_its_event[a time of day in the name]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "the named-cause row prints the scope of an event for its name",
+     "caught_by": "test_gate_states.py::test_the_premise_opens_with_the_named_cause_the_quote_its_event_and_the_fits[one-event-is-named]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_changelog.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_log_pipeline.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T26.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T32.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T26/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T30/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G2.log"
+   ],
+   "tasks_touched": [
+    "T26",
+    "T27",
+    "T28",
+    "T30",
+    "T32"
+   ],
+   "sections_regenerated": [
+    "T26.md (embed from T26.tpl.md, exit 0, 86 passed)",
+    "T30.md (embed from T30.tpl.md, exit 0, 98 passed in test_event_frames)",
+    "T32.md (embed from T32.tpl.md, exit 0, 57 changes)",
+    "T27.md and T28.md were NOT re-expanded: patched by exact string (the log_pipeline row text 'a | b' -> 'a|b' and its table assertion; the T27 narrative row also in T27.tpl.md), because a re-expand of T27.tpl.md would quote the T28-era file and a re-expand of T28 would refresh the hypotheses.py block wrongly"
+   ],
+   "contract_changes": [
+    "The text and scope cells of the change log are read with each run of white space (a line break of any kind among it) as one space; the ledger, the log table and every check hold the words the model is shown.",
+    "A text or scope that holds ' | ' (tested on the cell padded with a space each side, so one that begins '| ' or ends ' |' counts) is refused with '<file>: row N, column text|scope: <cell> holds ' | ', which separates the parts of an event'. A bar with no spaces stays allowed and is escaped by the tables. The committed contract (the text and scope columns and the event entry's description format) is silent on both and was not edited.",
+    "readers.changelog.event_name(text) is the one name rule (the text before its first colon, trimmed; no colon: the whole text, as the contract says). The reader, the events table (via gates.events) and the verifiers verify_binding and verify_figures call it; the verifiers move from partition(': ') to it. Consequence: a name with a time of day or a colon with no space ('Maintenance 02:00-04:00 UTC: ...' is 'Maintenance 02') is that short name in every check, so a sentence that writes its long form is now refused (D13)."
+   ],
+   "cuts": [
+    "None new. The two name rows of test_changelog.py partly repeat rows of the T30 pipeline test, but they guard the contract rule at T26 time (the reader already used partition(':'), so they pass before the fix, by design).",
+    "Not done on purpose: the reader does not refuse equal names or a name that begins another (decision d); the verifier handles them."
+   ],
+   "unverified": [
+    "The replay, the gate and assemble were not run (lead's step). The whole suite, ruff check, check_sections --latest-per-file (134 blocks, 0 problems), stale_terms (0), check_imports (0 problems) and check_headers for tables.py, verify_figures.py and verify_claims.py (0 problems) were run on the sandbox and sections as they stand.",
+    "T26.red.txt and T30.red.txt were remade by running the Step 2 command on a private copy of the sandbox shaped as the tree before the task (T26: without events.py and readers/changelog.py; T30: with the T19/T21/T22 quotes of verify_figures/claims/binding and without the T32 data files), not by the replay tool. The T27 quote of test_log_pipeline.py was patched by hand and was not replayed against the new reader.",
+    "Earlier quotes of other test files that read a change log whose text or scope holds ' | ' would now be refused by the T26 reader; the sections for T26-T32 hold no such row besides the patched one (grep), but no replay confirmed it for every frozen quote.",
+    "Only a line feed, U+2028, a tab and runs of spaces were run in log cells; a vertical tab, a form feed, U+0085 and U+2029 were not (the table reader removes the first three, and str.split reads U+2029).",
+    "A sentence that writes a name shared by two events and declares and cites no event is read as about the first of them in the file; the case has no two events with one name and only the rows of the names test add them.",
+    "The committed contract and design were not edited; contract 2.6 and the event description format say nothing of the white-space rule or the new refusal (the design's 'name is the text before its first colon' agrees with the rule).",
+    "Pre-existing and not mine: ruff format --check would reformat 4 files (for example verify_reasons.py); only ruff check is the gate."
+   ],
+   "final_json_notes": [
+    "No change to final.json is needed for source_files or modifies_existing of T26, T30 and T32: no file is created, and every changed file is already created by or listed as modified in those tasks (T26: readers/changelog.py and tests/test_changelog.py; T30: verify_binding.py, verify_figures.py, tests/test_event_frames.py; T32: tables.py). tests/test_log_pipeline.py is already quoted by T27 and T28.",
+    "check_deps now reports 31 missing, the 29 known plus 2 of the known kind: 'T19 verify_figures.py: imports readers.changelog (made by T26)' and 'T22 verify_binding.py: imports readers.changelog (made by T26)'. Both files are created at T19/T22 but last quoted at T30, which reaches T26 through T28; neither depends_on can name T26 (a later task), so I left depends_on unchanged. The lead should accept these two hits with the others, or add T26 to T30's depends_on if check_final wants it explicit."
+   ],
+   "notes_for_later_tasks": [
+    "Call readers.changelog.event_name for the name of an event; do not partition the description line or the text again.",
+    "The description line of an event (id | days | kind | scope | text) splits exactly on ' | ' into 5 fields, because the reader refuses a text or scope holding ' | '. A test that writes a log row with ' | ' in a text or scope must write the bar with no spaces or expect the refusal.",
+    "verify_binding._names tries the longest name first and the declared event first among equal names; a later check that blanks names out of a sentence must keep that order.",
+    "The rename of the chat to '✅ [done] <original title>' could not be done here: a subagent has no session-title tool, so the parent or user should run /rename ✅ [done] <original title>."
+   ]
+  },
+  {
+   "group": "G3",
+   "findings": [
+    {
+     "id": "rules/R2-03",
+     "outcome": "fixed",
+     "note": "A run_check must now be a key of CAUSE_TABLE[cause kind].product_checks whose event kinds hold the kind of the event, else the D16 line `the check <c> does not test a <kind>`. Probe v_r03b: Q2-Q5 (holdout, rollback, ramp, experiment of a campaign; pause of an experiment_ramp) passed before, now FAIL with that line; Q1, Q6, Q7 still PASS. One parametrized test of 15 rows (3 kinds x 5 checks): the accepted pairs yield no problem for the sentence, the refused ones exactly that one line. The event is logged as each kind through the ledger's ev5 description entry (LedgerRecipe/Put/apply)."
+    },
+    {
+     "id": "rules/R2-05",
+     "outcome": "fixed",
+     "note": "_run_check now takes the sentence and holds expect.metric and expect.segment to the sentence's own, expect.relation to inside_range for rollback and pause and none otherwise, and every figure the check does not read (within_days, share_percent, duration_weeks) to none; one D16 line per field (`expect <field>: it holds <x>, write <y>`). The existing `expect figure` line is kept. 9 new shape rows: metric, segment, relation x3 (holdout reads none, rollback reads inside_range, no line reads outside_range), days of a holdout, share and weeks of a rollback. ROLLBACK in the test file now carries relation inside_range. Probe v_r05: every X row passed before, all FAIL now, each naming its field."
+    },
+    {
+     "id": "rules/R2-06",
+     "outcome": "fixed",
+     "note": "The scope slot is exactly `new <values of the sentence's segment> players` (`new iOS players`; `new players` for all; `new iOS US players` for two pairs) and the typed shape ends only where the string ends or at a `;` (lookahead). After the first `;` each clause must be a frame or statement by the free-text rule, now one shared helper _statements (also used by _free_text, so the free-text message is unchanged). Clause shapes allowed: starts with `<event name> precedes the onset of `, or `other listed events within `, or `<segment value> installs `; or equals `the log may be incomplete`; or contains `could not be checked`. Rows: a story in the scope slot (`new iOS players that dislike it`), another segment's players (`new Windows players`), a clause that is no statement (`players leave it cold`). Probe v_r06: E1-E7 passed before, all FAIL now. False rejects checked three ways: old and new verify_reasons run side by side over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms: 0 changes in what passes (one Fail row prints a shorter tuple in its message, still refused); the whole suite incl. end-to-end tests passes; the replays hold no run_check, so they cannot be refused by it. The prompt in draft.py now tells the scope, the clause rule and the expect fields (fragments tested)."
+    },
+    {
+     "id": "rules/R2-10",
+     "outcome": "fixed",
+     "note": "_shape reads sentence.text.strip(), so a trailing space or newline no longer fails D15 shape; parse_report is untouched. One new row in test_verify_reasons.py (white-space-around-the-sentence-is-no-text); probe v_r10 H2 and H3 FAIL D15 shape before, PASS now. The text is not stripped again inside _run_check: no test needs it (the same text is a shape-checked string there)."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check: 13 -> 24 rows. New rows guard the scope slot (a-story-in-the-scope-slot, the-scope-of-another-segment), the clause rule after the first `;` (a-clause-that-is-no-statement) and each field of expect (an-expectation-of-no-metric, an-expectation-of-another-segment, a-holdout-reads-no-relation, a-rollback-reads-the-move-inside-the-range, no-line-reads-outside-the-range, a-holdout-reads-no-days, a-rollback-reads-no-share, a-rollback-reads-no-weeks). ROLLBACK now has relation inside_range.",
+    "tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists: new, 15 rows (3 event kinds x 5 checks); guards the cause table's product tests: accepted pairs give no problem, refused pairs exactly `D16 the check <c> does not test a <kind>`.",
+    "tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks: two new fragments (the scope definition, the relation sentence).",
+    "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop: new row white-space-around-the-sentence-is-no-text; guards the strip in _shape (R2-10).",
+    "test_reasons_step5.py now 12 tests of 77 rows (was 11 of 51); with test_gate_seeds' 3 rows, 80 collected (was 54). tests/data/rules/reasons.json unchanged (23 rows): the new Fail cases are rows of the parametrized tests because those already vary the Pass row field by field (deviation from the lead's wording that new Fail rows join reasons.json)."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3794 passed in 75.00s (0:01:15)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T29",
+     "change": "a product check is read against the checks of the cause table and not against the event kinds that each offers",
+     "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the product check is not read against the cause table at all",
+     "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "expect.metric is not compared with the sentence's metric",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "expect.segment is not compared with the sentence's segment",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-another-segment]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "expect.relation is not read",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-relation]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "a check that holds a share out is expected to bring the metric back inside its range",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "a rollback or a pause expects no relation",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the days of a check that reads none are not required to be none",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the share of a check that reads none is not required to be none",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-share]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the weeks of a check that reads none are not required to be none",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-weeks]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the scope slot is any text, as it was",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-story-in-the-scope-slot]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the scope slot is any one word between `new` and `players`",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-scope-of-another-segment]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "a typed test may go on after its last slot with no `;`",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the clauses after the first `;` of a typed test are not read",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "a clause that opens with a frame is not accepted (the installs statement and the counts)",
+     "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the clauses after the first of a free-text action are not read",
+     "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the white space around a reasons sentence is read as part of it",
+     "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[white-space-around-the-sentence-is-no-text]",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the prompt does not say what the scope of a typed test is",
+     "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "the prompt does not say which relation an expect holds",
+     "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reasons_step5.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_reasons.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T29.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G3.log"
+   ],
+   "tasks_touched": [
+    "T29"
+   ],
+   "sections_regenerated": [
+    "T29 (T29.tpl.md edited, expanded to a scratch file and moved over T29.md only after embed exit 0; the re-embed also refreshed the selected/deselected counts of T29's RUN markers (135 passed, 545 deselected; 51 failed, 7 passed, 545 deselected, 1 error) and picked up the blocks of verify_reasons.py, draft.py, test_reasons_step5.py and test_verify_reasons.py from the sandbox, plus the tables.py blocks that G2 had already changed in the sandbox)",
+    "T29.red.txt remade on a scratch copy without T29's source: same failure as before (collection error, ImportError of ACT_MARKERS at test_reasons_step5.py line 19), 51 failed, 7 passed, 545 deselected, 1 error; differs from the old file only in the deselected count and in the D5 text of the `Pull iOS 3.4` row (G2's change); scratch copy deleted"
+   ],
+   "contract_changes": [
+    "D16 typed run_check: `<scope>` is defined as `new <value of the sentence's segment> players` (`new players` for all); the contract's example `new iOS players` already matches, and `<scope>` was left unspecified, so nothing committed is contradicted.",
+    "D16 typed run_check: every clause after the first `;` is a frame or a statement by the same rule as a free-text action (frame openers `<event name> precedes the onset of `, `other listed events within `, `<segment value> installs `; `the log may be incomplete`; any clause holding `could not be checked`). Contract row for the D16 typed test (line 463 of the committed contract) and the free-text row (line 464) should say so once.",
+    "D16 expect of a typed run_check: metric and segment equal the sentence's, relation is inside_range for rollback and pause and none otherwise, every figure the check does not read is none; the cause table's product_checks decides which check tests which event kind (D16 line `the check <c> does not test a <kind>`). Items 14 and 6.1 of the contract already state the relation and the figures; the new D16 line text should be listed with the other D16 lines.",
+    "D15 shape: the sentence is read without the white space around it."
+   ],
+   "cuts": [
+    "Nothing cut. The 15-row kind test and the 11 shape rows are each a distinct boundary (one mutation each is caught by exactly them); no helper, option or document was added beyond _scope, _statements (which replaces the loop of _free_text, so the clause rule lives once) and the constant _FIGURES. A .strip() inside _run_check was added, found untested, and removed again.",
+    "Evidence for the no-cut and for the shared helper: 19 hand-made mutations, all caught (listed under mutations); the false-reject sweep shows 0 changes in what passes over 125 rule rows and 474 forms."
+   ],
+   "unverified": [
+    "The scope of a typed share check for a segment `all` (`new players`) and for a two-pair segment (`new iOS US players`) is untested: D5 binds the segment of a sentence to the scope of its event, and no fixture holds an open event of another scope than platform=iOS, so only `new iOS players` is reached.",
+    "A frame-opening clause still lets a story follow the frame inside the same clause (R2-02, group G4's); the shared _statements helper will inherit its fix for typed and free-text actions alike. A last clause `the log may be incomplete.` with a full stop is refused as no statement, as it is for free text (deliberate, untested).",
+    "No real model was tried with the new prompt text; the prompt is checked by fragments. The model is not told which checks test which event kinds; the repair line names only the fault (`the check X does not test a K`), not the allowed checks.",
+    "The false-reject sweep covers every committed rule row and form and the whole suite incl. end-to-end tests; the replays contain no run_check, so how real drafts are worded was not tested.",
+    "Committed contract text (not edited, lead to update): the D16 typed-test row (line 463) and free-text row (line 464) do not state the scope slot, the shared clause rule or the new D16 lines listed under contract_changes; they do not contradict the code, they are silent.",
+    "check_deps.py reports 31 missing: the same 29 known plus T19 verify_figures.py and T22 verify_binding.py importing readers.changelog (made by T26); those two came from group G2's edit of those files (G2's log notes 31), not from G3 (no new hit from T29, verify_reasons.py or draft.py).",
+    "Chat rename not done: this subagent's session-title tool addresses the parent session, whose overall task (R3-R5 of the rebuild) is still open, so by CLAUDE.md the parent renames it only when the whole task is done; if it is, run `/rename ✅ [done] <original title>`.",
+    "ruff format --check lists files as unformatted, as the originals also were; only ruff check is the gate and it is clean."
+   ],
+   "final_json_notes": [
+    "None: T29 already lists verify_reasons.py, draft.py, test_reasons_step5.py and test_verify_reasons.py as modified; no new file; tests/recipes.py (T18's file) is imported by test_reasons_step5.py but not modified, and T18 precedes T29 in depends_on order, so no change to depends_on."
+   ],
+   "notes_for_later_tasks": [
+    "Group G4 (R2-02): the clause rule is now one helper, verify_reasons._statements(clauses, gate, label), used by the typed run_check and by _free_text; harden a story that follows a frame once, there.",
+    "A typed run_check that is meant to be accepted must hold the segment's value in its scope (`new iOS players`) and an expect with the sentence's metric and segment and the relation of its check (inside_range for a rollback or a pause, none otherwise); T30/T32 tests or replays that build such a row need those fields.",
+    "tests/test_reasons_step5.py imports LedgerRecipe, Put and apply from tests/recipes.py (T18's file, unchanged).",
+    "Step 2 and Step 4 outputs of T29 now count 545 deselected items; they move again whenever a later task adds tests to the files of the selection."
+   ]
+  },
+  {
+   "group": "G4",
+   "findings": [
+    {
+     "id": "rules/R2-01",
+     "outcome": "fixed",
+     "note": "The 32 markers of ACT_MARKERS are now looked for with the engine of check 4 (verify_claims._pattern and _readings over every reading of the text), one list and one engine. Hyphen, line break, NBSP, thin or zero-width space, a second space inside a multi-word marker, and a zero-width character or Cyrillic look-alike inside any marker are all refused as D16 free text. Whole-word behaviour is kept (thatch, whichever, makeshift still pass). Placement deviation: the 9 forms are a new file tests/data/forms/act_marker_variants.json run by T30, not rows of act_markers.json (T29 runs that file and its code does not read these)."
+    },
+    {
+     "id": "rules/R2-02",
+     "outcome": "fixed",
+     "note": "Each clause after the first of a free-text action and of a typed test must now match one shape in full: an F3 clause (read by verify_binding.lag_frame), the counts template, 'the log may be incomplete', the installs statement (verify_binding.INSTALLS), or a statement of unread names with 'could not be checked' once. A trailing full stop is taken off first. C2, C3, C5 and C6 are Fail rows of tests/data/rules/frames.json (not reasons.json, which T29 runs before the new code exists); all Pass rows and replays stay green (false-reject sweep: 599 entries before, 612 after, 0 changed outcomes among existing ones). Reviewer probes S2-S9 and T1-T7 all refused."
+    },
+    {
+     "id": "rules/R2-04",
+     "outcome": "fixed",
+     "note": "The F3 clause of a free-text action and of a typed test is read through verify_binding.lag_frame, factored out of the code that reads a sentence about an event (figure against relation.lag_start, day or days, series), and relation.lag_start of the event must be cited (D16 'the lag is not cited'). Reasons (lead's decision): a sentence of reasons that writes 'precedes the onset of' or 'is dated on the onset day of' gets a D15 line 'frame in a reason: a reason has no frame'. _level is deliberately not read, since an open gate guarantees in_window and scope_moved. Probes: by 2 days, by 14 days, by 1 days, '4 day', total series, Android series, lag not cited, and reasons HA1-HA5 are all refused."
+    },
+    {
+     "id": "rules/R2-08",
+     "outcome": "fixed",
+     "note": "verify_gates._ONSET_FRAMES is gone; check 5 uses verify_binding.BEFORE_ONSET on verify_binding.squeezed(text), the same pattern and normalisation as the frames. Capitals, NBSP, a line break and a double space now need beyond_all. Placement deviation: the two rows (F3 and F4 in capitals with an NBSP) are a new test in tests/test_event_frames.py, not rows of the T29 D8 test, which I first moved and then put back because the move would have broken T29's mutation records 46 to 48 and its narrative."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is (7 rows: another figure, day after a figure above 1, another series, lag not cited, capitals and NBSP read, typed test right, typed test another figure): guards the F3 slot reads and the relation.lag_start cite for actions (R2-04)",
+    "tests/test_event_frames.py::test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form (1 row): guards the second F3 form in an action",
+    "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape (2 rows: a story after the installs statement of FREE, a story after the counts of a typed test): guards the whole-shape rule for the installs and counts clauses (R2-02)",
+    "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag (2 rows): guards the D15 line 'a reason has no frame' (R2-04, reasons)",
+    "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for (2 rows: F3 and F4 in capitals and NBSP): guards check 5 finding the frames as the frames are read (R2-08)",
+    "tests/data/rules/frames.json: 4 new Fail rows C2, C3, C5, C6 (now 18 rows), run by tests/test_rules.py: guard 'D16 free text: a clause that is no frame or statement' for a story after F3, after the counts and before the unread names (R2-02)",
+    "tests/data/forms/act_marker_variants.json (new, 9 forms: NBSP, newline, hyphens, double space, zero-width space, thin space, Cyrillic a in 'back', zero-width space in 'that', Cyrillic a in 'that'), run by tests/test_each_form.py: guards the markers against look-alike and white-space variants (R2-01)",
+    "tests/test_reasons_step5.py: constant INSTALLS only, now the whole installs statement (T29's file; T29.md patched by exact string); no test added or removed there"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3821 passed in 69.80s (0:01:09)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T30",
+     "change": "markers searched in the raw sentence text again instead of through the claims engine",
+     "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[marker_variant:to\\u200bwin back]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "counts clause matched with re.match instead of fullmatch",
+     "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "drop the check that an unread-names clause holds only names, commas and 'and'",
+     "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "installs clause accepted on its first words only (startswith without the full statement)",
+     "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "relation.lag_start no longer required as a cite for the F3 clause",
+     "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "the lines of lag_frame dropped (F3 clause not read in its slots)",
+     "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "a reason may write the frames of the lag (D15 line removed)",
+     "caught_by": "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "lag_frame matches the rest of the clause with match instead of fullmatch",
+     "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "BEFORE_ONSET compiled without IGNORECASE",
+     "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+     "caught": true
+    },
+    {
+     "task": "T30",
+     "change": "verify_gates searches the unsqueezed sentence text for BEFORE_ONSET",
+     "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reasons_step5.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/frames.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/forms/act_marker_variants.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T30/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T29.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G4.log"
+   ],
+   "tasks_touched": [
+    "T30",
+    "T29"
+   ],
+   "sections_regenerated": [
+    "T30.md (re-expanded from T30.tpl.md, embed exit 0; T30.red.txt remade: 119 failed, 36 passed, 550 deselected)",
+    "T29.md and T29.tpl.md were not re-expanded; patched by exact string only: the INSTALLS block of its quote of tests/test_reasons_step5.py (T29.md) and one sentence of its Limits (both files). T29.red.txt needs no remake (its only reference to that file is the import)."
+   ],
+   "contract_changes": [
+    "D16 free-text row: 'Every other clause is a frame or a statement' now means each later clause is matched whole (F3 with a cite of relation.lag_start, the counts, 'the log may be incomplete', the installs statement, or a statement of what could not be checked), for a typed test as for free text. The row should say so.",
+    "D16 free-text row: the 32 relative and purpose markers are looked for as check 4 looks for its words (whitespace/hyphen between words, every reading of the text, look-alike letters), so the row and 8.7 can cite one list.",
+    "D15 row: a reason has no frame of the lag; 'precedes the onset of' and 'is dated on the onset day of' in a sentence of reasons give the line 'frame in a reason: a reason has no frame'. No line of the current D15 text says this.",
+    "D8 row: the frames F3 (above 0) and F4 are found in any case and any run of white space.",
+    "The statement of what could not be checked names checks and phrases from the global vocabulary (SHORT_NAMES plus UNREAD_PHRASES), not only the gate's own list; condition 6 still asks that every phrase of the gate's own list is named."
+   ],
+   "cuts": [
+    "Reversed my own move of the D8 test into test_event_frames.py: the original test stays in tests/test_reasons_step5.py unchanged, only the two new rows (capitals and NBSP) are a new test. No other test, helper or option cut; the unreachable _level call in lag_frame was removed before the final run (open gate guarantees in_window and scope_moved)."
+   ],
+   "unverified": [
+    "Not changed on purpose: a phrase of F3 inside the FIRST (free) clause of an action, without the event name written twice (for example '... as it precedes the onset of iOS by 2 days'), is read by no frame and passes with a figure that the ledger holds elsewhere. The contract leaves the first clause free; closing it needs a line in the D16 free-text row.",
+    "A clause of unread names with no 'could not be checked' is refused by inherited behaviour, but no test row says so.",
+    "Which of the checks or phrases an action may name as unread is the global vocabulary, not gate.unread (the row D16-campaigns writes 'players tie-out' where that fixture's gate does not list it); a clause may thus name a check that the gate does not list. Condition 6 still requires every phrase of gate.unread.",
+    "Contract text to change (not edited): the D16 free-text row (line 464 of the contract: 'Every other clause is a frame or a statement' and the marker list) and the D15 row (line 461: no line says a reason has no frame of the lag); D8 (line 453) and 8.7 cite markers and frames that now go through one normalising engine.",
+    "The 3 extra check_deps hits (31 to 34) are the files of T23 (verify_gates.py importing verify_binding, verify_reasons.py importing verify_binding and verify_claims): the last quote of those files is now T30's, which adds those imports; the dependency is really T30's.",
+    "T29's section quotes verify_reasons.py and verify_gates.py as they were at T29, which is correct for that task; the last quote (T30) is what the assembled file is checked against. Not run on purpose: the replay, the gate and assemble (the lead runs them); no real model was called. Pre-existing: ruff format would reformat lines 166-168 of tests/test_reasons_step5.py; I left that block as it is (ruff check passes). The status record T29.result.json 'examples_passing' (83) and the count of contract examples (94 vs 95) were not touched."
+   ],
+   "final_json_notes": [
+    "T30: depends_on must gain T29 (verify_reasons.py, verify_gates.py and tests/test_reasons_step5.py, whose FREE, HOLDOUT, REASONS, judged and gates_of helpers its tests import).",
+    "T30: modifies_existing must gain analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py and analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py (new imports from verify_binding, verify_claims, quality and hypotheses).",
+    "T30: creates (test files) must gain analyst-iv-diagnose/tests/data/forms/act_marker_variants.json; collected_tests 128 to 155 (test_event_frames.py 16 tests of 112 rows, frames.json 18 rows, 9 marker forms).",
+    "T29: no change of depends_on or modifies_existing; its section and test file changed only by the INSTALLS constant (exact patch of T29.md), and its mutation records are unchanged.",
+    "check_deps now reports 34 hits instead of 31: the three new ones come from T23 files whose last quote is T30; with the lines above they should clear if the checker follows modifies_existing.",
+    "T31, T32 and later tasks: no change of depends_on or files."
+   ],
+   "notes_for_later_tasks": [
+    "verify_reasons._statements reads each clause after the first of a free-text action and a typed test in its whole shape (verify_binding.lag_frame for F3, the _COUNTS template, 'the log may be incomplete', verify_binding.INSTALLS, and _unchecked); a task that adds a statement to an action (the installs figures or the retention contrast at T34/T35) must add its shape there and a row to tests/data/rules/frames.json.",
+    "The installs clause of every row in a later test that writes 'iOS installs' must be the whole installs statement, as the INSTALLS constant of tests/test_reasons_step5.py now is.",
+    "A later reasons row must not write 'precedes the onset of' or 'is dated on the onset day of' in a sentence of reasons (D15 'frame in a reason').",
+    "verify_binding.INSTALLS is public now (was _INSTALLS); verify_binding also offers squeezed, lag_frame, LAG_WORDS and BEFORE_ONSET. A new frame for D8 belongs in BEFORE_ONSET, which check 5 reads.",
+    "Do not re-expand T29.md (frozen); T30.md holds the last quote of verify_binding.py, verify_reasons.py, verify_gates.py, test_event_frames.py, frames.json and act_marker_variants.json.",
+    "Private scratch work/fixb-G4/red was deleted; work/fixb-G4 keeps the backups, sweep and probe outputs, and the before copies of the T30 files.",
+    "Chat title: the task is done; the parent should run `/rename ✅ [done] <original title>` (this subagent has no session-title tool)."
+   ]
+  },
+  {
+   "group": "G5",
+   "findings": [
+    {
+     "id": "pipeline/R2-01",
+     "outcome": "fixed",
+     "note": "quality._players_tie_out now takes the windows. A period that holds a day of the before, base or current window with no row in the players file fails when the breakdown counts players in it. The reason names the first absent day: '<period>: the players file has no row of <this day|YYYY-MM-DD> and the breakdown counts N'. A failed tie-out withholds lifecycle with fix_tracking, as it already did for a count mismatch. Reproduced first: day pair (missing 11-29 or 11-22) and weekly distinct as_given (missing Wed or file ending 11-27) read 'passed' and printed wrong flows. Now 'failed' and the lifecycle cells print 'withheld (check failed: players tie-out)'. Output is byte-identical (md5 of diagnosis.md and diagnosis.json, old tree against new tree) on three case sets whose files hold every window day: day pair, set A, and set A with the players file of set B. Two further sets (B, C) exit 2 in the old and the new tree alike, so they were not compared. One rule goes beyond the lead's text: a day with no row whose breakdown cell is 0 is not failed, since a day with no players needs no row. A test row guards it and a mutation kills the removal. Periods outside the three windows keep the earlier rule: compared only when every day is in the file."
+    },
+    {
+     "id": "pipeline/R2-03",
+     "outcome": "fixed",
+     "note": "('lifecycle','new_change_pct') added to computed_table._SHARES, so the blank entry written for a change from no new players (new_previous 0) is held by withheld_ids. The Lifecycle table prints 'withheld' and the prompt line carries WITHHELD. Reproduced first: blank cell, withheld False, no WITHHELD. The writer test now builds a Ledger and asserts the withheld lifecycle ids for the blank row (a-change-from-no-new-players-is-withheld) and for the others (none)."
+    },
+    {
+     "id": "numbers/R2-03",
+     "outcome": "fixed",
+     "note": "Same defect and same fix as pipeline/R2-03; one change closes both. The comment above _SHARES and the withheld_ids docstring now say 'a change from no one'."
+    },
+    {
+     "id": "numbers/R2-02",
+     "outcome": "fixed",
+     "note": "hypotheses._read_new_players decides the move floor on the exact counts, not on the rounded percent text. It reads the four entries lifecycle new_change_pct, new, new_previous and the headline's movement change_pct, in that order, and compares |new - new_previous| with MOVE_FLOOR * new_previous. Reproduced first: 36000 against 32401 is -9.9972%, printed -10.00, which fit as 'fits'. Now: 32401 gives cannot_say, 32400 (exactly 10%) fits, 32402 cannot_say, 32399 fits. The fit's reads grow from 2 to 4 ids, and the names-entries test is updated for it. The test helper new_players_fit now writes new, new_previous and the percent."
+    },
+    {
+     "id": "pipeline/R2-04",
+     "outcome": "not fixed on purpose",
+     "note": "Code unchanged: a failed partial_window withholds lifecycle (W1) as well. Tests already pin it (PARTIAL_FAMILY in tests/test_quality.py). The drift is in the contract text only. One sentence added to T32's template where withholding is described, and the contract change reported below."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks (new, 6 rows: the-day-before-the-base, the-base-day, the-current-day, two-days-and-the-first-is-named, a-day-of-a-week-and-the-first-is-named, a-day-without-players-needs-no-row). Guards that each of the three windows is read, that the first lacking day is named, that a week reports its day, that a zero cell needs no row, and that the check withholds lifecycle with fix_tracking. The last row passes on the old code and guards over-strictness.",
+    "tests/test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor (changed): builds a Ledger and asserts that withheld_ids holds the lifecycle new_change_pct entry exactly for the blank row. Guards that a change from no one is withheld.",
+    "tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement (changed, 8 rows): helper new_players_fit now writes new, new_previous and the printed percent. Rows added or changed: at-the-move-floor (90 against 100, -10.00, fits), printed-as-the-floor-but-under-it (22501 against 25000, printed -10.00, cannot_say), the-opposite-sign, under-the-move-floor, a-change-from-no-one, no-lifecycle, a-segment. Guards that the floor is decided on the exact value and that exactly 10% fits.",
+    "tests/test_lifecycle_pipeline.py::test_the_fit_of_new_players_names_the_entries_it_read (changed): expects reads [new_change_pct, new, new_previous, headline movement].",
+    "tests/test_lifecycle_pipeline.py::test_a_headline_that_did_not_move... (changed): uses new_players_fit(None, movement='0.00'), so it follows the helper's new signature.",
+    "sections/T32.red.txt: remade against the pre-T32 copy; 59 failed, 596 passed (was 52 and 583). 3 rows still pass there: no-file, a-change-from-no-one, a-segment."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3828 passed in 85.58s (0:01:25)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T32",
+     "change": "tie-out: no day of the windows is read",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: the day before the base is not read",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: the base day is not read",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-base-day]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: the current day is not read",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-current-day]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: a day that the file lacks fails wherever it is",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: the last day that the file lacks is named, not the first",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: a day of no players needs a row",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-without-players-needs-no-row]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: a lacking day is named in place of its period",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[a-day-of-a-week-and-the-first-is-named]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "tie-out: the check is handed the base window for the one before it",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "writer: a change from no new players is not withheld",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor[a-change-from-no-new-players-is-withheld]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "fit: the move floor is read from the printed percent",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "fit: the move floor is taken of the new players, not of the previous ones",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+     "caught": true
+    },
+    {
+     "task": "T32",
+     "change": "fit: the move floor is read as percent (re-expressed for the new code)",
+     "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_lifecycle_pipeline.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T32.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/mutate.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T32/make_pre.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G5.log"
+   ],
+   "tasks_touched": [
+    "T32"
+   ],
+   "sections_regenerated": [
+    "T32"
+   ],
+   "contract_changes": [
+    "Amend 14.17(b) and the committed contract line ~306 (the players_tie_out row of 3.7 / the 'seven checks' table, line 331 of the working copy). players_tie_out also fails when a period that holds a day of the before, base or current window has no row in the players file and the breakdown counts players in that period. Reason: '<period>: the players file has no row of <this day|YYYY-MM-DD> and the breakdown counts N'; the day is the first absent one. A zero cell needs no row. Periods outside the three windows are still compared only when every day of them is in the file. The effect stays as for a mismatch: lifecycle withheld, action fix_tracking.",
+    "Amend 14.17(f) and the committed contract line ~529 (the fit of new_players_move_with_movement). The fit reads lifecycle W1 all new_change_pct, new and new_previous, plus the headline's change_pct, so reads holds four ids with new_change_pct first. The move floor is decided on the exact counts |new - new_previous| >= move_floor * new_previous, not on the rounded percent. At exactly 10% it fits, and a fall printed as -10.00 that is really -9.996% is cannot_say.",
+    "Sections 3.7 and 4.8: the lifecycle new_change_pct entry that is blank (new_previous 0) is withheld, printed as the word withheld in the Lifecycle table and as WITHHELD in the prompt line. It is listed beside the other blank shares, computed_table._SHARES.",
+    "Section 3.6, partial_window row (line 310 of the working copy; committed line ~301): add the family lifecycle (W1 entries only) to the families a failed partial_window withholds. The code and its tests (PARTIAL_FAMILY) already do this. Also the fixture partial_failed (committed line 18) lists the withheld families without lifecycle (and funnel)."
+   ],
+   "cuts": [
+    "One test row considered and dropped: the hypotheses fit does not need a separate row for 'exactly 10% with a printed -10.00 that is not exactly 10%' beyond printed-as-the-floor-but-under-it and at-the-move-floor. Together they pin both sides of the floor and both fit mutations (printed percent, floor taken of the new players) die on the first.",
+    "No end-to-end test of a missing day through the pipeline: run_checks is the only caller of the tie-out, the new test calls it with the real windows type, and a mutation that hands it the wrong window is caught there. The withholding and printing of a failed tie-out stay pinned by the two tests of the mismatch fixture. The run through the command was done by hand before and after the fix and is listed under unverified.",
+    "No change to verify_binding._READS or _prediction: the prediction needs any one cited entry, so the added reads do not alter it.",
+    "No change to final.json is needed: all three source files and the test file are already in T32's modifies_existing or test_files."
+   ],
+   "unverified": [
+    "A weekly distinct headline on 7-day windows is not run through the pipeline by a test. It is covered at the check by the week rows of the tie-out test, and the pipeline run was done only by my probe (a file missing a Wednesday, and a file ending 2026-11-27).",
+    "The exemption of a lacking day whose breakdown cell is 0 is my addition beyond the lead's text; if the lead wants every lacking day to fail, one condition (`and cell`) and one test row change.",
+    "_read_share still compares share and base as rounded text (class 'floor or compare on printed figure'). I did not touch it. It is safe for the floor because the writer withholds shares under the floor, but it was not re-audited.",
+    "The 'exactly today's output' comparison covered three case sets (day pair, A, and A with the players of B). Sets B and C exit 2 in the old tree and the new tree alike, so they were not compared. The whole suite, including tests/data rules and forms, replays and end-to-end tests, is green.",
+    "ruff format --check flags 2 files that were unformatted before this change (for example tests/test_parameters.py); they are outside it. ruff check is clean.",
+    "tools/check_headers.py was not run: none of the four changed files carries an '# Origin:' header. The three source files and the test file are T32-modified files, not derived ones.",
+    "The contract and design documents and final.json were not edited, as instructed; the committed contract lines named under contract_changes still contradict the code until the lead amends them.",
+    "The commit step (T32 Step 6) was not run, and the replay, gate and assemble were not run; the lead does those.",
+    "The chat was not renamed. The session this subagent can see is the lead's, its title already starts with '✅ [done]', and its work (R3 and later) is still in progress, so the CLAUDE.md rule on finished chats does not apply here."
+   ],
+   "final_json_notes": [],
+   "notes_for_later_tasks": [
+    "T33-T38: quality.run_checks now passes windows to _players_tie_out; any later task that builds a Windows value for the checks must give it the real three windows, since a day of any of them that the players file lacks fails the check.",
+    "hypotheses._read_new_players needs lifecycle new_change_pct, new and new_previous for W1/all together with the headline movement. A test that puts a percent into a ledger for the fit must put the two counts beside it (the test helper new_players_fit does this).",
+    "computed_table._SHARES now has three blank-means-withheld pairs: split share_of_change, relation scope_share and lifecycle new_change_pct. A later task that adds a stat which can be blank must decide whether to add its pair there.",
+    "The CONTRACT.md lines to amend are 310, 331, ~529 and the partial_window fixture line; see contract_changes.",
+    "Whole suite after G5: 3828 passed (3821 before, plus 7 new rows). check_deps still reports the 34 known hits, the same list as after G4; no new import was added.",
+    "T32.red.txt is the Step 2 run against the pre-T32 copy built by work/T32/make_pre.py; if any later group edits tests/test_lifecycle_pipeline.py, remake it with that script."
+   ]
+  },
+  {
+   "group": "G6",
+   "findings": [
+    {
+     "id": "tests/R2-02",
+     "outcome": "fixed",
+     "note": "Cut. Deleted test_the_coverage_caveat_is_the_text_of_the_standing_blocker (tests/test_events.py) and the assert TABLE_NOT_SHOWN['log_coverage'][0] == log.CAVEAT (tests/test_log_pipeline.py, end of test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset), plus the imports that became unused: CAVEAT and TABLE_NOT_SHOWN in test_events.py, TABLE_NOT_SHOWN in test_log_pipeline.py (the skeptic's point that the suggested fix was incomplete holds; ruff is clean). Evidence, repeated on a scratch copy with the 14 test files that hold the caveat text (814 passed before, 813 after the cut): five drift mutants, each run with the copies kept and with them cut. gates.py 'might be incomplete': 2 failed -> 1 failed (the line-314 blockers test in test_log_pipeline). gates.py '<D2>' written '<D1>': 2 -> 1 (same test). gates.py 'not a finding' dropped: 2 -> 1 (same). events.py 'might be incomplete': 3 -> 2 (test_the_coverage_of_the_case_and_its_caveat with typed text, and the blockers test). events.py 'not a finding' dropped: 3 -> 2 (same two). No mutant passed after the cut; the dropped catcher was always the extra one. Whole suite 3827 passed (3828 before), ruff clean. Class covered: a drift of the caveat sentence between events.CAVEAT and the log_coverage template of gates.py, in either file, in the words, a placeholder or the tail. Remaining unverified is listed under unverified."
+    },
+    {
+     "id": "tests/R2-03",
+     "outcome": "not fixed on purpose",
+     "note": "Not cut, because the task entry and the contract require the three seeds. Quoted lines: final.json T29 assertions[1]: 'The ev5 holdout, typed or free text, is refused at condition 7 until a read_source ... stands earlier in the report: seeds 44, 1 and 2 on file set A without a retention table; with the investigate sentence the same action passes'; final.json T29 behaviours_guarded[0]: '[3] gate seeds 44, 1, 2 (about 5 s each): the ORDER rule, not a reading of the data; missed otherwise: a free holdout of the asker's release' (and the demo and writer_notes name the file); committed contract 9.4: 'the plan's tests run three seeds, design 11'; design 11 table: 'One parametrized test over three seeds (44, 1 and 2; 5 s each) asserts the order rule' and the step 5 acceptance '(seeds 44, 1 and 2, no retention table: file set A)'. Contract D16 and CONTRACT.md section 14 item 15 do not mention seeds, but the other three do. Evidence gathered anyway, on a scratch copy only, so the lead can decide whether to amend those texts (7 runs, with tests/test_gate_seeds.py present and absent; the sandbox was not touched for this finding): five mutants of verify_reasons._order (condition 7 never reported; the rival's source test dropped; the segment test dropped; the cause-kind test dropped; an unreadable rival skipped as if it did not fit) are all caught by the reasons.json D16-order rows and test_reasons_step5 with the seeds file absent (9, 2, 1, 1 and 9 failures; the seeds file adds 3 failures only to the first and the last). One mutant in which the order rule reads a seed-dependent value (order waived when ev5's scope_share is under 100: 107.5 at seed 44, 93.9 at seed 1, 101.0 at seed 2) is caught only by test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]; with the file absent all 767 tests pass. So the file's one unique job is exactly the property the spec names, and the claim that no order rule in verify_reasons reads a seed-dependent value is not proven, only true of the code today. Cost: 3 rows, about 14 s per seed (about 30 s of the whole run in this scratch run: 52 s with, 22 s without). If the lead still wants the cut, it needs: final.json T29 test_files, assertions[1], behaviours_guarded[0], demo and writer_notes; design 11 table row and step 5 acceptance; contract 9.4 sentence; the T29 section text. The T29 section, records and file are unchanged."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_events.py: test_the_coverage_caveat_is_the_text_of_the_standing_blocker deleted (1 row; guarded CAVEAT == gates template; the drift is still refused by test_the_coverage_of_the_case_and_its_caveat and by test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset)",
+    "tests/test_log_pipeline.py: the assert TABLE_NOT_SHOWN['log_coverage'][0] == log.CAVEAT deleted from test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (no row removed; the surviving line compares the blocker text with the filled CAVEAT)",
+    "tests/test_gate_seeds.py: unchanged (3 rows kept)",
+    "Counts per file, before -> after: test_events.py 16 tests / 42 rows -> 15 tests / 41 rows; test_log_pipeline.py 17 tests / 82 rows -> unchanged; test_gate_seeds.py 1 test / 3 rows -> unchanged; the three files together 168 -> 167 collected; T26's two files (collected_tests) 86 -> 85; whole suite 3828 (after G5) -> 3827 collected and passed; the gate total falls by exactly 1"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "3827 passed in 72.67s (0:01:12)",
+   "ruff_clean": true,
+   "mutations": [
+    {
+     "task": "T26",
+     "change": "events.CAVEAT worded 'might be incomplete' (kept copies vs cut)",
+     "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat and test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (3 failed -> 2 failed after the cut)",
+     "caught": true
+    },
+    {
+     "task": "T26",
+     "change": "events.CAVEAT 'result, not a finding' shortened to 'result'",
+     "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat and the blockers test of test_log_pipeline.py (3 -> 2)",
+     "caught": true
+    },
+    {
+     "task": "T27",
+     "change": "gates.py log_coverage blocker worded 'might be incomplete'",
+     "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+     "caught": true
+    },
+    {
+     "task": "T27",
+     "change": "gates.py log_coverage blocker '<D2>' written '<D1>'",
+     "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+     "caught": true
+    },
+    {
+     "task": "T27",
+     "change": "gates.py log_coverage blocker drops 'not a finding'",
+     "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: verify_reasons._order never reports condition 7",
+     "caught_by": "reasons.json D16-order-fail rows 8-13 and 15, test_reasons_step5 (2 tests); the seeds file adds 3 rows (9 failed without it, 12 with)",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: the rival's source test dropped from _order",
+     "caught_by": "reasons.json rows 9 and 12 (D16-order-fail); same with and without the seeds file",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: the segment test dropped from _order",
+     "caught_by": "reasons.json row 10 (D16-order-fail); same with and without the seeds file",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: the cause-kind test dropped from _order",
+     "caught_by": "reasons.json row 13 (D16-order-fail); same with and without the seeds file",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: _order skips a rival whose fit is cannot_say as if it did not fit",
+     "caught_by": "reasons.json D16-order-fail rows and test_reasons_step5 (9 failed without the seeds file, 12 with)",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "evidence only, file kept: the order rule is waived when the event's scope_share is under 100 (seed-dependent)",
+     "caught_by": "test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1] only; with the file absent nothing fails (767 passed)",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_events.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_log_pipeline.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.red.txt (re-run, byte-identical)",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T26.result.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G6.log"
+   ],
+   "tasks_touched": [
+    "T26",
+    "T27",
+    "T28"
+   ],
+   "sections_regenerated": [
+    "T26 (expanded from T26.tpl.md, embed exit 0; the diff against the old section is only the Depends-on clause, '15 tests of 41 rows', the removed table row, the new file block of test_events.py, '85 passed', and 'Four tests were cut back' with the new sentence)",
+    "T27 (patched by exact string, as G2 did, because T27.md quotes the T27-state test_log_pipeline.py, which T28 changed later: the narrative row of the blockers test and the quoted block lose line 324 and the TABLE_NOT_SHOWN import; T27.tpl.md has the same row text; T27.red.txt remade from the writer's red tree work/T27/redcopy: 82 failed, 84 passed as before, only traceback line numbers after line 324 moved by one, plus G2's 'a|b' row text; the four quoted ranges are unchanged)",
+    "T28 (patched by exact string: the quoted block of test_log_pipeline.py loses line 324 and the import; no other text of T28 changes, T28's Step 2 does not run this file)",
+    "T26.red.txt re-run in a scratch copy without events.py and readers/changelog.py: identical to the saved file except the two path lines"
+   ],
+   "contract_changes": [],
+   "cuts": [
+    "tests/test_events.py::test_the_coverage_caveat_is_the_text_of_the_standing_blocker (1 row), the assert at the end of the blockers test of tests/test_log_pipeline.py, and the three imports they alone used (CAVEAT and TABLE_NOT_SHOWN in test_events.py, TABLE_NOT_SHOWN in test_log_pipeline.py). Evidence: five drift mutants (three in gates.py, two in events.py) each failed one test fewer than with the copies kept and none passed; whole suite 3827 passed, ruff clean. Texts made false and corrected: T26 table row, '16 tests of 42 rows', the Depends-on clause naming the standing blocker in gates.py, Step 5 prose ('Four tests were cut back' plus the sentence naming what still refuses each drift), T27's blockers-row ('the printed text of log_coverage'), T26.result.json collected_tests 86 -> 85, its cuts list and note 3 ('a test holds the equality')."
+   ],
+   "unverified": [
+    "After the cut, a drift of the standing blocker in gates.py from events.CAVEAT is caught from T27 on only (by one test, the blockers test of test_log_pipeline.py); at T26's own gate nothing holds the pair, since gates.py is not T26's code. If the blockers test is ever changed to stop comparing the blocker text with the filled CAVEAT, nothing else compares them: the other tests hold events.CAVEAT typed out or via the filled constant, not the gates template.",
+    "The five drift mutants are hand-made word changes (a word, a placeholder, a clause); a drift that changed the placeholders so that the filled text still agreed in both files was not tried.",
+    "T29: the claim that no order rule in verify_reasons reads a seed-dependent value is not proven; the seed-dependent mutant built here is caught only by the seeds test. Not cut, so nothing is lost.",
+    "Mutation runs of both findings used 14 (R2-02) and 7 (R2-03) test files, not the whole suite per mutant; the whole suite ran once, on the final sandbox (3827 passed).",
+    "The replay, the gate and assemble were not run (the lead's job); T27.md and T28.md were patched by exact string, not re-expanded, so their RUN outputs are as they were (counts do not change: 82 rows of test_log_pipeline.py before and after).",
+    "No contract or design text needed a change for R2-02; if the committed documents are read as asking for a test that the caveat is the blocker's text, no line was found that does."
+   ],
+   "final_json_notes": [
+    "None for R2-02: T26 test_files, T27 and T28 test_files and modifies_existing, and every depends_on stay as they are (T26's depends_on had no gates task; its test no longer imports gates).",
+    "R2-03 not cut, so final.json T29 stays as it is. If the lead decides to cut after all, final.json T29 must change in test_files (drop tests/test_gate_seeds.py), assertions[1] ('seeds 44, 1 and 2 on file set A' -> 'file set A'), behaviours_guarded[0], demo and writer_notes, together with design 11 (table row and step 5 acceptance) and the contract 9.4 sentence 'the plan's tests run three seeds, design 11'."
+   ],
+   "notes_for_later_tasks": [
+    "The gate's total falls by exactly one test: whole suite 3828 -> 3827 (tests/test_events.py 42 -> 41 rows; test_log_pipeline.py 82 and test_gate_seeds.py 3 unchanged). T26's own two files: 86 -> 85.",
+    "check_deps reports 34 hits, the same list as G4's and G5's saved list; this change adds none (the prompt's 29 is the older count).",
+    "T27.md quotes the T27-state test_log_pipeline.py (559 lines) and T28.md the T28 state (558 lines); the two differ by one assert that T28 reworded. Re-expanding T27.tpl.md from the sandbox would put the T28 state into T27, so earlier groups and this one patch T27.md by exact string.",
+    "Scratch evidence is in work/fixb-G6/ (mut_caveat.py and .out, mut_order.py and .out, red27.after.out, suite.txt, ruff.txt, deps_after.txt); the scratch project copies were deleted."
+   ]
+  }
+ ],
+ "failed": []
+}

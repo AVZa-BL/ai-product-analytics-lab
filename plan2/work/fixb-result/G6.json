@@ -1,0 +1,139 @@
+{
+ "group": "G6",
+ "findings": [
+  {
+   "id": "tests/R2-02",
+   "outcome": "fixed",
+   "note": "Cut. Deleted test_the_coverage_caveat_is_the_text_of_the_standing_blocker (tests/test_events.py) and the assert TABLE_NOT_SHOWN['log_coverage'][0] == log.CAVEAT (tests/test_log_pipeline.py, end of test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset), plus the imports that became unused: CAVEAT and TABLE_NOT_SHOWN in test_events.py, TABLE_NOT_SHOWN in test_log_pipeline.py (the skeptic's point that the suggested fix was incomplete holds; ruff is clean). Evidence, repeated on a scratch copy with the 14 test files that hold the caveat text (814 passed before, 813 after the cut): five drift mutants, each run with the copies kept and with them cut. gates.py 'might be incomplete': 2 failed -> 1 failed (the line-314 blockers test in test_log_pipeline). gates.py '<D2>' written '<D1>': 2 -> 1 (same test). gates.py 'not a finding' dropped: 2 -> 1 (same). events.py 'might be incomplete': 3 -> 2 (test_the_coverage_of_the_case_and_its_caveat with typed text, and the blockers test). events.py 'not a finding' dropped: 3 -> 2 (same two). No mutant passed after the cut; the dropped catcher was always the extra one. Whole suite 3827 passed (3828 before), ruff clean. Class covered: a drift of the caveat sentence between events.CAVEAT and the log_coverage template of gates.py, in either file, in the words, a placeholder or the tail. Remaining unverified is listed under unverified."
+  },
+  {
+   "id": "tests/R2-03",
+   "outcome": "not fixed on purpose",
+   "note": "Not cut, because the task entry and the contract require the three seeds. Quoted lines: final.json T29 assertions[1]: 'The ev5 holdout, typed or free text, is refused at condition 7 until a read_source ... stands earlier in the report: seeds 44, 1 and 2 on file set A without a retention table; with the investigate sentence the same action passes'; final.json T29 behaviours_guarded[0]: '[3] gate seeds 44, 1, 2 (about 5 s each): the ORDER rule, not a reading of the data; missed otherwise: a free holdout of the asker's release' (and the demo and writer_notes name the file); committed contract 9.4: 'the plan's tests run three seeds, design 11'; design 11 table: 'One parametrized test over three seeds (44, 1 and 2; 5 s each) asserts the order rule' and the step 5 acceptance '(seeds 44, 1 and 2, no retention table: file set A)'. Contract D16 and CONTRACT.md section 14 item 15 do not mention seeds, but the other three do. Evidence gathered anyway, on a scratch copy only, so the lead can decide whether to amend those texts (7 runs, with tests/test_gate_seeds.py present and absent; the sandbox was not touched for this finding): five mutants of verify_reasons._order (condition 7 never reported; the rival's source test dropped; the segment test dropped; the cause-kind test dropped; an unreadable rival skipped as if it did not fit) are all caught by the reasons.json D16-order rows and test_reasons_step5 with the seeds file absent (9, 2, 1, 1 and 9 failures; the seeds file adds 3 failures only to the first and the last). One mutant in which the order rule reads a seed-dependent value (order waived when ev5's scope_share is under 100: 107.5 at seed 44, 93.9 at seed 1, 101.0 at seed 2) is caught only by test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1]; with the file absent all 767 tests pass. So the file's one unique job is exactly the property the spec names, and the claim that no order rule in verify_reasons reads a seed-dependent value is not proven, only true of the code today. Cost: 3 rows, about 14 s per seed (about 30 s of the whole run in this scratch run: 52 s with, 22 s without). If the lead still wants the cut, it needs: final.json T29 test_files, assertions[1], behaviours_guarded[0], demo and writer_notes; design 11 table row and step 5 acceptance; contract 9.4 sentence; the T29 section text. The T29 section, records and file are unchanged."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_events.py: test_the_coverage_caveat_is_the_text_of_the_standing_blocker deleted (1 row; guarded CAVEAT == gates template; the drift is still refused by test_the_coverage_of_the_case_and_its_caveat and by test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset)",
+  "tests/test_log_pipeline.py: the assert TABLE_NOT_SHOWN['log_coverage'][0] == log.CAVEAT deleted from test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (no row removed; the surviving line compares the blocker text with the filled CAVEAT)",
+  "tests/test_gate_seeds.py: unchanged (3 rows kept)",
+  "Counts per file, before -> after: test_events.py 16 tests / 42 rows -> 15 tests / 41 rows; test_log_pipeline.py 17 tests / 82 rows -> unchanged; test_gate_seeds.py 1 test / 3 rows -> unchanged; the three files together 168 -> 167 collected; T26's two files (collected_tests) 86 -> 85; whole suite 3828 (after G5) -> 3827 collected and passed; the gate total falls by exactly 1"
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3827 passed in 72.67s (0:01:12)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T26",
+   "change": "events.CAVEAT worded 'might be incomplete' (kept copies vs cut)",
+   "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat and test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (3 failed -> 2 failed after the cut)",
+   "caught": true
+  },
+  {
+   "task": "T26",
+   "change": "events.CAVEAT 'result, not a finding' shortened to 'result'",
+   "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat and the blockers test of test_log_pipeline.py (3 -> 2)",
+   "caught": true
+  },
+  {
+   "task": "T27",
+   "change": "gates.py log_coverage blocker worded 'might be incomplete'",
+   "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+   "caught": true
+  },
+  {
+   "task": "T27",
+   "change": "gates.py log_coverage blocker '<D2>' written '<D1>'",
+   "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+   "caught": true
+  },
+  {
+   "task": "T27",
+   "change": "gates.py log_coverage blocker drops 'not a finding'",
+   "caught_by": "test_log_pipeline.py::test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (2 -> 1)",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: verify_reasons._order never reports condition 7",
+   "caught_by": "reasons.json D16-order-fail rows 8-13 and 15, test_reasons_step5 (2 tests); the seeds file adds 3 rows (9 failed without it, 12 with)",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: the rival's source test dropped from _order",
+   "caught_by": "reasons.json rows 9 and 12 (D16-order-fail); same with and without the seeds file",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: the segment test dropped from _order",
+   "caught_by": "reasons.json row 10 (D16-order-fail); same with and without the seeds file",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: the cause-kind test dropped from _order",
+   "caught_by": "reasons.json row 13 (D16-order-fail); same with and without the seeds file",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: _order skips a rival whose fit is cannot_say as if it did not fit",
+   "caught_by": "reasons.json D16-order-fail rows and test_reasons_step5 (9 failed without the seeds file, 12 with)",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "evidence only, file kept: the order rule is waived when the event's scope_share is under 100 (seed-dependent)",
+   "caught_by": "test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed[1] only; with the file absent nothing fails (767 passed)",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_events.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_log_pipeline.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.red.txt (re-run, byte-identical)",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T26.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G6.log"
+ ],
+ "tasks_touched": [
+  "T26",
+  "T27",
+  "T28"
+ ],
+ "sections_regenerated": [
+  "T26 (expanded from T26.tpl.md, embed exit 0; the diff against the old section is only the Depends-on clause, '15 tests of 41 rows', the removed table row, the new file block of test_events.py, '85 passed', and 'Four tests were cut back' with the new sentence)",
+  "T27 (patched by exact string, as G2 did, because T27.md quotes the T27-state test_log_pipeline.py, which T28 changed later: the narrative row of the blockers test and the quoted block lose line 324 and the TABLE_NOT_SHOWN import; T27.tpl.md has the same row text; T27.red.txt remade from the writer's red tree work/T27/redcopy: 82 failed, 84 passed as before, only traceback line numbers after line 324 moved by one, plus G2's 'a|b' row text; the four quoted ranges are unchanged)",
+  "T28 (patched by exact string: the quoted block of test_log_pipeline.py loses line 324 and the import; no other text of T28 changes, T28's Step 2 does not run this file)",
+  "T26.red.txt re-run in a scratch copy without events.py and readers/changelog.py: identical to the saved file except the two path lines"
+ ],
+ "contract_changes": [],
+ "cuts": [
+  "tests/test_events.py::test_the_coverage_caveat_is_the_text_of_the_standing_blocker (1 row), the assert at the end of the blockers test of tests/test_log_pipeline.py, and the three imports they alone used (CAVEAT and TABLE_NOT_SHOWN in test_events.py, TABLE_NOT_SHOWN in test_log_pipeline.py). Evidence: five drift mutants (three in gates.py, two in events.py) each failed one test fewer than with the copies kept and none passed; whole suite 3827 passed, ruff clean. Texts made false and corrected: T26 table row, '16 tests of 42 rows', the Depends-on clause naming the standing blocker in gates.py, Step 5 prose ('Four tests were cut back' plus the sentence naming what still refuses each drift), T27's blockers-row ('the printed text of log_coverage'), T26.result.json collected_tests 86 -> 85, its cuts list and note 3 ('a test holds the equality')."
+ ],
+ "unverified": [
+  "After the cut, a drift of the standing blocker in gates.py from events.CAVEAT is caught from T27 on only (by one test, the blockers test of test_log_pipeline.py); at T26's own gate nothing holds the pair, since gates.py is not T26's code. If the blockers test is ever changed to stop comparing the blocker text with the filled CAVEAT, nothing else compares them: the other tests hold events.CAVEAT typed out or via the filled constant, not the gates template.",
+  "The five drift mutants are hand-made word changes (a word, a placeholder, a clause); a drift that changed the placeholders so that the filled text still agreed in both files was not tried.",
+  "T29: the claim that no order rule in verify_reasons reads a seed-dependent value is not proven; the seed-dependent mutant built here is caught only by the seeds test. Not cut, so nothing is lost.",
+  "Mutation runs of both findings used 14 (R2-02) and 7 (R2-03) test files, not the whole suite per mutant; the whole suite ran once, on the final sandbox (3827 passed).",
+  "The replay, the gate and assemble were not run (the lead's job); T27.md and T28.md were patched by exact string, not re-expanded, so their RUN outputs are as they were (counts do not change: 82 rows of test_log_pipeline.py before and after).",
+  "No contract or design text needed a change for R2-02; if the committed documents are read as asking for a test that the caveat is the blocker's text, no line was found that does."
+ ],
+ "final_json_notes": [
+  "None for R2-02: T26 test_files, T27 and T28 test_files and modifies_existing, and every depends_on stay as they are (T26's depends_on had no gates task; its test no longer imports gates).",
+  "R2-03 not cut, so final.json T29 stays as it is. If the lead decides to cut after all, final.json T29 must change in test_files (drop tests/test_gate_seeds.py), assertions[1] ('seeds 44, 1 and 2 on file set A' -> 'file set A'), behaviours_guarded[0], demo and writer_notes, together with design 11 (table row and step 5 acceptance) and the contract 9.4 sentence 'the plan's tests run three seeds, design 11'."
+ ],
+ "notes_for_later_tasks": [
+  "The gate's total falls by exactly one test: whole suite 3828 -> 3827 (tests/test_events.py 42 -> 41 rows; test_log_pipeline.py 82 and test_gate_seeds.py 3 unchanged). T26's own two files: 86 -> 85.",
+  "check_deps reports 34 hits, the same list as G4's and G5's saved list; this change adds none (the prompt's 29 is the older count).",
+  "T27.md quotes the T27-state test_log_pipeline.py (559 lines) and T28.md the T28 state (558 lines); the two differ by one assert that T28 reworded. Re-expanding T27.tpl.md from the sandbox would put the T28 state into T27, so earlier groups and this one patch T27.md by exact string.",
+  "Scratch evidence is in work/fixb-G6/ (mut_caveat.py and .out, mut_order.py and .out, red27.after.out, suite.txt, ruff.txt, deps_after.txt); the scratch project copies were deleted."
+ ]
+}

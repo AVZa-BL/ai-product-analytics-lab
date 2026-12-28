@@ -1,0 +1,6 @@
+package from /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixb-G5/old/analyst_iv_diagnose
+day_pair 2 {'diagnosis.md': '22c83d507a961d429c7779d075cb6f10', 'diagnosis.json': '8715f1febbb4b5cfe9ea0af6767f481b'}
+A 2 {'diagnosis.md': '4fd71fd66e88c078eb52553caad19087', 'diagnosis.json': '032ca384206b7be8ec467bf81c5e627c'}
+A_with_players_of_B 0 {'diagnosis.md': '3ab634673af8568ec082482457f5bf01', 'diagnosis.json': '4eee7c2df8322d5809abb3bd8f418145'}
+B 2 {}
+C 2 {}

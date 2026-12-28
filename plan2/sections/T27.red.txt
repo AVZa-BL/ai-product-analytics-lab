@@ -71,7 +71,7 @@ E       KeyError: 'event|ev="ev5"|stat="description"'
 
 tests/test_log_pipeline.py:172: KeyError
 ----------------------------- Captured stdout call -----------------------------
-breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-4uj0anbr
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-d9_n2rsv
 rows 126 case rows compared 42 differences 0
 ______ test_the_log_of_the_case_gives_the_figures_of_the_contract[start] _______
 
@@ -2724,7 +2724,7 @@ E         Use -v to get more diff
 tests/test_log_pipeline.py:313: AssertionError
 ______________ test_one_other_event_near_the_onset_is_an_overlap _______________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_one_other_event_near_the_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_one_other_event_near_the_0')
 
     def test_one_other_event_near_the_onset_is_an_overlap(tmp_path):
         rows = (
@@ -2745,7 +2745,7 @@ E
 E         Right contains 2 more items, first extra item: ('overlaps', 'ev1', 'ev1 has 1 other events within 14 days of the onset, 1 in its scope')
 E         Use -v to get more diff
 
-tests/test_log_pipeline.py:337: AssertionError
+tests/test_log_pipeline.py:336: AssertionError
 ________ test_a_retention_headline_has_no_relations_by_the_header_alone ________
 
     def test_a_retention_headline_has_no_relations_by_the_header_alone():
@@ -2759,10 +2759,10 @@ ________ test_a_retention_headline_has_no_relations_by_the_header_alone ________
 >       assert "relations_not_computed" in {b.code for b in gates.blockers}
 E       AssertionError: assert 'relations_not_computed' in {'check_not_checkable', 'five_percent_unreachable', 'no_change_log', 'time_of_year'}
 
-tests/test_log_pipeline.py:351: AssertionError
+tests/test_log_pipeline.py:350: AssertionError
 _ test_an_experiment_ramp_in_the_candidate_window_is_a_blocker[a-ramp-in-the-window] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_an_experiment_ramp_in_the0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_an_experiment_ramp_in_the0')
 row = '2026-11-20,,experiment_ramp,platform=iOS,,iOS ramp: staged rollout'
 fires = True
 
@@ -2790,7 +2790,7 @@ E
 E         Right contains one more item: ('experiment_ramp_overlaps', 'ev7', 'ev7 (experiment_ramp) overlaps the onset')
 E         Use -v to get more diff
 
-tests/test_log_pipeline.py:368: AssertionError
+tests/test_log_pipeline.py:367: AssertionError
 _ test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[a-scope-series] _
 
 seg = 'platform=iOS', text = 'the onset of platform=iOS is not located'
@@ -2824,7 +2824,7 @@ E
 E         Right contains one more item: ('platform=iOS', 'the onset of platform=iOS is not located')
 E         Use -v to get more diff
 
-tests/test_log_pipeline.py:398: AssertionError
+tests/test_log_pipeline.py:397: AssertionError
 _ test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[the-total-read-by-the-events-of-all] _
 
 seg = 'all', text = 'the onset of the total is not located'
@@ -2858,11 +2858,11 @@ E
 E         Right contains one more item: ('all', 'the onset of the total is not located')
 E         Use -v to get more diff
 
-tests/test_log_pipeline.py:398: AssertionError
+tests/test_log_pipeline.py:397: AssertionError
 _ test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-ratio] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_a_log_with_a_headline_tha0')
-build = <function ratio_run at 0x7f2583deca40>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_a_log_with_a_headline_tha0')
+build = <function ratio_run at 0x7ff379cb4a40>
 
     @pytest.mark.parametrize("build", [ratio_run, day_pair_run], ids=["a-ratio", "a-day-pair"])
     def test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread(
@@ -2875,11 +2875,11 @@ build = <function ratio_run at 0x7f2583deca40>
                ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:430: AttributeError
+tests/test_log_pipeline.py:429: AttributeError
 _ test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread[a-day-pair] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_a_log_with_a_headline_tha1')
-build = <function day_pair_run at 0x7f2583decae0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_a_log_with_a_headline_tha1')
+build = <function day_pair_run at 0x7ff379cb4ae0>
 
     @pytest.mark.parametrize("build", [ratio_run, day_pair_run], ids=["a-ratio", "a-day-pair"])
     def test_a_log_with_a_headline_that_has_no_relations_says_so_and_prints_every_event_unread(
@@ -2892,10 +2892,10 @@ build = <function day_pair_run at 0x7f2583decae0>
                ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:430: AttributeError
+tests/test_log_pipeline.py:429: AttributeError
 _ test_a_headline_within_the_usual_range_has_no_relations_and_still_lists_its_events _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_a_headline_within_the_usu0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_a_headline_within_the_usu0')
 
     def test_a_headline_within_the_usual_range_has_no_relations_and_still_lists_its_events(tmp_path):
         def earlier(text):
@@ -2909,20 +2909,20 @@ tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_a_headline_within_the
                ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:448: AttributeError
+tests/test_log_pipeline.py:447: AttributeError
 _____ test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text ______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_a_row_with_an_end_and_a_s0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_a_row_with_an_end_and_a_s0')
 
     def test_a_row_with_an_end_and_a_share_keeps_them_and_a_bar_in_its_text(tmp_path):
-        row = "2026-11-20,2026-11-24,experiment_ramp,platform=iOS,25%,iOS ramp: a | b staged"
+        row = "2026-11-20,2026-11-24,experiment_ramp,platform=iOS,25%,iOS ramp: a|b staged"
         prepared = prepare(ask(with_row(tmp_path, row)), QUOTES)
         entries = texts(prepared.ledger)
 >       table = next(r for r in tables.events_table(prepared.ledger) if r.startswith("| ev7 "))
                                 ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:461: AttributeError
+tests/test_log_pipeline.py:460: AttributeError
 _ test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count _
 
     def test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count():
@@ -2930,7 +2930,7 @@ _ test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_c
                 ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:477: AttributeError
+tests/test_log_pipeline.py:476: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[block-markers] _
 
 name = 'block-markers'
@@ -2953,7 +2953,7 @@ name = 'block-markers'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -2971,7 +2971,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[links-and-images] _
 
 name = 'links-and-images'
@@ -2994,7 +2994,7 @@ name = 'links-and-images'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3012,7 +3012,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 ____ test_text_from_the_log_cannot_make_structure_in_the_events_table[html] ____
 
 name = 'html'
@@ -3035,7 +3035,7 @@ name = 'html'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3053,7 +3053,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[backticks] __
 
 name = 'backticks'
@@ -3076,7 +3076,7 @@ name = 'backticks'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3094,7 +3094,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[table-bar] __
 
 name = 'table-bar'
@@ -3117,7 +3117,7 @@ name = 'table-bar'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3135,7 +3135,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 __ test_text_from_the_log_cannot_make_structure_in_the_events_table[newline] ___
 
 name = 'newline'
@@ -3158,7 +3158,7 @@ name = 'newline'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3176,7 +3176,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[control-zero-width-and-blank-looking] _
 
 name = 'control-zero-width-and-blank-looking'
@@ -3199,7 +3199,7 @@ name = 'control-zero-width-and-blank-looking'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3217,7 +3217,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[lone-surrogate] _
 
 name = 'lone-surrogate'
@@ -3240,7 +3240,7 @@ name = 'lone-surrogate'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3258,7 +3258,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 __ test_text_from_the_log_cannot_make_structure_in_the_events_table[emphasis] __
 
 name = 'emphasis'
@@ -3281,7 +3281,7 @@ name = 'emphasis'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3299,7 +3299,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[backslash] __
 
 name = 'backslash'
@@ -3322,7 +3322,7 @@ name = 'backslash'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3340,7 +3340,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 __ test_text_from_the_log_cannot_make_structure_in_the_events_table[bare-url] __
 
 name = 'bare-url'
@@ -3363,7 +3363,7 @@ name = 'bare-url'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3381,7 +3381,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 __ test_text_from_the_log_cannot_make_structure_in_the_events_table[www-host] __
 
 name = 'www-host'
@@ -3404,7 +3404,7 @@ name = 'www-host'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3422,7 +3422,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[email-address] _
 
 name = 'email-address'
@@ -3445,7 +3445,7 @@ name = 'email-address'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3463,7 +3463,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[dollar-math] _
 
 name = 'dollar-math'
@@ -3486,7 +3486,7 @@ name = 'dollar-math'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3504,7 +3504,7 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_text_from_the_log_cannot_make_structure_in_the_events_table[character-references] _
 
 name = 'character-references'
@@ -3527,7 +3527,7 @@ name = 'character-references'
 >       plain, hostile = table("plain text"), table(HOSTILE[name])
                          ^^^^^^^^^^^^^^^^^^^
 
-tests/test_log_pipeline.py:517: 
+tests/test_log_pipeline.py:516: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 text = 'plain text'
@@ -3545,11 +3545,11 @@ text = 'plain text'
                          ^^^^^^^^^^^^^^^^^^^
 E       AttributeError: module 'analyst_iv_diagnose.tables' has no attribute 'events_table'. Did you mean: 'checks_table'?
 
-tests/test_log_pipeline.py:515: AttributeError
+tests/test_log_pipeline.py:514: AttributeError
 _ test_the_command_reads_the_log_and_prints_it_under_what_coincides[with-the-log] _
 
-capsys = <_pytest.capture.CaptureFixture object at 0x7f2583ac08f0>
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4336/test_the_command_reads_the_log0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7ff3798f0b60>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5866/test_the_command_reads_the_log0')
 given = True
 
     @pytest.mark.parametrize("given", [True, False], ids=["with-the-log", "without-it"])
@@ -3576,7 +3576,7 @@ E
 E         At index 0 diff: 2 != 0
 E         Use -v to get more diff
 
-tests/test_log_pipeline.py:542: AssertionError
+tests/test_log_pipeline.py:541: AssertionError
 ________ test_a_row_is_met_by_the_checks_that_exist[events:1:D1c-fail] _________
 
 name = 'events:1:D1c-fail'
@@ -3601,7 +3601,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'coverage|stat="events_listed"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3635,7 +3635,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev4"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3669,7 +3669,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="in_window"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3703,7 +3703,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f2583d13b90>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff379b4eff0>
 location = 'candidates|win="W1"|seg="platform=iOS"|stat="n_on_onset_day"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3737,7 +3737,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3771,7 +3771,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3805,7 +3805,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3839,7 +3839,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3873,7 +3873,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3907,7 +3907,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3941,7 +3941,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -3975,7 +3975,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev4"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -4009,7 +4009,7 @@ tests/rules_harness.py:167: in ids
             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7f257fa838c0>
+ledger = <analyst_iv_diagnose.ledger.Ledger object at 0x7ff37589f050>
 location = 'event|ev="ev5"|stat="description"'
 
     def id_of(ledger: Ledger, location: str) -> str:
@@ -4102,4 +4102,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:10
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:11:D16-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:12:F1w-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[events:13:O3-fail]
-82 failed, 84 passed in 20.65s
+82 failed, 84 passed in 19.41s

@@ -1,0 +1,162 @@
+{
+ "group": "G4",
+ "findings": [
+  {
+   "id": "rules/R2-01",
+   "outcome": "fixed",
+   "note": "The 32 markers of ACT_MARKERS are now looked for with the engine of check 4 (verify_claims._pattern and _readings over every reading of the text), one list and one engine. Hyphen, line break, NBSP, thin or zero-width space, a second space inside a multi-word marker, and a zero-width character or Cyrillic look-alike inside any marker are all refused as D16 free text. Whole-word behaviour is kept (thatch, whichever, makeshift still pass). Placement deviation: the 9 forms are a new file tests/data/forms/act_marker_variants.json run by T30, not rows of act_markers.json (T29 runs that file and its code does not read these)."
+  },
+  {
+   "id": "rules/R2-02",
+   "outcome": "fixed",
+   "note": "Each clause after the first of a free-text action and of a typed test must now match one shape in full: an F3 clause (read by verify_binding.lag_frame), the counts template, 'the log may be incomplete', the installs statement (verify_binding.INSTALLS), or a statement of unread names with 'could not be checked' once. A trailing full stop is taken off first. C2, C3, C5 and C6 are Fail rows of tests/data/rules/frames.json (not reasons.json, which T29 runs before the new code exists); all Pass rows and replays stay green (false-reject sweep: 599 entries before, 612 after, 0 changed outcomes among existing ones). Reviewer probes S2-S9 and T1-T7 all refused."
+  },
+  {
+   "id": "rules/R2-04",
+   "outcome": "fixed",
+   "note": "The F3 clause of a free-text action and of a typed test is read through verify_binding.lag_frame, factored out of the code that reads a sentence about an event (figure against relation.lag_start, day or days, series), and relation.lag_start of the event must be cited (D16 'the lag is not cited'). Reasons (lead's decision): a sentence of reasons that writes 'precedes the onset of' or 'is dated on the onset day of' gets a D15 line 'frame in a reason: a reason has no frame'. _level is deliberately not read, since an open gate guarantees in_window and scope_moved. Probes: by 2 days, by 14 days, by 1 days, '4 day', total series, Android series, lag not cited, and reasons HA1-HA5 are all refused."
+  },
+  {
+   "id": "rules/R2-08",
+   "outcome": "fixed",
+   "note": "verify_gates._ONSET_FRAMES is gone; check 5 uses verify_binding.BEFORE_ONSET on verify_binding.squeezed(text), the same pattern and normalisation as the frames. Capitals, NBSP, a line break and a double space now need beyond_all. Placement deviation: the two rows (F3 and F4 in capitals with an NBSP) are a new test in tests/test_event_frames.py, not rows of the T29 D8 test, which I first moved and then put back because the move would have broken T29's mutation records 46 to 48 and its narrative."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is (7 rows: another figure, day after a figure above 1, another series, lag not cited, capitals and NBSP read, typed test right, typed test another figure): guards the F3 slot reads and the relation.lag_start cite for actions (R2-04)",
+  "tests/test_event_frames.py::test_the_lag_clause_of_an_action_at_a_lag_of_0_is_the_onset_day_form (1 row): guards the second F3 form in an action",
+  "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape (2 rows: a story after the installs statement of FREE, a story after the counts of a typed test): guards the whole-shape rule for the installs and counts clauses (R2-02)",
+  "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag (2 rows): guards the D15 line 'a reason has no frame' (R2-04, reasons)",
+  "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for (2 rows: F3 and F4 in capitals and NBSP): guards check 5 finding the frames as the frames are read (R2-08)",
+  "tests/data/rules/frames.json: 4 new Fail rows C2, C3, C5, C6 (now 18 rows), run by tests/test_rules.py: guard 'D16 free text: a clause that is no frame or statement' for a story after F3, after the counts and before the unread names (R2-02)",
+  "tests/data/forms/act_marker_variants.json (new, 9 forms: NBSP, newline, hyphens, double space, zero-width space, thin space, Cyrillic a in 'back', zero-width space in 'that', Cyrillic a in 'that'), run by tests/test_each_form.py: guards the markers against look-alike and white-space variants (R2-01)",
+  "tests/test_reasons_step5.py: constant INSTALLS only, now the whole installs statement (T29's file; T29.md patched by exact string); no test added or removed there"
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3821 passed in 69.80s (0:01:09)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T30",
+   "change": "markers searched in the raw sentence text again instead of through the claims engine",
+   "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[marker_variant:to\\u200bwin back]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "counts clause matched with re.match instead of fullmatch",
+   "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-counts-of-a-typed-test]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "drop the check that an unread-names clause holds only names, commas and 'and'",
+   "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:18:C6-fail]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "installs clause accepted on its first words only (startswith without the full statement)",
+   "caught_by": "tests/test_event_frames.py::test_every_clause_after_the_first_of_an_action_is_one_frame_or_statement_in_its_whole_shape[a-story-after-the-installs]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "relation.lag_start no longer required as a cite for the F3 clause",
+   "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[the-lag-is-not-cited]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "the lines of lag_frame dropped (F3 clause not read in its slots)",
+   "caught_by": "tests/test_event_frames.py::test_the_lag_clause_of_an_action_is_read_in_its_slots_as_a_sentence_about_an_event_is[a-lag-of-another-figure]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "a reason may write the frames of the lag (D15 line removed)",
+   "caught_by": "tests/test_event_frames.py::test_a_reason_has_no_frame_of_the_lag[the-lag-before-the-onset]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "lag_frame matches the rest of the clause with match instead of fullmatch",
+   "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:15:C2-fail]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "BEFORE_ONSET compiled without IGNORECASE",
+   "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+   "caught": true
+  },
+  {
+   "task": "T30",
+   "change": "verify_gates searches the unsqueezed sentence text for BEFORE_ONSET",
+   "caught_by": "tests/test_event_frames.py::test_an_event_frame_is_found_in_any_case_and_any_white_space_when_the_move_is_asked_for[f3-in-capitals-and-a-no-break-space]",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reasons_step5.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/frames.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/forms/act_marker_variants.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T30/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T29.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G4.log"
+ ],
+ "tasks_touched": [
+  "T30",
+  "T29"
+ ],
+ "sections_regenerated": [
+  "T30.md (re-expanded from T30.tpl.md, embed exit 0; T30.red.txt remade: 119 failed, 36 passed, 550 deselected)",
+  "T29.md and T29.tpl.md were not re-expanded; patched by exact string only: the INSTALLS block of its quote of tests/test_reasons_step5.py (T29.md) and one sentence of its Limits (both files). T29.red.txt needs no remake (its only reference to that file is the import)."
+ ],
+ "contract_changes": [
+  "D16 free-text row: 'Every other clause is a frame or a statement' now means each later clause is matched whole (F3 with a cite of relation.lag_start, the counts, 'the log may be incomplete', the installs statement, or a statement of what could not be checked), for a typed test as for free text. The row should say so.",
+  "D16 free-text row: the 32 relative and purpose markers are looked for as check 4 looks for its words (whitespace/hyphen between words, every reading of the text, look-alike letters), so the row and 8.7 can cite one list.",
+  "D15 row: a reason has no frame of the lag; 'precedes the onset of' and 'is dated on the onset day of' in a sentence of reasons give the line 'frame in a reason: a reason has no frame'. No line of the current D15 text says this.",
+  "D8 row: the frames F3 (above 0) and F4 are found in any case and any run of white space.",
+  "The statement of what could not be checked names checks and phrases from the global vocabulary (SHORT_NAMES plus UNREAD_PHRASES), not only the gate's own list; condition 6 still asks that every phrase of the gate's own list is named."
+ ],
+ "cuts": [
+  "Reversed my own move of the D8 test into test_event_frames.py: the original test stays in tests/test_reasons_step5.py unchanged, only the two new rows (capitals and NBSP) are a new test. No other test, helper or option cut; the unreachable _level call in lag_frame was removed before the final run (open gate guarantees in_window and scope_moved)."
+ ],
+ "unverified": [
+  "Not changed on purpose: a phrase of F3 inside the FIRST (free) clause of an action, without the event name written twice (for example '... as it precedes the onset of iOS by 2 days'), is read by no frame and passes with a figure that the ledger holds elsewhere. The contract leaves the first clause free; closing it needs a line in the D16 free-text row.",
+  "A clause of unread names with no 'could not be checked' is refused by inherited behaviour, but no test row says so.",
+  "Which of the checks or phrases an action may name as unread is the global vocabulary, not gate.unread (the row D16-campaigns writes 'players tie-out' where that fixture's gate does not list it); a clause may thus name a check that the gate does not list. Condition 6 still requires every phrase of gate.unread.",
+  "Contract text to change (not edited): the D16 free-text row (line 464 of the contract: 'Every other clause is a frame or a statement' and the marker list) and the D15 row (line 461: no line says a reason has no frame of the lag); D8 (line 453) and 8.7 cite markers and frames that now go through one normalising engine.",
+  "The 3 extra check_deps hits (31 to 34) are the files of T23 (verify_gates.py importing verify_binding, verify_reasons.py importing verify_binding and verify_claims): the last quote of those files is now T30's, which adds those imports; the dependency is really T30's.",
+  "T29's section quotes verify_reasons.py and verify_gates.py as they were at T29, which is correct for that task; the last quote (T30) is what the assembled file is checked against. Not run on purpose: the replay, the gate and assemble (the lead runs them); no real model was called. Pre-existing: ruff format would reformat lines 166-168 of tests/test_reasons_step5.py; I left that block as it is (ruff check passes). The status record T29.result.json 'examples_passing' (83) and the count of contract examples (94 vs 95) were not touched."
+ ],
+ "final_json_notes": [
+  "T30: depends_on must gain T29 (verify_reasons.py, verify_gates.py and tests/test_reasons_step5.py, whose FREE, HOLDOUT, REASONS, judged and gates_of helpers its tests import).",
+  "T30: modifies_existing must gain analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py and analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py (new imports from verify_binding, verify_claims, quality and hypotheses).",
+  "T30: creates (test files) must gain analyst-iv-diagnose/tests/data/forms/act_marker_variants.json; collected_tests 128 to 155 (test_event_frames.py 16 tests of 112 rows, frames.json 18 rows, 9 marker forms).",
+  "T29: no change of depends_on or modifies_existing; its section and test file changed only by the INSTALLS constant (exact patch of T29.md), and its mutation records are unchanged.",
+  "check_deps now reports 34 hits instead of 31: the three new ones come from T23 files whose last quote is T30; with the lines above they should clear if the checker follows modifies_existing.",
+  "T31, T32 and later tasks: no change of depends_on or files."
+ ],
+ "notes_for_later_tasks": [
+  "verify_reasons._statements reads each clause after the first of a free-text action and a typed test in its whole shape (verify_binding.lag_frame for F3, the _COUNTS template, 'the log may be incomplete', verify_binding.INSTALLS, and _unchecked); a task that adds a statement to an action (the installs figures or the retention contrast at T34/T35) must add its shape there and a row to tests/data/rules/frames.json.",
+  "The installs clause of every row in a later test that writes 'iOS installs' must be the whole installs statement, as the INSTALLS constant of tests/test_reasons_step5.py now is.",
+  "A later reasons row must not write 'precedes the onset of' or 'is dated on the onset day of' in a sentence of reasons (D15 'frame in a reason').",
+  "verify_binding.INSTALLS is public now (was _INSTALLS); verify_binding also offers squeezed, lag_frame, LAG_WORDS and BEFORE_ONSET. A new frame for D8 belongs in BEFORE_ONSET, which check 5 reads.",
+  "Do not re-expand T29.md (frozen); T30.md holds the last quote of verify_binding.py, verify_reasons.py, verify_gates.py, test_event_frames.py, frames.json and act_marker_variants.json.",
+  "Private scratch work/fixb-G4/red was deleted; work/fixb-G4 keeps the backups, sweep and probe outputs, and the before copies of the T30 files.",
+  "Chat title: the task is done; the parent should run `/rename ✅ [done] <original title>` (this subagent has no session-title tool)."
+ ]
+}

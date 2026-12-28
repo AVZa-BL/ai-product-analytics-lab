@@ -1,0 +1,200 @@
+{
+ "group": "G3",
+ "findings": [
+  {
+   "id": "rules/R2-03",
+   "outcome": "fixed",
+   "note": "A run_check must now be a key of CAUSE_TABLE[cause kind].product_checks whose event kinds hold the kind of the event, else the D16 line `the check <c> does not test a <kind>`. Probe v_r03b: Q2-Q5 (holdout, rollback, ramp, experiment of a campaign; pause of an experiment_ramp) passed before, now FAIL with that line; Q1, Q6, Q7 still PASS. One parametrized test of 15 rows (3 kinds x 5 checks): the accepted pairs yield no problem for the sentence, the refused ones exactly that one line. The event is logged as each kind through the ledger's ev5 description entry (LedgerRecipe/Put/apply)."
+  },
+  {
+   "id": "rules/R2-05",
+   "outcome": "fixed",
+   "note": "_run_check now takes the sentence and holds expect.metric and expect.segment to the sentence's own, expect.relation to inside_range for rollback and pause and none otherwise, and every figure the check does not read (within_days, share_percent, duration_weeks) to none; one D16 line per field (`expect <field>: it holds <x>, write <y>`). The existing `expect figure` line is kept. 9 new shape rows: metric, segment, relation x3 (holdout reads none, rollback reads inside_range, no line reads outside_range), days of a holdout, share and weeks of a rollback. ROLLBACK in the test file now carries relation inside_range. Probe v_r05: every X row passed before, all FAIL now, each naming its field."
+  },
+  {
+   "id": "rules/R2-06",
+   "outcome": "fixed",
+   "note": "The scope slot is exactly `new <values of the sentence's segment> players` (`new iOS players`; `new players` for all; `new iOS US players` for two pairs) and the typed shape ends only where the string ends or at a `;` (lookahead). After the first `;` each clause must be a frame or statement by the free-text rule, now one shared helper _statements (also used by _free_text, so the free-text message is unchanged). Clause shapes allowed: starts with `<event name> precedes the onset of `, or `other listed events within `, or `<segment value> installs `; or equals `the log may be incomplete`; or contains `could not be checked`. Rows: a story in the scope slot (`new iOS players that dislike it`), another segment's players (`new Windows players`), a clause that is no statement (`players leave it cold`). Probe v_r06: E1-E7 passed before, all FAIL now. False rejects checked three ways: old and new verify_reasons run side by side over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms: 0 changes in what passes (one Fail row prints a shorter tuple in its message, still refused); the whole suite incl. end-to-end tests passes; the replays hold no run_check, so they cannot be refused by it. The prompt in draft.py now tells the scope, the clause rule and the expect fields (fragments tested)."
+  },
+  {
+   "id": "rules/R2-10",
+   "outcome": "fixed",
+   "note": "_shape reads sentence.text.strip(), so a trailing space or newline no longer fails D15 shape; parse_report is untouched. One new row in test_verify_reasons.py (white-space-around-the-sentence-is-no-text); probe v_r10 H2 and H3 FAIL D15 shape before, PASS now. The text is not stripped again inside _run_check: no test needs it (the same text is a shape-checked string there)."
+  }
+ ],
+ "tests_added_or_changed": [
+  "tests/test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check: 13 -> 24 rows. New rows guard the scope slot (a-story-in-the-scope-slot, the-scope-of-another-segment), the clause rule after the first `;` (a-clause-that-is-no-statement) and each field of expect (an-expectation-of-no-metric, an-expectation-of-another-segment, a-holdout-reads-no-relation, a-rollback-reads-the-move-inside-the-range, no-line-reads-outside-the-range, a-holdout-reads-no-days, a-rollback-reads-no-share, a-rollback-reads-no-weeks). ROLLBACK now has relation inside_range.",
+  "tests/test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists: new, 15 rows (3 event kinds x 5 checks); guards the cause table's product tests: accepted pairs give no problem, refused pairs exactly `D16 the check <c> does not test a <kind>`.",
+  "tests/test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks: two new fragments (the scope definition, the relation sentence).",
+  "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop: new row white-space-around-the-sentence-is-no-text; guards the strip in _shape (R2-10).",
+  "test_reasons_step5.py now 12 tests of 77 rows (was 11 of 51); with test_gate_seeds' 3 rows, 80 collected (was 54). tests/data/rules/reasons.json unchanged (23 rows): the new Fail cases are rows of the parametrized tests because those already vary the Pass row field by field (deviation from the lead's wording that new Fail rows join reasons.json)."
+ ],
+ "red_confirmed": true,
+ "green": true,
+ "suite_summary": "3794 passed in 75.00s (0:01:15)",
+ "ruff_clean": true,
+ "mutations": [
+  {
+   "task": "T29",
+   "change": "a product check is read against the checks of the cause table and not against the event kinds that each offers",
+   "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the product check is not read against the cause table at all",
+   "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "expect.metric is not compared with the sentence's metric",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "expect.segment is not compared with the sentence's segment",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-another-segment]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "expect.relation is not read",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-relation]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "a check that holds a share out is expected to bring the metric back inside its range",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "a rollback or a pause expects no relation",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the days of a check that reads none are not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the share of a check that reads none is not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-share]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the weeks of a check that reads none are not required to be none",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-weeks]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the scope slot is any text, as it was",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-story-in-the-scope-slot]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the scope slot is any one word between `new` and `players`",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-scope-of-another-segment]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "a typed test may go on after its last slot with no `;`",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the clauses after the first `;` of a typed test are not read",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "a clause that opens with a frame is not accepted (the installs statement and the counts)",
+   "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the clauses after the first of a free-text action are not read",
+   "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the white space around a reasons sentence is read as part of it",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[white-space-around-the-sentence-is-no-text]",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the prompt does not say what the scope of a typed test is",
+   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+   "caught": true
+  },
+  {
+   "task": "T29",
+   "change": "the prompt does not say which relation an expect holds",
+   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+   "caught": true
+  }
+ ],
+ "files_changed": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reasons_step5.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_reasons.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/mutations.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T29.result.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.tpl.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.red.txt",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixb-G3.log"
+ ],
+ "tasks_touched": [
+  "T29"
+ ],
+ "sections_regenerated": [
+  "T29 (T29.tpl.md edited, expanded to a scratch file and moved over T29.md only after embed exit 0; the re-embed also refreshed the selected/deselected counts of T29's RUN markers (135 passed, 545 deselected; 51 failed, 7 passed, 545 deselected, 1 error) and picked up the blocks of verify_reasons.py, draft.py, test_reasons_step5.py and test_verify_reasons.py from the sandbox, plus the tables.py blocks that G2 had already changed in the sandbox)",
+  "T29.red.txt remade on a scratch copy without T29's source: same failure as before (collection error, ImportError of ACT_MARKERS at test_reasons_step5.py line 19), 51 failed, 7 passed, 545 deselected, 1 error; differs from the old file only in the deselected count and in the D5 text of the `Pull iOS 3.4` row (G2's change); scratch copy deleted"
+ ],
+ "contract_changes": [
+  "D16 typed run_check: `<scope>` is defined as `new <value of the sentence's segment> players` (`new players` for all); the contract's example `new iOS players` already matches, and `<scope>` was left unspecified, so nothing committed is contradicted.",
+  "D16 typed run_check: every clause after the first `;` is a frame or a statement by the same rule as a free-text action (frame openers `<event name> precedes the onset of `, `other listed events within `, `<segment value> installs `; `the log may be incomplete`; any clause holding `could not be checked`). Contract row for the D16 typed test (line 463 of the committed contract) and the free-text row (line 464) should say so once.",
+  "D16 expect of a typed run_check: metric and segment equal the sentence's, relation is inside_range for rollback and pause and none otherwise, every figure the check does not read is none; the cause table's product_checks decides which check tests which event kind (D16 line `the check <c> does not test a <kind>`). Items 14 and 6.1 of the contract already state the relation and the figures; the new D16 line text should be listed with the other D16 lines.",
+  "D15 shape: the sentence is read without the white space around it."
+ ],
+ "cuts": [
+  "Nothing cut. The 15-row kind test and the 11 shape rows are each a distinct boundary (one mutation each is caught by exactly them); no helper, option or document was added beyond _scope, _statements (which replaces the loop of _free_text, so the clause rule lives once) and the constant _FIGURES. A .strip() inside _run_check was added, found untested, and removed again.",
+  "Evidence for the no-cut and for the shared helper: 19 hand-made mutations, all caught (listed under mutations); the false-reject sweep shows 0 changes in what passes over 125 rule rows and 474 forms."
+ ],
+ "unverified": [
+  "The scope of a typed share check for a segment `all` (`new players`) and for a two-pair segment (`new iOS US players`) is untested: D5 binds the segment of a sentence to the scope of its event, and no fixture holds an open event of another scope than platform=iOS, so only `new iOS players` is reached.",
+  "A frame-opening clause still lets a story follow the frame inside the same clause (R2-02, group G4's); the shared _statements helper will inherit its fix for typed and free-text actions alike. A last clause `the log may be incomplete.` with a full stop is refused as no statement, as it is for free text (deliberate, untested).",
+  "No real model was tried with the new prompt text; the prompt is checked by fragments. The model is not told which checks test which event kinds; the repair line names only the fault (`the check X does not test a K`), not the allowed checks.",
+  "The false-reject sweep covers every committed rule row and form and the whole suite incl. end-to-end tests; the replays contain no run_check, so how real drafts are worded was not tested.",
+  "Committed contract text (not edited, lead to update): the D16 typed-test row (line 463) and free-text row (line 464) do not state the scope slot, the shared clause rule or the new D16 lines listed under contract_changes; they do not contradict the code, they are silent.",
+  "check_deps.py reports 31 missing: the same 29 known plus T19 verify_figures.py and T22 verify_binding.py importing readers.changelog (made by T26); those two came from group G2's edit of those files (G2's log notes 31), not from G3 (no new hit from T29, verify_reasons.py or draft.py).",
+  "Chat rename not done: this subagent's session-title tool addresses the parent session, whose overall task (R3-R5 of the rebuild) is still open, so by CLAUDE.md the parent renames it only when the whole task is done; if it is, run `/rename ✅ [done] <original title>`.",
+  "ruff format --check lists files as unformatted, as the originals also were; only ruff check is the gate and it is clean."
+ ],
+ "final_json_notes": [
+  "None: T29 already lists verify_reasons.py, draft.py, test_reasons_step5.py and test_verify_reasons.py as modified; no new file; tests/recipes.py (T18's file) is imported by test_reasons_step5.py but not modified, and T18 precedes T29 in depends_on order, so no change to depends_on."
+ ],
+ "notes_for_later_tasks": [
+  "Group G4 (R2-02): the clause rule is now one helper, verify_reasons._statements(clauses, gate, label), used by the typed run_check and by _free_text; harden a story that follows a frame once, there.",
+  "A typed run_check that is meant to be accepted must hold the segment's value in its scope (`new iOS players`) and an expect with the sentence's metric and segment and the relation of its check (inside_range for a rollback or a pause, none otherwise); T30/T32 tests or replays that build such a row need those fields.",
+  "tests/test_reasons_step5.py imports LedgerRecipe, Put and apply from tests/recipes.py (T18's file, unchanged).",
+  "Step 2 and Step 4 outputs of T29 now count 545 deselected items; they move again whenever a later task adds tests to the files of the selection."
+ ]
+}

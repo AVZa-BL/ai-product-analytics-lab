@@ -9,3 +9,8 @@
 2026-12-28T18:27:26Z whole suite green after fixes a b c: 3828 passed (3821 + 7), ruff check clean
 2026-12-28T18:30:24Z mutations: 35 run (mutate.py stale entries updated for tie-out/fit; 11 new), all caught; mutations.json 57 -> 68; T32.result.json mutations identical
 2026-12-28T18:32:12Z red remade: make_pre.py updated (windows arg, _SHARES, hypotheses cut), Step 2 command run against pre-T32 copy (work/T32/pre): 59 failed, 596 passed; sections/T32.red.txt replaced (old kept in work/fixb-G5/T32.red.before.txt); template line numbers to shift: 10-11->11-12, 15-16->16-17, 40->48, 43-47->51-55, 48->56, 63->71
+2026-12-28T18:33:08Z template T32.tpl.md edited (counts, table rows, Step 2 lines, Step 3 sentences incl. partial_window, Step 5, Limits); to expand
+2026-12-28T18:39:00Z T32.md expanded (embed exit 0, moved), check_sections 0 problems, stale_terms 0, check_deps 34 = identical to G4's saved list (no new hit); no Origin header on the changed files
+2026-12-28T18:39:25Z records: T32.result.json (collected_tests 42, contract_changes updated/added, notes, unverified, cuts), mutations identical
+2026-12-28T18:39:47Z mutation 69: wiring (base window for the before one) caught; mutations.json and result.json identical (69)
+2026-12-28T18:42:39Z G5 done: whole suite 3828 passed, ruff check clean, check_sections 0, stale_terms 0, check_deps 34 = G4's list, T32.md/T32.red.txt/T32.tpl.md/result.json/mutations.json (69) updated; scratch copy old/ deleted

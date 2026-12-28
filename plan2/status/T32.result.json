@@ -19,7 +19,7 @@
   "analyst-iv-diagnose/tests/data/forms/retention_refused.json",
   "analyst-iv-diagnose/tests/test_report_sections.py"
  ],
- "collected_tests": 35,
+ "collected_tests": 42,
  "examples_passing": 99,
  "red_confirmed": true,
  "green": true,
@@ -365,13 +365,19 @@
    "change": "fit: the move floor is taken of the new players, not of the previous ones",
    "caught_by": "test_lifecycle_pipeline.py::test_the_fit_of_new_players_reads_their_change_against_the_movement[printed-as-the-floor-but-under-it]",
    "caught": true
+  },
+  {
+   "change": "tie-out: the check is handed the base window for the one before it",
+   "caught_by": "test_lifecycle_pipeline.py::test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks[the-day-before-the-base]",
+   "caught": true
   }
  ],
  "cuts": [
   "The fit's guard that skipped movement entries of a retention age ('age' not in keys) was cut: with it removed no test of the whole suite failed, and a movement of an age is a rate with no change_pct, so the fit never meets one (the Step 5 paragraph says so).",
   "A separate flows test for a second window pair, a 21-days test, and separate tests for the blockers and the event states of the day pair were dropped or merged into the day-pair tests while the file was built, since no change told them from the tests kept.",
   "No row was added to tests/test_hypotheses.py: the fit of new players is tested in the new file only, and the existing rows still hold.",
-  "The identities_failed test first edited the ledger and called compute_gates; it was replaced by a run on an edited players file (a player first seen after being active), which reaches the same blocker through the pipeline."
+  "The identities_failed test first edited the ledger and called compute_gates; it was replaced by a run on an edited players file (a player first seen after being active), which reaches the same blocker through the pipeline.",
+  "No end-to-end test of a missing day through the pipeline: the tie-out has one caller, run_checks, which the new test calls with the real windows type (a mutation that hands the check other windows is caught there), and the withholding and printing of a failed tie-out stay pinned by the two tests of the mismatch fixture; the run through the command was done by hand, before and after the fix, and is listed under unverified."
  ],
  "contract_changes": [
   {
@@ -389,8 +395,8 @@
   {
    "name": "players_tie_out check",
    "was": "always not_checkable",
-   "now": "passed / failed / not_checkable by the file; failed withholds family lifecycle with action fix_tracking; reasons: 'no players file was given', 'no breakdown was given', 'the breakdown is not a count of players', 'the breakdown has no (total) row', 'the players file holds no period of the breakdown', '<period>: the players file counts N and the breakdown M', 'K periods differ; first: <period>: ...'",
-   "why": "contract 6 players_tie_out; a week is the union of its days; only periods whose every day the file holds are compared"
+   "now": "passed / failed / not_checkable by the file; failed withholds family lifecycle with action fix_tracking; reasons: 'no players file was given', 'no breakdown was given', 'the breakdown is not a count of players', 'the breakdown has no (total) row', 'the players file holds no period of the breakdown', '<period>: the players file counts N and the breakdown M', '<period>: the players file has no row of <this day | the first absent day> and the breakdown counts N' (a period that holds a day of the before, base or current window that the file has no row for, when the breakdown counts players in it) and 'K periods differ; first: <period>: ...'",
+   "why": "contract 6 players_tie_out; a week is the union of its days; a period outside the three windows is compared only when every day of it is in the file; a day of a window that the file lacks fails the check, since the flows read it as no one (a day that the breakdown counts as 0 players needs no row); amends 14.17(b), which says that only periods whose every day the file holds are compared"
   },
   {
    "name": "quality.NO_PLAYERS_FILE",
@@ -419,8 +425,8 @@
   {
    "name": "hypotheses.fit('new_players_move_with_movement')",
    "was": "cannot_say (new players not read)",
-   "now": "reads lifecycle W1 all new_change_pct and the headline's movement W1 all change_pct: fits when both have the same sign and the change is at least the move floor, does_not_fit when opposite, cannot_say (new constant UNDER_MOVE_FLOOR) under the floor, NEW_PLAYERS_NOT_READ when missing or when the scope is not all",
-   "why": "contract 4.8, the fit of the acquisition rival"
+   "now": "reads lifecycle W1 all new_change_pct, new and new_previous and the headline's movement W1 all change_pct: fits when both have the same sign and the change is at least the move floor, does_not_fit when opposite, cannot_say (new constant UNDER_MOVE_FLOOR) under the floor, NEW_PLAYERS_NOT_READ when an entry is missing or when the scope is not all; the floor is decided on the two counts (|new - new_previous| >= move_floor * new_previous), not on the rounded percent; the fit's reads are the four entries, new_change_pct first",
+   "why": "contract 4.8, the fit of the acquisition rival; a fall of 9.996% is printed -10.00 and is under the floor (the contract's 'at least move_floor' is read on the exact value, as scope_moved is)"
   },
   {
    "name": "verify_claims WORD_CLASSES['retention_lifecycle']",
@@ -433,6 +439,18 @@
    "was": "(all), n not checkable (number): 4",
    "now": "3",
    "why": "the case's players file now ties out, so the players tie-out passes in the fixtures built from set B"
+  },
+  {
+   "name": "computed_table._SHARES",
+   "was": "split.share_of_change and relation.scope_share",
+   "now": "also lifecycle.new_change_pct: an entry with no text (a change from no new players) is withheld, printed as the word withheld in the Lifecycle table and as WITHHELD in the prompt",
+   "why": "contract 4.8 'withheld when new_previous is 0' and 3.7 'a printed withheld entry is the word withheld'"
+  },
+  {
+   "name": "partial_window withholds the family lifecycle",
+   "was": "contract 3.6 lists the families movement, split, funnel, range, relation, candidates, installs, retention, contrast for partial_window (the W1 entries)",
+   "now": "WITHHOLDS['partial_window'] also holds `lifecycle` (W1 only), written by T05 and pinned by PARTIAL_FAMILY in tests/test_quality.py; T32's template now says so",
+   "why": "the transition of the players ends on the last day of the current window, which a failed partial_window says is incomplete; add `lifecycle` to the partial_window row of 3.6 (the contract's text is what departs from the code, not the code)"
   }
  ],
  "deviations_from_task": [
@@ -446,23 +464,24 @@
   "The words of D19 and the churn fault apply only to a sentence that cites a lifecycle entry; retention and contrast cites are left to T34 and T36.",
   "identities_failed is exercised by a players file in which one player is first seen after being active (retained and new at once), not by a ledger edit.",
   "The tests import DAY_PAIR and HOLIDAY from tests/test_gate_states.py instead of retyping them.",
-  "Step 2 quotes selected lines of the red run (52 failed, 583 passed) taken against a private copy of the package at the T31 state, which is the state at that point of the plan."
+  "Step 2 quotes selected lines of the red run (59 failed, 596 passed) taken against a private copy of the package at the T31 state, which is the state at that point of the plan."
  ],
  "notes_for_later_tasks": [
   "T34: extend the D19 scope to the retention and contrast cites, and place the Retention and Installs sections consistently with Lifecycle (now after Funnel, before What coincides).",
   "T36: the distinguishable-from rules, cohort-quality and 'the release hit everyone' words are not read; examples after T32 are 99 of 165 and the battery is at 6 of 9 (this task adds none).",
   "Later editors of quality, computed_table, diagnose, cli, gates, hypotheses, tables, report and verify_claims must quote them whole from the version of this task; tests/test_report_sections.py too.",
   "The case's fixtures with a players file (set B and day_pair) pass the tie-out, so (all) n not checkable is 3 there; a later check that changes this must change that row.",
-  "The players file window-day gap is not guarded (a day with no row reads as no one active); the tie-out compares only the periods whose every day the file holds.",
+  "A day of the before, base or current window that the players file has no row for fails the players tie-out when the breakdown counts players in its period (the flows would read it as no one); a day outside the windows that the file lacks is still not compared, and the tie-out compares a period only when every day of it is in the file.",
   "The fit reads the whole only (the players file has no segment) and the new-players rival still needs a day pair or a lifecycle-offering basis to be read.",
   "On a day pair rivals are not computed, so the blocker new_players_not_read stays absent there; on other bases it comes from T28's code and the fit of this task.",
-  "Whole suite after T32: 3747 passed (3693 before, +55 new rows, -1 row of the NOT_YET test).",
-  "tables.named_cause_row takes the name of each event from gates.events (the reader's name) and no longer splits the description line of the ledger; its behaviour is unchanged."
+  "Whole suite after T32: 3747 passed (3693 before, +55 new rows, -1 row of the NOT_YET test).; after the review fixes of group G5 the whole suite is 3828 passed (+7 rows).",
+  "tables.named_cause_row takes the name of each event from gates.events (the reader's name) and no longer splits the description line of the ledger; its behaviour is unchanged.",
+  "The fit of new players reads lifecycle new and new_previous as well as new_change_pct: a test that puts a percent into the ledger for it must put the two counts beside it."
  ],
  "unverified": [
   "examples_passing 99 is the count after T31 (94) plus the five rows of this task; no program recounted the 165 sentences.",
   "The week-over-week case pairs the header and breakdown of set A with the players file of set B, whose days agree on the days they share; a weekly distinct headline on 7-day windows with a players file, the one weekly basis that offers a lifecycle, was not run through the pipeline.",
-  "A players file with a missing day inside a window is not guarded and was not run.",
+  "A players file with a missing day inside a window now fails the tie-out and was run by hand on the day pair (before, base and current day) and on a weekly distinct headline (a day of the week, a file that ends early); the weekly case is tested at the check on small worlds, not through the pipeline.",
   "The commit of Step 6 was not run (no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted), only ruff check, which is clean.",
   "No sentence of the contract that cites a lifecycle flow in prose from a model was run; the rule rows hold the sentences only.",
   "The chat title is not renamed here (a section writer has no session-title tool): the parent or user should run /rename to prefix the original title with the done mark once the task is accepted."

@@ -18,7 +18,6 @@ import pytest
 
 from analyst_iv_diagnose.decompose import AdditiveSplit, additive_splits, analyse
 from analyst_iv_diagnose.events import (
-    CAVEAT,
     Candidates,
     Relation,
     candidates,
@@ -26,7 +25,6 @@ from analyst_iv_diagnose.events import (
     evidence_level,
     relations,
 )
-from analyst_iv_diagnose.gates import TABLE_NOT_SHOWN
 from analyst_iv_diagnose.header import Header, read_header
 from analyst_iv_diagnose.periods import DateRange, Windows, build_windows
 from analyst_iv_diagnose.rank import OnsetResult, find_onset
@@ -195,10 +193,6 @@ def test_the_coverage_of_the_case_and_its_caveat(case):
         " that is not logged cannot be found, and an event that precedes the movement is a filter"
         " result, not a finding."
     )
-
-
-def test_the_coverage_caveat_is_the_text_of_the_standing_blocker():
-    assert CAVEAT == TABLE_NOT_SHOWN["log_coverage"][0]
 
 
 def test_the_log_spans_from_the_earliest_start_to_the_latest_end():
