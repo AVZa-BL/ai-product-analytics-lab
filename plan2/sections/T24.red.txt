@@ -1,81 +1,111 @@
-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..........................FF........ [ 74%]
-.........................                                                [100%]
+.......................FF.................................               [100%]
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_report_sections.py ________________
+Traceback:
+tests/test_report_sections.py:27: in <module>
+    from analyst_iv_diagnose.tables import blocker_line, mapping_block, support_line
+E   ImportError: cannot import name 'support_line' from 'analyst_iv_diagnose.tables' (src/analyst_iv_diagnose/tables.py)
 =================================== FAILURES ===================================
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:171: assert ["# Analyst's... range?', ...] == ["# Analyst's...t moved', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:174: AssertionError: assert ['| metric | ....3 | -7.99 |'] == ['| metric | ... -7.99 |', '']
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:174: AssertionError: assert ['| metric | ...m rate.', ...] == ['| metric | ...m rate.', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:174: AssertionError: assert ['marginal: t...0 | 2 |', ...] == ['marginal: t...0 | 2 |', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:171: assert ["# Analyst's... range?', ...] == ["# Analyst's... range?', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:171: assert ["# Analyst's... range?', ...] == ["# Analyst's... range?', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:171: assert ["# Analyst's... range?', ...] == ["# Analyst's... range?', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:171: assert ["# Analyst's... range?', ...] == ["# Analyst's... range?', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:202: assert ["# Analyst's... range?', ...] == ["# Analyst's...t moved', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Conclusions' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Conclusions' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Conclusions' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Recommendations' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Reasons' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:394: assert (0 == 1)
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report.py:193: ValueError: '## Not supported' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:463: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:599: AssertionError: assert [] == ['- closed se...s: 1, 7', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:599: AssertionError: assert [] == ['- closed se...s: none', ...]
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:605: ValueError: '- closed sets' is not in list
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_report_sections.py:643: IndexError: list index out of range
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/report.py:339: TypeError: Rival is not JSON serializable
-/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/report.py:339: TypeError: Rival is not JSON serializable
+_____________ test_the_json_has_the_keys_of_the_contract_in_order ______________
+
+run = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=())
+
+    def test_the_json_has_the_keys_of_the_contract_in_order(run):
+        gates = replace(run.gates, range=RANGE, events=(EVENT,))
+        sink = replace(run, gates=gates, questions=(QUESTION,), logs=(log("draft", attempt("{}")),))
+    
+>       raw = render_json(sink)
+              ^^^^^^^^^^^^^^^^^
+
+tests/test_report.py:580: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/report.py:373: in render_json
+    text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False, default=_default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = Rival(ev='acquisition', cause_kind='acquisition', predicts='new_players_move_with_movement', fit=Fit(predicts='new_pla...d', reads=(), scope='all', detail='new players were not read'), sources=('acquisition_calendar', 'marketing_calendar'))
+
+    def _default(value: object) -> str:
+        """What `json.dumps` cannot write itself: a Fraction is the string `numerator/denominator`."""
+        if isinstance(value, Fraction):
+            return f"{value.numerator}/{value.denominator}"
+>       raise TypeError(f"{type(value).__name__} is not JSON serializable")
+E       TypeError: Rival is not JSON serializable
+
+src/analyst_iv_diagnose/report.py:339: TypeError
+___________________ test_the_json_holds_what_the_report_says ___________________
+
+run = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=())
+versions = None
+
+    def test_the_json_holds_what_the_report_says(run, versions):
+        diagnosis = replace(run, gates=replace(run.gates, range=RANGE, events=(EVENT,)))
+    
+>       data = json.loads(render_json(diagnosis), parse_constant=lambda name: pytest.fail(name))
+                          ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_report.py:636: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/report.py:373: in render_json
+    text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False, default=_default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = Rival(ev='acquisition', cause_kind='acquisition', predicts='new_players_move_with_movement', fit=Fit(predicts='new_pla...d', reads=(), scope='all', detail='new players were not read'), sources=('acquisition_calendar', 'marketing_calendar'))
+
+    def _default(value: object) -> str:
+        """What `json.dumps` cannot write itself: a Fraction is the string `numerator/denominator`."""
+        if isinstance(value, Fraction):
+            return f"{value.numerator}/{value.denominator}"
+>       raise TypeError(f"{type(value).__name__} is not JSON serializable")
+E       TypeError: Rival is not JSON serializable
+
+src/analyst_iv_diagnose/report.py:339: TypeError
 =========================== short test summary info ============================
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[premise]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[what-moved]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[range]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[where]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[coincides]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[reasons]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[conclusions]
-FAILED tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[recommendations]
-FAILED tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite
-FAILED tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[300-characters-are-whole]
-FAILED tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[301-are-cut]
-FAILED tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[the-label-counts]
-FAILED tests/test_report_sections.py::test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_within_one
-FAILED tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-above-its-share-of-the-base]
-FAILED tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-withheld]
-FAILED tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-crossed-cell-has-no-share-of-the-base]
-FAILED tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-prediction-that-needs-entries-that-are-not-written]
-FAILED tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-hypothesis-with-no-prediction-can-say-nothing]
-FAILED tests/test_report_sections.py::test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate
-FAILED tests/test_report_sections.py::test_a_hypothesis_outside_the_reasons_has_no_fit_line
-FAILED tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text
-FAILED tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place
-FAILED tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]
-FAILED tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[a-set-with-no-value-and-a-word-of-a-file]
-FAILED tests/test_report_sections.py::test_the_mapping_of_the_report_puts_the_closed_sets_before_what_the_run_did_not_use
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[links-and-images]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[html]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[backticks]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[table-bar]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[control-zero-width-and-blank-looking]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[lone-surrogate]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[emphasis]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[backslash]
-FAILED tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[character-references]
+ERROR tests/test_report_sections.py
 FAILED tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order
 FAILED tests/test_report.py::test_the_json_holds_what_the_report_says - TypeE...
-38 failed, 59 passed in 20.34s
+2 failed, 56 passed, 1 error in 14.92s

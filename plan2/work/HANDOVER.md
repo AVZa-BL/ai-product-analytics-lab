@@ -14,3 +14,13 @@ Then R4 (assembly, full replay, critique, fixes, mutation run) and R5 (phase F).
 work/owner_decisions.txt; notes for the final report: work/final_report_notes.md; open owner questions are listed there.
 Never overwrite analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-plan.md (the 33-task plan, commit 2f41465); the new plan goes to
 ...-replayable-plan.md. Watchdog trig_01LCCAuKpnLjaXwfCFAv3Hc3 (cron 32 */6 * * *) stays until the final report.
+
+## Watchdog 2026-12-28 00:35 UTC
+Layer 18: T23 built (result cached); the T24 writer stalled from 19:09 on 12-27 (last tool call unanswered, no process) and was stopped (task wdln57lqx). Backup fa76eb0. Resumed as task w2ed8e1em with resumeFromRunId wf_e5a04162-d8b, args {layers:[18]}. T24 journal (status/T24.log) says: tests written, red run saved, code written, green (149 passed); next step for the writer is mutations, then the section. After the completion notice follow the post-layer routine for T23+T24.
+
+## Layer 18 (T23+T24) done, 2026-12-28 01:55 UTC
+- T23 (checks 5 and 6): 107 tests + 7 rule rows, 71 of 71 mutations refused. T24 (report sections): 44 tests, 63 of 63 refused. No contract changes.
+- First gate FAIL: `tests/test_cli.py::test_exit_statuses[trimmed]` (T24 typed `Diagnosis.dropped`; T10's test put the integer 1 there). Fixed in T24: `test_cli.py` quoted whole in T24 (one line, `DROPPED` from tests/test_report), T24 `depends_on` += T10, `modifies_existing` += test_cli.py. Backups in work/patches/L18/. Second gate PASS, 3,228 passed (work/gate-L18.out; first run work/gate-L18a.out).
+- check_sections 107 blocks, 0 problems; stale_terms 0; check_final and check_coverage 0 and 0; check_deps: 9 hits, all false positives (later tasks modified T07/T08/T09/T10 files).
+- Open for later: T23 note: T18's `fixture()` keeps the base fixture's gates for a recipe row (short, tiny, within, lean), so D8-within and D16-lean rows cannot fail until the harness recomputes gates for such recipes (fix in the harness when a row needs it; decide at T25/T26 or in the critique). `KIND_RULES` still read by nothing.
+- Next: Workflow({scriptPath: P2/wf-build3.js, args: {layers: [19]}}) = T25 (cut line). Then partial replay (bash work/replay_b.sh NAME T00 ... T25, apply --rewrite output) and a review.

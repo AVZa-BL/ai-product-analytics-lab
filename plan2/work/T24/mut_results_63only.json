@@ -1,0 +1,8 @@
+[
+ {
+  "n": 63,
+  "change": "tables.py: the line separator U+2028 is not escaped (`Zl` dropped from the escaped categories)",
+  "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]",
+  "caught": true
+ }
+]

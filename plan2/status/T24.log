@@ -4,3 +4,15 @@
 2026-12-27T19:03:32Z red run saved: sections/T24.red.txt (38 failed incl. missing sections, JSON sentences, closed lines; 59 pass)
 2026-12-27T19:06:16Z code written: tables.py (is_blank import, closed sets, fit_line, not_supported), report.py (sections, JSON)
 2026-12-27T19:07:41Z green: sections+report+tables tests 149 passed, ruff clean on my files, check_imports/check_headers ok
+2026-12-28T00:33:24Z resumed: journal says green; checking files, next mutations
+2026-12-28T00:37:18Z resumed after restart: state green at 149 tests; deciding: add support_line (contract 10.3 adder) + lowercase fit label; then red re-run in scratch copy, mutations in scratch copy, section
+2026-12-28T00:38:21Z support_line added (tables.py), fit label lowercased, tests extended (support line 5+1 rows, uncited KeyError, event+none row); 46 pass in sections file; next: header check, red re-run in scratch copy, mutations in scratch copy
+2026-12-28T00:39:53Z red run saved again (sections/T24.red.txt: 1 error collecting, 2 failed, 56 passed), lines 3-7, 53-57, 107-111 are the quote
+2026-12-28T00:41:44Z fit_line defaults for cause_kind/check removed (a kept hypothesis has both), tests give reasons sentences TYPED fields, hostile detail row in event-fit test; 156 pass; next: mutation harness in work/T24/mut (scratch copy), then template
+2026-12-28T00:42:46Z mutation run started in background (work/T24/mut.log, results mut_results.json)
+2026-12-28T00:45:54Z template written (sections/T24.tpl.md) with MUTATION_PARAGRAPH and LIMITS_LIST placeholders; mutation run in progress
+2026-12-28T01:01:03Z mutations 57/57 caught (work/T24/mut_results.json); cut crlf+u2028 rows of final-text test (T09 rows + hostile newline row cover them); 44 rows now; next: 2 extra mutations, rewrite mutations.json, fill paragraph and limits, expand
+2026-12-28T01:18:53Z mutations rerun on final tests: 61/61 caught; mutations.json written
+2026-12-28T01:19:31Z 62/62 mutations caught; mutations.json written (62 entries)
+2026-12-28T01:20:20Z 63/63 mutations caught incl. U+2028 evidence for the cut rows; mutations.json has 63 entries
+2026-12-28T01:22:11Z section expanded (sections/T24.md): check_sections 0 problems; 154 pass (44+58+52), ruff clean, headers 0 problems, imports 8/0; done

@@ -1,7 +1,7 @@
 # Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
 # Kept as written there: _INVISIBLE, _MARKS, _LEAD, _escape, escape_prose, _protect.
 # Adapted here: _controls, code_span (was _code), not_supported (was _not_supported).
-# New here: fit_line.
+# New here: fit_line, support_line.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -611,8 +611,9 @@ def fit_line(ledger: Ledger, gates: Gates, sentence: Sentence) -> str:
     an event is the one that the gate of that event holds, which reads the event's relation; any
     other is read here from the entries of the segment the sentence declares (`all` when it
     declares none). A prediction that is `none` is always `cannot_say`, and the line names what
-    would test it. An event that the gates do not hold, or one that holds no fit of the
-    prediction, is a bug of the run and raises KeyError."""
+    would test it. A hypothesis that was kept has a cause kind and a check; an event that the
+    gates do not hold, or one that holds no fit of the prediction, is a bug of the run and
+    raises KeyError."""
     predicts = sentence.predicts or "none"
     if sentence.event is not None and predicts != "none":
         held = {(gate.ev, f.predicts): f for gate in gates.events for f in gate.fits}
@@ -628,9 +629,29 @@ def fit_line(ledger: Ledger, gates: Gates, sentence: Sentence) -> str:
     detail = _NO_PREDICTION if predicts == "none" else fit.detail
     state = f"{fit.state} ({escape_prose(detail)})" if detail else fit.state
     return (
-        f"  - Fit: {sentence.cause_kind or 'none'}, {predicts}: {state}; "
+        f"  - fit: {sentence.cause_kind}, {predicts}: {state}; "
         f"entries read: {', '.join(fit.reads) or 'none'}; "
-        f"check: {escape_prose(sentence.check or 'none')}"
+        f"check: {escape_prose(sentence.check)}"
+    )
+
+
+def support_line(sentence: Sentence, *, fall: bool) -> str:
+    """What a `run_check` expects to see, written from its typed `expect` and from the check, never
+    from the words of the sentence, as a list item like the fit line. A rollback or a pause is
+    expected to bring the metric back inside its usual range; any other check compares a holdout
+    with the exposed group, in which a fall is expected to be higher in the holdout and a rise
+    lower. `fall` says whether the headline fell."""
+    expect = sentence.expect
+    scope = f"{escape_prose(expect.metric)} for {escape_prose(expect.segment)}"
+    if sentence.check in ("rollback", "pause"):
+        return (
+            f"  - support: {scope} is back inside its usual range within "
+            f"{expect.within_days} days"
+        )
+    return (
+        f"  - support: {scope} is {'higher' if fall else 'lower'} in the holdout than in the "
+        f"exposed group after {expect.duration_weeks} weeks, with {expect.share_percent}% of the "
+        "scope held out"
     )
 
 

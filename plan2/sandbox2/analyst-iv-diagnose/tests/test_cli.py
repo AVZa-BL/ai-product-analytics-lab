@@ -26,6 +26,7 @@ from analyst_iv_diagnose.diagnose import DiagnoseRequest
 from analyst_iv_diagnose.errors import InputError
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from tests.case_data import edited, file_set
+from tests.test_report import DROPPED
 
 BOTH_FILES = ["diagnosis.json", "diagnosis.md"]
 # What the report prints for the case: the movement, iOS's share of it and the crossed cells.
@@ -113,7 +114,9 @@ def trimmed(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
 
     def one_dropped(*args: Any, **kwargs: Any) -> Any:
         result = real(*args, **kwargs)
-        return replace(result, status="trimmed", diagnosis=replace(result.diagnosis, dropped=(1,)))
+        return replace(
+            result, status="trimmed", diagnosis=replace(result.diagnosis, dropped=(DROPPED,))
+        )
 
     patch.setattr(cli, "run_diagnosis", one_dropped)
     line = (

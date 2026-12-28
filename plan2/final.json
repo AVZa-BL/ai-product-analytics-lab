@@ -1133,11 +1133,13 @@
    "modifies_existing": [
     "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
     "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
-    "analyst-iv-diagnose/tests/test_report.py"
+    "analyst-iv-diagnose/tests/test_report.py",
+    "analyst-iv-diagnose/tests/test_cli.py"
    ],
    "copies": [],
    "depends_on": [
     "T09",
+    "T10",
     "T14",
     "T16",
     "T19"

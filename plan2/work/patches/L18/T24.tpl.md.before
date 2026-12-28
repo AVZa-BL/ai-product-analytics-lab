@@ -1,0 +1,100 @@
+## Task T24 — Report model sections
+
+**Why.** Until now the report prints the tables of a run and nothing a model wrote; this task adds the eight sections of the model's sentences in the order of the contract, each sentence with the entries it cites, the fit line under each hypothesis, Not supported by code and place and never by text, and the sentences, the dropped ones and the closed sets in `diagnosis.json`, so that the text that is read holds each sentence as it was checked and still holds every blocker line that code printed (contract 10, contract 7.2, contract 8.5 D17, design 3). The risk is medium: the sentences are the one place where a model's words enter a page that people act on, so the tests build the draft by hand around the case's own ledger and pin each line, the order of the sections and of the recommendations, the cut of a cited entry, the escaping of a hostile text and the one line of a model that must never pass for a line of code.
+
+**Files.**
+- Create: `analyst-iv-diagnose/tests/test_report_sections.py`
+- Derived from slice 1's plan tree: no new file
+- Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/report.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py` and `analyst-iv-diagnose/tests/test_report.py`, each quoted whole, replacing the quote of the earlier tasks. The first lines of `report.py` and `tables.py`, which name what is kept as written, adapted or new relative to slice 1's `report.py`, change only by the names this task writes (in `report.py`: `_entry`, `_sentence`, `_sentences` and `_dropped_json` adapted, `_blocks` new and `ENTRY_TEXT_CHARS` kept as written; in `tables.py`: `not_supported` adapted, `fit_line` and `support_line` new).
+
+**Depends on.** T09, T14, T16, T19. From T09, `report.py` (`Diagnosis`, `render_markdown`, `render_json`, `missing_blockers`) and its test file, and from T08, through it, `tables.py`; from T14, the range table, the onset lines and the looks line, which the section "Outside the usual range?" keeps; from T16, `draft.py` (`ClosedSets`, `DraftReport`, `Dropped`, `Sentence`, `Expect`); from T19, `figures.is_blank`; through T19, T18 (`tests/rules_harness.py`: `fixture("case")` builds the case's ledger, gates and closed sets with the real code, and `id_of` finds an entry by its location).
+
+### Step 1 — write the failing tests
+
+`tests/test_report_sections.py` holds 16 tests of 44 rows (a row is one case of a parametrized test, and a test with no parameters is one row). Each builds a `Diagnosis` by hand around the case's ledger, gates and closed sets, with the sentences typed in the test; the verifier does not run, no model is called and nothing needs the network or a key. The entries that a sentence cites are found by where they stand in the ledger, and every expected line is typed. `tests/test_report.py` is quoted again whole with the same 58 tests: the stand-ins that its builders used for the typed objects (`dropped=(object(), object())`, and strings for the rivals and the fits of an event) are replaced by a `Dropped`, a `Rival` and two `Fit`s, and the JSON that it expects for them is what `asdict` writes.
+
+| Test | Guards | Missed without it |
+| --- | --- | --- |
+| `test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section` (8 rows) | One sentence in each of the eight sections gives, as the only change to the headings of the report, the heading of its section where the contract puts it (Premise after Parameters, the others after Where; What moved, Outside the usual range? and Where already have a table) and, for the three that have a table, the table, one blank line and then the sentence line `- S1 (<kind>): <text>`. | A section written in the wrong place or with its table after the sentence, a sentence printed twice or in a section that is not its own. |
+| `test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite` (1 row) | A draft with one sentence in each section: the order of all the headings, and in each section the sentence line (kind, segment and event named, a mark in the text escaped), then one line for each entry it cites, once each, as `<id> [<trust>] <label>: <text>`, the figures as the ledger holds them. | A sentence shown without its cites, a cite printed twice, a heading missing or out of order, a sentence that names an event or a segment without saying so. |
+| `test_the_text_of_a_cited_entry_is_cut_at_300_characters` (3 rows) | A cited entry of 300 characters is whole, one of 301 is cut to 300 with `...`, and the label counts toward the 300. | A page that holds a whole paragraph of a brief under one sentence, or a cut one character early or late. |
+| `test_a_sentence_that_cites_what_the_ledger_lacks_is_not_printed_without_its_cites` (1 row) | A cite that is no entry of the ledger raises `KeyError` instead of printing the sentence with one cite fewer. | A sentence shown with fewer cites than it carries, when the checks that refuse such a cite did not run. |
+| `test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_within_one` (1 row) | Eight recommendations, one for each action and `investigate` twice, answered in another order, are printed `provide_data`, `rerun_when_complete`, `fix_tracking`, `monitor`, `investigate` (in the order of the answer), `run_check`, `product_action`. | Recommendations in the order the model chose, a product action ahead of the data it rests on, or the two investigations swapped. |
+| `test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites` (5 rows) | A hypothesis of Reasons has, after its cites, the line `  - fit: <cause kind>, <prediction>: <fit> (<why>); entries read: <ids>; check: <check>`: the fit of its segment from the entries (a segment whose share is above its share of the base fits in sign with the size not read; a segment whose share was withheld, a crossed cell and a prediction whose entries are not written read `cannot_say` with the reason) and, with no prediction, `cannot_say` with what would test it. | A hypothesis that reads as supported with no fit beside it, or a fit read for the wrong scope. |
+| `test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate` (1 row) | A sentence that names an event prints the fit that the gate of that event holds (`does_not_fit` with its reason and the entries it read, the name of a segment escaped), and one with no prediction prints `cannot_say` and what would test it, without asking the gate for a fit that it has none of. | A fit recomputed for an event from the segment's entries, which does not read the event's own relation. |
+| `test_a_hypothesis_outside_the_reasons_has_no_fit_line` (1 row) | A hypothesis written as an investigation in Recommendations has no fit line. | A fit line under every sentence that is a hypothesis, where the contract puts it beside the reasons. |
+| `test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation` (5 rows) | For a rollback and a pause, `support: <metric> for <segment> is back inside its usual range within <days> days`, the same for a fall and a rise; for a holdout, a ramp and an experiment, `is higher in the holdout than in the exposed group after <weeks> weeks, with <share>% of the scope held out` for a fall and `lower` for a rise. | A test that expects the wrong direction, reads a pause as a holdout, or prints a number of another field of `expect`. |
+| `test_the_support_line_escapes_the_words_of_a_file` (1 row) | A metric and a segment with marks (`*`, `\|`) are escaped in the support line. | A name from a file that opens an emphasis or splits a row in a line that code wrote. |
+| `test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text` (1 row) | Two dropped sentences give `- S3 (where): rules D5, D2` (each rule once, in the order it first failed) with one line `  - [<code>] <place>` for each problem, then `- S4 ...`; the section stands between Not shown and Provenance, the headline counts the sentences, and neither the text of a sentence nor the message of a problem is printed. | The words of a sentence that failed its checks, which a model wrote, printed as if they were the report's. |
+| `test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place` (1 row) | `diagnosis.json` holds each kept sentence with its fourteen fields in the order of the typed sentence (the cites as the model wrote them, a repeated one twice, and `expect` as an object), each dropped sentence as `id`, `section` and the `code` and `where` of its problems and nothing else, `verification.rules` D1 to D19, and the closed sets of the run under `mapping`, with their keys in order. | A sentence in the file that differs from the one that was checked, the text of a dropped sentence in the file, a rule missing from the list that the draft passed, or closed sets that the file does not carry. |
+| `test_the_mapping_block_ends_with_the_closed_sets_of_the_run` (2 rows) | The Mapping block ends with one line for each closed set (an event that a product action may name marked `(offered)`, a set with no value `none`, a name from a file escaped) and the `expect` line with the values of the registered lists. | A draft whose model was given a set of words that the report never shows, so that nobody can tell why a word was refused. |
+| `test_the_mapping_of_the_report_puts_the_closed_sets_before_what_the_run_did_not_use` (1 row) | In the report the closed sets come after the basis and before the lines that say what was not used and the premise state. | The sets between lines that they do not belong to. |
+| `test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence` (11 rows) | The text, the segment and the check of a sentence, the text of a cited entry and the place of a dropped problem hold, one row each, a block marker, a link and an image, HTML, backticks, a table bar, a line feed, zero-width and blank-looking characters, a lone surrogate, emphasis, a backslash and character references: the lines and the live marks of the page are those of a plain text, no invisible character is left in it, and the JSON holds the text as it is and can be written as UTF-8. | A model that closes a list, opens a link or hides a line in a sentence, an entry or a place. |
+| `test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed` (1 row) | With the sections added, every blocker line that code printed is still held by the text; a sentence that holds a line feed followed by a blocker line, in a report that printed no blocker, does not make the text hold it. | A text that passes the final check because a model typed the blocker line, or a blocker that the new sections push out of the page. |
+
+@@FILE analyst-iv-diagnose/tests/test_report_sections.py@@
+
+@@FILE analyst-iv-diagnose/tests/test_report.py@@
+
+### Step 2 — run them and watch them fail
+
+@@CMD python -m pytest tests/test_report_sections.py tests/test_report.py -q --continue-on-collection-errors expect-fail@@
+
+The new file stops at collection:
+
+@@INCLUDE /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.red.txt lines=3-7@@
+
+and two tests of `tests/test_report.py` fail, because the JSON writer cannot write a typed `Rival`:
+
+@@INCLUDE /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.red.txt lines=50-57@@
+
+with the summary:
+
+@@INCLUDE /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.red.txt lines=107-111@@
+
+Both are the right failures: the tables module has no `support_line` yet, and the report writes none of the sentences or typed objects that the tests build; the 56 other tests of the old file pass, since nothing else in the report changes (the lines of the traceback that name the interpreter's import machinery and a path on the machine are left out of the quote).
+
+### Step 3 — write the implementation
+
+`report.py` writes each kept sentence of a section as `- <id> (<kind>[, <segment>][, <event>]): <text>`, one line under it for each entry it cites (each once, in the order it was first cited, with its text cut at 300 characters and escaped like every text of a file or a model), and, for a hypothesis in Reasons, the fit line of `tables.fit_line`. A section that has a table prints it first, a blank line, then its sentences; a section is still written only when it has lines. Recommendations are sorted by the order of their actions and keep the order of the answer within one action. `Diagnosis.closed`, `kept` and `dropped` now carry their draft types. `diagnosis.json` writes each kept sentence with `asdict`, each dropped sentence as its number, section and the code and place of its problems, `verification.rules` as D1 to D19 once a draft was kept, and the closed sets, rivals and fits as the dictionaries of their dataclasses. `missing_blockers` is not changed: it is generic over the lines it is given, and the one line of a model that could stand for a printed line is held back by the escaping of the sentence text.
+
+`tables.py` takes `is_blank` from `figures` in place of its private table of the characters that draw as blanks (the 15 rows of the hidden-character test of `tests/test_tables.py` pass as they are, which Step 4 runs), prints the closed sets after the basis in `mapping_block`, and gains three functions: `fit_line` (the fit that the gate of the sentence's event holds, or else the fit read from the entries of the segment that the sentence declares, `all` when it declares none), `support_line` (what a `run_check` expects to see, from its check and its `expect`, and `fall` for the direction of a holdout) and `not_supported` (number, section, the rules broken, then the place of each problem). Nothing prints a support line yet: the report gives one only beside a `run_check` whose event gate is open, which the tasks that read the change log add; the function is written and pinned here, as the contract places it.
+
+@@FILE analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@@
+
+@@FILE analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@@
+
+### Step 4 — run the tests and lint and watch them pass
+
+@@RUN python -m pytest tests/test_report_sections.py tests/test_report.py tests/test_tables.py -q@@
+
+@@RUN ruff check src/analyst_iv_diagnose/report.py src/analyst_iv_diagnose/tables.py tests/test_report_sections.py tests/test_report.py@@
+
+The third file of the first command is the tables' own test file, left alone: its rows pass with `figures.is_blank` in place of the private table. This task adds no example sentence of the contract to the rule rows, which stay as they were. The whole suite and the linter over everything built so far, which also run the scaffold's guard over the new files (nothing here imports Referee, numpy, scipy or yaml, or assigns to an attribute of a slice 1 module), are the last command; its output is not quoted, since it changes with every task.
+
+@@CMD python -m pytest -q && ruff check src tests@@
+
+### Step 5, evidence (a record, not a step)
+
+@@MUTATIONS@@
+The changes are to the entry lines (the cut at 300 characters, its boundary and dots, the label, the escaping, a cite missing or repeated, the event and segment named), the order of the sections and of the recommendations (between actions and within one), the blank line between a table and its sentences, the fit line (its scope, the gate's fit for an event, no prediction, each part and its escaping), the support line (the direction of a holdout, a pause read as a holdout, each field of `expect`, the escaping), Not supported (each rule once, the place, no text, its position), `diagnosis.json` (the sentences, the dropped ones without a message, the rules, the closed sets, the rivals and fits), the closed sets of the Mapping block (each set, the offered mark, `none`, the escaping), the blank-looking characters, and the blocker lines of a kept draft.
+
+Two rows of the final-text test were left out, a CR LF and a U+2028 before the blocker line: they go through the escaping that the line feed row keeps, and the newline row of the hostile-text test holds both separators. A change that stopped escaping U+2028 is refused by that row, and the rows of `tests/test_report.py` already hold that a separator is no line break for the final check.
+
+### Step 6 — commit
+
+```bash
+(
+  cd "$(git rev-parse --show-toplevel)" &&
+  git add analyst-iv-diagnose/src/analyst_iv_diagnose/report.py analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py analyst-iv-diagnose/tests/test_report.py analyst-iv-diagnose/tests/test_report_sections.py &&
+  git commit -m "feat(analyst-iv-diagnose): the model's sentences, the fit line and Not supported in the report"
+)
+```
+
+**Limits.**
+- No model was called and nothing needs the network or a key: every sentence is typed by hand around the synthetic case's ledger, and the verifier does not run on these drafts. A draft that a real model wrote, with its own cites and texts, was not printed by this code.
+- No section prints the support line, the data-needs line, the gate line or the notice of a free-text sentence yet. `support_line` is pinned as a function only; the report gives it beside a `run_check` whose event gate is open once the tasks that read the change log add that. `missing_blockers` holds only the lines its caller passes, so which lines the pipeline passes is not checked here.
+- `verification.problems_left` and `verification.blockers_missing` are written as empty lists; nothing computes them at this step.
+- A cite that is no entry of the ledger raises `KeyError`, which relies on the check of cites having run first; no test runs the two together.
+- The contract fixes the headings and the words of the support line; the list layout of a sentence and its cites, the labels `fit:` and `support:`, and the lines of Not supported are this plan's choices, and the Markdown was not run through a renderer, so how a page looks to a reader was not seen.
+- The changes of Step 5 are hand-made and not exhaustive.

@@ -24,13 +24,12 @@ from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.problems import Problem
 from analyst_iv_diagnose.report import Diagnosis, missing_blockers, render_json, render_markdown
-from analyst_iv_diagnose.tables import blocker_line, mapping_block
+from analyst_iv_diagnose.tables import blocker_line, mapping_block, support_line
 from tests.rules_harness import fixture, id_of
 from tests.test_report import (
     BLANK_LOOKING,
     HOSTILE,
     INVISIBLE,
-    LINE_SEPARATOR,
     headings,
     section,
     shape,
@@ -51,6 +50,11 @@ BASELINE = [
     "## Provenance",
 ]
 KIND_OF = {"coincides": "coincides", "reasons": "hypothesis", "recommendations": "acts"}
+# The typed fields that a kept sentence of these sections always has.
+TYPED = {
+    "reasons": {"cause_kind": "release_content", "check": "rollback"},
+    "recommendations": {"action": "monitor"},
+}
 
 # ----------------------------------------------------------------------------- builders
 
@@ -160,9 +164,7 @@ def test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_secti
     case, name, title, after
 ):
     plain = render_markdown(case)
-    sentence = say(
-        1, name, "A sentence.", **({"action": "monitor"} if name == "recommendations" else {})
-    )
+    sentence = say(1, name, "A sentence.", **TYPED.get(name, {}))
     head = f"- S1 ({sentence.kind}): A sentence."
 
     markdown = printed(case, sentence)
@@ -194,7 +196,7 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
             segment=IOS,
         ),
         say(5, "coincides", "ev1 is dated 2026-11-23.", at["dates"], segment=IOS, event="ev1"),
-        say(6, "reasons", "A release could hold it.", at["share"], kind="hypothesis"),
+        say(6, "reasons", "A release could hold it.", at["share"], **TYPED["reasons"]),
         say(7, "conclusions", "One week is read against one week.", at["basis"]),
         say(8, "recommendations", "Give the change log.", at["unchecked"], action="provide_data"),
     )
@@ -305,6 +307,11 @@ def test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_
     ]
 
 
+def test_a_sentence_that_cites_what_the_ledger_lacks_is_not_printed_without_its_cites(case):
+    with pytest.raises(KeyError, match="E99999"):
+        printed(case, say(1, "conclusions", "A sentence.", "E99999"))
+
+
 # ----------------------------------------------------------------------------- the fit line
 
 
@@ -353,7 +360,7 @@ def test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites(case, at, segm
     assert reasons == [
         f"- S1 (hypothesis, {segment}): A release could hold it.",
         f"  - {at['share']} [computed] {SHARE_LABEL}: 107.5",
-        f"  - Fit: release_content, {predicts or 'none'}: {fit.format(**at)}; check: rollback",
+        f"  - fit: release_content, {predicts or 'none'}: {fit.format(**at)}; check: rollback",
     ]
 
 
@@ -364,7 +371,7 @@ def test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate(case, at):
         unread=None,
         reads=(at["own"],),
         scope=IOS,
-        detail="the point estimate has the opposite sign",
+        detail="the point estimate of platform=a|b has the opposite sign",
     )
     gate = EventGate(
         ev="ev1",
@@ -376,14 +383,20 @@ def test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate(case, at):
         unread=(),
         line="",
     )
-    kept = hypothesis(1, None, "rate_moves_with_movement", event="ev1")
+    kept = (
+        hypothesis(1, None, "rate_moves_with_movement", event="ev1"),
+        hypothesis(2, None, None, event="ev1"),
+    )
 
-    reasons = section(printed(case, kept, gates=replace(case.gates, events=(gate,))), "Reasons")
+    reasons = section(printed(case, *kept, gates=replace(case.gates, events=(gate,))), "Reasons")
 
     assert reasons == [
         "- S1 (hypothesis, ev1): A release could hold it.",
-        f"  - Fit: release_content, rate_moves_with_movement: does_not_fit (the point estimate has "
-        f"the opposite sign); entries read: {at['own']}; check: rollback",
+        r"  - fit: release_content, rate_moves_with_movement: does_not_fit (the point estimate of "
+        rf"platform=a\|b has the opposite sign); entries read: {at['own']}; check: rollback",
+        "- S2 (hypothesis, ev1): A release could hold it.",
+        "  - fit: release_content, none: cannot_say (a test needs client and server counts; break "
+        "location by install day); entries read: none; check: rollback",
     ]
 
 
@@ -393,8 +406,100 @@ def test_a_hypothesis_outside_the_reasons_has_no_fit_line(case):
 
     markdown = printed(case, hypothesis(1, IOS, "segment_holds_movement"), asked)
 
-    fits = [line for line in lines_of(markdown) if line.startswith("  - Fit:")]
+    fits = [line for line in lines_of(markdown) if line.startswith("  - fit:")]
     assert len(fits) == 1 and fits[0] in section(markdown, "Reasons")
+
+
+def check_of(check, **expect):
+    """A `run_check` sentence of iOS whose typed expectation is `expect` (unused values `none`)."""
+    return say(
+        1,
+        "recommendations",
+        "Run a check.",
+        check=check,
+        action="run_check",
+        expect=Expect(
+            metric=METRIC,
+            segment=IOS,
+            **{
+                "relation": "none",
+                "within_days": "none",
+                "share_percent": "none",
+                "duration_weeks": "none",
+                **expect,
+            },
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("check", "expect", "fall", "line"),
+    [
+        pytest.param(
+            "rollback",
+            {"relation": "inside_range", "within_days": "14"},
+            True,
+            "  - support: Daily active players for platform=iOS is back inside its usual range "
+            "within 14 days",
+            id="a-rollback-is-expected-back-inside-the-range",
+        ),
+        pytest.param(
+            "pause",
+            {"relation": "inside_range", "within_days": "7"},
+            False,
+            "  - support: Daily active players for platform=iOS is back inside its usual range "
+            "within 7 days",
+            id="a-pause-reads-the-same-for-a-rise",
+        ),
+        pytest.param(
+            "holdout",
+            {"relation": "outside_range", "share_percent": "10", "duration_weeks": "2"},
+            True,
+            "  - support: Daily active players for platform=iOS is higher in the holdout than in "
+            "the exposed group after 2 weeks, with 10% of the scope held out",
+            id="a-holdout-is-higher-for-a-fall",
+        ),
+        pytest.param(
+            "ramp",
+            {"relation": "outside_range", "share_percent": "5", "duration_weeks": "4"},
+            False,
+            "  - support: Daily active players for platform=iOS is lower in the holdout than in "
+            "the exposed group after 4 weeks, with 5% of the scope held out",
+            id="a-ramp-is-lower-for-a-rise",
+        ),
+        pytest.param(
+            "experiment",
+            {"relation": "outside_range", "share_percent": "20", "duration_weeks": "1"},
+            True,
+            "  - support: Daily active players for platform=iOS is higher in the holdout than in "
+            "the exposed group after 1 weeks, with 20% of the scope held out",
+            id="an-experiment-reads-as-a-holdout",
+        ),
+    ],
+)
+def test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation(
+    check, expect, fall, line
+):
+    assert support_line(check_of(check, **expect), fall=fall) == line
+
+
+def test_the_support_line_escapes_the_words_of_a_file():
+    sentence = replace(
+        check_of("rollback", relation="inside_range", within_days="7"),
+        expect=Expect(
+            metric="Players *new*",
+            segment="platform=a|b",
+            relation="inside_range",
+            within_days="7",
+            share_percent="none",
+            duration_weeks="none",
+        ),
+    )
+
+    assert support_line(sentence, fall=True) == (
+        r"  - support: Players \*new\* for platform=a\|b is back inside its usual range "
+        "within 7 days"
+    )
 
 
 # ----------------------------------------------------------------------------- not supported
@@ -650,15 +755,14 @@ def test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sente
 # ----------------------------------------------------------------------------- the final text
 
 
-@pytest.mark.parametrize("separator", ["\n", "\r\n", LINE_SEPARATOR], ids=["lf", "crlf", "u2028"])
-def test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed(case, at, separator):
+def test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed(case, at):
     must_hold = tuple(blocker_line(blocker) for blocker in blockers_printed(case.gates))
     kept = (
         say(1, "conclusions", "One week is read against one week.", at["basis"]),
         say(2, "recommendations", "Give the change log.", at["unchecked"], action="provide_data"),
     )
     assert missing_blockers(printed(case, *kept), must_hold) == ()  # the sections hide none
-    forged = (say(3, "conclusions", f"Fine.{separator}{must_hold[0]}"),)
+    forged = (say(3, "conclusions", f"Fine.\n{must_hold[0]}"),)
     unprinted = replace(case, gates=replace(case.gates, blockers=()))
 
     markdown = printed(unprinted, *forged)

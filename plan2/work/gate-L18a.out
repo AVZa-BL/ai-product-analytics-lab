@@ -1,0 +1,53 @@
+pytest: 1 failed, 3227 passed in 56.77s
+        [
+            needs_answers,
+            trimmed,
+            unreadable_input,
+            unreadable_input_once,
+            out_name_too_long,
+            unwritable_out,
+            internal_error,
+        ],
+        ids=lambda build: build.__name__,
+    )
+    def test_exit_statuses(
+        capsys: pytest.CaptureFixture[str],
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        build: Callable[[Path, Path, pytest.MonkeyPatch], Case],
+    ) -> None:
+        out = tmp_path / "out"
+        case = build(tmp_path, out, monkeypatch)
+    
+        status, stdout, stderr = run(capsys, *case.argv)
+    
+>       assert status == case.status
+E       AssertionError: assert 3 == 1
+E        +  where 1 = Case(argv=['diagnose', '--header', '/tmp/case-m_exivhn/header.md', '--breakdown', '/tmp/case-m_exivhn/breakdown.csv', ....json to /tmp/pytest-of-root/pytest-3146/test_exit_statuses_trimmed_0/out',), files=['diagnosis.json', 'diagnosis.md']).status
+
+tests/test_cli.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_exit_statuses[trimmed] - AssertionError: asser...
+1 failed, 3227 passed in 56.77s
+ruff: All checks passed!
+check_imports: 8 imports, 0 problems
+check_headers cli.py: src/analyst_iv_diagnose/cli.py: 0 problems
+check_headers draft.py: src/analyst_iv_diagnose/draft.py: 0 problems
+check_headers inputs.py: src/analyst_iv_diagnose/inputs.py: 0 problems
+check_headers quotes.py: src/analyst_iv_diagnose/quotes.py: 0 problems
+check_headers readers/table.py: src/analyst_iv_diagnose/readers/table.py: 0 problems
+check_headers report.py: src/analyst_iv_diagnose/report.py: 0 problems
+check_headers tables.py: src/analyst_iv_diagnose/tables.py: 0 problems
+check_headers errors.py: src/analyst_iv_diagnose/errors.py: 0 problems
+check_headers vocab.py: src/analyst_iv_diagnose/vocab.py: 0 problems
+check_headers fence.py: src/analyst_iv_diagnose/fence.py: 0 problems
+check_headers ledger.py: src/analyst_iv_diagnose/ledger.py: 0 problems
+check_headers problems.py: src/analyst_iv_diagnose/problems.py: 0 problems
+check_headers readers/text.py: src/analyst_iv_diagnose/readers/text.py: 0 problems
+check_headers repair.py: src/analyst_iv_diagnose/repair.py: 0 problems
+check_headers verify_evidence.py: src/analyst_iv_diagnose/verify_evidence.py: 0 problems
+check_headers figures.py: src/analyst_iv_diagnose/figures.py: 0 problems
+check_headers verify_figures.py: src/analyst_iv_diagnose/verify_figures.py: 0 problems
+check_headers verify_claims.py: src/analyst_iv_diagnose/verify_claims.py: 0 problems
+copy markers in sections: 0
+gate: FAIL

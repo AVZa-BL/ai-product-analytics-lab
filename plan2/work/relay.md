@@ -112,3 +112,51 @@ Where it differs from its task entry:
 - KIND_RULES is kept exactly as the scaffold defines it (the typed fields each kind may fill) and nothing reads it; the cite rules by kind live in draft.SECTION_RULES (reused, not retyped) plus _ONLY (retention definition, parameters L) and _READS (what each prediction reads) in verify_binding.py.
 - Rules beyond the task's list, from contract 7.2 and 8.3: kind and family per section (D5 kind not allowed / family not allowed, 8 sections x 20 locations x 5 kinds tested), a hypothesis cites an entry its predicts reads (D5 prediction not read; those entries are of the metric they read), an (other) group in an enumeration is one 'enumeration incomplete' line, and the premise's brief quotations are not read as names.
 - The caps of 7.2 are not checked here: draft.check_sizes already enforces MAX_SENTENCES (5,4,4,16,6,6,4,6 = 51), so no cap check or cap test was added.
+
+## From T23
+(Checks 5 and 6: gates, premise agreement, reasons and actions; 107 tests; contract changes: 0)
+
+For later tasks:
+- The parent renames the chat '✅ [done] <original title>' (a subagent has no session-title tool); no git was run in the sandbox.
+- Harness gap (T18): fixture() for a ledger recipe (short, tiny, within, lean, ...) keeps the BASE fixture's gates and closed sets, so a row whose rule reads gates from an edited ledger (D8 within Fail, D16 lean) cannot fail; the harness should recompute compute_gates(ledger, header=base.header, events=..., has_brief=True) for such recipes. I could not edit rules_harness.py (not mine); D8 here reads gates.range so those rows need that fix to become rows.
+- verify_binding.KIND_RULES (T22) is defined and read by nothing.
+- T29/T30 add to verify_reasons.py: the order rule, the event conditions, the free-text action words and the frames, and the body of conditions_on_kept_set(report, gates); T28 fills Gates.events. T25 calls conditions_on_kept_set on the kept set and expects tuple[Problem, ...].
+- Rows still to be added when their entries exist: export rows 116, 117, 121, 125, 128-136, 139-168 (installs, event, retention, lean/within recipes).
+- tests/test_verify_reasons.py imports gates_of, refused, sentence, METRIC, OWN_IOS and check_entry from tests/test_verify_gates.py; later tests that need a hand-set Gates can reuse gates_of(failed=, unread=, position=, n=, p_min=, premise=).
+- The three files run in the plan's Step 4 (own two + test_rules.py) collect 172 tests; with tests/test_harness.py 188 pass. Mutation evidence: 71 of 71 refused on the final code.
+
+Where it differs from its task entry:
+- The conditions of an event (its gate, the order rule before a product action, the event frames, the free-text words of an action, cause_event relations) are not read by either check: they need Gates.events and the step-5 tasks; conditions_on_kept_set(report, gates) exists with the contract signature and returns () at this step.
+- D18 is implemented as: premise sentence needs gates.premise_state == read; premise entries are cited only in the premise section; size_/direction_ entries belong to the headline metric and other_metric_ entries to a non-headline metric. The agree and disagree words stay in check 4 (T21).
+- D16 allowed-when reads membership in gates.actions (computed by allowed_actions) and puts the ACTION_RULES prose in the message, instead of a second set of per-action predicates; the parser/closed sets already restrict action in production.
+- D16 does not require provide_data or monitor to cite a range or a check: the contract's own D2-lists row cites only parameters.share_percent for a provide_data sentence.
+- D8 reads the headline range from gates.range (position, n, p_min), not from range entries; the headline metric for D18 is the metric of the first range entry of the ledger.
+- check_reasons takes closed for the contract signature but does not read it (the parser already restricts action to closed.actions).
+- gates.json holds 7 rows (6 Pass, 1 Fail), not the 8 of the first list: rows that need installs, event, retention entries (116, 117, 121, 125, 128-136, 139-168 of the export) or gates recomputed from an edited ledger are not typable by the case; they are hand-built cases in the two test files or wait for later tasks. examples_passing counts the 64 rows of the six data files (57 before this task + 7); test_rules.py collects 65 tests with its keys test.
+- The oracle for this task was not available; both checks are implemented from the contract text, which wins where the two differ.
+
+## From T24
+(Report model sections; 102 tests; contract changes: 0)
+
+For later tasks:
+- A subagent has no session-title tool: the parent renames the chat to '✅ [done] <original title>' (never stack prefixes).
+- T29 adds only data_needs_line and calls the existing tables.support_line(sentence, *, fall), which prints '  - support: ...'; it may add the planted() places of new model text to tests/test_report.py.
+- Diagnosis.closed, kept and dropped are typed (ClosedSets, DraftReport, Dropped); report._default still converts only Fraction, rivals and fits go through asdict.
+- tests/test_report_sections.py imports fixture and id_of from tests/rules_harness.py and the constants (BLANK_LOOKING, HOSTILE, INVISIBLE, headings, section, shape) from tests/test_report.py.
+- Every later task that adds a table function must add its call to render_markdown (in _blocks order) and a row to test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section.
+- verification.problems_left and verification.blockers_missing are written as empty lists; the pipeline tasks fill them.
+- check_imports.py must be run against main's slice 1 source (sandbox2/analyst-iv/src/analyst_iv), not the heavy tree, which lacks Response and text_block: 8 imports, 0 problems.
+- Mutation tooling is in work/T24 (mutate.py, mutations_list.py, mutations.json); it runs on a private copy so the live project is never mutated; mutate.py N reruns only change N and overwrites mut_results.json.
+- No git was run in the sandbox.
+
+Where it differs from its task entry:
+- support_line is written here (the contract's adder rule, the lead's relayed note and the task's late-imports paragraph name T24 for tables.fit_line, support_line and not_supported), against the first writer-note paragraph that said it was not added now; T29 now only adds data_needs_line and calls support_line.
+- No new function for 'every sentence that was kept appears verbatim': missing_blockers stays as T09 wrote it and the guarantee is held by the pinned sentence lines, the escaping of sentence text (a model line cannot stand for a blocker line) and the JSON holding the text as written.
+- tests/test_report.py is quoted again whole (58 tests, same count): its stand-ins for Dropped, Rival and Fit became real objects and its JSON expectations are asdict dictionaries.
+- The fit line label is lowercase `fit:` and the `or 'none'` defaults for cause kind and check were removed, since a kept hypothesis has both; the event path of fit_line uses the held fit of the event's gate.
+- The red run is one collection error (support_line import) plus two failures of test_report.py, not many behavioural failures, so Step 2 uses --continue-on-collection-errors.
+- collected_tests counts both test files (44 in test_report_sections.py, 58 in test_report.py); examples_passing is 64 rows of tests/data/rules (test_rules.py collects 65 items, one of them the structure test), whereas final.json asserts 65 and this task adds no row.
+
+## From the lead (after layer 18)
+- A task that changes the type of a field that earlier tests fill with a stand-in (T24: `Diagnosis.dropped` from `tuple[object, ...]` to `tuple[Dropped, ...]`) must search every test and every section for the stand-in before it reports green: `grep -rn "dropped=(1" tests`. The whole suite found `tests/test_cli.py::test_exit_statuses[trimmed]` (status 3 instead of 1); the lead fixed it by quoting `test_cli.py` whole in T24 with `DROPPED` from `tests/test_report.py`. A task that edits an earlier task's file quotes it whole in its own section and lists it in `modifies_existing`.
+- T25 (and any later task) that edits `tests/test_cli.py` starts from the file as the sandbox holds it now (it imports `DROPPED` from `tests.test_report`), not from T10's quote.
