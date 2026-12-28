@@ -225,10 +225,11 @@ def pipeline(
     }
     installs_onsets = {r.seg: r.installs_onset for r in found if r.installs_onset is not None}
     if analysis is not None and log:
+        linked = relations(log, windows, analysis.additive, onsets, installs=installs_onsets)
         computed = replace(
             computed,
-            relations=relations(log, windows, analysis.additive, onsets, installs=installs_onsets),
-            candidates=candidates(log, windows, onsets),
+            relations=linked,
+            candidates=candidates(log, windows, onsets, linked),
             coverage=coverage(log),
         )
     if players is not None and lifecycle_offered(windows.basis, header.aggregation, kind):

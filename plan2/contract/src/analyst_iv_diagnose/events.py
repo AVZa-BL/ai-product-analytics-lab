@@ -35,7 +35,7 @@ class Relation:
     scope_moved: Literal["yes", "no", "cannot_say"]
     overlaps: int | None
     overlaps_in_scope: int | None
-    installs_lag: int | None  # days from the installs onset; None until the installs are read
+    installs_lag: int | None  # days; None unless the onset and the installs' onset are dates
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -73,9 +73,14 @@ def relations(
 
 
 def candidates(
-    events: tuple[Event, ...], windows: Windows, onsets: Mapping[str, OnsetResult]
+    events: tuple[Event, ...],
+    windows: Windows,
+    onsets: Mapping[str, OnsetResult],
+    found: tuple[Relation, ...],
 ) -> tuple[Candidates, ...]:
-    """The chance count: how often a window of L days holds as many events as observed."""
+    """The chance count: how often a window of L days holds as many events as observed.
+
+    `found` are the relations, which say whose scope moved with the net change."""
     raise NotImplementedError
 
 

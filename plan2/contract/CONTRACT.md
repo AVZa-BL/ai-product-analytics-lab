@@ -184,6 +184,8 @@ Each typed reader raises `analyst_iv.errors.InputError` with `<file>: <total> <w
 | changelog | `is not all or dimension=value pairs joined by ;` | a `scope` that is neither |
 | changelog | `is not an ISO date (2026-11-23)` / `ends before it starts` | `start`, `end` |
 | changelog | `<n> events; the limit is 30; pass the part that is about the test` | more than `CHANGE_LOG_MAX` rows |
+| changelog | `<column> is not one of start, end, kind, scope, rollout_share, text` | any other column: a mis-named `end` would otherwise make every event a point event (T26 default) |
+| changelog | `has no name; write the event's name, or <name>: <description>` | a `text` that is empty or starts with a colon (T26 default) |
 | players (T31) | `has no column named <name>` / `is not one of player_id, date, first_seen` | a missing column, or any other column |
 | players | `is not an ISO date (2026-11-23)` | `date` or `first_seen` |
 | players | `is listed twice on the same date` | the same `player_id` twice on one `date` |
@@ -376,6 +378,7 @@ Entry text of `check.state`: `passed`, `failed: <reason>; checkable with: <input
 | `window.data_through` | only when given, as `2026-11-29 14:00` |
 | `event.description` | `ev5 \| 2026-11-19 \| release \| platform=iOS \| iOS 3.4: new tutorial and SDK update`: id, `start` (or `start..end` with an end), kind, scope as written in the log (`all` for none), the log's text |
 | `event.start`, `event.end` | ISO dates; `end` only when the log gives it; `rollout_share` only when given, as written |
+| `relation.onset_series` | the series the event is read on: `all`, or `platform=iOS`; for a scope of two dimensions or more `all (the scope names more than one dimension, so the total is read)` (T26 default) |
 | `coverage.first_date`, `last_date` | the earliest `start` and the latest `end` (or `start` when `end` is empty) over all listed events |
 | `coverage.caveat` | the fixed text `caveat` of section 8 with `N`, `D1`, `D2` filled |
 | `premise.size_brief` | the figure of the size quote with its own unit and decimals: `8%`; `not_stated` when the quote is empty |
@@ -1214,3 +1217,5 @@ a stub of one of their modules differs from the built file, the built file wins 
     word lists of 8.4 are closed lists by design: the classes the review found to pass are in
     `work/final_report_notes.md` ("Known passes found by the review of T18 to T25") for the owner to add to 8.8
     or to widen.
+
+12. **Built by T26 (change log, relations, candidates, chance count, coverage).** (a) `events.candidates` takes the relations as a fourth argument, `candidates(events, windows, onsets, found)`: `n_window_scope` counts the events whose own scope moved with the net change, which is `scope_moved` of the event's relation (stub, `flow_check.py` and the table of the module flow follow). (b) `relation.installs_lag` is computed in `relations()` from a mapping `installs` of the series name to its `OnsetResult` (the onset minus the installs' onset, in days, `None` unless both are dates), so the later installs task (T34) edits nothing in `events.py`. (c) The change-log reader refuses two more things than 2.2 lists: a column that is not one of `start`, `end`, `kind`, `scope`, `rollout_share`, `text` (a misspelt `end` would make every event a point event) and an event with no name (`has no name; write the event's name, or <name>: <description>`). (d) `relation.onset_series` is the series name (`all`, `platform=iOS`) or, for a scope of two dimensions or more, `all (the scope names more than one dimension, so the total is read)` (3.9). The gaps that remain are in `status/T26.result.json` (`unverified`) and in `work/final_report_notes.md`.

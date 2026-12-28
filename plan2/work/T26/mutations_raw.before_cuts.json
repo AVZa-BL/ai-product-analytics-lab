@@ -1,0 +1,338 @@
+[
+ {
+  "n": 0,
+  "change": "two scopes intersect only when they hold different values of one dimension (inverted)",
+  "caught_by": "tests/test_changelog.py::test_two_scopes_intersect_unless_they_hold_different_values_of_one_dimension[all-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "n": 1,
+  "change": "a scope is written with a comma between its pairs",
+  "caught_by": "tests/test_changelog.py::test_a_scope_reads_back_as_the_log_wrote_it[scope2-platform=iOS;country=US]",
+  "caught": true
+ },
+ {
+  "n": 2,
+  "change": "a log with no text column is read",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[no-text]",
+  "caught": true
+ },
+ {
+  "n": 3,
+  "change": "a column that is not read is accepted",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-column-that-is-not-read]",
+  "caught": true
+ },
+ {
+  "n": 4,
+  "change": "the cap refuses 30 events instead of 31",
+  "caught_by": "tests/test_changelog.py::test_thirty_events_are_read_and_a_thirty_first_is_refused",
+  "caught": true
+ },
+ {
+  "n": 5,
+  "change": "rows are numbered from 1",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "n": 6,
+  "change": "an end on the start day is refused",
+  "caught_by": "tests/test_changelog.py::test_a_rollout_share_is_kept_as_written_and_an_end_is_kept_when_given",
+  "caught": true
+ },
+ {
+  "n": 7,
+  "change": "end_given always true",
+  "caught_by": "tests/test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "n": 8,
+  "change": "an end that is given is dropped",
+  "caught_by": "tests/test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "n": 9,
+  "change": "any kind is accepted",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "n": 10,
+  "change": "a dimension may be repeated in a scope",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[two-values-of-one-dimension]",
+  "caught": true
+ },
+ {
+  "n": 11,
+  "change": "a scope pair with no value is accepted",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-value]",
+  "caught": true
+ },
+ {
+  "n": 12,
+  "change": "a scope pair with no dimension is accepted",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-dimension]",
+  "caught": true
+ },
+ {
+  "n": 13,
+  "change": "the name keeps the blanks before its colon",
+  "caught_by": "tests/test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order",
+  "caught": true
+ },
+ {
+  "n": 14,
+  "change": "a refusal keeps 19 problems",
+  "caught_by": "tests/test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught": true
+ },
+ {
+  "n": 15,
+  "change": "one problem is worded as several",
+  "caught_by": "tests/test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "n": 16,
+  "change": "ids follow the row number",
+  "caught_by": "tests/test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "n": 17,
+  "change": "an empty rollout share is kept as an empty text",
+  "caught_by": "tests/test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "n": 18,
+  "change": "a day pair has relations",
+  "caught_by": "tests/test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-day-pair-has-no-relation]",
+  "caught": true
+ },
+ {
+  "n": 19,
+  "change": "the first split is read instead of the finest",
+  "caught_by": "tests/test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "n": 20,
+  "change": "the gross floor is inclusive",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-45-55-share3-yes]",
+  "caught": true
+ },
+ {
+  "n": 21,
+  "change": "the share floor is exclusive for moved",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+  "caught": true
+ },
+ {
+  "n": 22,
+  "change": "a scope that moved against the net change is moved",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+  "caught": true
+ },
+ {
+  "n": 23,
+  "change": "a share at exactly the floor is withheld",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+  "caught": true
+ },
+ {
+  "n": 24,
+  "change": "no share is withheld under the floor",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 25,
+  "change": "a net change of 0 is not cannot_say",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[0-0-None-cannot_say]",
+  "caught": true
+ },
+ {
+  "n": 26,
+  "change": "the gross movement is the scope's alone",
+  "caught_by": "tests/test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-share4-cannot_say]",
+  "caught": true
+ },
+ {
+  "n": 27,
+  "change": "the base share is read from the changes",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 28,
+  "change": "the cells outside the scope are read as inside",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 29,
+  "change": "an event whose scope names no column is related",
+  "caught_by": "tests/test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
+  "caught": true
+ },
+ {
+  "n": 30,
+  "change": "a scope of two dimensions is read on a series of its own",
+  "caught_by": "tests/test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "n": 31,
+  "change": "the candidate window runs on after the onset",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 32,
+  "change": "the lag from the start has the other sign",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 33,
+  "change": "the lag from the end is read from the start",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 34,
+  "change": "an event that starts on the last day is not in the window",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 35,
+  "change": "an event that ends on the first day is not in the window",
+  "caught_by": "tests/test_events.py::test_the_edges_of_the_candidate_window_and_of_the_overlap_window",
+  "caught": true
+ },
+ {
+  "n": 36,
+  "change": "the overlap window stops at the onset",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 37,
+  "change": "the overlap window starts at the onset",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 38,
+  "change": "an event overlaps itself",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 39,
+  "change": "every overlap is in scope",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 40,
+  "change": "the installs lag has the other sign",
+  "caught_by": "tests/test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs1-series_onsets1-3]",
+  "caught": true
+ },
+ {
+  "n": 41,
+  "change": "the installs are read on the total",
+  "caught_by": "tests/test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs0-series_onsets0-0]",
+  "caught": true
+ },
+ {
+  "n": 42,
+  "change": "every event with a relation counts as moved",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 43,
+  "change": "a series with no onset date has candidates",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 44,
+  "change": "the candidates are the events of the overlap window",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 45,
+  "change": "the events on the onset day are all of the window",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 46,
+  "change": "the chance count needs more events than observed",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 47,
+  "change": "the chance count runs over the current window only",
+  "caught_by": "tests/test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "n": 48,
+  "change": "the log ends at its latest start",
+  "caught_by": "tests/test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+  "caught": true
+ },
+ {
+  "n": 49,
+  "change": "the log begins at its earliest end",
+  "caught_by": "tests/test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+  "caught": true
+ },
+ {
+  "n": 50,
+  "change": "the caveat words differ from the standing blocker's",
+  "caught_by": "tests/test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+  "caught": true
+ },
+ {
+  "n": 51,
+  "change": "level 1 needs only one of the two",
+  "caught_by": "tests/test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "n": 52,
+  "change": "a series with no onset entry reads as not located",
+  "caught_by": "tests/test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "n": 53,
+  "change": "the total read for a scope of two dimensions is not flagged",
+  "caught_by": "tests/test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "n": 54,
+  "change": "the caveat counts one event too many",
+  "caught_by": "tests/test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+  "caught": true
+ },
+ {
+  "n": 55,
+  "change": "a table with no dimension has relations",
+  "caught_by": "tests/test_events.py::test_a_table_with_no_dimension_has_no_relation",
+  "caught": true
+ }
+]

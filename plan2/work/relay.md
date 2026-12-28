@@ -205,3 +205,28 @@ Contract changes:
 - No test, comment or recorded text may hold an absolute scratch path (`/tmp/...`): the replay lints for it (a forged status line in `tests/test_cli.py` said `to /tmp/forged`; it now says `to forged`).
 - `tools/replay_plan.py` sets `PYTHONHASHSEED=0`: pytest prints the differing items of a dict in the order of a set of their names, so an excerpt that quotes several of those lines is replayable only with a fixed seed. A quoted excerpt of such lines needs the order of seed 0 (T21 is the only one so far).
 - `bash work/replay_b.sh NAME T00 ... Tnn` now also writes `work/partial-NAME/bash/<plan line>.txt`: the normalised output of every bash block, to hand-edit a quoted excerpt that the replay reports as `lines not found`.
+
+## From T26
+(Change-log reader, relations, candidates, chance count and coverage; 75 tests; contract changes: 4)
+
+For later tasks:
+- T27: pass onsets in the direction of the headline's movement (find_onset(..., direction='fall') for a fall); the case's Android series rose and has no fall, which is why ev1 and ev4 are reduced relations. Key onsets and installs by series: 'all' and 'dim=value'.
+- T27: relations(events, windows, analysis.additive, onsets, installs=...) returns () for a day pair or no split, and omits any event whose scope names a dimension that is not a breakdown column: the log table must say 'scope not checkable' for exactly the events that have no Relation. It returns relations in log order.
+- T27: candidates(events, windows, onsets, relations) gives one entry per onsets entry whose onset is a date, in mapping order; pass only series the pipeline wants (all and the dimension values).
+- T27: coverage(events) assumes a non-empty log (read_changelog never returns one). events.CAVEAT is the sentence with <N>, <D1>, <D2>, equal to gates.TABLE_NOT_SHOWN['log_coverage'][0] (a test holds the equality).
+- T27: scope_share is withheld (None) only under the share floor or for a net change of 0; scope_moved may be 'cannot_say' while the share is still given, so wording must read scope_moved first. The reduced relation (no onset date) has in_window 'no', lags, overlaps and installs_lag None, and the three scope stats.
+- The relation's onset field is the OnsetResult as given (onsets.get(series)); a series missing from the mapping reads as OnsetResult('none', None, 0), which prints as no onset.
+- T34 (installs): no change to events.py is needed; pass installs={series: OnsetResult of the installs' daily cohort sizes}.
+- Each pytest process writes the case files once (about 15 s), so the two T26 test files run in about 15 s together.
+
+Where it differs from its task entry:
+- installs_lag is implemented now in events.py (the task said the argument is accepted and unused until the retention pipeline task); the installs task needs no edit of events.py
+- candidates() takes the relations as a fourth argument (see contract_changes); the stub, flow_check.py and CONTRACT.md were updated
+- the reader refuses an unknown column and a text with no name, and trims the blanks around the name (the text before its first colon); none is in the contract's phrase list, all are recorded in CONTRACT.md
+- no earlier file is edited, so no earlier file is quoted again
+
+Contract changes:
+- {"name": "events.candidates", "was": "candidates(events, windows, onsets)", "now": "candidates(events, windows, onsets, found), found being the relations", "why": "n_window_scope counts the listed events whose own scope moved with the net change, which is scope_moved of the event's relation; the three old arguments cannot give it. The stub in contract/src, flow_check.py and CONTRACT.md are updated; T27 passes the relations it has just computed."}
+- {"name": "relation.installs_lag", "was": "accepted by relations() and unused until the retention pipeline task; comment 'None until the installs are read'", "now": "computed in relations(): onset minus the installs' onset in days, None unless both are dates; installs is a Mapping[series, OnsetResult] keyed as the relation's series ('all' or 'dim=value')", "why": "the arithmetic needs only the two OnsetResult values and no cohorts, so the later installs task passes the mapping and edits nothing here"}
+- {"name": "changelog refusals (CONTRACT.md 2.2 table)", "was": "missing column, unknown kind, bad scope, bad date or end before start, more than 30 events", "now": "also: '<column> is not one of start, end, kind, scope, rollout_share, text' for any other column, and 'has no name; write the event's name, or <name>: <description>' for an empty text or one with nothing before its first colon", "why": "the contract leaves both open: a misspelt end column would silently make every event a point event, and an event with no name cannot be matched by the premise"}
+- {"name": "relation.onset_series words (CONTRACT.md 3.9)", "was": "not defined", "now": "the series name ('all' or 'platform=iOS') when the event is read on one series; 'all (the scope names more than one dimension, so the total is read)' for a scope of two dimensions or more", "why": "the contract says the total is read, flagged, for such a scope but gives no words"}
