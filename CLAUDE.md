@@ -8,6 +8,9 @@
 - Plans and specs are scaffolding: delete a plan once its work has merged; git keeps it.
 - Show evidence for a cut (coverage unchanged, or a mutation that is still caught) and say
   what remains unverified.
+- When you work in a git worktree, run every command inside that worktree. Do not cd to the main
+  checkout or edit files there. If a command is refused, do not retry it in another form: say what
+  was refused and continue without it.
 
 ## Rename finished chats
 
