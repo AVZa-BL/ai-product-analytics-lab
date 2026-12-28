@@ -44,8 +44,9 @@ analyst to confirm, so use it sparingly and never for a number a document gives 
 what to ask. Never guess a value to fill a gap: a baseline, a traffic figure or a metric the \
 document does not give is "missing".
 - "ambiguous": the documents give it only approximately ("about two weeks", "a few thousand", \
-"roughly 10%", "several"). Value null, and a note that quotes the wording and says what to ask. \
-Approximate wording is never turned into a number, by you or by anyone downstream.
+"roughly 10%", "several"). Value null, document and quote empty, and a note that quotes the \
+wording and says what to ask. Approximate wording is never turned into a number, by you or by \
+anyone downstream.
 Every required field must have a claim, even if it is missing. If the documents state a sample \
 size or a duration the test needs ("we need 40,000 players", "run for 3 weeks because of the \
 sample"), also make a claim on stated.required_total_players or stated.required_days with its \
@@ -79,7 +80,8 @@ def _paths() -> str:
 
 def _line(path: str, field: Any) -> str:
     detail = field.kind + (f" ({' | '.join(field.options)})" if field.options else "")
-    return f"- {path}: {detail}{', required' if field.required else ''}"
+    hint = " (lowercase letters, digits and underscores only)" if path == "id" else ""
+    return f"- {path}: {detail}{', required' if field.required else ''}{hint}"
 
 
 def system_prompt() -> str:
