@@ -31,11 +31,11 @@ ___ test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other ___
 E       AssertionError: assert {'closed_worl...13'), 0), ...} == {'closed_worl...13'), 7), ...}
 E         
 E         Differing items:
-E         {'verdict': (('D14', 'D15'), 0)} != {'verdict': (('D14', 'D15'), 42)}
 E         {'closed_world': (('D12',), 0)} != {'closed_world': (('D12',), 95)}
-E         {'premise_agreement': (('D18',), 0)} != {'premise_agreement': (('D18',), 10)}
-E         {'direction': (('D6',), 0)} != {'direction': (('D6',), 21)}
 E         {'share_coincidence': (('D9', 'D13'), 0)} != {'share_coincidence': (('D9', 'D13'), 7)}
+E         {'verdict': (('D14', 'D15'), 0)} != {'verdict': (('D14', 'D15'), 42)}
+E         {'direction': (('D6',), 0)} != {'direction': (('D6',), 21)}
+E         {'premise_agreement': (('D18',), 0)} != {'premise_agreement': (('D18',), 10)}
 E         Use -v to get more diff
 
 tests/test_claims_b.py:102: AssertionError
@@ -6516,4 +6516,4 @@ FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[clo
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[closed_world:news]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[closed_world:competitor]
 FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[closed_world:competitors]
-282 failed, 286 passed in 20.49s
+281 failed, 285 passed in 20.49s

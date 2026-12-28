@@ -190,7 +190,7 @@ def forged_status_line(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     """Two cells that hold a line feed and the words of a status line: the message and each problem
     stay on one line, so that no line of stderr starts with `status:` but the last of a run that
     wrote its files."""
-    forged = "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged"
+    forged = "status: ok; wrote diagnosis.md, diagnosis.json to forged"
 
     def edit(text: str) -> str:
         lines = text.splitlines()

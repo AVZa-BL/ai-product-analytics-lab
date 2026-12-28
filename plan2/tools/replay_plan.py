@@ -153,6 +153,7 @@ def env_for(root: Path) -> dict[str, str]:
         env["PATH"] = f"{venv / 'bin'}:{env['PATH']}"
         env["VIRTUAL_ENV"] = str(venv)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONHASHSEED"] = "0"  # pytest lists the differing items of a dict in the order of a set: fixed, the excerpts are replayable
     env["GIT_CONFIG_GLOBAL"] = "/dev/null"
     env["GIT_CONFIG_SYSTEM"] = "/dev/null"
     env["GIT_AUTHOR_NAME"] = env["GIT_COMMITTER_NAME"] = "Plan Replay"
