@@ -353,5 +353,80 @@
   "change": "verify_reasons: the conditions of an event give a problem before any event has a gate",
   "caught_by": "test_verify_reasons.py::test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate",
   "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 reads the text shape in every hypothesis, the investigations of the recommendations too",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:7:D16-pass]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 takes any text that holds `hypothesis for` for the frame",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not read a comma as a second clause",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not read a semicolon as a second clause",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not read a colon as a second clause",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not read a full stop inside the text as the end of a sentence",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 reads the comma of a thousands figure as a second clause",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-thousands-comma-is-no-clause]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 reads the decimal point of a figure or a version as a second clause",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-version-and-a-decimal-are-no-end-of-a-sentence]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not ask for the full stop at the end",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 takes a blank phrase for a phrase",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-blank-object]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 does not ask for a subject and an object",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 allows the frame again after the object",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-frame]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 reads a second clause in the object only",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: D15 reads a second clause in the subject only",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+  "caught": true
+ },
+ {
+  "change": "verify_reasons: the problem of a text that is out of shape does not start with `D15 shape`",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+  "caught": true
  }
 ]

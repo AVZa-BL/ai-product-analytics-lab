@@ -313,5 +313,75 @@
   "change": "tables.py: the line separator U+2028 is not escaped (`Zl` dropped from the escaped categories)",
   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]",
   "caught": true
+ },
+ {
+  "change": "tables.py: mapping_block shifts the base window with no guard (a base in the first week of year 1 ends in PeriodError)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true
+ },
+ {
+  "change": "report.py: the mapping of diagnosis.json shifts the base window with no guard",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true
+ },
+ {
+  "change": "report.py: diagnosis.json writes the text `not available` where the window before the base does not exist, not null",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the Mapping line says nothing where the window before the base does not exist",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: `@` is not escaped (it left the class of marks)",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: `$` is not escaped (it left the class of marks)",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the colon of `://` is not escaped",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bare-url]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: the dot of `www.` is not escaped",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+  "caught": true
+ },
+ {
+  "change": "tables.py: every colon is escaped, not only that of `://`",
+  "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+  "caught": true
+ },
+ {
+  "change": "tables.py: every dot is escaped, not only that of `www.`",
+  "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+  "caught": true
+ },
+ {
+  "change": "report.py: a part file is written with `Path.write_text` again, which follows a link",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
+ },
+ {
+  "change": "report.py: the name of a part file is not cleared before the file is created",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
+ },
+ {
+  "change": "report.py: a part file is created without `O_EXCL`, so a link planted after the removal is followed",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[after-the-removal]",
+  "caught": true
+ },
+ {
+  "change": "report.py: the stale name is resolved before it is removed, so the file that a link points to is deleted",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
  }
 ]

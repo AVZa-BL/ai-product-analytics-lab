@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+import zlib
 from dataclasses import dataclass
 from xml.etree.ElementTree import Element  # a type hint only: parsing is done by defusedxml
 
@@ -49,6 +50,7 @@ def read_docx(name: str, data: bytes) -> DocxRead:
         root = SafeElementTree.fromstring(xml)
     except (
         zipfile.BadZipFile,
+        zlib.error,  # a damaged deflate stream: the archive is whole, the text part is not
         KeyError,
         NotImplementedError,
         RuntimeError,

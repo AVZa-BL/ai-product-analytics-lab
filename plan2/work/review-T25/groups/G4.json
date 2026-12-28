@@ -1,0 +1,54 @@
+[
+ {
+  "id": "tests/R1-01",
+  "lens": "tests",
+  "task": "T18-T25",
+  "file": "tests/test_verify_figures.py",
+  "severity_reviewer": "minor",
+  "claim": "test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space has 126 rows (18 blank characters x 7 places); 112 of them (16 of the 18 characters) repeat what tests/test_figures.py already holds, and T20 cut the same kind of rows by the same argument.",
+  "evidence_reviewer": "T19 section table line 39 lists the 126 rows. verify_figures reads a blank only through figures.readings -> figures.is_blank, which test_figures.py holds with 36 rows (both ends of every range). In a copy I cut the grid to 2 characters (U+200B, Braille blank; 14 rows) and ran three one-line breaks against test_figures.py + test_verify_figures.py: drop the Hangul-filler range from _IGNORABLE -> 6 failed (U+115F/U+1160 is_blank rows, 2 scan rows, the second-reading row, one D2 row); readings() returns only ('',) -> 18 failed; verify_figures reads only readings(text)[:1] -> 14 failed. Then for each of the 18 characters I made is_blank return False for that character alone: with the full grid and with the 14-row grid every character is caught by test_figures.py (1 to 6 failing rows; U+3164 and U+FFA0 only by test_figures), and the other 16 characters add 4 grid failures each in the full grid that test_figures.py already gave (e.g. U+00AD: test_figures 2 failed in both; grid 4 vs 0). T20 section line 3726 cut four of six blank kinds from the hidden-word rows with the argument 'the code reads every kind through figures.is_blank, which T19's tests cover'. Both runs under review-T25/tests (c2 = 14-row grid, c3 = full).",
+  "fix_suggested": "Parametrize the grid over two characters (a zero-width space and the Braille blank) as T20 did: 126 -> 14 rows; keep BLANK_CHARACTERS for test_figures. Unverified: a break that makes one character blank only when it stands in a verifier place, which no code path does.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "Own copies under work/review-T25/tests-verify (g2 = grid cut to U+200B and the Braille blank, g3 = full): test_figures.py + test_verify_figures.py give 657 vs 769 passed, i.e. 112 rows fewer. For each of the 18 characters I made is_blank return False for that one character (perchar.py): test_figures.py alone fails 1 to 6 rows every time, in both copies; the full grid adds exactly 4 rows for 15 characters and 0 for U+3164 and U+FFA0 (NFKC folds them to U+1160 before is_blank). Three whole-code breaks (drop the Hangul-filler range, readings() returns ('',), verify_figures reads readings(text)[:1]) are still caught by the cut grid (6, 18 and 14 failed vs 21, 98 and 94 with the full grid); the only character-specific branch in the verifier path is the Braille blank (figures.py:347), which stays in the cut grid. T20.md:3726 cut rows by the same argument; CONTRACT.md has no requirement for the 18-character grid.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/tests-verify/"
+ },
+ {
+  "id": "tests/R1-03",
+  "lens": "tests",
+  "task": "T25",
+  "file": "tests/test_end_to_end.py",
+  "severity_reviewer": "minor",
+  "claim": "test_a_replay_file_is_in_the_format_of_main_and_cites_locations_not_ids (2 rows) guards nothing: its 'Missed without it' claim is false and the key-set check guards no code.",
+  "evidence_reviewer": "T25 table line 25 says a replay that cites E and a number would be missed. In a copy, changing a cite in tests/replays/clean.json to E12 makes test_the_clean_replay_gives_a_complete_diagnosis fail with LookupError (rules_harness.py id_of) with the format test deselected, so a cited id is caught without it. 'Each a list' is enforced by analyst_iv ReplayProposer.from_file (a non-list value raises). Adding an extra key origin:['x'] to clean.json leaves all 5 other end_to_end tests passing, and nothing in src reads a replay's key set, so the check set(replay) <= {'mapping','draft'} guards no code. Collected: 2 rows (clean, blockers); none of the 37 writers' mutations re-run (0 uncaught) fails it.",
+  "fix_suggested": "Delete the test and its table row; reduce the T25 counts (6 tests/7 rows -> 5 tests/5 rows in end_to_end; 42 -> 40 rows).",
+  "verdict": "confirmed",
+  "skeptic_evidence": "Copy m1 with the format test deselected (r103.py): adding an extra key origin:['x'] to clean.json or blockers.json leaves all 40 other tests passing, and nothing in src reads a replay's key set (ReplayProposer.from_file only checks that values are lists, proposers.py:70). A cite changed to E12 or E7 is caught by the clean-replay test, the order test and the tamper rows (LookupError in id_of), or by the blockers e2e test; a non-list mapping or draft errors at collection or in the e2e runs. So the key-set assertion guards no code and the cite and list assertions repeat what other tests already catch; the T25 'Missed without it' claim is false.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/tests-verify/"
+ },
+ {
+  "id": "tests/R1-04",
+  "lens": "tests",
+  "task": "T25",
+  "file": "tests/test_verify.py",
+  "severity_reviewer": "nit",
+  "claim": "Row no-repair-is-allowed of test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers repeats two other tests that already run max_repairs=0 with the same wrong sentence.",
+  "evidence_reviewer": "Re-ran the writers' 37 hand-made changes with every failing test kept: this row is never the only failing test of any. Extra breaks: run_draft passes DEFAULT_MAX_REPAIRS on -> 4 failed (the row, test_a_sentence_that_still_fails_cannot_reach_the_report, test_what_a_dropped_sentence_leaves_unmet..., test_the_request_says_how_many_repairs_and_no_model_means_no_question); run_draft max_repairs+1 -> 7 failed; repair.py 'number <= max_repairs + 1' -> 7 failed. test_what_a_dropped_sentence_leaves_unmet... runs the same answer text(MOVED, WRONG, CONCLUSION) with max_repairs=0 and asserts S2 dropped with D2 after one attempt.",
+  "fix_suggested": "Drop the row (7 -> 6 rows in test_verify.py), or keep it and drop the max_repairs=0 case of the end_to_end request test; weakest finding, not proven for every possible break.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "Copy m1, r104.py and r104b.py, 11 breaks run against test_verify, end_to_end, repair, draft, diagnose and tamper: the three named by the reviewer plus without() renumbering, Dropped keeping no problems, on_attempt not passed, result.parsed returned undropped, and drop_failed also dropping the first, the last or the next sentence. The no-repair-is-allowed row failed in 10 of them and was never the only failing test. conditions_on_kept_set not read is caught only by the unmet-conditions test, not by this row. Caveat: the row is the only direct partial-drop 'keeps its numbers' assertion inside test_verify.py (end_to_end blockers asserts the same), and the unmet test runs text(MOVED, WRONG, CONCLUSION, CONCLUSION) rather than the identical answer, so the redundancy is real but small.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/tests-verify/"
+ },
+ {
+  "id": "pipeline/R1-03",
+  "lens": "pipeline",
+  "task": "T25",
+  "file": "src/analyst_iv_diagnose/diagnose.py:196",
+  "severity_reviewer": "minor",
+  "claim": "The call site `has_brief=\"brief\" in request.paths` in run_diagnosis is not pinned by any test: a run with no brief sends the model a draft schema that offers the premise section, and the whole offline suite still passes.",
+  "evidence_reviewer": "Mutation (pytest plugin outside the project, patching diagnose.closed_sets to force has_brief=True): `pytest -p mut_a tests/test_end_to_end.py tests/test_diagnose.py tests/test_cli.py tests/test_verify.py -q` -> '59 passed'. Direct probe (p10_nobrief_request.py, recording proposer, no brief): 'system equal: True content equal: True schema equal: False; premise in schema (real): False | (mutant): True'. tests/test_draft.py:666 pins closed_sets itself, test_end_to_end.py:93 builds its expected closed sets by calling closed_sets directly, and ReplayProposer ignores the request, so the diagnose.py:196 argument is never compared.",
+  "fix_suggested": "One test through run_diagnosis with a recording proposer: the no-brief draft request has no 'premise' in its schema sections, the with-brief request has it. About 10 lines, replaces nothing.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "Mutation plugin forcing has_brief=True at the diagnose.closed_sets call: tests/test_end_to_end.py test_diagnose.py test_cli.py test_verify.py gave '59 passed', the same as baseline. Forcing False fails 1 test, so only one direction is pinned. Probe v03_nobrief.py (recording proposer, header and breakdown only) printed 'schema equal: False; premise in schema real: False mutant: True', while system and content were equal. test_draft.py:666 pins closed_sets itself and test_end_to_end.py:260 runs a no-brief replay that never uses the premise section, so the diagnose.py:196 argument is not compared.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/pipeline-verify/"
+ }
+]

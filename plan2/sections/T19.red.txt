@@ -24,4 +24,4 @@ E   ImportError: cannot import name 'figures' from 'analyst_iv_diagnose' (/tmp/c
 ERROR tests/test_figures.py
 ERROR tests/test_verify_figures.py
 !!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
-2 errors in 0.15s
+2 errors in 0.17s

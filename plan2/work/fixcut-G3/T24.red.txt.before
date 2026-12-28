@@ -1,0 +1,111 @@
+.......................FF.................................               [100%]
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_report_sections.py ________________
+Traceback:
+tests/test_report_sections.py:27: in <module>
+    from analyst_iv_diagnose.tables import blocker_line, mapping_block, support_line
+E   ImportError: cannot import name 'support_line' from 'analyst_iv_diagnose.tables' (src/analyst_iv_diagnose/tables.py)
+=================================== FAILURES ===================================
+_____________ test_the_json_has_the_keys_of_the_contract_in_order ______________
+
+run = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=())
+
+    def test_the_json_has_the_keys_of_the_contract_in_order(run):
+        gates = replace(run.gates, range=RANGE, events=(EVENT,))
+        sink = replace(run, gates=gates, questions=(QUESTION,), logs=(log("draft", attempt("{}")),))
+    
+>       raw = render_json(sink)
+              ^^^^^^^^^^^^^^^^^
+
+tests/test_report.py:580: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/report.py:373: in render_json
+    text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False, default=_default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = Rival(ev='acquisition', cause_kind='acquisition', predicts='new_players_move_with_movement', fit=Fit(predicts='new_pla...d', reads=(), scope='all', detail='new players were not read'), sources=('acquisition_calendar', 'marketing_calendar'))
+
+    def _default(value: object) -> str:
+        """What `json.dumps` cannot write itself: a Fraction is the string `numerator/denominator`."""
+        if isinstance(value, Fraction):
+            return f"{value.numerator}/{value.denominator}"
+>       raise TypeError(f"{type(value).__name__} is not JSON serializable")
+E       TypeError: Rival is not JSON serializable
+
+src/analyst_iv_diagnose/report.py:339: TypeError
+___________________ test_the_json_holds_what_the_report_says ___________________
+
+run = Diagnosis(header=Header(metric='Daily active players', headline='breakdown', definition='distinct players with at leas...hange', used_by='the change log', note='the closed list of event kinds')), no_model=True, replay_origin=None, notes=())
+versions = None
+
+    def test_the_json_holds_what_the_report_says(run, versions):
+        diagnosis = replace(run, gates=replace(run.gates, range=RANGE, events=(EVENT,)))
+    
+>       data = json.loads(render_json(diagnosis), parse_constant=lambda name: pytest.fail(name))
+                          ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_report.py:636: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/analyst_iv_diagnose/report.py:373: in render_json
+    text = json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False, default=_default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:202: in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:432: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:406: in _iterencode_dict
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:326: in _iterencode_list
+    yield from chunks
+/usr/lib/python3.12/json/encoder.py:439: in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = Rival(ev='acquisition', cause_kind='acquisition', predicts='new_players_move_with_movement', fit=Fit(predicts='new_pla...d', reads=(), scope='all', detail='new players were not read'), sources=('acquisition_calendar', 'marketing_calendar'))
+
+    def _default(value: object) -> str:
+        """What `json.dumps` cannot write itself: a Fraction is the string `numerator/denominator`."""
+        if isinstance(value, Fraction):
+            return f"{value.numerator}/{value.denominator}"
+>       raise TypeError(f"{type(value).__name__} is not JSON serializable")
+E       TypeError: Rival is not JSON serializable
+
+src/analyst_iv_diagnose/report.py:339: TypeError
+=========================== short test summary info ============================
+ERROR tests/test_report_sections.py
+FAILED tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order
+FAILED tests/test_report.py::test_the_json_holds_what_the_report_says - TypeE...
+2 failed, 56 passed, 1 error in 14.92s

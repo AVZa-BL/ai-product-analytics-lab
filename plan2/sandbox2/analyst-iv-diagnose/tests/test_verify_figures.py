@@ -28,7 +28,7 @@ from analyst_iv_diagnose.ledger import Fact, Ledger, build_ledger
 from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.verify_figures import check_figures
 from analyst_iv_diagnose.vocab import Unit
-from tests.blanks import BLANK_CHARACTERS
+from tests.blanks import BRAILLE_BLANK
 from tests.rules_harness import fixture
 
 
@@ -723,9 +723,13 @@ BLANK_PLACES = [
 ]
 
 
-@pytest.mark.parametrize(
-    "blank", BLANK_CHARACTERS, ids=[f"U+{ord(c):04X}" for c in BLANK_CHARACTERS]
-)
+# Two of the characters, not all of them: `figures.is_blank` is what says a character is blank and
+# tests/test_figures.py holds every one of them, so what is tried here is the places. The Braille
+# blank is the one character with a branch of its own there, a zero-width space stands for the rest.
+VERIFIER_BLANKS = (chr(0x200B), BRAILLE_BLANK)
+
+
+@pytest.mark.parametrize("blank", VERIFIER_BLANKS, ids=[f"U+{ord(c):04X}" for c in VERIFIER_BLANKS])
 @pytest.mark.parametrize(("right", "wrong", "cites", "passes"), BLANK_PLACES)
 def test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space(
     blank: str, right: str, wrong: str, cites: tuple[str, ...], passes: bool

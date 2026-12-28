@@ -4,8 +4,9 @@ The rows of the rules that the case can type are in tests/data/rules/gates.json 
 test_rules.py. Here are the rules that need a log (the events are put into the ledger of the case)
 or a state of the gates that the case does not reach, which is put into the gates by hand, and the
 rules that the rows do not reach: each place of a typed field, each part of the cause table, the
-boundaries of the actions. A sentence is built by hand, and each case says one thing and asserts
-the phrase that starts the problem line, which is what a row of the rules asserts.
+boundaries of the text shape of a reason and of the actions. A sentence is built by hand, and
+each case says one thing and asserts the phrase that starts the problem line, which is what a row
+of the rules asserts.
 """
 
 from __future__ import annotations
@@ -68,6 +69,7 @@ SPLIT = {
 }
 INVESTIGATE = REASON | {"section": "recommendations", "action": "investigate"}
 PLAIN = {"section": "recommendations", "kind": "describes"}
+SHAPED = "Fewer new iOS players is one hypothesis for the iOS fall of -12.07%."
 
 
 @functools.cache
@@ -76,11 +78,13 @@ def held() -> Ledger:
     return apply(case.ledger, LedgerRecipe(put=LOG), windows=case.windows)
 
 
-def said(cites: Sequence[str], *, gates: Gates | None = None, **fields: Any) -> list[str]:
+def said(
+    cites: Sequence[str], *, gates: Gates | None = None, text: str = SHAPED, **fields: Any
+) -> list[str]:
     """The problems of one sentence typed by hand on the case with the log put in, as
     `code message` lines."""
     ledger = held()
-    report = DraftReport(sentences=(sentence("x", cites, ledger, **fields),))
+    report = DraftReport(sentences=(sentence(text, cites, ledger, **fields),))
     found = check_reasons(report, ledger, fixture("case").closed, gates or gates_of())
     return [f"{problem.code} {problem.message}" for problem in found]
 
@@ -177,6 +181,45 @@ def test_a_reason_is_typed_as_the_cause_table_says(
     fields: dict[str, Any], phrase: str | None
 ) -> None:
     found = said([OWN_IOS], **fields)
+
+    assert refused(found, phrase) if phrase else found == []
+
+
+@pytest.mark.parametrize(
+    ("text", "phrase"),
+    [
+        pytest.param(
+            "A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 "
+            "retention of installs.",
+            None,
+            id="a-version-and-a-decimal-are-no-end-of-a-sentence",
+        ),
+        pytest.param(
+            "Fewer new iOS players is one hypothesis for the fall from 21,310 to 18,740 players.",
+            None,
+            id="a-thousands-comma-is-no-clause",
+        ),
+        pytest.param(SHAPED.removesuffix("."), "D15 shape", id="no-full-stop"),
+        pytest.param(SHAPED.replace("%.", "%; it is the best one."), "D15 shape", id="a-semicolon"),
+        pytest.param(SHAPED.replace(" of ", ": "), "D15 shape", id="a-colon"),
+        pytest.param(SHAPED + " It is the best one.", "D15 shape", id="a-second-sentence"),
+        pytest.param(
+            SHAPED.replace("players", "players, the best one,"),
+            "D15 shape",
+            id="a-clause-in-the-subject",
+        ),
+        pytest.param(
+            "Fewer new iOS players is one hypothesis for  .", "D15 shape", id="a-blank-object"
+        ),
+        pytest.param(
+            SHAPED.replace("%.", " is one hypothesis for it."), "D15 shape", id="a-second-frame"
+        ),
+    ],
+)
+def test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop(
+    text: str, phrase: str | None
+) -> None:
+    found = said([OWN_IOS], text=text, **REASON)
 
     assert refused(found, phrase) if phrase else found == []
 

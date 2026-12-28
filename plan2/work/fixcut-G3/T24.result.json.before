@@ -1,0 +1,388 @@
+{
+ "id": "T24",
+ "title": "Report model sections",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_report_sections.py",
+  "analyst-iv-diagnose/tests/test_report.py"
+ ],
+ "collected_tests": 102,
+ "examples_passing": 64,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "report.py: a cited entry is cut at 300 characters, not after them (`>` became `>=`)",
+   "caught_by": "tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[300-characters-are-whole]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the cut length of a cited entry is 301, not 300",
+   "caught_by": "tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[301-are-cut]",
+   "caught": true
+  },
+  {
+   "change": "report.py: a cut entry has no `...` after it",
+   "caught_by": "tests/test_report_sections.py::test_the_text_of_a_cited_entry_is_cut_at_300_characters[301-are-cut]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the label of a cited entry is left out of its line",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: the text of a cited entry is not escaped",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "caught": true
+  },
+  {
+   "change": "report.py: a cite that is no entry of the ledger prints no line instead of raising",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_that_cites_what_the_ledger_lacks_is_not_printed_without_its_cites",
+   "caught": true
+  },
+  {
+   "change": "report.py: a sentence prints the entries as it cites them, a repeated cite twice (`distinct_cites` became `cites`)",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: the event of a sentence is not named in its line",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: the segment and the event of a sentence are not escaped",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the text of a sentence is not escaped",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: the fit line is written under every sentence that is not a recommendation, not under those of Reasons only",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[premise]",
+   "caught": true
+  },
+  {
+   "change": "report.py: Recommendations are printed in the order of the answer, not of their actions",
+   "caught_by": "tests/test_report_sections.py::test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_within_one",
+   "caught": true
+  },
+  {
+   "change": "report.py: Recommendations are printed in the opposite order of their actions",
+   "caught_by": "tests/test_report_sections.py::test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_within_one",
+   "caught": true
+  },
+  {
+   "change": "report.py: Recommendations of one action are printed in the opposite of the answer order",
+   "caught_by": "tests/test_report_sections.py::test_recommendations_come_in_the_order_of_their_actions_and_in_answer_order_within_one",
+   "caught": true
+  },
+  {
+   "change": "report.py: Reasons come before What coincides",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: Recommendations come before Conclusions",
+   "caught_by": "tests/test_report_sections.py::test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_cite",
+   "caught": true
+  },
+  {
+   "change": "report.py: the Premise comes after Where, not before What moved",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[premise]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the sentences of What moved are those of the section range",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[what-moved]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the sentences of Outside the usual range? are not printed",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[range]",
+   "caught": true
+  },
+  {
+   "change": "report.py: Not supported comes before Not shown",
+   "caught_by": "tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text",
+   "caught": true
+  },
+  {
+   "change": "report.py: Not supported is never written",
+   "caught_by": "tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text",
+   "caught": true
+  },
+  {
+   "change": "report.py: the table and the sentences of a section are not one blank line apart",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[what-moved]",
+   "caught": true
+  },
+  {
+   "change": "report.py: diagnosis.json holds no sentence",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: diagnosis.json lists no dropped sentence",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: a dropped sentence of diagnosis.json carries the message of its problems",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: a dropped sentence of diagnosis.json has no section",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: verification lists D1 to D18, not D1 to D19",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: verification lists no rule for a draft that was kept",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: diagnosis.json holds no closed sets",
+   "caught_by": "tests/test_report_sections.py::test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_and_place",
+   "caught": true
+  },
+  {
+   "change": "report.py: the rivals of an event are written as the rival objects, not as their keys",
+   "caught_by": "tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order",
+   "caught": true
+  },
+  {
+   "change": "report.py: the fits of an event are written as their state only",
+   "caught_by": "tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the closed sets are not appended to the Mapping block",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: an event that a product action may name is not marked offered",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a closed set with no value prints nothing, not `none`",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[a-set-with-no-value-and-a-word-of-a-file]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the words of a closed set are not escaped",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[a-set-with-no-value-and-a-word-of-a-file]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the ages come after the split_by dimensions in the closed sets",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the expect line gives the share percents for within_days",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the expect line allows only one relation",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the audit sources are left out of the closed sets",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a hypothesis about a segment reads the fit of the whole (scope `all`), not of its segment",
+   "caught_by": "tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-above-its-share-of-the-base]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the fit of a sentence about an event is recomputed from the entries, not the one of its gate",
+   "caught_by": "tests/test_report_sections.py::test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a hypothesis about an event with no prediction looks for a fit of `none` in the gate",
+   "caught_by": "tests/test_report_sections.py::test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the fit line of a hypothesis with no prediction does not say what would test it",
+   "caught_by": "tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-hypothesis-with-no-prediction-can-say-nothing]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the detail of a fit is not escaped",
+   "caught_by": "tests/test_report_sections.py::test_the_fit_of_a_sentence_about_an_event_is_the_fit_of_its_gate",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the fit line does not say that no entry was read",
+   "caught_by": "tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-withheld]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the check of a hypothesis is not escaped in the fit line",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the fit line leaves the cause kind out",
+   "caught_by": "tests/test_report_sections.py::test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-above-its-share-of-the-base]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a holdout is expected lower for a fall and higher for a rise",
+   "caught_by": "tests/test_report_sections.py::test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation[a-holdout-is-higher-for-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a pause is read as a holdout",
+   "caught_by": "tests/test_report_sections.py::test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation[a-pause-reads-the-same-for-a-rise]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the support line of a rollback names the duration in weeks, not the days",
+   "caught_by": "tests/test_report_sections.py::test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation[a-rollback-is-expected-back-inside-the-range]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the support line names the held-out share as the duration",
+   "caught_by": "tests/test_report_sections.py::test_the_support_line_of_a_run_check_is_written_from_its_check_and_its_expectation[a-holdout-is-higher-for-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the metric and the segment of the support line are not escaped",
+   "caught_by": "tests/test_report_sections.py::test_the_support_line_escapes_the_words_of_a_file",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a rule that failed twice is named twice",
+   "caught_by": "tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a dropped sentence is printed with its text",
+   "caught_by": "tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the place of a problem is not escaped",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[block-markers]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a dropped sentence is named without the place of its problems",
+   "caught_by": "tests/test_report_sections.py::test_the_sentences_that_were_dropped_are_named_by_rule_and_place_and_never_by_text",
+   "caught": true
+  },
+  {
+   "change": "tables.py: a character that draws as a blank is not escaped (`is_blank` is never asked)",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[control-zero-width-and-blank-looking]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the blocker lines are not printed when a draft was kept",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[premise]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the sentences of a run that has no draft are asked for from `None`",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[premise]",
+   "caught": true
+  },
+  {
+   "change": "report.py: a block with no line still puts a blank line between the blocks of a section",
+   "caught_by": "tests/test_report_sections.py::test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section[what-moved]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the closed sets are asked for from a run that has none",
+   "caught_by": "tests/test_report_sections.py::test_the_mapping_block_ends_with_the_closed_sets_of_the_run[every-set-and-the-events-that-are-offered]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the last blocker line is left out of Not shown when a draft was kept",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the line separator U+2028 is not escaped (`Zl` dropped from the escaped categories)",
+   "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: mapping_block shifts the base window with no guard (a base in the first week of year 1 ends in PeriodError)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the mapping of diagnosis.json shifts the base window with no guard",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "report.py: diagnosis.json writes the text `not available` where the window before the base does not exist, not null",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the Mapping line says nothing where the window before the base does not exist",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "Two rows of test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed (CR LF and U+2028 before the blocker line; the test went from 3 rows to 1 and its separator parameter and the LINE_SEPARATOR import were removed): they run the same escaping as the line feed row that stays. Evidence: dropping Zl from the escaped categories (U+2028 left alive) is refused by test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline], whose row holds CR LF, U+2028 and U+0085; test_report.py's a-separator-is-no-break row guards missing_blockers itself. All 63 hand-made changes are still refused after the cut.",
+  "No separate function that checks that every kept sentence appears verbatim in the final text: missing_blockers (unchanged, generic over the lines it is given) plus the pinned sentence lines and the JSON that holds the text as written cover it; nothing would break without such a function."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "support_line is written here (the contract's adder rule, the lead's relayed note and the task's late-imports paragraph name T24 for tables.fit_line, support_line and not_supported), against the first writer-note paragraph that said it was not added now; T29 now only adds data_needs_line and calls support_line.",
+  "No new function for 'every sentence that was kept appears verbatim': missing_blockers stays as T09 wrote it and the guarantee is held by the pinned sentence lines, the escaping of sentence text (a model line cannot stand for a blocker line) and the JSON holding the text as written.",
+  "tests/test_report.py is quoted again whole (58 tests, same count): its stand-ins for Dropped, Rival and Fit became real objects and its JSON expectations are asdict dictionaries.",
+  "The fit line label is lowercase `fit:` and the `or 'none'` defaults for cause kind and check were removed, since a kept hypothesis has both; the event path of fit_line uses the held fit of the event's gate.",
+  "The red run is one collection error (support_line import) plus two failures of test_report.py, not many behavioural failures, so Step 2 uses --continue-on-collection-errors.",
+  "collected_tests counts both test files (44 in test_report_sections.py, 58 in test_report.py); examples_passing is 64 rows of tests/data/rules (test_rules.py collects 65 items, one of them the structure test), whereas final.json asserts 65 and this task adds no row."
+ ],
+ "notes_for_later_tasks": [
+  "A subagent has no session-title tool: the parent renames the chat to '✅ [done] <original title>' (never stack prefixes).",
+  "T29 adds only data_needs_line and calls the existing tables.support_line(sentence, *, fall), which prints '  - support: ...'; it may add the planted() places of new model text to tests/test_report.py.",
+  "Diagnosis.closed, kept and dropped are typed (ClosedSets, DraftReport, Dropped); report._default still converts only Fraction, rivals and fits go through asdict.",
+  "tests/test_report_sections.py imports fixture and id_of from tests/rules_harness.py and the constants (BLANK_LOOKING, HOSTILE, INVISIBLE, headings, section, shape) from tests/test_report.py.",
+  "Every later task that adds a table function must add its call to render_markdown (in _blocks order) and a row to test_a_sentence_is_printed_in_its_own_section_after_the_tables_of_that_section.",
+  "verification.problems_left and verification.blockers_missing are written as empty lists; the pipeline tasks fill them.",
+  "check_imports.py must be run against main's slice 1 source (sandbox2/analyst-iv/src/analyst_iv), not the heavy tree, which lacks Response and text_block: 8 imports, 0 problems.",
+  "Mutation tooling is in work/T24 (mutate.py, mutations_list.py, mutations.json); it runs on a private copy so the live project is never mutated; mutate.py N reruns only change N and overwrites mut_results.json.",
+  "No git was run in the sandbox.",
+  "tables.window_before(base) is the one place that shifts a base window back 7 days for printing (the Mapping line and the mapping of diagnosis.json); it gives None where the shift leaves the calendar, printed as `not available` and written as null. Its test is the row no_window_before_the_base of tests/test_cli.py (T25's quote), not a test of this task."
+ ],
+ "unverified": [
+  "No model was called: the sentences are typed by hand, the verifier does not run on them, and a draft written by a real model was never printed by this code.",
+  "The Markdown (list layout of sentences and cites, fit:/support: labels, Not supported lines) was not run through a real renderer; those layouts are this plan's choices, the contract fixes only the headings and the words of the support line.",
+  "No section prints the support line, data-needs line, gate line or free-text notice yet; support_line is pinned as a function only.",
+  "A cite missing from the ledger raises KeyError and relies on the cite check having run first; no test runs both together.",
+  "The 63 hand-made changes are not exhaustive."
+ ]
+}

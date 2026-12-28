@@ -114,12 +114,13 @@ def test_the_case_through_the_command(capsys: pytest.CaptureFixture[str], tmp_pa
 class Case:
     """One way a run can end. `tail` is how stderr ends: its last lines each start with these, in
     this order. `files` is what --out then holds: the two files and nothing else, or None for not
-    even the folder."""
+    even the folder. `holds` is a text that a written file must hold, as (file name, text)."""
 
     argv: list[str]
     status: int
     tail: tuple[str, ...]
     files: list[str] | None
+    holds: tuple[tuple[str, str], ...] = ()
 
 
 def needs_answers(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
@@ -127,6 +128,29 @@ def needs_answers(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     files = edited(file_set("A"), "header", without("as_of:"), tmp)
     line = f"status: needs_answers; wrote diagnosis.md, diagnosis.json to {out}"
     return Case(command(files, out), 5, (line,), BOTH_FILES)
+
+
+def no_window_before_the_base(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """Both windows in the first week of year 1: the base is not the current window moved back, so
+    the run asks (5), and the window before the base leaves the calendar, which both files say
+    instead of ending in a bug (3)."""
+
+    def move(text: str) -> str:
+        return text.replace("2026-11-23..2026-11-29", "0001-01-01..0001-01-07").replace(
+            "2026-11-16..2026-11-22", "0001-01-01..0001-01-07"
+        )
+
+    files = edited(file_set("A"), "header", move, tmp)
+    line = f"status: needs_answers; wrote diagnosis.md, diagnosis.json to {out}"
+    holds = (
+        (
+            "diagnosis.md",
+            "- windows: current 0001-01-01..0001-01-07 (0001-W01); base 0001-01-01..0001-01-07"
+            " (0001-W01); the window before it not available\n",
+        ),
+        ("diagnosis.json", '"before": null'),
+    )
+    return Case(command(files, out), 5, (line,), BOTH_FILES, holds)
 
 
 def unreadable_input(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
@@ -162,6 +186,36 @@ def unwritable_out(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     return Case(command(file_set("A"), tmp / "a-file" / "out"), 2, tail, None)
 
 
+def forged_status_line(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """Two cells that hold a line feed and the words of a status line: the message and each problem
+    stay on one line, so that no line of stderr starts with `status:` but the last of a run that
+    wrote its files."""
+    forged = "status: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged"
+
+    def edit(text: str) -> str:
+        lines = text.splitlines()
+        for row in (1, 2):
+            lines[row] = lines[row].rsplit(",", 1)[0] + f',"{row}\n{forged}"'
+        return "\n".join(lines) + "\n"
+
+    files = edited(file_set("A"), "breakdown", edit, tmp)
+    tail = (
+        f"analyst-iv-diagnose: error: breakdown.csv: 2 cell(s) cannot be read; first: "
+        f"breakdown.csv: row 2, column value: 1 {forged}",
+        f"  - breakdown.csv: row 2, column value: 1 {forged}",
+        f"  - breakdown.csv: row 3, column value: 2 {forged}",
+    )
+    return Case(command(files, out), 2, tail, None)
+
+
+def control_characters_in_a_flag(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """A cursor-move sequence and a bell in a flag that the message repeats: they are written as
+    \\uXXXX, so that nothing a terminal would act on is printed."""
+    argv = command(file_set("A"), out, "--current", "2026-11-23..\x1b[2K\x07")
+    tail = ("analyst-iv-diagnose: error: --current: 2026-11-23..\\u001b[2K\\u0007 is not ",)
+    return Case(argv, 2, tail, None)
+
+
 def internal_error(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     """A bug in the pipeline: not a bad input, so not 2."""
 
@@ -189,13 +243,30 @@ def no_model_with_a_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> C
     return Case(argv, 2, tail, None)
 
 
-def unreadable_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
-    """A replay file that is not there: the model side failed, which is a 4, and nothing is
-    written."""
-    argv = modelled(file_set("A"), out, "--replay", str(tmp / "missing.json"))
-    missing = tmp / "missing.json"
-    tail = (f"analyst-iv-diagnose: error: {missing}: cannot be read as a replay file: ",)
+def replay_that_cannot_be_read(tmp: Path, out: Path, text: str | None) -> Case:
+    """The model side failed, which is a 4, and nothing is written: no file at all with None,
+    else a file that holds this text."""
+    replay = tmp / "replay.json"
+    if text is not None:
+        replay.write_text(text)
+    argv = modelled(file_set("A"), out, "--replay", str(replay))
+    tail = (f"analyst-iv-diagnose: error: {replay}: cannot be read as a replay file: ",)
     return Case(argv, 4, tail, None)
+
+
+def unreadable_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """A replay file that is not there."""
+    return replay_that_cannot_be_read(tmp, out, None)
+
+
+def replay_nested_too_deep(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """Brackets nested deeper than the parser reads: a hostile file, and not a bug."""
+    return replay_that_cannot_be_read(tmp, out, "[" * 200_000)
+
+
+def replay_with_a_huge_integer(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
+    """An integer of more than 4,300 digits, which Python refuses to read."""
+    return replay_that_cannot_be_read(tmp, out, '{"mapping": [' + "9" * 5000 + "]}")
 
 
 @pytest.mark.parametrize(
@@ -203,13 +274,18 @@ def unreadable_replay(tmp: Path, out: Path, patch: pytest.MonkeyPatch) -> Case:
     [
         needs_answers,
         needs_answers_with_a_replay,
+        no_window_before_the_base,
         unreadable_input,
         unreadable_input_once,
         out_name_too_long,
         unwritable_out,
+        forged_status_line,
+        control_characters_in_a_flag,
         internal_error,
         no_model_with_a_replay,
         unreadable_replay,
+        replay_nested_too_deep,
+        replay_with_a_huge_integer,
     ],
     ids=lambda build: build.__name__,
 )
@@ -229,8 +305,13 @@ def test_exit_statuses(
     lines = stderr.splitlines()[-len(case.tail) :]
     assert len(lines) == len(case.tail), stderr
     assert all(line.startswith(start) for line, start in zip(lines, case.tail, strict=True)), stderr
+    # `status:` starts the last line of the runs that wrote their files (0, 1 and 5) and no other.
+    status_lines = [line for line in stderr.splitlines() if line.startswith("status:")]
+    assert len(status_lines) == (case.status in (0, 1, 5)), stderr
     written = sorted(path.name for path in out.iterdir()) if out.exists() else None
     assert written == case.files
+    for name, text in case.holds:
+        assert text in (out / name).read_text(encoding="utf-8")
 
 
 def test_what_argparse_refuses_is_status_2(capsys: pytest.CaptureFixture[str]) -> None:

@@ -1,0 +1,92 @@
+{
+  "lens": "pipeline",
+  "findings": [
+    {
+      "id": "R1-01",
+      "severity": "major",
+      "task": "T25",
+      "claim": "The final-text check holds only blocker lines. CONTRACT.md 4.4 also requires tables.free_text_notice() in must_hold when a kept sentence has kind acts (a missing notice is a bug, exit 3). The built run_diagnosis has no such branch, and no later task is named to add it.",
+      "evidence": "diagnose.py:223 `must_hold = tuple(blocker_line(blocker) for blocker in blockers_printed(prepared.gates))`; CONTRACT.md line 446: 'must_hold is blocker_line(b) ... then tables.free_text_notice() when a kept sentence has kind acts'. `grep -c must_hold later.md` (final.json T26..T38 dump) = 0. `grep -n free_text_notice later.md` hits only T28 (line 208 behaviour [2]: 'printed by tables and a text without it is reported missing by missing_blockers', i.e. tested on missing_blockers directly) and T29 (line 307 prose). No src file defines free_text_notice yet (grep over src: no hit). T27/T32/T34 edit diagnose.py for events/players/retention only. Mutation probe: replacing missing_blockers by a function that returns () is killed by tests/test_diagnose.py::test_a_final_text_that_leaves_out_a_blocker_line_is_a_bug, but that test only covers blocker lines.",
+      "fix": "Name the wiring in T28 (the task that creates free_text_notice and owns behaviour [2]): in run_diagnosis add `*( (free_text_notice(),) if any(s.kind == 'acts' ... for s in diagnosis.kept) else () )` to must_hold, with one pipeline test (a kept free-text action, notice removed from the rendered text, exit 3). Until then the only guard of the notice is the report renderer.",
+      "file": "src/analyst_iv_diagnose/diagnose.py:223"
+    },
+    {
+      "id": "R1-02",
+      "severity": "minor",
+      "task": "T25",
+      "claim": "verify_reasons.conditions_on_kept_set is a stub returning () that run_draft calls every round, and no later task names it. T28 and T29 both put conditions 5 and 7 'on the final kept set' inside check_reasons, which verify(kept) already re-runs every round, so the hook is either dead or will be filled twice.",
+      "evidence": "verify_reasons.py:205 `def conditions_on_kept_set(report, gates) -> tuple[Problem, ...]` returns (); verify.py:103 `while left := (*verify(kept, ledger, gates, closed), *conditions_on_kept_set(kept, gates))`. `grep -c conditions_on_kept_set later.md` = 0 (T26..T38 assertions, behaviours_guarded and writer_notes). relay.md line 123 and 170 say 'T29/T30 fill it in'. T28 behaviour [10] (later.md line 204): 'conditions 1 to 4 and 6 before the draft, 5 and 7 on the final kept set'; T29 note (line 307): 'condition 7 is the order rule below', written into run_check/product_action in check_reasons. Nothing in T29's assertions fails if the body stays ().",
+      "fix": "Decide in the plan: either T29 states 'conditions_on_kept_set returns the condition 5/7 problems of the kept set' and adds a run_draft test where dropping an investigate sentence drops the dependent action (the real cascade), or delete the hook and its fake-based test in T25's test files and let check_reasons carry the rule.",
+      "file": "src/analyst_iv_diagnose/verify_reasons.py:205"
+    },
+    {
+      "id": "R1-03",
+      "severity": "minor",
+      "task": "T25",
+      "claim": "The call site `has_brief=\"brief\" in request.paths` in run_diagnosis is not pinned by any test: a run with no brief sends the model a draft schema that offers the premise section, and the whole offline suite still passes.",
+      "evidence": "Mutation (pytest plugin outside the project, patching diagnose.closed_sets to force has_brief=True): `pytest -p mut_a tests/test_end_to_end.py tests/test_diagnose.py tests/test_cli.py tests/test_verify.py -q` -> '59 passed'. Direct probe (p10_nobrief_request.py, recording proposer, no brief): 'system equal: True content equal: True schema equal: False; premise in schema (real): False | (mutant): True'. tests/test_draft.py:666 pins closed_sets itself, test_end_to_end.py:93 builds its expected closed sets by calling closed_sets directly, and ReplayProposer ignores the request, so the diagnose.py:196 argument is never compared.",
+      "fix": "One test through run_diagnosis with a recording proposer: no-brief draft request has no 'premise' in schema.sections, with-brief request has it. Replaces nothing; about 10 lines.",
+      "file": "src/analyst_iv_diagnose/diagnose.py:196"
+    },
+    {
+      "id": "R1-04",
+      "severity": "minor",
+      "task": "T25",
+      "claim": "An unreadable --replay file ends the run with exit 4 and nothing written even when the inputs are bad (should be 2) or incomplete (should be 5), because the proposer is built before any input is read. CONTRACT.md 1.3 step 3 says the proposer is made only when a model step can run.",
+      "evidence": "cli.py:146 `_proposer(args)`, called at cli.py:185 as an argument of run_diagnosis, reads the replay file eagerly. Probe K2 (header with `current` removed, replay file not JSON): exit 4, 'out exists False'. Same header with a valid replay: exit 5, both files written (K1). Probes I1..I4 (missing file, not JSON, a list, stage key not a list): all exit 4, nothing written. tests/test_cli.py pins only the valid-inputs case (unreadable_replay, needs_answers_with_a_replay).",
+      "fix": "Pass a factory (or a lazy ReplayProposer.from_file) to run_diagnosis and call it at the first model step; add one parametrized row to the unreadable-replay test with an incomplete header expecting 5.",
+      "file": "src/analyst_iv_diagnose/cli.py:146"
+    },
+    {
+      "id": "R1-05",
+      "severity": "minor",
+      "task": "T24",
+      "claim": "Provenance contradicts itself on a run stopped after the premise call: 'Model calls' lists the premise attempt while 'Answers' says none were used, and the JSON stamps replay_origin hand-written on a stopped run where no replay answer was used.",
+      "evidence": "Probe P5 (brief padded so that the first prepare is 397,037 characters and the premise quotes push the ledger past the 400,000 limit): exit 5 path, status needs_answers, one propose call; Provenance prints 'Model calls: mapping attempt 1' beside 'Answers: none were used; the run stopped for answers.' (report.py:73 _ANSWER_WORDS['stopped'], printed at report.py:295). Probe K1 (incomplete header, valid replay): JSON replay_origin 'hand-written' although no answer was read.",
+      "fix": "Word 'stopped' from the logs (say 'the run stopped for answers after the premise' when logs is non-empty) or document both strings as intended; a one-row test for the ledger-limit stop.",
+      "file": "src/analyst_iv_diagnose/report.py:73"
+    },
+    {
+      "id": "R1-06",
+      "severity": "nit",
+      "task": "T25",
+      "claim": "The end-to-end helpers (case_run, with_ids, written, command) are fixed to file set A and the roles header/brief/breakdown, and test_every_flag_reaches_the_request has fixed rows. T27, T32 and T34 add --changelog, --players and --retention but do not list tests/test_cli.py in modifies_existing, and T36 plans a retention replay on sets B and C through 'the harness resolver'.",
+      "evidence": "tests/test_end_to_end.py:80-110 (case_run builds paths for set A only; with_ids calls case_run(brief)); relay.md line 174 says any new CLI test that does not use test_cli's autouse NoLiveModel fixture builds the live AnthropicProposer (the conftest guard makes it fail, not call out); later.md T27/T32/T34 modifies_existing list cli.py but not tests/test_cli.py.",
+      "fix": "Give case_run and command a `case` and `roles` parameter in T27 (the first task that needs them) and list tests/test_cli.py in the three flag tasks; a one-line row each in test_every_flag_reaches_the_request.",
+      "file": "tests/test_end_to_end.py:80"
+    },
+    {
+      "id": "R1-07",
+      "severity": "nit",
+      "task": "T24",
+      "claim": "Not supported prints each sentence's failing lines twice when two problems carry the same code and place (identical '[D2] S2' lines), and messages name flags that do not exist until T27 and T34.",
+      "evidence": "Probe B (never clean, 3 bad answers): exit 1, 'trimmed (1 sentence(s) not supported)'; diagnosis.md Not supported: '- S2 (where): rules D2' then '  - [D2] S2' printed twice. The writers already list the --changelog wording in their unverified list; the headline: retention message with a --retention flag was not run (see not_checked).",
+      "fix": "Dedupe problems by (code, where, message) in _dropped rendering, or accept as contract-literal and say so in the task note.",
+      "file": "src/analyst_iv_diagnose/report.py"
+    }
+  ],
+  "checked_ok": [
+    "Order and call count: 1 premise step (brief given, model on, not stopped) then 1 draft step; worst case probe P8 (premise garbage x2 then good, draft bad x5 offered): exactly 6 propose calls (3 mapping + 3 draft), no 7th. Bound holds by construction (DEFAULT_MAX_REPAIRS=2, one premise and one draft loop). 1 probe.",
+    "Sanity run through the real command as a subprocess (python -m analyst_iv_diagnose, replay of own sentences): exit 0, stdout empty, stderr 'mapping attempt 1: no problems', 'draft attempt 1: no problems', status line; JSON status ok, replay_origin hand-written; Provenance lines equal stderr. Settles the writers' 'no real subprocess run' item. 1 probe.",
+    "Two repairs (2 bad then good): exit 0, 3 draft attempts, progress lines equal Provenance lines ('2 problem(s) to repair', '2', 'no problems'). Premise garbage then good: exit 0 and the same equality for 'mapping attempt 1: 1 problem(s) to repair'. 2 probes.",
+    "Never clean (3 bad answers): exit 1, 'trimmed (1 sentence(s) not supported)', kept S1,S3,S4, dropped S2 with codes in JSON, report still written with the 7 blocker lines in Not shown. All sentences dropped: exit 1, kept [], blockers still printed. 2 probes.",
+    "Cascade drop (wrong figure S1 citing only change_pct, conclusion S3 citing the same entry): exit 1, 'trimmed (2 sentence(s) not supported)'; S3 is dropped in a later round (D1), both in JSON dropped (id/section/codes+where only, no text); raw text stays in attempts[].answer; progress lines show only the first-round problem count, as designed. 1 probe.",
+    "Empty answer x3: exit 4, 'still has the wrong structure after 3 attempt(s) ... the answer holds no sentence', out folder not created; empty then good: exit 0 with 2 attempts. Wrong-stage answers: draft stage given the mapping object x3 exit 4, mapping stage given the draft object with no further answer exit 4 'the replay has no further mapping response', nothing written. 4 probes.",
+    "Hostile model answers (p9): 4300+ digit integer, 200,000-deep array, deep object, NaN, lone surrogate, null root, empty string, in both the draft and the mapping stage: all exit 4 with a structure message, no traceback, nothing written. 11 probes.",
+    "No brief: exit 0, only a draft attempt, a mapping answer left in the replay is unused silently, premise_state 'no brief'. --no-model with --replay: exit 2 first, nothing written. --no-model with brief: exit 0, sentences [], replay_origin null, closed_sets not printed, Answers 'none were asked (--no-model)'; --no-model --model x: model ignored, exit 0; --no-model no brief exit 0. 5 probes.",
+    "Needs-answers (header without current): with a valid replay exit 5, both files written, run stopped, no model call; without replay exit 5. Replay file errors (missing, not JSON, list, stage key not a list, misspelt stage key): all exit 4, nothing written. 7 probes.",
+    "Fence rule: hostile sentinel words in metric, segments, definition and brief across 4 requests (1 mapping + 3 draft incl. 2 repair rounds): no file-written word outside a fence in system or content; repair request = the original request + exactly one fenced feedback block, not cumulative. 1 probe (4 requests).",
+    "Seven contract changes (status/T25.result.json, CONTRACT.md 14 item 10 (a)-(e)): checked each against the code (on_attempt Callable[[str], None]; build_request(ledger, gates, closed); drop_failed one round with the until-stable loop in run_draft; status trimmed -> exit 1; run_diagnosis asks premise then draft; --replay one file; stage 'mapping'); all consistent. Closed sets are not printed for a run with no draft step, as CONTRACT 9.1 says.",
+    "Dropped sentences and blockers: JSON dropped lists every dropped id; blocker lines are checked in the final text (must_hold from blockers_printed); mutation 'missing_blockers always returns ()' is killed by tests/test_diagnose.py::test_a_final_text_that_leaves_out_a_blocker_line_is_a_bug. 1 mutation.",
+    "Plug-in points for T27, T28, T32, T34: prepare() already calls compute_gates(events=()) and gate_facts last (ids do not move), _read_premise passes events=() and retention=None (named in relay for T27/T34), _ROLE_FLAGS takes one line per new flag, DiagnoseRequest.paths is by role; T28's claim that diagnose.py need not change for gate entries is true. Reading only; verified against the built code.",
+    "Cost and time: prepare takes 0.01 s, verify of the 14-sentence clean draft 0.011 s per call; tests/test_cli.py 25 passed in 16.2 s; tests/test_end_to_end.py + test_verify.py + test_tamper.py 17 passed in 16.8 s. All sentences carry where=sentence.id (structure errors where='answer'), so drop_failed can always drop; the 'problems but nothing droppable' RuntimeError was not reachable by any probe."
+  ],
+  "not_checked": [
+    "The live AnthropicProposer path (network and model): deliberately not run; never built by any test (writers' own item, not settled).",
+    "Replays are hand-written; real drafts' repair and drop rates, and the false-reject rate of the word classes, are unmeasured until T38.",
+    "headline: retention header: diagnose.prepare reads inputs.tables['breakdown'] unconditionally after _refuse_roles, so a retention headline with no --breakdown would KeyError once --retention exists; I did not run it (flag does not exist) and T34 names 'the headline mode' for diagnose.py without saying this line. Not a finding without a run.",
+    "conditions_on_kept_set conditions 5 and 7, the free-text notice, kind acts end to end, events, retention and players in the pipeline: not built, cannot be produced before T28/T29/T32/T34.",
+    "Race between the two prepare() reads of the input files (files changed mid-run): not tried.",
+    "The tamper rows the design lists (a number, a segment, a window, a direction word, a share word, a cite): T25 built 3 and documented the cut; I did not probe the 3 cut rows."
+  ]
+}

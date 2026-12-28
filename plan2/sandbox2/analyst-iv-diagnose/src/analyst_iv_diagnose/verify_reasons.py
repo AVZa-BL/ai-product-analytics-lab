@@ -2,16 +2,17 @@
 stands only in its place, and an action is one that the gates allow and is typed as its kind
 needs.
 
-D15: a hypothesis has a cause kind, a check that investigates (split, break location, audit or
-read a source of that kind, never a product test) and a `predicts` that its cause kind allows; an
-acquisition declares no event, any other cause kind declares an event of its own kind, and an
-instrumentation hypothesis declares an event that admits one. D15 placement: `check` stands in a
-hypothesis and in the `split_by` investigation, `predicts` in a hypothesis, `cause_kind` in a
-hypothesis and in an action. D16: the action is among those the gates allow; a `split_by`
-investigation is kind `describes` with `cause_kind` and `predicts` none, every other investigation
-is a hypothesis, and after `definition_or_tracking_change` failed only an audit and a read of a
-source investigate; the actions that ask for data, mend it or monitor take no cause kind and no
-expectation.
+D15: the text of a sentence of `reasons` is `<subject> is one hypothesis for <object>.`, one phrase
+on each side of the frame and no second clause, so that no other claim stands in it; a hypothesis
+has a cause kind, a check that investigates (split, break location, audit or read a source of that
+kind, never a product test) and a `predicts` that its cause kind allows; an acquisition declares no
+event, any other cause kind declares an event of its own kind, and an instrumentation hypothesis
+declares an event that admits one. D15 placement: `check` stands in a hypothesis and in the
+`split_by` investigation, `predicts` in a hypothesis, `cause_kind` in a hypothesis and in an action.
+D16: the action is among those the gates allow; a `split_by` investigation is kind `describes` with
+`cause_kind` and `predicts` none, every other investigation is a hypothesis, and after
+`definition_or_tracking_change` failed only an audit and a read of a source investigate; the actions
+that ask for data, mend it or monitor take no cause kind and no expectation.
 
 What an event has to pass to be acted on (its seven conditions, the order of the investigations
 before a product action, the words of a free-text action) is read when an event has a gate. A
@@ -20,6 +21,7 @@ problem line starts with the words that name its fault, which the rows of the ru
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Final, cast
 
@@ -38,6 +40,10 @@ from analyst_iv_diagnose.parameters import EVENT_KINDS, EventKind
 from analyst_iv_diagnose.problems import Problem
 
 _PLAIN_ACTIONS: Final = ("provide_data", "rerun_when_complete", "fix_tracking", "monitor")
+_FRAME: Final = " is one hypothesis for "
+# What opens a second clause: a semicolon, a colon, or a comma or full stop that no digit follows
+# (`1,234` and `12.07` are one figure, and `iOS 3.4` is one name).
+_CLAUSE: Final = re.compile(r"[;:]|[,.](?!\d)")
 _Line = tuple[str, str]
 
 
@@ -96,9 +102,22 @@ def _event(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
     return []
 
 
+def _shape(sentence: Sentence) -> list[_Line]:
+    """D15: the text is `<subject> is one hypothesis for <object>.` and no more: both phrases are
+    there, neither holds the frame again or a second clause, and a full stop ends the text."""
+    subject, _, rest = sentence.text.partition(_FRAME)
+    phrases = (subject, rest.removesuffix("."))
+    shaped = rest.endswith(".") and all(
+        phrase.strip() and _FRAME not in phrase and not _CLAUSE.search(phrase) for phrase in phrases
+    )
+    said = "shape: write `<subject> is one hypothesis for <object>.` with a subject, an object "
+    return [] if shaped else [("D15", said + "and no second clause")]
+
+
 def _reason(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
-    """D15: the shape of a hypothesis, read against the row of its cause kind."""
-    lines: list[_Line] = []
+    """D15: the text of a reason and the typed fields of a hypothesis, read against the row of
+    its cause kind."""
+    lines = _shape(sentence) if sentence.section == "reasons" else []
     verb, _, source = (sentence.check or "").partition(" ")
     if sentence.check is None:
         lines.append(("D15", "a hypothesis needs a check: the investigation that would test it"))

@@ -1,0 +1,54 @@
+[
+ {
+  "id": "fence/R1-02",
+  "lens": "fence",
+  "task": "T25",
+  "file": "src/analyst_iv_diagnose/cli.py",
+  "severity_reviewer": "minor",
+  "claim": "File words reach stderr raw in exit-2 messages: a line feed inside a quoted CSV cell or column name lets a file forge a line that starts with 'status: ok; wrote ...'. CONTRACT.md 1.5 reserves the status line for exits 0, 1 and 5.",
+  "evidence_reviewer": "probe3_stderr.py case 1: breakdown cell \"12\\nstatus: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged\" -> exit 2, last stderr line `status: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged uses a decimal comma; write it with a point`. probe9_dim_stderr.py: column name 'platform\\nstatus: ok; wrote ... /tmp/forged' with a base window summing to 0 -> exit 2, stderr 'analyst-iv-diagnose: error: platform' then a line starting 'status: ok; wrote ... /tmp/forged: the total of the base window is 0, so no share is defined'.",
+  "fix_suggested": "In cli._say, pass every InputError text and problem line through one_line plus a control-character escape, so one message is one stderr line and none can start with 'status:'.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v2_stderr.py through the real command: a quoted breakdown cell '12\\nstatus: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged' gives exit 2 and a stderr line that starts with 'status: ok; wrote diagnosis.md, diagnosis.json to /tmp/forged uses a decimal comma; write it with a point' (clean_text keeps line feeds, and ESC/CR are stripped, so only the line feed gets through). CONTRACT.md 1.5 lists the status forms only for exits 0, 1 and 5 and calls the stderr forms exact, though it never says 'reserved'; exit code and files are unaffected, so it only matters to a script that greps stderr. The second probe of the reviewer (column name with a line feed) did not fail in my case: the base-sum-zero setup was not reproduced, the first one is enough.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ },
+ {
+  "id": "fence/R1-03",
+  "lens": "fence",
+  "task": "T25",
+  "file": "src/analyst_iv_diagnose/cli.py",
+  "severity_reviewer": "minor",
+  "claim": "A hostile or corrupt replay file ends in exit 3 (internal error) instead of exit 4. ReplayProposer.from_file catches only OSError, UnicodeDecodeError and JSONDecodeError; json.load can also raise RecursionError and ValueError (integer over 4300 digits). Section 14 / exit table puts an unusable replay under 4.",
+  "evidence_reviewer": "probe6_cli.py: replay of 200k nested '[' -> `exit 3  internal error: RecursionError: maximum recursion depth exceeded while decoding a JSON array`. Replay with a 5000-digit integer -> `exit 3 ... ValueError: Exceeds the limit (4300 digits)`. Nested objects inside an item also exit 3. Replay that is a directory, missing, or non-UTF-8 -> exit 4 (correct).",
+  "fix_suggested": "Catch (RecursionError, ValueError) around ReplayProposer.from_file in cli._proposer and re-raise as ProposerError (exit 4); the draft.parse_report path already does this.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v3_replay.py through the command: a replay of 200,000 '[' gives exit 3 'internal error: RecursionError', and {\"mapping\": [<5000 digits>]} gives exit 3 'ValueError: Exceeds the limit (4300 digits)'; not-JSON, non-UTF-8 and object-of-non-lists give exit 4. main's ReplayProposer.from_file catches only OSError, UnicodeDecodeError and JSONDecodeError, and CONTRACT.md 1.3 step 3 says a replay that cannot be read is a ProposerError (exit 4); draft.parse_report and premise._parse already catch (ValueError, RecursionError) for the same reason. The reviewer's 'nested objects inside an item also exit 3' did not reproduce at depth 3000 (exit 4); the two cases above are enough. Fix belongs in cli._proposer since analyst_iv is read-only.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ },
+ {
+  "id": "fence/R1-04",
+  "lens": "fence",
+  "task": "T25",
+  "file": "src/analyst_iv_diagnose/cli.py",
+  "severity_reviewer": "minor",
+  "claim": "An --out that cannot be written is found only after the paid model calls. The cli docstring says a run that cannot be written must not be paid for, but the cheap checks only test 'exists and is not a directory' and 'already holds results'.",
+  "evidence_reviewer": "probe7_paid.py with a recording proposer: --out /proc/diag and --out <regular file>/x each ran 'model calls made before the failure: [mapping, draft]' and then exit 2 ([Errno 2] ... / [Errno 20] Not a directory). A dangling-symlink --out ran both calls, then exit 2 '[Errno 17] File exists'. (Root sandbox: a chmod-based case could not be reproduced.)",
+  "fix_suggested": "Before the first model call, find the nearest existing ancestor of --out and check it is a directory with os.access(W_OK|X_OK); refuse a dangling symlink and a file ancestor with exit 2.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v4_paid.py (cli.main with a recording ReplayProposer on the clean replay): --out <regular file>/x, a dangling symlink and /proc/diag each give exit 2 after ['mapping','draft'] were both asked; the control with a good --out also asks both. It is not a contract break, since CONTRACT.md 1.3 step 2 lists exactly the three cheap checks the code does and step 5 makes a write OSError exit 2; the defect is that the comment at cli.py line 161 and the module docstring promise 'a run that cannot be written must not be paid for', which is not true. Under the house rule 'keep as little as possible' the smaller fix is to reword that sentence; the writability probe is optional.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ },
+ {
+  "id": "fence/R1-05",
+  "lens": "fence",
+  "task": "T25",
+  "file": "src/analyst_iv_diagnose/tables.py",
+  "severity_reviewer": "minor",
+  "claim": "render_markdown raises PeriodError on a header whose base window starts in year 0001, so the command ends in exit 3 although run_diagnosis returned needs_answers (a question the user can fix). tables.mapping_block calls header.base.shifted(-7) with no guard; periods.build_windows guards the same call.",
+  "evidence_reviewer": "probe14 / probe19_trace.py: header current and base both 0001-01-01..0001-01-07, --no-model -> run_diagnosis status needs_answers ['header.base'], then render_markdown raises `tables.py line 283, in mapping_block: header.base.shifted(-7) ... PeriodError: 0001-01-01..0001-01-07 moved by -7 days leaves the calendar`; CLI: exit 3 'internal error: PeriodError'. Also probe13: a .docx with a corrupt deflate stream gives exit 3 'internal error: error: Error -3 while decompressing data: invalid code lengths set' (readers/docx.py catches BadZipFile but not zlib.error); expected exit 2.",
+  "fix_suggested": "In mapping_block, show 'not available' when shifted(-7) raises PeriodError. Add zlib.error to the except tuple in readers/docx.py (earlier task, reachable through the command).",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v5_dates.py through the command: header current and base both 0001-01-01..0001-01-07, and also current 0001-01-08 / base 0001-01-01, with --no-model, give exit 3 'internal error: PeriodError: 0001-01-01..0001-01-07 moved by -7 days leaves the calendar'; tables.py line 283 and report.py line 348 call header.base.shifted(-7) unguarded, while periods.build_windows guards the same call. A hand-built .docx whose deflate stream is corrupted gives exit 3 'internal error: error: Error -3 while decompressing data', a truncated one gives exit 2; readers/docx.py catches BadZipFile, KeyError, NotImplementedError, RuntimeError but not zlib.error. CONTRACT.md 1.4 defines exit 3 as a bug, so both are wrong exits, the docx one on a realistic damaged file.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ }
+]

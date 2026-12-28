@@ -1,0 +1,79 @@
+[
+ {
+  "task": "T25",
+  "change": "cli.py: _say does not make a message one line (one_line left out: a line feed is written as \\u000a instead of a space)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[forged_status_line]",
+  "caught": true,
+  "tail": "1 failed, 8 passed in 14.35s"
+ },
+ {
+  "task": "T25",
+  "change": "cli.py: _say writes no control character as \\uXXXX (_controls left out)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[control_characters_in_a_flag]",
+  "caught": true,
+  "tail": "1 failed, 9 passed in 17.22s"
+ },
+ {
+  "task": "T25",
+  "change": "cli.py: _say prints the line as it is (the printer as it was before the fix)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[forged_status_line]",
+  "caught": true,
+  "tail": "1 failed, 8 passed in 15.09s"
+ },
+ {
+  "task": "T25",
+  "change": "cli.py: _proposer does not catch the ValueError of an integer of over 4,300 digits",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[replay_with_a_huge_integer]",
+  "caught": true,
+  "tail": "1 failed, 14 passed in 14.42s"
+ },
+ {
+  "task": "T25",
+  "change": "cli.py: _proposer does not catch the RecursionError of brackets nested too deep",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[replay_nested_too_deep]",
+  "caught": true,
+  "tail": "1 failed, 13 passed in 15.07s"
+ },
+ {
+  "task": "T25",
+  "change": "cli.py: a refusal prints a `status:` line before its message (not the last line, so the tail of stderr still matches)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_model_with_a_replay]",
+  "caught": true,
+  "tail": "1 failed, 11 passed in 13.98s"
+ },
+ {
+  "task": "T24",
+  "change": "tables.py: mapping_block shifts the base window with no guard (a base in the first week of year 1 ends in PeriodError)",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 14.28s"
+ },
+ {
+  "task": "T24",
+  "change": "report.py: the mapping of diagnosis.json shifts the base window with no guard",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 15.53s"
+ },
+ {
+  "task": "T24",
+  "change": "report.py: diagnosis.json writes the text `not available` where the window before the base does not exist, not null",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 15.37s"
+ },
+ {
+  "task": "T24",
+  "change": "tables.py: the Mapping line says nothing where the window before the base does not exist",
+  "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 15.91s"
+ },
+ {
+  "task": "T02",
+  "change": "readers/docx.py: zlib.error is not caught with the other damage errors",
+  "caught_by": "tests/test_reader_docx.py::test_a_file_that_is_not_a_word_brief_is_refused_with_the_fix[damaged-stream]",
+  "caught": true,
+  "tail": "1 failed, 6 passed in 0.03s"
+ }
+]

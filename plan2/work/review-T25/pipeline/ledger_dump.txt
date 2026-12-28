@@ -1,0 +1,152 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-it4yjr_4
+rows 126 case rows compared 42 differences 0
+E1 paragraph 1 => # DAU drop in week 48 
+E2 paragraph 2 => Daily active players (DAU) fell 8% week over week: the dashboard shows the week of 2026-11-23 to 202 
+E3 line 1 => Daily active players 
+E4 line 2 => distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean 
+E5 line 3 => 2026-11-23..2026-11-29 
+E6 line 4 => 2026-11-16..2026-11-22 
+E7 line 5 => week_over_week 
+E8 line 6 => mean 
+E9 line 7 => 2026-12-01 
+E10 line 8 => UTC 
+E11 line 9 => D1 retention of installs 
+E12 line 10 => on 
+E13 line 11 => any session 
+E14 line 12 => install 
+E15 line 13 => all_installs 
+E16 line 14 => calendar 
+E17 line 15 => 0 
+E18 line 16 => 1 
+E19 line 17 => at least one session on the UTC calendar day 
+E20 line 18 => the UTC date of the first session 
+E21 parameters|name="n_min"|stat="value" => 4 
+E22 parameters|name="p_min_act"|stat="value" => 0.1 
+E23 parameters|name="p_reference"|stat="value" => 5.0 
+E24 parameters|name="k_weeks"|stat="value" => 4 
+E25 parameters|name="L"|stat="value" => 14 
+E26 parameters|name="share_floor"|stat="value" => 10.0 
+E27 parameters|name="gross_floor"|stat="value" => 10.0 
+E28 parameters|name="move_floor"|stat="value" => 10.0 
+E29 parameters|name="top_segments"|stat="value" => 10 
+E30 parameters|name="contrast_min_days"|stat="value" => 7 
+E31 parameters|name="max_cites"|stat="value" => 16 
+E32 parameters|name="max_sentences"|stat="list" => premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 
+E33 parameters|name="funnel_steps_max"|stat="value" => 6 
+E34 parameters|name="change_log_max"|stat="value" => 30 
+E35 parameters|name="read_source"|stat="list" => acquisition_calendar, marketing_calendar, holiday_calendar, release_notes, sdk_changelog, store_list 
+E36 parameters|name="instrumentation_audit"|stat="list" => sdk_changelog, server_logs, tracking_plan 
+E37 parameters|name="share_percent"|stat="list" => 5%, 10%, 20% 
+E38 parameters|name="duration_weeks"|stat="list" => 1, 2, 4 
+E39 parameters|name="within_days"|stat="list" => 7, 14, 28 
+E40 parameters|name="event_kinds"|stat="list" => release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change 
+E41 window|win="W1"|stat="dates" => base 2026-11-16..2026-11-22 (2026-W47); current 2026-11-23..2026-11-29 (2026-W48) 
+E42 window|win="W1"|stat="basis" => week_over_week 
+E43 window|win="W1"|stat="length_days" => 7 
+E44 window|win="W1"|stat="as_of" => 2026-12-01 
+E45 window|win="W1"|stat="time_zone" => UTC 
+E46 window|win="W0"|stat="dates" => base 2026-11-09..2026-11-15 (2026-W46); current 2026-11-16..2026-11-22 (2026-W47) 
+E47 window|win="W0"|stat="basis" => week_over_week 
+E48 window|win="W0"|stat="length_days" => 7 
+E49 window|win="W0"|stat="as_of" => 2026-12-01 
+E50 window|win="W0"|stat="time_zone" => UTC 
+E51 check|name="window_shape"|stat="state" => passed 
+E52 check|name="partial_window"|stat="state" => not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is com 
+E53 check|name="rows_complete"|stat="state" => passed 
+E54 check|name="parts_sum_to_total"|stat="state" => passed 
+E55 check|name="late_arriving_data"|stat="state" => not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an  
+E56 check|name="definition_or_tracking_change"|stat="state" => not_checkable: no change log was given; checkable with: a definition_change or tracking_change row i 
+E57 check|name="players_tie_out"|stat="state" => not_checkable: no players file was given; checkable with: a players file and a matching breakdown 
+E58 check|name="(all)"|stat="n_passed" => 3 
+E59 check|name="(all)"|stat="n_failed" => 0 
+E60 check|name="(all)"|stat="n_not_checkable" => 4 
+E61 movement|metric="Daily active players"|win="W1"|seg="all"|stat="base" => 5688.7 
+E62 movement|metric="Daily active players"|win="W1"|seg="all"|stat="current" => 5234.4 
+E63 movement|metric="Daily active players"|win="W1"|seg="all"|stat="change" => -454.3 
+E64 movement|metric="Daily active players"|win="W1"|seg="all"|stat="change_pct" => -7.99 
+E65 split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="residual" => 0.0 
+E66 split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="cuts" => 0 
+E67 split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="shares_withheld" => no 
+E68 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="base" => 4048.1 
+E69 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="current" => 3559.7 
+E70 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="change" => -488.4 
+E71 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="own_change_pct" => -12.07 
+E72 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="contribution_pp" => -0.085859 
+E73 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_of_change" => 107.5 
+E74 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_base" => 71.2 
+E75 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_current" => 68.0 
+E76 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="rank" => 1 
+E77 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="base" => 1640.6 
+E78 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="current" => 1674.7 
+E79 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="change" => 34.1 
+E80 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="own_change_pct" => 2.08 
+E81 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="contribution_pp" => 0.006002 
+E82 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_of_change" =>  | withheld
+E83 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_base" => 28.8 
+E84 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_current" => 32.0 
+E85 split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="rank" => 2 
+E86 split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="residual" => 0.0 
+E87 split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="cuts" => 0 
+E88 split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="shares_withheld" => no 
+E89 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="base" => 2899.0 
+E90 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="current" => 2615.1 
+E91 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="change" => -283.9 
+E92 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="own_change_pct" => -9.79 
+E93 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="contribution_pp" => -0.049898 
+E94 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_of_change" => 62.5 
+E95 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_base" => 51.0 
+E96 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_current" => 50.0 
+E97 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="rank" => 1 
+E98 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="base" => 2789.7 
+E99 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="current" => 2619.3 
+E100 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="change" => -170.4 
+E101 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="own_change_pct" => -6.11 
+E102 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="contribution_pp" => -0.029959 
+E103 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_of_change" => 37.5 
+E104 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_base" => 49.0 
+E105 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_current" => 50.0 
+E106 split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="rank" => 2 
+E107 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="change" => -289.0 
+E108 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="own_change_pct" => -11.54 
+E109 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="share_of_change" => 63.6 
+E110 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="change" => -199.4 
+E111 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="own_change_pct" => -12.91 
+E112 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="share_of_change" => 43.9 
+E113 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="change" => 29.0 
+E114 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="own_change_pct" => 2.33 
+E115 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="share_of_change" =>  | withheld
+E116 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="change" => 5.1 
+E117 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="own_change_pct" => 1.30 
+E118 split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="share_of_change" =>  | withheld
+E119 range|metric="Daily active players"|win="W1"|seg="all"|stat="current" => -7.99 
+E120 range|metric="Daily active players"|win="W1"|seg="all"|stat="n" => 12 
+E121 range|metric="Daily active players"|win="W1"|seg="all"|stat="p_min" => 0.0769 
+E122 range|metric="Daily active players"|win="W1"|seg="all"|stat="five_percent_n" => 19 
+E123 range|metric="Daily active players"|win="W1"|seg="all"|stat="median" => 0.49 
+E124 range|metric="Daily active players"|win="W1"|seg="all"|stat="min" => -1.95 
+E125 range|metric="Daily active players"|win="W1"|seg="all"|stat="max" => 2.36 
+E126 range|metric="Daily active players"|win="W1"|seg="all"|stat="position" => beyond_all 
+E127 range|metric="Daily active players"|win="W1"|seg="all"|stat="onset" => 2026-11-25 
+E128 range|metric="Daily active players"|win="W1"|seg="all"|stat="onset_days" => 5 
+E129 range|metric="Daily active players"|win="W0"|seg="all"|stat="current" => 0.14 
+E130 range|metric="Daily active players"|win="W0"|seg="all"|stat="n" => 11 
+E131 range|metric="Daily active players"|win="W0"|seg="all"|stat="p_min" => 0.0833 
+E132 range|metric="Daily active players"|win="W0"|seg="all"|stat="five_percent_n" => 19 
+E133 range|metric="Daily active players"|win="W0"|seg="all"|stat="median" => 0.86 
+E134 range|metric="Daily active players"|win="W0"|seg="all"|stat="min" => -1.95 
+E135 range|metric="Daily active players"|win="W0"|seg="all"|stat="max" => 2.36 
+E136 range|metric="Daily active players"|win="W0"|seg="all"|stat="position" => within 
+E137 looks|stat="m" => 2 
+E138 looks|stat="k" => 1 
+E139 looks|stat="m_series" => 2 
+E140 looks|stat="m_intervals" => 0 
+E141 looks|stat="m_contrasts" => 0 
+E142 premise|stat="size_brief" => 8% 
+E143 premise|stat="size_agrees" => yes: the brief's 8% and the computed -7.99% agree at the brief's rounding 
+E144 premise|stat="direction_agrees" => yes: the brief says fell; the computed change is negative 
+E145 premise|stat="cause_text" => the new tutorial that shipped in iOS 3.4 caused it 
+E146 premise|stat="cause_event" => none 
+E147 premise|stat="other_metric_text" => D1 retention also looks down 
+E148 premise|stat="other_metric_agrees" => not_computable 
+148
+('premise', 'what_moved', 'range', 'where', 'coincides', 'reasons', 'conclusions', 'recommendations') ('provide_data', 'investigate') ('Daily active players',) ('all', 'platform=iOS', 'platform=Android', 'country=US', 'country=ROW', 'platform=iOS;country=US', 'platform=iOS;country=ROW', 'platform=Android;country=ROW', 'platform=Android;country=US')

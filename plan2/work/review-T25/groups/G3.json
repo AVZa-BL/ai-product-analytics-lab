@@ -1,0 +1,28 @@
+[
+ {
+  "id": "fence/R1-06",
+  "lens": "fence",
+  "task": "T24",
+  "file": "src/analyst_iv_diagnose/tables.py",
+  "severity_reviewer": "minor",
+  "claim": "escape_prose leaves bare URLs, 'www.' hosts, e-mail addresses and $$math$$ untouched, so a GFM renderer makes a live link or a math block out of file words and model sentences. The existing hostile test (test_report.py HOSTILE) only covers [text](url) and ![img](url).",
+  "evidence_reviewer": "Direct call: escape_prose('see http://evil.example/x?a=1 , www.evil.example or a@b.example and $$x$$') returned the text unchanged; `pandoc -f gfm -t json` finds Link http://evil.example/x?a=1, Link http://www.evil.example, Link mailto:a@b.example and Math x. Same text with `\\:` `\\.` `\\@` `\\$` escaped -> no Link, no Math. probe2b: 40 hostile words x 4 places differ from baseline only in Link and Math. Model path (probe4 'markdown' variant): sentence text with a bare URL is kept by verify (status ok) and pandoc diff is {'Link': (0, 1)}.",
+  "fix_suggested": "Add a targeted escape in escape_prose (backslash before ':' of '://', the '.' of 'www.', '@', and '$'), and add 'a bare URL' and '$$x$$' to the HOSTILE table.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v6_escape.py: escape_prose returns 'see http://evil.example/x?a=1 now', 'www.evil.example', 'a@b.example' and '$$x$$' unchanged, and pandoc 3.1.3 -f gfm finds Link (x3) and Math (x2) in them; -f commonmark finds none. Even the escaped form of '[click](http://evil.example)' still has one Link in gfm, because the bare URL inside is autolinked, and the test's own INLINE = \"`*~[]<>|&\" shape check cannot see it. It is not a structure change (block shape is intact) and the contract names no renderer, and the link text is the visible URL, so it is a weakness only for a GFM reader such as GitHub; the targeted escape is cheap but optional.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ },
+ {
+  "id": "fence/R1-07",
+  "lens": "fence",
+  "task": "T24",
+  "file": "src/analyst_iv_diagnose/report.py",
+  "severity_reviewer": "minor",
+  "claim": "report.write_outputs writes the .part files with Path.write_text, which follows a symlink planted at <out>/.diagnosis.md.part and overwrites its target. (The final os.replace correctly replaces a diagnosis.md symlink without writing through it.)",
+  "evidence_reviewer": "probe6_cli.py: .diagnosis.md.part symlinked to a file containing 'PRECIOUS'; run with --force -> exit 0 and the victim file now starts with '# Analyst's IV diagnosis: Daily active p'. Needs write access to the output folder, so it is a weakness, not an escalation.",
+  "fix_suggested": "Create the part files with tempfile.mkstemp(dir=folder) or os.open(O_CREAT|O_EXCL|O_NOFOLLOW) and replace them into place.",
+  "verdict": "confirmed",
+  "skeptic_evidence": "v7_symlink.py through the command, without --force: a symlink planted at <out>/.diagnosis.md.part pointing to victim.txt gives exit 0, victim.txt then starts with '# Analyst's IV diagnosis: Daily active players' (Path.write_text follows the link), and os.replace leaves diagnosis.md itself a symlink to the victim. A symlink planted at the final name diagnosis.md with --force is replaced without writing through (victim untouched). It needs write access to --out, so it is a predictable-name weakness (shared folder), not an escalation; contract 2.1 refuses symlinks on the input side but says nothing on the output side.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/fence-verify/"
+ }
+]

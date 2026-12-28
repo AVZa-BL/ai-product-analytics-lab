@@ -1,0 +1,127 @@
+[
+ {
+  "change": "verify_reasons: D15 reads the text shape in every hypothesis, the investigations of the recommendations too",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:7:D16-pass]"
+  ],
+  "tail": "1 failed, 132 passed in 17.59s"
+ },
+ {
+  "change": "verify_reasons: D15 takes any text that holds `hypothesis for` for the frame",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]"
+  ],
+  "tail": "2 failed, 131 passed in 17.94s"
+ },
+ {
+  "change": "verify_reasons: D15 does not read a comma as a second clause",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]"
+  ],
+  "tail": "2 failed, 131 passed in 16.15s"
+ },
+ {
+  "change": "verify_reasons: D15 does not read a semicolon as a second clause",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]"
+  ],
+  "tail": "1 failed, 132 passed in 17.27s"
+ },
+ {
+  "change": "verify_reasons: D15 does not read a colon as a second clause",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]"
+  ],
+  "tail": "1 failed, 132 passed in 20.30s"
+ },
+ {
+  "change": "verify_reasons: D15 does not read a full stop inside the text as the end of a sentence",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]"
+  ],
+  "tail": "1 failed, 132 passed in 18.41s"
+ },
+ {
+  "change": "verify_reasons: D15 reads the comma of a thousands figure as a second clause",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-thousands-comma-is-no-clause]"
+  ],
+  "tail": "1 failed, 132 passed in 17.15s"
+ },
+ {
+  "change": "verify_reasons: D15 reads the decimal point of a figure or a version as a second clause",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+   "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-release-reads-its-notes]",
+   "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+   "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]",
+   "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[no-prediction-is-allowed-for-every-cause-kind]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-version-and-a-decimal-are-no-end-of-a-sentence]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:8:D15-shape-pass]"
+  ],
+  "tail": "7 failed, 126 passed in 17.61s"
+ },
+ {
+  "change": "verify_reasons: D15 does not ask for the full stop at the end",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]"
+  ],
+  "tail": "1 failed, 132 passed in 16.85s"
+ },
+ {
+  "change": "verify_reasons: D15 takes a blank subject for a subject",
+  "failed": [],
+  "tail": "133 passed in 17.66s"
+ },
+ {
+  "change": "verify_reasons: D15 does not ask for a subject and an object",
+  "failed": [
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:13:D15-shape-fail]"
+  ],
+  "tail": "2 failed, 131 passed in 17.50s"
+ },
+ {
+  "change": "verify_reasons: D15 allows the frame again after the object",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-frame]"
+  ],
+  "tail": "1 failed, 132 passed in 17.75s"
+ },
+ {
+  "change": "verify_reasons: D15 reads a second clause in the object only",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]"
+  ],
+  "tail": "1 failed, 132 passed in 18.36s"
+ },
+ {
+  "change": "verify_reasons: D15 reads a second clause in the subject only",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]"
+  ],
+  "tail": "4 failed, 129 passed in 17.56s"
+ },
+ {
+  "change": "verify_reasons: the problem of a text that is out of shape does not start with `D15 shape`",
+  "failed": [
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]",
+   "tests/test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-frame]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:10:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]",
+   "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:13:D15-shape-fail]"
+  ],
+  "tail": "11 failed, 122 passed in 16.87s"
+ }
+]

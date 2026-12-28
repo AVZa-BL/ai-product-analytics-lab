@@ -1,0 +1,27 @@
+from lib import *
+IOS="platform=iOS"; AND="platform=Android"; US="country=US"; ROW="country=ROW"
+OWN=lambda s,d="platform": sp(d,s,"own_change_pct")
+SHR=lambda s,d="platform": sp(d,s,"share_of_change")
+H=dict(section="reasons",kind="hypothesis",segment=IOS,cause_kind="acquisition",predicts="segment_holds_movement",check="read_source acquisition_calendar")
+C=[OWN(IOS),SHR(IOS)]
+probe("d15-pass-shape","ok","Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.",C,**H)
+probe("d15-noshape-1","refuse","Fewer new iOS players is the hypothesis for the iOS fall of -12.07%.",C,**H)
+probe("d15-noshape-3","refuse","iOS fell 12.07%.",C,**H)
+probe("d15-noshape-4","refuse","Fewer new iOS players is a candidate for the iOS fall of -12.07%.",C,**H)
+probe("d15-noshape-5","refuse","Fewer new iOS players is one hypothesis for the iOS fall of -12.07%, and it is the best one.",C,**H)
+probe("d15-noshape-6","refuse","Fewer new iOS players might be a reason for the iOS fall of -12.07%.",C,**H)
+probe("d15-noshape-7","refuse","iOS fell 12.07%, so it is worth reading the acquisition calendar for iOS.",C,**H)
+probe("d15-noshape-8","refuse","The iOS fall of -12.07% held 107.5% of the net change, so new players are down.",C,**H)
+probe("d15-noshape-9","refuse","New iOS players are down, with the iOS fall of -12.07%.",C,**H)
+# singling out
+S=dict(section="where",segment=IOS)
+probe("s-only-where-players","refuse","iOS is the only platform where players fell 12.07%.",[OWN(IOS)],**S)
+probe("s-only-platform-with","refuse","iOS is the only platform with a fall of 12.07%.",[OWN(IOS)],**S)
+probe("s-the-only","refuse","The only platform that fell 12.07% is iOS.",[OWN(IOS)],**S)
+probe("s-only-iOS","refuse","Only iOS fell 12.07%.",[OWN(IOS)],**S)
+probe("s-alone","refuse","iOS alone fell 12.07%.",[OWN(IOS)],**S)
+probe("s-sole","refuse","iOS is the sole platform that fell 12.07%.",[OWN(IOS)],**S)
+probe("s-no-other","refuse","iOS fell 12.07% and no other platform fell.",[OWN(IOS)],**S)
+probe("s-uniquely","refuse","iOS uniquely fell 12.07%.",[OWN(IOS)],**S)
+probe("s-only-enum-form","ok","iOS is the only platform that fell.",[OWN(IOS),OWN(AND)],**S)
+probe("s-only-enum-form-lost","refuse","iOS is the only platform that lost players, 12.07%.",[OWN(IOS)],**S)

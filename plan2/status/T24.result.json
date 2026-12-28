@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_report_sections.py",
   "analyst-iv-diagnose/tests/test_report.py"
  ],
- "collected_tests": 102,
+ "collected_tests": 112,
  "examples_passing": 64,
  "red_confirmed": true,
  "green": true,
@@ -331,20 +331,92 @@
    "change": "tables.py: the line separator U+2028 is not escaped (`Zl` dropped from the escaped categories)",
    "caught_by": "tests/test_report_sections.py::test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline]",
    "caught": true
+  },
+  {
+   "change": "tables.py: mapping_block shifts the base window with no guard (a base in the first week of year 1 ends in PeriodError)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the mapping of diagnosis.json shifts the base window with no guard",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "report.py: diagnosis.json writes the text `not available` where the window before the base does not exist, not null",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the Mapping line says nothing where the window before the base does not exist",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_window_before_the_base]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: `@` is not escaped (it left the class of marks)",
+   "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: `$` is not escaped (it left the class of marks)",
+   "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the colon of `://` is not escaped",
+   "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bare-url]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: the dot of `www.` is not escaped",
+   "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+   "caught": true
+  },
+  {
+   "change": "tables.py: every colon is escaped, not only that of `://`",
+   "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+   "caught": true
+  },
+  {
+   "change": "tables.py: every dot is escaped, not only that of `www.`",
+   "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+   "caught": true
+  },
+  {
+   "change": "report.py: a part file is written with `Path.write_text` again, which follows a link",
+   "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the name of a part file is not cleared before the file is created",
+   "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+   "caught": true
+  },
+  {
+   "change": "report.py: a part file is created without `O_EXCL`, so a link planted after the removal is followed",
+   "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[after-the-removal]",
+   "caught": true
+  },
+  {
+   "change": "report.py: the stale name is resolved before it is removed, so the file that a link points to is deleted",
+   "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+   "caught": true
   }
  ],
  "cuts": [
   "Two rows of test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed (CR LF and U+2028 before the blocker line; the test went from 3 rows to 1 and its separator parameter and the LINE_SEPARATOR import were removed): they run the same escaping as the line feed row that stays. Evidence: dropping Zl from the escaped categories (U+2028 left alive) is refused by test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline], whose row holds CR LF, U+2028 and U+0085; test_report.py's a-separator-is-no-break row guards missing_blockers itself. All 63 hand-made changes are still refused after the cut.",
-  "No separate function that checks that every kept sentence appears verbatim in the final text: missing_blockers (unchanged, generic over the lines it is given) plus the pinned sentence lines and the JSON that holds the text as written cover it; nothing would break without such a function."
+  "No separate function that checks that every kept sentence appears verbatim in the final text: missing_blockers (unchanged, generic over the lines it is given) plus the pinned sentence lines and the JSON that holds the text as written cover it; nothing would break without such a function.",
+  "O_NOFOLLOW is not passed to os.open in _write_part: O_CREAT|O_EXCL already fails with EEXIST on a symbolic link (POSIX open; tried here on a live link and on a dangling one), so the flag changes nothing a test could see, and the two rows of the link test hold the two things that do matter: the removal of a stale name (mutation: removed -> caught by before-the-run) and the exclusive creation (mutation: O_EXCL removed -> caught by after-the-removal)."
  ],
  "contract_changes": [],
  "deviations_from_task": [
   "support_line is written here (the contract's adder rule, the lead's relayed note and the task's late-imports paragraph name T24 for tables.fit_line, support_line and not_supported), against the first writer-note paragraph that said it was not added now; T29 now only adds data_needs_line and calls support_line.",
   "No new function for 'every sentence that was kept appears verbatim': missing_blockers stays as T09 wrote it and the guarantee is held by the pinned sentence lines, the escaping of sentence text (a model line cannot stand for a blocker line) and the JSON holding the text as written.",
-  "tests/test_report.py is quoted again whole (58 tests, same count): its stand-ins for Dropped, Rival and Fit became real objects and its JSON expectations are asdict dictionaries.",
+  "tests/test_report.py is quoted again whole (64 tests, the 58 it had and six rows more): its stand-ins for Dropped, Rival and Fit became real objects and its JSON expectations are asdict dictionaries; its hostile table has four strings more (bare URL, www host, e-mail address, $$ math), its shape() also compares the bare links and math a renderer would find, a new test plants a link at the name of a temporary file (2 rows), and the failed-second-write test injects the failure in os.open.",
   "The fit line label is lowercase `fit:` and the `or 'none'` defaults for cause kind and check were removed, since a kept hypothesis has both; the event path of fit_line uses the held fit of the event's gate.",
-  "The red run is one collection error (support_line import) plus two failures of test_report.py, not many behavioural failures, so Step 2 uses --continue-on-collection-errors.",
-  "collected_tests counts both test files (44 in test_report_sections.py, 58 in test_report.py); examples_passing is 64 rows of tests/data/rules (test_rules.py collects 65 items, one of them the structure test), whereas final.json asserts 65 and this task adds no row."
+  "The red run is one collection error (support_line import) plus twelve failures of test_report.py (two typed-object failures; six hostile rows, the two old ones that hold a URL and four new; two rows of the symlink test; two rows of the failed-second-write test, whose injection point moved), not many behavioural failures, so Step 2 uses --continue-on-collection-errors.",
+  "collected_tests counts both test files (48 in test_report_sections.py, 64 in test_report.py); examples_passing is 64 rows of tests/data/rules (test_rules.py collects 65 items, one of them the structure test), whereas final.json asserts 65 and this task adds no row.",
+  "tests/test_tables.py is quoted whole by this task, replacing T08's quote: one expected text changes (the URL of the row that holds every mark has a backslash before its colon)."
  ],
  "notes_for_later_tasks": [
   "A subagent has no session-title tool: the parent renames the chat to '✅ [done] <original title>' (never stack prefixes).",
@@ -355,13 +427,19 @@
   "verification.problems_left and verification.blockers_missing are written as empty lists; the pipeline tasks fill them.",
   "check_imports.py must be run against main's slice 1 source (sandbox2/analyst-iv/src/analyst_iv), not the heavy tree, which lacks Response and text_block: 8 imports, 0 problems.",
   "Mutation tooling is in work/T24 (mutate.py, mutations_list.py, mutations.json); it runs on a private copy so the live project is never mutated; mutate.py N reruns only change N and overwrites mut_results.json.",
-  "No git was run in the sandbox."
+  "No git was run in the sandbox.",
+  "tables.window_before(base) is the one place that shifts a base window back 7 days for printing (the Mapping line and the mapping of diagnosis.json); it gives None where the shift leaves the calendar, printed as `not available` and written as null. Its test is the row no_window_before_the_base of tests/test_cli.py (T25's quote), not a test of this task.",
+  "tests/test_tables.py is quoted whole by T24 (last quote wins); a later change to its escaping rows edits the T24 quote.",
+  "tables._MARKS now also escapes @, $, the colon of :// and the dot of www.; shape() of tests/test_report.py compares live_links as well as live_marks, so a task that writes a new text of a file or a model into the page adds its place to planted() and is checked for bare links and math by the HOSTILE rows.",
+  "report._write_part is the one way a part file is created (remove the name, create exclusively); write_outputs replaces it into place as before."
  ],
  "unverified": [
   "No model was called: the sentences are typed by hand, the verifier does not run on them, and a draft written by a real model was never printed by this code.",
   "The Markdown (list layout of sentences and cites, fit:/support: labels, Not supported lines) was not run through a real renderer; those layouts are this plan's choices, the contract fixes only the headings and the words of the support line.",
   "No section prints the support line, data-needs line, gate line or free-text notice yet; support_line is pinned as a function only.",
   "A cite missing from the ledger raises KeyError and relies on the cite check having run first; no test runs both together.",
-  "The 63 hand-made changes are not exhaustive."
+  "The 77 hand-made changes are not exhaustive.",
+  "The escapes of a bare link and of math are checked on the escaped text (no unprotected ://, www., @ or $ is left), not on a renderer's output: tests cannot run pandoc. pandoc 3.1.3 -f gfm was run by hand on the review probe before and after and finds no Link and no Math in the escaped texts; a reader other than a GitHub-flavoured one, a future one, and a `:name:` shortcode (drawn as an emoji) were not covered.",
+  "The mode of a temporary file (0o666 before the umask, as Path.write_text gave it) and its UTF-8 encoding are not pinned by a test of their own; the race between the removal of a stale name and the exclusive creation is simulated by planting the link inside a wrapped os.open, not run with two processes; the behaviour of O_CREAT|O_EXCL on a link was tried on Linux only."
  ]
 }

@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_verify_figures.py",
   "analyst-iv-diagnose/tests/data/rules/figures.json"
  ],
- "collected_tests": 769,
+ "collected_tests": 657,
  "examples_passing": 18,
  "red_confirmed": true,
  "green": true,
@@ -522,18 +522,49 @@
    "change": "verify_figures.py: a quantity in words is not refused",
    "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
    "caught": true
+  },
+  {
+   "change": "figures.py: the Braille blank is not a blank character",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[the-braille-blank]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the Braille blank is read as nothing like the other blank characters, not as a space",
+   "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-braille-blank-is-a-space-between-a-word-and-a-number]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the zero-width space is not a blank character",
+   "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[hidden-digits]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the Hangul fillers (U+115F, U+1160) are not in the ranges of blank characters",
+   "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-blank-character-before-a-number-is-not-a-letter]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a text that holds a blank character is read one way only, as nothing",
+   "caught_by": "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[4.60\\u200b%-expected1]",
+   "caught": true
+  },
+  {
+   "change": "verify_figures.py: a text is read in its first reading only (a blank character as nothing)",
+   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+   "caught": true
   }
  ],
  "cuts": [
   "test_verify_figures.py: three rows that were added and then cut: a-week (a week written by a cited window; also the contract's D2 period Pass row in figures.json), a-date-of-a-cited-window and the-unit-written-twice. Evidence: a leave-one-out run of the then 99 changes without stopping at the first failure showed that none of the three failed for any change; the final run of all 101 changes on the tests without them refuses every one.",
   "test_figures.py: the heavy row only-an-interval-at-ninety-five-is-exempt (95% of players and a 90% interval). With the 95% interval exemption deleted it shows nothing the row ninety-five-percent-is-a-figure-before-interval-and-confidence does not; it failed for none of the 99 changes, and the reinstated exemption (fg-interval-exempt) is still refused by that other row.",
   "Slice 1's rows that test what a diagnosis has not (31 of 241 in test_verify_figures.py): the 15 rows that counted the parts of a test, the 5 rows of arm names and the row of a test of a hypothesis, the 8 rows of arm names made of digits, the test of fifty figures in a test of a hypothesis and the test that read a Referee run; the last is replaced by a test over the case's ledger.",
-  "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check."
+  "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check.",
+  "tests/test_verify_figures.py: 112 of the 126 rows of test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space (slice 1's grid of 18 blank characters in 7 places), cut after the review of the cut line to 2 characters, a zero-width space and the Braille blank (the one character with a branch of its own in figures.py), 14 rows. Evidence: tests/test_figures.py holds all 18 characters, and each of them made non-blank alone fails 1 to 6 of its rows (work/fixcut-G4/perchar_cut.out), so the 16 characters cut gave the grid 4 or 5 rows each (none for U+3164 and U+FFA0, which NFKC folds into U+1160) that those rows already gave (work/fixcut-G4/perchar_full.out); six hand-made changes of figures.py and verify_figures.py (the last six mutations) are each refused with the 14-row grid, the two that make one of the kept characters non-blank by 4 grid rows each and the two that read a text in one way only by 10 each."
  ],
  "contract_changes": [],
  "deviations_from_task": [
   "Test-first slip: figures.py edits and a full draft of verify_figures.py were written before the tests. The draft was parked outside the project, the tests were written from the contract and slice 1's tests, and the red run (saved) was taken with both modules absent, so it fails at collection (a missing module), not on a behaviour.",
-  "The row accounting differs from the earlier plan figures (208 stay, 13 adapt): recounted by params and test body against slice 1's 443 and 241 rows: test_figures.py 403 stay, 33 changed body, 6 changed data, 1 goes, 29 new (471); test_verify_figures.py 202 stay, 7 changed body, 1 changed data, 31 go, 88 new (298).",
+  "The row accounting differs from the earlier plan figures (208 stay, 13 adapt): recounted by params and test body against slice 1's 443 and 241 rows: test_figures.py 403 stay, 33 changed body, 6 changed data, 1 goes, 29 new (471); test_verify_figures.py 90 stay, 7 changed body, 1 changed data, 143 go (the 31 of slice 1 that test what a diagnosis has not, and 112 rows of the grid of 18 blank characters in 7 places, cut after the review of the cut line), 88 new (186).",
   "The tests of names, intervals, ages and the D3 quotation use a hand-made ledger of 18 entries typed in the form of the computed families (change-log, relation, coverage and retention entries do not exist yet), and so do not run through the case's ledger.",
   "check_figures(report, ledger, closed) does not read closed: names come from the locations of the cited entries (metric, segment values, event description), as the contract fixes them.",
   "Messages open with a phrase per fault (direction, period token, figure, no figure, spelled quantity, parsed entry outside the premise, hedge); the harness judges a Fail by startswith of 'D2 figure' and the like, so the phrases are part of the interface.",
@@ -558,6 +589,7 @@
   "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that.",
   "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
   "A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.",
-  "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row."
+  "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.",
+  "The 14-row grid of blank characters sees a character that is blank only through figures.is_blank; a break that made one character blank only where it stands in a place of a sentence is not tried, and no code path does that. No coverage tool is installed in the sandbox, so the cut is shown by changes and by the per-character breaks of is_blank, not by line coverage."
  ]
 }

@@ -1,0 +1,103 @@
+{
+ "lens": "tests",
+ "findings": [
+  {
+   "id": "R1-01",
+   "severity": "minor",
+   "task": "T18-T25",
+   "file": "tests/test_verify_figures.py",
+   "claim": "test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space has 126 rows (18 blank characters x 7 places); 112 of them (16 of the 18 characters) repeat what tests/test_figures.py already holds, and T20 cut the same kind of rows by the same argument.",
+   "evidence": "T19 section table line 39 lists the 126 rows. verify_figures reads a blank only through figures.readings -> figures.is_blank, which test_figures.py holds with 36 rows (both ends of every range). In a copy I cut the grid to 2 characters (U+200B, Braille blank; 14 rows) and ran three one-line breaks against test_figures.py + test_verify_figures.py: drop the Hangul-filler range from _IGNORABLE -> 6 failed (U+115F/U+1160 is_blank rows, 2 scan rows, the second-reading row, one D2 row); readings() returns only ('',) -> 18 failed; verify_figures reads only readings(text)[:1] -> 14 failed. Then for each of the 18 characters I made is_blank return False for that character alone: with the full grid and with the 14-row grid every character is caught by test_figures.py (1 to 6 failing rows; U+3164 and U+FFA0 only by test_figures), and the other 16 characters add 4 grid failures each in the full grid that test_figures.py already gave (e.g. U+00AD: test_figures 2 failed in both; grid 4 vs 0). T20 section line 3726 cut four of six blank kinds from the hidden-word rows with the argument 'the code reads every kind through figures.is_blank, which T19's tests cover'. Both runs under review-T25/tests (c2 = 14-row grid, c3 = full).",
+   "fix": "Parametrize the grid over two characters (a zero-width space and the Braille blank) as T20 did: 126 -> 14 rows; keep BLANK_CHARACTERS for test_figures. Unverified: a break that makes one character blank only when it stands in a verifier place, which no code path does."
+  },
+  {
+   "id": "R1-02",
+   "severity": "minor",
+   "task": "T25",
+   "file": "tests/test_tamper.py",
+   "claim": "test_one_edit_of_a_sentence_that_passed_is_refused (3 rows) is not the only test that fails when verify no longer reaches the check of figures, binding or claims, so its 'Missed without it' entry is false; the Limits paragraph of the same section cuts tamper rows with exactly this argument.",
+   "evidence": "T25 table line 24: 'Missed without it: A composed verify that no longer reaches the check of figures, of binding or of claims.' In a copy I removed each line from verify(): check_figures -> 9 failed (tamper[a-number], the order test, the 3 rows of the run_draft table, 2 other test_verify tests, 2 end_to_end tests); check_binding -> 2 failed (tamper[a-segment] and test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names); check_claims -> 3 failed (tamper[a-share-word], the order test, test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped). With the tamper rows deleted every one of these breaks is still caught by the order test, whose stand-in checks assert each check is called, with the objects it names, and that all six answers are joined. work/T25/mutations.json entries 38-40 list only the tamper rows as caught_by and so hide this. T25 Limits (line 1819) cut the other three tamper rows because 'each is refused by the check of a row that stays'; the same holds for the three that stay against the order test.",
+   "fix": "Delete test_tamper.py (and its Files/table entries), or name one break that only a tamper row catches. Unverified: a break inside a check that shows only on the composed path; none found among removing, swapping or discarding a check's result."
+  },
+  {
+   "id": "R1-03",
+   "severity": "minor",
+   "task": "T25",
+   "file": "tests/test_end_to_end.py",
+   "claim": "test_a_replay_file_is_in_the_format_of_main_and_cites_locations_not_ids (2 rows) guards nothing: its 'Missed without it' claim is false and the key-set check guards no code.",
+   "evidence": "T25 table line 25 says a replay that cites E and a number would be missed. In a copy, changing a cite in tests/replays/clean.json to E12 makes test_the_clean_replay_gives_a_complete_diagnosis fail with LookupError (rules_harness.py id_of) with the format test deselected, so a cited id is caught without it. 'Each a list' is enforced by analyst_iv ReplayProposer.from_file (a non-list value raises). Adding an extra key origin:['x'] to clean.json leaves all 5 other end_to_end tests passing, and nothing in src reads a replay's key set, so the check set(replay) <= {'mapping','draft'} guards no code. Collected: 2 rows (clean, blockers), 0 mutations of the 37 re-run fail it (all 37 writers' mutations re-run: 0 uncaught, this test fails for none).",
+   "fix": "Delete the test and its table row; reduce the T25 counts (6 tests/7 rows -> 5 tests/5 rows in end_to_end; 42 -> 40 rows)."
+  },
+  {
+   "id": "R1-04",
+   "severity": "nit",
+   "task": "T25",
+   "file": "tests/test_verify.py",
+   "claim": "Row no-repair-is-allowed of test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers repeats two other tests that already run max_repairs=0 with the same wrong sentence.",
+   "evidence": "Re-ran the writers' 37 hand-made changes with every failing test kept: this row is never the only failing test of any. Extra breaks: run_draft passes DEFAULT_MAX_REPAIRS on -> 4 failed (the row, test_a_sentence_that_still_fails_cannot_reach_the_report, test_what_a_dropped_sentence_leaves_unmet..., test_the_request_says_how_many_repairs_and_no_model_means_no_question); run_draft max_repairs+1 -> 7 failed; repair.py 'number <= max_repairs + 1' -> 7 failed. test_what_a_dropped_sentence_leaves_unmet... runs the same answer text(MOVED, WRONG, CONCLUSION) with max_repairs=0 and asserts S2 dropped with D2 after one attempt.",
+   "fix": "Drop the row (7 -> 6 rows in test_verify.py), or keep it and drop the max_repairs=0 case of the end_to_end request test; weakest finding, not proven for every possible break."
+  },
+  {
+   "id": "R1-05",
+   "severity": "nit",
+   "task": "T18",
+   "file": "tests/recipes.py",
+   "claim": "Nine of the 15 recipes in tests/recipes.py (daypair, retention6w, campaign_logged, lean, ratio, weekcohorts, installs_up, installs_small, rise) are built by no test or data row of T18-T25, and three of them cannot be built at the cut line; only `rise` has no later consumer named in final.json.",
+   "evidence": "fixture() names used by T18-T25 tests and rows (grep of fixture( calls, the 'fixture' key of tests/data/rules/*.json: case 56, tiny 2, tier 2, short 1, within 1, partial_failed 1, noretention 1, and the test_harness rows tier/partial_failed/short): the nine above never appear. Building them: fixture('ratio'), ('weekcohorts'), ('rise') raise RecipeError at T25; the other six build. T18 Limits (T18.md line 1462) says noretention, daypair, retention6w and campaign_logged are 'written and no test builds them'; that is stale for noretention (gates.json row, T23). final.json names later users (T27 campaign_logged, T32 daypair, T34 lean/ratio/weekcohorts, T35 retention6w/installs_up/installs_small); no later user was found for rise.",
+   "fix": "Move each recipe to the task that first tests it (the T18 Limits already says 'the first task that uses each tests it'), and delete rise unless a task names it; correct the noretention sentence in the T18 Limits."
+  },
+  {
+   "id": "R1-06",
+   "severity": "nit",
+   "task": "T19/T23",
+   "file": "src/analyst_iv_diagnose/verify_figures.py",
+   "claim": "Two defensive branches in T18-T25 code are run by no test: verify_figures.py:239 (_event returns None for an event entry whose stat is not 'description') and verify_gates.py:46 (_headline returns None when the ledger has no range entry). Also figures.read_figure and verify_binding.KIND_RULES (known) are read by tests only or by nothing.",
+   "evidence": "sys.monitoring line coverage over every T18-T25 module with test_figures, test_verify_*, test_rules, test_report*, test_draft, test_diagnose, test_repair, test_tables, test_end_to_end, test_cli: these two lines are the only never-run lines. Removing the stat guard in _event: 1134 passed (test_verify_figures, test_figures, test_rules, test_verify_binding, test_verify_claims, test_report, test_end_to_end); making _headline raise instead of return None: 186 passed (test_verify_gates, test_rules, test_verify, test_end_to_end, test_verify_reasons). No fixture ledger of T18-T25 holds an event entry (case ledger: families split, range, window, check, premise, looks, movement, parameters only), and nothing in src writes an event entry with stat start, end or rollout_share, which locations.py allows. grep: read_figure is called only from tests/test_figures.py and tests/test_verify_figures.py; KIND_RULES from nothing.",
+   "fix": "Delete the two returns if the later tasks do not need them, or give each a row when a later task writes such an entry. Not proven: whether T27+ create event entries with other stats."
+  },
+  {
+   "id": "R1-07",
+   "severity": "minor",
+   "task": "T21",
+   "file": "sections/T21.md",
+   "claim": "Step 4 records '58 passed' for tests/test_rules.py at T21; a rerun at that state gives 48 passed. The section's own Step 2 says 41 deselected (=48 collected).",
+   "evidence": "State T21-post rebuilt from the section's quotes (T18-T21 files only): pytest tests/test_rules.py -q -> '48 passed' (4 evidence + 15 figures + 21 claims_a + 7 claims_b rows + 1 structure test). T21.md line 2916 reads '58 passed in 0.XXs'; 58 is the count once T22's binding.json (10 rows) is present.",
+   "fix": "Record '48 passed' at line 2916."
+  },
+  {
+   "id": "R1-08",
+   "severity": "minor",
+   "task": "T21",
+   "file": "sections/T21.md",
+   "claim": "Step 2 records '282 failed, 286 passed' for test_claims_b.py + test_each_form.py and calls 29 of the rows of test_claims_b.py 'allowed' ones; a rerun gives 281 failed, 285 passed and 28 rows.",
+   "evidence": "State T21-pre (T20 engine + T21 step-1 files): pytest tests/test_claims_b.py tests/test_each_form.py -q -> '281 failed, 285 passed' (566 tests = 411 + 155); test_claims_b.py alone: 127 failed, 28 passed. 285 = 257 forms of T20 + 28. T21.md lines 1743 ('the 29 rows') and 1746 ('282 failed, 286 passed') and sections/T21.red.txt record one more of each. The rules red line 1762 '5 failed, 2 passed, 41 deselected' reproduces.",
+   "fix": "Record 281 failed, 285 passed and '28 rows' (or re-record all three together)."
+  },
+  {
+   "id": "R1-09",
+   "severity": "minor",
+   "task": "T25",
+   "file": "sections/T25.md",
+   "claim": "Step 2's quoted collection errors do not match a replay: test_verify.py fails at line 22 with ImportError 'cannot import name verify', not at line 21 with ModuleNotFoundError; test_tamper.py fails at line 15, not 13.",
+   "evidence": "Replay on the pre-T25 state (cli.py of T10's quote, diagnose.py of T17's, no verify.py): tests/test_verify.py:22: 'from analyst_iv_diagnose import verify as composed' -> 'ImportError: cannot import name 'verify' from 'analyst_iv_diagnose''; the line the section quotes (from analyst_iv_diagnose.verify import run_draft, verify) is line 27. tests/test_tamper.py:15 'from analyst_iv_diagnose.verify import verify' -> ModuleNotFoundError. T25.md lines 1113-1123 read ':21 ... ModuleNotFoundError' and ':13'. The summary lines '2 errors during collection', 'end_to_end 5 failed, 2 passed' and 'test_cli 25 errors' reproduce.",
+   "fix": "Re-record lines 1113-1123: test_verify.py:22 ImportError (cannot import name 'verify' from 'analyst_iv_diagnose'), test_tamper.py:15."
+  }
+ ],
+ "checked_ok": [
+  "Collected counts of every T18-T25 test file match the section tables (harness 16, rules 65, figures 471, verify_figures 298, each_form 411, verify_claims 176, claims_b 155, table_72 200, binding 59, gates 53, reasons 54, report_sections 44, verify 7, tamper 3, end_to_end 7, cli 25, verify_evidence 38, report 58); the only differences are growth over time (T18 rules rows 4 -> 64, T20 each_form 257 -> 411), as stated.",
+  "Step 2/4 pass and fail totals replayed and equal the recorded ones: T18 59 passed and its collection error; T19 769 passed; T20 433 passed, rules 41, '14 failed, 7 passed, 20 deselected'; T21 742 passed and rules red '5 failed, 2 passed, 41 deselected'; T22 259 passed, Step 2 '6 failed, 4 passed, 48 deselected, 2 errors'; T23 172 passed, Step 2 '1 failed, 64 passed, 2 errors'; T24 173 passed, Step 2 '2 failed, 56 passed, 1 error'; T25 42 passed. Collection-error line numbers of T18-T24 correct.",
+  "Hand-made change counts equal work/Tnn/mutations.json for T18 66 (64 caught, 2 not), T19 101, T20 124, T21 72, T22 76, T23 71, T24 63, T25 40. All 37 runnable T25 changes re-run in three private copies with every failing test kept: 0 uncaught; the 3 'tamper alone' changes (38-40) reproduced by hand (each caught by its tamper row, and also by the order test, see R1-02). 'Leaving the size limits out of verify fails the order test' and 'the count in the status line' claims (T25 Limits) reproduced (mutation 1; mutation 33 -> test_a_figure_is_repaired...).",
+  "Files lists equal the file blocks and the commit's git add list for T18-T25; the last quote of every file equals the sandbox file (unquoted only: egg-info, the slice-1 conftest.py and the empty tests/__init__.py). No file of T18-T25 imports a module or a name created by a later task (importorder/nameorder: 0 bad).",
+  "Example-sentence counts: T18 4, T19 18 + battery S7, T20 39, T21 46, T22 ten binding rows, T23 7 all match the data files. No two rows of tests/data/rules/*.json are identical; every frame and class of tests/data/forms/claims_{a,b}.json is used and no (class, form) pair repeats (257 + 154 forms).",
+  "Not redundant: the 'version' and 'diagnose' rows of test_python_dash_m_ends_with_the_status_of_main (an always-0 __main__ fails only 'diagnose'; an always-2 __main__ fails only 'version'). The class-size tests of test_verify_claims and test_claims_b (counts 97/15/39/... and rule codes) catch an added form that the each-form rows cannot. test_table_72 types TABLE independently of the code (imports only KINDS/SECTIONS/ACTIONS/FAMILY_ORDER as the sets to cover). The help test in test_cli pins the numbers of the exit statuses in --help to the EXIT_* constants (an output format); numeric statuses themselves are pinned by the exit-status rows. test_report_sections' hostile rows plant text in sentence lines and share HOSTILE with test_report, not copy it.",
+  "T25 prose counts match code: 5/1/6 tests, 7/3/7 rows, 3 new exit cases, 4-row proposer test, test_cli 19 -> 25 rows, 7 blockers/3 drafts of 4 sentences, clean draft of 14 sentences."
+ ],
+ "not_checked": [
+  "Redundancy of rows in test_cli.py that no T25 change touches (19 carried rows: 0 failures under the writers' 37 changes because those change T25 code only); not judged redundant for lack of a change that covers them.",
+  "Sole-catcher analysis of T18-T24 tests: only the T25 changes were re-run in full; the T19 blank-character grid (R1-01) is the only older table cut by experiment. T20-T24 hand-made changes (124/72/76/71/63) were not re-run, only their counts compared.",
+  "test_figures.py (471 rows, slice 1 rows carried), test_verify_claims.py (176), test_verify_figures.py (rest of its 298 rows), test_verify_binding/gates/reasons rows and test_verify_evidence were not examined row by row for copies.",
+  "The line-coverage plugin also flagged diagnose.py lines 141-142 ('return replace(') as never run; read as an artefact of a multi-line statement, not confirmed by a mutation.",
+  "Whether later tasks (T26+) create event entries with stat start/end/rollout_share or ledgers with no range entry, which would give the two untested branches of R1-06 a use.",
+  "The whole test suite was not run (hard constraint); the state of each task was rebuilt from the section quotes and single test files were run."
+ ]
+}

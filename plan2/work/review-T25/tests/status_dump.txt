@@ -1,0 +1,332 @@
+=== T18
+-- test_files [
+ "analyst-iv-diagnose/tests/rules_harness.py",
+ "analyst-iv-diagnose/tests/recipes.py",
+ "analyst-iv-diagnose/tests/test_rules.py",
+ "analyst-iv-diagnose/tests/test_harness.py",
+ "analyst-iv-diagnose/tests/test_verify_evidence.py",
+ "analyst-iv-diagnose/tests/data/rules/evidence.json"
+]
+-- collected_tests 59
+-- examples_passing 4
+-- red_confirmed true
+-- green true
+-- cuts [
+ "test_verify_evidence.py: four of the nine look-alike spellings of E7 (full-width digit, subscript, superscript, mathematical bold E); the changes to NFKC, case fold and other-script digits are still refused through the full-width, Greek, Cyrillic and Arabic-Indic rows (the NFC, other-script-digit and case-fold changes are caught after the cut)",
+ "test_verify_evidence.py: the test of a conclusion with no body sentence at all; the premise, reasons and recommendations rows of the section test refuse the same change (the change 'not asked when no body sentence cites anything' is caught after the cut)",
+ "test_verify_evidence.py: the rows of 19 and 21 uncited ids of the count test; the rows of 20 and 40 refuse the cut at twenty lines and the count (the change 'not cut at twenty lines' is caught by the 40-21 row after the cut)",
+ "slice 1 test rows not carried: 33 of 57 (twin of an unadjusted figure, image cites, reason labels, the test field, the real-run twin, the second withheld row, the two 'asks no twin' and 'reads the place' tests)",
+ "rules_harness.py: the lookup of the command's flags (all six roles of file set B are always passed)",
+ "recipes.py: FIXTURES, say and the needs field of Data; withheld=False in the replace of apply (dead code)"
+]
+-- contract_changes []
+-- deviations_from_task [
+ "The harness does not look up the command's flags: every call of prepare gets all six roles of file set B, because a role that the pipeline does not use is ignored and the ledger is the same 148 entries with three roles as with six.",
+ "The 650 cap applies to run_check and to product_action (the contract defines a product action as either); the task text named product_action alone.",
+ "prepare's second parameter is named premise and takes a hand-built PremiseQuotes of the five brief quotes, all in paragraph 2.",
+ "verify_evidence.py adds four definitions (_BODY, _PRODUCT_ACTIONS, _cap, _conclusions), not one as the writer note said; it keeps 6, adapts 3 and leaves out 8 of slice 1's 17 top-level names.",
+ "The recount of slice 1's test_verify_evidence.py is 5 stay, 19 adapt and 33 go of 57 rows, not 32/4/21 as the note said: every message starts with a new phrase, so only the rows whose expected result is no problem or a line count stay.",
+ "recipes.apply does not drop gate entries; a recipe that changes what a gate reads says so with a put.",
+ "The `others` sentence of a row is typed as a what_moved sentence with those cites.",
+ "evidence.json holds four rows, not five: the Fail of the conclusions row cites coverage|stat=\"events_listed\", an entry that no task has written yet, so it waits for the task that writes it.",
+ "The test count is 20 tests and 59 rows after the cuts (66 before them).",
+ "A change that altered nothing a check can see (data_through 23:59 instead of 14:00 in partial_failed) was tried and left out of the list; 66 changes are listed, 64 refused."
+]
+-- unverified [
+ "No model and no network: every sentence is typed by hand; how a model uses the cap and the cites is shown by no test.",
+ "Four of the contract's 165 example sentences run; the other 161 and the 9 battery rows are not run.",
+ "Data recipes noretention, daypair, retention6w and campaign_logged, and ledger recipes ratio, weekcohorts and rise, are not exercised by any test (the last three cannot be applied yet).",
+ "The paragraph numbers of the harness's quotes and the ratio recipe's base are guarded by no test (the two unrefused changes).",
+ "The 500 cap is applied to every coincides sentence; whether a sentence earns the frame that goes with it is a later check's.",
+ "The look-alike spellings of an id are those listed in the tests; the mutation list is hand-made and not exhaustive."
+]
+mutations n= 66 caught 64
+=== T19
+-- test_files [
+ "analyst-iv-diagnose/tests/test_figures.py",
+ "analyst-iv-diagnose/tests/test_verify_figures.py",
+ "analyst-iv-diagnose/tests/data/rules/figures.json"
+]
+-- collected_tests 769
+-- examples_passing 18
+-- red_confirmed true
+-- green true
+-- cuts [
+ "test_verify_figures.py: three rows that were added and then cut: a-week (a week written by a cited window; also the contract's D2 period Pass row in figures.json), a-date-of-a-cited-window and the-unit-written-twice. Evidence: a leave-one-out run of the then 99 changes without stopping at the first failure showed that none of the three failed for any change; the final run of all 101 changes on the tests without them refuses every one.",
+ "test_figures.py: the heavy row only-an-interval-at-ninety-five-is-exempt (95% of players and a 90% interval). With the 95% interval exemption deleted it shows nothing the row ninety-five-percent-is-a-figure-before-interval-and-confidence does not; it failed for none of the 99 changes, and the reinstated exemption (fg-interval-exempt) is still refused by that other row.",
+ "Slice 1's rows that test what a diagnosis has not (31 of 241 in test_verify_figures.py): the 15 rows that counted the parts of a test, the 5 rows of arm names and the row of a test of a hypothesis, the 8 rows of arm names made of digits, the test of fifty figures in a test of a hypothesis and the test that read a Referee run; the last is replaced by a test over the case's ledger.",
+ "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "Test-first slip: figures.py edits and a full draft of verify_figures.py were written before the tests. The draft was parked outside the project, the tests were written from the contract and slice 1's tests, and the red run (saved) was taken with both modules absent, so it fails at collection (a missing module), not on a behaviour.",
+ "The row accounting differs from the earlier plan figures (208 stay, 13 adapt): recounted by params and test body against slice 1's 443 and 241 rows: test_figures.py 403 stay, 33 changed body, 6 changed data, 1 goes, 29 new (471); test_verify_figures.py 202 stay, 7 changed body, 1 changed data, 31 go, 88 new (298).",
+ "The tests of names, intervals, ages and the D3 quotation use a hand-made ledger of 18 entries typed in the form of the computed families (change-log, relation, coverage and retention entries do not exist yet), and so do not run through the case's ledger.",
+ "check_figures(report, ledger, closed) does not read closed: names come from the locations of the cited entries (metric, segment values, event description), as the contract fixes them.",
+ "Messages open with a phrase per fault (direction, period token, figure, no figure, spelled quantity, parsed entry outside the premise, hedge); the harness judges a Fail by startswith of 'D2 figure' and the like, so the phrases are part of the interface.",
+ "A direction word is read literally: an unsigned figure after fell/dropped/lost/down is the magnitude of a fall and the entry must be negative; a positive level entry quoted as 'below 5%' gets a direction refusal and a hedge refusal.",
+ "A wrong-number sentence in what_moved, range or where gets the no-figure line beside its figure line (a wrong number holds nothing); a figure of the wrong direction or hedge counts as held and gets no second line.",
+ "A segment value (other) is not excluded from the names that are taken out; the docstring of spelled_quantities is adapted and the module docstrings of figures.py and verify_figures.py say D2 and D4 and no longer name slice 1's rule ids or a README.",
+ "The event id and name are blanked from an event description before its figures are read (contract); this is a no-op for ids of the form ev<N> and is tested with a digit-only id.",
+ "figures.json holds 15 rows: the 13 of D2 to D4 that the case's ledger can hold, the first Pass of D3 (added in the end) and the battery row S7; the second Pass of D3 and the D8 Fail are left to the words check."
+]
+-- unverified [
+ "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",
+ "Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.",
+ "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that.",
+ "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
+ "A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.",
+ "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row."
+]
+mutations n= 101 caught 101
+=== T20
+-- test_files [
+ "analyst-iv-diagnose/tests/test_verify_claims.py",
+ "analyst-iv-diagnose/tests/test_each_form.py",
+ "analyst-iv-diagnose/tests/data/forms/claims_a.json",
+ "analyst-iv-diagnose/tests/data/rules/claims_a.json"
+]
+-- collected_tests 433
+-- examples_passing 39
+-- red_confirmed true
+-- green true
+-- cuts [
+ "Four of the six blank-character kinds in the hidden-word rows (8 rows): blank_removed_only and blank_space_only are still refused by the U+200B and U+2800 rows that stay; the code reads every kind through figures.is_blank, which T19 tests.",
+ "Five of six 200,000-character timing rows (kept only the `largest a` gap row): with the gap made unbounded all six were run and only the gap row failed; the other readings were probed once by script (each under 2 s) and are not tested.",
+ "Three conditions removed from the code as redundant (entry trust == parsed, event entry stat == description, ISO-date look-arounds): equivalent mutants had survived them.",
+ "17 of the 23 test functions of slice 1's test_verify_claims.py not carried over: they test code that is left out (Referee verdict words, ship and cause rules over A/B gates, noun-verb and modal rules, mixed-alphabet words); 6 have a counterpart.",
+ "No tests for the eight word classes that have no forms yet (verdict, direction, share_coincidence, singling_out, closed_world, mix_and_rate, retention_lifecycle, premise_agreement): later tasks fill them."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "The causal and confidence each-form frames cite no event entry (an event cite would allow its own words); both-context is the class frame `Both of the fall is in iOS.`, so the D10 reversal form is not registered here.",
+ "Mixed-alphabet machinery of slice 1 (_alphabet, _odd_words, _can_be_read, _WRITTEN_WITH_HAN ...) is not carried over; a word wholly in an alphabet with no look-alike table, digit-for-letter and glued-digit words are not read.",
+ "Row counts re-derived from the data files: 257 form rows (97 causal, 39 quantifier, 35 comparative, 25 equivalence, 19 noise, 15 confidence, 9 forecast, 6 counterfactual, 5 after, 5 when, 2 unusual) and 21 rows of rules/claims_a.json (7 Pass, 14 Fail).",
+ "check_claims reads neither closed nor gates; the declared series, n, position, p_min, median, n_min and p_min_act come from ledger entries (range, looks, parameters).",
+ "The engine imports _without_quotations from verify_figures (T19) instead of copying it.",
+ "Event kind words (release, campaign ...) are not allowed by a cited event here, only the words of its description; the closed-world class that lists them is a later task."
+]
+-- unverified [
+ "Only 39 of the contract's 165 example sentences run (18 earlier + the 21 rows of claims_a.json); the rest wait for entries that later tasks write.",
+ "Timing is tested for the `...` gap only; blank-character, quotation and counterfactual long-sentence cases were probed once by script on an earlier build and are not in any test.",
+ "The 124 mutations are hand-made and not exhaustive; the cut rows were judged by them only.",
+ "The count of heavy slice 1 tests (23 functions, 6 with a counterpart) comes from a static listing; the heavy suite was not run or collected, as instructed.",
+ "Words in alphabets without a look-alike table, digit-for-letter (sh1p) and glued digits (cause2) can still hide a listed word.",
+ "The whole-suite run (`pytest -q && ruff check src tests`) is in the plan but was not run in the shared sandbox; the three affected test files (433 + 41 rule tests) and test_independence.py (27) were run and pass."
+]
+mutations n= 124 caught 124
+=== T21
+-- test_files [
+ "analyst-iv-diagnose/tests/test_claims_b.py",
+ "analyst-iv-diagnose/tests/data/forms/claims_b.json",
+ "analyst-iv-diagnose/tests/data/rules/claims_b.json",
+ "analyst-iv-diagnose/tests/test_verify_claims.py"
+]
+-- collected_tests 155
+-- examples_passing 46
+-- red_confirmed true
+-- green true
+-- cuts [
+ "test_the_short_name_of_a_check...: the repeated case 'no check cited and nothing unread'. Evidence: the change 'a short name is allowed when no check is named' is still refused, by the row whose gate lists nothing as unread.",
+ "test_a_direction_word_is_read_against_the_figure...: the row 'lower beside a figure agrees' (it only repeated the path of 'declined 12.07%'). Evidence: the change 'the digits of an unsigned figure are read with the opposite sign' is still refused, by an-unread-word-agrees and an-unread-word-disagrees.",
+ "same test: the row 'the rate change of the segment is read against the word' (rose against a negative rate_change_pp; the sign is read by the same code as every other change entry). Evidence: the change 'rate_change_pp is not a change entry' is still refused, by the row of fell; no change can single out the cut row."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "tests/test_verify_claims.py (T20's file) is edited in two sentences: 'The _new_ tutorial matched the **iOS** fall.' becomes '... page ...' and 'The page will cause a likely, steady, real rise, most of it, after the sale.' becomes '... after the page.', because the closed world now refuses tutorial and sale where no event is cited. The section re-quotes that file whole and lists it in the commit.",
+ "The forms file keeps verdict and refutation words in one frame/class 'verdict' (36 records, D14), the six fit words in a class 'fit' (D15, a hypothesis frame), and the closed-world records carry an extra key cause_kind that test_claims_b.py reads (test_each_form.py ignores it). Direction words have no forms records.",
+ "WORD_CLASSES['share_coincidence'] holds only the 7 share forms (the coincidence words are written where D13 is); the count test asserts 7 and the task that writes D13 must change it.",
+ "An event's cause words are read from its kind (underscore a space) and its text (fields 2 and 4 on of 'id | date | kind | scope | text'); its id, date and scope are not read.",
+ "Direction rules where the contract is silent: a change of zero disagrees with both words; words that check 2 reads against figures are left to it; a noun word counts only beside a figure; the change entries of a segment are own_change_pct, change_pct, change_pp, rate_change_pp and change, and one must be cited.",
+ "test_claims_b.py holds 12 tests and 155 rows (the task text did not give a count); examples_passing counts 46 = 39 (T20 convention) + the 7 rows of claims_b.json.",
+ "The red outputs were recorded on a private copy of the project holding T20's engine file and the final tests (no binding module), since the shared sandbox is in use by T22; the quoted lines are summary lines only."
+]
+-- unverified [
+ "The reversal form of the direction words (read against every cited rate term) and the gate.unread path of the short names are tested only with hand-made entries; no ledger of the case holds a rate term or an unread gate naming a check.",
+ "Agreement words are read against the cited *_agrees entry whatever metric it carries; the premise entries of the case carry no metric key, so the contract's 'for the metric the entry carries' has nothing to read here.",
+ "The 154 form sentences are frames, not natural prose; the lists in the code and the data file were both written from the contract's table, so a form missing from the table is missing from both.",
+ "The direction choices where the contract is silent (zero change, check-2 words, nouns) were not compared with any other source; no model-drafted sentences were read.",
+ "The 72 mutations are hand-made and not exhaustive; the three cut rows were judged by them only.",
+ "Examples count: 46 follows T20's convention (39+7); the contract's rows that need event, retention or D13 entries do not run yet.",
+ "The Step 4 output of tests/test_rules.py in the section was recorded with T22's binding rows present in the sandbox."
+]
+mutations n= 72 caught 72
+=== T22
+-- test_files [
+ "analyst-iv-diagnose/tests/test_table_72.py",
+ "analyst-iv-diagnose/tests/test_verify_binding.py",
+ "analyst-iv-diagnose/tests/data/rules/binding.json"
+]
+-- collected_tests 259
+-- examples_passing 49
+-- red_confirmed true
+-- green true
+-- cuts [
+ "test_the_caps_are_those_of_the_table (1 row, set the typed caps and their sum of 51 against MAX_SENTENCES): no change to verify_binding.py can fail it, and the caps are held by tests/test_parameters.py (row max_sentences) and tests/test_draft.py; a premise cap changed from 5 to 6 in a private copy of parameters.py fails 3 tests there (the max_sentences row, the premise cap test, the prompt-limits test). The cap column of TABLE in test_table_72.py went with it.",
+ "A stricter assertion (exactly one problem line per case of test_a_sentence_is_bound_to_the_entries_it_cites) was tried and not kept: 3 cases legitimately give 2 or 3 lines; the weak 'a line starts with the phrase' form stays and the 'a second metric' case was narrowed to cite only the D1 entry so that the metric flip is caught."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "binding.json holds 10 rows (4 Pass, 6 Fail), not 13: the Pass that goes with the D8 base-window Fail is already a row of claims_a.json (T20); the D11 Pass and Fail cite the range of iOS and US, which the case's ledger does not hold, so they are two cases of test_verify_binding.py (the Pass is the contract's sentence on put-in range entries; the Fail is the contract's US sentence with the total's range entries cited, declared country=US). The two D5 metrics examples (installs beside the headline; a retention metric beside it) are hand-made cases for the same reason.",
+ "Depends on gains T19: verify_binding imports _without_quotations from verify_figures (as verify_claims does) to take the quotations of cited brief paragraphs out of a premise sentence before the segment/event name scan; without it claims_a row 20 (D18 Pass) gets 'D5 text names a segment'. The task's dependency list is T15, T16, T18 only; T19 is layer 15, so order is unaffected.",
+ "KIND_RULES is kept exactly as the scaffold defines it (the typed fields each kind may fill) and nothing reads it; the cite rules by kind live in draft.SECTION_RULES (reused, not retyped) plus _ONLY (retention definition, parameters L) and _READS (what each prediction reads) in verify_binding.py.",
+ "Rules beyond the task's list, from contract 7.2 and 8.3: kind and family per section (D5 kind not allowed / family not allowed, 8 sections x 20 locations x 5 kinds tested), a hypothesis cites an entry its predicts reads (D5 prediction not read; those entries are of the metric they read), an (other) group in an enumeration is one 'enumeration incomplete' line, and the premise's brief quotations are not read as names.",
+ "The caps of 7.2 are not checked here: draft.check_sizes already enforces MAX_SENTENCES (5,4,4,16,6,6,4,6 = 51), so no cap check or cap test was added."
+]
+-- unverified [
+ "Event names, event ids, the scope of a cited event, age, installs, lifecycle, retention intervals and segment ranges are tested on entries put into the case's ledger by a recipe, typed in the form of their families; the entries the later tasks actually write are not confirmed by any test here.",
+ "Only three split phrases (accounts for, is concentrated in, offsets) are read; a value that is all lower case or digits is read as an ordinary word that counts only between back ticks (a reading of the contract's plain-word rule, tried on the case's values and on a tier).",
+ "What a relation, a contrast or an event frame says is not bound here (a hypothesis with a declared event is not asked for its prediction's reads); the contract's D5-metrics and D11 examples run as hand-made cases, not rows.",
+ "No type checker is configured or installed, so the annotations of the new file were not checked by one; the 76 mutations are hand-made and not exhaustive."
+]
+mutations n= 76 caught 76
+=== T23
+-- test_files [
+ "analyst-iv-diagnose/tests/test_verify_gates.py",
+ "analyst-iv-diagnose/tests/test_verify_reasons.py",
+ "analyst-iv-diagnose/tests/data/rules/gates.json"
+]
+-- collected_tests 107
+-- examples_passing 64
+-- red_confirmed true
+-- green true
+-- cuts [
+ "A separate test that a rerun is not read against a check that has not failed: it was vacuous (the case it built passed whatever the rule did) and is now one row of test_the_action_after_a_failed_check_cites_the_check_that_failed, which a mutation of the mending rule refuses.",
+ "The rule that provide_data and monitor cite a range or a check, with its constants and tests: the contract's own D2-lists row (figures.json, provide_data citing only parameters.share_percent) passes, so the rule contradicted the contract; test_rules.py refused it and it was taken out.",
+ "The window and segment condition of the headline read in verify_gates._headline: an equivalent change (every range entry of a ledger is of one metric), refused by no test; removed from the code, and all 172 tests of the three files pass without it.",
+ "No test was cut as redundant: each of the 15 tests is the first test to refuse at least one of the 71 mutations of the final run."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "The conditions of an event (its gate, the order rule before a product action, the event frames, the free-text words of an action, cause_event relations) are not read by either check: they need Gates.events and the step-5 tasks; conditions_on_kept_set(report, gates) exists with the contract signature and returns () at this step.",
+ "D18 is implemented as: premise sentence needs gates.premise_state == read; premise entries are cited only in the premise section; size_/direction_ entries belong to the headline metric and other_metric_ entries to a non-headline metric. The agree and disagree words stay in check 4 (T21).",
+ "D16 allowed-when reads membership in gates.actions (computed by allowed_actions) and puts the ACTION_RULES prose in the message, instead of a second set of per-action predicates; the parser/closed sets already restrict action in production.",
+ "D16 does not require provide_data or monitor to cite a range or a check: the contract's own D2-lists row cites only parameters.share_percent for a provide_data sentence.",
+ "D8 reads the headline range from gates.range (position, n, p_min), not from range entries; the headline metric for D18 is the metric of the first range entry of the ledger.",
+ "check_reasons takes closed for the contract signature but does not read it (the parser already restricts action to closed.actions).",
+ "gates.json holds 7 rows (6 Pass, 1 Fail), not the 8 of the first list: rows that need installs, event, retention entries (116, 117, 121, 125, 128-136, 139-168 of the export) or gates recomputed from an edited ledger are not typable by the case; they are hand-built cases in the two test files or wait for later tasks. examples_passing counts the 64 rows of the six data files (57 before this task + 7); test_rules.py collects 65 tests with its keys test.",
+ "The oracle for this task was not available; both checks are implemented from the contract text, which wins where the two differ."
+]
+-- unverified [
+ "No real model call: every sentence is typed by hand; nothing was tried on a draft written by a model.",
+ "Rows 116, 117, 121, 125, 128-136 and 139-168 of the contract's example sentences are not run (they need entries or gates recomputation that no task provides yet).",
+ "Behaviour against a real change log (T27/T28): events are read as 'ev | date | kind | [scope |] name: text' from the description entries the tests put in the ledger; the form the change-log task writes is not confirmed here.",
+ "The reading of D18 (read brief, premise section only, own metric) and of D16 (allowed actions from gates.actions) is a reading of the contract text, not compared with the lost oracle.",
+ "The conditions of an event, the order rule and the free-text action words are not read at this step.",
+ "The 71 mutations are hand-made and not exhaustive."
+]
+mutations n= 71 caught 71
+=== T24
+-- test_files [
+ "analyst-iv-diagnose/tests/test_report_sections.py",
+ "analyst-iv-diagnose/tests/test_report.py"
+]
+-- collected_tests 102
+-- examples_passing 64
+-- red_confirmed true
+-- green true
+-- cuts [
+ "Two rows of test_text_of_a_model_cannot_stand_for_a_blocker_line_that_is_not_printed (CR LF and U+2028 before the blocker line; the test went from 3 rows to 1 and its separator parameter and the LINE_SEPARATOR import were removed): they run the same escaping as the line feed row that stays. Evidence: dropping Zl from the escaped categories (U+2028 left alive) is refused by test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sentence[newline], whose row holds CR LF, U+2028 and U+0085; test_report.py's a-separator-is-no-break row guards missing_blockers itself. All 63 hand-made changes are still refused after the cut.",
+ "No separate function that checks that every kept sentence appears verbatim in the final text: missing_blockers (unchanged, generic over the lines it is given) plus the pinned sentence lines and the JSON that holds the text as written cover it; nothing would break without such a function."
+]
+-- contract_changes []
+-- deviations_from_task [
+ "support_line is written here (the contract's adder rule, the lead's relayed note and the task's late-imports paragraph name T24 for tables.fit_line, support_line and not_supported), against the first writer-note paragraph that said it was not added now; T29 now only adds data_needs_line and calls support_line.",
+ "No new function for 'every sentence that was kept appears verbatim': missing_blockers stays as T09 wrote it and the guarantee is held by the pinned sentence lines, the escaping of sentence text (a model line cannot stand for a blocker line) and the JSON holding the text as written.",
+ "tests/test_report.py is quoted again whole (58 tests, same count): its stand-ins for Dropped, Rival and Fit became real objects and its JSON expectations are asdict dictionaries.",
+ "The fit line label is lowercase `fit:` and the `or 'none'` defaults for cause kind and check were removed, since a kept hypothesis has both; the event path of fit_line uses the held fit of the event's gate.",
+ "The red run is one collection error (support_line import) plus two failures of test_report.py, not many behavioural failures, so Step 2 uses --continue-on-collection-errors.",
+ "collected_tests counts both test files (44 in test_report_sections.py, 58 in test_report.py); examples_passing is 64 rows of tests/data/rules (test_rules.py collects 65 items, one of them the structure test), whereas final.json asserts 65 and this task adds no row."
+]
+-- unverified [
+ "No model was called: the sentences are typed by hand, the verifier does not run on them, and a draft written by a real model was never printed by this code.",
+ "The Markdown (list layout of sentences and cites, fit:/support: labels, Not supported lines) was not run through a real renderer; those layouts are this plan's choices, the contract fixes only the headings and the words of the support line.",
+ "No section prints the support line, data-needs line, gate line or free-text notice yet; support_line is pinned as a function only.",
+ "A cite missing from the ledger raises KeyError and relies on the cite check having run first; no test runs both together.",
+ "The 63 hand-made changes are not exhaustive."
+]
+mutations n= 63 caught 63
+=== T25
+-- test_files [
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify.py",
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_tamper.py",
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_end_to_end.py",
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cli.py",
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/replays/clean.json",
+ "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/replays/blockers.json"
+]
+-- collected_tests 42
+-- examples_passing 65
+-- red_confirmed true
+-- green true
+-- cuts [
+ "tests/test_tamper.py: rows for a window, a direction word and a cite dropped (kept: number, segment, share word). Evidence: with the six-row table, removing check_figures from verify failed the number, direction-word and cite rows alike and removing check_binding failed the segment and window rows alike, so each dropped row is refused by the same check as a kept row; with the three-row table removing check_figures, check_binding and check_claims fails a-number, a-segment, a-share-word respectively (mutations 38-40).",
+ "tests/test_verify.py: the fifth-sentence (size limit) row of the run_draft table. Evidence: mutation 1 (verify omits check_sizes) is caught by the order test; the empty-answer refusal of parse_report is held by test_draft.py.",
+ "tests/test_verify.py: the second unreadable-draft row (an answer with no sentence), held by test_draft.py.",
+ "tests/test_cli.py: the monkeypatched `trimmed` case and the DROPPED import, replaced by the real trimmed run in test_end_to_end.py (mutations 16 and 33 fail it: status ok for a dropped sentence, status line without the count).",
+ "slice 1's all-passing-rows-through-verify test and the per-entry tests of the contract's refusal lists and known passes (not carried over): tests/test_rules.py runs every check on every row (65 pass).",
+ "slice 1's long-list tests (cites and rule lines): held by test_verify_evidence.py, test_verify_figures.py, test_verify_claims.py and test_draft.py here.",
+ "slice 1's dropped-sentence-cannot-remove-a-blocker test: held by the trimmed replay through the final check of run_diagnosis and the BLOCKERS assertion of the clean run."
+]
+-- contract_changes [
+ {
+  "name": "run_diagnosis on_attempt",
+  "was": "Callable[[Attempt], None]",
+  "now": "Callable[[str], None] given one progress line per attempt ('<stage> attempt <n>: <k> problem(s) to repair' or 'no problems', the line Provenance prints)",
+  "why": "the contract passes on_attempt=_say, which prints a line; an end-to-end test holds stderr progress equal to Provenance's Model calls lines"
+ },
+ {
+  "name": "--replay",
+  "was": "repeatable, ReplayProposer.from_files",
+  "now": "one FILE, ReplayProposer.from_file (main has no from_files); format is main's JSON object of lists with keys mapping and draft, no format/origin/calls fields",
+  "why": "slice 1 on main only has from_file; origin is stamped hand-written by the command whenever --replay is given"
+ },
+ {
+  "name": "stage name of the premise",
+  "was": "map",
+  "now": "mapping",
+  "why": "progress lines and the replay key use main's stage name"
+ },
+ {
+  "name": "Request.max_repairs",
+  "was": "a field of the request to the model",
+  "now": "a keyword of run_draft/run_premise (Request has no such field); build_request takes 3 args (ledger, gates, closed)",
+  "why": "main's Request has no max_repairs"
+ },
+ {
+  "name": "drop_failed",
+  "was": "drops until stable",
+  "now": "single round (as slice 1 wrote it); the repeat-until-clean loop lives in run_draft together with conditions_on_kept_set",
+  "why": "a conclusion may cite only entries the body cites, so dropping a body sentence can fail a conclusion in the next round"
+ },
+ {
+  "name": "DiagnoseResult.status",
+  "was": "ok or needs_answers",
+  "now": "trimmed when sentences were dropped (exit 1)",
+  "why": "the command's exit statuses and status line report a trimmed run"
+ },
+ {
+  "name": "who asks the model steps",
+  "was": "nobody (prepare only)",
+  "now": "run_diagnosis asks the premise (brief given, no question stopped the run) and the draft",
+  "why": "the cut line: the pipeline runs offline end to end on replays"
+ }
+]
+-- deviations_from_task [
+ "diagnose.py, cli.py and tests/test_cli.py are quoted whole again in this section (last quote wins); cli.py header gains '# New here: _proposer.'",
+ "slice 1's test_verify.py (8 tests) is reduced and adapted: 5 have a counterpart (3 in test_verify.py, tamper table as test_tamper.py with 3 rows, hand-written draft as the replay tests in test_end_to_end.py), 3 go with evidence; test_verify.py also holds 2 new tests (order of checks, conditions on the kept report).",
+ "the monkeypatched trimmed case of tests/test_cli.py is removed in favour of the real trimmed end-to-end run; test_cli gains a NoLiveModel stand-in for AnthropicProposer (autouse), 3 exit-status cases and test_the_flags_choose_the_proposer (4 rows): 19 rows become 25.",
+ "the replay-location helpers (saved, case_run, with_ids, answer_text, written) live in tests/test_end_to_end.py and are imported by test_verify.py and test_tamper.py.",
+ "no --changelog flag yet (T27); the blockers replay's dropped sentence uses D2 and D12 (a cause with no event).",
+ "tests/test_tamper.py has 3 rows, not the six forms that the design names, with evidence in cuts."
+]
+-- unverified [
+ "AnthropicProposer is never built or called in any test (a stand-in is used for the command-line tests); behaviour with a real key, network and the live API, and acceptance of the premise and draft schemas by the API, were not run.",
+ "Both replay files are written by hand, not recorded from a model: whether a model's own draft passes the six checks, and how many repairs it needs, is unknown.",
+ "conditions_on_kept_set returns () at this step; the loop that reads it is tested with a fake only.",
+ "No change log, retention table or players file is read yet, so the cause and the other metric of the premise are compared with no data.",
+ "max_repairs has no command-line flag: another value is reached only through run_diagnosis directly.",
+ "A real subprocess run of python -m analyst_iv_diagnose with --replay was not made; the command is run through main(argv) in tests.",
+ "The 40 hand-made changes are not exhaustive; mutations 38-40 were run against test_tamper.py alone."
+]
+mutations n= 40 caught 40

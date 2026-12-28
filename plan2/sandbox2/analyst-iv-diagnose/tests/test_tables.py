@@ -530,7 +530,7 @@ def test_not_shown_holds_the_line_of_every_blocker_of_the_case(case_ledger, head
 # ----------------------------------------------------------------------------- escaping
 
 MARKS = "[a](http://x) <b>x</b> & `y` | *z* ~w~"
-MARKS_SHOWN = r"\[a\](http://x) \<b\>x\</b\> \& \`y\` \| \*z\* \~w\~"
+MARKS_SHOWN = r"\[a\](http\://x) \<b\>x\</b\> \& \`y\` \| \*z\* \~w\~"
 
 
 @pytest.mark.parametrize(

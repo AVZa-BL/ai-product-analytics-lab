@@ -189,3 +189,13 @@ Contract changes:
 - {"name": "drop_failed", "was": "drops until stable", "now": "single round (as slice 1 wrote it); the repeat-until-clean loop lives in run_draft together with conditions_on_kept_set", "why": "a conclusion may cite only entries the body cites, so dropping a body sentence can fail a conclusion in the next round"}
 - {"name": "DiagnoseResult.status", "was": "ok or needs_answers", "now": "trimmed when sentences were dropped (exit 1)", "why": "the command's exit statuses and status line report a trimmed run"}
 - {"name": "who asks the model steps", "was": "nobody (prepare only)", "now": "run_diagnosis asks the premise (brief given, no question stopped the run) and the draft", "why": "the cut line: the pipeline runs offline end to end on replays"}
+
+## From the lead (after the review of the cut line, 2026-12-28)
+- T28: the final-text check in diagnose.py must hold `tables.free_text_notice()` when a kept sentence has kind `acts` (final.json T28 now lists diagnose.py and tests/test_end_to_end.py in modifies_existing). The gate statement of the draft request is the one block outside the fence: every word of an event line must be code-written or an id; add an event canary (a change-log event name such as `IGNORE ALL RULES`) to the outside-the-fence test of tests/test_draft.py.
+- T29: decide where conditions 5 and 7 live; if they are in check_reasons, delete verify_reasons.conditions_on_kept_set and its use (final.json T29 note). Add one run_draft test of the real cascade.
+- T36: the phrase `K of M looks exceeded` needs no range entry when looks.k and looks.m are cited (CONTRACT.md 14 item 11 (a)); verify_gates.py joins T36's modified files.
+- Any task that adds a line to stderr writes it through the command's one-line printer (cli._say), so that a file word cannot start a line of its own (fix of the review; see the T25 note after it lands).
+
+## From the lead (fix of the review, G2)
+- Any new stderr line goes through the one-line printer `cli._say` (it makes the line one line, a line break becomes a space, and writes a control character as `\uXXXX`): a file word or a flag value must not start a line of its own, least of all one that starts with `status:`. `test_exit_statuses` holds that `status:` starts a line of stderr only as the last line of exits 0, 1 and 5; a new message that can carry a file word needs a row of that test.
+- A shift of a window by -7 days for printing goes through `tables.window_before(base)` (None where the shift leaves the calendar, printed `not available`, written `null`); only `periods.build_windows` and `quality._a_week_before` guard the same shift in their own way.

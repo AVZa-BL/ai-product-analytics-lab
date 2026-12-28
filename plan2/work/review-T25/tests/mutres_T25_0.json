@@ -1,0 +1,119 @@
+[
+ {
+  "n": 1,
+  "change": "verify.py: the size limits are not checked",
+  "failed": [
+   "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names"
+  ]
+ },
+ {
+  "n": 4,
+  "change": "verify.py: the check of binding is given the gates where it asks for the closed sets",
+  "failed": [
+   "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[no-repair-is-allowed]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "tests/test_verify.py::test_a_sentence_that_still_fails_cannot_reach_the_report",
+   "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+   "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-number]",
+   "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-segment]",
+   "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-share-word]",
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_without_a_brief_only_the_draft_is_asked",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 7,
+  "change": "verify.py: the progress callback is not passed to the repair loop",
+  "failed": [
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[no-repair-is-allowed]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_without_a_brief_only_the_draft_is_asked"
+  ]
+ },
+ {
+  "n": 10,
+  "change": "verify.py: what is dropped in a later round is not listed",
+  "failed": [
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[no-repair-is-allowed]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 13,
+  "change": "diagnose.py: the premise is asked without a brief",
+  "failed": [
+   "tests/test_end_to_end.py::test_without_a_brief_only_the_draft_is_asked"
+  ]
+ },
+ {
+  "n": 16,
+  "change": "diagnose.py: a run that dropped a sentence has the status ok",
+  "failed": [
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 19,
+  "change": "diagnose.py: the attempts are not given to the report",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 22,
+  "change": "diagnose.py: the premise is asked with the default number of repairs, not the request's",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 25,
+  "change": "cli.py: --no-model with --replay is not refused",
+  "failed": [
+   "tests/test_cli.py::test_exit_statuses[no_model_with_a_replay]"
+  ]
+ },
+ {
+  "n": 28,
+  "change": "cli.py: a replayed run does not say it was replayed",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis"
+  ]
+ },
+ {
+  "n": 31,
+  "change": "cli.py: the progress of the attempts is not printed",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_without_a_brief_only_the_draft_is_asked"
+  ]
+ },
+ {
+  "n": 34,
+  "change": "diagnose.py: the premise is asked although a question stopped the run",
+  "failed": [
+   "tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]"
+  ]
+ },
+ {
+  "n": 37,
+  "change": "cli.py: --no-model still makes a proposer",
+  "failed": [
+   "tests/test_cli.py::test_the_flags_choose_the_proposer[none-with-no-model]"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+2 1 verify.py: the check of reasons is not run
+5 1 verify.py: the check of claims is given the closed sets and the gates 
+8 3 verify.py: the repair loop checks the size limits only
+11 1 verify.py: the conditions on the kept set are not read
+14 1 diagnose.py: the closed sets are built as for a run with no brief
+17 2 diagnose.py: the dropped sentences are not given to the report
+20 2 diagnose.py: the progress line of the premise names the task `map`
+23 1 diagnose.py: the draft is asked with the default number of repairs, no
+26 2 cli.py: a failed model or replay is an internal error (3), not a model
+29 1 cli.py: --model is ignored
+32 5 cli.py: the brief is read from a flag of another name
+35 1 diagnose.py: the draft is asked although a question stopped the run

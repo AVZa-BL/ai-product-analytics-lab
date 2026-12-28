@@ -44,6 +44,18 @@ def body(*paragraphs: str) -> bytes:
 RUN = "<w:r><w:t>DAU fell 8%.</w:t></w:r>"
 
 
+def damaged_stream() -> bytes:
+    """A Word file whose text part is deflated and whose first compressed bytes are overwritten
+    with a block type that deflate does not have, so that unzipping it raises zlib.error."""
+    saved = io.BytesIO()
+    with zipfile.ZipFile(saved, "w", zipfile.ZIP_DEFLATED) as zipped:
+        zipped.writestr("word/document.xml", f"<w:document>{'DAU fell 8%. ' * 50}</w:document>")
+    data = bytearray(saved.getvalue())
+    start = 30 + len("word/document.xml")  # the local header, then the compressed stream
+    data[start : start + 8] = b"\xff" * 8
+    return bytes(data)
+
+
 BOMB = (
     '<?xml version="1.0"?><!DOCTYPE d [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;&a;&a;">]>'
     "<w:document xmlns:w='http://schemas.openxmlformats.org/wordprocessingml/2006/main'>"
@@ -59,6 +71,7 @@ BOMB = (
         (archive("word/other.xml", "x"), "not a readable Word file"),
         (archive("word/document.xml", "<w:document"), "not a readable Word file"),
         (archive("word/document.xml", BOMB), "not a readable Word file"),
+        (damaged_stream(), "not a readable Word file"),
         (word(""), "has no text"),
         (body(f"<w:ins>{RUN}</w:ins>"), "has tracked changes"),
         (body(f"<w:del>{RUN}</w:del>"), "has tracked changes"),
@@ -71,6 +84,7 @@ BOMB = (
         "no-document",
         "broken-xml",
         "entity-expansion",
+        "damaged-stream",
         "empty",
         "tracked-insertion",
         "tracked-deletion",

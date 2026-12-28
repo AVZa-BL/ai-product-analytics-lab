@@ -1,7 +1,7 @@
 # Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
-# Kept as written there: _INVISIBLE, _MARKS, _LEAD, _escape, escape_prose, _protect.
-# Adapted here: _controls, code_span (was _code), not_supported (was _not_supported).
-# New here: fit_line, support_line.
+# Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
+# Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
+# New here: fit_line, support_line, window_before.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -28,7 +28,7 @@ from analyst_iv_diagnose.header import HEADER_KEYS, Header
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
 from analyst_iv_diagnose.parameters import DURATION_WEEKS, PARAMETERS, SHARE_PERCENT, WITHIN_DAYS
-from analyst_iv_diagnose.periods import DateRange
+from analyst_iv_diagnose.periods import DateRange, PeriodError
 from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
 
 MARGINAL: Final[str] = "marginal: the other dimensions are free to shift"
@@ -143,8 +143,9 @@ ONSET_SENTENCE: Final[str] = "An onset is a timing aid, never a test."
 _INVISIBLE = ("Cc", "Zl", "Zp", "Cs")  # control, line breaks, surrogates
 # Marks that open a link, an image, HTML, a code span, emphasis, a table cell, a quote or a
 # character reference (&#x39; is a 9 to a renderer); an underscore only when it is not inside a
-# word (so variant_b stays readable).
-_MARKS = re.compile(r"[\\`*~\[\]<>|&]|(?<![^\W_])_|_(?![^\W_])")
+# word (so variant_b stays readable). Then what a GitHub-flavoured renderer makes a link or math of
+# with no mark at all: the colon of `://`, the dot of `www.`, an `@` and a `$`.
+_MARKS = re.compile(r"[\\`*~\[\]<>|&@$]|(?<![^\W_])_|_(?![^\W_])|:(?=//)|(?<=www)\.")
 # What starts a heading, a list item or a thematic break at the start of a line (CommonMark needs
 # a space or the end of the line after a marker, so -3.5% and 0.5/0.5 are left as they are).
 _LEAD = re.compile(r"^(?:#{1,6}(?=\s|$)|[-+](?=[\s-]|$)|\d{1,9}[.)](?=\s|$))")
@@ -238,7 +239,18 @@ def _show(entry: Entry | None, held: str, floor: str = "") -> str:
 # ----------------------------------------------------------------------------- the Mapping block
 
 
-def _range_words(window: DateRange) -> str:
+def window_before(base: DateRange) -> DateRange | None:
+    """The window before the base window, or None where it would leave the calendar (a base in the
+    first week of year 1 has none, and `periods.build_windows` says so with None as well)."""
+    try:
+        return base.shifted(-7)
+    except PeriodError:
+        return None
+
+
+def _range_words(window: DateRange | None) -> str:
+    if window is None:
+        return "not available"
     label = window.week_label()
     return window.iso() if label is None else f"{window.iso()} ({label})"
 
@@ -280,7 +292,7 @@ def mapping_block(header: Header, closed: ClosedSets | None, *, header_source: s
     windows = (
         ("current", header.current),
         ("base", header.base),
-        ("the window before it", header.base.shifted(-7)),
+        ("the window before it", window_before(header.base)),
     )
     lines.append("- windows: " + "; ".join(f"{name} {_range_words(w)}" for name, w in windows))
     lines.append(

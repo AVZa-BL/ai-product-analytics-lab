@@ -1,0 +1,13 @@
+1 1 verify.py: the size limits are not checked
+4 13 verify.py: the check of binding is given the gates where it asks for t
+7 6 verify.py: the progress callback is not passed to the repair loop
+10 5 verify.py: what is dropped in a later round is not listed
+13 1 diagnose.py: the premise is asked without a brief
+16 2 diagnose.py: a run that dropped a sentence has the status ok
+19 3 diagnose.py: the attempts are not given to the report
+22 1 diagnose.py: the premise is asked with the default number of repairs, 
+25 1 cli.py: --no-model with --replay is not refused
+28 1 cli.py: a replayed run does not say it was replayed
+31 3 cli.py: the progress of the attempts is not printed
+34 1 diagnose.py: the premise is asked although a question stopped the run
+37 1 cli.py: --no-model still makes a proposer

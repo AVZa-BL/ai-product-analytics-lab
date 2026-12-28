@@ -1,0 +1,1559 @@
+## Task T23 — Checks 5 and 6: gates, premise agreement, reasons and actions
+
+**Why.** The last two of the six checks that every typed sentence passes read what a sentence may do once the data have said what they can bear, which is what the first four cannot see, since a sentence can cite every number rightly and still propose a product test on data that failed a check or name a cause where the headline is inside its own range. Check 5 reads the gates (contract 8.5). D7: after any check of the data failed there is no hypothesis and no product action (an instrumentation hypothesis stays open when only `definition_or_tracking_change` failed, because the change is what it asks about), and the action that mends the data cites the check that failed. D8: a hypothesis, a `coincides` sentence and a product action need the headline beyond all its earlier changes, with at least `n_min` of them; a product action also needs the smallest p of the headline at most `p_min_act`; and `provide_data` needs a short history, a smallest p above `p_reference` or a cited check that could not run. D18: a premise sentence is written only when the brief was read, a premise entry is cited only in the premise section, and the entries a premise sentence cites are those of its own metric. Check 6 reads the typed fields (contract 8.6). D15: a hypothesis has a cause kind, a check that investigates that kind (never a product test) and a prediction the kind allows, an acquisition declares no event and every other kind declares an event of its own kind, and `check`, `predicts` and `cause_kind` stand only where the cause table puts them. D16: an action is one that the gates allow (contract 9.3), a `split_by` investigation is a description with a cause kind of none and no prediction, every other investigation is a hypothesis, and after `definition_or_tracking_change` failed only an audit and a read of a source investigate; the actions that ask for data, mend it or monitor take no cause kind and no expectation. D17, the blockers that the report must state, stays in the report (contract 9.5) and is not read here (design 8). The risk is high: these are the rules that keep a draft from sending a reader to act on a cause that the data cannot support, and the typed fields they read are read nowhere else, so the tests put each gate into the state that closes it, one case for each way a faithful sentence is made wrong, and the contract's own sentences that the case can type are rows of the rules (design 12, step 4).
+
+**Files.**
+- Create: `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py`, `analyst-iv-diagnose/tests/test_verify_gates.py`, `analyst-iv-diagnose/tests/test_verify_reasons.py`, `analyst-iv-diagnose/tests/data/rules/gates.json`
+- Modify: nothing
+
+**Depends on.** T15 (`gates.py`: `Gates`, `ACTION_RULES` and `allowed_actions`, whose result is `gates.actions`; `hypotheses.py`: `CAUSE_TABLE`, `PRODUCT_CHECKS`, `admits_instrumentation` and `cause_kind_of`), T17 (`premise.py` and the premise state that the gates carry, which D18 reads) and T18 (the rule-row harness and the ledger recipes: `tests/rules_harness.py`, `tests/recipes.py` and `tests/test_rules.py`, which runs each row of `tests/data/rules/gates.json` through every check that exists, these two included, and finds a check by the name of its module and its function). Through them T16 (`draft.py`: `Sentence`, `DraftReport` and `ClosedSets`), T05 (`quality.py`: `Check`, `WITHHOLDS`), T04 (`problems.py`: `Problem`), T03 (`locations.py` and `parameters.py`: `N_MIN`, `P_MIN_ACT`, `P_REFERENCE` and the event kinds) and T02 (`ledger.py`). Nothing here imports `analyst_iv`.
+
+### Step 1 — write the failing tests
+
+The two test files hold 15 tests and 107 rows (a row is one case of a parametrized test, and a test with no parameters is one row): 8 tests of 53 rows for D7, D8 and D18 and 7 tests of 54 rows for D15 and D16. Each sentence is built by hand on the ledger of the case. A state that the case does not reach (a failed check, a headline within its range, a short history, a brief that was not read) is put into the gates of the case by a helper that replaces the checks, the range or the premise state and computes the allowed actions again, and the log that D15 reads (a release, a release that mentions an SDK, a holiday, a tracking change) is put into the ledger by a recipe. A row is a faithful sentence or the one edit that makes it wrong, so that a row cannot fail for another reason, and what it asserts is the phrase that begins the problem line, which is what a row of the rules asserts. The 7 rows of `gates.json` (6 Pass, 1 Fail) are the contract's own sentences that the case can type: a rerun when the last day of the window is partial (D7), a `provide_data` that cites the 19 changes a 5 percent level needs and two `split_by` investigations (D8), a premise sentence that quotes the brief (D18), a read of the acquisition calendar (D16) and, as the one Fail, a product test written as the check of an investigation (`D15 placement`). Nothing here needs the network, a key or a model.
+
+| Test | Guards | Missed without it |
+| --- | --- | --- |
+| `test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change` (12 rows) | D7: each of the 6 checks that can fail, failed, gives `D7 hypothesis after a failed check`; a check that could not run closes nothing, and a description is not refused; an instrumentation hypothesis stays open when `definition_or_tracking_change` is the only check that failed, and is closed by another failure, by that one together with another, and (for any other cause kind) by the changed definition itself. | A hypothesis written over data that failed a check, a check that could not run read as a failure, a description refused, or the one exception widened to every cause kind or to every failure. |
+| `test_no_product_action_stands_after_a_failed_check_and_it_is_one_problem` (2 rows) | A product action written as free text and one typed as `run_check` each give `D7 product action after a failed check`, and that is the only D7 line. | A product test proposed on data that failed a check, or told twice. |
+| `test_the_action_after_a_failed_check_cites_the_check_that_failed` (6 rows) | A rerun that cites the partial window and a fix that cites the failed check give no problem; a rerun that names no check, a fix that cites a check that passed, and a fix that cites a failed check that is run again and not fixed give `D7 the action must cite the failed check`; a rerun when only another check failed is left to the rule of the allowed actions. | An action that mends the data without saying which data, or that cites a check that did not fail or that another action mends. |
+| `test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check` (1 row) | A cite that is a paragraph of the brief and an id the ledger lacks give no line here. | A gate that reads an entry that is not there, or one that is not a computed entry. |
+| `test_a_problem_names_the_sentence_that_has_it_and_the_sentences_without_one_give_none` (1 row) | Of two sentences, the clean one gives nothing and the problem of the faulty one carries its id. | A problem set on the wrong sentence, which the repair loop would then ask the model to rewrite. |
+| `test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all` (15 rows) | D8: a hypothesis beyond all with a history of 12 and of exactly `n_min` passes, with one fewer, `within`, `edge` and a history too short give `D8 hypothesis needs beyond_all`; a hypothesis is not asked for the smallest p; a `coincides` sentence is gated and a description is not; a product action passes at `p_min_act` and is refused just above it, with no p that any entry says, within, and as a typed `run_check`. | A cause proposed for a headline that is inside its range, a boundary of `n_min` or `p_min_act` off by one, a product action that needs less than a hypothesis, or a rule that gates the wrong kinds. |
+| `test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check` (8 rows) | `provide_data` passes with the smallest p above 5 percent (and just above it), with a history below `n_min`, and when it cites a check that could not run; it gives `D8 provide_data needs` at exactly 5 percent, with no p that any entry says, with an unread check that it does not cite and with a cited check that passed. | A request for data made when the data already say enough, or a request that names no reason. |
+| `test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief` (8 rows) | D18: the size and direction of the headline, the other metric's and the cause text pass in a premise sentence of the right metric; the size of the headline in a sentence of the other metric, and the other metric's in a sentence of the headline, give `D18 premise entry of another metric`; a premise entry outside the premise section, and a premise sentence when no brief was given or the brief was not read, give their own phrases. | A premise read against the wrong metric, a premise entry cited in a recommendation, or an agreement written about a brief that was never read. |
+| `test_a_reason_is_typed_as_the_cause_table_says` (19 rows) | D15: an acquisition without an event, a release with its event and notes, an instrumentation hypothesis whose event mentions an SDK or is a tracking change, and a hypothesis with no prediction pass; an instrumentation hypothesis with no event or with an event that admits none, a hypothesis with no check or no cause kind, a product test as its check, a prediction or a check of another cause kind, a break location for instrumentation, a split of a holiday, an audit of a source that is not audited, an event on an acquisition, none on a release and one of another kind each give their own line. | A hypothesis whose typed fields the cause table does not allow, an event of the wrong kind, a product test taken for an investigation, or a table read for the wrong cause kind. |
+| `test_a_typed_field_stands_only_in_its_place` (8 rows) | `check`, `predicts` and `cause_kind` give `D15 placement` in a description or an account where they do not belong (a product test in an investigation, a split with no investigation, a prediction in a description or an account, a cause kind in a description) and none in a `split_by` investigation, in a hypothesis and, for a cause kind, in an action. | A typed field filled where no reader looks for it, which then carries a claim that no check reads. |
+| `test_only_the_actions_that_the_gates_allow_are_taken` (7 rows) | D16: `monitor` is taken within the range and not beyond all, `fix_tracking` after a failed check and not when none failed, `investigate` beyond all and not within, each with `D16 action A is not allowed` for the other state; `run_check` is refused while no event is open. | An action taken that the data did not allow, or one that the data allowed and is refused. |
+| `test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis` (12 rows) | D16: a `split_by` is a description with no cause kind and no prediction (a cause kind, a prediction, a hypothesis kind with or without a cause kind each give `a split_by investigation is kind describes`), every other investigation is a hypothesis (a source read as a description and an investigation with no check give `an investigation that is not a split_by is a hypothesis`), and after a failed `definition_or_tracking_change` a split and a break location are refused while a source read and an audit stand. | An investigation that is neither a description nor a hypothesis, so that no later check knows what it claims, or a split proposed on a changed definition. |
+| `test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation` (6 rows) | `provide_data`, `rerun_when_complete`, `fix_tracking` and `monitor` with a cause kind, and `provide_data` with an expectation, give `D16 the typed fields of A are none`; `provide_data` with no typed field passes. | A request for data that carries a cause, which then reads as a claim. |
+| `test_a_problem_names_the_sentence_that_has_it` (1 row) | Of two sentences, the clean one gives nothing and the problems of the faulty one (a D15 and a D16 line) carry its id. | A problem set on the wrong sentence. |
+| `test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate` (1 row) | At this step, with no event that has a gate, the conditions of an event read on the kept sentences give no problem. | A condition that fails before any event can have a gate, which would refuse every draft. |
+
+<!-- file: analyst-iv-diagnose/tests/data/rules/gates.json -->
+```json
+[
+  {
+    "id": "D7",
+    "ok": true,
+    "why": "",
+    "section": "recommendations",
+    "kind": "describes",
+    "text": "The last day of the current window holds data until 2026-11-29 14:00 only, so rerun when 2026-11-29 is complete.",
+    "cites": [
+      "check|name=\"partial_window\"|stat=\"state\"",
+      "window|win=\"W1\"|stat=\"data_through\"",
+      "window|win=\"W1\"|stat=\"dates\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "none",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "none",
+    "action": "rerun_when_complete",
+    "expect": null,
+    "fixture": "partial_failed",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D8",
+    "ok": true,
+    "why": "",
+    "section": "recommendations",
+    "kind": "describes",
+    "text": "A 5% level needs 19 earlier changes and there are 12.",
+    "cites": [
+      "parameters|name=\"p_reference\"|stat=\"value\"",
+      "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"five_percent_n\"",
+      "range|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"n\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "all",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "none",
+    "action": "provide_data",
+    "expect": null,
+    "fixture": "case",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D8",
+    "ok": true,
+    "why": "",
+    "section": "recommendations",
+    "kind": "describes",
+    "text": "Split the change by platform: iOS fell 12.07%.",
+    "cites": [
+      "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "split_by platform",
+    "action": "investigate",
+    "expect": null,
+    "fixture": "tiny",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D8",
+    "ok": true,
+    "why": "",
+    "section": "recommendations",
+    "kind": "describes",
+    "text": "Split the change by country: the US fell 9.79%.",
+    "cites": [
+      "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"own_change_pct\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "country=US",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "split_by country",
+    "action": "investigate",
+    "expect": null,
+    "fixture": "case",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D18",
+    "ok": true,
+    "why": "",
+    "section": "premise",
+    "kind": "describes",
+    "text": "The brief says \"iOS looks worst\"; iOS ranks 1 among the platforms by the size of its change.",
+    "cites": [
+      "paragraph 2",
+      "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"rank\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "none",
+    "action": "none",
+    "expect": null,
+    "fixture": "case",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D15-placement",
+    "ok": false,
+    "why": "D15 placement",
+    "section": "recommendations",
+    "kind": "describes",
+    "text": "Split the change by platform: iOS fell 12.07%.",
+    "cites": [
+      "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "none",
+    "predicts": "none",
+    "check": "rollback",
+    "action": "investigate",
+    "expect": null,
+    "fixture": "tiny",
+    "others": null,
+    "prior": []
+  },
+  {
+    "id": "D16",
+    "ok": true,
+    "why": "",
+    "section": "recommendations",
+    "kind": "hypothesis",
+    "text": "Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read.",
+    "cites": [
+      "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+    ],
+    "metric": "Daily active players",
+    "windows": "W1",
+    "segment": "platform=iOS",
+    "event": "none",
+    "age": "none",
+    "cause_kind": "acquisition",
+    "predicts": "none",
+    "check": "read_source acquisition_calendar",
+    "action": "investigate",
+    "expect": null,
+    "fixture": "noretention",
+    "others": null,
+    "prior": []
+  }
+]
+```
+
+<!-- file: analyst-iv-diagnose/tests/test_verify_gates.py -->
+```python
+"""D7, D8 and D18 (the gate part): what the failed checks, the range of the headline and the state
+of the brief allow a sentence to say.
+
+The rows of the rules that the case can type are in tests/data/rules/gates.json and are run by
+test_rules.py. Here are the rules that need a state the case does not reach (a failed check, a
+headline that is within its range, a short history), which is put into the gates by hand, and
+their boundaries. A sentence is built by hand on the ledger of the case, and each case says one
+thing and asserts the phrase that starts the problem line, which is what a row of the rules
+asserts.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import replace
+from fractions import Fraction
+from typing import Any
+
+import pytest
+
+from analyst_iv_diagnose.draft import DraftReport, Sentence
+from analyst_iv_diagnose.gates import Gates, allowed_actions
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import make
+from analyst_iv_diagnose.parameters import N_MIN, P_MIN_ACT, P_REFERENCE
+from analyst_iv_diagnose.quality import WITHHOLDS, Check, CheckName
+from analyst_iv_diagnose.rank import Position
+from analyst_iv_diagnose.verify_gates import check_gates
+from tests.rules_harness import fixture, id_of
+
+METRIC = "Daily active players"
+D1 = "D1 retention of installs"
+IOS = "platform=iOS"
+OWN_IOS = make("split", metric=METRIC, win="W1", dim="platform", seg=IOS, stat="own_change_pct")
+RANGE_N = make("range", metric=METRIC, win="W1", seg="all", stat="n")
+DATES = make("window", win="W1", stat="dates")
+SIZE_AGREES = make("premise", stat="size_agrees")
+DIRECTION_AGREES = make("premise", stat="direction_agrees")
+OTHER_AGREES = make("premise", stat="other_metric_agrees")
+CAUSE_TEXT = make("premise", stat="cause_text")
+FAILABLE: tuple[CheckName, ...] = (
+    "partial_window",
+    "rows_complete",
+    "parts_sum_to_total",
+    "late_arriving_data",
+    "definition_or_tracking_change",
+    "players_tie_out",
+)
+
+
+def check_entry(name: str) -> str:
+    return make("check", name=name, stat="state")
+
+
+def gates_of(
+    *,
+    failed: Sequence[str] = (),
+    unread: Sequence[str] = (),
+    position: Position = "beyond_all",
+    n: int = 12,
+    p_min: Fraction | None = Fraction(769, 10000),
+    premise: Any = "read",
+) -> Gates:
+    """The gates of the case with these checks failed or unable to run, this range of the
+    headline and this state of the brief; the actions are those that such gates allow."""
+    base = fixture("case").gates
+    checks = []
+    for check in base.checks:
+        failure = check.name in failed
+        state = "failed" if failure else "not_checkable" if check.name in unread else "passed"
+        withhold = WITHHOLDS[check.name]
+        checks.append(
+            Check(
+                name=check.name,
+                state=state,
+                reason="" if state == "passed" else "a reason",
+                needs="" if state == "passed" else "an input",
+                withholds=withhold.families if failure else (),
+                action=withhold.action if failure else None,
+            )
+        )
+    view = replace(base.range, position=position, n=n, p_min=p_min)
+    gates = replace(base, checks=tuple(checks), range=view, premise_state=premise)
+    return replace(gates, actions=allowed_actions(gates))
+
+
+def sentence(
+    text: str, cites: Sequence[str], ledger: Ledger, *, id: str = "S1", **fields: Any
+) -> Sentence:
+    typed: dict[str, Any] = {
+        "section": "recommendations",
+        "kind": "describes",
+        "metric": METRIC,
+        "windows": "W1",
+        "segment": None,
+        "event": None,
+        "age": None,
+        "cause_kind": None,
+        "predicts": None,
+        "check": None,
+        "expect": None,
+        "action": None,
+    } | fields
+    cited = tuple(id_of(ledger, cite) for cite in cites)
+    return Sentence(id=id, text=text, cites=cited, **typed)
+
+
+def said(cites: Sequence[str], *, gates: Gates | None = None, **fields: Any) -> list[str]:
+    """The problems of one sentence typed by hand on the ledger of the case, as `code message`
+    lines."""
+    ledger = fixture("case").ledger
+    report = DraftReport(sentences=(sentence("x", cites, ledger, **fields),))
+    found = check_gates(report, ledger, gates or gates_of())
+    return [f"{problem.code} {problem.message}" for problem in found]
+
+
+def refused(found: list[str], start: str) -> bool:
+    return any(line.startswith(start) for line in found)
+
+
+HYPOTHESIS = {
+    "section": "reasons",
+    "kind": "hypothesis",
+    "segment": IOS,
+    "cause_kind": "acquisition",
+    "check": "read_source acquisition_calendar",
+}
+INSTRUMENTATION = HYPOTHESIS | {
+    "cause_kind": "instrumentation",
+    "event": "ev5",
+    "check": "instrumentation_audit sdk_changelog",
+}
+COINCIDES = {"section": "coincides", "kind": "coincides"}
+PRODUCT_ACTION = {"kind": "acts", "cause_kind": "release_content", "action": "product_action"}
+RUN_CHECK = HYPOTHESIS | {
+    "cause_kind": "release_content",
+    "action": "run_check",
+    "check": "holdout",
+}
+FIRST_D7 = "D7 hypothesis after a failed check"
+
+
+@pytest.mark.parametrize(
+    ("failed", "unread", "fields", "phrase"),
+    [
+        *(
+            pytest.param((name,), (), HYPOTHESIS, FIRST_D7, id=f"{name}-failed")
+            for name in FAILABLE
+        ),
+        pytest.param(
+            (), FAILABLE, HYPOTHESIS, None, id="a-check-that-could-not-run-closes-nothing"
+        ),
+        pytest.param(
+            ("rows_complete",), (), {"kind": "describes"}, None, id="a-description-is-not-refused"
+        ),
+        pytest.param(
+            ("definition_or_tracking_change",),
+            (),
+            INSTRUMENTATION,
+            None,
+            id="an-instrumentation-hypothesis-stays-open-after-a-changed-definition",
+        ),
+        pytest.param(
+            ("partial_window",),
+            (),
+            INSTRUMENTATION,
+            FIRST_D7,
+            id="an-instrumentation-hypothesis-is-closed-by-another-failure",
+        ),
+        pytest.param(
+            ("definition_or_tracking_change", "rows_complete"),
+            (),
+            INSTRUMENTATION,
+            FIRST_D7,
+            id="an-instrumentation-hypothesis-is-closed-when-another-check-failed-too",
+        ),
+        pytest.param(
+            ("definition_or_tracking_change",),
+            (),
+            INSTRUMENTATION | {"cause_kind": "release_content"},
+            FIRST_D7,
+            id="no-other-hypothesis-stays-open-after-a-changed-definition",
+        ),
+    ],
+)
+def test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change(
+    failed: tuple[str, ...], unread: tuple[str, ...], fields: dict[str, Any], phrase: str | None
+) -> None:
+    found = said([OWN_IOS], gates=gates_of(failed=failed, unread=unread), **fields)
+
+    assert refused(found, phrase) if phrase else found == []
+
+
+@pytest.mark.parametrize("fields", [PRODUCT_ACTION, RUN_CHECK], ids=["free-text", "typed"])
+def test_no_product_action_stands_after_a_failed_check_and_it_is_one_problem(
+    fields: dict[str, Any],
+) -> None:
+    found = said([OWN_IOS], gates=gates_of(failed=("rows_complete",)), **fields)
+
+    assert [line for line in found if line.startswith("D7")] == [found[0]]
+    assert found[0].startswith("D7 product action after a failed check")
+
+
+@pytest.mark.parametrize(
+    ("failed", "action", "cites", "clean"),
+    [
+        pytest.param(
+            ("partial_window",),
+            "rerun_when_complete",
+            [check_entry("partial_window"), DATES],
+            True,
+            id="the-rerun-cites-the-partial-window",
+        ),
+        pytest.param(
+            ("partial_window",),
+            "rerun_when_complete",
+            [DATES],
+            False,
+            id="the-rerun-names-no-check",
+        ),
+        pytest.param(
+            ("rows_complete",),
+            "fix_tracking",
+            [check_entry("rows_complete")],
+            True,
+            id="the-fix-cites-the-failed-check",
+        ),
+        pytest.param(
+            ("rows_complete",),
+            "fix_tracking",
+            [check_entry("partial_window")],
+            False,
+            id="the-fix-cites-a-check-that-passed",
+        ),
+        pytest.param(
+            ("partial_window", "rows_complete"),
+            "fix_tracking",
+            [check_entry("partial_window")],
+            False,
+            id="the-fix-cites-a-failed-check-that-is-run-again-not-fixed",
+        ),
+        pytest.param(
+            ("rows_complete",),
+            "rerun_when_complete",
+            [DATES],
+            True,
+            id="a-rerun-that-no-failed-check-asks-for-is-for-the-rule-of-the-allowed-actions",
+        ),
+    ],
+)
+def test_the_action_after_a_failed_check_cites_the_check_that_failed(
+    failed: tuple[str, ...], action: str, cites: list[str], clean: bool
+) -> None:
+    found = said(cites, gates=gates_of(failed=failed), action=action)
+
+    assert (found == []) if clean else refused(found, "D7 the action must cite the failed check")
+
+
+def test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check() -> None:
+    ledger = fixture("case").ledger
+    held = sentence("x", ["paragraph 2", OWN_IOS], ledger)  # a paragraph of the brief is no family
+    unknown = replace(held, cites=(*held.cites, "E999999"))
+
+    assert check_gates(DraftReport(sentences=(unknown,)), ledger, gates_of()) == ()
+
+
+def test_a_problem_names_the_sentence_that_has_it_and_the_sentences_without_one_give_none() -> None:
+    ledger = fixture("case").ledger
+    clean = sentence("x", [OWN_IOS], ledger, id="S1", segment=IOS)
+    faulty = sentence("x", [OWN_IOS], ledger, id="S2", **HYPOTHESIS)
+
+    found = check_gates(
+        DraftReport(sentences=(clean, faulty)), ledger, gates_of(failed=("rows_complete",))
+    )
+
+    assert [(problem.code, problem.where) for problem in found] == [("D7", "S2")]
+
+
+@pytest.mark.parametrize(
+    ("fields", "range_", "phrase"),
+    [
+        pytest.param(HYPOTHESIS, {}, None, id="a-hypothesis-beyond-all-of-a-history-of-twelve"),
+        pytest.param(
+            HYPOTHESIS, {"n": N_MIN}, None, id="n-min-is-the-shortest-history-that-can-be-judged"
+        ),
+        pytest.param(
+            HYPOTHESIS,
+            {"n": N_MIN - 1},
+            "D8 hypothesis needs beyond_all",
+            id="one-earlier-change-fewer-cannot-be-judged",
+        ),
+        pytest.param(
+            HYPOTHESIS, {"position": "within"}, "D8 hypothesis needs beyond_all", id="within"
+        ),
+        pytest.param(HYPOTHESIS, {"position": "edge"}, "D8 hypothesis needs beyond_all", id="edge"),
+        pytest.param(
+            HYPOTHESIS,
+            {"position": "cannot_be_judged", "n": 2, "p_min": Fraction(1, 3)},
+            "D8 hypothesis needs beyond_all",
+            id="a-history-too-short",
+        ),
+        pytest.param(
+            HYPOTHESIS,
+            {"p_min": Fraction(1, 5)},
+            None,
+            id="only-a-product-action-needs-the-smallest-p-to-be-low",
+        ),
+        pytest.param(COINCIDES, {}, None, id="a-coincidence-beyond-all"),
+        pytest.param(
+            COINCIDES,
+            {"position": "within"},
+            "D8 coincides sentence needs beyond_all",
+            id="a-coincidence-within",
+        ),
+        pytest.param({"kind": "describes"}, {"position": "within"}, None, id="a-description"),
+        pytest.param(PRODUCT_ACTION, {"p_min": P_MIN_ACT}, None, id="p-min-act-itself"),
+        pytest.param(
+            PRODUCT_ACTION,
+            {"p_min": P_MIN_ACT + Fraction(1, 1000)},
+            "D8 product action needs p_min",
+            id="p-min-just-above-p-min-act",
+        ),
+        pytest.param(
+            PRODUCT_ACTION,
+            {"p_min": None},
+            "D8 product action needs p_min",
+            id="a-p-min-that-no-entry-says",
+        ),
+        pytest.param(
+            PRODUCT_ACTION,
+            {"position": "within"},
+            "D8 product action needs beyond_all",
+            id="a-product-action-within",
+        ),
+        pytest.param(
+            RUN_CHECK, {"position": "edge"}, "D8 product action needs beyond_all", id="a-run-check"
+        ),
+    ],
+)
+def test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all(
+    fields: dict[str, Any], range_: dict[str, Any], phrase: str | None
+) -> None:
+    found = said([OWN_IOS], gates=gates_of(**range_), **fields)
+
+    assert refused(found, phrase) if phrase else found == []
+
+
+@pytest.mark.parametrize(
+    ("range_", "unread", "cites", "phrase"),
+    [
+        pytest.param(
+            {"n": 12, "p_min": Fraction(769, 10000)},
+            (),
+            [RANGE_N],
+            None,
+            id="p-min-above-5-percent",
+        ),
+        pytest.param(
+            {"n": 19, "p_min": P_REFERENCE},
+            (),
+            [RANGE_N],
+            "D8 provide_data needs",
+            id="a-smallest-p-of-5-percent-asks-for-nothing",
+        ),
+        pytest.param(
+            {"n": 19, "p_min": P_REFERENCE + Fraction(1, 10000)},
+            (),
+            [RANGE_N],
+            None,
+            id="a-smallest-p-just-above-5-percent",
+        ),
+        pytest.param(
+            {"n": N_MIN - 1, "p_min": None}, (), [RANGE_N], None, id="a-history-below-n-min"
+        ),
+        pytest.param(
+            {"n": 19, "p_min": None},
+            (),
+            [RANGE_N],
+            "D8 provide_data needs",
+            id="a-p-min-that-no-entry-says-is-not-above-5-percent",
+        ),
+        pytest.param(
+            {"n": 19, "p_min": P_REFERENCE},
+            ("partial_window",),
+            [check_entry("partial_window")],
+            None,
+            id="a-cited-check-that-could-not-run",
+        ),
+        pytest.param(
+            {"n": 19, "p_min": P_REFERENCE},
+            ("partial_window",),
+            [RANGE_N],
+            "D8 provide_data needs",
+            id="a-check-that-could-not-run-and-is-not-cited",
+        ),
+        pytest.param(
+            {"n": 19, "p_min": P_REFERENCE},
+            ("partial_window",),
+            [check_entry("rows_complete")],
+            "D8 provide_data needs",
+            id="a-cited-check-that-passed",
+        ),
+    ],
+)
+def test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check(
+    range_: dict[str, Any], unread: tuple[str, ...], cites: list[str], phrase: str | None
+) -> None:
+    found = said(cites, gates=gates_of(unread=unread, **range_), action="provide_data")
+
+    assert refused(found, phrase) if phrase else found == []
+
+
+@pytest.mark.parametrize(
+    ("section", "metric", "cites", "premise", "phrase"),
+    [
+        pytest.param("premise", METRIC, [SIZE_AGREES, DIRECTION_AGREES], "read", None, id="size"),
+        pytest.param("premise", D1, [OTHER_AGREES], "read", None, id="the-other-metric"),
+        pytest.param("premise", METRIC, [CAUSE_TEXT], "read", None, id="the-cause-is-no-metrics"),
+        pytest.param(
+            "premise",
+            D1,
+            [SIZE_AGREES],
+            "read",
+            "D18 premise entry of another metric",
+            id="the-size-of-the-headline-in-a-sentence-of-another-metric",
+        ),
+        pytest.param(
+            "premise",
+            METRIC,
+            [OTHER_AGREES],
+            "read",
+            "D18 premise entry of another metric",
+            id="the-other-metric-in-a-sentence-of-the-headline",
+        ),
+        pytest.param(
+            "recommendations",
+            METRIC,
+            [SIZE_AGREES],
+            "read",
+            "D18 premise entries are cited only in the premise section",
+            id="a-premise-entry-outside-the-premise-section",
+        ),
+        pytest.param(
+            "premise",
+            METRIC,
+            [SIZE_AGREES],
+            "no brief",
+            "D18 premise sentence needs the brief read",
+            id="no-brief",
+        ),
+        pytest.param(
+            "premise",
+            METRIC,
+            [SIZE_AGREES],
+            "none",
+            "D18 premise sentence needs the brief read",
+            id="a-brief-that-was-not-read",
+        ),
+    ],
+)
+def test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief(
+    section: str, metric: str, cites: list[str], premise: str, phrase: str | None
+) -> None:
+    found = said(cites, gates=gates_of(premise=premise), section=section, metric=metric)
+
+    assert refused(found, phrase) if phrase else found == []
+```
+
+<!-- file: analyst-iv-diagnose/tests/test_verify_reasons.py -->
+```python
+"""D15 and D16: the reasons and the actions that the gates allow.
+
+The rows of the rules that the case can type are in tests/data/rules/gates.json and are run by
+test_rules.py. Here are the rules that need a log (the events are put into the ledger of the case)
+or a state of the gates that the case does not reach, which is put into the gates by hand, and the
+rules that the rows do not reach: each place of a typed field, each part of the cause table, the
+boundaries of the actions. A sentence is built by hand, and each case says one thing and asserts
+the phrase that starts the problem line, which is what a row of the rules asserts.
+"""
+
+from __future__ import annotations
+
+import functools
+from collections.abc import Sequence
+from typing import Any
+
+import pytest
+
+from analyst_iv_diagnose.draft import DraftReport, Expect
+from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import make
+from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
+from tests.recipes import LedgerRecipe, Put, apply
+from tests.rules_harness import fixture
+from tests.test_verify_gates import METRIC, OWN_IOS, check_entry, gates_of, refused, sentence
+
+IOS = "platform=iOS"
+RANGE_POSITION = make("range", metric=METRIC, win="W1", seg="all", stat="position")
+
+# The log that the case does not hold: a release that mentions an SDK, another that does not, a
+# holiday and a tracking change.
+EV1 = "ev1 | 2026-11-02 | release | platform=Android | Android 3.1: new menu layout"
+EV5 = "ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new tutorial and SDK update"
+EV6 = "ev6 | 2026-11-26 | holiday | country=US | US Thanksgiving: the Thanksgiving holiday"
+EV8 = "ev8 | 2026-11-03 | tracking_change | Sessions are counted again"
+LOG = tuple(
+    Put(location=make("event", ev=text.split(" | ")[0], stat="description"), text=text)
+    for text in (EV1, EV5, EV6, EV8)
+)
+
+REASON = {
+    "section": "reasons",
+    "kind": "hypothesis",
+    "segment": IOS,
+    "cause_kind": "acquisition",
+    "predicts": "new_players_move_with_movement",
+    "check": "read_source acquisition_calendar",
+}
+RELEASE = REASON | {
+    "event": "ev5",
+    "cause_kind": "release_content",
+    "predicts": "segment_holds_movement",
+    "check": "read_source release_notes",
+}
+SDK = REASON | {
+    "event": "ev5",
+    "cause_kind": "instrumentation",
+    "predicts": None,
+    "check": "instrumentation_audit sdk_changelog",
+}
+SPLIT = {
+    "section": "recommendations",
+    "kind": "describes",
+    "segment": IOS,
+    "action": "investigate",
+    "check": "split_by platform",
+}
+INVESTIGATE = REASON | {"section": "recommendations", "action": "investigate"}
+PLAIN = {"section": "recommendations", "kind": "describes"}
+
+
+@functools.cache
+def held() -> Ledger:
+    case = fixture("case")
+    return apply(case.ledger, LedgerRecipe(put=LOG), windows=case.windows)
+
+
+def said(cites: Sequence[str], *, gates: Gates | None = None, **fields: Any) -> list[str]:
+    """The problems of one sentence typed by hand on the case with the log put in, as
+    `code message` lines."""
+    ledger = held()
+    report = DraftReport(sentences=(sentence("x", cites, ledger, **fields),))
+    found = check_reasons(report, ledger, fixture("case").closed, gates or gates_of())
+    return [f"{problem.code} {problem.message}" for problem in found]
+
+
+def d16(found: list[str], phrase: str | None) -> bool:
+    """Whether the D16 lines are the one that starts with the phrase, or none for no phrase."""
+    lines = [line for line in found if line.startswith("D16")]
+    return lines == [] if phrase is None else len(lines) == 1 and lines[0].startswith(phrase)
+
+
+@pytest.mark.parametrize(
+    ("fields", "phrase"),
+    [
+        pytest.param(REASON, None, id="an-acquisition-declares-no-event"),
+        pytest.param(RELEASE, None, id="a-release-reads-its-notes"),
+        pytest.param(SDK, None, id="an-event-with-an-sdk-admits-an-instrumentation-hypothesis"),
+        pytest.param(
+            SDK | {"event": "ev8"}, None, id="a-tracking-change-is-an-instrumentation-event"
+        ),
+        pytest.param(
+            SDK | {"event": "ev1"},
+            "D15 instrumentation needs",
+            id="an-event-without-an-instrumentation-word-does-not",
+        ),
+        pytest.param(
+            SDK | {"event": None}, "D15 instrumentation needs", id="instrumentation-with-no-event"
+        ),
+        pytest.param(
+            REASON | {"check": None},
+            "D15 a hypothesis needs a check",
+            id="a-hypothesis-has-a-check",
+        ),
+        pytest.param(
+            RELEASE | {"check": "holdout"},
+            "D15 product check in reasons",
+            id="a-product-test-is-no-reason",
+        ),
+        pytest.param(
+            INVESTIGATE | {"check": "rollback"},
+            "D15 product check in an investigation",
+            id="a-product-test-is-no-investigation",
+        ),
+        pytest.param(
+            REASON | {"cause_kind": None},
+            "D15 a hypothesis needs a cause kind",
+            id="a-hypothesis-has-a-cause-kind",
+        ),
+        pytest.param(
+            RELEASE | {"predicts": "new_players_move_with_movement"},
+            "D15 predicts new_players_move_with_movement is not allowed for cause kind",
+            id="a-prediction-that-the-cause-kind-does-not-allow",
+        ),
+        pytest.param(
+            REASON | {"predicts": None}, None, id="no-prediction-is-allowed-for-every-cause-kind"
+        ),
+        pytest.param(
+            REASON | {"check": "read_source release_notes"},
+            "D15 check read_source release_notes is not an investigation of cause kind",
+            id="a-source-of-another-cause-kind",
+        ),
+        pytest.param(
+            SDK | {"check": "break_location_by_age"},
+            "D15 check break_location_by_age is not an investigation of cause kind",
+            id="an-instrumentation-hypothesis-has-no-break-location",
+        ),
+        pytest.param(
+            REASON | {"event": "ev6", "cause_kind": "holiday", "check": "split_by country"},
+            "D15 check split_by country is not an investigation of cause kind",
+            id="a-holiday-is-not-split",
+        ),
+        pytest.param(
+            SDK | {"check": "instrumentation_audit holiday_calendar"},
+            "D15 check instrumentation_audit holiday_calendar is not an investigation",
+            id="an-audit-of-a-source-that-is-not-audited",
+        ),
+        pytest.param(
+            REASON | {"event": "ev5"},
+            "D15 acquisition declares no event",
+            id="an-acquisition-with-an-event",
+        ),
+        pytest.param(
+            RELEASE | {"event": None},
+            "D15 cause kind release_content declares an event",
+            id="a-release-without-an-event",
+        ),
+        pytest.param(
+            RELEASE | {"event": "ev6"},
+            "D15 cause kind release_content does not match the event ev6",
+            id="an-event-of-another-cause-kind",
+        ),
+    ],
+)
+def test_a_reason_is_typed_as_the_cause_table_says(
+    fields: dict[str, Any], phrase: str | None
+) -> None:
+    found = said([OWN_IOS], **fields)
+
+    assert refused(found, phrase) if phrase else found == []
+
+
+@pytest.mark.parametrize(
+    ("fields", "placed"),
+    [
+        pytest.param(SPLIT, False, id="a-split-by-investigation"),
+        pytest.param(SPLIT | {"check": "rollback"}, True, id="a-product-test-in-an-investigation"),
+        pytest.param(SPLIT | {"action": None}, True, id="a-split-by-without-an-investigation"),
+        pytest.param(
+            SPLIT | {"predicts": "segment_holds_movement"}, True, id="a-prediction-in-a-description"
+        ),
+        pytest.param(
+            {"section": "where", "kind": "accounts", "predicts": "segment_holds_movement"},
+            True,
+            id="a-prediction-in-an-account",
+        ),
+        pytest.param(
+            {"section": "where", "kind": "describes", "cause_kind": "acquisition"},
+            True,
+            id="a-cause-kind-in-a-description",
+        ),
+        pytest.param(REASON, False, id="all-three-in-a-hypothesis"),
+        pytest.param(
+            {"kind": "acts", "action": "product_action", "cause_kind": "release_content"},
+            False,
+            id="a-cause-kind-in-an-action",
+        ),
+    ],
+)
+def test_a_typed_field_stands_only_in_its_place(fields: dict[str, Any], placed: bool) -> None:
+    found = said([OWN_IOS], **fields)
+
+    assert refused(found, "D15 placement") is placed
+
+
+@pytest.mark.parametrize(
+    ("action", "gate", "cites", "fields", "allowed"),
+    [
+        pytest.param(
+            "monitor",
+            {"position": "within"},
+            [RANGE_POSITION],
+            {},
+            True,
+            id="monitor-within",
+        ),
+        pytest.param("monitor", {}, [RANGE_POSITION], {}, False, id="no-monitor-beyond-all"),
+        pytest.param(
+            "fix_tracking",
+            {"failed": ("rows_complete",)},
+            [check_entry("rows_complete")],
+            {},
+            True,
+            id="fix-tracking-after-a-failed-check",
+        ),
+        pytest.param(
+            "fix_tracking",
+            {},
+            [check_entry("rows_complete")],
+            {},
+            False,
+            id="no-fix-tracking-when-no-check-failed",
+        ),
+        pytest.param("investigate", {}, [OWN_IOS], SPLIT, True, id="investigate-beyond-all"),
+        pytest.param(
+            "investigate",
+            {"position": "within"},
+            [OWN_IOS],
+            SPLIT,
+            False,
+            id="no-investigation-within",
+        ),
+        pytest.param(
+            "run_check",
+            {},
+            [OWN_IOS],
+            RELEASE | {"check": "holdout", "section": "recommendations"},
+            False,
+            id="no-product-test-while-no-event-is-open",
+        ),
+    ],
+)
+def test_only_the_actions_that_the_gates_allow_are_taken(
+    action: str, gate: dict[str, Any], cites: list[str], fields: dict[str, Any], allowed: bool
+) -> None:
+    found = said(cites, gates=gates_of(**gate), **(fields | {"action": action}))
+
+    assert refused(found, f"D16 action {action} is not allowed") is not allowed
+
+
+@pytest.mark.parametrize(
+    ("fields", "failed", "phrase"),
+    [
+        pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+        pytest.param(
+            SPLIT | {"cause_kind": "acquisition"},
+            (),
+            "D16 a split_by investigation is kind describes",
+            id="a-split-by-with-a-cause-kind",
+        ),
+        pytest.param(
+            INVESTIGATE | {"check": "split_by platform"},
+            (),
+            "D16 a split_by investigation is kind describes",
+            id="a-split-by-that-is-a-hypothesis",
+        ),
+        pytest.param(
+            INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+            (),
+            "D16 a split_by investigation is kind describes",
+            id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+        ),
+        pytest.param(
+            SPLIT | {"predicts": "segment_holds_movement"},
+            (),
+            "D16 a split_by investigation is kind describes",
+            id="a-split-by-with-a-prediction",
+        ),
+        pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+        pytest.param(
+            SPLIT | {"check": "read_source acquisition_calendar"},
+            (),
+            "D16 an investigation that is not a split_by is a hypothesis",
+            id="a-read-source-that-is-a-description",
+        ),
+        pytest.param(
+            SPLIT | {"check": None},
+            (),
+            "D16 an investigation that is not a split_by is a hypothesis",
+            id="an-investigation-with-no-check",
+        ),
+        pytest.param(
+            SPLIT,
+            ("definition_or_tracking_change",),
+            "D16 after a failed definition_or_tracking_change only",
+            id="no-split-by-after-a-changed-definition",
+        ),
+        pytest.param(
+            INVESTIGATE | {"check": "break_location_by_age"},
+            ("definition_or_tracking_change",),
+            "D16 after a failed definition_or_tracking_change only",
+            id="no-break-location-after-a-changed-definition",
+        ),
+        pytest.param(
+            INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+        ),
+        pytest.param(
+            SDK | {"section": "recommendations", "action": "investigate"},
+            ("definition_or_tracking_change",),
+            None,
+            id="an-audit-is-still-run",
+        ),
+    ],
+)
+def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+    fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+) -> None:
+    found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+
+    assert d16(found, phrase)
+
+
+EXPECTATION = Expect(
+    metric=METRIC,
+    segment="all",
+    relation="none",
+    within_days="none",
+    share_percent="none",
+    duration_weeks="none",
+)
+
+
+@pytest.mark.parametrize(
+    ("action", "fields", "typed"),
+    [
+        pytest.param("provide_data", {}, False, id="provide-data-with-no-typed-field"),
+        *(
+            pytest.param(action, {"cause_kind": "acquisition"}, True, id=f"{action}-with-a-cause")
+            for action in ("provide_data", "rerun_when_complete", "fix_tracking", "monitor")
+        ),
+        pytest.param(
+            "provide_data", {"expect": EXPECTATION}, True, id="provide-data-with-an-expectation"
+        ),
+    ],
+)
+def test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation(
+    action: str, fields: dict[str, Any], typed: bool
+) -> None:
+    found = said([OWN_IOS], **(PLAIN | fields | {"action": action}))
+
+    assert refused(found, f"D16 the typed fields of {action} are none") is typed
+
+
+def test_a_problem_names_the_sentence_that_has_it() -> None:
+    ledger = held()
+    clean = sentence("x", [OWN_IOS], ledger, id="S1", **SPLIT)
+    faulty = sentence("x", [OWN_IOS], ledger, id="S2", **(SPLIT | {"check": "rollback"}))
+
+    found = check_reasons(
+        DraftReport(sentences=(clean, faulty)), ledger, fixture("case").closed, gates_of()
+    )
+
+    assert {problem.where for problem in found} == {"S2"}
+    assert {problem.code for problem in found} == {"D15", "D16"}
+
+
+def test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate() -> None:
+    ledger = held()
+    report = DraftReport(sentences=(sentence("x", [OWN_IOS], ledger, **SPLIT),))
+
+    assert conditions_on_kept_set(report, gates_of()) == ()  # no event has a gate yet
+```
+
+### Step 2 — run them and watch them fail
+
+```bash
+# expect: fail
+python -m pytest tests/test_verify_gates.py tests/test_verify_reasons.py tests/test_rules.py -q --continue-on-collection-errors
+```
+
+The first collection error:
+
+```text
+tests/test_verify_gates.py:28: in <module>
+    from analyst_iv_diagnose.verify_gates import check_gates
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_gates'
+```
+
+the row of the rules that fails:
+
+```text
+____ test_a_row_is_met_by_the_checks_that_exist[gates:6:D15-placement-fail] ____
+
+name = 'gates:6:D15-placement-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 placement'; the problems are: []" is None
+```
+
+and the summary:
+
+```text
+=========================== short test summary info ============================
+ERROR tests/test_verify_gates.py
+ERROR tests/test_verify_reasons.py
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:6:D15-placement-fail]
+1 failed, 64 passed, 2 errors in 0.XXs
+```
+
+Both test files stop at collection, because they import `check_gates` from `analyst_iv_diagnose.verify_gates` and `check_reasons` from `analyst_iv_diagnose.verify_reasons`, which do not exist yet, and no row of either is run. Of the 7 rows of `gates.json` the Fail row fails because no check yet gives `D15 placement` (`no problem begins with ...`), which is the failure that a missing check should give, and the 6 Pass rows pass, since a check that does not exist refuses nothing; they stay to guard that the checks, once they exist, refuse nothing that the contract's own sentences say (the lines of the traceback that name the interpreter's import machinery or a path on the machine are left out of the quote).
+
+### Step 3 — write the implementation
+
+`check_gates(report, ledger, gates)` and `check_reasons(report, ledger, closed, gates)` each take the sentences in turn and give one problem line for each fault, named by the phrase that the rows assert and carrying the id of the sentence. Check 5 reads the cited entries once (an id the ledger lacks is for Check 1 and an entry of the sender's file for Check 2, so both are skipped) and then applies D7, D8 and D18 to the checks, the range view and the premise state of the gates, so that it reads no entry for a number and no word of the text. Check 6 reads the change log through the description entries that the case's ledger holds (`ev | date | kind | scope | name: text`), types a hypothesis against `CAUSE_TABLE`, and takes an action to be allowed when it is among `gates.actions`, naming in the message what `ACTION_RULES` says that action needs; `closed` is carried because the checks are called by one signature and is not read. `conditions_on_kept_set(report, gates)` is the function that the filter of the kept sentences calls once an event has a gate; it gives no problem until a later task gives an event one.
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py -->
+```python
+"""Check 5: gates. What the failed checks, the range of the headline and the brief allow to say.
+
+D7: after any check failed there is no hypothesis and no product action (an instrumentation
+hypothesis stays open when only `definition_or_tracking_change` failed), and the action that mends
+the data cites the check that failed. D8: a hypothesis, a `coincides` sentence and a product action
+need the headline beyond all its earlier changes with at least `n_min` of them, a product action
+also a smallest p of at most `p_min_act`, and `provide_data` a short history, a smallest p above
+`p_reference` or a cited check that could not run. D18: a premise sentence is written only when
+the brief was read, only a premise sentence cites a premise entry, and it cites the entries of its
+own metric (the size and the direction are the headline's, the other metric's are the other's).
+
+Everything is read from the gates and from the entries a sentence cites. A problem line starts
+with the words that name its fault, which the rows of the rules assert.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from typing import Final
+
+from analyst_iv_diagnose.draft import DraftReport, Sentence
+from analyst_iv_diagnose.gates import Gates
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import Location, family_of, parse
+from analyst_iv_diagnose.parameters import N_MIN, P_MIN_ACT, P_REFERENCE
+from analyst_iv_diagnose.problems import Problem
+
+_PRODUCT_ACTIONS: Final = ("run_check", "product_action")
+_MENDING_ACTIONS: Final = ("rerun_when_complete", "fix_tracking")
+# The premise statistics of the headline (the brief's size and direction) and of the other metric.
+_HEADLINE_STATS: Final = ("size_", "direction_")
+_OTHER_STATS: Final = ("other_metric_",)
+_Line = tuple[str, str]
+_Cited = list[tuple[str, Location]]
+
+
+def _shown(p: Fraction | None) -> str:
+    return "not read" if p is None else f"{float(p):.4f}"
+
+
+def _headline(ledger: Ledger) -> str | None:
+    """The metric of the headline: the one that the first range entry of the ledger is of."""
+    for entry in ledger:
+        if family_of(entry.location) == "range":
+            return parse(entry.location).keys["metric"]
+    return None
+
+
+def _cited(sentence: Sentence, ledger: Ledger) -> _Cited:
+    """The id and the location of each entry that the sentence cites and that is a computed one."""
+    found = []
+    for cite in sentence.distinct_cites:
+        entry = ledger.get(cite)
+        if entry is not None and family_of(entry.location) is not None:
+            found.append((cite, parse(entry.location)))
+    return found
+
+
+def _data_gate(sentence: Sentence, gates: Gates, checks: set[str]) -> list[_Line]:
+    """D7: no hypothesis and no product action after a failed check; the mending action cites it."""
+    failed = [check for check in gates.checks if check.state == "failed"]
+    if not failed:
+        return []
+    names = ", ".join(check.name for check in failed)
+    if sentence.action in _PRODUCT_ACTIONS:
+        return [("D7", f"product action after a failed check ({names}): the data come first")]
+    if sentence.kind == "hypothesis":
+        only_the_definition = all(c.name == "definition_or_tracking_change" for c in failed)
+        if sentence.cause_kind != "instrumentation" or not only_the_definition:
+            return [("D7", f"hypothesis after a failed check ({names}): the data come first")]
+    if sentence.action in _MENDING_ACTIONS:
+        mends = [check.name for check in failed if check.action == sentence.action]
+        if mends and not checks.intersection(mends):
+            return [("D7", f"the action must cite the failed check ({', '.join(mends)})")]
+    return []
+
+
+def _range_gate(sentence: Sentence, gates: Gates, checks: set[str]) -> list[_Line]:
+    """D8: the headline beyond all its earlier changes, at least n_min of them, for a hypothesis, a
+    coincidence and a product action; the smallest p for a product action; the reasons to ask for
+    data."""
+    view = gates.range
+    lines: list[_Line] = []
+    label = None
+    if sentence.kind == "coincides":
+        label = "coincides sentence"
+    if sentence.kind == "hypothesis":
+        label = "hypothesis"
+    if sentence.action in _PRODUCT_ACTIONS:
+        label = "product action"
+    if label and (view.position != "beyond_all" or view.n < N_MIN):
+        lines.append(
+            (
+                "D8",
+                f"{label} needs beyond_all and n >= n_min ({N_MIN}): "
+                f"the headline is {view.position} with n = {view.n}",
+            )
+        )
+    if label == "product action" and (view.p_min is None or view.p_min > P_MIN_ACT):
+        lines.append(
+            (
+                "D8",
+                f"product action needs p_min <= p_min_act ({float(P_MIN_ACT):g}): "
+                f"p_min is {_shown(view.p_min)}",
+            )
+        )
+    if sentence.action == "provide_data":
+        unread = {c.name for c in gates.checks if c.state == "not_checkable"}
+        unread |= {c.name for c in gates.checks if c.action == "provide_data"}
+        far = view.p_min is not None and view.p_min > P_REFERENCE
+        if not (view.n < N_MIN or far or checks & unread):
+            lines.append(
+                (
+                    "D8",
+                    f"provide_data needs n below n_min ({N_MIN}), p_min above p_reference "
+                    f"({float(P_REFERENCE):g}) or a cited check that could not run: "
+                    f"n = {view.n}, p_min is {_shown(view.p_min)}",
+                )
+            )
+    return lines
+
+
+def _premise_gate(
+    sentence: Sentence, gates: Gates, cited: _Cited, headline: str | None
+) -> list[_Line]:
+    """D18: a premise sentence needs the brief read; the premise entries are cited in the premise
+    section and are those of the sentence's own metric."""
+    premise = [
+        (cite, location.keys["stat"]) for cite, location in cited if location.kind == "premise"
+    ]
+    lines: list[_Line] = []
+    if sentence.section == "premise" and gates.premise_state != "read":
+        state = gates.premise_state
+        lines.append(
+            ("D18", f"premise sentence needs the brief read: the premise state is {state}")
+        )
+    if premise and sentence.section != "premise":
+        ids = ", ".join(cite for cite, _ in premise)
+        lines.append(("D18", f"premise entries are cited only in the premise section: {ids}"))
+    if sentence.section == "premise" and headline is not None:
+        is_headline = sentence.metric == headline
+        other = [
+            cite
+            for cite, stat in premise
+            if (stat.startswith(_HEADLINE_STATS) and not is_headline)
+            or (stat.startswith(_OTHER_STATS) and is_headline)
+        ]
+        if other:
+            declared = sentence.metric or "none"
+            lines.append(
+                (
+                    "D18",
+                    f"premise entry of another metric: {', '.join(other)} (the sentence declares "
+                    f"{declared}; the headline is {headline})",
+                )
+            )
+    return lines
+
+
+def check_gates(report: DraftReport, ledger: Ledger, gates: Gates) -> tuple[Problem, ...]:
+    """Return one Problem per violation of D7, D8 and D18, each with where = the sentence id."""
+    headline = _headline(ledger)
+    problems: list[Problem] = []
+    for sentence in report.sentences:
+        cited = _cited(sentence, ledger)
+        checks = {location.keys["name"] for _, location in cited if location.kind == "check"}
+        lines = [
+            *_data_gate(sentence, gates, checks),
+            *_range_gate(sentence, gates, checks),
+            *_premise_gate(sentence, gates, cited, headline),
+        ]
+        problems += [
+            Problem(code=code, where=sentence.id, message=message) for code, message in lines
+        ]
+    return tuple(problems)
+```
+
+<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py -->
+```python
+"""Check 6: reasons and actions. A hypothesis is typed as the cause table says, a typed field
+stands only in its place, and an action is one that the gates allow and is typed as its kind
+needs.
+
+D15: a hypothesis has a cause kind, a check that investigates (split, break location, audit or
+read a source of that kind, never a product test) and a `predicts` that its cause kind allows; an
+acquisition declares no event, any other cause kind declares an event of its own kind, and an
+instrumentation hypothesis declares an event that admits one. D15 placement: `check` stands in a
+hypothesis and in the `split_by` investigation, `predicts` in a hypothesis, `cause_kind` in a
+hypothesis and in an action. D16: the action is among those the gates allow; a `split_by`
+investigation is kind `describes` with `cause_kind` and `predicts` none, every other investigation
+is a hypothesis, and after `definition_or_tracking_change` failed only an audit and a read of a
+source investigate; the actions that ask for data, mend it or monitor take no cause kind and no
+expectation.
+
+What an event has to pass to be acted on (its seven conditions, the order of the investigations
+before a product action, the words of a free-text action) is read when an event has a gate. A
+problem line starts with the words that name its fault, which the rows of the rules assert.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Final, cast
+
+from analyst_iv_diagnose.draft import ClosedSets, DraftReport, Sentence
+from analyst_iv_diagnose.gates import ACTION_RULES, Gates
+from analyst_iv_diagnose.hypotheses import (
+    CAUSE_TABLE,
+    PRODUCT_CHECKS,
+    CauseRow,
+    admits_instrumentation,
+    cause_kind_of,
+)
+from analyst_iv_diagnose.ledger import Ledger
+from analyst_iv_diagnose.locations import family_of, parse
+from analyst_iv_diagnose.parameters import EVENT_KINDS, EventKind
+from analyst_iv_diagnose.problems import Problem
+
+_PLAIN_ACTIONS: Final = ("provide_data", "rerun_when_complete", "fix_tracking", "monitor")
+_Line = tuple[str, str]
+
+
+@dataclass(frozen=True)
+class _Logged:
+    """An event of the change log as its description entry writes it."""
+
+    kind: EventKind
+    text: str
+
+
+def _log(ledger: Ledger) -> dict[str, _Logged]:
+    """The events of the log by id: `ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new
+    tutorial and SDK update` is a release whose text is the last field."""
+    found: dict[str, _Logged] = {}
+    for entry in ledger:
+        if family_of(entry.location) != "event":
+            continue
+        keys = parse(entry.location).keys
+        fields = entry.text.split(" | ")
+        if keys["stat"] == "description" and len(fields) >= 4 and fields[2] in EVENT_KINDS:
+            found[keys["ev"]] = _Logged(kind=cast(EventKind, fields[2]), text=fields[-1])
+    return found
+
+
+def _investigates(row: CauseRow, verb: str, source: str) -> bool:
+    """Whether the cause table lists this check among the investigations of the cause kind."""
+    return (
+        (verb == "split_by" and row.split_by)
+        or (verb == "break_location_by_age" and row.break_location_by_age)
+        or (verb == "read_source" and source in row.read_sources)
+        or (verb == "instrumentation_audit" and source in row.audit_sources)
+    )
+
+
+def _event(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
+    """The event a hypothesis declares: none for an acquisition, an event that admits it for
+    instrumentation, an event of its own cause kind for every other."""
+    cause = sentence.cause_kind
+    event = log.get(sentence.event) if sentence.event else None
+    if cause == "acquisition":
+        return [("D15", "acquisition declares no event")] if sentence.event else []
+    if cause == "instrumentation":
+        admitted = event is not None and (
+            cause_kind_of(event) == "instrumentation" or admits_instrumentation(event)
+        )
+        if admitted:
+            return []
+        said = "instrumentation needs an event of kind tracking_change or definition_change, "
+        return [("D15", said + "or one whose text holds an instrumentation word")]
+    if sentence.event is None:
+        return [("D15", f"cause kind {cause} declares an event")]
+    if event is not None and cause_kind_of(event) != cause:
+        said = f"cause kind {cause} does not match the event {sentence.event}, "
+        return [("D15", said + f"whose cause kind is {cause_kind_of(event)}")]
+    return []
+
+
+def _reason(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
+    """D15: the shape of a hypothesis, read against the row of its cause kind."""
+    lines: list[_Line] = []
+    verb, _, source = (sentence.check or "").partition(" ")
+    if sentence.check is None:
+        lines.append(("D15", "a hypothesis needs a check: the investigation that would test it"))
+    elif verb in PRODUCT_CHECKS:
+        where = "reasons" if sentence.section == "reasons" else "an investigation"
+        lines.append(("D15", f"product check in {where}: {verb} tests the product, not the reason"))
+    if sentence.cause_kind is None:
+        return [*lines, ("D15", "a hypothesis needs a cause kind")]
+    row = CAUSE_TABLE[sentence.cause_kind]
+    if sentence.predicts is not None and sentence.predicts not in row.predicts:
+        lines.append(
+            (
+                "D15",
+                f"predicts {sentence.predicts} is not allowed for cause kind {sentence.cause_kind}",
+            )
+        )
+    if sentence.check and verb not in PRODUCT_CHECKS and not _investigates(row, verb, source):
+        lines.append(
+            (
+                "D15",
+                f"check {sentence.check} is not an investigation of cause kind "
+                f"{sentence.cause_kind}",
+            )
+        )
+    return [*lines, *_event(sentence, log)]
+
+
+def _placement(sentence: Sentence) -> list[_Line]:
+    """D15 placement: a typed field stands only where the sentence kinds put it."""
+    investigation = (
+        sentence.action == "investigate"
+        and sentence.kind == "describes"
+        and (sentence.check or "").startswith("split_by ")
+    )
+    hypothesis = sentence.kind == "hypothesis"
+    lines: list[_Line] = []
+    if sentence.check is not None and not (hypothesis or investigation):
+        said = "placement: `check` stands only in a hypothesis and in a split_by investigation"
+        lines.append(("D15", said))
+    if sentence.predicts is not None and not hypothesis:
+        lines.append(("D15", "placement: `predicts` stands only in a hypothesis"))
+    if sentence.cause_kind is not None and not hypothesis and sentence.action is None:
+        lines.append(("D15", "placement: `cause_kind` stands only in a hypothesis and an action"))
+    return lines
+
+
+def _action(sentence: Sentence, gates: Gates) -> list[_Line]:
+    """D16: the action is allowed by the gates and typed as its kind needs."""
+    action = sentence.action
+    if action is None:
+        return []
+    lines: list[_Line] = []
+    if action not in gates.actions:
+        allows = ", ".join(gates.actions) or "none"
+        said = f"action {action} is not allowed: it needs {ACTION_RULES[action]}; "
+        lines.append(("D16", said + f"this run allows {allows}"))
+    if action in _PLAIN_ACTIONS and (sentence.cause_kind or sentence.expect):
+        lines.append(
+            ("D16", f"the typed fields of {action} are none: no cause kind, no expectation")
+        )
+    if action == "investigate":
+        verb = (sentence.check or "").partition(" ")[0]
+        if verb == "split_by":
+            if sentence.kind != "describes" or sentence.cause_kind or sentence.predicts:
+                said = (
+                    "a split_by investigation is kind describes with cause_kind and predicts none"
+                )
+                lines.append(("D16", said))
+        elif sentence.kind != "hypothesis":
+            said = "an investigation that is not a split_by is a hypothesis with its cause kind"
+            lines.append(("D16", said))
+        changed = any(
+            check.name == "definition_or_tracking_change" and check.state == "failed"
+            for check in gates.checks
+        )
+        if changed and verb not in ("instrumentation_audit", "read_source"):
+            said = "after a failed definition_or_tracking_change only instrumentation_audit and "
+            lines.append(("D16", said + "read_source investigate"))
+    return lines
+
+
+def check_reasons(
+    report: DraftReport, ledger: Ledger, closed: ClosedSets, gates: Gates
+) -> tuple[Problem, ...]:
+    """Return one Problem per violation of D15 and D16, each with where = the sentence id.
+
+    `closed` is the signature of every check that reads the sets of the run; the log that a
+    declared event is read from is the ledger's."""
+    log = _log(ledger)
+    problems: list[Problem] = []
+    for sentence in report.sentences:
+        is_reason = sentence.kind == "hypothesis" and sentence.action in (None, "investigate")
+        lines = [
+            *_placement(sentence),
+            *(_reason(sentence, log) if is_reason else []),
+            *_action(sentence, gates),
+        ]
+        problems += [
+            Problem(code=code, where=sentence.id, message=message) for code, message in lines
+        ]
+    return tuple(problems)
+
+
+def conditions_on_kept_set(report: DraftReport, gates: Gates) -> tuple[Problem, ...]:
+    """The conditions of an event that are read on the kept sentences, one problem for each that
+    a dropped sentence leaves unmet. No event has a gate yet, so no condition can fail."""
+    return ()
+```
+
+### Step 4 — run the tests and lint and watch them pass
+
+```text
+$ python -m pytest tests/test_verify_gates.py tests/test_verify_reasons.py tests/test_rules.py -q
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed in 0.XXs
+```
+
+```text
+$ ruff check src/analyst_iv_diagnose/verify_gates.py src/analyst_iv_diagnose/verify_reasons.py tests/test_verify_gates.py tests/test_verify_reasons.py
+All checks passed!
+```
+
+The third file is the rows of the rules, which now hold the 7 of this task beside those of the earlier checks and run through all the checks that exist, these two included (a row that passes must give no problem to either). The whole suite and the linter over everything built so far, which also run the scaffold's guard over the new files (nothing here imports Referee, numpy, scipy or yaml, or assigns to an attribute of a slice 1 module), are the last command; its output is not quoted, since it changes with every task.
+
+```bash
+python -m pytest -q && ruff check src tests
+```
+
+### Step 5, evidence (a record, not a step)
+
+The writers made **71 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. Every one was refused by at least one test.
+The changes are to D7 (a check that could not run read as failed, the instrumentation exception widened, narrowed and removed, the product actions that are gated, the mending action's citation), D8 (each part of the range test, the boundaries of `n_min`, `p_min_act` and `p_reference`, a missing p, each kind that is gated), D18 (the brief's state, the section of a premise entry, the metric of a size, a direction and the other metric), D15 (each part of the cause table: the event of a kind, the instrumentation words, the check and the source of a cause kind, the predictions, each place of a typed field), D16 (the allowed actions, the typed fields of the plain actions, the two typings of an investigation, the checks after a changed definition), the sentence that a problem names, the cites that are no computed entry and the conditions of an event.
+
+One condition was left out of the code, not of the tests: the headline's metric was read from the range entry of the base window and of all segments only, instead of from the first range entry. A change to that condition was refused by no test, because every range entry of a ledger is of the one metric, so no input can tell the condition from its absence; it was removed, and every test passes with and without it.
+
+### Step 6 — commit
+
+```bash
+(
+  cd "$(git rev-parse --show-toplevel)" &&
+  git add analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py analyst-iv-diagnose/tests/test_verify_gates.py analyst-iv-diagnose/tests/test_verify_reasons.py analyst-iv-diagnose/tests/data/rules/gates.json &&
+  git commit -m "feat(analyst-iv-diagnose): checks 5 and 6 (gates, premise agreement, reasons and actions)"
+)
+```
+
+**Limits.**
+- No model was called and nothing needs the network or a key: every sentence is typed by hand from a row or a test, and the data are the synthetic case with the log put in. Seven of the contract's example sentences are rows of `gates.json` here. The rest of the examples of D7, D8, D15, D16 and D18 need an entry that no task has written yet (an installs entry, a retention interval, the change log of an event with its own gate) or gates that the rule-row harness recomputes from an edited ledger, which it does not yet do for the ledgers that edit the range or the actions (it keeps the gates of the case); they run here as hand-built cases and become rows when those exist.
+- The conditions that an event has to meet before a product action is taken (its gate, the order of the investigations before the action, the words of a free-text action and the frames of an event's sentences) are not read by either check: `conditions_on_kept_set` gives no problem, and the test that holds it only says that it does so at this step. What those conditions will read was not compared with any draft.
+- The reading of D18 (a premise sentence needs the brief read, a premise entry is cited in the premise section only, and the size and direction are the headline's and the other metric's its own) is a reading of the contract's rule; the agree and disagree words of a premise sentence are read by Check 4, and a premise sentence whose entries are of the right metric but which says nothing of them is not refused here. It was not tried on a sentence written by a model.
+- D16 reads the allowed actions from `gates.actions`, as the gates compute them, and not from a second copy of the rule, so a wrong `allowed_actions` would be read as right here. A `provide_data` or `monitor` sentence is not asked to cite a range or a check, since the contract's own sentence for D2 cites neither.
+- A change log is read as `id | date | kind | scope | name: text` per event, which is the form of the readers' description entries and is confirmed here only by the log the tests put into the ledger; the form that the change-log task writes is not confirmed by any test of this task.
+- The changes of Step 5 are hand-made and not exhaustive, and the one condition that was cut was judged by one change only.

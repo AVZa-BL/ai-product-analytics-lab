@@ -18,7 +18,7 @@ rm -rf "$out/root"
 status=0
 PLAN_PROJECT=analyst-iv-diagnose "$here/baseline2/venv/bin/python" "$here/tools/replay_plan.py" "$out/plan.md" \
   --repo "$here/base2" --root "$out/root" --compare "$here/sandbox2" --report "$out/report.json" \
-  --rewrite "$out/rewritten.md" > "$out/log.txt" 2>&1 || status=$?
+  --rewrite "$out/rewritten.md" --dump-bash "$out/bash" > "$out/log.txt" 2>&1 || status=$?
 echo "exit status $status; log: $out/log.txt"
 tail -8 "$out/log.txt"
 exit "$status"

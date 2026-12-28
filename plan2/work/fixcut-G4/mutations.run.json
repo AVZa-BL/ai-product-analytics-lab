@@ -1,0 +1,181 @@
+[
+ {
+  "name": "braille-not-blank",
+  "task": "T19",
+  "change": "figures.py: the Braille blank is not a blank character",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[the-braille-blank]",
+  "caught": true,
+  "n_failed": 7,
+  "failed_all": [
+   "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[the-braille-blank]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[5\\u2800%-expected4]",
+   "tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[0.11\\u2800%-0.110000-0.11-pp-False]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-the-digits-and-the-unit-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+2800]"
+  ],
+  "tail": "7 failed, 650 passed in 18.75s"
+ },
+ {
+  "name": "braille-read-as-nothing",
+  "task": "T19",
+  "change": "figures.py: the Braille blank is read as nothing like the other blank characters, not as a space",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-braille-blank-is-a-space-between-a-word-and-a-number]",
+  "caught": true,
+  "n_failed": 1,
+  "failed_all": [
+   "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-braille-blank-is-a-space-between-a-word-and-a-number]"
+  ],
+  "tail": "1 failed, 656 passed in 19.23s"
+ },
+ {
+  "name": "zwsp-not-blank",
+  "task": "T19",
+  "change": "figures.py: the zero-width space is not a blank character",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[hidden-digits]",
+  "caught": true,
+  "n_failed": 13,
+  "failed_all": [
+   "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[hidden-digits]",
+   "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-character-that-draws-as-nothing-is-no-gap-in-a-number]",
+   "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[U+200B]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[4.60\\u200b%-expected1]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[assigned&#x200b;987",
+   "tests/test_figures.py::test_a_quantity_written_in_words_is_listed_and_a_count_of_things_is_not[a",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-number-that-only-the-second-reading-finds-comes-after-those-of-the-first]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
+   "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-two-readings-write-differently-is-said-for-each]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-the-digits-and-the-unit-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+200B]"
+  ],
+  "tail": "13 failed, 644 passed in 19.04s"
+ },
+ {
+  "name": "hangul-range",
+  "task": "T19",
+  "change": "figures.py: the Hangul fillers (U+115F, U+1160) are not in the ranges of blank characters",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-blank-character-before-a-number-is-not-a-letter]",
+  "caught": true,
+  "n_failed": 6,
+  "failed_all": [
+   "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-blank-character-before-a-number-is-not-a-letter]",
+   "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-character-that-draws-as-nothing-is-no-gap-in-a-number]",
+   "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[U+115F]",
+   "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[U+1160]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[assigned\\u3164987-expected2]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-number-after-a-blank-letter-or-in-underscores]"
+  ],
+  "tail": "6 failed, 651 passed in 19.97s"
+ },
+ {
+  "name": "readings-one",
+  "task": "T19",
+  "change": "figures.py: a text that holds a blank character is read one way only, as nothing",
+  "caught_by": "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[4.60\\u200b%-expected1]",
+  "caught": true,
+  "n_failed": 18,
+  "failed_all": [
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[4.60\\u200b%-expected1]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[assigned\\u3164987-expected2]",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[assigned&#x200b;987",
+   "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[5\\u2800%-expected4]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-number-that-only-the-second-reading-finds-comes-after-those-of-the-first]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
+   "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-two-readings-write-differently-is-said-for-each]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[in-place-of-the-space-before-a-number-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[in-place-of-the-space-before-a-number-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-the-digits-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+2800]"
+  ],
+  "tail": "18 failed, 639 passed in 20.00s"
+ },
+ {
+  "name": "verifier-first-reading",
+  "task": "T19",
+  "change": "verify_figures.py: a text is read in its first reading only (a blank character as nothing)",
+  "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+  "caught": true,
+  "n_failed": 14,
+  "failed_all": [
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-number-that-only-the-second-reading-finds-comes-after-those-of-the-first]",
+   "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
+   "tests/test_verify_figures.py::test_D4_a_figure_carries_the_hedge_of_the_entry_it_quotes[a-hedge-that-the-two-readings-write-differently-is-said-for-each]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[in-place-of-the-space-before-a-number-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[in-place-of-the-space-before-a-number-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-the-digits-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[inside-a-unit-word-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-and-the-digits-U+2800]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+200B]",
+   "tests/test_verify_figures.py::test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space[between-a-sign-word-and-the-digits-U+2800]"
+  ],
+  "tail": "14 failed, 643 passed in 19.07s"
+ },
+ {
+  "name": "has-brief-true",
+  "task": "T25",
+  "change": "diagnose.py: the closed sets are always built for a run with a brief (the draft is offered a premise section when there is no brief)",
+  "caught_by": "tests/test_end_to_end.py::test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief[no-brief]",
+  "caught": true,
+  "n_failed": 1,
+  "failed_all": [
+   "tests/test_end_to_end.py::test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief[no-brief]"
+  ],
+  "tail": "1 failed, 6 passed in 15.69s"
+ },
+ {
+  "name": "has-brief-false",
+  "task": "T25",
+  "change": "diagnose.py: the closed sets are always built for a run with no brief (the draft is never offered a premise section)",
+  "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+  "caught": true,
+  "n_failed": 2,
+  "failed_all": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief[brief]"
+  ],
+  "tail": "2 failed, 5 passed in 15.53s"
+ },
+ {
+  "name": "repairs-default",
+  "task": "T25",
+  "change": "verify.py: the number of repairs is not the one that was asked",
+  "caught_by": "tests/test_verify.py::test_a_sentence_that_still_fails_cannot_reach_the_report",
+  "caught": true,
+  "n_failed": 3,
+  "failed_all": [
+   "tests/test_verify.py::test_a_sentence_that_still_fails_cannot_reach_the_report",
+   "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ],
+  "tail": "3 failed, 43 passed in 15.75s"
+ },
+ {
+  "name": "later-drop-unlisted",
+  "task": "T25",
+  "change": "verify.py: what is dropped in a later round is not listed",
+  "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+  "caught": true,
+  "n_failed": 4,
+  "failed_all": [
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ],
+  "tail": "4 failed, 42 passed in 16.39s"
+ }
+]

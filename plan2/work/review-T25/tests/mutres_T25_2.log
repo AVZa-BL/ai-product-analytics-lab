@@ -1,0 +1,12 @@
+3 1 verify.py: the check of gates runs before the check of claims
+6 4 verify.py: the number of repairs is not the one that was asked
+9 2 verify.py: the kept set is looked at once, not until it is stable (`wh
+12 1 verify.py: a kept report that cannot be mended by dropping is handed o
+15 1 diagnose.py: the ledger is not prepared again with the quotes of the p
+18 3 diagnose.py: the kept sentences are not given to the report
+21 3 diagnose.py: the attempts of the premise are not kept with those of th
+24 1 diagnose.py: the model is asked although the request says no model
+27 2 cli.py: the message of a failed model is not the error's
+30 6 cli.py: a replay is not read when --replay is given
+33 1 cli.py: the status line of a trimmed run does not count the sentences
+36 2 cli.py: a failed model or replay is not caught as a model error

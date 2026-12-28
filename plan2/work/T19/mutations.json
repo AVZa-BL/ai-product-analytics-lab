@@ -503,5 +503,35 @@
   "change": "verify_figures.py: a quantity in words is not refused",
   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-quantity-in-words-whose-space-is-a-blank-character]",
   "caught": true
+ },
+ {
+  "change": "figures.py: the Braille blank is not a blank character",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[the-braille-blank]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the Braille blank is read as nothing like the other blank characters, not as a space",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-braille-blank-is-a-space-between-a-word-and-a-number]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the zero-width space is not a blank character",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[hidden-digits]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the Hangul fillers (U+115F, U+1160) are not in the ranges of blank characters",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-blank-character-before-a-number-is-not-a-letter]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a text that holds a blank character is read one way only, as nothing",
+  "caught_by": "tests/test_figures.py::test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character[4.60\\u200b%-expected1]",
+  "caught": true
+ },
+ {
+  "change": "verify_figures.py: a text is read in its first reading only (a blank character as nothing)",
+  "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
+  "caught": true
  }
 ]

@@ -1,0 +1,191 @@
+[
+ {
+  "test": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:7:D16-pass]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "Read the acquisition calendar for iOS: iOS daily active players fell 12.07%; the installs of iOS were not read."
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-release-reads-its-notes]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-without-an-instrumentation-word-does-not]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[instrumentation-with-no-event]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-check]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-reason]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-cause-kind]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-prediction-that-the-cause-kind-does-not-allow]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[no-prediction-is-allowed-for-every-cause-kind]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-source-of-another-cause-kind]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-instrumentation-hypothesis-has-no-break-location]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-holiday-is-not-split]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-audit-of-a-source-that-is-not-audited]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-with-an-event]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-release-without-an-event]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-of-another-cause-kind]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[all-three-in-a-hypothesis]",
+  "section": "reasons",
+  "kind": "hypothesis",
+  "action": null,
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis-with-no-cause-kind]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-a-hypothesis]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-break-location-after-a-changed-definition]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-still-read]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ },
+ {
+  "test": "tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[an-audit-is-still-run]",
+  "section": "recommendations",
+  "kind": "hypothesis",
+  "action": "investigate",
+  "text": "x"
+ }
+]

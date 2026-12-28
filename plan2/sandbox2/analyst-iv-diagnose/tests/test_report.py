@@ -796,6 +796,11 @@ HOSTILE = {
     "lone-surrogate": "x" + chr(0xD800) + "y",
     "emphasis": "*bold* ~~struck~~ __under__ _it_",
     "backslash": "\\[click\\](http://evil.example) and a last one\\",
+    # a GitHub-flavoured renderer makes a link of each of the first three and math of the fourth
+    "bare-url": "see http://evil.example/x?a=1 now",
+    "www-host": "see www.evil.example now",
+    "email-address": "write a@b.example now",
+    "dollar-math": "cost $$x$$ and $y$",
     # a renderer turns a reference into the character, here a digit, a sign and a tag
     "character-references": "&#x39;&#x39;.5&#x25; &amp; &lt;b&gt;bold&lt;/b&gt; &#10;&#35; heading",
 }
@@ -809,6 +814,7 @@ BLOCKS = (
     ("html", re.compile(r"\s{0,3}<")),
 )
 INLINE = "`*~[]<>|&"
+AUTOLINK = re.compile(r"://|www\.|[@$]")
 INVISIBLE = ("Cc", "Cf", "Zl", "Zp", "Cs")
 
 
@@ -836,9 +842,16 @@ def live_marks(line):
     return found
 
 
+def live_links(line):
+    """What a GitHub-flavoured renderer would make a link or math of: the `://` of a bare URL, a
+    `www.` host, an `@` and a `$`, where no backslash protects it and no code span holds it."""
+    return AUTOLINK.findall(re.sub(r"\\.|`[^`]*`", "", line))
+
+
 def shape(markdown):
-    """The structure of a report: for each line what it is and which inline marks are live."""
-    return [(kind(line), live_marks(line)) for line in markdown.split("\n")]
+    """The structure of a report: for each line what it is, which inline marks are live and which
+    bare links and math a renderer would find."""
+    return [(kind(line), live_marks(line), live_links(line)) for line in markdown.split("\n")]
 
 
 def planted(run, text):
@@ -870,7 +883,7 @@ def test_hostile_text_cannot_make_structure_or_make_a_file_unwritable(run, name)
     for build, where in ((planted, "replay_origin"), (planted_question, "questions")):
         plain = render_markdown(build(run, "plain text"))
         hostile = render_markdown(build(run, text))
-        assert shape(hostile) == shape(plain), build.__name__  # the same lines, the same live marks
+        assert shape(hostile) == shape(plain), build.__name__  # the same lines, marks and links
         assert not any(unicodedata.category(c) in INVISIBLE for c in hostile if c != "\n")
         assert not any(c in BLANK_LOOKING for c in hostile)
         raw = render_json(build(run, text))
@@ -942,6 +955,40 @@ def test_results_are_not_replaced_without_force(tmp_path, run):
     assert (out / "notes.txt").read_text(encoding="utf-8") == "mine"  # nothing else is touched
 
 
+@pytest.mark.parametrize("planted", ["before-the-run", "after-the-removal"])
+def test_a_link_at_the_name_of_a_temporary_file_is_never_written_through(
+    tmp_path, monkeypatch, run, planted
+):
+    out = tmp_path / "out"
+    out.mkdir()
+    victim = tmp_path / "victim.txt"
+    victim.write_text("mine", encoding="utf-8")
+    link = out / ".diagnosis.md.part"
+    if planted == "before-the-run":  # what a run that was killed, or someone else, left
+        link.symlink_to(victim)
+    else:  # planted once the stale name was looked at, just before the file is created
+        real = os.open
+
+        def open_after_planting(path, *args, **kwargs):
+            if Path(path) == link:
+                link.symlink_to(victim)
+            return real(path, *args, **kwargs)
+
+        monkeypatch.setattr(os, "open", open_after_planting)
+
+    if planted == "before-the-run":
+        assert write_outputs(run, out) == OUTPUT_NAMES
+        written = out / "diagnosis.md"
+        assert written.read_bytes() == render_markdown(run).encode("utf-8")
+        assert not written.is_symlink()
+    else:
+        with pytest.raises(FileExistsError):
+            write_outputs(run, out)
+
+    assert victim.read_text(encoding="utf-8") == "mine"  # what the link pointed to is not written
+    assert not [path for path in out.iterdir() if path.name.endswith(".part")]
+
+
 def test_a_diagnosis_cannot_change_between_the_check_of_its_text_and_the_write(run):
     with pytest.raises(FrozenInstanceError):
         run.no_model = False
@@ -966,15 +1013,15 @@ def test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind
     if fails == "rendering":
         new = broken_json(new)
     elif fails == "second-write":  # the disk fills up after the first of the two files
-        written, real = [], Path.write_text
+        written, real = [], os.open
 
-        def write_text(self, *args, **kwargs):
-            written.append(self.name)
+        def open_part(path, *args, **kwargs):
+            written.append(Path(path).name)
             if len(written) == 2:
                 raise OSError(28, "No space left on device")
-            return real(self, *args, **kwargs)
+            return real(path, *args, **kwargs)
 
-        monkeypatch.setattr(Path, "write_text", write_text)
+        monkeypatch.setattr(os, "open", open_part)
     else:  # something stands where diagnosis.json goes, after diagnosis.md was put in place
         renamed, replace_file = [], os.replace
 

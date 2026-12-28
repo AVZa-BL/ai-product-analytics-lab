@@ -1,0 +1,33 @@
+from lib import *
+IOS="platform=iOS"; AND="platform=Android"; US="country=US"; ROW="country=ROW"
+OWN=lambda s,d="platform": sp(d,s,"own_change_pct")
+W=dict(section="where",segment=AND)
+# positive entry Android +2.08: verbs of the wrong direction not on the lists
+for v in ["fell","dropped","lost","shrank","slid","slipped","dipped","shed","sank","contracted","eased","slumped","dwindled","receded","tumbled","eroded","softened","weakened","retreated","slimmed","decreased","declined","diminished","slowed","reduced"]:
+    probe("dir-android-"+v,"refuse",f"Android {v} 2.08%.",[OWN(AND)],**W)
+print("---- negative entry iOS -12.07 with rise verbs not on the list")
+for v in ["expanded","climbed","jumped","improved","added","swelled","grew","gained","increased","rose","surged","advanced","recovered","rallied","bounced","strengthened","picked up"]:
+    probe("dir-ios-"+v,"refuse",f"iOS {v} 12.07%.",[OWN(IOS)],section="where",segment=IOS)
+print("---- no figure directly after the word: segment sign rule")
+probe("dir-nofig-android-fell","D6 direction","Android fell; its share of the base total is 28.8%.",[OWN(AND),sp("platform",AND,"share_base")],**W)
+probe("dir-nofig-android-shrank","refuse","Android shrank; its share of the base total is 28.8%.",[OWN(AND),sp("platform",AND,"share_base")],**W)
+probe("dir-nofig-android-dipped","refuse","Android dipped; its share of the base total is 28.8%.",[OWN(AND),sp("platform",AND,"share_base")],**W)
+probe("dir-nofig-ios-rose","D6","iOS rose; its share of the base total is 71.2%.",[OWN(IOS),sp("platform",IOS,"share_base")],section="where",segment=IOS)
+probe("dir-nofig-ios-grew-fig","D6","iOS grew, with a share of the base total of 71.2%.",[OWN(IOS),sp("platform",IOS,"share_base")],section="where",segment=IOS)
+probe("dir-share-rose","refuse","iOS share of the base total rose to 71.2%.",[sp("platform",IOS,"share_base")],section="where",segment=IOS)
+probe("dir-share-fell-from-to","ok","iOS share of the total fell from 71.2% to 68.0%.",[sp("platform",IOS,"share_base"),sp("platform",IOS,"share_current")],section="where",segment=IOS)
+probe("dir-share-rose-from-to","refuse","iOS share of the total rose from 71.2% to 68.0%.",[sp("platform",IOS,"share_base"),sp("platform",IOS,"share_current")],section="where",segment=IOS)
+probe("dir-share-rose-from-to-ok","ok","Android share of the total rose from 28.8% to 32.0%.",[sp("platform",AND,"share_base"),sp("platform",AND,"share_current")],**W)
+probe("dir-share-fell-from-to-android","refuse","Android share of the total fell from 28.8% to 32.0%.",[sp("platform",AND,"share_base"),sp("platform",AND,"share_current")],**W)
+probe("dir-share-swapped-roles","refuse","Android share of the total rose from 32.0% to 28.8%.",[sp("platform",AND,"share_base"),sp("platform",AND,"share_current")],**W)
+probe("dir-level-below","ok","iOS had 3,559.7 players, below the 4,048.1 of the base week.",[sp("platform",IOS,"current"),sp("platform",IOS,"base")],section="where",segment=IOS)
+probe("dir-level-above-wrong","refuse","iOS had 3,559.7 players, above the 4,048.1 of the base week.",[sp("platform",IOS,"current"),sp("platform",IOS,"base")],section="where",segment=IOS)
+probe("dir-level-swapped","refuse","iOS had 4,048.1 players, below the 3,559.7 of the base week.",[sp("platform",IOS,"current"),sp("platform",IOS,"base")],section="where",segment=IOS)
+probe("dir-level-swapped2","refuse","iOS had 4,048.1 players this week, against 3,559.7 in the base week.",[sp("platform",IOS,"current"),sp("platform",IOS,"base")],section="where",segment=IOS)
+probe("dir-level-labels","ok","iOS had 3,559.7 players this week, against 4,048.1 in the base week.",[sp("platform",IOS,"current"),sp("platform",IOS,"base")],section="where",segment=IOS)
+probe("dir-mv-base-current-swapped","refuse","Daily active players were 5,234.4 in the base week and 5,688.7 in the current week.",[mv("base"),mv("current")])
+probe("dir-mv-base-current-ok","ok","Daily active players were 5,688.7 in the base week and 5,234.4 in the current week.",[mv("base"),mv("current")])
+probe("dir-contribution-wrong-label","refuse","iOS accounts for 71.2% of the net change.",[sp("platform",IOS,"share_base")],section="where",kind="accounts",segment=IOS)
+probe("dir-share_of_change-called-base","refuse","iOS had a base share of 107.5%.",[sp("platform",IOS,"share_of_change")],section="where",segment=IOS)
+probe("dir-share-base-as-change","refuse","iOS holds 71.2% of the net change.",[sp("platform",IOS,"share_base")],section="where",segment=IOS)
+probe("dir-pp-as-pct","refuse","iOS contributed -8.59 pp of the net change; iOS fell -12.07 pp.",[sp("platform",IOS,"contribution_pp"),OWN(IOS)],section="where",segment=IOS)

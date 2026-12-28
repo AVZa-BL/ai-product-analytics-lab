@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from analyst_iv.proposers import ProposerError, ReplayProposer
+from analyst_iv.proposers import ProposerError, ReplayProposer, Request, Response
 
 from analyst_iv_diagnose.cli import main
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, prepare, run_diagnosis
@@ -56,6 +56,18 @@ BLOCKERS = (
 def saved(name: str) -> dict[str, Any]:
     """A replay file as it is committed: its cites are locations."""
     return json.loads((REPLAYS / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class Recording(ReplayProposer):
+    """A replay that keeps each request it is asked."""
+
+    def __init__(self, responses: dict[str, list[Any]]) -> None:
+        super().__init__(responses)
+        self.requests: list[Request] = []
+
+    def propose(self, request: Request) -> Response:
+        self.requests.append(request)
+        return super().propose(request)
 
 
 @dataclass(frozen=True)
@@ -152,19 +164,6 @@ def progress_of(markdown: str) -> list[str]:
     """The lines under `Model calls` in Provenance."""
     lines = section(markdown, "## Provenance")
     return [line.removeprefix("- ") for line in lines[lines.index("Model calls:") + 1 :]]
-
-
-# ----------------------------------------------------------------------------- the replays
-
-
-@pytest.mark.parametrize("name", ["clean", "blockers"])
-def test_a_replay_file_is_in_the_format_of_main_and_cites_locations_not_ids(name: str) -> None:
-    replay = saved(name)
-
-    assert set(replay) <= {"mapping", "draft"}
-    assert all(isinstance(answers, list) for answers in replay.values())
-    cites = [cite for answer in replay["draft"] for s in answer["sentences"] for cite in s["cites"]]
-    assert cites and not [cite for cite in cites if cite[:1] == "E" and cite[1:].isdigit()]
 
 
 # ----------------------------------------------------------------------------- the clean run
@@ -264,6 +263,33 @@ def test_without_a_brief_only_the_draft_is_asked(
     assert (status, stderr[0]) == (0, "draft attempt 1: no problems")
     markdown, report = read_outputs(out)
     assert "## Premise" not in markdown and len(report["sentences"]) == len(body)
+
+
+@pytest.mark.parametrize(
+    ("roles", "offered"),
+    [(READ, True), (("header", "breakdown"), False)],
+    ids=["brief", "no-brief"],
+)
+def test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief(
+    roles: tuple[str, ...], offered: bool
+) -> None:
+    files = file_set("A")
+    request = DiagnoseRequest(
+        paths={role: files[role] for role in roles},
+        current=None,
+        base=None,
+        no_model=False,
+        max_repairs=0,
+    )
+    asked = Recording({"mapping": saved("clean")["mapping"]})  # no draft answer: the run ends there
+
+    with pytest.raises(ProposerError, match="no further 'draft' response"):
+        run_diagnosis(request, asked)
+
+    draft = asked.requests[-1]
+    assert draft.stage == "draft"
+    sections = draft.schema["properties"]["sentences"]["items"]["properties"]["section"]["enum"]
+    assert ("premise" in sections) is offered
 
 
 def test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing(

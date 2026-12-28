@@ -3,7 +3,7 @@
 # Adapted here: REPORT_VERSION, OUTPUT_NAMES, render_markdown, _headline, _inputs, _mapping,
 # _questions, _entry, _sentence, _sentences, _attempt_line, _provenance, _attempts_json,
 # _dropped_json, _gates_json, render_json, missing_blockers, write_outputs.
-# New here: _blocks.
+# New here: _blocks, _write_part.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.
 
@@ -50,6 +50,7 @@ from analyst_iv_diagnose.tables import (
     parameters_table,
     range_table,
     split_tables,
+    window_before,
 )
 from analyst_iv_diagnose.tables import escape_prose as escape_prose  # re-exported
 
@@ -339,13 +340,14 @@ def _mapping_json(diagnosis: Diagnosis) -> dict[str, Any]:
     header, gates = diagnosis.header, diagnosis.gates
     known: dict[str, Any] = dict.fromkeys(("header", "source", "windows", "basis"))
     if header is not None:
+        before = window_before(header.base)
         known = {
             "header": _header_values(header),
             "source": header.source,
             "windows": {
                 "current": header.current.iso(),
                 "base": header.base.iso(),
-                "before": header.base.shifted(-7).iso(),
+                "before": None if before is None else before.iso(),
             },
             "basis": header.basis,
         }
@@ -478,6 +480,17 @@ def missing_blockers(text: str, must_hold: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(line for line in must_hold if line.strip() not in held)
 
 
+def _write_part(part: Path, text: str) -> None:
+    """Write the text into a new file at `part`, never through a link that stands there: what stands
+    at the name (a run that was killed left it, or someone planted it) is removed first, a link
+    itself and not what it points to, and the file is created exclusively, which refuses a link
+    that is planted after the removal."""
+    part.unlink(missing_ok=True)
+    descriptor = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o666)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
 def write_outputs(
     diagnosis: Diagnosis, out_dir: str | Path, *, force: bool = False
 ) -> tuple[str, ...]:
@@ -504,7 +517,7 @@ def write_outputs(
     parts = [folder / f".{name}.part" for name in OUTPUT_NAMES]
     try:
         for part, text in zip(parts, texts, strict=True):
-            part.write_text(text, encoding="utf-8")
+            _write_part(part, text)
         for part, name in zip(parts, OUTPUT_NAMES, strict=True):
             os.replace(part, folder / name)
     finally:

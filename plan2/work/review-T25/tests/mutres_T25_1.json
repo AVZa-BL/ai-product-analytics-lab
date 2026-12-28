@@ -1,0 +1,95 @@
+[
+ {
+  "n": 2,
+  "change": "verify.py: the check of reasons is not run",
+  "failed": [
+   "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names"
+  ]
+ },
+ {
+  "n": 5,
+  "change": "verify.py: the check of claims is given the closed sets and the gates the wrong way round",
+  "failed": [
+   "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names"
+  ]
+ },
+ {
+  "n": 8,
+  "change": "verify.py: the repair loop checks the size limits only",
+  "failed": [
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]",
+   "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped"
+  ]
+ },
+ {
+  "n": 11,
+  "change": "verify.py: the conditions on the kept set are not read",
+  "failed": [
+   "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is"
+  ]
+ },
+ {
+  "n": 14,
+  "change": "diagnose.py: the closed sets are built as for a run with no brief",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis"
+  ]
+ },
+ {
+  "n": 17,
+  "change": "diagnose.py: the dropped sentences are not given to the report",
+  "failed": [
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 20,
+  "change": "diagnose.py: the progress line of the premise names the task `map`",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped"
+  ]
+ },
+ {
+  "n": 23,
+  "change": "diagnose.py: the draft is asked with the default number of repairs, not the request's",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question"
+  ]
+ },
+ {
+  "n": 26,
+  "change": "cli.py: a failed model or replay is an internal error (3), not a model error (4)",
+  "failed": [
+   "tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing",
+   "tests/test_cli.py::test_exit_statuses[unreadable_replay]"
+  ]
+ },
+ {
+  "n": 29,
+  "change": "cli.py: --model is ignored",
+  "failed": [
+   "tests/test_cli.py::test_the_flags_choose_the_proposer[a-named-model]"
+  ]
+ },
+ {
+  "n": 32,
+  "change": "cli.py: the brief is read from a flag of another name",
+  "failed": [
+   "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing",
+   "tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]",
+   "tests/test_cli.py::test_every_flag_reaches_the_request[every-flag]"
+  ]
+ },
+ {
+  "n": 35,
+  "change": "diagnose.py: the draft is asked although a question stopped the run",
+  "failed": [
+   "tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]"
+  ]
+ }
+]

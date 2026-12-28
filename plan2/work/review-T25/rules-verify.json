@@ -1,0 +1,82 @@
+{
+ "verdicts": [
+  {
+   "id": "R1-01",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v01.py reproduces the passes ('The fall is mainly in ROW; ROW fell 6.11%.', 'iOS accounted for 71.2% of the net change.', 'ROW accounts for the fall.' in conclusions), but v07.py shows the code's share class (accounts for, account for, is concentrated in, are concentrated in, offset, offsets, offsetting) equals the committed contract 8.4 list, and contract D9 says `accounts for` needs only 'a share with the net change's sign'; the contract's own Pass for the quantifier row is 'iOS holds 107.5% of the net change.' and design 15 says code guarantees 'the listed words only'. A paraphrase class outside the closed lists is a design gap (8.8 could list it), not a T21 defect."
+  },
+  {
+   "id": "R1-02",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v02.py reproduces: 'The fall happened on mobile.' and 'Retention dropped on iOS, so players are leaving.' pass in conclusions/recommendations (describes) but fail in where/what_moved with 'D2 no figure'. Contract D2 'a figure' row scopes the figure requirement to 'what_moved, range and where' only, and D1 (conclusions) only requires cites that the body cites; design 15 states a person reads the model-written sections. Contract-conformant; a stricter conclusions rule would be a contract change."
+  },
+  {
+   "id": "R1-03",
+   "verdict": "confirmed",
+   "severity": "major",
+   "evidence": "grep -rn 'one hypothesis' src/ returns nothing, and rules-verify/v03.py (reasons / hypothesis / iOS / acquisition / segment_holds_movement / read_source acquisition_calendar; cites own_change_pct + share_of_change(iOS)) returns no problem for 'iOS fell 12.07%.', 'Fewer new iOS players is the hypothesis for ...', '... might be a reason for ...', '... is one hypothesis for the iOS fall of -12.07%, and it is the best one.' and 'The iOS fall of -12.07% held 107.5% of the net change, so new players are down.' Committed contract D15 says a reasons sentence is 'of the shape `<subject> is one hypothesis for <object>`' and D13 says 'hypotheses ... have shapes of their own (D15, D16)'; verify_reasons._reason checks only typed fields and no later task (T29 entry in final.json) adds the text shape. Caveat: no D15 Fail row or battery row names the shape, and a check must apply to section reasons only (the D16 investigate sentences in recommendations are hypotheses with other texts)."
+  },
+  {
+   "id": "R1-04",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v04.py: 'The brief says \"players enjoy the game\"; the computed change is -7.99%.' passes (as does the same sentence without quotation marks), but contract D3 only exempts a verbatim quotation and says 'elsewhere a quotation is checked like any text'; the contract's own D3 Fail 2 is the same quoted words without the marks. The security property holds: a quoted span that is not in the brief and carries a cause or noise word is refused ('the new tutorial broke it' -> D12, 'the release is real' -> D8 and D12, 'the tutorial caused it' -> D14 and D12). No contract rule demands that a quote be verbatim."
+  },
+  {
+   "id": "R1-05",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v05.py reproduces: against a 'no' agreement entry 'The brief is accurate...', '...supports...', '...reflects...', '...equals...' pass and against 'yes' 'mistaken' and 'corroborates' pass, while the listed words are refused (D18). WORD_CLASSES['premise_agreement'].forms equals the contract's D18 list exactly (v07.py); the lists are closed by design (design 15: 'The word lists and the frames are lists')."
+  },
+  {
+   "id": "R1-06",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v06.py reproduces all the passes ('iOS had 4,048.1 players this week, against 3,559.7 in the base week.', 'rose from 5,234.4 to 5,688.7', 'fell 7.99% from 5,234.4 to 5,688.7', 'iOS holds 71.2% of the net change.' citing share_base). Contract D2 is 'every figure equals a figure of a cited entry', and D6 reads a direction word against the first applicable of figure sign, from-A-to-B order, rate terms, change entry; the contract itself notes 'D2 alone sees only that some cited entry holds the figure' (D13 slots). Role checks of figures are not required outside the D13 frames."
+  },
+  {
+   "id": "R1-07",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v06.py: 'Android shrank/slid/slipped/dipped/eased/sank/contracted/weakened/diminished 2.08%.' pass against the +2.08 entry, while 'fell/dropped/lost/decreased/declined 2.08%.' are refused (D2/D6 direction). v07.py shows UP_WORDS and DOWN_WORDS equal the contract's D6 direction row exactly; unlisted synonyms are not refused by design ('a word that is not listed is not refused'). Against a fall the unlisted verbs are refused by D2 (iOS shrank 12.07% -> D2 figure)."
+  },
+  {
+   "id": "R1-08",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v08.py: 'Only iOS fell 12.07%.', 'iOS alone fell...', 'iOS is the sole platform...', 'iOS is the only platform where players fell...' pass; verify_claims holds singling_out as _empty('D13'). T30 in final.json is 'Event frames (D13): slots, singling-out and the absence form' and the relay notes list it as not here, so it is a planned deferral. Contract 8.4 refuses the singling-out words only in a sentence that declares an event or cites an event entry, and elsewhere only `the only`, so 'Only iOS', 'alone' and 'sole' with no event would pass after T30 too."
+  },
+  {
+   "id": "R1-09",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v08.py: 'iOS fell 12.07%, which is concerning.', ', hence the fall.', ', therefore players are leaving.' pass. The finding itself says this is the design's closed-list stance and not a defect; hence, therefore and the evaluation adjectives are in no contract list and design 15 says a person reads the model-written sections."
+  },
+  {
+   "id": "R1-10",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v08.py: for declared 'platform=iOS;country=US' citing the crossed own_change_pct, 'iOS fell 11.54%.' and 'iOS fell 11.54% in the US.' pass and 'Android fell 11.54% in the US.' is refused (D5); contract D5 crossed cells say 'every value the text writes is one of its values', which a one-value sentence meets. 'The change of -7.99% has p = 0.0769.' passes, but no contract rule or word class covers 'p =' (grep p-value/'p =' in the contract finds none). The year example is also not reproduced: 'Daily active players fell 7.99% in 2026.' citing movement.change_pct is refused (D2 figure 2026)."
+  },
+  {
+   "id": "R1-11",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "rules-verify/v09.py reproduces the refusals ('decreased by 7.99%', 'declined 7.99%', 'a fall of 7.99%', '7.99% lower than', 'fell by 7.99%, or 454.3 players', 'fell 454.3, or 7.99%'), each with a message naming the fix. verify_figures._DIRECTION holds exactly fell, dropped, lost, down, below, rose, gained, up, above, which is the contract D2 direction-word row; design 15 lists the second unsigned figure after 'or' as an expected false reject ('refused for no safety reason; the prompt asks for one figure per fact'). Contract-conformant."
+  },
+  {
+   "id": "R1-12",
+   "verdict": "confirmed",
+   "severity": "nit",
+   "evidence": "rules-verify/v09.py: '1 of 2 looks exceeded.' citing looks.k and looks.m is refused 'D8 range phrase form ... needs an entry of the `range` family of the declared series cited' and passes once range.current is cited; this is what contract D8 says (range phrases allowed only with the range entry of the declared series). The committed contract's D19 Pass ('... 3 of 7 looks exceeded') cites movement.change_pp[D1], retention.*, looks.m, looks.k and no range entry, so the two rows conflict inside the contract; I could not run the D19 row at the cut line (the 'ratio' fixture does not build: RecipeError). A contract inconsistency for T36 to settle, not a T20/T25 code defect."
+  },
+  {
+   "id": "R1-13",
+   "verdict": "refuted",
+   "severity": "nit",
+   "evidence": "Read report.py:62-63 and 452-456: verification.rules is list(_RULES) = D1..D19 whenever a draft was kept. Contract 9.3 prescribes exactly this: '`verification` | `{rules: [\"D1\", ..., \"D19\"], problems_left: [], blockers_missing: []}`', so the code follows the contract; D10, D13 singling-out, D19 and part of D16 get code in T26-T36 and the list is final at the end of the build."
+  }
+ ]
+}

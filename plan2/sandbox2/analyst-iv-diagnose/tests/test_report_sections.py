@@ -742,7 +742,7 @@ def test_text_of_a_model_or_a_file_cannot_make_structure_in_the_lines_of_a_sente
     plain = render_markdown(planted(case, "plain text"))
     hostile = render_markdown(planted(case, text))
 
-    assert shape(hostile) == shape(plain)  # the same lines and the same live marks
+    assert shape(hostile) == shape(plain)  # the same lines, marks and links
     assert not any(unicodedata.category(c) in INVISIBLE for c in hostile if c != "\n")
     assert not any(c in BLANK_LOOKING for c in hostile)
     raw = render_json(planted(case, text))

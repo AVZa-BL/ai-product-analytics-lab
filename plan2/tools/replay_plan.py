@@ -48,6 +48,7 @@ TASK = re.compile(r"^## Task (\S+)")
 STEP = re.compile(r"^### (.+?)\s*$")
 EXPECT_FAIL = re.compile(r"^#\s*expect:\s*fail\b", re.I | re.M)
 EXIT_NOTE = re.compile(r"\n\(exit code (\d+)\)\s*$")
+DUMP_DIR: Path | None = None  # --dump-bash: the normalised output of every bash block, one file per plan line
 IGNORED_TOP = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mutation"}
 
 
@@ -264,6 +265,8 @@ def run_plan(blocks: list[Block], root: Path, timeout: int, keep_going: bool) ->
                     want_fail = bool(m and int(m.group(1)) != 0)
                     recorded = re.sub(r"(^|\n)\(exit code \d+\)\s*$", "", rest)
                 code, out = sh(script, work if work.is_dir() else root, root, timeout)
+                if DUMP_DIR is not None and b.kind == "bash":
+                    (DUMP_DIR / f"{b.line}.txt").write_text(normalise(out, root))
                 rec.update({"command": script[:200], "exit": code, "expected_fail": want_fail})
                 if b.kind == "run":
                     rec["rewrite"] = [b.line, b.end_line, first, normalise(out, root), code]
@@ -352,8 +355,13 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--keep-going", action="store_true", help="continue after a fatal problem")
     ap.add_argument("--only-lint", action="store_true")
+    ap.add_argument("--dump-bash", help="write the normalised output of every bash block to DIR/<plan line>.txt (to hand-edit a quoted excerpt)")
     ap.add_argument("--rewrite", help="write the plan here with the recorded output of every `$ cmd` block replaced by the replayed output")
     a = ap.parse_args()
+    global DUMP_DIR
+    if a.dump_bash:
+        DUMP_DIR = Path(a.dump_bash).resolve()
+        DUMP_DIR.mkdir(parents=True, exist_ok=True)
     plan_text = Path(a.plan).read_text()
     blocks = parse(plan_text)
     problems = lint_text(plan_text) + lint(blocks)

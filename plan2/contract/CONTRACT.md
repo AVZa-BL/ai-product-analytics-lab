@@ -1202,3 +1202,15 @@ a stub of one of their modules differs from the built file, the built file wins 
     (e) `run_diagnosis` asks the model: the premise step when a brief is given and no question stopped the
     run, then the draft step. (The writer also listed `--replay` as one file and the stage name `mapping` as
     changes; items 3 and 4 above already say both.)
+11. **Decided after the review of T18 to T25 (binding for the later tasks).** (a) The phrase `K of M looks
+    exceeded` is allowed when the sentence cites `looks.k` and `looks.m` of the declared series; it needs no
+    `range` entry (the D19 Pass row wins over the D8 range-phrase rule for this phrase alone); T36 changes
+    `verify_gates.py` and adds the D19 Pass row. (b) A `reasons` sentence has the text shape
+    `<subject> is one hypothesis for <object>.` and `verify_reasons` refuses any other text (D15). (c) The final-text
+    check of `run_diagnosis` holds `tables.free_text_notice()` as well as the blocker lines when a kept sentence has
+    kind `acts` (T28 wires it; a text that lost it is exit 3). (d) At the cut line D10, D13 (the singling-out
+    words, the absence form, and `the only` outside the D5 enumeration) and D19 have no code, and
+    `verification.rules` still lists D1 to D19 as 9.3 prescribes; the rules get code in T26 to T36. (e) The
+    word lists of 8.4 are closed lists by design: the classes the review found to pass are in
+    `work/final_report_notes.md` ("Known passes found by the review of T18 to T25") for the owner to add to 8.8
+    or to widen.

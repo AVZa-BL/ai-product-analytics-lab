@@ -100,14 +100,6 @@ def test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names(
             id="mended-by-the-second-answer",
         ),
         pytest.param(
-            [text(MOVED, WRONG, CONCLUSION)],
-            0,
-            ["S1", "S3"],
-            {"S2": {"D2"}},
-            1,
-            id="no-repair-is-allowed",
-        ),
-        pytest.param(
             [text(WRONG_MOVED, CONCLUSION)] * 3,
             DEFAULT_MAX_REPAIRS,
             [],

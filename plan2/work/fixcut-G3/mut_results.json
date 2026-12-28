@@ -1,0 +1,62 @@
+[
+ {
+  "n": 1,
+  "change": "tables.py: `@` is not escaped (it left the class of marks)",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+  "caught": true
+ },
+ {
+  "n": 2,
+  "change": "tables.py: `$` is not escaped (it left the class of marks)",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+  "caught": true
+ },
+ {
+  "n": 3,
+  "change": "tables.py: the colon of `://` is not escaped",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[links-and-images]",
+  "caught": true
+ },
+ {
+  "n": 4,
+  "change": "tables.py: the dot of `www.` is not escaped",
+  "caught_by": "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+  "caught": true
+ },
+ {
+  "n": 5,
+  "change": "tables.py: every colon is escaped, not only that of `://`",
+  "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+  "caught": true
+ },
+ {
+  "n": 6,
+  "change": "tables.py: every dot is escaped, not only that of `www.`",
+  "caught_by": "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+  "caught": true
+ },
+ {
+  "n": 7,
+  "change": "report.py: a part file is written with `Path.write_text` again, which follows a link",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
+ },
+ {
+  "n": 8,
+  "change": "report.py: the name of a part file is not cleared before the file is created",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
+ },
+ {
+  "n": 9,
+  "change": "report.py: a part file is created without `O_EXCL`, so a link planted after the removal is followed",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[after-the-removal]",
+  "caught": true
+ },
+ {
+  "n": 10,
+  "change": "report.py: the stale name is resolved before it is removed, so the file that a link points to is deleted",
+  "caught_by": "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+  "caught": true
+ }
+]

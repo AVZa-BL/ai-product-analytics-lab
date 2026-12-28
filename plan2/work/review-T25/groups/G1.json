@@ -1,0 +1,15 @@
+[
+ {
+  "id": "rules/R1-03",
+  "lens": "rules",
+  "task": "T23",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py",
+  "severity_reviewer": "major",
+  "claim": "Contract D15 says a `reasons` sentence has the shape '<subject> is one hypothesis for <object>' (design: 'a hypothesis has a fixed shape'). No code and no test enforces the shape (grep 'one hypothesis' in src/ finds nothing; only tests use it as a frame, tests/test_claims_b.py:353,370). Any sentence whose typed fields are right passes, including one that carries an unverified factual claim.",
+  "evidence_reviewer": "cd .../work/review-T25/rules && ../../../sandbox2/analyst-iv-diagnose/.venv/bin/python p3.py (fixture case; probes d15-noshape-*; fields reasons / hypothesis / segment iOS / cause_kind acquisition / predicts segment_holds_movement / read_source acquisition_calendar; cites split.own_change_pct(iOS) + split.share_of_change(iOS)); every text below returns no Problem: 'iOS fell 12.07%.', 'Fewer new iOS players is the hypothesis for the iOS fall of -12.07%.', '... is a candidate for ...', '... might be a reason for ...', 'Fewer new iOS players is one hypothesis for the iOS fall of -12.07%, and it is the best one.', 'The iOS fall of -12.07% held 107.5% of the net change, so new players are down.', 'New iOS players are down, with the iOS fall of -12.07%.'. Only the contract-shaped sentence was expected to pass.",
+  "fix_suggested": "In verify_reasons `_reason` add the shape test: `^<subject> is one hypothesis for <object>\\.$` with the subject and object non-empty and no second clause (no ',' + 'and', no 'so'); problem text starts 'D15 shape'. Add one Fail row per defect to the D15 table (wrong frame, second clause, no frame).",
+  "verdict": "confirmed",
+  "skeptic_evidence": "grep -rn 'one hypothesis' src/ returns nothing. rules-verify/v03.py (reasons / hypothesis / iOS / acquisition / segment_holds_movement / read_source acquisition_calendar; cites own_change_pct + share_of_change of iOS) returns no problem for 'iOS fell 12.07%.', 'Fewer new iOS players is the hypothesis for ...', '... might be a reason for ...', '... is one hypothesis for the iOS fall of -12.07%, and it is the best one.' and 'The iOS fall of -12.07% held 107.5% of the net change, so new players are down.'. Committed contract D15 says a reasons sentence is 'of the shape `<subject> is one hypothesis for <object>`' and D13 says 'Hypotheses and actions have shapes of their own (D15, D16)'. verify_reasons._reason checks only typed fields, and no later task entry in final.json (T29) adds the text shape. Caveat: no D15 Fail row or battery row names the shape, and the check must apply to section reasons only, because the D16 investigate sentences in recommendations are hypotheses with other texts.",
+  "probe_dir": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T25/rules-verify/"
+ }
+]

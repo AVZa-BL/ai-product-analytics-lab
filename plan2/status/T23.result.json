@@ -11,8 +11,8 @@
   "analyst-iv-diagnose/tests/test_verify_reasons.py",
   "analyst-iv-diagnose/tests/data/rules/gates.json"
  ],
- "collected_tests": 107,
- "examples_passing": 64,
+ "collected_tests": 116,
+ "examples_passing": 70,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
@@ -372,13 +372,88 @@
    "change": "verify_reasons: the conditions of an event give a problem before any event has a gate",
    "caught_by": "test_verify_reasons.py::test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate",
    "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the text shape in every hypothesis, the investigations of the recommendations too",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:7:D16-pass]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 takes any text that holds `hypothesis for` for the frame",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a comma as a second clause",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a semicolon as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a colon as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a full stop inside the text as the end of a sentence",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the comma of a thousands figure as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-thousands-comma-is-no-clause]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the decimal point of a figure or a version as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-version-and-a-decimal-are-no-end-of-a-sentence]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not ask for the full stop at the end",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 takes a blank phrase for a phrase",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-blank-object]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not ask for a subject and an object",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 allows the frame again after the object",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-frame]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads a second clause in the object only",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads a second clause in the subject only",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: the problem of a text that is out of shape does not start with `D15 shape`",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+   "caught": true
   }
  ],
  "cuts": [
   "A separate test that a rerun is not read against a check that has not failed: it was vacuous (the case it built passed whatever the rule did) and is now one row of test_the_action_after_a_failed_check_cites_the_check_that_failed, which a mutation of the mending rule refuses.",
   "The rule that provide_data and monitor cite a range or a check, with its constants and tests: the contract's own D2-lists row (figures.json, provide_data citing only parameters.share_percent) passes, so the rule contradicted the contract; test_rules.py refused it and it was taken out.",
   "The window and segment condition of the headline read in verify_gates._headline: an equivalent change (every range entry of a ledger is of one metric), refused by no test; removed from the code, and all 172 tests of the three files pass without it.",
-  "No test was cut as redundant: each of the 15 tests is the first test to refuse at least one of the 71 mutations of the final run."
+  "No test was cut as redundant: each of the 16 tests is the first test to refuse at least one of the 86 mutations of the final run."
  ],
  "contract_changes": [],
  "deviations_from_task": [
@@ -388,7 +463,7 @@
   "D16 does not require provide_data or monitor to cite a range or a check: the contract's own D2-lists row cites only parameters.share_percent for a provide_data sentence.",
   "D8 reads the headline range from gates.range (position, n, p_min), not from range entries; the headline metric for D18 is the metric of the first range entry of the ledger.",
   "check_reasons takes closed for the contract signature but does not read it (the parser already restricts action to closed.actions).",
-  "gates.json holds 7 rows (6 Pass, 1 Fail), not the 8 of the first list: rows that need installs, event, retention entries (116, 117, 121, 125, 128-136, 139-168 of the export) or gates recomputed from an edited ledger are not typable by the case; they are hand-built cases in the two test files or wait for later tasks. examples_passing counts the 64 rows of the six data files (57 before this task + 7); test_rules.py collects 65 tests with its keys test.",
+  "gates.json holds 13 rows (7 Pass, 6 Fail): 7 of the contract's own sentences that the case can type (6 Pass, 1 Fail) and 6 rows of the text shape of D15 that the review of T18 to T25 asked for (the contract's first reason typed with the prediction and the cites that the case holds, and five Fail rows that begin `D15 shape`). Rows that need installs, event, retention entries (116, 117, 121, 125, 128-136, 139-168 of the export) or gates recomputed from an edited ledger are not typable by the case; they are hand-built cases in the two test files or wait for later tasks. examples_passing counts the 70 rows of the six data files (57 before this task + 13); test_rules.py collects 71 tests with its keys test.",
   "The oracle for this task was not available; both checks are implemented from the contract text, which wins where the two differ."
  ],
  "notes_for_later_tasks": [
@@ -398,7 +473,11 @@
   "T29/T30 add to verify_reasons.py: the order rule, the event conditions, the free-text action words and the frames, and the body of conditions_on_kept_set(report, gates); T28 fills Gates.events. T25 calls conditions_on_kept_set on the kept set and expects tuple[Problem, ...].",
   "Rows still to be added when their entries exist: export rows 116, 117, 121, 125, 128-136, 139-168 (installs, event, retention, lean/within recipes).",
   "tests/test_verify_reasons.py imports gates_of, refused, sentence, METRIC, OWN_IOS and check_entry from tests/test_verify_gates.py; later tests that need a hand-set Gates can reuse gates_of(failed=, unread=, position=, n=, p_min=, premise=).",
-  "The three files run in the plan's Step 4 (own two + test_rules.py) collect 172 tests; with tests/test_harness.py 188 pass. Mutation evidence: 71 of 71 refused on the final code."
+  "The three files run in the plan's Step 4 (own two + test_rules.py) collect 172 tests; with tests/test_harness.py 188 pass. Mutation evidence: 71 of 71 refused on the final code.",
+  "D15 text shape (review finding R1-03): verify_reasons reads the text of every sentence of the section `reasons`: `<subject> is one hypothesis for <object>.` with the frame ' is one hypothesis for ' once, a full stop at the end, a subject and an object that are not blank, and in neither a semicolon, a colon, or a comma or a full stop that no digit follows (so `-12.07%`, `iOS 3.4` and `21,310` stand, and an aside between commas does not). The problem starts `D15 shape`. A later task that writes a hypothesis sentence of the section reasons (T29's rows in tests/data/rules/reasons.json, a replay file, a draft of a fake model, an end-to-end test, a report test that runs check 6) must write that shape; the contract's D15 Pass rows all have it. A hypothesis of the recommendations (D16 `investigate`) is not read for shape.",
+  "tests/test_verify_reasons.py: `said(cites, text=SHAPED, **fields)` types the sentence with the shaped text `SHAPED` unless a test passes another one; a test of check 6 that builds a reasons sentence by hand should keep that default (the text `x` gives `D15 shape`).",
+  "The contract's two Fail rows whose reasons text has no D15 shape ('The new tutorial of iOS 3.4 may contribute to the iOS fall.', D14 causal, and 'The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.', D13 singling-out word, an aside between commas) also give a `D15 shape` line when they become rows; a Fail row is met by any problem line that begins with its phrase, so they stay rows of D14 and D13, but a Pass row of any rule that is a reason must be shaped. The replays tests/replays/clean.json and blockers.json hold no sentence of the section reasons.",
+  "T29 adds the shape of `run_check` sentences (D16); the frame of an `investigate` sentence ('Read the <source> for <segment>: <observation>') is read by no check yet and could be added with them."
  ],
  "unverified": [
   "No real model call: every sentence is typed by hand; nothing was tried on a draft written by a model.",
@@ -406,6 +485,9 @@
   "Behaviour against a real change log (T27/T28): events are read as 'ev | date | kind | [scope |] name: text' from the description entries the tests put in the ledger; the form the change-log task writes is not confirmed here.",
   "The reading of D18 (read brief, premise section only, own metric) and of D16 (allowed actions from gates.actions) is a reading of the contract text, not compared with the lost oracle.",
   "The conditions of an event, the order rule and the free-text action words are not read at this step.",
-  "The 71 mutations are hand-made and not exhaustive."
+  "The text shape of a reason (D15) was not tried on a hypothesis written by a model. A second clause that a bare conjunction joins and no mark opens ('... -12.07% and it is the best one.') has the shape and is left to the word lists and the figure check; an aside between commas in the subject or the object is refused, which no Pass row of the contract needs.",
+  "The text of an investigation in the recommendations ('Read the <source> for <segment>: <observation>', D16) has a frame that no check reads; the shape check reads the section `reasons` only.",
+  "The saved failing run of Step 2 was made in a copy of the project as it stands when T23 runs (the files of T24 and T25 left out), because verify.py of T25 imports both checks and would turn every row of the rules into a collection error.",
+  "The 86 mutations are hand-made and not exhaustive."
  ]
 }

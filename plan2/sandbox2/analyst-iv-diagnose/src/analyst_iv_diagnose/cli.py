@@ -1,17 +1,20 @@
 # Origin: slice 1's cli.py as its plan tree wrote it (commit d9a6907; not on main).
-# Kept as written there: _say, _listed.
+# Kept as written there: _listed.
 # Adapted here: EXIT_OK, EXIT_TRIMMED, EXIT_BAD_INPUT, EXIT_INTERNAL, EXIT_MODEL,
-# EXIT_NEEDS_ANSWERS, OUTPUT_EXIT (was _EXIT), build_parser, _diagnose (was _readout), main.
+# EXIT_NEEDS_ANSWERS, OUTPUT_EXIT (was _EXIT), build_parser, _say, _diagnose (was _readout), main.
 # New here: _proposer.
 """`analyst-iv-diagnose diagnose`: one flag per input role, the exit codes and the status line.
 
-It does four things and nothing else: it checks what is cheap to check (the flags, then --out)
-before anything is paid for, makes the proposer that a model step will ask (a replay file, or the
-live model; none with --no-model), runs `diagnose.run_diagnosis` and writes the two files it
-returns.
+It does four things and nothing else: it makes the three checks that cost nothing (two flags that
+contradict each other, an --out that is a file, an --out that already holds results) before
+anything is paid for, makes the proposer that a model step will ask (a replay file, or the live
+model; none with --no-model), runs `diagnose.run_diagnosis` and writes the two files it returns.
+An --out that cannot be written in any other way (no permission, a folder to be made under a file)
+is found only by the write, after the model calls.
 Every status of the run is an exit status, so that a script can tell a complete diagnosis from a
 trimmed one and from a stop for answers. Nothing is ever printed on stdout (but the version and the
-help, which are argparse's own): progress, the last line and every error go to stderr.
+help, which are argparse's own): progress, the last line and every error go to stderr, each as one
+line (see `_say`).
 """
 
 from __future__ import annotations
@@ -35,8 +38,10 @@ from analyst_iv_diagnose import __version__
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, run_diagnosis
 from analyst_iv_diagnose.errors import InputError
 from analyst_iv_diagnose.inputs import Role
+from analyst_iv_diagnose.ledger import one_line
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from analyst_iv_diagnose.report import OUTPUT_NAMES, Status, write_outputs
+from analyst_iv_diagnose.tables import _controls
 
 EXIT_OK: Final[int] = 0
 EXIT_TRIMMED: Final[int] = 1  # written, at least one sentence not supported
@@ -135,8 +140,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _say(*lines: str) -> None:
+    """Print each line to stderr as one line. What a file or a flag wrote is in the messages: a
+    line break in it becomes a space, and a control character is written as \\uXXXX, so that no
+    word of a file can start a line of its own (in particular one that starts with `status:`,
+    which is the last line of a run that wrote its files and no other) or move the cursor."""
     for line in lines:
-        print(line, file=sys.stderr)
+        print(_controls(one_line(line)), file=sys.stderr)
 
 
 def _listed(problems: Iterable[str]) -> list[str]:
@@ -149,7 +158,14 @@ def _proposer(args: argparse.Namespace) -> Proposer | None:
     if args.no_model:
         return None
     if args.replay is not None:
-        return ReplayProposer.from_file(args.replay)
+        try:
+            return ReplayProposer.from_file(args.replay)
+        except (RecursionError, ValueError) as error:
+            # What from_file lets through: brackets nested deeper than the parser reads, and an
+            # integer of more than 4,300 digits. A hostile file is a bad replay, not a bug.
+            raise ProposerError(
+                f"{args.replay}: cannot be read as a replay file: {error}"
+            ) from error
     return AnthropicProposer(model=args.model)
 
 
@@ -158,7 +174,9 @@ def _diagnose(args: argparse.Namespace) -> int:
         _say("analyst-iv-diagnose: error: --no-model and --replay cannot be used together")
         return EXIT_BAD_INPUT
     out = Path(args.out)
-    # What is cheap to check comes first: a run that cannot be written must not be paid for.
+    # What costs nothing to check comes first: a file where the folder should be, results that are
+    # already there. An --out that cannot be written in any other way is found by the write, after
+    # the model calls.
     try:
         if out.exists() and not out.is_dir():
             _say(f"analyst-iv-diagnose: error: {out} exists and is not a folder")
