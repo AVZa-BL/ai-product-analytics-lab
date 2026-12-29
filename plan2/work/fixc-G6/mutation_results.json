@@ -1,0 +1,34 @@
+[
+ {
+  "task": "T06",
+  "change": "decompose.py _split: a crossed cell's contribution as an even share of the net change over the base total (the cells still add up)",
+  "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed]",
+  "caught": true,
+  "suite": "1 failed, 4212 passed",
+  "out": "m1b.out"
+ },
+ {
+  "task": "T06",
+  "change": "decompose.py _split: a crossed cell's current share taken against the base total (the shares still add to 1)",
+  "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed]",
+  "caught": true,
+  "suite": "1 failed, 4212 passed",
+  "out": "m3.out"
+ },
+ {
+  "task": "T27",
+  "change": "decompose.py _daily_sums: one earlier day (2026-10-15) of each country's daily series counted twice",
+  "caught_by": "tests/test_rank.py::test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest[US] and [ROW]",
+  "caught": true,
+  "suite": "2 failed, 4211 passed",
+  "out": "m2.out"
+ },
+ {
+  "task": "T06",
+  "change": "decompose.py _split: a crossed cell's contribution over its own base (an earlier try, test_decompose.py only)",
+  "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed] and test_the_cells_the_shares_and_the_total_row_add_up_exactly",
+  "caught": true,
+  "suite": "run on tests/test_decompose.py only",
+  "out": "m1.out"
+ }
+]

@@ -398,5 +398,85 @@
   "change": "event_contrast: a segment value the table lacks reads as the total",
   "caught_by": "tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[a-value-that-is-not-in-the-table]",
   "caught": true
+ },
+ {
+  "change": "segment_sum: the older pair's leniency for an absent row also covers the base window of the run",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]",
+  "caught": true
+ },
+ {
+  "change": "segment_sum: a cohort of the older window that lacks a row gives True, not None",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "change": "segment_sum: the older pair is not lenient, an absent row of its older window fails the sum",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "change": "segment_sum: an absent row of the older window ends the sum with None, hiding a row that does not add up",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]",
+  "caught": true
+ },
+ {
+  "change": "retention_cells: the older cell says the cohort size of its older window although a cohort of it is absent",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "change": "older_cells: the cells are built also for a table that starts at the base window",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-at-the-base-week]",
+  "caught": true
+ },
+ {
+  "change": "event_contrast: only the weeks of the span are tried, a hole beyond the nearer weeks stops the contrast",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+  "caught": true
+ },
+ {
+  "change": "event_contrast: the cohorts from the event are not asked to be there",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-from]",
+  "caught": true
+ },
+ {
+  "change": "event_contrast: the cohorts before the event are not asked to be there",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+  "caught": true
+ },
+ {
+  "change": "event_contrast: a window of whole weeks of 7-day cohorts holds only its first cohort",
+  "caught_by": "tests/test_cohorts.py::test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side[three-cohorts]",
+  "caught": true
+ },
+ {
+  "change": "event_contrast: no lower bound on the weeks tried",
+  "caught_by": "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast",
+  "caught": true
+ },
+ {
+  "change": "retention reader: a table with exactly 60 distinct segment values is refused (the limit read as at least 60)",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: the `all` of each segment column is counted as a value of it",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: only the column with the most values is counted against the limit, not the columns together",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: the refusal names the first segment column and not the one with the most values",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+  "caught": true
+ },
+ {
+  "change": "retention reader: no limit on the segment values",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-a-column]",
+  "caught": true
  }
 ]

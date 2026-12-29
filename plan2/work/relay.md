@@ -583,3 +583,14 @@ Where it differs from its task entry:
 - The three checks are not committed and the task has no test file; the commit adds the two README files only.
 - The fifteen deletions of a method bullet are one entry of mutations.json (15 runs, all refused by check 2), so the list has 24 entries for 38 runs.
 - The root README's first bullet gets a clause that says the project builds on analyst-iv/ only and is installed from its folder first; the nine names are said to be listed in the project's README.
+
+## Fix run for the review of T33..T37 (groups G1..G7, 2026-12-29; for any later task or the assembler)
+- verify_binding.py gained `_statement`, `_installs`, `_event_of` and a PERCENT group in INSTALLS; a sentence that declares an age must write it as D<n> (exactly that age); a sentence that cites a contrast entry is a retention sentence (must cite the definition). A later task that re-quotes verify_binding.py, verify_claims.py, recipes.py, test_verify_claims.py, test_retention_words.py, test_completeness.py or retention_words.json takes the current sandbox version (T36 is the last quote of all of them).
+- Anything that writes a sentence that declares an age (draft prompts, replays, examples) must write D<n>; the contract's D10 Pass 2 example now ends ' at D1.' (CONTRACT.md 14 item 24 (e)).
+- cohorts.older_cells(table, header, windows) is the one place that builds the W0 cells; `segment_sum` and `cohort_size_base` can be None for an older cell; code that reads `cell.segment_sum is False` must keep that exact test.
+- readers/retention.py refuses more than 60 distinct segment values together (`_MAX_SEGMENT_VALUES`); README Limits (T37) says so in prose: if the constant changes, change the README bullet and the T33 template sentence together. diagnose._too_large reads the retention family through `family_of`: keep it named 'retention' and keep `FILE` of computed_table as the file name of the computed entries.
+- hypotheses._pp rounds half up and writes a zero unsigned; computed_table has a private `_written(klass, value)` shared by number_fact and _excludes_zero.
+- tests/recipes.py gained the data variant `lag1` (retention.lag_days 1, every cell provisional).
+- If tests/test_decompose.py or tests/test_rank.py changes again, patch the last quotes: T06.md for test_decompose.py, T27.md (and T27.tpl.md) for test_rank.py. T27 is frozen (never re-expand).
+- Recorded RUN outputs that the fixes made stale and that the replay re-records: T34 Step 4 (5-file pytest run, now 496 by hand), T35 Step 4 first RUN (101 by hand), T27 Step 4 RUN (test_rank +2), the T34 rules run (137). T33, T36, T37 were re-expanded by embed (outputs real at the final sandbox state).
+- The README of T37 and the T36 entry of final.json (`demo`, `tests`) still carry the older numbers (4,136 tests, 209 rows, 74 Pass, 135 Fail); measured now: 4,210 tests, 216 rows (77 Pass, 139 Fail), retention_words.json 53 rows (22/31). Set them once after the last fix (R4).

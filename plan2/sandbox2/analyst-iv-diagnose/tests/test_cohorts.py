@@ -19,6 +19,7 @@ from analyst_iv_diagnose.cohorts import (
     event_contrast,
     installs,
     newcombe,
+    older_cells,
     retention_cells,
     retention_range,
     segment_level,
@@ -353,6 +354,88 @@ def test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row(change, s
     assert [c.segment_sum for c in cells if c.seg != "all"] == sums
 
 
+def from_day(first: str):
+    """A change that leaves out the cohorts before `first`."""
+    return lambda row: row if row["cohort_start"] >= first else None
+
+
+def without(day: str, seg: str):
+    return lambda row: None if is_row(row, day, seg) else row
+
+
+def bumped(day: str, seg: str):
+    return lambda row: (
+        {**row, "retained": str(int(row["retained"]) + 1)} if is_row(row, day, seg) else row
+    )
+
+
+def then(*changes):
+    """The changes one after the other; a row that one of them leaves out stays out."""
+
+    def change(row):
+        for each in changes:
+            row = row and each(row)
+        return row
+
+    return change
+
+
+# (seg, state, whether the cohort size of the window before is said, segment_sum) per cell
+HELD = [("all", "observable", True, None), ("Android", "observable", True, True),
+        ("iOS", "observable", True, True)]  # fmt: skip
+UNREAD = [("all", "missing", False, None), ("Android", "missing", False, None),
+          ("iOS", "missing", False, None)]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("change", "found"),
+    [
+        pytest.param(lambda row: row, HELD, id="the-table-holds-the-window-before"),
+        pytest.param(from_day("2026-11-16"), [], id="the-table-starts-at-the-base-week"),
+        pytest.param(
+            from_day("2026-11-12"), UNREAD, id="the-table-starts-inside-the-window-before"
+        ),
+        pytest.param(
+            without("2026-11-10", "all"),
+            [("all", "missing", False, None), ("Android", "observable", True, None),
+             ("iOS", "observable", True, None)],
+            id="a-total-row-of-the-window-before-is-absent",
+        ),
+        pytest.param(
+            without("2026-11-10", "Android"),
+            [("all", "observable", True, None), ("Android", "missing", False, None),
+             ("iOS", "observable", True, None)],
+            id="a-segment-row-of-the-window-before-is-absent",
+        ),
+        pytest.param(
+            bumped("2026-11-10", "iOS"),
+            [("all", "observable", True, None), ("Android", "observable", True, False),
+             ("iOS", "observable", True, False)],
+            id="a-row-that-is-there-and-does-not-add-up-still-fails",
+        ),
+        pytest.param(
+            then(from_day("2026-11-12"), bumped("2026-11-13", "iOS")),
+            [("all", "missing", False, None), ("Android", "missing", False, False),
+             ("iOS", "missing", False, False)],
+            id="a-hole-does-not-hide-a-row-that-does-not-add-up",
+        ),
+        pytest.param(
+            without("2026-11-18", "Android"),
+            [("all", "observable", True, None), ("Android", "missing", True, False),
+             ("iOS", "observable", True, False)],
+            id="a-row-of-the-base-week-is-not-let-off",
+        ),
+    ],
+)  # fmt: skip
+def test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds(
+    change, found
+):
+    header = case_header()
+    cells = older_cells(case_table("C", change), header, windows_of(header))
+    assert {c.win for c in cells} <= {"W0"}
+    assert [(c.seg, c.state, c.cohort_size_base is not None, c.segment_sum) for c in cells] == found
+
+
 def test_a_row_given_twice_counts_once_by_its_first_occurrence():
     header = case_header()
     plain = retention_cells(case_table("B"), header, windows_of(header))
@@ -521,18 +604,12 @@ def test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it():
     )
 
 
-@pytest.mark.parametrize(
-    ("role_set", "ids"),
-    [
-        pytest.param("C", ("ev1", "ev2", "ev3", "ev6"), id="before-the-table-or-near-its-ends"),
-        pytest.param("B", ("ev1", "ev2", "ev3", "ev4", "ev5", "ev6"), id="two-weeks-no-event"),
-    ],
-)
-def test_an_event_without_a_whole_week_on_each_side_has_no_contrast(role_set, ids):
+def test_an_event_without_a_whole_week_on_each_side_has_no_contrast():
+    # the two weeks of the case hold no event with 7 days before it and 7 from it
     header = case_header()
-    table = case_table(role_set)
-    events = case_events(role_set)
-    assert [event_contrast(table, header, events[i], 1) for i in ids] == [None] * len(ids)
+    table = case_table("B")
+    events = case_events("B")
+    assert [event_contrast(table, header, event, 1) for event in events.values()] == [None] * 6
 
 
 def two_rates(day: date, seg: str) -> int:
@@ -540,17 +617,46 @@ def two_rates(day: date, seg: str) -> int:
 
 
 @pytest.mark.parametrize(
-    ("start", "days"),
+    ("start", "hole", "days"),
     [
-        pytest.param(D16, 14, id="two-weeks-each-side"),
-        pytest.param(date(2026, 11, 18), 7, id="two-weeks-before-and-only-one-from"),
-        pytest.param(date(2026, 11, 9), 7, id="exactly-one-week-before"),
-        pytest.param(date(2026, 11, 23), 7, id="exactly-one-week-from"),
+        pytest.param(D16, None, 14, id="two-weeks-each-side"),
+        pytest.param(date(2026, 11, 18), None, 7, id="two-weeks-before-and-only-one-from"),
+        pytest.param(date(2026, 11, 9), None, 7, id="exactly-one-week-before"),
+        pytest.param(date(2026, 11, 23), None, 7, id="exactly-one-week-from"),
+        pytest.param(D16, date(2026, 11, 7), 7, id="a-hole-in-the-second-week-before"),
+        pytest.param(D16, date(2026, 11, 25), 7, id="a-hole-in-the-second-week-from"),
     ],
 )
-def test_the_weeks_each_side_are_the_most_that_both_sides_hold(start, days):
-    found = event_contrast(read(grid(retained=two_rates)), case_header(), event(start), 1)
+def test_the_weeks_each_side_are_the_most_that_both_sides_hold(start, hole, days):
+    lines = grid(retained=two_rates).splitlines(keepends=True)
+    text = "".join(line for line in lines if not line.startswith(f"{hole},"))
+    found = event_contrast(read(text), case_header(), event(start), 1)
     assert (found.days_each_side if found else None) == days
+
+
+def week_grid() -> str:
+    """Six 7-day cohorts from 2026-10-19 of 1,000 installs each, of whom 100 retained in the
+    first, 200 in the second and so on."""
+    first = date(2026, 10, 19)
+    days = [first + timedelta(days=7 * n) for n in range(6)]
+    return WEEK_HEAD + "".join(
+        f"{day},{day + timedelta(days=6)},1,week,1000,{100 * (n + 1)}\n"
+        for n, day in enumerate(days)
+    )
+
+
+@pytest.mark.parametrize(
+    ("start", "found"),
+    [
+        pytest.param(date(2026, 11, 9), (21, Fraction(1, 5), Fraction(1, 2)), id="three-cohorts"),
+        pytest.param(date(2026, 11, 2), (14, Fraction(3, 20), Fraction(7, 20)), id="two-cohorts"),
+        pytest.param(date(2026, 11, 11), None, id="a-start-that-no-cohort-starts-on"),
+    ],
+)
+def test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side(start, found):
+    header = dataclasses.replace(case_header(), as_of=date(2026, 12, 31))
+    got = event_contrast(read(week_grid()), header, event(start), 1)
+    assert (got and (got.days_each_side, got.rate_before, got.rate_from)) == found
 
 
 def test_the_rates_and_interval_of_a_contrast_over_two_weeks_each_side():

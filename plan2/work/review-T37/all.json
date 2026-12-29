@@ -1,0 +1,505 @@
+{
+ "lenses_run": [
+  "rules",
+  "pipeline",
+  "fence",
+  "numbers",
+  "tests"
+ ],
+ "results": {
+  "rules": {
+   "findings": [
+    {
+     "id": "R3-01",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+     "claim": "D19 never compares the age a sentence writes with the age it declares and cites. A sentence may write another age (D7 for a D1 change) or no D<n> at all. The contract says the sentence 'writes the age as D<n>', and the docstring of _retention says 'writes one age as D<n>'. The two-ages message even says 'the one it declares', but only the number of distinct ages is counted.",
+     "evidence": "Probes p01.py and p17.py in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/, run with: cd <project> && PYTEST_ADDOPTS='-p no:cacheprovider' .venv/bin/python ../../work/review-T37/rules/p17.py. Declared metric D1 retention of installs, age 1, cites movement.change_pp[D1] and retention.definition[D1]. ACCEPTED (no problem lines): 'D7 retention of installs fell 2.08 pp between the two windows.' (fixture case, and also fixture multi with ages 1 and 7); 'D30 retention of installs fell 2.08 pp ...'; 'Retention of installs fell 2.08 pp ...' (no age); 'The retention of installs fell ...'; 'Next-day retention ...'; 'One-day retention ...'; 'Retention of installs on day one fell ...'; 'd1 retention ...'; 'W1 retention ...'; fullwidth 'Ｄ７ retention ...'. On fixture multi with age 7 declared and the age-7 definition and cohort_size cited: 'D1 retention of installs was observed for the cohort sizes of 4,411.' is ACCEPTED too. For contrast, 'D1 retention fell more than D7 retention.' is refused (two ages) and '1-day retention ...' is refused (N-day). verify_figures does not read D<n> tokens, so nothing else catches it.",
+     "fix": "In _retention, after the definition test, require set(_AGE.findall(sentence.text)) == {str(sentence.age)} and refuse otherwise with 'the age written is D<k>; the sentence declares D<age>' or 'writes no age'. Add one Fail row to retention_words.json (D7 written, D1 declared) and one with the age missing; the row with the age omitted also covers 'Next-day', 'd1' and 'W1'."
+    },
+    {
+     "id": "R3-02",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+     "claim": "D19w 'distinguishable from sampling noise' is accepted when the cited cells are provisional. Design contract section 4.6 (line 219): 'with provisional cells it is printed as provisional and no distinguishable wording is allowed'. No code or test reads cell_state. The interval entries are still in the ledger for provisional cells (cohorts.py line 66), so the sentence is writable.",
+     "evidence": "Probe p16.py (same run command; own fixture lag1 = file set B with retention.lag_days: 1, registered in probe.py, nothing written to the project). Ledger of lag1: retention cell_state E287 (seg all, age 1) = provisional, E300 and E314 provisional; looks k=2, m=4. Sentence 'The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 2 of 4 looks exceeded).' with cites movement.change_pp, definition, newcombe_low/high, interval_level, looks m and k: want fail, got pass. The same sentence on case (cell_state observable) passes, as it should. CONTRACT.md sections 8 and 9.4 and items 19 to 22 do not restate this rule, so it has no row either.",
+     "fix": "In _distinguishable, refuse when a cited interval entry (or the cell_state entry of the same seg and age) says provisional or not_yet_observable: either require the retention cell_state entry to be cited and read 'observable', or read it from the ledger by the declared seg and age. One Fail row on a lag1-like recipe."
+    },
+    {
+     "id": "R3-03",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+     "claim": "D19w reads the phrase and the entries it needs, never the meaning. 'distinguishable' and 'not distinguishable' are accepted whichever way the cited interval falls (it excludes 0 or includes it), and an iOS sentence may quote the total's interval as its own. A reader is told the opposite of the interval beside it, with code-checked figures. The contract text is silent on the match, so this is a rule gap for the owner rather than a contract breach.",
+     "evidence": "Probe p14.py (run as above), fixture case. Interval -3.92 to -0.24 pp at 95% (excludes 0; newcombe_low -0.039204, newcombe_high -0.002390): 'The change of -2.08 pp in D1 retention of installs is NOT distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).' want fail, got pass. iOS interval -1.54 to +4.56 at 97.5% (includes 0): 'The change of +1.51 pp in iOS D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded).' got pass (the 'not distinguishable' version also passes). The iOS sentence with the total's interval, 'Newcombe interval -3.92 to -0.24 pp at the 95% level', citing retention newcombe_* of seg all, got pass. Synonyms with no binomial or looks needs also pass with the interval cited: 'is distinguishable from chance', 'lies beyond sampling error', 'is statistically distinguishable', 'The Newcombe interval of -3.92 to -0.24 pp ... excludes zero'.",
+     "fix": "Decide the rule and put it in the contract. Cheap form: in _distinguishable compare the sign test of the cited newcombe_low and newcombe_high (both same sign = distinguishable, else not) with the wording, and refuse interval entries whose seg is not the declared one. Add the synonyms of the closed list (chance, sampling error, excludes zero, statistically distinguishable) to the registered phrases, or note them as a known gap."
+    },
+    {
+     "id": "R3-04",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1227",
+     "claim": "The D10 rules (the mix_and_rate word list, both effects, dimension, marginal, shares) fire only when an effect or split entry is cited (_effect_cited in verify_claims, effects in verify_binding._mix_rate), never on what the text says. A sentence that says 'purely a mix effect' or 'no mix effect' and cites only movement and the definition is accepted, so the claim is made with no entry behind it and none of D10 applies.",
+     "evidence": "Probe p10.py (output in p10.out), fixture case, cites only movement.change_pp[D1] and retention.definition[D1], declared D1, age 1: all ACCEPTED: 'There is no mix effect in the change of -2.08 pp in D1 retention of installs.'; 'The change of -2.08 pp in D1 retention of installs is purely a mix effect.'; '... is entirely a rate effect.'; '... is a mix effect.'; '... is a mix effect and a rate effect.'; '... is a mix effect, not in what players do.' With both effects cited the same wordings are refused (D10 refused phrase 'purely', 'no mix effect', and so on). Data row D10-no-effect (retention_words.json row 45) pins a Pass for 'not in what players do' with no effect cited, which is the reason for the keying, but it does not need the keying for 'mix effect' or 'rate effect'.",
+     "fix": "Trigger _mix_rate (both effects, dimension, marginal) and the mix_and_rate refusal also when the plain text holds 'mix effect' or 'rate effect' (singular and plural) or the other registered compounds, and keep the citation-only trigger for the words that are legitimate elsewhere ('not in what players do'). One Fail row: the change is purely a mix effect, citing only movement."
+    },
+    {
+     "id": "R3-05",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+     "claim": "The F5 contrast guard 'cites the definition entry' is dodged by declaring metric none (or another metric). _retention returns early unless sentence.metric is a metric the ledger defines, and contrast entries carry no metric key, so D5 cannot tie them to one. The sentence then quotes retention rates and cites no definition.",
+     "evidence": "Probe p12.py (run as above), fixture retention6w, the Pass sentence of contrast.json row 21 'iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.' with all cites except retention.definition[D1]. Declared metric D1 retention of installs: refused, 'D19 the definition entry is not cited'. Declared metric none: got pass (label f5-nodef-metric-none). Declared metric 'Daily active players': got pass (f5-nodef-metric-Daily). Citing the definition with those metrics fails (D5 metric differs: E305 is of D1 retention of installs), so a writer who drops the definition and the metric together gets through.",
+     "fix": "In _retention, also treat a sentence as a retention sentence when it cites any contrast entry or when the F5 frame matches, whatever the declared metric and age; or let D5 refuse metric none beside a cited contrast entry. One Fail row: the Pass of row 21 with metric none and no definition."
+    },
+    {
+     "id": "R3-06",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:908",
+     "claim": "The installs statement is read for its shape only (the INSTALLS regex at line 129), not slot by slot. The design contract D13-installs says it 'reads them in those slots' (days_below_base, window.length_days, change_pct). In the F4 clause of an event sentence a wrong day count passes, because D2 only needs some cited entry of the frame to hold the number (listed events 6, L 14, and so on). T36 22(a) read the clause 'against the ledger' for which clause, not for its figures.",
+     "evidence": "Probe p13.py (run as above), fixture case, the default F4 sentence of retention_words.json row 11 with the clause changed. ACCEPTED: '... on 6 of the 7 days, first on 2026-11-23' (true value 7 of 7); '... 2 of the 14 days'; '... 7 of the 14 days'; '... 11 of the 7 days'; '... 7 of the 6 days'; '... 1 of the 1 days'. Refused as wanted: another percent (D2 figure 12.07%), rose/above on a fell (D2 direction, D13 installs clause), Android (D5 segment), the date one day off (D2 period token). The same slot changes in a standalone where sentence are refused only because no cited entry holds 6, 0 or 14 (D2 figure); p19.py shows that dropping window.length_days from the where sentence's cites still passes ('7 of the 7' is held by days_below_base). The slot swap in the frame figures of F4 is refused ('D13 frame slot: the days with at least that many writes 14, but E281 reads 11').",
+     "fix": "In _filter, parse the clause with named groups (series, pct, d, w, date) and _slot them against installs.change_pct, days_below_base or days_above_base, window.length_days and first_day_*_base, as the frame figures already are; for a where sentence run the same reading. One Fail row per slot is not needed: one parametrized row over d and w."
+    },
+    {
+     "id": "R3-07",
+     "severity": "major",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1006",
+     "claim": "The D19 retention and lifecycle words (hazard, survival, lifetime, quit, abandoned, players left, individual players, final, settled, ...) are refused only in a sentence that cites a lifecycle entry (_lifecycle returns early otherwise). The design D19 row says the scope is 'Sentences about the retention or the players' metric'. A sentence about D1 retention that cites only retention entries may say them. CONTRACT.md item 22(h) records the limit in one clause, so this is a known decision; it is not in the lead's list and it is wider than the clause suggests.",
+     "evidence": "Probe p17.py (run as above), fixture case, cites movement.change_pp[D1] and retention.definition[D1], declared D1, age 1. ACCEPTED: 'The hazard of D1 retention of installs fell 2.08 pp between the two windows.'; 'Survival of installs, D1 retention of installs, fell ...'; '... so lifetime fell.'; '... as more installs quit.'; '... more players left.'; '... more installs abandoned the game.'; '... the figure is final.'; '... and has settled.'; '... for individual players.' Refused only by other rules: 'left the game' and 'churn' with 'because' (D14), 'lost for good' (D6 quantifier 'good'), 'churn faster' (D2 spelled quantity), none by D19. On daypair, 'Players churn faster in the window of 2026-11-22 and 2026-11-29.' citing window.dates only is accepted (p18.py). With the lifecycle entry cited, data rows refuse them.",
+     "fix": "Run the 'lifecycle' word class when the sentence cites a lifecycle or retention entry or declares a retention or lifecycle metric (the set the design row names), and keep the churn clause keyed on a cited lifecycle entry. Or write into the contract that the words are free in retention sentences, so the table and the code agree."
+    },
+    {
+     "id": "R3-08",
+     "severity": "minor",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:126",
+     "claim": "_SHIFTED is r'\\bshifted toward\\b', so 'shifted towards' (the usual British form) escapes the rule that asks for both shares and refuses a falling share.",
+     "evidence": "Probe p11.py (run as above), fixture case. 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.' refused (D10 shifted toward a falling share). 'The audience shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED, and 'Installs shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED (iOS share 61.7 to 45.6 is a fall).",
+     "fix": "r'\\bshifted towards?\\b' in _SHIFTED (and in the registered word list of verify_claims if it holds the same phrase); add 'towards' as a variant of data row 5."
+    },
+    {
+     "id": "R3-09",
+     "severity": "minor",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:758",
+     "claim": "The D10 closed list refuses the contract's 11 forms but not their near forms, even with both effects, the dimension and marginal cited. The lead's own probe list names 'only'; the contract has only 'only in the mix'. 'No mix effects' (plural) also passes.",
+     "evidence": "Probe p10.py, p10.out, fixture case, full EFF cites. ACCEPTED: 'By platform, the marginal change of -2.08 pp in D1 retention of installs is only a mix effect of -2.99 pp, with a rate effect of +0.91 pp.' and the same with just, exclusively, wholly, completely, simply, mainly, 'all a mix effect'; 'By platform, there are no mix effects: the marginal change of -2.08 pp in D1 retention of installs is a rate effect of +0.91 pp.' Refused: purely, entirely, solely, merely, mostly, 'pure mix', 'no mix effect', 'no rate effect', 'a pure mix effect'. Whitespace tricks (no-break space, double space, newline, zero-width space inside the word) are refused or normalised (p22.py).",
+     "fix": "Add the plural of the two 'no ... effect' forms and, if the owner wants the near forms, only, just, exclusively and wholly to the class (a closed list by design 14.11(e); the each-form test would take the new forms). Otherwise list them as a known gap."
+    },
+    {
+     "id": "R3-10",
+     "severity": "minor",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:855",
+     "claim": "The slots of 'K of M looks exceeded' are not compared with looks.k and looks.m. D2 only sees that both numbers are held by some cited entry, so a swapped phrase passes.",
+     "evidence": "Probe p14.py, fixture case (looks k=3, m=7, both cited). 'The change of -2.08 pp in D1 retention of installs: 7 of 3 looks exceeded.' ACCEPTED (want fail). Inside the distinguishable sentence, '... 7 of 3 looks exceeded).' ACCEPTED. '4 of 7 looks exceeded' is refused (D2 figure 4). With looks m alone or k alone the phrase is refused (D8 range phrase form), as the contract wants.",
+     "fix": "Where the phrase is read, compare the first number with looks.k and the second with looks.m, as the frame slots are compared. A single Fail row (7 of 3)."
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "R3-01",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "Own probe v01.py (case fixture, declared D1/age 1, cites movement.change_pp[D1] + retention.definition[D1]): 'D7 retention of installs fell 2.08 pp...' PASS, 'D30 ...' PASS, 'Retention of installs fell ...' PASS, 'Next-day retention ...' PASS; only 'D1 ... and D7 ...' (two ages) and '1-day' are refused. _retention (verify_binding.py ~747) only counts distinct D<n> tokens, and neither verify_figures nor verify_binding compares a written D<n> with the declared age. Design contract 8.2 row 'D2, age' says the number 'must be a declared age of a cited entry (D5)' and D19 says the sentence 'writes the age as D<n>', so this is a stated rule with no code. Caveat for the fix: the ledger's metric label is 'D1 retention of installs' for every age (E331 is age 7 with that label), so the written ages must be read after the metric name is taken out. Not in section 14."
+    },
+    {
+     "id": "R3-02",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "Own probe v03.py: on fixtures lag1, lag2 and lag3 (retention.lag_days 1 to 3) every retention cell_state is 'provisional' and the interval entries newcombe_low/high/interval_level exist in the ledger; the full 'distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded)' sentence PASSES with no problem lines (case also passes, correctly). Design contract 4.6 says 'with provisional cells it is printed as provisional and no \"distinguishable\" wording is allowed'; CONTRACT.md section 14 does not amend it (grep finds no restatement), and _distinguishable in verify_claims.py never reads cell_state."
+    },
+    {
+     "id": "R3-03",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "Own probes v04.py and v06.py (case): the total's interval is -3.92 to -0.24 (excludes 0) and both 'is distinguishable' and 'is not distinguishable' PASS; iOS's own interval is -1.54 to +4.56 (includes 0, 97.5%) and 'is distinguishable' PASSES; an iOS sentence that writes the total's interval (-3.92 to -0.24 at 95%) with the total's entries cited also PASSES; 'distinguishable from chance' and 'excludes zero' PASS. Reproduced, but the contract is silent on word-versus-interval agreement (D19 row only says 'allowed with the interval entries cited'), so it is a rule gap for the owner, not a breach; I rate it minor. The design does agree words with entries elsewhere (D2 direction, D8 position), and 'exceeded' is defined as the interval excluding 0, so a sign test on newcombe_low/high is cheap."
+    },
+    {
+     "id": "R3-04",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "Own probe v07.py (case, cites only movement.change_pp[D1] + definition): 'There is no mix effect in the change...', '...is purely a mix effect.', '...is entirely a rate effect.', '...is a mix effect, not in what players do.' all PASS; with both effect entries cited the same sentences are refused (D10 dimension/marginal/refused phrase). Code: verify_claims.py line 1227 `refuse('mix_and_rate','D10') if _effect_cited(entries)` and verify_binding._mix_rate `if effects:` key on what the model cites, not on what it writes. Contract 8.4 says the class is 'refused in a sentence about a rate or a mix effect', and 22(f) repeats it. The writers' row D10-no-effect (Pass for 'not in what players do' with no effect cited) shows the keying was deliberate, but it does not need to cover the compounds 'mix effect' and 'rate effect'."
+    },
+    {
+     "id": "R3-05",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "Own probe v08.py (retention6w, the F5 sentence of contrast.json row D13-contrast with all cites except retention.definition[D1]): declared metric D1 retention of installs -> FAIL 'D19 the definition entry is not cited'; declared metric none -> PASS; declared metric 'Daily active players' -> PASS. _retention returns [] unless sentence.metric is a metric the ledger defines, and contrast entries carry no metric key, so D5 does not tie them to one. Design contract D19 row says a sentence 'that cites ... a contrast entry, cites the definition entry', and the D13 F5 row says the same, so the rule is broken on a realistic declaration (a coincides sentence naturally declares the headline metric, and the relation entries carry it)."
+    },
+    {
+     "id": "R3-06",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "Own probe v09.py (case, default F4 sentence of retention_words.json, true clause 'on 7 of the 7 days'): replacing the installs clause with '6 of the 7', '2 of the 14', '11 of the 7', '7 of the 6', '1 of the 1 day' and the plausible copy error '11 of the 14 days' (the frame's own figures) all PASS. _filter/INSTALLS in verify_binding.py check the shape only; D2 only needs each figure held by some cited entry, and F4 cites 6, 2, 14, 11. Design contract D13-installs says the statement 'cites installs.change_pct, days_below_base, window.length_days and first_day_below_base and reads them in those slots'; section 14 22(a) only added which of the three clauses is allowed. In a standalone where sentence '7 of the 14' is refused by D2, but dropping window.length_days from the cites still passes."
+    },
+    {
+     "id": "R3-07",
+     "verdict": "refuted",
+     "severity": "nit",
+     "evidence": "Reproduced the behaviour (own probe v10.py: 'The hazard of D1 retention...', '...as more installs quit.', '...the figure is final.', '...so lifetime fell.' with only retention cites all PASS), but it is recorded in CONTRACT.md section 14: item 17(g) says the retention_lifecycle class is 'read only in a sentence that cites a lifecycle entry' and item 22(h) lists under 'NOT implemented, no check and no test' that 'the fifteen lifecycle words are read only in a sentence that cites a lifecycle entry'. Section 14 wins over the design row, so this is a known recorded gap, not a new defect (the lead's known list covers the same sub-item (h) clause family)."
+    },
+    {
+     "id": "R3-08",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "Own probe v11.py (case, iOS share_base 61.7, share_current 45.6): 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.' FAIL (D10 shifted toward a falling share); 'The audience shifted towards iOS: ...' PASS; 'Installs shifted towards iOS: ...' PASS (shares check not even triggered); 'The audience moved toward iOS' PASS. _SHIFTED = r'\\bshifted toward\\b' (verify_binding.py line 126) misses the usual spelling variant. It is a code regex in the D10 binding check, not an 8.4 closed word list, so the closed-list-by-design clause does not cover it, but the scope is small (one spelling) and the sentence contradicts itself, so minor."
+    },
+    {
+     "id": "R3-09",
+     "verdict": "refuted",
+     "severity": "nit",
+     "evidence": "Reproduced (own probe v12.py, full D10 cites): 'only', 'just', 'exclusively', 'wholly' a mix effect and 'no mix effects' PASS while 'purely', 'entirely', 'solely', 'merely', 'no mix effect' are refused. But the contract defines the class as a closed list: design contract 8.4 line 'a list holds the exact words, every form written out', and CONTRACT.md section 14 item 11(e): 'The word lists of 8.4 are closed lists by design: the classes the review found to pass are in work/final_report_notes.md for the owner to add to 8.8 or to widen.' The 11 forms of the contract are all refused; near forms are the recorded design limit, not a new defect."
+    },
+    {
+     "id": "R3-10",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "Own probe v13.py (case, looks k=3, m=7, both cited): 'The change of -2.08 pp in D1 retention of installs: 3 of 7 looks exceeded.' PASS (true); '7 of 3 looks exceeded' PASS, '3 of 3' PASS, '7 of 7' PASS (a wrong claim that all looks exceeded); '4 of 7' is refused only by D2 figure. verify_claims.py ~854-870: with both looks entries cited the phrase is skipped (`if kind == 'looks' and counted: continue`) and the slots are never compared with looks.k and looks.m. The contract text says only 'the looks entry cited' for this phrase, but K and M name the two entries, and a K greater than M is nonsense, so a small real gap; minor."
+    }
+   ]
+  },
+  "pipeline": {
+   "findings": [
+    {
+     "id": "R3-01",
+     "severity": "major",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
+     "claim": "A retention table whose first cohort lies inside the window before the base (not at its first day) makes parts_sum_to_total fail with a wrong reason and withholds every movement, retention, installs and contrast figure, including the DAU headline. A table that starts at the base window, or at or before the first day of the before window, is fine, so the behaviour is discontinuous.",
+     "evidence": "Probe pipeline/p06_midbefore.py (set C, retention6w.csv cut to cohorts >= a start date; run through cli.main --no-model). Start 2026-11-09 and 2026-11-16: exit 0, parts sum to total passed, What moved prints -7.99. Start 2026-11-12 and 2026-11-15: exit 0, Data checks row '| parts sum to total | failed | the rows of platform do not add to the all row at D1 | a (total) row in the breakdown |', 'missing or duplicate rows' passed, What moved prints 'withheld (check failed: parts sum to total)' for Daily active players and D1 retention, every retention cell withheld, Not shown has check_failed and segment_sum_failed 'Clears with: a corrected export'. Cause in code: diagnose._with_retention (diagnose.py:483) and quality._segment_sums (quality.py:469) build the W0 pair when any cohort_start <= windows.before.last, and cohorts._View.segment_sum (cohorts.py:397-410) walks every day of the before window and returns False when total is None or any part is None, i.e. when the row is absent. The same table starting inside the base window (p17_midbase.py, start 2026-11-18) is correctly refused by rows_complete ('6 missing or duplicate rows; first: 2026-11-16 D1 all has no row'), so rows_complete does not look at the before window and parts_sum_to_total reports an absence as an inequality. The 'checkable with' text 'a (total) row in the breakdown' is also wrong for a retention table. Real exports rarely start on a window boundary; the case files (starts 2026-11-16 and 2026-10-19) never exercise it.",
+     "fix": "Build the W0 pair only when the table holds every cohort day of the before window, or make segment_sum for the older pair skip absent cohorts and mark the W0 cells missing; keep an absent row out of the sum check (rows_complete or a note already names absences). Give the retention case of parts_sum_to_total its own 'checkable with' text. Add one pipeline test with the table cut to start inside the before window: DAU movement not withheld, W0 cells absent or marked, no parts_sum failure."
+    },
+    {
+     "id": "R3-02",
+     "severity": "minor",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+     "claim": "The retention and installs families write every segment value, not the top_segments (10) plus (other) that contract 3.5 gives dimension splits, so a retention table with a segment column of about 40 values stops the run (exit 5, no analysis). The Question names no input and no fix: 'collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md, brief.md'. The README Limits (T37) says nothing about it.",
+     "evidence": "Probe pipeline/p19_big.py: synthetic retention table, 42 daily cohorts, N segment values plus all, header retention.ages 1. 10 and 25 segments: exit 0. 40 segments: exit 5, 'the ledger renders to 438,436 characters and the limit is 400,000'; 80 segments 784,351; 20 segments with ages 1,2,3 471,952; 60 segments with ages 1..4 1,526,415 ('collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md (1,243 characters), brief.md (451 characters)'). With the limit lifted, 40 segments give retention 1,146 entries (308,250 characters, 41 distinct seg) and installs 246 entries (41 seg), against 201 split entries. diagnose._too_large (diagnose.py:563-577) groups sizes by entry.file, and every computed family has file 'analyst-iv-diagnose', so the retention table is never named. Time stays small (6.3 s for 150 segments x 6 ages).",
+     "fix": "Either cap the retention and installs rows in the ledger at top_segments with an (other) row, as splits do (the printed table keeps every row), or have _too_large name the family and the cause ('the retention table holds 41 segment values and 1 age; list fewer'). Add the retention segment limit to README Limits."
+    },
+    {
+     "id": "R3-03",
+     "severity": "minor",
+     "task": "T37",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+     "claim": "The README offline demo says it 'prints everything that code prints, with no model' but its command passes only --header, --breakdown and --changelog. make_files.py writes retention.csv, players.csv and brief.md into the same folder and the header carries retention.* and players.* keys, so the demo report has no Retention, Installs or Lifecycle section, none of the T35 blockers or contrast, and says 'not used: retention.* (no retention table was read)' and 'not used: players.*'.",
+     "evidence": "I ran the README demo literally: python tests/case/make_files.py \"$case\" (writes breakdown.csv brief.md changelog.csv header.md players.csv retention.csv), then analyst-iv-diagnose diagnose --header --breakdown --changelog --no-model --out: exit 0, 202 lines, headings Inputs, Mapping, Data checks, Parameters, What moved, Outside the usual range?, Where, What coincides, Not shown, Provenance; Mapping lines 36 and 37 are the two 'not used' lines; What moved shows -7.99 as the README says. Adding --retention and --players (probes on set B) gives the Retention, Installs and Lifecycle sections.",
+     "fix": "Add --retention \"$case/retention.csv\" --players \"$case/players.csv\" to the demo command, or reword 'everything that code prints' to the parts the command reads."
+    },
+    {
+     "id": "R3-04",
+     "severity": "nit",
+     "task": "T34",
+     "claim": "A retention headline whose current or base window has no cohort that has reached the age (as_of too early) stops with a Question that says only 'the denominator of <window> is 0, so no rate is defined'; it does not say the cohorts have not reached the age by as_of, nor that an earlier age or a later as_of is the fix.",
+     "evidence": "Probe of this session (set B header with headline: retention, retention.ages 7, as_of moved earlier so no D7 cell of the current window is observable): exit 5, both files written, Questions section 'data, `retention`: the retention at D7 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'. The partial case (some D7 cells observable) is handled well: partial_window fails, W1 movement withheld, exit 0.",
+     "fix": "Name the cause in this Question when every cell of the window is not_yet_observable: 'no cohort of <window> has reached D7 by as_of <date>; use an earlier age or a later as_of'."
+    },
+    {
+     "id": "R3-05",
+     "severity": "nit",
+     "task": "T37",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+     "claim": "T38 (final.json, T38 writer_notes) tells the owner to write the live-run result as 'a new section under What is verified and what is not', but the README has no such heading: the section is '## What is not verified' (README.md:173), next to '## What the tests guard' (153). A later task or the owner will look for a heading that does not exist.",
+     "evidence": "grep -n '^## ' README.md: 18 How it works, 32 Install and run, 68 The inputs, 104 What the report holds, 131 How the tests stand in for the model, 153 What the tests guard, 173 What is not verified, 218 Limits, 249 Imported names, 266 Named and never computed, 289 Decisions. The other T38 assumptions hold: all flags of its command exist (diagnose --help lists --header --brief --breakdown --retention --changelog --players --model --out), and the two ' (9.1)' gate texts are gates.py:265-266 with pins at tests/test_gate_states.py:63-64 and tests/test_gate_states_retention.py:47-48 only.",
+     "fix": "Change T38's wording to 'under What is not verified' (or rename the README section); optionally say in T38 that docs/plans is not in the analyst-iv-diagnose tree of this build (only docs/design), so its git rm line must name the folder that holds the plan."
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "R3-01",
+     "verdict": "confirmed",
+     "severity": "major",
+     "evidence": "My own probe (pipeline-verify/v01.py, v02.py, v05.py: retention6w.csv cut to cohorts >= a start date, run through cli.main --no-model) reproduces it. Starts 2026-10-19, 11-02, 11-09 and 11-16 pass, and DAU -7.99 and D1 -0.020846 print. Starts 11-12 and 11-15 give exit 0 with parts sum to total 'failed: the rows of platform do not add to the all row at D1', checkable-with 'a (total) row in the breakdown', rows_complete 'passed', DAU, D1 retention, Retention and Installs all 'withheld (check failed: parts sum to total)', and Not shown carries check_failed and segment_sum_failed. Removing a single 'all' row on 2026-11-10 from the full table gives the same failure, while removing one on 2026-11-18 (base window) is named by rows_complete ('2026-11-18 D1 all has no row'). The cause is in the code: diagnose._with_retention and quality._segment_sums build the W0 pair when any cohort_start <= before.last, cohorts._View.segment_sum returns False when total or a part is None, and _retention_faults reads only the base and current windows. CONTRACT.md 14 item 19(g) says segment_sum works 'over the rows that are present', and T34's own note says only 'when the file reaches that far', so a table that reaches only part of the way is not covered. Realistic input (a 'last 20 days' export starts 2026-11-10). The failure is loud, nothing wrong is printed, but the reason is wrong and the headline is lost, so major and not blocker."
+    },
+    {
+     "id": "R3-02",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "Reproduced with my own generator (pipeline-verify/v03.py, daily cohorts, one age, a 'country' column): 10, 25 and 35 segments exit 0; 40 segments exit 5 with 'the ledger renders to 434,374 characters and the limit is 400,000; collapse the largest parts: analyst-iv-diagnose (430,881 characters), header.md, brief.md'; 20 segments with ages 1,2,3 also exit 5 (467,195). The Question names the computed family, not the retention file or its cause, and README Limits (lines 218-247) says nothing about segment count. Narrowing: the exit-5 stop for a ledger over 400,000 is specified (committed contract line 153, CONTRACT.md 1.4 and 4.3). CONTRACT.md 3.8 row 9 ties top_segments to 'the entries of a split'. The committed contract (line 143) says installs hold 'every segment value of the retention table', and the Bonferroni m_seg of item 19(d) counts all values. So the retention and installs families writing every value is by design, and the suggested cap would be a design change. What is supportable is the unhelpful Question and the undocumented limit, which is minor."
+    },
+    {
+     "id": "R3-03",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "I ran the README demo literally (make_files.py into a folder, then analyst-iv-diagnose diagnose --header --breakdown --changelog --no-model --out): exit 0, 243 lines. Headings are Inputs, Mapping, Data checks, Parameters, What moved, Outside the usual range?, Where, What coincides, Not shown, Provenance. Mapping lines 36 and 37 read 'not used: retention.* (no retention table was read)' and 'not used: players.* (no players file was read)', although make_files.py wrote retention.csv and players.csv beside the other files. So 'prints everything that code prints' overstates it. Adding --retention and --players gives Retention and Installs sections but no Lifecycle section on this header (week-over-week mean), so the reviewer's claim about Lifecycle is wrong, and the fix should say Retention and Installs only. It is a README wording gap and the demo itself works."
+    },
+    {
+     "id": "R3-04",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "pipeline-verify/v04.py: case set B header with headline: retention, metric set to the retention metric, ages '7, 1', no --breakdown. as_of 2026-12-01 exits 0 with the movement withheld by partial_window. as_of 2026-11-30, 11-29, 11-26 and 11-22 exit 5 with 'data, `retention`: the retention at D7 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined' (as_of 11-22 names 2026-11-16..2026-11-22). The text is T34's wrapper around the decompose.py:256 ValueError, and neither CONTRACT.md nor the design specifies it. It does not say that no cohort has reached the age by as_of or what to change. Realistic case: running a D7 headline the day after the window ends (as_of 11-30). Wording only."
+    },
+    {
+     "id": "R3-05",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "grep -n '^## ' README.md gives 'What the tests guard' (153) and 'What is not verified' (173), and no heading 'What is verified and what is not'. The T38 writer_notes (final.json line 1927) say 'a new section under What is verified and what is not'. That heading name comes from T37's writer_notes (final.json line 1894), whose README split it in two. A grep of README.md and the design docs finds the phrase nowhere. The second part (docs/plans is not in this tree, only docs/design) is true in the sandbox but could differ in the real repository, so I did not weigh it. This is a stale cross-reference in a manual task's text and no code is affected."
+    }
+   ]
+  },
+  "fence": {
+   "findings": [
+    {
+     "id": "R-fence-01",
+     "severity": "minor",
+     "task": "T33",
+     "file": "src/analyst_iv_diagnose/readers/retention.py",
+     "claim": "The reader's InputError echoes the raw offending cell without a length cap, so one hostile cell repeated on many rows produces megabytes of stderr (the status line stays one line per problem, escaped, but the line is not bounded).",
+     "evidence": "Probe p11.py: a retention file of 40 rows whose retained cell is a 131,000-character string. Run through the CLI: 'exit 2 stderr chars 2752492 lines 21 first line 131139'. Cause: fail() builds shown = record[column] or '(empty)' and puts it in the message; 20 problems times 131k characters. The same pattern is in readers/changelog.py and readers/breakdown.py, so it is not new in kind, but T33 adds a third copy.",
+     "fix": "Cut shown to about 60 characters with an ellipsis before it goes into the message (one shared helper for the three readers, or just in retention.py)."
+    },
+    {
+     "id": "R-fence-02",
+     "severity": "minor",
+     "task": "T34",
+     "file": "src/analyst_iv_diagnose/cohorts.py",
+     "claim": "A retention file with many distinct segment values costs quadratic time before the 400,000-character ledger limit refuses it: View.segment_sum is called once per segment value over all cells, and hypotheses.contrast_unread re-parses the ledger per call. A hostile or merely wide export (a high-cardinality segment column) makes the CLI run for minutes before it answers 'needs_answers: ledger too large'.",
+     "evidence": "Probes p13.py, p14.py (profiler), p18.py: 50 segment values 0.7 s; 300 values 5.3 s, refused at 1,457,479 characters; 600 values about 27 s (profile: segment_sum 14 s of 27 s, compute_gates/contrast_unread 5 to 7 s); 1500 values (42k rows) 91.7 s, then refused. p18.py wide table: 80 segment columns 2.0 s refused at 1,297,072 characters; 300 columns 15.5 s refused at 4,785,735 characters. By extrapolation about 8 minutes for 100k rows with about 3,500 values (not run). 100k rows with few distinct values ran in 5 to 6 s with status ok.",
+     "fix": "Refuse high cardinality in the reader before any computing (a cap on distinct values per segment column and on segment columns, with a message naming the column), or index segment_sum by (dim, age, cohort) and cache the ledger parse in contrast_unread."
+    },
+    {
+     "id": "R-fence-03",
+     "severity": "minor",
+     "task": "T33",
+     "file": "src/analyst_iv_diagnose/readers/retention.py",
+     "claim": "The retention reader accepts a segment column named like one of the report's reserved dimension labels, '(crossed)' or '(total)', and the report then renders the split block of that column as the crossed-cells block or the no-segments block. breakdown.py refuses reserved column names (RESERVED, case-insensitive); retention.py has no such check.",
+     "evidence": "Probe p21.py with the case retention file and the seventh column renamed. '(crossed)': status ok, and the D1 split table is replaced by 'crossed cells (effects only): rate effect (x100 = pp): 0.009053; mix effect (x100 = pp): -0.029900; reversal: yes; entry and exit: none' and the reversal check text reads '(crossed) at D1: ...'. '(total)': the D1 block reads 'no segments: numerator effect (x100 = pp): n/a; denominator effect (x100 = pp): n/a'. With the name 'platform' the normal split table is printed. In p17.py the same two names (and 'all') as a segment VALUE dropped sentences with D2 (and for 'all', every sentence: D1, D18, D2) in the replay. The numbers are still code-computed, so this is a misleading label, not an injection.",
+     "fix": "Refuse a segment column named (crossed), (total) or equal to a _FIXED name case-insensitively, as breakdown.RESERVED does; and refuse the value 'all' (any case) in a segment column except as the total marker, with a message that says so."
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "R-fence-01",
+     "verdict": "refuted",
+     "severity": "nit",
+     "evidence": "The behaviour reproduces but the contract asks for it. Probe v1.py (my own, 30 rows with a 100,001-character retained cell) gave retention exit 2, stderr 2,101,492 chars, 21 lines, first line 100,139 chars. CONTRACT.md line 163 fixes the problem text as `<file>: row <n>, column <name>: <value> <reason>`, with the whole cell as the value and no cap. The same probe on breakdown.csv (2,101,303 chars) and changelog.csv (500,872 chars) printed the same, so it is a pattern of the already-reviewed readers, not a T33 fault. The output is bounded by the csv field limit (131,072 characters) times 20 problems, about 2.6 MB. _say() puts each message on one line and escapes control characters, so it breaks no fence or report rule. Without a cap nothing breaks, and a cap would add a helper the house rules do not call for."
+    },
+    {
+     "id": "R-fence-02",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "I reproduced it with my own probe v2.py, a retention file with one segment column, 14 day cohorts and one age, run through the CLI with --no-model. Times: 300 values 5.6 s; 600 values 11.4 s; 1,200 values 30.7 s; 2,400 values 144 s; 4,800 values (67,214 rows, a 2.89 MB file, far under the door's 20 MB limit) 587 s. Each run ended with exit 5 'needs_answers', the ledger-too-large refusal. Growth is roughly quadratic at the top end. A control (v3.py, a breakdown with 400 values over 98 periods, 39k rows) took 1.0 s. A cProfile run at 600 values (v4.py) shows retention_cells calling View.segment_sum 1,800 times (600 values times 3 calls), 17.5 s of 27 s under the profiler. Reading cohorts.py 397-411 shows why: segment_sum gives one answer per (age, dim), yet it is recomputed for every segment value, each time over all cohorts times all values. contrast_unread re-parsing the ledger (locations.parse, 206k calls) adds more. The tool never prints a wrong number; it only takes minutes to refuse. Wide tables were not quadratic in my probe (v7.py: 200 segment columns, 4.4 s). The reviewer's 100k-row figure of about 8 minutes is an extrapolation that I did not run; I would put it nearer 20 minutes from my 4,800-value point. The contract and design set no time bound, only the ledger limit, so I rate it minor."
+    },
+    {
+     "id": "R-fence-03",
+     "verdict": "refuted",
+     "severity": "nit",
+     "evidence": "The mislabel reproduces but the premise and the contract do not support calling it a defect. v5.py (a retention file whose segment column is renamed) gave: '(crossed)' ran with status ok and printed the 'crossed cells (effects only)' block; '(total)' ran with status ok and printed the 'no segments' block. But breakdown.RESERVED is only (period, value, numerator, denominator, step), the file's structural column names, and not '(crossed)' or '(total)'. v6.py renamed the breakdown dimension to those two names and got exit 0 for both, with the same 'no segments' mislabel for '(total)'. Only Value and PERIOD (case-differing structural names) were refused. So breakdown does not refuse these names either, and the suggested fix 'as breakdown.RESERVED does' rests on a false premise. The design contract line 68 says a dimension column may have 'any name except the reserved' five, and CONTRACT.md 2.5 gives retention segment columns no restriction. The value-'all' sub-claim is also handled. v8 renamed Android to 'all' in the retention file and the run output 'missing or duplicate rows: failed ... D1 all is repeated at row 4'; the affected numbers were withheld and none was shown wrong. 'all' is the format's total marker by contract. Numbers stay code-computed, so this is a contrived label collision, with the same behaviour in an earlier reviewed reader."
+    }
+   ]
+  },
+  "numbers": {
+   "findings": [
+    {
+     "id": "R3-01",
+     "severity": "minor",
+     "task": "T35",
+     "file": "src/analyst_iv_diagnose/hypotheses.py",
+     "claim": "`hypotheses._pp` (line 575, `f\"{Decimal(text) * 100:+.2f}\"`) rounds half to even, so the figures in a fit's detail line disagree with CONTRACT.md 3.4 (half up) and with `figures.agrees` at a tie. It also prints `-0.00`, which 3.4 forbids.",
+     "evidence": "Command: diagnose --header --breakdown --retention --changelog --brief --no-model on case retention6w with the iOS cohort 2026-11-25 D1 retained lowered by 27 (in the iOS row and the all row), out dir numbers/probes/tie/out. The table row reads `ev5 | platform=iOS | D1 | 42.65 | 44.70 | 0.020450 | -0.002703 to 0.043610` (0.020450 x 100 = 2.0450, half up 2.05) but diagnosis.md line 245 prints `rival ev5 (release_content): rate_moves_with_movement does_not_fit (iOS cohorts 2026-11-19..2026-11-25: 44.70% against 42.65% in the 7 days before, +2.04 pp, 95% interval -0.27 to +4.36 pp)`. `figures.agrees(scan('+2.04 pp'), entry_figures('0.020450', 0.02045, 'pp'))` is False and `+2.05 pp` is True, so a model that copies the printed `+2.04` is refused by the figure check. Direct calls: _pp('0.012250') -> '+1.22' (half up 1.23), _pp('-0.020450') -> '-2.04', _pp('-0.000040') -> '-0.00'. A tie needs the 6-decimal text to end in 50 after an even digit: about 1 figure in 200. Same pattern in gates.py 422 and 761 and verify_gates.py 40 (`p_min:.4f`): Fraction(1,32) prints 0.0312 and Fraction(1,160) 0.0062 where the ledger p4 entry reads 0.0313 and 0.0063 (needs 31 or 159 earlier changes; outside T33-T37, not raised separately).",
+     "fix": "Round in `_pp` with `(Decimal(text) * 100).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)`, write a zero without a sign (as `number_fact` does), then add the explicit `+` for a positive value. One parametrized test over 0.012250, -0.012250, 0.020450, -0.000040 and 0.000000 (expected +1.23, -1.23, +2.05, 0.00, 0.00)."
+    },
+    {
+     "id": "R3-02",
+     "severity": "minor",
+     "task": "T33",
+     "file": "src/analyst_iv_diagnose/cohorts.py",
+     "claim": "`event_contrast` takes w from the table's first and last cohort date (lines 233-235) and then requires one window of 7w days to be present, so it gives no contrast, and the blocker `contrast_not_comparable` says 'fewer than 7 comparable cohort days a side', in two cases where the contract's rule (design/contract 4.9: w is the largest whole number of weeks such that the table holds 7w cohort days before start and 7w from start) gives w >= 1: (a) a hole in the cohorts before or after the start but outside the base and current windows; (b) 7-day cohorts with 2 or more cohorts a side.",
+     "evidence": "(a) numbers/probes/hole: case retention6w with the 3 rows of 2026-10-24 removed (the hole is outside W0, W1 and the window before the base, so no check fires) and an event `2026-11-02, release, all`. The table holds 2026-10-26..2026-11-01 and 2026-11-02..2026-11-08 (7 days each side, observable, 2298/6204 and 2462/6563), so w = 1 by 4.9. `cohorts.event_contrast` returns None (probes/hole_api.py prints `hole2 built: None`; the full table gives `(14, 0.0070287...)`), and diagnosis.md line 217 prints `contrast_not_comparable: ev1 has no retention contrast: fewer than 7 comparable cohort days a side`. The span formula gives w = min((11-02 - 10-19)//7 = 2, ...) = 2, the 14-day before window contains the hole, its state is `missing`, the result None; it never falls back to w = 1. (b) numbers/probes/wk2: retention6w summed to 6 week cohorts (2026-10-19 .. 2026-11-23, age_unit week), events 2026-11-09 (3 cohorts each side), 2026-11-02 iOS (2/4) and 2026-11-16 (4/2): all three print `contrast_not_comparable ... fewer than 7 comparable cohort days a side` (diagnosis.md lines 220-222), while a contrast over w cohorts a side exists. probes/contrast_edges.py: for week cohorts the call returns None for starts 11-16, 11-09 and 11-02 and a value only for 10-26 (w = 1), because `_View.cohorts` returns the single tuple (window.first, window.last) for a week table, which is a cohort only when 7w = 7.",
+     "fix": "Take w from the cohorts the table actually holds: the largest w such that every cohort day of both 7w-day sides is present (day cohorts), or such that the w cohorts a side exist (week cohorts: `_View.cohorts` returns every cohort inside the window instead of the window itself, or cap w at 1 and write that into the contract). If the owner wants the span reading, change 4.9 and the blocker text instead. Add one parametrized test (a hole at start-9 gives w = 1; 3 week cohorts a side give a contrast)."
+    },
+    {
+     "id": "R3-03",
+     "severity": "nit",
+     "task": "T34",
+     "file": "src/analyst_iv_diagnose/computed_table.py",
+     "claim": "`_looks` counts an interval as exceeded on the exact float (`i.low > 0 or i.high < 0`, lines 628-631) while the ledger, the printed table and the gate (`hypotheses._decide`, `Fraction(low.text) > 0`) read the 6-decimal text: an interval whose low is 0.0000000248 is printed 0.000000, read by the gate as not excluding zero, and still counted in k.",
+     "evidence": "numbers/probes/nz: a one-window-pair retention table (base 153 of 340, current 1483 of 2930, day cohorts, headline retention, --no-model). diagnosis.md line 95 prints `0.000000 to 0.111225` and line 87 `1 of 1 looks exceeded`; diagnosis.json has retention newcombe_low text '0.000000' (value 0.0) and looks k '1', m_intervals '1'. probes/near_zero.py: of 60,000 searches for the first current count whose low exceeds 0 (sizes 200 to 3000), 50 land in (0, 5e-7), so a real table meets this only by chance; I did not measure a per-interval rate. The same split exists for a contrast (`c.low > 0 or c.high < 0` on the float) and for the rate-term floor in `_read_rate_term`, which reads the printed 6 decimals.",
+     "fix": "Count from the same rounded figure the report prints: build `looks` from the `retention` and `contrast` entries (Fraction(text) > 0 or < 0), or round the float with `number_fact` before the test. One parametrized test with 0.0000000248 as the low (k 0)."
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "R3-01",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "I rebuilt the tie case in numbers-verify/tie (iOS 2026-11-25 D1 retained 124 to 97 and all-row 207 to 180) and ran diagnose --no-model. The table row reads `ev5 | platform=iOS | D1 | 42.65 | 44.70 | 0.020450 | -0.002703 to 0.043610`, and the rival line prints `+2.04 pp`, where half up gives +2.05. `hypotheses._pp('0.012250')` gives +1.22, `_pp('0.020450')` gives +2.04, and `_pp('-0.000040')` gives `-0.00`. `figures.agrees(scan('+2.04 pp'), entry_figures('0.020450',0.02045,'pp'))` is False and `+2.05 pp` is True. CONTRACT.md 3.4 requires half up and no `-0.00`. The caveat is that the refusal only happens if the sentence cites the numeric pp entry. The detail text also sits in a words entry, which would accept `+2.04 pp`. Even then the report prints two different roundings of one number."
+    },
+    {
+     "id": "R3-02",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "Both parts reproduce. (a) My probe own.py builds 56 day cohorts and an event on 2026-11-02. With no hole it gives (14, -0.045). With a hole at 10-24, outside the w=1 windows, `event_contrast` gives None, although 10-26..11-01 and 11-02..11-08 are fully held. By design 4.9 (largest w such that the table holds 7w days a side) w=1, so a contrast should exist. In the full CLI run the extra event gets `contrast_not_comparable ... fewer than 7 comparable cohort days a side`, and the quality line says `missing or duplicate rows | passed`. The existing test only drops a day inside the w=1 window, so the fallback is untested. (b) For week cohorts, `event_contrast` gives a value only for the start with one cohort a side (10-26) and None for starts 11-02, 11-09 and 11-16 (3 cohorts a side, 21 days). `_View.cohorts` returns the single tuple (first, last) of the window. In the CLI run a 2026-11-09 event on a 6-week weekly table prints the 7-day blocker, which is false there. Impact is limited to tables with holes or with week cohorts."
+    },
+    {
+     "id": "R3-03",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "I searched for counts whose Newcombe low is a tiny positive (base 102 of 242, current 828 of 1694, low 2.7e-7). I built a 14-cohort retention-headline table in numbers-verify/nz and ran diagnose --no-model. diagnosis.md prints the interval `0.000000 to 0.132321` next to `1 of 1 looks exceeded`. diagnosis.json has newcombe_low text 0.000000 (value 0.0) but looks k=1 and m_intervals=1. computed_table.py:630 tests the float (`i.low > 0`). hypotheses.py:618 tests `Fraction(low.text) > 0`, which is False for 0.000000. The two readings do disagree, but a table hits this only by chance, on the order of 1e-5 per interval by my rough estimate, which I did not measure. The exact float does exclude zero, so counting it is defensible. The defect is the inconsistency with the printed interval and the gate."
+    }
+   ]
+  },
+  "tests": {
+   "findings": [
+    {
+     "id": "R3-01",
+     "severity": "minor",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+     "claim": "T36 deletes tests/case/case_numbers.py because 'the pipeline tests assert every figure it printed'. That is false: six figures it printed are in no test.",
+     "evidence": "I extracted the script from T01 (375 lines), generated the case data and ran it: 36 report lines, 45 two-decimal figures. 9 of the 45 appear as text in no tests/**/*.py or tests/data json. Three (-1.72, -4.23, 0.80) are held unrounded (-0.017171, -0.042337, 0.007980) in tests/test_retention_pipeline.py, so they are covered. Six are in no test in any form: country=US and country=ROW weekly-change min/max (-2.40 / +4.28 and -1.50 / +4.04) and the contribution_pp of the crossed cells iOS;US and iOS;ROW (-5.08, -3.51); tests/test_decompose.py pins the crossed rows with six fields, not contribution. The deletion itself is safe: `! grep -rn case_numbers src tests --include='*.py'` gives rc 0 and only T01 creates the file. Sentence at T36.md line 9961.",
+     "fix": "Reword to 'every figure that a test asserts is also asserted without the script', or pin the six figures in the test that holds the case's crossed rows and the country weekly changes, then keep the sentence."
+    },
+    {
+     "id": "R3-02",
+     "severity": "minor",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+     "claim": "T34 and the docstring and comments of tests/test_retention_pipeline.py say the case figures are counted again 'with the formulas written out (a Wilson interval, Newcombe's hybrid interval, sums over days), never read from the code'. The file has no formula.",
+     "evidence": "`grep -nEi 'NormalDist|sqrt|wilson|newcombe' tests/test_retention_pipeline.py` gives only the docstring line 5, the comment line 114, the column names at lines 126-127 and a table header at line 670: no interval is computed in the file. CELLS, CONTRASTS and SEGMENTS are literal numbers plus a pooled() helper that sums days. The formulas are in work/T34/ref.py, outside the project and outside the section's Files list. The same claim stands in the section at lines 3, 13 and 48-50 ('the Wilson and Newcombe formulas ... written out in the test'). CELLS also repeats the cell figures of COUNTS in tests/test_cohorts.py.",
+     "fix": "Reword the docstring, the comment and the section to 'literals computed once with a script that is not in the repository (the interval formulas are pinned by tests/test_cohorts.py)', or put the reference formulas into the test."
+    },
+    {
+     "id": "R3-03",
+     "severity": "minor",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+     "claim": "Three user-reachable branches added by T34 in diagnose.py are executed by no test of the 65 test files (lines 168, 221-222 and 461-464), and the writer's Limits do not list them.",
+     "evidence": "Line coverage with a sys.monitoring plugin over 65 test files (only test_independence and test_case_files were not run, they do not call diagnose). Reachability probes on a patched copy with HIT markers: (a) a retention file whose header has no retention keys gives needs_answers [('missing','header.retention.metric','the header has no retention keys; give retention.metric and what a retained install is...')] and HIT 168; (b) a retention headline with `as_of: 2026-11-24` gives ('data','retention','the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no...') with HIT 463 and HIT 222 (the same branch ends at lines 461-464 and the question at 221-222).",
+     "fix": "One parametrized test in tests/test_retention_pipeline.py with two rows (header without retention keys; as_of that leaves a zero denominator) that asserts the returned question, or delete the branches if the owner does not want them."
+    },
+    {
+     "id": "R3-04",
+     "severity": "minor",
+     "task": "T35",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+     "claim": "The `scope == 'all'` branch of `_read_segment_rate` (hypotheses.py line 672) is reachable and executed by no test.",
+     "evidence": "Coverage over 65 test files: line 672 uncovered. Probe in a patched copy: `fit(ledger, 'rate_moves_with_movement', scope='all', event=None, headline_kind='additive')` on set B returns 'same sign, size not read ... all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp' and prints HIT hyp672.",
+     "fix": "One row in tests/test_hypotheses.py (or tests/test_gate_states_retention.py) for the all-scope rate fit with that sentence, or remove the branch."
+    },
+    {
+     "id": "R3-05",
+     "severity": "nit",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+     "claim": "quality.py line 244 (`_cells_complete` with `table is None`) is dead from the pipeline and is executed by no test.",
+     "evidence": "Coverage: line 244 uncovered. A retention headline with no retention file raises `InputError: headline: retention needs --retention FILE` before run_checks is called, so the branch cannot be reached through the CLI. Nothing else calls `_cells_complete`.",
+     "fix": "Delete the branch (or the `table is None` parameter handling) and keep the InputError as the only guard."
+    },
+    {
+     "id": "R3-06",
+     "severity": "minor",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+     "claim": "Rows 15 (D13 FAIL, fixture weekcohorts) and 40 (D13-clause FAIL, fixture case) repeat the matrix cells [weekcohorts-none] and [case-daily] of test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows. They guard nothing the matrix does not.",
+     "evidence": "idrows.py compares the two rows with the matrix cells: same text, fixture, ok and why; they differ only in `cites`. Cut proof on a copy (copy5, rows 15 and 40 deleted, 44 rows left): mutation T36-23 (any of the three installs clauses stands whatever the ledger holds) was caught by 9 tests in the sandbox and by 7 in the copy (the 7 matrix rows); T36-24 (1), T36-25 (3) and T36-26 (2) failed the same counts as in the full tree. No other mutation of the 44 fails either row. test_rules.py still passes on the other rows and test_completeness fails only on `rows` 207 != 209 and `fail` 133 != 135 (the other keys, including every contract example, are identical). The writers' own Step 5 cut the same repetition from test_event_frames.",
+     "fix": "Delete rows 15 and 40 from tests/data/rules/retention_words.json and set rows 207 and fail 133 in tests/test_completeness.py (and the counts in the T36 section prose: 209 to 207 rows, 135 to 133 fail). Rows 12 and 13 equal the diagonal matrix cells too but are contract example sentences: keep them."
+    },
+    {
+     "id": "R3-07",
+     "severity": "nit",
+     "task": "T36",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+     "claim": "test_completeness pins `rows: 209` as well as `pass: 74` and `fail: 135`; rows is their sum.",
+     "evidence": "In a copy I deleted one row of tests/data/rules/contrast.json: the test failed on both `rows` (208) and `fail` (134). With the `rows` key removed from both dicts in the copy, the test still failed on `fail`. A second key breaks together with the first and guards nothing more.",
+     "fix": "Drop the `rows` key (line 30) from the expected and the counted dict."
+    },
+    {
+     "id": "R3-08",
+     "severity": "nit",
+     "task": "T34",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+     "claim": "In test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger the first two assertions (retention_tables and installs_table of the case against RETENTION_B and INSTALLS_B + NULL_RATES) repeat the Retention and Installs lines of test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log. Only the contrast_table assertion (six-week table) is unique.",
+     "evidence": "Both tests assert the same two constants for the same case(): the report test through section(markdown, 'Retention') / section(markdown, 'Installs'), the other by calling tables.* directly (render_markdown calls those functions). In a copy (copy6) I deleted the two assertions and `diagnosis = case()`: mutations T33-8, T33-9, T33-10, T33-11, T33-12, T34-d1, T34-t1 and T34-t3 are still caught (4, 4, 4, 4, 2, 5, 1 and 1 failures; the print test still fails on T33-8..11 through its contrast assertion). In the full matrix the print test is never the only failing test of the pipeline file under any of the 80 + 42 mutations. Unverified: a bug that only the direct call sees, not the render, which I could not make by a one-line change.",
+     "fix": "Delete lines 715-716 (the two assertions) and the `diagnosis = case()` line of that test, and rename it to say it prints the contrast table of the six-week table."
+    },
+    {
+     "id": "R3-09",
+     "severity": "nit",
+     "task": "T33",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cohorts.py",
+     "claim": "Row [before-the-table-or-near-its-ends] of test_an_event_without_a_whole_week_on_each_side_has_no_contrast is never the one that catches anything, and its event ids are asserted again at pipeline level.",
+     "evidence": "Under the 80 T33 mutations plus one of mine (the before side widened by a week, caught only by [exactly-one-week-before]) this node never fails; 97 of 98 T33 nodes fail under some mutation. Deselecting it gives the same line coverage for tests/test_cohorts.py over cohorts.py (315 lines hit, lost none) and readers/retention.py (99 lines hit, lost none). The guard it exercises (`if days < CONTRAST_MIN_DAYS: return None`) is needed (removing it fails 40 tests), but the other rows of the test and the pipeline tests (T34 test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side: 'the other four events have no 7 days'; T35 test_each_event_of_the_six_week_table_reads_its_own_contrast: ev1 and ev2 'too few') assert ev1, ev2, ev3 and ev6 of set C. Unverified: a hand-made change that only this row would catch; I did not find one.",
+     "fix": "Delete the row, or keep it and say in the section why (it names the ends of the table at unit level). Weak cut: no mutation was found that makes it the sole catcher."
+    },
+    {
+     "id": "R3-10",
+     "severity": "nit",
+     "task": "T37",
+     "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+     "claim": "README.md lines 259-260 say the package 'owns eight modules that slice 1 does not have (`errors`, `vocab`, `ledger`, ...)', but slice 1 on main has a `ledger.py`.",
+     "evidence": "`find sandbox2 -name ledger.py` gives sandbox2/analyst-iv/src/analyst_iv/ledger.py (slice 1 on main; modules there: __init__, __main__, cli, documents, draft, ledger, mapping, proposers, readout, referee_bridge, report, verify) and src/analyst_iv_diagnose/ledger.py, whose header says 'slice 1's ledger.py as its plan tree wrote it (commit d9a6907; not on main)'. The same README says 'Not imported: slice 1's ledger', so the paragraph contradicts itself unless 'slice 1' means the plan tree.",
+     "fix": "Write 'owns its own `ledger`' or move `ledger` out of the list of modules that slice 1 does not have, e.g. 'seven modules that slice 1 does not have and its own `ledger`'."
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "R3-01",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "I extracted case_numbers.py from T01 (375 lines, identical to the reviewer's copy), generated the case data and ran it: 36 lines, 45 unique two-decimal figures. A scan of tests/**/*.py and *.json finds 9 absent. 0.80, 1.72 and 4.23 are held unrounded in test_retention_pipeline.py. Six are in no test in either form: country=US and ROW weekly min/max (raw -0.02399, 0.04275, -0.01495, 0.04035) and the iOS;US and iOS;ROW contributions (raw -0.0508, -0.0351). The deletion is safe, since nothing imports the file. But 'the pipeline tests assert every figure it printed' (T36.md:9961, repeated in CONTRACT.md 22(k)) is false, and the six figures are not named as unverified."
+    },
+    {
+     "id": "R3-02",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "grep -nEi 'NormalDist|sqrt|wilson|newcombe|formula' tests/test_retention_pipeline.py gives only the docstring (line 5), the comment (line 114), the column names (lines 126-127) and a table header. No interval is computed in the file. CELLS, CONTRASTS and SEGMENTS are literals, and pooled() only sums days. The formulas are in work/T34/ref.py, which exists outside the project, so the literals cannot be regenerated from the repository. The docstring and the T34 prose (lines 3, 13, 48-50) say the formulas are 'written out' in the test."
+    },
+    {
+     "id": "R3-03",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "I ran a sys.monitoring line-hit plugin over 46 test files. These are every file that imports diagnose, cli, quality, hypotheses, gates, rules_harness or recipes, plus the retention and report files. Lines 168, 221-222 and 461-464 of diagnose.py were never hit, and the neighbouring lines were. grep finds neither question text in any test. Probe reach3.py through run_diagnosis: (a) a header with the retention.* lines stripped plus a retention file gives ('missing','header.retention.metric','the header has no retention keys; ...'). (b) A retention headline with as_of 2026-11-24 gives ('data','retention','the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'). Both are user-reachable. The T34 Limits and Step 5 lists do not mention them. The 19 test files I did not run import none of these modules."
+    },
+    {
+     "id": "R3-04",
+     "verdict": "confirmed",
+     "severity": "minor",
+     "evidence": "The same line-hit run never hits hypotheses.py:672 (the scope == 'all' branch of _read_segment_rate). Probe reach4.py: fit(ledger,'rate_moves_with_movement',scope='all',event=None,headline_kind='additive') returns 'same sign, size not read' with 'all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp'. Probe fitline.py shows it is reachable from the printed report: a hypothesis sentence with no segment and no event, predicting rate_moves_with_movement, renders '- fit: release_content, rate_moves_with_movement: same sign, size not read (all D1 retention -2.08 pp ...); entries read: E64, E67, E296, E297'. The acquisition rival does not reach it, because its only prediction is new_players_move_with_movement."
+    },
+    {
+     "id": "R3-05",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "quality.py:244 (`_cells_complete` with table None) is hit by none of the 46 test files I ran. Its only caller is _partial_window, and run_checks is called only from diagnose.py:184. Probe dead5.py spied on _cells_complete: a retention headline with no retention file raises InputError 'headline: retention needs --retention FILE' before run_checks. A retention headline whose header lacks the retention keys returns 'missing' questions from the header reader. In both cases the spy recorded 0 calls with table None, so the branch is unreachable through the pipeline."
+    },
+    {
+     "id": "R3-06",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "Probe idrows.py: the matrix cells (weekcohorts,none) and (case,daily) of test_the_installs_clause_is_the_one_that_the_ledger_allows have the same text, fixture, ok and why as rows 15 (id D13) and 40 (id D13-clause) of retention_words.json. I made a copy with the two rows deleted and ran four mutations of verify_binding._filter/_installs_allowed on test_rules.py plus test_retention_words.py. Failing tests, full tree against cut tree: clause never refused 9 vs 7, daily/none swapped 8 vs 7, never daily 5 vs 4, never none 3 vs 3. The two rows only fail alongside matrix rows; nothing is lost. The cut tree fails test_completeness only on rows 207 != 209 and fail 133 != 135. The rows were added deliberately by T36 as per-refusal rows, so this is a house-rule duplicate, not a broken test."
+    },
+    {
+     "id": "R3-07",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "In a copy with two Fail rows deleted, test_completeness fails on both {'rows':207} and {'fail':133}. With the 'rows' key removed from both dicts it still fails on 'fail', and it passes once fail is set to 133. rows == pass + fail for any set of rows, because every row has a boolean ok, so the key can never fail alone."
+    },
+    {
+     "id": "R3-08",
+     "verdict": "refuted",
+     "severity": "nit",
+     "evidence": "Not a pure repeat: the first assertion (retention_tables == RETENTION_B) is the only guard against a trailing stray line. The report test checks only a prefix: section(markdown,'Retention')[:len(RETENTION_B)] == RETENTION_B. Mutation X2 (retention_tables returns [*lines, 'stray']) on a copy with the two assertions deleted gives 0 failures in 326 tests across test_retention_pipeline, tables, report_sections, report, computed_table and gate_states_retention. On the full tree exactly one test fails, the print test. Deleting lines 715-716 as suggested would lose that guard. Only the installs_table assertion is redundant: mutation X3 (trailing 'stray' in installs_table) is also caught by the report test's strict equality. That leaves one nit."
+    },
+    {
+     "id": "R3-09",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "I ran 11 of my own mutations of event_contrast (weeks as max, before side only, after side only, no state guard, no size guard, abs, last=cohort_start, first=cohort_end, min days 0, +1 on the before side, round) on tests/test_cohorts.py. None is caught by [before-the-table-or-near-its-ends] alone. The only mutation that fails it is `if days < 0` (the CONTRAST_MIN_DAYS guard removed), and [two-weeks-no-event] fails too. The same ev1, ev2, ev3 and ev6 are asserted without a contrast at pipeline level: test_retention_pipeline.py:306 compares the whole contrast family with only ev4 and ev5, and test_gate_states_retention.py:116 reads the fits of C. It is a weak cut: absence of a unique catcher cannot be proven, and the row does name the real events at unit level."
+    },
+    {
+     "id": "R3-10",
+     "verdict": "confirmed",
+     "severity": "nit",
+     "evidence": "README.md lines 259-260 list `ledger` among 'eight modules that slice 1 does not have'. ls sandbox2/analyst-iv/src/analyst_iv shows slice 1 on main has ledger.py (Entry/Ledger classes), a different file from the package's own ledger.py. The header of src/analyst_iv_diagnose/ledger.py says 'slice 1's ledger.py as its plan tree wrote it (not on main)'. The same README paragraph says 'Not imported: slice 1's ledger', so it contradicts itself. The other seven listed modules (errors, vocab, readers/text, readers/docx, problems, fence, repair) are not on main. The same text is in T37.md:349-350."
+    }
+   ]
+  }
+ }
+}

@@ -208,5 +208,115 @@
   "change": "a declared age that the file holds no row of is read as a table with unreached cells",
   "caught_by": "tests/test_retention_pipeline.py::test_an_age_that_the_header_declares_and_the_file_has_no_row_of_is_refused",
   "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a failed retention sum keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "parts_sum_to_total: a retention table with no segment column keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "segment sums of the check: the cells of the window before the base are not read",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "change": "retention in the run: the cells of the base against the window before it are not added",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+  "caught": true
+ },
+ {
+  "change": "the looks count an interval of a retention cell on its exact float, so that a low of 0.0000000248 (printed 0.000000) is exceeded",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+  "caught": true
+ },
+ {
+  "change": "the looks count an event contrast on its exact float, so that a high of -0.0000000248 (printed 0.000000) is exceeded",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+  "caught": true
+ },
+ {
+  "change": "the looks read the ends of an interval at five decimals, not the six that are printed (a low of 0.0000005 is not exceeded)",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "the looks read only the low end of an interval",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+  "caught": true
+ },
+ {
+  "change": "the looks read only the high end of an interval",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+  "caught": true
+ },
+ {
+  "change": "the looks cut the ends of an interval at six decimals in place of rounding half up",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "an entry's number is rounded half to even in place of half up (the rounding that the looks share with every entry)",
+  "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the Question of a retention headline whose window no cohort has reached never names the cause (the denominator text is kept)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: a window with a cell that is blank and due, beside cells not yet observable, is called one that no cohort has reached",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-window-whose-only-reached-cohort-is-blank]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: a header with no retention keys is read as if it had them (the missing-keys Question is never returned)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-file-and-a-header-without-retention-keys]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: an age after the headline's whose rate cannot be taken raises instead of being left out",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: any age whose rate cannot be taken, not only the headline's, makes the refusal of a retention headline",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the ledger Question names the retention table whatever the largest family of the ledger",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the declared ages in the ledger Question are always counted in the singular",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries-at-two-ages]",
+  "caught": true
+ },
+ {
+  "change": "diagnose: the segment values in the ledger Question are counted by column and not by (column, value)",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries]",
+  "caught": true
+ },
+ {
+  "change": "retention_tables ends with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+  "caught": true
+ },
+ {
+  "change": "installs_table ends with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
+ },
+ {
+  "change": "installs_table begins with a line that is no entry's",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught": true
  }
 ]

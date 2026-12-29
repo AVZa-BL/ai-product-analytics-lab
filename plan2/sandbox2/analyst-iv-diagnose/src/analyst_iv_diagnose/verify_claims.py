@@ -18,7 +18,7 @@
 # _parameter, _faults, _unusual, _fit, _shares, _event_lemmas, _named_checks, _causes, _contrary,
 # _directions, _premise_cite, _agreement, _read, _lines, _COINCIDENCE, _ABSENCE, _ENUMERATION,
 # _FRAME_PHRASES, _about_an_event, _singling, _absence, _lifecycle, _HYPOTHESIS_ONLY, _REVERSAL,
-# _DISTINGUISHABLE, _BINOMIAL, _INTERVAL, _distinguishable.
+# _DISTINGUISHABLE, _BINOMIAL, _INTERVAL, _UNOBSERVED, _EFFECT_WORDS, _against, _distinguishable.
 """Check 4: the words of a sentence (D6, D8, D9, D10, D12, D13, D14, D15, D18 and D19; the word
 classes of the contract).
 
@@ -46,13 +46,17 @@ quantifiers, counterfactual words, equivalence words, noise words, the range phr
 comparatives of a sentence that cites a `range` entry, the time words and the forecast words.
 
 The words of the mix and rate class are refused in a sentence that cites a rate, mix, numerator or
-denominator effect, and are read before the compounds are removed, so that `no mix effect` is
-refused (D10). Of the retention class (D19), `cohort quality` and `the release hit everyone` stand
-in kind `hypothesis` only. `distinguishable from sampling noise`, `not distinguishable from
-sampling noise` and `binomial noise only` are registered phrases that cite the three interval
-entries; the first two also write `binomial noise only`, cite the `k` and `m` of the looks and are
-refused beside a contrast. The reversal form `although the rate rose in both <noun>` is registered
-too (D10); check 3 reads what it cites.
+denominator effect or that writes `mix effect` or `rate effect` (in the plural and in any case),
+and are read before the compounds are removed, so that `no mix effect` is refused (D10). Of the
+retention class (D19), `cohort quality` and `the release hit everyone` stand in kind `hypothesis`
+only. `distinguishable from sampling noise`, `not distinguishable from sampling noise` (`not-` too)
+and `binomial noise only` are registered phrases that cite the three interval entries of the
+declared segment; the first two also write `binomial noise only`, cite the `k` and `m` of the
+looks and are refused beside a contrast. They are read against the interval too: `distinguishable`
+needs both ends of it on one side of 0 and the negation needs the interval to hold 0 (the printed
+ends decide, as the gates read them), and neither stands where the cell of the interval is
+provisional or not yet observable. The reversal form `although the rate rose in both <noun>` is
+registered too (D10); check 3 reads what it cites.
 
 `unusual` and `unusually` are allowed only beside `larger than all N earlier changes`, and only when
 the smallest p of the declared series is at most `p_min_act`. The five after-words of the time
@@ -66,7 +70,8 @@ the `median` entry cited; `within the range of the N earlier changes` needs the 
 `cannot be judged: history too short` needs an `n` below `n_min`. N is the `n` entry, and the
 first two write `the smallest p this check can give` with the `p_min` entry cited. At the position
 `edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own, and stands
-without a range entry where the sentence cites the `k` and `m` entries of the looks.
+without a range entry where the sentence cites the `k` and `m` entries of the looks; K is the `k`
+entry and M the `m` entry, in that order.
 
 The verdict, proof and refutation words are refused in every sentence (D14). The fit words are
 refused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees
@@ -121,6 +126,7 @@ import re
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from typing import Final
 
 from analyst_iv_diagnose.draft import (
@@ -697,16 +703,20 @@ _SEARCH: Final = {
 _COMPOUNDS: Final = _pattern(
     ("mix effect", "rate effect", "volume effect", "numerator effect", "denominator effect")
 )
+# A sentence that writes one of these is about a rate or a mix effect, whatever it cites (D10).
+_EFFECT_WORDS: Final = _pattern(("mix effect", "mix effects", "rate effect", "rate effects"))
 # The reversal form of D10, and the words of D19 that state what the interval says (registered, so
 # that `both` and `noise` stand in them; `_distinguishable` reads what they need).
 _REVERSAL: Final = re.compile(
     r"(?<!\w)although\s+the\s+rate\s+(?:rose|fell)\s+in\s+both\s+\w+(?!\w)"
 )
 _DISTINGUISHABLE: Final = re.compile(
-    r"(?<!\w)(?:not\s+)?distinguishable\s+from\s+sampling\s+noise(?!\w)"
+    r"(?<!\w)(?:not[\s-]+)?distinguishable\s+from\s+sampling\s+noise(?!\w)"
 )
 _BINOMIAL: Final = re.compile(r"(?<!\w)binomial\s+noise\s+only(?!\w)")
 _INTERVAL: Final = frozenset(("newcombe_low", "newcombe_high", "interval_level"))
+# The states of a cell whose interval is printed as it is and that no `distinguishable` stands for.
+_UNOBSERVED: Final = ("provisional", "not_yet_observable")
 _DATE: Final = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
 _RERUN: Final = re.compile(rf"(?<!\w)rerun\s+when\s+{_DATE}\s+is\s+complete(?!\w)")
 _HOLDING: Final = re.compile(
@@ -800,7 +810,7 @@ def _registered(
         r"\s+(?P<m>-?[0-9]+(?:\.[0-9]+)?)%?)?",
         "within": rf"(?P<phrase>within\s+the\s+range\s+of\s+the\s+(?P<n>[0-9]+)\s+{changes})",
         "short": r"(?P<phrase>cannot\s+be\s+judged:\s+history\s+too\s+short)",
-        "looks": r"(?P<phrase>[0-9]+\s+of\s+[0-9]+\s+looks\s+exceeded)",
+        "looks": r"(?P<phrase>(?P<k>[0-9]+)\s+of\s+(?P<m>[0-9]+)\s+looks\s+exceeded)",
     }
     found = []
     for kind, pattern in phrases.items():
@@ -851,9 +861,9 @@ def _faults(
     """The faults of the range phrases of a sentence, each a line that opens with `range phrase
     form` or `phrase against the position`."""
     cited = {entry.location for entry in entries}
-    looks = any(family_of(entry.location) == "looks" for entry in entries)
+    looks = {_stat(e): e for e in entries if family_of(e.location) == "looks"}
     # `K of M looks exceeded` needs no range entry of a series where it quotes both looks entries.
-    counted = {_stat(e) for e in entries if family_of(e.location) == "looks"} >= {"k", "m"}
+    counted = {"k", "m"} <= set(looks)
     history, position = series.get("n"), series.get("position")
     lines: list[_Line] = []
 
@@ -866,8 +876,16 @@ def _faults(
 
     for kind, match in found:
         phrase = " ".join(match["phrase"].split())
-        if kind == "looks" and counted:
-            continue
+        if kind == "looks":
+            for slot, stat in (("K", "k"), ("M", "m")):  # the first number is k, the second m
+                entry = looks.get(stat)
+                if entry is not None and entry.value not in (None, float(match[stat])):
+                    wrong(
+                        phrase,
+                        f"writes {slot} {match[stat]}, but the `{stat}` entry reads {entry.text}",
+                    )
+            if counted:
+                continue
         if not declared or history is None or position is None or history.value is None:
             wrong(phrase, "needs an entry of the `range` family of the declared series cited")
             continue
@@ -1015,25 +1033,61 @@ def _lifecycle(plain: str, entries: list[Entry], own: str) -> list[_Line]:
     return lines
 
 
-def _distinguishable(plain: str, entries: list[Entry]) -> list[_Line]:
+def _against(denied: bool, interval: dict[str, Entry], at: dict[str, Entry]) -> list[str]:
+    """What `distinguishable from sampling noise` (`not distinguishable ...`, for `denied`) needs of
+    the interval it is said of: its cell observable, and the interval leaving out 0 (holding 0, for
+    `denied`), read from the printed text of its two ends as the gates read it."""
+    low, high = interval["newcombe_low"], interval["newcombe_high"]
+    state = at.get(make("retention", **{**parse(low.location).keys, "stat": "cell_state"}))
+    needs = []
+    if state is not None and state.text in _UNOBSERVED:
+        needs.append(
+            f"an observable cell ({state.id} reads {state.text}): write the interval without "
+            "`distinguishable`"
+        )
+    if low.value is not None and high.value is not None:  # a withheld end says nothing
+        if (Fraction(low.text) > 0 or Fraction(high.text) < 0) == denied:
+            what = "holds 0" if denied else "leaves out 0"
+            needs.append(
+                f"an interval that {what} ({low.id} reads {low.text}, {high.id} {high.text})"
+            )
+    return needs
+
+
+def _distinguishable(
+    plain: str, sentence: Sentence, entries: list[Entry], at: dict[str, Entry]
+) -> list[_Line]:
     """D19. `distinguishable from sampling noise`, `not distinguishable from sampling noise` and
-    `binomial noise only` cite the interval entries; the first two also write `binomial noise
-    only` and cite the `k` and `m` of the looks, and a sentence that cites a contrast is refused
-    them (the interval of a contrast is its own)."""
+    `binomial noise only` cite the interval entries of the declared segment; the first two also
+    write `binomial noise only`, cite the `k` and `m` of the looks and say what the interval and its
+    cell say (`_against`), and a sentence that cites a contrast is refused them (the interval of a
+    contrast is its own)."""
     said, binomial = _DISTINGUISHABLE.search(plain), _BINOMIAL.search(plain)
     if said is None and binomial is None:
         return []
     cited = {(family_of(e.location), _stat(e)) for e in entries}
+    segment = sentence.segment or "all"
+    interval = {
+        _stat(e): e
+        for e in entries
+        if family_of(e.location) == "retention"
+        and _stat(e) in _INTERVAL
+        and parse(e.location).keys["seg"] == segment
+    }
     lead = "distinguishable from sampling noise" if said else "binomial noise only"
     needs = []
-    if missing := sorted(s for s in _INTERVAL if ("retention", s) not in cited):
-        needs.append(f"the interval entries cited ({', '.join(missing)} not cited)")
+    if missing := sorted(s for s in _INTERVAL if s not in interval):
+        needs.append(
+            f"the interval entries of the declared segment cited ({', '.join(missing)} not cited)"
+        )
     if said and binomial is None:
         needs.append("`binomial noise only` in the sentence")
     if said and not {("looks", "k"), ("looks", "m")} <= cited:
         needs.append("the looks entries k and m cited")
     if said and any(family == "contrast" for family, _ in cited):
         needs.append("no contrast cited: the interval of a contrast is its own")
+    if said and not missing:
+        needs += _against(said.group().startswith("not"), interval, at)
     return [("D19", f"{lead}: it needs {'; '.join(needs)}")] if needs else []
 
 
@@ -1224,8 +1278,9 @@ def _read(
 
     # D10 reads the text as it stands, before the compounds are registered, so that `no mix
     # effect` is refused; D19 reads the words of the interval before they are.
-    mixed = refuse("mix_and_rate", "D10") if _effect_cited(entries) else []
-    interval = _distinguishable(plain, entries)
+    about = _effect_cited(entries) or _EFFECT_WORDS.search(plain) is not None
+    mixed = refuse("mix_and_rate", "D10") if about else []
+    interval = _distinguishable(plain, sentence, entries, at)
     plain, found, smallest = _registered(plain, sentence, entries)
     series = _series(sentence, at)
     lines: list[_Line] = []

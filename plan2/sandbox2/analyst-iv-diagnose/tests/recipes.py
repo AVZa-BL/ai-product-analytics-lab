@@ -1,4 +1,4 @@
-"""The fixtures of the rules' rows: the case and its fifteen variants.
+"""The fixtures of the rules' rows: the case and its sixteen variants.
 
 A data recipe changes the files of the case before a run reads them. A ledger recipe puts entries
 into the ledger of another fixture and deletes others, and exists only for the rows of the
@@ -129,6 +129,16 @@ def _campaign_logged() -> Data:
     return Data(files=edited(file_set("B"), "changelog", _appended(PAUSE), _folder()))
 
 
+def _lag_one() -> Data:
+    """A retention lag of one day: every cell of the case is complete but within the lag of the last
+    complete day, so it is provisional and no look compares two of them."""
+
+    def header(text: str) -> str:
+        return text.replace("retention.lag_days: 0", "retention.lag_days: 1")
+
+    return Data(files=edited(file_set("B"), "header", header, _folder()))
+
+
 DATA: Final[Mapping[str, Callable[[], Data]]] = {
     "partial_failed": _partial_failed,
     "noretention": _noretention,
@@ -136,6 +146,7 @@ DATA: Final[Mapping[str, Callable[[], Data]]] = {
     "daypair": _daypair,
     "retention6w": _retention6w,
     "campaign_logged": _campaign_logged,
+    "lag1": _lag_one,
 }
 
 # ---------------------------------------------------------------------------------------- ledger

@@ -5,7 +5,7 @@ and the installs timing. Standard library only; intervals are the one place a fl
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from fractions import Fraction
 from statistics import NormalDist
@@ -57,14 +57,16 @@ class RetentionCell:
     seg: str  # "all" or the segment value
     dim: str | None  # the segment column; None for "all"
     state: CellStateName  # the weakest state among the cells of both windows
-    cohort_size_base: int
+    cohort_size_base: int | None  # None: a cohort of the older window is not in the file
     cohort_size_current: int
     retained_base: int
     retained_current: int
     wilson_base: Interval | None
     wilson_current: Interval | None
     newcombe: Interval | None  # current against base; only for an observable or provisional state
-    segment_sum: bool | None  # the dimension's rows add to the `all` row; None for "all"
+    # the dimension's rows add to the `all` row; None for "all", and for the older pair when a
+    # cohort of its older window lacks a row to add
+    segment_sum: bool | None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -150,7 +152,26 @@ def retention_cells(
     table: RetentionTable, header: Header, windows: Windows
 ) -> tuple[RetentionCell, ...]:
     """One cell per declared age, for the `all` row and each segment value."""
+    return _cells(table, header, windows, "W1")
+
+
+def older_cells(
+    table: RetentionTable, header: Header, windows: Windows
+) -> tuple[RetentionCell, ...]:
+    """The same cells for the base window against the window before it (`W0`); none when the
+    table holds no cohort of that window or of an earlier day. A cohort of the window before that
+    the file lacks is a blank cell, so the cell is `missing`: its size and its sum are not said, as
+    nothing checked that window's rows, and an absent row is no fault of the sum."""
+    if not any(cell.cohort_start <= windows.before.last for cell in table.cells):
+        return ()
+    return _cells(table, header, replace(windows, current=windows.base, base=windows.before), "W0")
+
+
+def _cells(
+    table: RetentionTable, header: Header, windows: Windows, win: Literal["W1", "W0"]
+) -> tuple[RetentionCell, ...]:
     view = _View(table, header)
+    older = win == "W0"
     ages = _definition(header)[2]
     segments = _segments(table)
     segment_values = {dim: [seg for d, seg in segments if d == dim] for dim, _ in segments}
@@ -176,11 +197,13 @@ def retention_cells(
             cells.append(
                 RetentionCell(
                     age=age,
-                    win="W1",
+                    win=win,
                     seg=seg,
                     dim=dim,
                     state=state,
-                    cohort_size_base=base.size,
+                    cohort_size_base=(
+                        None if older and not view.holds(windows.base, age, dim, seg) else base.size
+                    ),
                     cohort_size_current=current.size,
                     retained_base=base.kept,
                     retained_current=current.kept,
@@ -190,7 +213,7 @@ def retention_cells(
                     segment_sum=(
                         None
                         if dim is None
-                        else view.segment_sum(windows, age, dim, segment_values[dim])
+                        else view.segment_sum(windows, age, dim, segment_values[dim], older=older)
                     ),
                 )
             )
@@ -225,27 +248,29 @@ def retention_range(
 def event_contrast(
     table: RetentionTable, header: Header, event: Event, age: int
 ) -> ContrastResult | None:
-    """The retention before and from an event over whole weeks each side; None when w < 1."""
+    """The retention before and from an event over the most whole weeks that the table holds on
+    both sides, every cohort of them; None when that is less than a week."""
     pairs = event.scope.pairs  # a column or a value the table lacks has no cells: no contrast
     if len(pairs) > 1:
         return None
     dim, seg = pairs[0] if pairs else (None, "all")
     first = min(cell.cohort_start for cell in table.cells)
     last = max(cell.cohort_end for cell in table.cells)
-    weeks = min((event.start - first).days // 7, ((last - event.start).days + 1) // 7)
-    days = 7 * weeks
-    if days < CONTRAST_MIN_DAYS:
-        return None
     view = _View(table, header)
-    before = view.window(
-        DateRange(first=event.start - timedelta(days=days), last=event.start - timedelta(days=1)),
-        age,
-        dim,
-        seg,
-    )
-    after = view.window(
-        DateRange(first=event.start, last=event.start + timedelta(days=days - 1)), age, dim, seg
-    )
+    most = min((event.start - first).days // 7, ((last - event.start).days + 1) // 7)
+    least = math.ceil(CONTRAST_MIN_DAYS / 7)
+    for weeks in range(most, least - 1, -1):  # a hole that fewer weeks leave out is no bar
+        days = 7 * weeks
+        earlier = DateRange(
+            first=event.start - timedelta(days=days), last=event.start - timedelta(days=1)
+        )
+        later = DateRange(first=event.start, last=event.start + timedelta(days=days - 1))
+        if view.holds(earlier, age, dim, seg) and view.holds(later, age, dim, seg):
+            break
+    else:
+        return None
+    before = view.window(earlier, age, dim, seg)
+    after = view.window(later, age, dim, seg)
     if before.state != "observable" or after.state != "observable":
         return None
     if before.size == 0 or after.size == 0:
@@ -364,10 +389,19 @@ class _View:
             self.units.setdefault(cell.age, cell.age_unit)
 
     def cohorts(self, window: DateRange) -> tuple[tuple[date, date], ...]:
-        """The cohorts a window holds: each of its days, or for 7-day cohorts the window itself."""
+        """The cohorts a window holds: each of its days, or for 7-day cohorts each week of it (the
+        window itself when it is not whole weeks)."""
         if self.table.cohort_grain == "week":
+            weeks, rest = divmod(window.days, 7)
+            if weeks and not rest:
+                starts = (window.first + timedelta(days=7 * n) for n in range(weeks))
+                return tuple((start, start + timedelta(days=6)) for start in starts)
             return ((window.first, window.last),)
         return tuple((day, day) for day in window.dates())
+
+    def holds(self, window: DateRange, age: int, dim: str | None, seg: str) -> bool:
+        """Whether the file has a row for every cohort of a window at one age of one row."""
+        return all((*cohort, age, dim, seg) in self.rows for cohort in self.cohorts(window))
 
     def window(self, window: DateRange, age: int, dim: str | None, seg: str) -> _Window:
         """The cells at one age of one row over a window; a cell the file lacks is a blank one."""
@@ -394,13 +428,21 @@ class _View:
             whole=all(cell.retained is not None for cell in cells),
         )
 
-    def segment_sum(self, windows: Windows, age: int, dim: str, values: list[str]) -> bool:
-        """Whether, for every cohort of both windows, the rows of `dim` add to the `all` row."""
+    def segment_sum(
+        self, windows: Windows, age: int, dim: str, values: list[str], *, older: bool = False
+    ) -> bool | None:
+        """Whether, for every cohort of both windows, the rows of `dim` add to the `all` row. For
+        the older pair (`older`) a cohort of its base window that lacks a row is not added and the
+        answer, unless a cohort that is there fails, is None: nothing says that window is whole."""
+        unread = False
         for window in (windows.base, windows.current):
             for start, end in self.cohorts(window):
                 total = self.rows.get((start, end, age, None, "all"))
                 parts = [self.rows.get((start, end, age, dim, value)) for value in values]
                 if total is None or any(part is None for part in parts):
+                    if older and window is windows.base:
+                        unread = True
+                        continue
                     return False
                 rows = [part for part in parts if part is not None]
                 if sum(part.cohort_size for part in rows) != total.cohort_size:
@@ -408,4 +450,4 @@ class _View:
                 kept = [total.retained, *(part.retained for part in rows)]
                 if None not in kept and sum(kept[1:]) != kept[0]:  # a blank cannot be compared
                     return False
-        return True
+        return None if unread else True

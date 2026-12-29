@@ -1,0 +1,182 @@
+{
+ "0": {
+  "change": "D10: `audience` no longer asks for the shares",
+  "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Android grew.]",
+  "caught": true,
+  "tail": "1 failed, 32 passed in 19.94s"
+ },
+ "1": {
+  "change": "D10: `shifted toward` no longer asks for the shares",
+  "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifted toward Android.]",
+  "caught": true,
+  "tail": "1 failed, 34 passed in 26.51s"
+ },
+ "2": {
+  "change": "D10: `shifted toward` allowed for a share that stayed the same (<= made <)",
+  "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+  "caught": true,
+  "tail": "1 failed, 36 passed in 27.50s"
+ },
+ "3": {
+  "change": "D10: `shifted toward` allowed for a falling share (the sign test removed)",
+  "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+  "caught": true,
+  "tail": "1 failed, 36 passed in 20.51s"
+ },
+ "4": {
+  "change": "D19: the definition entry need not be cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail]",
+  "caught": true,
+  "tail": "1 failed, 98 passed in 27.28s"
+ },
+ "5": {
+  "change": "D19: two ages allowed",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
+  "caught": true,
+  "tail": "1 failed, 220 passed in 30.98s"
+ },
+ "6": {
+  "change": "D19: the age may be written N-day",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail]",
+  "caught": true,
+  "tail": "1 failed, 221 passed in 30.26s"
+ },
+ "7": {
+  "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+  "caught": true,
+  "tail": "1 failed, 8 passed in 23.25s"
+ },
+ "8": {
+  "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true,
+  "tail": "1 failed, 214 passed in 29.77s"
+ },
+ "9": {
+  "change": "installs clause: a ledger with no installs entry allows the daily clause",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+  "caught": true,
+  "tail": "1 failed, 14 passed in 30.91s"
+ },
+ "10": {
+  "change": "installs clause: the installs of every segment count, not those of the frames' series",
+  "caught_by": "test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+  "caught": true,
+  "tail": "1 failed, 16 passed in 23.45s"
+ },
+ "11": {
+  "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+  "caught": true,
+  "tail": "1 failed, 408 passed in 33.88s"
+ },
+ "12": {
+  "change": "D19: a sentence that writes another age than it declares is met",
+  "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[the D1 of the label]",
+  "caught": true,
+  "tail": "1 failed, 31 passed in 22.01s"
+ },
+ "13": {
+  "change": "D19: a sentence that writes no age is met",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D19-age-fail]",
+  "caught": true,
+  "tail": "1 failed, 248 passed in 27.13s"
+ },
+ "14": {
+  "change": "D19: the age a sentence must write is D1, whatever it declares",
+  "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[D7]",
+  "caught": true,
+  "tail": "1 failed, 30 passed in 25.78s"
+ },
+ "15": {
+  "change": "D19: a sentence that cites a contrast entry is no retention sentence (only the metric makes it one)",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:49:D19-contrast-fail]",
+  "caught": true,
+  "tail": "1 failed, 249 passed in 28.88s"
+ },
+ "16": {
+  "change": "D13 installs: the percent is not read against change_pct",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the percent-in the filter]",
+  "caught": true,
+  "tail": "1 failed, 27 passed in 20.90s"
+ },
+ "17": {
+  "change": "D13 installs: the days are not read against days_below_base or days_above_base",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+  "caught": true,
+  "tail": "1 failed, 18 passed in 20.85s"
+ },
+ "18": {
+  "change": "D13 installs: the length of the window is not read against window.length_days",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days of the window-in the filter]",
+  "caught": true,
+  "tail": "1 failed, 21 passed in 18.54s"
+ },
+ "19": {
+  "change": "D13 installs: the first day is not read against first_day_below_base or first_day_above_base",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the first day-in the filter]",
+  "caught": true,
+  "tail": "1 failed, 24 passed in 20.80s"
+ },
+ "20": {
+  "change": "D13 installs: the side that the statement says (below or above) is always below",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true,
+  "tail": "1 failed, 214 passed in 25.09s"
+ },
+ "21": {
+  "change": "D13 installs: a statement that rose is read with the sign of a fall",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true,
+  "tail": "1 failed, 214 passed in 25.88s"
+ },
+ "22": {
+  "change": "D13 installs: a statement that fell is read with the sign of a rise",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+  "caught": true,
+  "tail": "1 failed, 7 passed in 18.38s"
+ },
+ "23": {
+  "change": "D13 installs: the entries of every segment are read, not those of the series",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass]",
+  "caught": true,
+  "tail": "1 failed, 250 passed in 27.37s"
+ },
+ "24": {
+  "change": "D13 installs: a sentence that declares no segment reads the entries of no series",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass]",
+  "caught": true,
+  "tail": "1 failed, 250 passed in 30.82s"
+ },
+ "25": {
+  "change": "D13 installs: a statement outside the filter of an event sentence is not read",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-on its own]",
+  "caught": true,
+  "tail": "1 failed, 19 passed in 26.47s"
+ },
+ "26": {
+  "change": "D13 installs: a sentence with an event is never read outside its frames (a product action)",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in an action]",
+  "caught": true,
+  "tail": "1 failed, 20 passed in 17.97s"
+ },
+ "27": {
+  "change": "D13 installs: the clause of the filter is not read slot by slot",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+  "caught": true,
+  "tail": "1 failed, 18 passed in 20.99s"
+ },
+ "28": {
+  "change": "D13 installs: the length of the window is not among the entries that are read",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+  "caught": true,
+  "tail": "1 failed, 7 passed in 26.47s"
+ },
+ "29": {
+  "change": "D10: `shifted towards` is not `shifted toward`",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:51:D10-towards-fail]",
+  "caught": true,
+  "tail": "1 failed, 251 passed in 26.86s"
+ }
+}

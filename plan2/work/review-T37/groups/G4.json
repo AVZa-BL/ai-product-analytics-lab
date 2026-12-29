@@ -1,0 +1,56 @@
+[
+ {
+  "id": "numbers/R3-01",
+  "lens": "numbers",
+  "task": "T35",
+  "file": "src/analyst_iv_diagnose/hypotheses.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "`hypotheses._pp` (line 575, `f\"{Decimal(text) * 100:+.2f}\"`) rounds half to even, so the figures in a fit's detail line disagree with CONTRACT.md 3.4 (half up) and with `figures.agrees` at a tie. It also prints `-0.00`, which 3.4 forbids.",
+  "evidence_reviewer": "Command: diagnose --header --breakdown --retention --changelog --brief --no-model on case retention6w with the iOS cohort 2026-11-25 D1 retained lowered by 27 (in the iOS row and the all row), out dir numbers/probes/tie/out. The table row reads `ev5 | platform=iOS | D1 | 42.65 | 44.70 | 0.020450 | -0.002703 to 0.043610` (0.020450 x 100 = 2.0450, half up 2.05) but diagnosis.md line 245 prints `rival ev5 (release_content): rate_moves_with_movement does_not_fit (iOS cohorts 2026-11-19..2026-11-25: 44.70% against 42.65% in the 7 days before, +2.04 pp, 95% interval -0.27 to +4.36 pp)`. `figures.agrees(scan('+2.04 pp'), entry_figures('0.020450', 0.02045, 'pp'))` is False and `+2.05 pp` is True, so a model that copies the printed `+2.04` is refused by the figure check. Direct calls: _pp('0.012250') -> '+1.22' (half up 1.23), _pp('-0.020450') -> '-2.04', _pp('-0.000040') -> '-0.00'. A tie needs the 6-decimal text to end in 50 after an even digit: about 1 figure in 200. Same pattern in gates.py 422 and 761 and verify_gates.py 40 (`p_min:.4f`): Fraction(1,32) prints 0.0312 and Fraction(1,160) 0.0062 where the ledger p4 entry reads 0.0313 and 0.0063 (needs 31 or 159 earlier changes; outside T33-T37, not raised separately).",
+  "fix_suggested": "Round in `_pp` with `(Decimal(text) * 100).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)`, write a zero without a sign (as `number_fact` does), then add the explicit `+` for a positive value. One parametrized test over 0.012250, -0.012250, 0.020450, -0.000040 and 0.000000 (expected +1.23, -1.23, +2.05, 0.00, 0.00).",
+  "skeptic_evidence": "I rebuilt the tie case in numbers-verify/tie (iOS 2026-11-25 D1 retained 124 to 97 and all-row 207 to 180) and ran diagnose --no-model. The table row reads `ev5 | platform=iOS | D1 | 42.65 | 44.70 | 0.020450 | -0.002703 to 0.043610`, and the rival line prints `+2.04 pp`, where half up gives +2.05. `hypotheses._pp('0.012250')` gives +1.22, `_pp('0.020450')` gives +2.04, and `_pp('-0.000040')` gives `-0.00`. `figures.agrees(scan('+2.04 pp'), entry_figures('0.020450',0.02045,'pp'))` is False and `+2.05 pp` is True. CONTRACT.md 3.4 requires half up and no `-0.00`. The caveat is that the refusal only happens if the sentence cites the numeric pp entry. The detail text also sits in a words entry, which would accept `+2.04 pp`. Even then the report prints two different roundings of one number.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/numbers/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/numbers-verify/"
+  ]
+ },
+ {
+  "id": "numbers/R3-03",
+  "lens": "numbers",
+  "task": "T34",
+  "file": "src/analyst_iv_diagnose/computed_table.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "`_looks` counts an interval as exceeded on the exact float (`i.low > 0 or i.high < 0`, lines 628-631) while the ledger, the printed table and the gate (`hypotheses._decide`, `Fraction(low.text) > 0`) read the 6-decimal text: an interval whose low is 0.0000000248 is printed 0.000000, read by the gate as not excluding zero, and still counted in k.",
+  "evidence_reviewer": "numbers/probes/nz: a one-window-pair retention table (base 153 of 340, current 1483 of 2930, day cohorts, headline retention, --no-model). diagnosis.md line 95 prints `0.000000 to 0.111225` and line 87 `1 of 1 looks exceeded`; diagnosis.json has retention newcombe_low text '0.000000' (value 0.0) and looks k '1', m_intervals '1'. probes/near_zero.py: of 60,000 searches for the first current count whose low exceeds 0 (sizes 200 to 3000), 50 land in (0, 5e-7), so a real table meets this only by chance; I did not measure a per-interval rate. The same split exists for a contrast (`c.low > 0 or c.high < 0` on the float) and for the rate-term floor in `_read_rate_term`, which reads the printed 6 decimals.",
+  "fix_suggested": "Count from the same rounded figure the report prints: build `looks` from the `retention` and `contrast` entries (Fraction(text) > 0 or < 0), or round the float with `number_fact` before the test. One parametrized test with 0.0000000248 as the low (k 0).",
+  "skeptic_evidence": "I searched for counts whose Newcombe low is a tiny positive (base 102 of 242, current 828 of 1694, low 2.7e-7). I built a 14-cohort retention-headline table in numbers-verify/nz and ran diagnose --no-model. diagnosis.md prints the interval `0.000000 to 0.132321` next to `1 of 1 looks exceeded`. diagnosis.json has newcombe_low text 0.000000 (value 0.0) but looks k=1 and m_intervals=1. computed_table.py:630 tests the float (`i.low > 0`). hypotheses.py:618 tests `Fraction(low.text) > 0`, which is False for 0.000000. The two readings do disagree, but a table hits this only by chance, on the order of 1e-5 per interval by my rough estimate, which I did not measure. The exact float does exclude zero, so counting it is defensible. The defect is the inconsistency with the printed interval and the gate.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/numbers/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/numbers-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-04",
+  "lens": "tests",
+  "task": "T35",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The `scope == 'all'` branch of `_read_segment_rate` (hypotheses.py line 672) is reachable and executed by no test.",
+  "evidence_reviewer": "Coverage over 65 test files: line 672 uncovered. Probe in a patched copy: `fit(ledger, 'rate_moves_with_movement', scope='all', event=None, headline_kind='additive')` on set B returns 'same sign, size not read ... all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp' and prints HIT hyp672.",
+  "fix_suggested": "One row in tests/test_hypotheses.py (or tests/test_gate_states_retention.py) for the all-scope rate fit with that sentence, or remove the branch.",
+  "skeptic_evidence": "The same line-hit run never hits hypotheses.py:672 (the scope == 'all' branch of _read_segment_rate). Probe reach4.py: fit(ledger,'rate_moves_with_movement',scope='all',event=None,headline_kind='additive') returns 'same sign, size not read' with 'all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp'. Probe fitline.py shows it is reachable from the printed report: a hypothesis sentence with no segment and no event, predicting rate_moves_with_movement, renders '- fit: release_content, rate_moves_with_movement: same sign, size not read (all D1 retention -2.08 pp ...); entries read: E64, E67, E296, E297'. The acquisition rival does not reach it, because its only prediction is new_players_move_with_movement.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ }
+]

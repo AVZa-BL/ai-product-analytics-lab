@@ -488,10 +488,12 @@ def test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series()
     assert (
         said(short, looks, ledger=put(fixture("case").ledger, series("n"), "3", 3.0), **RANGE) == []
     )
-    assert said("1 of 2 looks exceeded.", (series("n"), LOOKS_K, LOOKS_M), **RANGE) == []
-    assert refused(said("1 of 2 looks exceeded.", (series("n"),), **RANGE), FORM)  # no looks
-    assert said("1 of 2 looks exceeded.", (LOOKS_K, LOOKS_M), **RANGE) == []  # no range needed
-    assert refused(said("1 of 2 looks exceeded.", (LOOKS_M,), **RANGE), FORM)  # no k
+    assert said("3 of 7 looks exceeded.", (series("n"), LOOKS_K, LOOKS_M), **RANGE) == []
+    assert refused(said("3 of 7 looks exceeded.", (series("n"),), **RANGE), FORM)  # no looks
+    assert said("3 of 7 looks exceeded.", (LOOKS_K, LOOKS_M), **RANGE) == []  # no range needed
+    assert refused(said("3 of 7 looks exceeded.", (LOOKS_M,), **RANGE), FORM)  # no k
+    assert refused(said("7 of 3 looks exceeded.", (LOOKS_K, LOOKS_M), **RANGE), FORM)  # k, then m
+    assert refused(said("3 of 4 looks exceeded.", (series("n"), LOOKS_M), **RANGE), FORM)  # m
     moved = Ledger(  # the n and the position of the series are entries of another segment
         replace(e, location=make("range", **{**parse(e.location).keys, "seg": IOS}))
         if e.location in (series("n"), series("position"))
@@ -556,7 +558,7 @@ def test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_chang
 
 def test_a_looks_phrase_needs_an_entry_of_the_series_of_its_own_segment() -> None:
     held = fixture("case").ledger
-    looks = "2 of 4 looks exceeded."
+    looks = "2 of 7 looks exceeded."
 
     assert (
         said(looks, (series("n", seg=IOS), LOOKS_M), ledger=held, **RANGE | {"segment": IOS}) == []

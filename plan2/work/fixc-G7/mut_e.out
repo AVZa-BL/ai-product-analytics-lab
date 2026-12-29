@@ -1,0 +1,14 @@
+e01 weeks as max | failing 0 | the row fails: False | failing without the row: 0
+e02 before side only | failing 0 | the row fails: False | failing without the row: 0
+e03 after side only | failing 0 | the row fails: False | failing without the row: 0
+e04 no state guard | failing 2 | the row fails: False | failing without the row: 2
+e05 no size guard | failing 1 | the row fails: False | failing without the row: 1
+e06 abs of the change | failing 4 | the row fails: False | failing without the row: 4
+e07 last = cohort_start | failing 1 | the row fails: False | failing without the row: 1
+e08 first = cohort_end | failing 2 | the row fails: False | failing without the row: 2
+e09 least 0 (no minimum) | failing 52 | the row fails: True | failing without the row: 51
+e10 +1 day on the before side | failing 0 | the row fails: False | failing without the row: 0
+e11 only the most weeks, no fewer | failing 2 | the row fails: False | failing without the row: 2
+e12 -1 day on the after side | failing 5 | the row fails: False | failing without the row: 5
+e13 minimum one week more | failing 19 | the row fails: False | failing without the row: 19
+e14 one week less on both sides | failing 22 | the row fails: False | failing without the row: 22

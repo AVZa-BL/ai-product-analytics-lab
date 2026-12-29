@@ -1,0 +1,74 @@
+[
+ {
+  "id": "fence/R-fence-02",
+  "lens": "fence",
+  "task": "T34",
+  "file": "src/analyst_iv_diagnose/cohorts.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "A retention file with many distinct segment values costs quadratic time before the 400,000-character ledger limit refuses it: View.segment_sum is called once per segment value over all cells, and hypotheses.contrast_unread re-parses the ledger per call. A hostile or merely wide export (a high-cardinality segment column) makes the CLI run for minutes before it answers 'needs_answers: ledger too large'.",
+  "evidence_reviewer": "Probes p13.py, p14.py (profiler), p18.py: 50 segment values 0.7 s; 300 values 5.3 s, refused at 1,457,479 characters; 600 values about 27 s (profile: segment_sum 14 s of 27 s, compute_gates/contrast_unread 5 to 7 s); 1500 values (42k rows) 91.7 s, then refused. p18.py wide table: 80 segment columns 2.0 s refused at 1,297,072 characters; 300 columns 15.5 s refused at 4,785,735 characters. By extrapolation about 8 minutes for 100k rows with about 3,500 values (not run). 100k rows with few distinct values ran in 5 to 6 s with status ok.",
+  "fix_suggested": "Refuse high cardinality in the reader before any computing (a cap on distinct values per segment column and on segment columns, with a message naming the column), or index segment_sum by (dim, age, cohort) and cache the ledger parse in contrast_unread.",
+  "skeptic_evidence": "I reproduced it with my own probe v2.py, a retention file with one segment column, 14 day cohorts and one age, run through the CLI with --no-model. Times: 300 values 5.6 s; 600 values 11.4 s; 1,200 values 30.7 s; 2,400 values 144 s; 4,800 values (67,214 rows, a 2.89 MB file, far under the door's 20 MB limit) 587 s. Each run ended with exit 5 'needs_answers', the ledger-too-large refusal. Growth is roughly quadratic at the top end. A control (v3.py, a breakdown with 400 values over 98 periods, 39k rows) took 1.0 s. A cProfile run at 600 values (v4.py) shows retention_cells calling View.segment_sum 1,800 times (600 values times 3 calls), 17.5 s of 27 s under the profiler. Reading cohorts.py 397-411 shows why: segment_sum gives one answer per (age, dim), yet it is recomputed for every segment value, each time over all cohorts times all values. contrast_unread re-parsing the ledger (locations.parse, 206k calls) adds more. The tool never prints a wrong number; it only takes minutes to refuse. Wide tables were not quadratic in my probe (v7.py: 200 segment columns, 4.4 s). The reviewer's 100k-row figure of about 8 minutes is an extrapolation that I did not run; I would put it nearer 20 minutes from my 4,800-value point. The contract and design set no time bound, only the ledger limit, so I rate it minor.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/fence/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/fence-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R3-02",
+  "lens": "pipeline",
+  "task": "T34",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The retention and installs families write every segment value, not the top_segments (10) plus (other) that contract 3.5 gives dimension splits, so a retention table with a segment column of about 40 values stops the run (exit 5, no analysis). The Question names no input and no fix: 'collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md, brief.md'. The README Limits (T37) says nothing about it.",
+  "evidence_reviewer": "Probe pipeline/p19_big.py: synthetic retention table, 42 daily cohorts, N segment values plus all, header retention.ages 1. 10 and 25 segments: exit 0. 40 segments: exit 5, 'the ledger renders to 438,436 characters and the limit is 400,000'; 80 segments 784,351; 20 segments with ages 1,2,3 471,952; 60 segments with ages 1..4 1,526,415 ('collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md (1,243 characters), brief.md (451 characters)'). With the limit lifted, 40 segments give retention 1,146 entries (308,250 characters, 41 distinct seg) and installs 246 entries (41 seg), against 201 split entries. diagnose._too_large (diagnose.py:563-577) groups sizes by entry.file, and every computed family has file 'analyst-iv-diagnose', so the retention table is never named. Time stays small (6.3 s for 150 segments x 6 ages).",
+  "fix_suggested": "Either cap the retention and installs rows in the ledger at top_segments with an (other) row, as splits do (the printed table keeps every row), or have _too_large name the family and the cause ('the retention table holds 41 segment values and 1 age; list fewer'). Add the retention segment limit to README Limits.",
+  "skeptic_evidence": "Reproduced with my own generator (pipeline-verify/v03.py, daily cohorts, one age, a 'country' column): 10, 25 and 35 segments exit 0; 40 segments exit 5 with 'the ledger renders to 434,374 characters and the limit is 400,000; collapse the largest parts: analyst-iv-diagnose (430,881 characters), header.md, brief.md'; 20 segments with ages 1,2,3 also exit 5 (467,195). The Question names the computed family, not the retention file or its cause, and README Limits (lines 218-247) says nothing about segment count. Narrowing: the exit-5 stop for a ledger over 400,000 is specified (committed contract line 153, CONTRACT.md 1.4 and 4.3). CONTRACT.md 3.8 row 9 ties top_segments to 'the entries of a split'. The committed contract (line 143) says installs hold 'every segment value of the retention table', and the Bonferroni m_seg of item 19(d) counts all values. So the retention and installs families writing every value is by design, and the suggested cap would be a design change. What is supportable is the unhelpful Question and the undocumented limit, which is minor.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R3-04",
+  "lens": "pipeline",
+  "task": "T34",
+  "file": null,
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "A retention headline whose current or base window has no cohort that has reached the age (as_of too early) stops with a Question that says only 'the denominator of <window> is 0, so no rate is defined'; it does not say the cohorts have not reached the age by as_of, nor that an earlier age or a later as_of is the fix.",
+  "evidence_reviewer": "Probe of this session (set B header with headline: retention, retention.ages 7, as_of moved earlier so no D7 cell of the current window is observable): exit 5, both files written, Questions section 'data, `retention`: the retention at D7 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'. The partial case (some D7 cells observable) is handled well: partial_window fails, W1 movement withheld, exit 0.",
+  "fix_suggested": "Name the cause in this Question when every cell of the window is not_yet_observable: 'no cohort of <window> has reached D7 by as_of <date>; use an earlier age or a later as_of'.",
+  "skeptic_evidence": "pipeline-verify/v04.py: case set B header with headline: retention, metric set to the retention metric, ages '7, 1', no --breakdown. as_of 2026-12-01 exits 0 with the movement withheld by partial_window. as_of 2026-11-30, 11-29, 11-26 and 11-22 exit 5 with 'data, `retention`: the retention at D7 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined' (as_of 11-22 names 2026-11-16..2026-11-22). The text is T34's wrapper around the decompose.py:256 ValueError, and neither CONTRACT.md nor the design specifies it. It does not say that no cohort has reached the age by as_of or what to change. Realistic case: running a D7 headline the day after the window ends (as_of 11-30). Wording only.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-03",
+  "lens": "tests",
+  "task": "T34",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "Three user-reachable branches added by T34 in diagnose.py are executed by no test of the 65 test files (lines 168, 221-222 and 461-464), and the writer's Limits do not list them.",
+  "evidence_reviewer": "Line coverage with a sys.monitoring plugin over 65 test files (only test_independence and test_case_files were not run, they do not call diagnose). Reachability probes on a patched copy with HIT markers: (a) a retention file whose header has no retention keys gives needs_answers [('missing','header.retention.metric','the header has no retention keys; give retention.metric and what a retained install is...')] and HIT 168; (b) a retention headline with `as_of: 2026-11-24` gives ('data','retention','the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no...') with HIT 463 and HIT 222 (the same branch ends at lines 461-464 and the question at 221-222).",
+  "fix_suggested": "One parametrized test in tests/test_retention_pipeline.py with two rows (header without retention keys; as_of that leaves a zero denominator) that asserts the returned question, or delete the branches if the owner does not want them.",
+  "skeptic_evidence": "I ran a sys.monitoring line-hit plugin over 46 test files. These are every file that imports diagnose, cli, quality, hypotheses, gates, rules_harness or recipes, plus the retention and report files. Lines 168, 221-222 and 461-464 of diagnose.py were never hit, and the neighbouring lines were. grep finds neither question text in any test. Probe reach3.py through run_diagnosis: (a) a header with the retention.* lines stripped plus a retention file gives ('missing','header.retention.metric','the header has no retention keys; ...'). (b) A retention headline with as_of 2026-11-24 gives ('data','retention','the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'). Both are user-reachable. The T34 Limits and Step 5 lists do not mention them. The 19 test files I did not run import none of these modules.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ }
+]

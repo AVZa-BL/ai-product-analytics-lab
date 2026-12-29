@@ -1,0 +1,107 @@
+FFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFF.FFF.FFF.F....FF.......FF........F [ 83%]
+.F....F.......                                                           [100%]
+=================================== FAILURES ===================================
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:102: AssertionError: assert ['closed at c...t test (9.1)'] == ['closed at c...t test (9.1)']
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:102: AssertionError: assert ['closed at c...t test (9.1)'] == ['closed at c...t test (9.1)']
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:110: AssertionError: assert ['ev5 iOS 3.4...printed', ...] == ['ev5 iOS 3.4...printed', ...]
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:124: AssertionError: assert {'ev1': ('can...as not read')} == {'ev1': ('can...t_fit', None)}
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('same sign, ...t read', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('same sign, ...t read', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...exclude zero')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...exclude zero')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('same sign, ...t read', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...exclude zero')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:208: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:218: AssertionError: assert 'retention was not read' == 'iOS cohorts ...0 to +5.23 pp'
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:240: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'... cohort days')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:240: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'... cohort days')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:240: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...ention table')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:240: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...ention table')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:276: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:276: AssertionError: assert ('cannot_say'...was not read') == ('same sign, ...t read', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:276: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...exclude zero')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:276: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...exclude zero')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:276: AssertionError: assert ('cannot_say'...was not read') == ('cannot_say'...ention table')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:282: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fi... to +4.56 pp')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:311: AssertionError: assert ('cannot_say'...was not read') == ('same sign, ...t read', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:311: assert ('cannot_say'...was not read') == ('cannot_say'...was not read")
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:311: AssertionError: assert ('cannot_say'...was not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:311: assert ('cannot_say'...was not read') == ('cannot_say'...was not read")
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:311: assert ('cannot_say'...was not read') == ('cannot_say'...was not read")
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:321: assert ('cannot_say'...was not read') == ('does_not_fi...was not read")
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('fits', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('fits', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('cannot_say'...e move floor')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('cannot_say'...e move floor')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('does_not_fit', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:360: AssertionError: assert ('cannot_say'...ere not read') == ('fits', None)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:386: AssertionError: assert ('cannot_say ...re not read)') == ('fits (iOS i... 2026-11-23)')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:386: AssertionError: assert ('cannot_say ...re not read)') == ('fits (iOS i... 2026-11-23)')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:386: AssertionError: assert ('cannot_say ...re not read)') == ('fits (iOS i...lls -49.40%)')
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:412: AssertionError: assert [''] == []
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:412: AssertionError: assert [''] == []
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:413: AssertionError: assert [] == ['ev1', 'ev2'... 'ev5', 'ev6']
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:417: ValueError: not enough values to unpack (expected 1, got 0)
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:546: AssertionError: assert ['cannot_say', 'cannot_say'] == ['same sign, ...ize not read']
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_gate_states_retention.py:555: AssertionError: assert ['cannot_say', 'cannot_say'] == ['same sign, ...ize not read']
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_rules.py:21: AssertionError: assert 'a Pass row gave problems: D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_rules.py:21: AssertionError: assert 'a Pass row gave problems: D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_rules.py:21: AssertionError: assert 'a Pass row gave problems: D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread' is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D16 installs statement'; the problems are: ['D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread']" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G4/pre_old/analyst-iv-diagnose/tests/test_rules.py:21: AssertionError: assert 'a Pass row gave problems: D16 condition 6: name `retention was not read` as not checked, in the words of gate.unread' is None
+=========================== short test summary info ============================
+FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]
+FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]
+FAILED tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits
+FAILED tests/test_gate_states_retention.py::test_each_event_of_the_six_week_table_reads_its_own_contrast
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-excluding-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-just-under-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-at-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-containing-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-just-over-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-at-zero]
+FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-and-a-down-contrast]
+FAILED tests/test_gate_states_retention.py::test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval
+FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-table-with-no-comparable-days]
+FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[the-total]
+FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-dimension-the-table-lacks]
+FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-crossed-scope]
+FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]
+FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-excluding-zero]
+FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-containing-zero]
+FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]
+FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-segment-the-table-lacks]
+FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention
+FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]
+FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-just-under-the-floor]
+FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-by-the-floor]
+FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-just-under-the-floor]
+FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[no-rate-term]
+FAILED tests/test_gate_states_retention.py::test_the_rate_terms_of_the_retention_headline_of_the_case
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[iOS-fell-with-the-fall]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-by-the-floor]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-under-the-floor]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[up-against-a-fall]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[up-under-the-floor]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-against-a-rise]
+FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[the-total]
+FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-fall]
+FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-rise]
+FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[no-days]
+FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]
+FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]
+FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]
+FAILED tests/test_gate_states_retention.py::test_the_blocker_of_an_event_without_a_contrast_says_what_would_clear_it
+FAILED tests/test_gate_states_retention.py::test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits
+FAILED tests/test_gate_states_retention.py::test_a_fall_of_retention_that_is_a_day_not_yet_over_is_no_finding
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:6:D16-free-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:15:D16-order-pass]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:17:D16-order-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:14:D16-campaigns-pass]
+51 failed, 35 passed, 129 deselected in 62.97s (0:01:02)

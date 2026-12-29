@@ -100,12 +100,12 @@ def shown(row):
 
 # What the case's ledger prints, in the order of the rank: per segment base, current, change, own
 # change %, share of the change %, contribution (points of the base total), base and current share
-# %; per crossed cell only the first five.
+# %. A crossed cell's contribution is its change over the whole base total: -289.0 / 5,688.7 =
+# -5.08 for iOS;US.
 COLUMNS = "base current change own share contribution share_base share_current".split()
 CASE_SPLITS = [
     pytest.param(
         "platform",
-        COLUMNS,
         [
             ("platform=iOS", 4048.1, 3559.7, -488.4, -12.07, 107.5, -8.59, 71.2, 68.0),
             ("platform=Android", 1640.6, 1674.7, 34.1, 2.08, None, 0.60, 28.8, 32.0),
@@ -114,7 +114,6 @@ CASE_SPLITS = [
     ),
     pytest.param(
         "country",
-        COLUMNS,
         [
             ("country=US", 2899.0, 2615.1, -283.9, -9.79, 62.5, -4.99, 51.0, 50.0),
             ("country=ROW", 2789.7, 2619.3, -170.4, -6.11, 37.5, -3.00, 49.0, 50.0),
@@ -123,23 +122,22 @@ CASE_SPLITS = [
     ),
     pytest.param(
         "(crossed)",
-        COLUMNS[:5],
         [
-            ("platform=iOS;country=US", 2503.6, 2214.6, -289.0, -11.54, 63.6),
-            ("platform=iOS;country=ROW", 1544.6, 1345.1, -199.4, -12.91, 43.9),
-            ("platform=Android;country=ROW", 1245.1, 1274.1, 29.0, 2.33, None),
-            ("platform=Android;country=US", 395.4, 400.6, 5.1, 1.30, None),
+            ("platform=iOS;country=US", 2503.6, 2214.6, -289.0, -11.54, 63.6, -5.08, 44.0, 42.3),
+            ("platform=iOS;country=ROW", 1544.6, 1345.1, -199.4, -12.91, 43.9, -3.51, 27.2, 25.7),
+            ("platform=Android;country=ROW", 1245.1, 1274.1, 29.0, 2.33, None, 0.51, 21.9, 24.3),
+            ("platform=Android;country=US", 395.4, 400.6, 5.1, 1.30, None, 0.09, 7.0, 7.7),
         ],
         id="crossed",
     ),
 ]
 
 
-@pytest.mark.parametrize(("dim", "columns", "expected"), CASE_SPLITS)
-def test_the_case_splits_by_platform_by_country_and_by_cell(case_splits, dim, columns, expected):
+@pytest.mark.parametrize(("dim", "expected"), CASE_SPLITS)
+def test_the_case_splits_by_platform_by_country_and_by_cell(case_splits, dim, expected):
     split = case_splits[dim]
 
-    got = [(row.seg, *(shown(row)[column] for column in columns)) for row in split.rows]
+    got = [(row.seg, *(shown(row)[column] for column in COLUMNS)) for row in split.rows]
     assert got == expected  # a share that is None is withheld under the share floor
     assert [row.rank for row in split.rows] == list(range(1, len(expected) + 1))
     # the cells add up to the (total) row, nothing lies beyond the top, the gross floor holds off

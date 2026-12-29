@@ -1,0 +1,79 @@
+== m1 on full
+9 failing; 9 failed, 264 passed in 36.37s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:15:D13-fail]
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:40:D13-clause-fail]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-statement]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-statement]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]
+== m1 on cut
+7 failing; 7 failed, 264 passed in 29.32s
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-statement]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-statement]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]
+== m2 on full
+8 failing; 8 failed, 265 passed in 30.57s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:13:D13-pass]
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:15:D13-fail]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]
+== m2 on cut
+7 failing; 7 failed, 264 passed in 33.11s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:13:D13-pass]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]
+== m3 on full
+5 failing; 5 failed, 268 passed in 28.45s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:13:D13-pass]
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:15:D13-fail]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]
+== m3 on cut
+4 failing; 4 failed, 267 passed in 32.28s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:13:D13-pass]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]
+   FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]
+== m4 on full
+3 failing; 3 failed, 270 passed in 33.70s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]
+== m4 on cut
+3 failing; 3 failed, 268 passed in 30.71s
+   FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]
+   FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]
+== baseline cut: completeness
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists _
+tests/test_completeness.py:29: in test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists
+    assert found == {
+E   AssertionError: assert {'battery': [...ants': 9, ...} == {'battery': [...ants': 9, ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'rows': 216} != {'rows': 218}
+E     {'fail': 139} != {'fail': 141}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_completeness.py::test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists
+1 failed in 0.15s
+done

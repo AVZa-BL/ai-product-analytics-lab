@@ -1,0 +1,12 @@
+0 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Androi | 1 failed, 32 passed in 19.94s
+1 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifte | 1 failed, 34 passed in 26.51s
+2 True test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise] | 1 failed, 36 passed in 27.50s
+3 True test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise] | 1 failed, 36 passed in 20.51s
+4 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail] | 1 failed, 98 passed in 27.28s
+5 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail] | 1 failed, 220 passed in 30.98s
+6 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail] | 1 failed, 221 passed in 30.26s
+7 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily] | 1 failed, 8 passed in 23.25s
+8 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass] | 1 failed, 214 passed in 29.77s
+9 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily] | 1 failed, 14 passed in 30.91s
+total 30
+exit 0

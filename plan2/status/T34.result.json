@@ -19,7 +19,7 @@
   "analyst-iv-diagnose/tests/test_verify_claims.py",
   "analyst-iv-diagnose/tests/test_claims_b.py"
  ],
- "collected_tests": 47,
+ "collected_tests": 60,
  "examples_passing": 106,
  "red_confirmed": true,
  "green": true,
@@ -235,15 +235,158 @@
    "change": "a declared age that the file holds no row of is read as a table with unreached cells",
    "caught_by": "tests/test_retention_pipeline.py::test_an_age_that_the_header_declares_and_the_file_has_no_row_of_is_refused",
    "caught": true
+  },
+  {
+   "change": "parts_sum_to_total: a failed retention sum keeps the checkable-with text of the breakdown",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "caught": true
+  },
+  {
+   "change": "parts_sum_to_total: a retention table with no segment column keeps the checkable-with text of the breakdown",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "caught": true
+  },
+  {
+   "change": "segment sums of the check: the cells of the window before the base are not read",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "caught": true
+  },
+  {
+   "change": "retention in the run: the cells of the base against the window before it are not added",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "caught": true
+  },
+  {
+   "change": "the looks count an interval of a retention cell on its exact float, so that a low of 0.0000000248 (printed 0.000000) is exceeded",
+   "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "caught": true
+  },
+  {
+   "change": "the looks count an event contrast on its exact float, so that a high of -0.0000000248 (printed 0.000000) is exceeded",
+   "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "caught": true
+  },
+  {
+   "change": "the looks read the ends of an interval at five decimals, not the six that are printed (a low of 0.0000005 is not exceeded)",
+   "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "caught": true
+  },
+  {
+   "change": "the looks read only the low end of an interval",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "caught": true
+  },
+  {
+   "change": "the looks read only the high end of an interval",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "caught": true
+  },
+  {
+   "change": "the looks cut the ends of an interval at six decimals in place of rounding half up",
+   "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "caught": true
+  },
+  {
+   "change": "an entry's number is rounded half to even in place of half up (the rounding that the looks share with every entry)",
+   "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the Question of a retention headline whose window no cohort has reached never names the cause (the denominator text is kept)",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a window with a cell that is blank and due, beside cells not yet observable, is called one that no cohort has reached",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-window-whose-only-reached-cohort-is-blank]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: a header with no retention keys is read as if it had them (the missing-keys Question is never returned)",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-file-and-a-header-without-retention-keys]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: an age after the headline's whose rate cannot be taken raises instead of being left out",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: any age whose rate cannot be taken, not only the headline's, makes the refusal of a retention headline",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the ledger Question names the retention table whatever the largest family of the ledger",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the declared ages in the ledger Question are always counted in the singular",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries-at-two-ages]",
+   "caught": true
+  },
+  {
+   "change": "diagnose: the segment values in the ledger Question are counted by column and not by (column, value)",
+   "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries]",
+   "caught": true
+  },
+  {
+   "change": "retention_tables ends with a line that is no entry's",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+   "caught": true
+  },
+  {
+   "change": "installs_table ends with a line that is no entry's",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "caught": true
+  },
+  {
+   "change": "installs_table begins with a line that is no entry's",
+   "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "caught": true
   }
  ],
  "cuts": [
   "tests/test_retention_pipeline.py, CLI test: the assertion 'mix effect (x100 = pp): -0.029900; reversal: yes' in the markdown was cut; the report test asserts the same substring of the same renderer, and the change that drops the --retention flag (cl1) is still caught by the CLI test without it.",
   "src/analyst_iv_diagnose/gates.py: the clause 'and not entry.withheld' in _retention_blockers was removed; a withheld entry has no text, so the text comparison already excludes it (the mutation that dropped it was equivalent until the clause was replaced by the comment 'a withheld entry has no text').",
   "tests/test_computed_table.py: NOT_YET and test_a_family_that_a_later_step_writes_is_refused_by_name were deleted; the retention family is now written, so the test could only assert the opposite of what the task adds.",
-  "the two contrast example rows of the rules file (D13) were not written: the verifier has no contrast frame and no definition-cited rule yet; evidence: the rule harness reports 99 + 7 = 106 examples instead of 108."
+  "the two contrast example rows of the rules file (D13) were not written: the verifier has no contrast frame and no definition-cited rule yet; evidence: the rule harness reports 99 + 7 = 106 examples instead of 108.",
+  "src/analyst_iv_diagnose/quality.py: the branch of _cells_complete for a table that is None ('no retention table was given', not_checkable) was cut, with the `| None` of its parameter: no run reaches it (a retention headline with no --retention file raises InputError before run_checks is called, and a header without the retention keys returns its 'missing' questions before it); a spy on _cells_complete saw no call with None, and no test ran the line (line coverage of the whole suite: 15 lines uncovered before, 14 after, no line of any other file lost).",
+  "tests/test_retention_pipeline.py: the installs_table assertion of the test that prints the tables was cut and the test renamed test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger; the report test asserts the same lines with the whole of its Installs section: a stray last line (X3) and a stray first line (X4) of installs_table are refused there, a stray last line of retention_tables (X2) is refused by the print test alone, so its Retention assertion stays, and so does the contrast table."
  ],
- "contract_changes": [],
+ "contract_changes": [
+  {
+   "name": "the checkable-with text of parts_sum_to_total on a retention table",
+   "was": "a retention table with no segment column, and one whose rows do not add, said the check needs 'a (total) row in the breakdown'",
+   "now": "no segment column: 'a segment column in the retention table'; rows that do not add: 'a retention table whose segment rows add to its all row'",
+   "why": "the breakdown's text named a file the run might not have, for a fault of the retention file"
+  },
+  {
+   "name": "a retention table that starts inside the window before the base week",
+   "was": "the rows of that window that the file lacks failed parts_sum_to_total, with a reason that named no fault, and withheld every movement, retention, installs and contrast figure",
+   "now": "the cells of the base against the window before it are missing, with no size and no sum; an absent row is not counted as a failure of the sum; the figures that need no older window are printed",
+   "why": "found in review: a file cut on 2026-11-12 or 2026-11-15 withheld the DAU headline"
+  },
+  {
+   "name": "an interval or a contrast 'excludes 0' for the looks",
+   "was": "the exact float of its ends was tested, so a low of 0.0000000248 (printed 0.000000, which the gate reads as not excluding zero) was counted in k",
+   "now": "the ends are read as the entries print them, at six decimals rounded half up, as the table, the ledger and the gate read them",
+   "why": "found in review: the looks line printed '1 of 1 looks exceeded' beside an interval that prints 0.000000 to 0.111225"
+  },
+  {
+   "name": "the Question of a retention headline whose window no cohort has reached",
+   "was": "'the retention at D7 cannot be taken: the denominator of <window> is 0, so no rate is defined', for any window with no cell to count",
+   "now": "when every cell of the total row at that age that the table holds in the base or the current window is not yet observable: 'the retention at D7 cannot be taken: no cohort of <window> has reached D7 by as_of <date>; use an earlier age or a later as_of'; a window with a blank cell that is due, or whose cells the file lacks, keeps the denominator text",
+   "why": "the denominator text did not say that the cohorts of the window have not reached the age by as_of, nor what clears it"
+  },
+  {
+   "name": "the Question of a ledger over its limit names the retention table",
+   "was": "'the ledger renders to N characters and the limit is 400,000; collapse the largest parts: analyst-iv-diagnose (...), header.md (...), brief.md (...)', naming the computed family as one file",
+   "now": "the same, and when the retention family is the largest family of the ledger, '; the retention table writes the most of analyst-iv-diagnose: it holds 41 segment values and 1 age; list fewer', from the segment values (column, value) of the table and the ages that the header declares",
+   "why": "a retention table of about 40 segment values stopped the run with a Question that named no input and no fix"
+  }
+ ],
  "deviations_from_task": [
   "tests/data/rules/retention_figures.json holds 7 rows, not 9: the two D13-contrast rows (export cells 67 and 68) were not written because the verifier has no F5 contrast frame and no D19 definition-cited rule until T36; examples passing are 99 + 7 = 106, not 108.",
   "The why of the two D2 rows was shortened to the verifier's message prefix ('D2 figure: -3.92 is not', 'D2 figure: 1 is not') because the rule harness compares a prefix.",
@@ -265,15 +408,20 @@
   "A retention headline on two weeks also gets history_short, five_percent_unreachable and retention_no_history from the one missing history; none is merged.",
   "prepare now raises InputError for a declared retention age that the file has no row of; a later task that adds a default for retention.ages must keep a default that the file holds.",
   "tests/test_parameters.py and tests/test_reasons_step5.py (earlier tasks) are not ruff-format clean; ruff check is clean. Left alone.",
-  "The parent renames the chat: a subagent has no session-title tool, so run /rename with the new title '✅ [done] <original title>' (never stack the prefix if it is already there)."
+  "The parent renames the chat: a subagent has no session-title tool, so run /rename with the new title '✅ [done] <original title>' (never stack the prefix if it is already there).",
+  "diagnose._too_large takes what the retention table holds (a string made by _what_it_holds) as its third argument; a later task that changes the families of the ledger must keep the retention family named 'retention'."
  ],
  "unverified": [
   "No real retention export was seen; the case's tables and the null rates of the installs table (copied from the contract) were not compared with another source.",
   "A table of 7-day cohorts through the pipeline: the week-cohort filter of the retention split is refused by no test (mutation d6).",
   "Several declared ages for the premise and for the headline range: no test declares two ages for either (mutations d8 and g4 are not refused).",
   "ratio_splits with a segment column value that has no cells in a window (a ZeroDivision edge) was not tried.",
-  "The sums of a segment column are checked for the current and base windows and the base and older pair only; nothing earlier.",
+  "The sums of a segment column are checked for the current and base windows and for the base and older pair as far as the file holds the older window; nothing earlier, and rows_complete reads the current and base windows only, so a hole in the window before the base is neither refused nor counted.",
   "A retention headline on six weeks was tried through prepare, not through a whole run with a model.",
-  "The hand-made changes are not exhaustive: 42 were made, 37 refused, 5 not (2 equivalent, 3 unreached by any test)."
+  "The hand-made changes are not exhaustive: 53 were made, 48 refused, 5 not (2 equivalent, 3 unreached by any test).",
+  "The cause of a retention headline's window that no cohort has reached is read window by window (base first) from the total row of the table; a headline age whose window has a blank due cell beside early ones keeps the denominator text, and a window with no cell at all in the file is not read as unreached.",
+  "The ledger Question names the retention table only when the retention family is the largest of its entries; the other families (installs, contrast, split) were never the largest in the tables tried (installs write about a fifth of the retention family per segment value), and no test has one of them largest.",
+  "Lines 375-376 (an event range that cannot be taken is left out) and 416 (a 7-day cohort that is none of the three windows is left out of the split) of diagnose.py are run by no test; they are not in this change.",
+  "G7: _cells_complete reads header.retention.ages[0] with a default of 1 and _retention_faults the ages (1, 7, 30) when header.retention is None: the same kind of unreachable arm (a table is read only with the header's retention keys), left as it is; the 7-day-cohort line of _cohorts in quality.py is run by no test (a week table is read through no pipeline test, as the Limits say)"
  ]
 }

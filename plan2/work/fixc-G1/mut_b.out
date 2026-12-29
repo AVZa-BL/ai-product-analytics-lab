@@ -1,0 +1,12 @@
+10 True test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statemen | 1 failed, 16 passed in 23.45s
+11 True test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric="Da | 1 failed, 408 passed in 33.88s
+12 True test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[the D1 of the label] | 1 failed, 31 passed in 22.01s
+13 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Androi | 1 failed, 32 passed in 25.56s
+14 True test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[D7] | 1 failed, 30 passed in 25.78s
+15 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:49:D19-contrast-fail] | 1 failed, 249 passed in 28.88s
+16 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the percent-in the fi | 1 failed, 27 passed in 20.90s
+17 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the ba | 1 failed, 18 passed in 20.85s
+18 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days of the windo | 1 failed, 21 passed in 18.54s
+19 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the first day-in the  | 1 failed, 24 passed in 20.80s
+total 30
+exit 0

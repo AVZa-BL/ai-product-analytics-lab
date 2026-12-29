@@ -1,0 +1,92 @@
+[
+ {
+  "id": "tests/R3-05",
+  "lens": "tests",
+  "task": "T34",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "quality.py line 244 (`_cells_complete` with `table is None`) is dead from the pipeline and is executed by no test.",
+  "evidence_reviewer": "Coverage: line 244 uncovered. A retention headline with no retention file raises `InputError: headline: retention needs --retention FILE` before run_checks is called, so the branch cannot be reached through the CLI. Nothing else calls `_cells_complete`.",
+  "fix_suggested": "Delete the branch (or the `table is None` parameter handling) and keep the InputError as the only guard.",
+  "skeptic_evidence": "quality.py:244 (`_cells_complete` with table None) is hit by none of the 46 test files I ran. Its only caller is _partial_window, and run_checks is called only from diagnose.py:184. Probe dead5.py spied on _cells_complete: a retention headline with no retention file raises InputError 'headline: retention needs --retention FILE' before run_checks. A retention headline whose header lacks the retention keys returns 'missing' questions from the header reader. In both cases the spy recorded 0 calls with table None, so the branch is unreachable through the pipeline.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-06",
+  "lens": "tests",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "Rows 15 (D13 FAIL, fixture weekcohorts) and 40 (D13-clause FAIL, fixture case) repeat the matrix cells [weekcohorts-none] and [case-daily] of test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows. They guard nothing the matrix does not.",
+  "evidence_reviewer": "idrows.py compares the two rows with the matrix cells: same text, fixture, ok and why; they differ only in `cites`. Cut proof on a copy (copy5, rows 15 and 40 deleted, 44 rows left): mutation T36-23 (any of the three installs clauses stands whatever the ledger holds) was caught by 9 tests in the sandbox and by 7 in the copy (the 7 matrix rows); T36-24 (1), T36-25 (3) and T36-26 (2) failed the same counts as in the full tree. No other mutation of the 44 fails either row. test_rules.py still passes on the other rows and test_completeness fails only on `rows` 207 != 209 and `fail` 133 != 135 (the other keys, including every contract example, are identical). The writers' own Step 5 cut the same repetition from test_event_frames.",
+  "fix_suggested": "Delete rows 15 and 40 from tests/data/rules/retention_words.json and set rows 207 and fail 133 in tests/test_completeness.py (and the counts in the T36 section prose: 209 to 207 rows, 135 to 133 fail). Rows 12 and 13 equal the diagonal matrix cells too but are contract example sentences: keep them.",
+  "skeptic_evidence": "Probe idrows.py: the matrix cells (weekcohorts,none) and (case,daily) of test_the_installs_clause_is_the_one_that_the_ledger_allows have the same text, fixture, ok and why as rows 15 (id D13) and 40 (id D13-clause) of retention_words.json. I made a copy with the two rows deleted and ran four mutations of verify_binding._filter/_installs_allowed on test_rules.py plus test_retention_words.py. Failing tests, full tree against cut tree: clause never refused 9 vs 7, daily/none swapped 8 vs 7, never daily 5 vs 4, never none 3 vs 3. The two rows only fail alongside matrix rows; nothing is lost. The cut tree fails test_completeness only on rows 207 != 209 and fail 133 != 135. The rows were added deliberately by T36 as per-refusal rows, so this is a house-rule duplicate, not a broken test.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-07",
+  "lens": "tests",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "test_completeness pins `rows: 209` as well as `pass: 74` and `fail: 135`; rows is their sum.",
+  "evidence_reviewer": "In a copy I deleted one row of tests/data/rules/contrast.json: the test failed on both `rows` (208) and `fail` (134). With the `rows` key removed from both dicts in the copy, the test still failed on `fail`. A second key breaks together with the first and guards nothing more.",
+  "fix_suggested": "Drop the `rows` key (line 30) from the expected and the counted dict.",
+  "skeptic_evidence": "In a copy with two Fail rows deleted, test_completeness fails on both {'rows':207} and {'fail':133}. With the 'rows' key removed from both dicts it still fails on 'fail', and it passes once fail is set to 133. rows == pass + fail for any set of rows, because every row has a boolean ok, so the key can never fail alone.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-08",
+  "lens": "tests",
+  "task": "T34",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "refuted",
+  "claim": "In test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger the first two assertions (retention_tables and installs_table of the case against RETENTION_B and INSTALLS_B + NULL_RATES) repeat the Retention and Installs lines of test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log. Only the contrast_table assertion (six-week table) is unique.",
+  "evidence_reviewer": "Both tests assert the same two constants for the same case(): the report test through section(markdown, 'Retention') / section(markdown, 'Installs'), the other by calling tables.* directly (render_markdown calls those functions). In a copy (copy6) I deleted the two assertions and `diagnosis = case()`: mutations T33-8, T33-9, T33-10, T33-11, T33-12, T34-d1, T34-t1 and T34-t3 are still caught (4, 4, 4, 4, 2, 5, 1 and 1 failures; the print test still fails on T33-8..11 through its contrast assertion). In the full matrix the print test is never the only failing test of the pipeline file under any of the 80 + 42 mutations. Unverified: a bug that only the direct call sees, not the render, which I could not make by a one-line change.",
+  "fix_suggested": "Delete lines 715-716 (the two assertions) and the `diagnosis = case()` line of that test, and rename it to say it prints the contrast table of the six-week table.",
+  "skeptic_evidence": "Not a pure repeat: the first assertion (retention_tables == RETENTION_B) is the only guard against a trailing stray line. The report test checks only a prefix: section(markdown,'Retention')[:len(RETENTION_B)] == RETENTION_B. Mutation X2 (retention_tables returns [*lines, 'stray']) on a copy with the two assertions deleted gives 0 failures in 326 tests across test_retention_pipeline, tables, report_sections, report, computed_table and gate_states_retention. On the full tree exactly one test fails, the print test. Deleting lines 715-716 as suggested would lose that guard. Only the installs_table assertion is redundant: mutation X3 (trailing 'stray' in installs_table) is also caught by the report test's strict equality. That leaves one nit.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-09",
+  "lens": "tests",
+  "task": "T33",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cohorts.py",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "Row [before-the-table-or-near-its-ends] of test_an_event_without_a_whole_week_on_each_side_has_no_contrast is never the one that catches anything, and its event ids are asserted again at pipeline level.",
+  "evidence_reviewer": "Under the 80 T33 mutations plus one of mine (the before side widened by a week, caught only by [exactly-one-week-before]) this node never fails; 97 of 98 T33 nodes fail under some mutation. Deselecting it gives the same line coverage for tests/test_cohorts.py over cohorts.py (315 lines hit, lost none) and readers/retention.py (99 lines hit, lost none). The guard it exercises (`if days < CONTRAST_MIN_DAYS: return None`) is needed (removing it fails 40 tests), but the other rows of the test and the pipeline tests (T34 test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side: 'the other four events have no 7 days'; T35 test_each_event_of_the_six_week_table_reads_its_own_contrast: ev1 and ev2 'too few') assert ev1, ev2, ev3 and ev6 of set C. Unverified: a hand-made change that only this row would catch; I did not find one.",
+  "fix_suggested": "Delete the row, or keep it and say in the section why (it names the ends of the table at unit level). Weak cut: no mutation was found that makes it the sole catcher.",
+  "skeptic_evidence": "I ran 11 of my own mutations of event_contrast (weeks as max, before side only, after side only, no state guard, no size guard, abs, last=cohort_start, first=cohort_end, min days 0, +1 on the before side, round) on tests/test_cohorts.py. None is caught by [before-the-table-or-near-its-ends] alone. The only mutation that fails it is `if days < 0` (the CONTRAST_MIN_DAYS guard removed), and [two-weeks-no-event] fails too. The same ev1, ev2, ev3 and ev6 are asserted without a contrast at pipeline level: test_retention_pipeline.py:306 compares the whole contrast family with only ev4 and ev5, and test_gate_states_retention.py:116 reads the fits of C. It is a weak cut: absence of a unique catcher cannot be proven, and the row does name the real events at unit level.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ }
+]

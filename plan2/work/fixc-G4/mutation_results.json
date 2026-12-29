@@ -1,0 +1,104 @@
+[
+ {
+  "i": 0,
+  "task": "T35",
+  "change": "_pp rounds half to even again (the old format)",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-negative-tie-is-rounded-away-from-zero]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-after-an-even-digit-is-rounded-up-too]"
+  ],
+  "n_failed": 3,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-after-an-even-digit-is-rounded-up-too]"
+ },
+ {
+  "i": 1,
+  "task": "T35",
+  "change": "_pp truncates in place of rounding half up",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]",
+   "tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "tests/test_gate_states_retention.py::test_each_event_of_the_six_week_table_reads_its_own_contrast",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-excluding-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-just-under-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-at-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-containing-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-just-over-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-at-zero]",
+   "tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-and-a-down-contrast]",
+   "tests/test_gate_states_retention.py::test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-negative-tie-is-rounded-away-from-zero]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-after-an-even-digit-is-rounded-up-too]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-figure-that-rounds-to-zero-has-no-sign]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]",
+   "tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]",
+   "tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-excluding-zero]",
+   "tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-containing-zero]",
+   "tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]",
+   "tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention",
+   "tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+   "tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-by-the-floor]",
+   "tests/test_gate_states_retention.py::test_the_rate_terms_of_the_retention_headline_of_the_case",
+   "tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]",
+   "tests/test_gate_states_retention.py::test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits",
+   "tests/test_gate_states_retention.py::test_a_fall_of_retention_that_is_a_day_not_yet_over_is_no_finding"
+  ],
+  "n_failed": 30,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_a_fall_of_retention_that_is_a_day_not_yet_over_is_no_finding"
+ },
+ {
+  "i": 2,
+  "task": "T35",
+  "change": "_pp gives a zero its sign (+0.00 or -0.00)",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-figure-that-rounds-to-zero-has-no-sign]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]"
+ },
+ {
+  "i": 3,
+  "task": "T35",
+  "change": "_pp writes a positive figure without its plus sign",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "tests/test_gate_states_retention.py::test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-after-an-even-digit-is-rounded-up-too]",
+   "tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention"
+  ],
+  "n_failed": 5,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention"
+ },
+ {
+  "i": 4,
+  "task": "T35",
+  "change": "the total is read from the split of its age (it has none) in place of the movement of its age",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age"
+  ],
+  "n_failed": 1,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age"
+ },
+ {
+  "i": 5,
+  "task": "T35",
+  "change": "the total's detail names the wrong age or interval: reads the interval of the base window",
+  "caught": true,
+  "failed": [
+   "tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age"
+  ],
+  "n_failed": 1,
+  "tail": "FAILED tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age"
+ }
+]

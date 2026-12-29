@@ -11,7 +11,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from typing import Final, Literal
 
@@ -571,8 +571,10 @@ def contrast_unread(ledger: Ledger, scope: str) -> str:
 
 
 def _pp(text: str) -> str:
-    """A change in points, from the fraction of 1 the entry holds: 0.029156 is `+2.92`."""
-    return f"{Decimal(text) * 100:+.2f}"
+    """A change in points, from the fraction of 1 the entry holds: 0.029156 is `+2.92`. Rounded
+    half up, as the entries are, and a zero has no sign."""
+    points = (Decimal(text) * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return f"{points:+.2f}" if points else "0.00"
 
 
 def _level(text: str) -> str:

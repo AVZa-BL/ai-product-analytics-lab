@@ -490,6 +490,25 @@ def test_scopes_given_by_hand_add_their_series_and_the_looks_that_they_make(case
     assert [b.text for b in gates.blockers if b.code in RANGE_BLOCKERS] == [five(12), NO_LOG]
 
 
+@pytest.mark.parametrize(
+    ("seg", "least", "greatest"),
+    [
+        pytest.param("country=US", "-2.40", "4.28", id="US"),
+        pytest.param("country=ROW", "-1.50", "4.04", id="ROW"),
+    ],
+)
+def test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest(
+    case, seg, least, greatest
+):
+    """The twelve weekly changes of each country, as percents of the week before at two decimals:
+    counted from the case's weekly sums apart from the code, as CASE_SCOPES has the platforms'."""
+    computed = case.computed
+
+    rank = series_range(METRIC, "W1", seg, "additive", computed.daily[seg], computed.windows).rank
+
+    assert (f"{float(rank.low) * 100:.2f}", f"{float(rank.high) * 100:.2f}") == (least, greatest)
+
+
 def test_a_change_on_the_edge_is_not_a_look_that_exceeded(case):
     windows = case.computed.windows
     edge = series_range(METRIC, "W1", "platform=Edge", "additive", weeks(*FALLING), windows)

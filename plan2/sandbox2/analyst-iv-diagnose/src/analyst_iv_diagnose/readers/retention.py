@@ -13,6 +13,13 @@ from analyst_iv_diagnose.periods import PeriodError, parse_day
 from analyst_iv_diagnose.readers.table import Table
 
 _MAX_PROBLEMS = 20  # a refusal keeps this many individual problems (InputError.problems)
+# What a table may hold before a row is read: the distinct values of its segment columns, together.
+# The ledger writes every one (4,300 to 5,300 characters each at one age on the smallest table), so
+# about 70 fill its 400,000 characters whatever the columns; and the computing before that check
+# grows with the square of the values (300 values in a column take 2 seconds, 2,400 take 2
+# minutes; 60 values in each of 20 columns take 21 seconds on 60 days of cohorts). 60 values in
+# one column still fit.
+_MAX_SEGMENT_VALUES = 60  # `all` not counted
 _FIXED: Final = ("cohort_start", "cohort_end", "age", "age_unit", "cohort_size", "retained")
 # Python's own reader of numbers takes +5, 1_000 and the digits of other scripts, so a count is
 # matched whole against this grammar first; fifteen digits is far above any count of players.
@@ -59,6 +66,7 @@ def read_retention(table: Table, header: Header) -> RetentionTable:
         if name not in columns:
             raise InputError(f"{file}: has no column named {name}")
     segment_columns = tuple(name for name in columns if name not in _FIXED)
+    _refuse_too_many_values(table, segment_columns)
     cells: list[Cell] = []
     problems: list[str] = []
     found = 0
@@ -77,6 +85,23 @@ def read_retention(table: Table, header: Header) -> RetentionTable:
         raise InputError(message, problems=problems)
     assert grain is not None  # the table has a row, and none of its rows had a problem
     return RetentionTable(segment_columns=segment_columns, cells=tuple(cells), cohort_grain=grain)
+
+
+def _refuse_too_many_values(table: Table, segment_columns: tuple[str, ...]) -> None:
+    """Raises InputError for a table whose segment columns hold more distinct values (a column's
+    `all` left out) than the limit above."""
+    held = {
+        name: {row[table.header.index(name)] for row in table.rows} - {"all"}
+        for name in segment_columns
+    }
+    total = sum(len(values) for values in held.values())
+    if total > _MAX_SEGMENT_VALUES:
+        most = max(held, key=lambda name: len(held[name]))
+        raise InputError(
+            f"{table.file}: its segment columns hold {total} distinct values (the most in {most}:"
+            f" {len(held[most])}); the limit is {_MAX_SEGMENT_VALUES} in all; group the small ones"
+            " into one value of their column, so that its rows still add to the all row"
+        )
 
 
 def _read_row(

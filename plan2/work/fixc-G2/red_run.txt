@@ -1,0 +1,32 @@
+FFFFFFFFFFFF.....F..F                                                    [100%]
+=================================== FAILURES ===================================
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:271: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs an interval that holds 0'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:271: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs an interval that holds 0'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:271: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs an interval that leaves out 0'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:271: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs the interval entries of the declared segment cited'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:271: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs an observable cell'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:285: assert "no problem begins with 'D8 range phrase form'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:285: assert "no problem begins with 'D8 range phrase form'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:285: assert "no problem begins with 'D8 range phrase form'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:310: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:310: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:310: assert "no problem begins with 'D10 both effects'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py:310: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D19 distinguishable from sampling noise: it needs an observable cell'; the problems are: []" is None
+/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rules.py:21: assert "no problem begins with 'D10 refused phrase'; the problems are: []" is None
+=========================== short test summary info ============================
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, hyphenated]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the wording against an interval that holds 0]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]
+FAILED tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]
+FAILED tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]
+FAILED tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[3 of 3]
+FAILED tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 7]
+FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]
+FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]
+FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]
+FAILED tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:52:D19w-cell-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:55:D10-written-fail]
+14 failed, 7 passed, 249 deselected in 25.59s

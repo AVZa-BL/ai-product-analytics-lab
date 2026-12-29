@@ -1,0 +1,11 @@
+test_rules: 210 passed in 23.93s
+test_harness: 16 passed in 18.58s
+test_verify_reasons: 63 passed in 16.97s
+test_verify_figures: 186 passed in 18.11s
+test_each_form: 496 passed in 17.49s
+test_completeness: 1 passed in 0.16s
+test_parameters: 22 passed in 0.05s
+test_rank: 49 passed in 15.14s
+test_gate_seeds_retention: 3 passed in 49.90s
+test_gate_seeds: 3 passed in 49.56s
+ALLDONE

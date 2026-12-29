@@ -1,0 +1,1256 @@
+{
+ "G1": {
+  "group": "G1",
+  "findings": [
+   {
+    "id": "rules/R3-01",
+    "outcome": "fixed",
+    "note": "A retention sentence must now write the age it declares as D<n>. Refusals: 'D19 writes no age: the sentence declares D1 and writes it as `D1`...' (covers 'Retention of installs fell', 'Next-day', 'd1', 'W1', a fullwidth digit) and 'D19 the age written is D<k>; the sentence declares D<n>' (D7, D30, D01). The two-ages and N-day refusals are unchanged. Writing the same declared age twice is allowed: the rule is that the set of written ages equals the declared one. Tests: two D19-age Fail rows in retention_words.json, and a test over a two-age ledger (D7 sentence writing D7 passes; writing D1 is refused) that catches an age compared with a constant."
+   },
+   {
+    "id": "rules/R3-05",
+    "outcome": "fixed",
+    "note": "_retention now treats a sentence that cites a contrast entry as a retention sentence whatever metric it declares (metric none included), so it must cite the definition entry. Added the requested Fail row, D19-contrast: the Pass sentence of contrast.json row 21 with metric none and no definition. What I allowed: a sentence of another metric may still cite installs, relation and event entries (the installs statement of F4, a product action, the 'where' rows), so those do not make a retention sentence. Retention-family entries carry a metric key, and D5 already refuses a mismatched metric or age. Contrast entries carry no metric key, so the contrast entry was the only way round."
+   },
+   {
+    "id": "rules/R3-06",
+    "outcome": "fixed",
+    "note": "The installs statement is parsed with named groups (INSTALLS keeps its name, because verify_reasons imports it). New _statement reads each slot against the installs entries of the series: percent against change_pct with the sign of fell or rose, days against days_below_base or days_above_base, window length against window.length_days, first day against first_day_*_base. Each mismatch is a 'D13 frame slot: ...' line. It runs in the filter of an event sentence, in a standalone 'where' sentence and in a product-action clause (new _installs; verify_reasons.py is untouched). Tests: a test of 12 rows (4 slots in 3 places: the filter, on its own, in an action) and the Pass row D13-installs-all (series 'all', segment none). Existing Pass rows cover the true statement on case and on rise. Not read: the series words and the 'day'/'days' noun."
+   },
+   {
+    "id": "rules/R3-08",
+    "outcome": "fixed",
+    "note": "_SHIFTED is now r'\\bshifted towards?\\b' (IGNORECASE kept, so 'Shifted' was already covered). One Fail row D10-towards ('Installs shifted towards iOS: its share of installs fell ...'). Not added: 'moved toward(s)', because the contract list names only 'shifted toward S'. No separate Pass row for an honest 'towards': the Pass and Fail rows share one pattern."
+   },
+   {
+    "id": "G1-extra: contract D10 Pass 2",
+    "outcome": "fixed",
+    "note": "The age rule refused the contract's own example 'The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.', which declares D1, cites the definition and writes no D<n>. The row and its paired Fail now end ' at D1.'. This is a contract change. Two earlier tests also asserted shape-only behaviour and were changed: test_event_frames ('F4 with an installs statement that rose' on a fell ledger now expects D13 frame slot) and test_verify_binding ('a relation carries the headline's metric' no longer declares an age)."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused (new, 12 rows: percent, days below the base week, days of the window, first day, each in the filter, on its own and in a product action): guards the slot reading of the installs statement",
+   "tests/test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages (new, 2 rows): guards that the age written is the declared one, with a Pass for D7 and a Fail for the label's D1",
+   "tests/data/rules/retention_words.json: D19-age x2 (no age; D7 for D1), D19-contrast (metric none, no definition), D13-installs-all Pass (series all, segment none), D10-towards Fail; rows 4 and 5 (Pass 2 of D10 and its Fail) now end ' at D1.' (46 -> 51 rows; 75 Pass, 139 Fail in all rules data)",
+   "tests/test_completeness.py: counts 209/74/135 -> 214/75/139 rows; forms 487 and marker variants 9 unchanged",
+   "tests/test_event_frames.py: the F4 'rose' case on a fell ledger now expects 'D13 frame slot' (was None: it asserted shape-only behaviour)",
+   "tests/test_verify_binding.py: 'a relation carries the headline's metric' declares no age (its frame-only text cannot write D<n>)"
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4155 passed in 118.09s (0:01:58)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T36",
+    "change": "D10: `audience` no longer asks for the shares",
+    "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Android grew.]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D10: `shifted toward` no longer asks for the shares",
+    "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifted toward Android.]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D10: `shifted toward` allowed for a share that stayed the same (<= made <)",
+    "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D10: `shifted toward` allowed for a falling share (the sign test removed)",
+    "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: the definition entry need not be cited",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: two ages allowed",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: the age may be written N-day",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: a ledger with no installs entry allows the daily clause",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: the installs of every segment count, not those of the frames' series",
+    "caught_by": "test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+    "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: a sentence that writes another age than it declares is met",
+    "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[the D1 of the label]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: a sentence that writes no age is met",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D19-age-fail]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: the age a sentence must write is D1, whatever it declares",
+    "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[D7]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D19: a sentence that cites a contrast entry is no retention sentence (only the metric makes it one)",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:49:D19-contrast-fail]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the percent is not read against change_pct",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the percent-in the filter]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the days are not read against days_below_base or days_above_base",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the length of the window is not read against window.length_days",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days of the window-in the filter]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the first day is not read against first_day_below_base or first_day_above_base",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the first day-in the filter]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the side that the statement says (below or above) is always below",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: a statement that rose is read with the sign of a fall",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: a statement that fell is read with the sign of a rise",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the entries of every segment are read, not those of the series",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: a sentence that declares no segment reads the entries of no series",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: a statement outside the filter of an event sentence is not read",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-on its own]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: a sentence with an event is never read outside its frames (a product action)",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in an action]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the clause of the filter is not read slot by slot",
+    "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D13 installs: the length of the window is not among the entries that are read",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "D10: `shifted towards` is not `shifted toward`",
+    "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:51:D10-towards-fail]",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+   "sandbox2/analyst-iv-diagnose/tests/test_retention_words.py",
+   "sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+   "sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+   "sandbox2/analyst-iv-diagnose/tests/test_event_frames.py",
+   "sandbox2/analyst-iv-diagnose/tests/test_verify_binding.py",
+   "plan2/sections/T36.tpl.md",
+   "plan2/sections/T36.md",
+   "plan2/sections/T36.red.txt",
+   "plan2/work/T36/mutations.json",
+   "plan2/status/T36.result.json",
+   "plan2/status/fixc-G1.log"
+  ],
+  "tasks_touched": [
+   "T36"
+  ],
+  "sections_regenerated": [
+   "T36 (template re-expanded with tools/embed.py, exit 0, moved over sections/T36.md; red run re-made into sections/T36.red.txt: 76 failed, 676 passed; INCLUDE lines now 13-19 and 89-166; check_sections --latest-per-file 0 problems, stale_terms 0, check_deps 39 as before, section_state T36: 18 quoted blocks equal the sandbox, 0 differ)"
+  ],
+  "contract_changes": [
+   "D19, the age that a retention sentence writes: the sentence writes the age it declares as D<n> (repeating it is allowed) and no other. No D<n> ('Next-day', 'd1', 'W1', a fullwidth digit, nothing) is refused as 'writes no age', and another age as 'the age written is D<k>; the sentence declares D<n>'. The contract states only 'writes one age'.",
+   "D19/F5, which sentence is a retention sentence: any sentence that cites a contrast entry is one, whatever metric it declares (the contrast entries carry no metric key), and so must cite the definition entry. Installs, relation and event entries do not make a sentence a retention sentence.",
+   "D13, the installs statement (in the filter of an event sentence, as a standalone 'where' sentence, and in a product-action clause): read slot by slot against the installs entries of the series (percent with the sign of fell or rose, days below or above, days of the window, first day), not by shape. The series is taken from the frame or the declared segment, not from the words.",
+   "contract 8.2, D10 row, Pass 2: the example sentence 'The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.' must end ' at D1.' and so must the Fail beside it (same sentence without the definition). As written it declares an age it does not write.",
+   "D10: 'shifted toward' and 'shifted towards' are the same form; 'moved toward(s)' is not read."
+  ],
+  "cuts": [
+   "no Pass row for an honest 'shifted towards' and no row for 'moved toward(s)': one pattern serves both spellings, and the Fail row of 'towards' and the Pass row of 'toward' both run it; 'moved toward' is not in the contract's list",
+   "no separate test of the series words of the installs statement: the series is not read from the words, because D5 already refuses another segment's name",
+   "the T36 test_event_frames case 'F4 with an installs statement that rose' kept but now expects D13 frame slot (the Pass of a true rose/above statement stays in the rules rows on the 'rise' fixture)"
+  ],
+  "unverified": [
+   "Contract lines contradicted: contract 8.2, D10 row, Pass 2 (and the Fail beside it) writes no D<n> although it declares D1. The contract text and the example export ground/oracle-reuse/data/examples.json still hold the sentence without ' at D1.', so 'every example has a row of the same text' holds for 163 of 164 until the contract is changed. I did not edit the contract or the export.",
+   "The contract's statement that a sentence 'writes one age' (D19) is read here as 'writes exactly the age it declares'; the contract does not state that.",
+   "The installs statement is read against the ledger's installs entries of the series, not the cited ones: a true statement that drops the cite of window.length_days is not refused for it (probe p19). The series words of the statement and the 'day'/'days' noun after the window length are not compared.",
+   "A frame-only sentence of an event or a relation on a retention headline cannot write D<n>, so if it declares an age it is refused and the message tells the model to declare none. No model was run to see whether it does.",
+   "The product-action clause is slot-read by verify_binding._installs only; verify_reasons._statements still checks its shape. verify_reasons.py was not edited.",
+   "Recorded outputs that this change makes different and that the lead re-records: T36 section Step 4 pass counts (41 and 711, re-expanded by me), the README of T37 (4,136 tests, 209 rows, 74 Pass, 135 Fail), T37 results quoting those numbers; the 164-example claim and any export check on D10 Pass 2. I did not run the replay, the gate or assemble.",
+   "I did not run the T37 section's own commands; the whole suite is 4155 passed and ruff check and format check are clean for the files I changed.",
+   "The 62 mutations of T36 (44 + 18 new; 12 of the old ones re-run on the new text with their caught_by updated) are hand-made and not exhaustive. 'moved toward(s)', 'the same share' phrasings and a series named in the text but not the declared one were not tried."
+  ],
+  "final_json_notes": [
+   "No change needed for T36 in final.json: the files I changed (verify_binding.py, test_event_frames.py, test_verify_binding.py, test_retention_words.py, test_completeness.py, retention_words.json) are already in T36's Create/Modify lists, and no file was added or deleted.",
+   "T37 (README, tests count): its recorded counts (4,136 tests, 209 rows, 74 Pass and 135 Fail) need to be reset to 4,155 tests, 214 rows (75 Pass and 139 Fail); nothing in final.json changes."
+  ],
+  "notes_for_later_tasks": [
+   "T37 README (sandbox2/analyst-iv-diagnose/README.md line 12 and line 155) and the T37 template line 84 quote 4,136 tests, 209 rows, 74 and 135: the lead must reset them to 4,155 tests, 214 rows, 75 Pass and 139 Fail (test_retention_words.py now has 8 tests of 38 rows, retention_words.json 51 rows). The README says nothing of the D19 age rule or the installs-statement reading, so no sentence of it is false.",
+   "The chat title already starts with the done prefix ('✅ [done] AI analyst agent for data insights'), so I left it as it was.",
+   "Anything that writes a sentence that declares an age (draft prompts, replays, examples) must write D<n>; check the recordings of T37 and any later replay that has a frame-only sentence with age declared.",
+   "verify_binding.py gained _statement, _installs, _event_of and the PERCENT group of INSTALLS; a later task that re-quotes verify_binding.py must take this version."
+  ]
+ },
+ "G2": {
+  "group": "G2",
+  "findings": [
+   {
+    "id": "rules/R3-02",
+    "outcome": "fixed",
+    "note": "Decision (a). verify_claims._distinguishable now looks up the retention cell_state entry of the cited interval's own keys in the LEDGER (not cited) and refuses `distinguishable from sampling noise` and `not distinguishable ...` when it reads provisional or not_yet_observable: `D19 distinguishable from sampling noise: it needs an observable cell (<id> reads <state>): write the interval without `distinguishable``. `binomial noise only` alone is not refused. One Fail row on the new data variant `lag1` (retention.lag_days 1, every cell provisional) plus one Pass row on `lag1` (interval with binomial noise only) and the negation case in the new parametrized test. Probe p16 now refused."
+   },
+   {
+    "id": "rules/R3-03",
+    "outcome": "fixed",
+    "note": "Decision (b). `distinguishable` needs both ends of the cited newcombe entries on one side of 0 and `not distinguishable` needs the interval to hold 0, read from the printed text as the gate does (Fraction(low.text) > 0 or Fraction(high.text) < 0; a withheld end is skipped, no crash); the interval entries cited are filtered to the sentence's declared segment (seg == declared, `all` for none), so the total's interval beside an iOS sentence is refused (`the interval entries of the declared segment cited`); `not-distinguishable` (hyphen) is now read as the negation (before it read as the positive phrase). Registered phrase list NOT extended. One parametrized Fail test of 5 cases, one test for an interval above 0, one for a withheld end. Probe p14 refused for the sign, segment and hyphen cases."
+   },
+   {
+    "id": "rules/R3-04",
+    "outcome": "fixed",
+    "note": "Decision (c). The D10 rules now also fire when the sentence's own text holds `mix effect(s)` or `rate effect(s)` in any case: in verify_claims._read (word class mix_and_rate, trigger `_EFFECT_WORDS` on the normalised text, before compounds are registered) and in verify_binding._mix_rate (both effects, dimension for cited effects, `marginal`; trigger regex on the raw text with the quotations of cited brief paragraphs removed via _without_quotations, so a premise sentence quoting a brief that asks 'is it a mix effect' is not refused; the both-effects line says `it cites none`). Citation-only trigger kept for words legitimate elsewhere (D10-no-effect Pass row stays Pass). Fail row `D10-written` plus a 5-case parametrized test and a premise-quote guard. Probe p10 first cases now refused."
+   },
+   {
+    "id": "rules/R3-10",
+    "outcome": "fixed",
+    "note": "Decision (d). The looks range phrase pattern names its slots (k, m); _faults compares the first number with the looks k entry and the second with the looks m entry (float compare, when the entry is cited and not withheld) before the `counted` shortcut, so `7 of 3`, `3 of 3`, `7 of 7 looks exceeded` against k 3, m 7 are refused with `D8 range phrase form: ... writes K 7, but the `k` entry reads 3`; the same inside the distinguishable sentence. The Pass rows (D19-lifecycle with the true phrase, K of M with no range entry, item 22 b) stay green. Three-case parametrized Fail test plus two lines in test_verify_claims.py (whose old sentences '1 of 2 looks' moved to the case's '3 of 7')."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell (5 cases: negation vs interval leaving out 0, hyphenated negation, wording vs interval holding 0, total's interval beside an iOS sentence, negation in a provisional cell on lag1): guards R3-02 and R3-03",
+   "tests/test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it: guards that both ends are read (interval above 0)",
+   "tests/test_retention_words.py::test_a_withheld_end_of_the_interval_says_nothing_of_its_sign: guards that a withheld end does not crash the sign test (guard, passes before the fix)",
+   "tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order (7 of 3, 3 of 3, 7 of 7): guards R3-10",
+   "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one (5 cases: mix, rate, plural and capitals, a list word singular and plural): guards R3-04 in both checks",
+   "tests/test_retention_words.py::test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own: guard against refusing a premise sentence for the words of the brief it quotes (passes before the fix)",
+   "tests/data/rules/retention_words.json rows 52-55: D19w-cell Fail and Pass on lag1, D19w-segment Pass (iOS, not distinguishable, true looks phrase), D10-written Fail (51 -> 55 rows, 22 Pass 33 Fail)",
+   "tests/recipes.py: data variant lag1 (retention.lag_days 1: every cell provisional); docstring fifteen -> sixteen variants",
+   "tests/test_completeness.py: pinned counts rows 218, pass 77, fail 141",
+   "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series: looks sentences moved to the case's 3 of 7 and two lines added (7 of 3 with k and m cited, M 4 with a range entry and m) refused with FORM"
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4175 passed in 159.73s (0:02:39)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T36",
+    "change": "cell state not read (provisional cells stand for distinguishable)",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "cell state read for the wording only, not its negation",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "sign test turned round",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "only the upper end of the interval read for its sign",
+    "caught_by": "test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it (first survivor, then added)",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "only the lower end of the interval read for its sign",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "interval entries of any segment stand for the declared one",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "not-hyphen-distinguishable read as the positive wording",
+    "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, hyphenated]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "first number of the looks phrase not compared with the looks k",
+    "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 7]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "second number of the looks phrase not compared with the looks m",
+    "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[3 of 3]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "each number compared with the other slot's entry",
+    "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "a looks phrase citing both looks entries is not compared (counted shortcut first)",
+    "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "written effect words do not trigger the word list of D10 (claims)",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "claims trigger words are the mix ones only",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "claims trigger words are the singular only",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list, plural]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "written effect words do not trigger the binding D10 rules",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "binding trigger reads the singular only",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "binding trigger is case sensitive",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "binding trigger reads mix effect only, not rate effect",
+    "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "binding trigger reads the words of the brief a premise sentence quotes",
+    "caught_by": "test_retention_words.py::test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "printed ends of a withheld interval read for their sign",
+    "caught_by": "test_retention_words.py::test_a_withheld_end_of_the_interval_says_nothing_of_its_sign",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/recipes.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_claims.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G2.log"
+  ],
+  "tasks_touched": [
+   "T36"
+  ],
+  "sections_regenerated": [
+   "T36 (T36.md re-expanded from T36.tpl.md with embed.py, exit 0; T36.red.txt re-made on the T35 commit 10b44fe tree: 91 failed, 681 passed; INCLUDE ranges now lines=13-19 and lines=104-196; check_sections --latest-per-file 0 problems; stale_terms 0)"
+  ],
+  "contract_changes": [
+   "(a) D19 provisional cells (R3-02): the committed contract says `distinguishable from sampling noise` is 'allowed with the interval entries cited' (silent on cells; design says with provisional cells no distinguishable wording is allowed). Now refused, and its negation too, when the retention cell_state of the interval's cell, read from the LEDGER, is provisional or not_yet_observable; the interval may still be printed with `binomial noise only`.",
+   "(b) D19 reading against the interval (R3-03): `distinguishable` needs both ends of the cited newcombe entries on one side of 0, `not distinguishable` needs the interval to hold 0 (printed 6-decimal text decides, as hypotheses._decide); the interval entries cited must be those of the declared segment (seg=all stands only for no declared segment); `not-distinguishable` is read as the negation; the registered phrase list is not extended with synonyms. The committed contract names the entries to cite and says nothing of what they must read.",
+   "(c) D10 on written words (R3-04): the committed D10 row says the words are 'refused in a sentence about a rate or a mix effect' (read as: citing one). Now also when the sentence's own text holds `mix effect(s)` or `rate effect(s)` in any case (the brief's quoted words in a premise sentence excluded): word list of mix_and_rate, both effects of one split cited, dimension named for cited effects, `marginal`. Words legitimate elsewhere (`not in what players do`) stay citation-triggered.",
+   "(d) D8/D19 looks phrase slots (R3-10): `K of M looks exceeded` is checked for its numbers: K must equal the looks k entry and M the looks m entry when cited (also inside the distinguishable sentence). Item 22 (b) (the phrase stands without a range entry when k and m are cited) is kept.",
+   "Committed contract lines that the code now contradicts or exceeds and that the lead may want to word: the D19 row (retention and lifecycle) 'allowed with the interval entries cited', section 4.6 on provisional cells, the D10 row 'Refused in a sentence about a rate or a mix effect', and the D8 range-phrase row (K of M): none was edited here."
+  ],
+  "cuts": [
+   "None cut. Considered and not added: a hyphen alternative in the binding trigger (`mix-effect`), because no row or test needs it (named under unverified); a test that pins the `it cites none` text (a message-only change, the mutation of dropping it is not guarded)."
+  ],
+  "unverified": [
+   "Synonyms of the wording are not read (lead decision b): `chance`, `sampling error`, `statistically`, `excludes zero`, and negations other than the registered `not distinguishable` / `not-distinguishable` (for example `isn't distinguishable`) still pass.",
+   "The binding-side D10 trigger reads the raw text with the brief's quotations removed, so a hidden character or a hyphen inside `mix effect` / `rate effect` (`mix-effect`) can evade the both-effects, dimension and marginal rules there; the claims-side word list reads the normalised text and is not affected.",
+   "A reasons/hypothesis sentence cannot say `a mix effect` without citing both effects of one split (the rule now applies to it); whether this blocks a sentence a model wants to write was not run.",
+   "The prompt in draft.py does not teach the new D19 reading (cell state, interval sign, declared segment) or the looks slots in words; no model was run against the new rules.",
+   "Probe p10 also showed list gaps that belong to other findings and closed lists and were not touched: `only`, `just`, `exclusively`, `wholly`, `completely`, `simply`, `mainly` before `a mix effect`, `no mix effects` plural, and the reversal form with `both of the platforms` / `both platform`.",
+   "The cell lookup builds the cell_state location from the interval entry's own keys; a ledger with no cell_state entry for it reads as observable. A split by country was not run. The mutation `or 'none'` in the both-effects message is not guarded by a test.",
+   "gate.sh, the replay (record_replay/replay_plan) and assemble were not run (lead's job); check_imports was not run. `ruff format --check src tests` reports tests/test_parameters.py and tests/test_reasons_step5.py as unformatted (earlier tasks, unchanged by G2; ruff check is clean).",
+   "check_deps.py: 39 missing, the known 39, no new hit. check_headers on verify_claims.py: 0 problems (verify_binding.py has no origin header).",
+   "The README numbers are not chased. Whole suite is 4175 passed; T36 now collects 131 tests of its own and holds 82 mutations."
+  ],
+  "final_json_notes": [
+   "No change to T36's modifies_existing or depends_on in final.json: every file G2 touched (verify_claims.py, verify_binding.py, recipes.py, test_verify_claims.py, test_retention_words.py, test_completeness.py, data/rules/retention_words.json) is already in T36's Create or Modify lists, and no new file is created.",
+   "T36's collected_tests in the result record is now 131 (was 111) and its mutations 82 (was 62), if final.json carries those numbers."
+  ],
+  "notes_for_later_tasks": [
+   "Rows of the data files are now 218 (77 Pass, 141 Fail); tests/data/rules/retention_words.json has 55 rows (22 Pass, 33 Fail); tests/test_retention_words.py holds 14 tests of 54 rows; whole suite 4175 passed. README sentences that name these numbers (rows 214, Pass 75, Fail 139; 8 tests of 38 rows; 4155) must be reset by the lead.",
+   "T36 is still the last quoter of verify_binding.py, verify_claims.py, recipes.py, test_verify_claims.py, test_retention_words.py, test_completeness.py and retention_words.json: a later task that edits them must re-quote its version. T37.md was not re-expanded by G2.",
+   "tests/recipes.py gains the data variant lag1 (retention.lag_days 1, every cell provisional); the red file T36.red.txt was re-made so its Step 2 shows 91 failed, 681 passed, and the two rows and one case that run on lag1 stop at KeyError: 'lag1' there (the recipe comes with Step 3).",
+   "The chat was not renamed: the session of this run is the parent's (its title already starts with the done prefix, and the parent is still working), so no prefix was added and none stacked."
+  ]
+ },
+ "G3": {
+  "group": "G3",
+  "findings": [
+   {
+    "id": "pipeline/R3-01",
+    "outcome": "fixed",
+    "note": "A retention table whose first cohort lies inside the before window (start 2026-11-12 or 11-15 on set C) no longer fails parts_sum_to_total or withholds the DAU headline, the retention cells, the installs and the contrast. Cause: segment_sum returned False for a cohort row of the older pair (base against before) that the file does not hold, and rows_complete does not read that window. Fix: the W0 cells moved from the pipeline into cohorts.older_cells (same _cells function over the shifted windows). A cohort of the older window that has no row is a blank cell, so the cell is `missing`. cohort_size_base is None unless every cohort of that window is held. segment_sum is None (not read) for such a pair, and an absent row is no fault of the sum. A row that is there and does not add up still fails, also beside a hole, and an absent row of the base week still fails. quality._segment_sums and diagnose._with_retention use older_cells. parts_sum_to_total has its own checkable-with text for the retention case: 'a segment column in the retention table' and 'a retention table whose segment rows add to its all row'. Test: test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count (T34, set C cut at 2026-11-12) asserts the check passes, there is no segment_sum_failed blocker, DAU change_pct is -7.99, the W1 cells are whole and the W0 cells are missing with no size and no sum. Verified red on the pre-T34 tree (it fails there) and on the old sources (parts_sum_to_total 'failed' instead of 'passed'). Verified green on the whole suite."
+   },
+   {
+    "id": "numbers/R3-02",
+    "outcome": "fixed",
+    "note": "event_contrast now takes the most whole weeks that the table holds on both sides: the largest w, from the weeks the span allows down to ceil(7/7) = 1, such that every cohort of both sides is held (view.holds). A hole outside the nearest week shortens the contrast and no longer ends it, and 7-day cohorts take w cohorts a side (_View.cohorts splits a whole-week window into week cohorts). A blank, provisional or not-yet-observable cell inside the chosen window still gives no contrast, and the smaller window is tried for an absent row only. The blocker text 'fewer than 7 comparable cohort days a side' is still true and unchanged, and T35's contrast_unread gate states are unchanged and true. Tests: test_the_weeks_each_side_are_the_most_that_both_sides_hold extended with a-hole-in-the-second-week-before and a-hole-in-the-second-week-from (both give 7 days); new parametrized test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side (three cohorts a side gives 21 days, two gives 14, a start that no cohort starts on gives None). All rows were red before the fix (None) and are green after it."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds (new, 8 rows). It guards the older pair on set C: a whole older week is whole; a table starting at the base week has no older cells; a table starting inside the older week, or lacking one total row or one segment row of it, gives missing cells with no size and no sum; a row that is there and does not add up still fails, also beside a hole; an absent row of the base week still fails.",
+   "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold (changed, 4 to 6 rows). It adds a hole in the second week before the event and a hole in the second week from it, both giving 7 days.",
+   "tests/test_cohorts.py::test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side (new, 3 rows). It guards week cohorts: 3 cohorts a side gives 21 days (1/5 against 1/2), 2 gives 14 days (3/20 against 7/20), and a start that no cohort starts on gives no contrast.",
+   "tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count (new). It guards the pipeline on set C cut at 2026-11-12: parts_sum_to_total passes, there is no segment_sum_failed blocker, DAU change_pct is -7.99, the W1 cells equal expected_cells(), the W0 cells are missing, and there is no W0 cohort_size_base or segment_sum entry.",
+   "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total (changed). It gains two assertions on the checkable-with text of the failed retention sum and of a table with no segment column. check_of is a new helper and `checked` is built on it."
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4189 passed in 150.85s (0:02:30)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T33",
+    "change": "segment_sum: the older pair's leniency for an absent row also covers the base window of the run",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "segment_sum: a cohort of the older window that lacks a row gives True, not None",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "segment_sum: the older pair is not lenient, an absent row of its older window fails the sum",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "segment_sum: an absent row of the older window ends the sum with None, hiding a row that does not add up",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "retention_cells: the older cell says the cohort size of its older window although a cohort of it is absent",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "older_cells: the cells are built also for a table that starts at the base window",
+    "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-at-the-base-week]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: only the weeks of the span are tried, a hole beyond the nearer weeks stops the contrast",
+    "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: the cohorts from the event are not asked to be there",
+    "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-from]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: the cohorts before the event are not asked to be there",
+    "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: a window of whole weeks of 7-day cohorts holds only its first cohort",
+    "caught_by": "tests/test_cohorts.py::test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side[three-cohorts]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: no lower bound on the weeks tried",
+    "caught_by": "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast[before-the-table-or-near-its-ends]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "parts_sum_to_total: a failed retention sum keeps the checkable-with text of the breakdown",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "parts_sum_to_total: a retention table with no segment column keeps the checkable-with text of the breakdown",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "segment sums of the check: the cells of the window before the base are not read",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "retention in the run: the cells of the base against the window before it are not added",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cohorts.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T33/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T33.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G3.log"
+  ],
+  "tasks_touched": [
+   "T33",
+   "T34"
+  ],
+  "sections_regenerated": [
+   "T33 (re-expanded from T33.tpl.md with tools/embed.py: exit 0, its Step 4 now records 111 passed, and its Step 2 failing run re-run on the pre-T33 tree and unchanged)",
+   "T34 (not re-expanded: it is UNSAFE. The fenced bodies of quality.py, diagnose.py and tests/test_retention_pipeline.py were patched from the sandbox by a `python3 -I` script, the prose was edited by hand in both T34.md and T34.tpl.md, the Step 5 first paragraph was written with embed.do_mutations (46 changes, 41 refused, 5 by no test), T34.red.txt was re-recorded and its block in T34.md replaced (43 failed, 5 passed), and the Step 4 line '488 passed' became 489 with its progress dots and the [59%] mark adjusted by hand)"
+  ],
+  "contract_changes": [
+   "No change to the design or the contract was needed: I read the contract's contrast rule as the review does. w is the largest whole number of weeks such that the table holds every one of the 7w cohort days before the start and from it. A smaller w is tried only for an ABSENT row, and a blank or not-yet-observable cell inside the larger window still gives no contrast, as the existing tests pin.",
+   "Lead to update: the contract CONTRACT.md item 19 text about the W0 cells (they are now cohorts.older_cells, not a pipeline construction from shifted windows) and about segment_sum ('over the rows that are present': it is None for an older pair that lacks a cohort row of its older window, and cohort_size_base is None there).",
+   "The retention case of parts_sum_to_total now has its own 'checkable with' texts: 'a segment column in the retention table' and 'a retention table whose segment rows add to its all row'. The breakdown text 'a (total) row in the breakdown' is kept for the additive case. A table of the committed contract or design that quotes the retention text should say so.",
+   "The T33 and T34 result.json files carry the same changes under contract_changes (older_cells, event_contrast weeks, the checkable-with text, the table that starts inside the window before the base week)."
+  ],
+  "cuts": [
+   "None. Nothing was cut and no existing test was removed. The new rows of the older-pair test that catch no mutation alone (the-table-holds-the-window-before, a-total-row-of-the-window-before-is-absent, a-segment-row-of-the-window-before-is-absent, a-row-that-is-there-and-does-not-add-up-still-fails) were kept as the behaviour rows of the finding. They were not leave-one-out tested, and I did not check whether any of them could be cut."
+  ],
+  "unverified": [
+   "Not run, as the brief says: the replay, the gate, assemble. The recorded outputs of RUN markers in T34 Step 4 that depend on counts were patched by arithmetic and not run at the T34 state of the tree: the 5-file run reads 489 passed (the later tasks have changed those files, so the sandbox cannot reproduce it) and the rules run is unchanged at 137. The lead's replay re-records them. T33's outputs came from embed and are real.",
+   "No real retention export was seen. A table of 7-day cohorts was tried on a typed table in test_cohorts.py, and a table that starts inside the window before the base week was tried through the pipeline on set C cut at 2026-11-12 only; no week-cohort table goes through the pipeline. Start dates 11-15 and 11-18 were checked by hand with the review's probe script, not by a test.",
+   "rows_complete (_retention_faults) still reads only the base and current windows, so a hole in the window before the base is neither refused nor counted (stated in the T34 Limits).",
+   "When a failed check withholds, the W1 cells whose rows are absent still print partial figures as before. This change did not touch that.",
+   "The blank or not-yet-observable fallback to a smaller contrast window was not added: only an absent row falls back. If the lead wants more fallback, the contract decides.",
+   "`ruff format --check` flags two files (tests/test_parameters.py, tests/test_reasons_step5.py) that are not mine and were already unformatted; the gate uses `ruff check`, which is clean. My own hunks were formatted.",
+   "The chat was not renamed to '✅ [done] ...': this is one step of a workflow whose chat belongs to the lead, as T33 and T34 recorded earlier.",
+   "Whole suite: 4189 passed, 150.85s, run on the final state of the sandbox. The lead's '4,136' is out of date; this change adds 14 tests (13 rows in test_cohorts.py and 1 in test_retention_pipeline.py)."
+  ],
+  "final_json_notes": [
+   "none: T33 still owns cohorts.py and test_cohorts.py, T34 still owns quality.py, diagnose.py and test_retention_pipeline.py as the last quote of each, and no later task needs to quote them again. modifies_existing and depends_on do not change. check_sections is clean (151 blocks, 0 problems), stale_terms has 0 hits, and check_deps still reports the 39 known hits (no new one)."
+  ],
+  "notes_for_later_tasks": [
+   "T35 and later: the gate states (contrast_unread) and the blocker text 'fewer than 7 comparable cohort days a side' are unchanged and still true. The contrast now exists in more cases (a hole beyond the nearest weeks, 7-day cohorts), so an example that expected no contrast for such a table would need a fresh look; the whole suite incl. rules, replays and end-to-end passes with no change.",
+   "cohorts.older_cells(table, header, windows) is the one place that builds the W0 cells, and segment_sum can be None for an older cell; code that reads `cell.segment_sum is False` must keep that exact test, as quality._segment_sums does. An entry of the W0 cell may now lack cohort_size_base and segment_sum (printed n/a, no entry).",
+   "The replay re-records T34 Step 4's 5-file run (489 passed) and any later count-dependent output; the T33 section already holds 111 passed."
+  ]
+ },
+ "G4": {
+  "group": "G4",
+  "findings": [
+   {
+    "id": "numbers/R3-01",
+    "outcome": "fixed",
+    "note": "Reproduced: _pp('0.012250') gave +1.22, ('0.020450') +2.04, ('-0.000040') -0.00, ('0.000000') +0.00. hypotheses._pp now quantizes the figure at two decimals with ROUND_HALF_UP and writes a zero as 0.00 with no sign, and an explicit + only for a positive figure. The class is every figure in points that the words of a fit print (the contrast's change and both ends of its interval, the segment's change and interval, the rate term and the net change), since _pp is the one formatter. Other helpers of hypotheses.py: _level only normalises text (no rounding), _signed only prefixes the installs entry's own printed text, and the floors and the decision (_decide, _read_rate_term, _read_installs) read Fraction(entry.text), so nothing else rounds. The same f-string pattern exists outside T33-T37 and was not fixed: gates.py 422 and 761 and verify_gates.py 40 (p_min with :.4f, which rounds half to even where the p4 entry rounds half up; it needs 31 earlier changes). It is recorded in T35's Limits and in status/T35.result.json unverified."
+   },
+   {
+    "id": "numbers/R3-03",
+    "outcome": "fixed",
+    "note": "Reproduced on the six-week table with every interval and contrast set to low 2.48e-8: k went from 3 to 8 though every entry prints 0.000000. computed_table now counts a retention interval and an event contrast as exceeded from the figure the entry prints (new _written helper, which number_fact also uses, and _excludes_zero: six decimals, half up, a zero unsigned), so the looks agree with the table, the ledger and the gate. The rate-term floor in hypotheses._read_rate_term was NOT reproduced as a split: it already reads Fraction(term.text) and Fraction(net.text), the printed six decimals, so it is not changed. Checked before it got stricter: whole suite (rule rows, forms, replays, end-to-end) 4200 passed, and the case's own looks are unchanged (two weeks 3 of 7, six weeks 5 of 10 are asserted by the existing looks test)."
+   },
+   {
+    "id": "tests/R3-04",
+    "outcome": "fixed",
+    "note": "The scope == 'all' branch of _read_segment_rate is reachable (fit(ledger, rate_moves_with_movement, scope='all', event=None, headline_kind='additive') on set B gives 'same sign, size not read' with 'all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp'; tables.fit_line passes scope 'all' for a sentence with no segment and no event). A test now runs it. The test covers an existing branch, so it was green before; its guard is shown by two mutations (reading the total from the split, which it has not; reading the base window's cell), both caught."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_gate_states_retention.py::test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign (new, 5 rows: 0.012250 -> +1.23, -0.012250 -> -1.23, 0.020450 -> +2.05, -0.000040 -> 0.00, 0.000000 -> 0.00, read through the interval ends of a contrast fit against a movement of the other sign): guards rule 3.4 for the words of a fit (half up, no signed zero)",
+   "tests/test_gate_states_retention.py::test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age (new, 1 row): guards the all-scope branch of _read_segment_rate on the case (same sign, size not read, 'all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp')",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero (new, 5 rows: around zero k 3; low 2.48e-8 k 3; high -2.48e-8 k 3; low 5e-7 k 8; high -5e-7 k 8; every W1 interval and every contrast of the six-week run set by hand, k is the 3 series alone or 8 with 3 intervals and 2 contrasts): guards that the looks count the six-decimal figure that is printed"
+  ],
+  "red_confirmed": false,
+  "green": true,
+  "suite_summary": "4200 passed in 136.25s (0:02:16)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T35",
+    "change": "the points of a fit are rounded half to even again, as f-string formatting does (a tie after an even digit prints one hundredth low)",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+    "caught": true
+   },
+   {
+    "task": "T35",
+    "change": "the points of a fit are cut at two decimals in place of rounded half up",
+    "caught_by": "test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+    "caught": true
+   },
+   {
+    "task": "T35",
+    "change": "the points of a fit give a zero a sign (+0.00 and -0.00)",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]",
+    "caught": true
+   },
+   {
+    "task": "T35",
+    "change": "the points of a fit write a positive figure with no plus sign",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+    "caught": true
+   },
+   {
+    "task": "T35",
+    "change": "the total of the case is read from the split of its age, which it has not, in place of the movement of its age",
+    "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+    "caught": true
+   },
+   {
+    "task": "T35",
+    "change": "the total of the case is read from the cell of the base window against the one before it, in place of the current against the base",
+    "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks count an interval of a retention cell on its exact float, so that a low of 0.0000000248 (printed 0.000000) is exceeded",
+    "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks count an event contrast on its exact float, so that a high of -0.0000000248 (printed 0.000000) is exceeded",
+    "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks read the ends of an interval at five decimals, not the six that are printed (a low of 0.0000005 is not exceeded)",
+    "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks read only the low end of an interval",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks read only the high end of an interval",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the looks cut the ends of an interval at six decimals in place of rounding half up",
+    "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "an entry's number is rounded half to even in place of half up (the rounding that the looks share with every entry)",
+    "caught_by": "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_states_retention.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T35/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T35.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G4.log"
+  ],
+  "tasks_touched": [
+   "T34",
+   "T35"
+  ],
+  "sections_regenerated": [
+   "none re-expanded (T34 and T35 are UNSAFE). T35: the fenced bodies of hypotheses.py and test_gate_states_retention.py (its last quotes) were replaced by a script that copies the sandbox text, the saved failing run was re-made (sections/T35.red.txt: 57 failed, 35 passed; template INCLUDE lines 55-107 -> 61-119; the md block re-made with embed's own include), the prose was edited by hand in section and template alike (18 tests of 54 rows -> 20 of 60, two table rows, Step 3 sentence, Step 5 class sentence and count 31 -> 37, one Limits bullet). T34: the bodies of computed_table.py and test_retention_pipeline.py (its last quotes) replaced the same way, sections/T34.red.txt re-made (48 failed, 5 passed), prose edited in section and template (24 tests of 41 rows -> 25 of 46, one table row, Step 3 sentence, Step 5 class text, count 46 -> 53 and 41 -> 48 refused, one Limits bullet). A scratch expansion of both templates differs from the sections only in blocks that a later task quotes again and in the recorded 'N passed' lines. check_sections --latest-per-file: 0 problems; stale_terms: 0; check_deps: 39 (no new hit); no changed file has an Origin header."
+  ],
+  "contract_changes": [
+   "Clarification for item 24 or later of section 14: the looks of 4.11 count an interval or a contrast as exceeded when the figure that its entry PRINTS (six decimals, half up, a zero unsigned) lies above or below 0, not the float it was computed from; a low of 0.0000000248 is printed 0.000000, which the table shows and the gate (Fraction(low.text) > 0) reads as not excluding zero, so it is not counted. The committed contract says only 'an interval or a contrast that excludes 0' (line 268 of the committed contract), which does not contradict this but is ambiguous. Also recorded in status/T34.result.json contract_changes. Rule 3.4 (half up, no signed zero) is already in the contract; the points in the words of a fit now follow it, so no contract change is needed for that."
+  ],
+  "cuts": [],
+  "unverified": [
+   "red_confirmed is false on purpose: of the 11 rows added, 7 failed before the fix for the right reason (the 5 _pp rows: '+2.04' for '+2.05' and so on, and the 2 looks rows with a low or a high of 2.48e-8: k 8 for 3). The other 4 passed before the fix by design: 3 looks rows that guard against over-correction (around zero, and a low or a high that prints as 0.000001) and the all-scope row, which covers a branch that already worked (finding tests/R3-04) and whose guard is shown by mutations 5 and 6 of T35. All 11 fail in the tree before their own task (T33 resp. T34 commit): 6 in the T35 red run, 5 in the T34 red run.",
+   "The recorded RUN outputs that these rows make false and that the lead's replay re-records: T35 Step 4 first RUN (tests/test_gate_states_retention.py tests/test_report_sections.py: 101 passed in the section, 107 at T35 after +6 rows); T34 Step 4 first RUN (tests/test_retention_pipeline.py test_computed_table.py test_report_sections.py test_verify_claims.py test_claims_b.py: 489 passed in the section, 494 at T34 after +5 rows). The T35 test_rules RUN (158) and the T34 test_rules RUN are not changed by this group (an earlier mismatch with later rows, 219 and 137, is not mine). The README counts (4136 -> 4200 tests in this sandbox after G1 to G4) are the lead's.",
+   "The same half-to-even formatting exists outside T33-T37 and was not fixed: gates.py 422 and 761 and verify_gates.py 40 print p_min with :.4f (1/32 prints 0.0312 against the p4 entry 0.0313; needs 31 earlier changes). Recorded in T35 Limits and status/T35.result.json unverified; the reviewer did not raise it separately.",
+   "No real retention table was seen; how often a real table has an interval end within 5e-7 of zero is not measured (the reviewer estimated about 1e-5 per interval and did not measure it). The decision to count the printed figure rather than the exact float is mine (the exact float does exclude zero, so counting it was defensible); it is recorded as a clarification of 4.11, and the committed contract text is ambiguous but not contradicted.",
+   "The rate-term floor of hypotheses._read_rate_term was not changed because it already reads the printed six decimals (Fraction(term.text), Fraction(net.text)); no probe shows a split there. tables.fit_line reads a sentence with no event as an additive headline (hard-coded), so for a ratio or retention headline the scope == 'all' fit is read through the additive path; the new test covers the additive path only.",
+   "ruff format --check reports tests/test_parameters.py and one other earlier file as not formatted; both are older than this group and untouched (ruff check is clean).",
+   "Not run, by instruction: the replay, the gate and assemble. check_headers.py was not run because no changed file has an Origin header."
+  ],
+  "final_json_notes": [
+   "No change to final.json is needed: computed_table.py and test_retention_pipeline.py stay in T34 (modifies_existing and created), hypotheses.py and test_gate_states_retention.py stay in T35; the new test code uses only code that exists at its task (Interval from cohorts.py is T33, a dependency of T34; fit, read, contrast, movement and prepared are in the T35 file itself)."
+  ],
+  "notes_for_later_tasks": [
+   "T36 and later: hypotheses.py is quoted last by T35 and computed_table.py by T34; this group changed both, and neither is quoted again after. hypotheses._pp now writes 0.00 for a zero and +/-X.XX otherwise, rounded half up; any later sentence or example that copies a fit's detail line sees the same figure as the table at a tie. computed_table has a new private _written(klass, value) that number_fact and _excludes_zero share.",
+   "The lead re-records T34 Step 4 (489 -> 494 passed) and T35 Step 4 (101 -> 107 passed) in the replay; the README's test count is the lead's.",
+   "Item 24 or later of the scratch contract section 14 should note that the looks count printed figures (see contract_changes).",
+   "The chat title already starts with the done prefix, so it was left as it is (a subagent does not rename its parent's chat)."
+  ]
+ },
+ "G5": {
+  "group": "G5",
+  "findings": [
+   {
+    "id": "fence/R-fence-02",
+    "outcome": "fixed",
+    "note": "Reproduced here: 300 segment values in a column took 1.8 s, 600 5.9 s, 1,200 20 s, 2,400 126 s, each ending in exit 5; 80 columns of 2 values 1.8 s. Fixed in the reader (T33) with ONE constant, _MAX_SEGMENT_VALUES = 60, over the distinct values of all segment columns together (`all` not counted); more is an InputError that gives the count, names the column with the most values and the limit, and says to group the small ones into one value so the rows still add to `all`. The lead's two caps (values per column, columns) were measured and rejected: 60 values x 20 columns took 21.5 s on 60 days of cohorts, 60x60 45 s at 14 cohorts, so two caps do not bound the time. With the total cap every shape measured runs in 3 s or less (60 values in one column: 0.5 s at 60 days, 1.8 s at 730 days; 30x2 0.5 s; 1 value x 60 columns at 365 days 3.1 s). 60 is the largest round number that fits the ledger on the smallest table (one age: 66 values on 7-day cohorts, 72 on day cohorts). Because every shape is now fast, item (3) (index segment_sum or cache the ledger parse in contrast_unread) was not needed and not done, so there is no before/after for it; the before figures are the ones above. Boundary test: 60 in a column passes, 30+30 in two columns passes, 61 in a column refused, 2+59 in two columns refused (names c1)."
+   },
+   {
+    "id": "pipeline/R3-02",
+    "outcome": "fixed",
+    "note": "Three parts. The reader refusal (above). diagnose._too_large (T34) now names the cause when the retention family writes the most of the ledger: '; the retention table writes the most of analyst-iv-diagnose: it holds 60 segment values and 1 age; list fewer' (ages in the plural, values counted as (column, value) pairs); it adds nothing when a brief or another family is the largest (the long-brief row). The 60 segment values over six weeks of install days case is a table inside the reader limit that still overflows the ledger, and the question now names it. README Limits (T37) has one new bullet with the limit, why, and the within-limit overflow."
+   },
+   {
+    "id": "pipeline/R3-04",
+    "outcome": "fixed",
+    "note": "A retention headline whose base or current window has no cohort that reached the age by as_of now says 'the retention at D1 cannot be taken: no cohort of 2026-11-23..2026-11-29 has reached D1 by as_of 2026-11-24; use an earlier age or a later as_of'. The cause is named only when EVERY total-row cell of the window at that age is not yet observable (base window first); a due blank cell keeps the old denominator text (one test row guards that, and the mutation `in states` instead of `== {not_yet_observable}` is caught by it)."
+   },
+   {
+    "id": "tests/R3-03",
+    "outcome": "fixed",
+    "note": "Baseline coverage confirmed three unrun branches of diagnose.py (the _NEEDS_RETENTION branch, the retention refusal Question branch, the except ValueError of _retention_reads; lines shifted by one from the lead's numbers). One parametrized test with 4 rows asserts the returned question or the movement ages: header without retention keys (full text), unreached window (new cause), blank due cohort (denominator text kept), and an age after the headline's with no rate that is left out while the run goes on. Each branch has a mutation that fails it (branch disabled, raise instead of continue, any age instead of the headline's). T34's red run was re-recorded: 54 failed, 6 passed, 130 deselected (was 48 and 5); the extra pass is the long-brief row, which expects no cause."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit (new, 4 rows, plus helper spread): 60 in a column and 30+30 in two columns are read; 61 in a column and 2+59 in two columns are refused with the exact message (count, column with the most values, limit). Guards the boundary, the sum over columns, `all` not counted, the column named. File now 7 tests of 29 rows (was 6 of 25).",
+   "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out (new, 4 rows, plus helpers without_retention_keys and blanked): missing-keys Question text; unreached-window cause text; due blank cohort keeps the denominator text; an age after the headline's with no rate is left out (movement ages {1}). Covers the three branches no test ran and the new R3-04 wording.",
+   "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family (new, 3 rows, plus helper sixty_countries_over_six_weeks): '60 segment values and 1 age', '... and 2 ages', and no cause for a 400,000-character brief. File now 27 tests of 53 rows (was 25 of 46); import `timedelta` added.",
+   "T34's red run (sections/T34.red.txt and its block in T34.md) re-made from the commit before T34: 54 failed, 6 passed, 130 deselected; every new test fails pre-T34 for the right reason (no retention reading at all: empty question list, KeyError 'breakdown', unpack of no question). T33's red run is unchanged (collection errors only) and was checked to be identical apart from timing."
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4211 passed in 132.13s (0:02:12) (baseline before this group: 4200 passed; +11 rows = 4 reader + 7 pipeline)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T33",
+    "change": "a table with exactly 60 distinct segment values is refused (limit read as at least 60)",
+    "caught_by": "test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "the `all` of each segment column is counted as a value of it",
+    "caught_by": "the same test, the sixty-values rows",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "only the column with the most values is counted against the limit, not the columns together",
+    "caught_by": "the same test, sixty-one-values-in-two-columns",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "the refusal names the first segment column and not the one with the most values",
+    "caught_by": "the same test, sixty-one-values-in-two-columns (names c1)",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "the limit is never applied",
+    "caught_by": "the same test, sixty-one-values-in-a-column",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the cause of an unreached window is never named (cause = str(error))",
+    "caught_by": "test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "a window with a due blank cell beside early cells is called unreached (`in states` for `== {not_yet_observable}`)",
+    "caught_by": "the same test, a-window-whose-only-reached-cohort-is-blank",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the _NEEDS_RETENTION branch is disabled (a header with no retention keys is read as if it had them)",
+    "caught_by": "the same test, a-retention-file-and-a-header-without-retention-keys",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "an age after the headline's whose rate cannot be taken raises instead of being left out",
+    "caught_by": "the same test, an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "any age, not only the headline's, makes the refusal of a retention headline (`if True` for `age == spec.ages[0]`)",
+    "caught_by": "the same test, the left-out-age row",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the too-large Question blames the retention table whatever the largest family",
+    "caught_by": "test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the ages in the too-large Question are always counted in the singular",
+    "caught_by": "the same test, sixty-countries-at-two-ages",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "the segment values in the too-large Question are counted by column and not by (column, value)",
+    "caught_by": "the same test, sixty-countries",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_reader.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T33/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T33.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G5.log"
+  ],
+  "tasks_touched": [
+   "T33",
+   "T34",
+   "T37"
+  ],
+  "sections_regenerated": [
+   "T33 (tpl prose edited, re-expanded with embed.py, exit 0, moved over; RUN now 115 passed)",
+   "T37 (re-expanded with embed.py, exit 0, moved over; diff against the old section is the one README bullet)"
+  ],
+  "contract_changes": [
+   "Input limit (not in the committed contract's limits): a retention table whose segment columns hold more than 60 distinct values together (`all` of a column not counted) is refused by readers/retention.py with an InputError: '<file>: its segment columns hold N distinct values (the most in <col>: M); the limit is 60 in all; group the small ones into one value of their column, so that its rows still add to the all row'. ONE constant (_MAX_SEGMENT_VALUES = 60), not the lead's two (values per column and columns), because measurement showed two independent caps do not bound the time (60x20 took 21.5 s). Recorded in status/T33.result.json contract_changes.",
+   "Wording of the retention headline refusal (T34): 'the retention at D<age> cannot be taken: no cohort of <window> has reached D<age> by as_of <date>; use an earlier age or a later as_of' when every total-row cell of the window at that age is not yet observable; the earlier 'the denominator of <window> is 0, so no rate is defined' is kept for a window whose reached cohorts are blank or absent.",
+   "Wording of the ledger-over-limit Question (T34): when the retention family is the largest, '; the retention table writes the most of analyst-iv-diagnose: it holds N segment values and M age(s); list fewer' is appended; no change otherwise. Both recorded in status/T34.result.json contract_changes."
+  ],
+  "cuts": [],
+  "unverified": [
+   "Timings were taken on one machine (4 cores); the 60 limit assumes the smallest ledger (one age, two whole windows of cohorts: 66 values fit on 7-day cohorts, 72 on day cohorts).",
+   "A table that holds a single window of cohorts and more than 60 values (up to about 150 fit the ledger) ran before and is now refused; a file of very many columns that only say `all` was not timed (linear in size, bounded by the 20 MB door).",
+   "A 400,000-character ledger overflow whose largest family is installs, contrast or split gets no cause; no test has one of them largest (installs write about a fifth of the retention family per value).",
+   "Lines of diagnose.py still run by no test and not in this group's scope: the event-contrast `except ValueError: continue` (a day missing, an older window of 0) and the week-grain cohort outside the three windows `continue`; both are in the Limits of T34.",
+   "The 13 mutations were hand-made and run once (files restored byte-identical); the lists in work/T33 and work/T34 mutations.json were extended by hand (91 -> 96, 53 -> 61), with caught_by condensed to the test id.",
+   "T34.md was patched by hand (two fenced bodies by script, prose in both T34.md and T34.tpl.md); a diff of T34.md against the expansion of T34.tpl.md shows only the superseded blocks and the final-state RUN outputs, none of my prose.",
+   "RUN outputs in T34 Step 4 were not re-run at T34's own state: '489 passed' was changed by hand to '496 passed' (+7 rows of test_retention_pipeline.py); the lead's replay re-records it. T33's RUN output (115 passed) came from the re-expansion at the final state, equal to T33's state for those two test files.",
+   "README counts (4,136 tests, 209 rows, 487 forms) were not chased, as instructed; the whole suite is now 4211.",
+   "ruff format --check still flags tests/test_parameters.py and tests/test_reasons_step5.py (not mine, untouched); the gate uses ruff check only.",
+   "check_deps: 39 missing, the same 39 known, no new hit. check_sections --latest-per-file: 0 problems. stale_terms: 0 hits. check_headers not run (no file with an Origin header changed)."
+  ],
+  "final_json_notes": [
+   "None: the files each task modifies are unchanged (readers/retention.py and test_retention_reader.py in T33; diagnose.py and test_retention_pipeline.py in T34; README.md in T37), and diagnose.py's new imports (FILE from computed_table, made by T34 itself; family_of from locations, earlier) add no dependency."
+  ],
+  "notes_for_later_tasks": [
+   "Lead's replay: re-record the RUN outputs of T34 Step 4 (the 5-file pytest command: 496 passed by hand edit, to be replaced by the real run) and any whole-suite counts that later sections quote (suite is 4211 passed).",
+   "T35 and T36 quote gates.py, test_report_sections.py and test_verify_claims.py again; T34's blocks of those files were not touched. Only diagnose.py and test_retention_pipeline.py blocks of T34.md changed, and they are the last quote of both files.",
+   "A later task that changes the ledger families must keep the retention family named 'retention' (diagnose._too_large reads it through family_of) and keep FILE of computed_table as the file name of the computed entries.",
+   "README Limits (T37) states the 60-value limit in prose; if the limit constant changes, change the bullet and the T33 template sentence together."
+  ]
+ },
+ "G6": {
+  "group": "G6",
+  "findings": [
+   {
+    "id": "pipeline/R3-03",
+    "outcome": "fixed",
+    "note": "Reproduced by running the README demo block literally: 243 lines, no Retention or Installs section, and the two 'not used' lines. The demo command now also passes --retention and --players. The sentence now reads 'prints every section that code writes for it, with no model'. Run again from the README text: 297 lines, Retention and Installs present, no 'not used' line, What moved still -7.99. There is no Lifecycle section on this header (week-over-week mean). Not shown says why (lifecycle_basis), so the skeptic was right and the reviewer's Lifecycle claim was wrong. The README states no line count."
+   },
+   {
+    "id": "pipeline/R3-05",
+    "outcome": "not fixed on purpose",
+    "note": "The lead's own record, so I changed nothing. grep over every section and template, the README, the design docs, src, tests, CONTRACT.md and relay.md finds 'What is verified and what is not' only in final.json: the T37 writer_notes (line 1894) and the T38 writer_notes (line 1927). The README heading is '## What is not verified' (README.md line 174). T37.md and its template use the phrase in lower case as prose, which is right."
+   },
+   {
+    "id": "tests/R3-01",
+    "outcome": "fixed",
+    "note": "Pinned, not reworded. The six figures were recounted from breakdown.csv by plain arithmetic and match: country=US weekly-change min -2.40 and max 4.28, country=ROW -1.50 and 4.04, and iOS;US and iOS;ROW contributions -5.08 and -3.51. A wider token scan of the script output found more figures in no test: the base and current shares of the crossed cells (44.0, 42.3, 27.2, 25.7, 21.9, 7.0). So tests/test_decompose.py's crossed rows now pin all 8 columns, and the now-constant `columns` parameter is gone. tests/test_rank.py gains one parametrized test (US, ROW) for the four weekly-change literals. The only script figures still in no test are the two shares of change (-1.1 and -6.4) that it computes for cells the share floor withholds. The sentence in T36 (Step 3 and Step 5) now says so, and Step 5's grep sample also covers the six figures."
+   },
+   {
+    "id": "tests/R3-02",
+    "outcome": "fixed",
+    "note": "Checked first: tests/test_cohorts.py pins wilson() and newcombe() with high-precision reference literals (test_wilson_matches_the_reference_values, test_newcombe_is_the_hybrid_score_interval_of_current_minus_base) and the case's cells in COUNTS. The docstring and the comment of tests/test_retention_pipeline.py now say the case figures are literals counted once from the CSV outside the repository with the formulas written out, and that test_cohorts.py pins the interval functions. T34's prose (Why and Step 1, md and template) says the same, and the T34 file block was replaced from the sandbox. No formulas were added to the test."
+   },
+   {
+    "id": "tests/R3-10",
+    "outcome": "fixed",
+    "note": "Counted against the sources. Slice 1 on main has ledger.py (an Entry/Ledger module); the package's own ledger.py is a different file whose header says so. The seven modules slice 1 lacks are errors, vocab, readers/text, readers/docx, problems, fence and repair. README now reads 'seven modules that slice 1 does not have (...) and its own `ledger`'. The same text is in T37.md at lines 358 to 363 (re-expanded)."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_rank.py::test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest[US] and [ROW] (new, 2 rows): the least and greatest earlier change of each case country, as two-decimal percents, from independently counted literals (-2.40, 4.28, -1.50, 4.04).",
+   "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed] (changed, still 3 rows): the crossed rows pin all 8 columns, adding contribution, base share and current share (-5.08, -3.51, 0.51, 0.09 and the share pairs). The `columns` parameter was dropped because it was now constant.",
+   "tests/test_retention_pipeline.py: docstring and a comment reworded only; no test changed."
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4213 passed in 144.55s (0:02:24)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T06",
+    "change": "decompose.py _split: the contribution of a crossed cell taken as an even share of the net change over the base total (sum-preserving, so the identity test still passes)",
+    "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed] (whole suite: 1 failed, 4212 passed)",
+    "caught": true
+   },
+   {
+    "task": "T06",
+    "change": "decompose.py _split: the current share of a crossed cell taken against the base total (shares still add to 1)",
+    "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed] (whole suite: 1 failed, 4212 passed)",
+    "caught": true
+   },
+   {
+    "task": "T27",
+    "change": "decompose.py _daily_sums: one earlier day (2026-10-15) of each country's daily series counted twice (the last day and the platforms' series stay right)",
+    "caught_by": "tests/test_rank.py::test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest[US] and [ROW] (whole suite: 2 failed, 4211 passed)",
+    "caught": true
+   },
+   {
+    "task": "T06",
+    "change": "decompose.py _split: the contribution of a crossed cell over its own base (an earlier try, test_decompose.py only)",
+    "caught_by": "tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed] and test_the_cells_the_shares_and_the_total_row_add_up_exactly",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_decompose.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_rank.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T06.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T27/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T27.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G6.log"
+  ],
+  "tasks_touched": [
+   "T06",
+   "T27",
+   "T34",
+   "T36",
+   "T37"
+  ],
+  "sections_regenerated": [
+   "T36 (template edited, re-expanded, embed exit 0; the diff is the two sentences and six added figures in the Step 5 grep sample)",
+   "T37 (re-expanded, embed exit 0; the diff is the three README changes only)",
+   "Patched by hand, not re-expanded: T06.md (test_decompose block and the case-splits row), T27.md and T27.tpl.md (test_rank block, one prose sentence, the Step 5 clause, count 62 to 63 and 58 to 59), T34.md and T34.tpl.md (prose of Why and Step 1; test_retention_pipeline block patched in T34.md only)"
+  ],
+  "contract_changes": [
+   "Item 22 (k) of the scratch contract section 14, exact replacement for the parenthesis and the clause before the plan's rm: '(k) `tests/case/case_numbers.py` is deleted (no file under src or tests names it; the tests assert every figure it printed, apart from the share of change that it computes for the two crossed cells under the share floor, which the product withholds; the figures that no test held, the least and the greatest earlier change of each country (`tests/test_rank.py`) and the contribution and the base and current share of each crossed cell (`tests/test_decompose.py`, which now pins every column of the crossed rows), are pinned there); the plan'\\''s `rm -f` is a no-op in the sandbox and deletes the file on a clean replay; the committed design docs may still mention it.' The rest of (k) stays as it is.",
+   "Proposed new item 24 (README module count): the package owns seven modules that slice 1 on main does not have (errors, vocab, readers/text, readers/docx, problems, fence, repair) and its own `ledger`, because slice 1 on main has a ledger.py of its own. The README now says so. The committed design says 'eight modules that slice 1 on main does not have' with `ledger` in the list, at docs/design/2026-12-02-analyst-iv-diagnose-design.md lines 25 and 38."
+  ],
+  "cuts": [
+   "tests/test_decompose.py: the `columns` parameter of test_the_case_splits_by_platform_by_country_and_by_cell, now the same for all three rows, so the test reads COLUMNS directly. Evidence: 3 rows still collected and passing, and the crossed row catches the two sum-preserving mutations above.",
+   "No other cut. No reference formulas were added to test_retention_pipeline.py, as decided."
+  ],
+  "unverified": [
+   "The new pins guard figures that no report prints: a crossed cell's contribution and shares are not ledger entries (the ledger keeps only change, own change % and share of change for crossed cells), and no run reads a country's weekly changes (no event in the case is scoped by country). Both go through code that platform and country rows already share and pin, so only sum-preserving or one-day errors in the country and crossed series are caught by them (the three mutations above). Nothing else is known to depend on them.",
+   "The six figures came from the deleted script's printed values. I recounted them from breakdown.csv with plain arithmetic outside the repository, and the weekly changes also match the product's output. The tests hold literals and no formula, so they cannot be regenerated from the repository. The same holds for the literals of test_retention_pipeline.py.",
+   "The mutation runs were whole-suite runs in a scratch copy with PYTHONPATH pointing at the copy's src; the sandbox sources were restored byte-identical (decompose.py compared with the copy). The first 'earlier try' ran test_decompose.py only, in the sandbox, and was restored.",
+   "Recorded outputs made false that I did not re-record: T27 Step 4 RUN `python -m pytest tests/test_report_sections.py tests/test_rank.py tests/test_verify_claims.py -q` now passes 2 more tests. T06's recorded counts are unchanged (still 39 rows). The T27 Step 5 first paragraph was edited by hand to 63 and 59 to match mutations.json. T36 and T37 were re-expanded, so their recorded outputs are current for the sandbox as it is now.",
+   "T34.red.txt was not re-recorded: the only change in test_retention_pipeline.py is a docstring and a comment. The red file lists FAILED test ids and no line numbers, and no test in a file the Step 2 command runs was changed.",
+   "The README numbers (4,136 tests; the suite now collects 4,213) were not touched, as instructed. The README demo was run once from its own text, in a scratch folder, and is not part of the suite.",
+   "The committed design lines 25 and 38 (eight modules, `ledger` among them) now contradict the README. The design is not edited here; T38 deletes it after the live run.",
+   "Not run: the replay, the gate, assemble and check_headers (no file with an '# Origin:' header changed)."
+  ],
+  "final_json_notes": [
+   "No change needed in final.json for my edits: T27 already lists tests/test_rank.py in modifies_existing and the new rank test calls nothing built after T27. T06 creates tests/test_decompose.py. T34, T36 and T37 gain no file or dependency.",
+   "Record of the lead's (pipeline/R3-05, left as is): the T37 writer_notes (line 1894) and the T38 writer_notes (line 1927) name the README heading 'What is verified and what is not'. The README heading is 'What is not verified', so T38's 'a new section under ...' should say 'under What is not verified'."
+  ],
+  "notes_for_later_tasks": [
+   "The lead's replay re-records T27's Step 4 test-count output for tests/test_rank.py (+2 passed).",
+   "If tests/test_decompose.py or tests/test_rank.py is changed again, the blocks to patch are the last quotes: T06.md for test_decompose.py and T27.md for test_rank.py.",
+   "The scratch contract's item 22 (k) and its new item 24 need the replacement text under contract_changes."
+  ]
+ },
+ "G7": {
+  "group": "G7",
+  "findings": [
+   {
+    "id": "tests/R3-05",
+    "outcome": "cut",
+    "note": "Reproduced with the skeptic's dead5.py: no retention file raises InputError 'headline: retention needs --retention FILE' before run_checks, a header without the retention keys returns its 'missing' questions, and a spy on _cells_complete saw 0 calls (0 with table None). Deleted the 'table is None' branch of quality._cells_complete and the '| None' of its parameter; the InputError stays the only guard. Class covered: an input the pipeline always supplies for a retention headline (the retention table); the two 'header.retention else ...' arms of _cells_complete and _retention_faults are the same kind but a different input, left and reported under unverified. Evidence: line coverage of the whole suite 15 uncovered lines before, 14 after, no other file changed, the dead line was run by no test; the 153 tests of quality, pipeline and gate states pass."
+   },
+   {
+    "id": "tests/R3-06",
+    "outcome": "cut",
+    "note": "Rows 15 (D13, weekcohorts, Fail, 'the installs of the scope were not read') and 40 (D13-clause, case, Fail, 'the daily installs of the scope were not read') of retention_words.json equal the matrix cells [weekcohorts-none] and [case-daily] (idrows probe; they are the only two rows that refuse 'D13 installs clause'). Cut proof on a full copy and a copy without the rows, four changes of verify_binding._filter/_installs_allowed against test_rules.py + test_retention_words.py: clause never refused 9 vs 7 failing, daily/none swapped 8 vs 7, daily never allowed 5 vs 4, none never allowed 3 vs 3 (the skeptic's numbers). The cut tree fails test_completeness only on rows 216!=218 and fail 139!=141. Rows 12 and 13 (contract examples) kept. Row ids after the 15th and 40th shift by 1 and 2: the caught_by of the T36 mutations, the red run and the section follow."
+   },
+   {
+    "id": "tests/R3-07",
+    "outcome": "cut",
+    "note": "Dropped the 'rows' key from the expected and the counted dict of test_completeness (now 77 Pass, 139 Fail, battery, 487 forms, 9 marker variants). Evidence: in a copy without the key, dropping one Fail row and dropping one Pass row each still fail the test (on fail and on pass); rows is pass + fail and cannot fail alone. T36 prose and records say 77 Pass and 139 Fail rows."
+   },
+   {
+    "id": "tests/R3-08",
+    "outcome": "cut",
+    "note": "Deleted only the installs_table assertion of the print test and renamed it test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger; the retention_tables and contrast_table assertions stay. Repeated on a copy with the cut: X2 (stray last line of retention_tables) fails the print test alone (1 failed in 345 tests), X3 (stray last line of installs_table) and X4 (stray first line) fail the report test alone, whose Installs assertion is a strict equality. The report test reads only a prefix of its Retention section, which is why the retention assertion is kept."
+   },
+   {
+    "id": "tests/R3-09",
+    "outcome": "cut",
+    "note": "G3 left the test unchanged. Ran 14 mutations of the current event_contrast (weeks as max, before side only, after side only, no state guard, no size guard, abs of the change, last/first read from the wrong end of the cohort, no minimum, +1 day before, no fewer weeks than the most, -1 day after, minimum +1 week, one week less both sides) on test_cohorts, test_retention_pipeline and test_gate_states_retention: the row [before-the-table-or-near-its-ends] fails only under 'no minimum' and then with 51 other tests, among them [two-weeks-no-event]; three mutations of the most-weeks bound are equivalent since G3's loop falls back to fewer weeks. Deleted the row; the test is now a plain test over the six events of set B; the pipeline test of the contrast family still asserts that ev1, ev2, ev3 and ev6 of set C have no contrast. T33 mutation 90 (no lower bound on the weeks) is now caught by the surviving test (checked)."
+   }
+  ],
+  "tests_added_or_changed": [
+   "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger (renamed from ..._retention_installs_and_contrast_...; the installs_table assertion cut; guards the printed Retention and contrast tables line for line, including a stray last line of the Retention table)",
+   "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast (the parametrize cut to its one remaining case, a plain test over the six events of set B; guards that no event has a contrast without 7 days each side, and the minimum of one week)",
+   "tests/test_completeness.py::test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists (the rows key dropped; fail 139; guards the Pass and Fail counts, battery, forms and marker variants)",
+   "tests/data/rules/retention_words.json (rows 15 and 40 deleted, 53 rows: 22 Pass, 31 Fail; the later rows are numbered 1 and 2 less)"
+  ],
+  "red_confirmed": true,
+  "green": true,
+  "suite_summary": "4210 passed in 164.82s (0:02:44)",
+  "ruff_clean": true,
+  "mutations": [
+   {
+    "task": "T36",
+    "change": "installs clause: any of the three clauses stands whatever the ledger holds (already in the list; re-run on the tree without rows 15 and 40)",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily] (+6 more; 9 failing with the rows, 7 without)",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: `daily` and `none` swapped (appended)",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily] (8 failing with the rows, 7 without)",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: the clause `daily` is never the one that a ledger allows (appended)",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily] (5 failing with the rows, 4 without)",
+    "caught": true
+   },
+   {
+    "task": "T36",
+    "change": "installs clause: the clause `none` is never the one that a ledger allows (appended)",
+    "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none] (3 failing with and without the rows)",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "retention_tables ends with a line that is no entry's (appended)",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger (alone)",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "installs_table ends with a line that is no entry's (appended; caught with the installs assertion cut)",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log (alone)",
+    "caught": true
+   },
+   {
+    "task": "T34",
+    "change": "installs_table begins with a line that is no entry's (appended; caught with the installs assertion cut)",
+    "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log (alone)",
+    "caught": true
+   },
+   {
+    "task": "T33",
+    "change": "event_contrast: no lower bound on the weeks tried (already entry 90; caught_by changed from the cut row to the surviving test)",
+    "caught_by": "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast (+2 other tests of test_cohorts, 52 failing in the three contrast files with the row, 51 without)",
+    "caught": true
+   }
+  ],
+  "files_changed": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cohorts.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/rules/retention_words.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.red.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T33/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T33.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixc-G7.log"
+  ],
+  "tasks_touched": [
+   "T33",
+   "T34",
+   "T36"
+  ],
+  "sections_regenerated": [
+   "T33 (template edited, re-expanded, embed exit 0, 114 passed recorded)",
+   "T36 (template edited, red re-recorded 89 failed 681 passed with INCLUDE lines 13-19 and 102-192, re-expanded twice, embed exit 0)",
+   "T34 (not re-expanded: unsafe; blocks quality.py and test_retention_pipeline.py replaced by script, prose in md and tpl by hand, red block line and T34.red.txt re-recorded, Step 5 count 61 to 64 and 56 to 59 by hand)"
+  ],
+  "contract_changes": [],
+  "cuts": [
+   "quality._cells_complete: the 'table is None' branch and the '| None' of its parameter (dead from the pipeline; no test ran it)",
+   "retention_words.json: the two Fail rows of the installs clause (D13/weekcohorts, D13-clause/case), equal to the matrix cells weekcohorts-none and case-daily",
+   "test_completeness: the 'rows' key (pass + fail, cannot fail alone)",
+   "test_retention_pipeline: the installs_table assertion of the print test (repeats the report test; the retention_tables and contrast_table assertions stay)",
+   "test_cohorts: the row before-the-table-or-near-its-ends (never the sole catcher of 14 changes of event_contrast; ids asserted at pipeline level)"
+  ],
+  "unverified": [
+   "Nothing proves that no change exists which only a cut row would catch: R3-06 is shown on four changes of the clause plus 'any clause stands', R3-09 on 14 changes of event_contrast (3 of them equivalent since G3), R3-08 on three stray-line changes of the two tables. Weak cuts as the findings said.",
+   "The dead-branch cut has no mutation to show: its evidence is the spy, the coverage and the guard that raises before run_checks. The 'header.retention else 1' arm of _cells_complete and the 'else (1, 7, 30)' arm of _retention_faults are the same kind of unreachable arm and were left (a different input); they are not shown unreachable by a spy, only by reading diagnose.py.",
+   "Line coverage after the cuts leaves one line of quality.py run by no test: the week-cohort branch of _cohorts (a 7-day-cohort table through partial_window), a known limit of T33 and T34, not part of this group.",
+   "This group adds no new red test: the changed print test was re-run in the tree before T34 (54 failed 6 passed, only the id differs) and the T36 red run in the tree before T36 (89 failed 681 passed); the procedure was first checked by reproducing the saved T36 red file byte for byte from the old files.",
+   "The README (T37) numbers were not chased: rows are now 216 (77 Pass, 139 Fail), the suite 4,210 tests; the README still says 209 rows, 74 Pass, 135 Fail and 4,136 tests.",
+   "Recorded RUN outputs of T34 (496 passed, 137 passed) depend on later tasks and were already stale before this group; this change leaves them as they were (T34's own test count is unchanged: a rename and one assertion less). The RUN outputs of T33 (114 passed) and T36 (713 passed) were re-recorded by the re-expansion.",
+   "The clause refusals are no longer rows of the rules data: a tool that expects a Fail row for 'D13 installs clause' in tests/data/rules would find none; none exists in the project."
+  ],
+  "final_json_notes": [
+   "No change to modifies_existing or depends_on: quality.py and test_retention_pipeline.py stay with T34, retention_words.json and test_completeness.py with T36, test_cohorts.py with T33; nothing moved between tasks."
+  ],
+  "notes_for_later_tasks": [
+   "Counts after G7 for the lead's README pass: whole suite 4,210 tests; rule rows 216 in the data files (77 Pass, 139 Fail), retention_words.json 53 rows (22 Pass, 31 Fail); T36 collects 129 tests of its own and has 85 mutations, T34 has 64 mutations and T33 114 collected tests; the T36 red run is 89 failed 681 passed.",
+   "The ids of rule rows of retention_words.json after the 15th and the 40th are one and two less (test_rules node ids retention_words:N:...); the caught_by of the T36 mutations were rewritten, and every caught_by of T33, T34 and T36 was checked to resolve to a collected test.",
+   "check_sections --latest-per-file 0 problems, stale_terms 0, check_deps 39 (no new hit), no file with an Origin header changed.",
+   "Scratch copies (pre, pre34, full, cut, e, d) were deleted; work/fixc-G7 keeps the logs, the before-copies of the edited sections and records, the mutation outputs and the coverage json."
+  ]
+ }
+}

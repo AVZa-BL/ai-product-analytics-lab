@@ -1,0 +1,6 @@
+X2 a stray last line of retention_tables | 1 failed, 344 passed in 62.39s (0:01:02)
+     tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger
+X3 a stray last line of installs_table | 1 failed, 344 passed in 57.57s
+     tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log
+X4 a stray first line of installs_table | 1 failed, 344 passed in 58.98s
+     tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log

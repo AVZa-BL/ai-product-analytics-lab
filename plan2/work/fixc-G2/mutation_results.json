@@ -1,0 +1,122 @@
+{
+ "0": {
+  "label": "the cell state is not read (provisional cells pass)",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+  "tail": "1 failed, 41 passed in 20.50s"
+ },
+ "1": {
+  "label": "the cell state is read for the wording only, not for its negation",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+  "tail": "1 failed, 41 passed in 20.69s"
+ },
+ "2": {
+  "label": "the sign test is turned round (wording needs an interval that holds 0)",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+  "tail": "1 failed, 37 passed in 19.85s"
+ },
+ "3": {
+  "label": "only the upper end is read for the sign",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it",
+  "tail": "1 failed, 42 passed in 21.56s"
+ },
+ "4": {
+  "label": "only the lower end is read for the sign",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+  "tail": "1 failed, 37 passed in 27.02s"
+ },
+ "5": {
+  "label": "the interval entries of any segment stand for the declared one",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]",
+  "tail": "1 failed, 40 passed in 21.93s"
+ },
+ "6": {
+  "label": "not-hyphen-distinguishable is read as the positive wording",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, hyphenated]",
+  "tail": "1 failed, 38 passed in 24.46s"
+ },
+ "7": {
+  "label": "the first number of a looks phrase is not compared",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 7]",
+  "tail": "1 failed, 44 passed in 27.65s"
+ },
+ "8": {
+  "label": "the second number of a looks phrase is not compared",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[3 of 3]",
+  "tail": "1 failed, 43 passed in 22.11s"
+ },
+ "9": {
+  "label": "the two numbers are compared the wrong way round",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+  "tail": "1 failed, 43 passed in 26.01s"
+ },
+ "10": {
+  "label": "a phrase that cites both looks entries is not compared with them",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+  "tail": "1 failed, 43 passed in 29.74s"
+ },
+ "11": {
+  "label": "the written effect words do not trigger D10 in the word classes",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+  "tail": "1 failed, 49 passed in 23.79s"
+ },
+ "12": {
+  "label": "the written effect words are only the mix ones in the word classes",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+  "tail": "1 failed, 49 passed in 21.99s"
+ },
+ "13": {
+  "label": "the written effect words are only singular in the word classes",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list, plural]",
+  "tail": "1 failed, 50 passed in 21.70s"
+ },
+ "14": {
+  "label": "the written effect words do not trigger the D10 binding rules",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]",
+  "tail": "1 failed, 46 passed in 21.22s"
+ },
+ "15": {
+  "label": "the binding trigger reads only the singular",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+  "tail": "1 failed, 48 passed in 21.24s"
+ },
+ "16": {
+  "label": "the binding trigger is case sensitive",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+  "tail": "1 failed, 48 passed in 24.65s"
+ },
+ "17": {
+  "label": "the binding trigger reads only the mix effect",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]",
+  "tail": "1 failed, 47 passed in 21.04s"
+ },
+ "18": {
+  "label": "the binding trigger reads the words of the brief that the sentence quotes",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own",
+  "tail": "1 failed, 51 passed in 26.62s"
+ },
+ "19": {
+  "label": "a withheld end of the interval is read for its sign",
+  "caught": true,
+  "by": "tests/test_retention_words.py::test_a_withheld_end_of_the_interval_says_nothing_of_its_sign",
+  "tail": "1 failed, 43 passed in 21.23s"
+ }
+}

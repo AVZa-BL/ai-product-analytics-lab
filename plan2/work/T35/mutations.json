@@ -153,5 +153,35 @@
     "change": "the order rule asks for an investigation of a rival that does not fit (the cut installs_up and installs_small rows of the harness)",
     "caught_by": "test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]",
     "caught": true
+  },
+  {
+    "change": "the points of a fit are rounded half to even again, as f-string formatting does (a tie after an even digit prints one hundredth low)",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+    "caught": true
+  },
+  {
+    "change": "the points of a fit are cut at two decimals in place of rounded half up",
+    "caught_by": "test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+    "caught": true
+  },
+  {
+    "change": "the points of a fit give a zero a sign (+0.00 and -0.00)",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]",
+    "caught": true
+  },
+  {
+    "change": "the points of a fit write a positive figure with no plus sign",
+    "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+    "caught": true
+  },
+  {
+    "change": "the total of the case is read from the split of its age, which it has not, in place of the movement of its age",
+    "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+    "caught": true
+  },
+  {
+    "change": "the total of the case is read from the cell of the base window against the one before it, in place of the current against the base",
+    "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+    "caught": true
   }
 ]

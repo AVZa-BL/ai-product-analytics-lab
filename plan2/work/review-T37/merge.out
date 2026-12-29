@@ -1,0 +1,9 @@
+31 findings from 5 lenses; verdicts {'confirmed': 26, 'refuted': 5}
+G1: rules/R3-01, rules/R3-05, rules/R3-06, rules/R3-08
+G2: rules/R3-02, rules/R3-03, rules/R3-04, rules/R3-10
+G3: pipeline/R3-01, numbers/R3-02
+G4: numbers/R3-01, numbers/R3-03, tests/R3-04
+G5: fence/R-fence-02, pipeline/R3-02, pipeline/R3-04, tests/R3-03
+G6: pipeline/R3-03, pipeline/R3-05, tests/R3-01, tests/R3-02, tests/R3-10
+G7: tests/R3-05, tests/R3-06, tests/R3-07, tests/R3-08, tests/R3-09
+not in a group (not refuted): []

@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import date, timedelta
 from fractions import Fraction
 from itertools import pairwise
 from typing import Final, Literal
 
-from analyst_iv_diagnose.cohorts import cell_state, retention_cells
+from analyst_iv_diagnose.cohorts import cell_state, older_cells, retention_cells
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.periods import (
     DateRange,
@@ -123,6 +123,9 @@ _NEEDS: Final[Mapping[str, str]] = {
     "definition_or_tracking_change": "a definition_change or tracking_change row in the change log",
     "players_tie_out": "a players file and a matching breakdown",
 }
+# the same for the sums of a retention table: with no segment column, and with rows that do not add
+_RETENTION_COLUMN: Final = "a segment column in the retention table"
+_RETENTION_SUMS: Final = "a retention table whose segment rows add to its all row"
 # the kinds of the log that break a series
 _CHANGES: Final = ("definition_change", "tracking_change")
 _WINDOW_LENGTHS: Final = (1, 7)  # days
@@ -204,14 +207,15 @@ def _a_week_before(window: DateRange) -> DateRange | None:
         return None
 
 
-def _check(name: CheckName, state: CheckState, reason: str = "") -> Check:
-    """One check; what a failure withholds and allows is read from WITHHOLDS and nowhere else."""
+def _check(name: CheckName, state: CheckState, reason: str = "", needs: str | None = None) -> Check:
+    """One check; what a failure withholds and allows is read from WITHHOLDS and nowhere else.
+    `needs` is the input that would make it checkable when it is not the one of the table."""
     failed = state == "failed"
     return Check(
         name=name,
         state=state,
         reason=reason,
-        needs="" if state == "passed" else _NEEDS[name],
+        needs="" if state == "passed" else needs or _NEEDS[name],
         withholds=WITHHOLDS[name].families if failed else (),
         action=WITHHOLDS[name].action if failed else None,
     )
@@ -239,9 +243,7 @@ def _partial_window(header: Header, windows: Windows, retention: RetentionTable 
     return _check("partial_window", "passed")
 
 
-def _cells_complete(header: Header, windows: Windows, table: RetentionTable | None) -> Check:
-    if table is None:
-        return _check("partial_window", "not_checkable", "no retention table was given")
+def _cells_complete(header: Header, windows: Windows, table: RetentionTable) -> Check:
     age = header.retention.ages[0] if header.retention else 1
     due = {
         cohort for window in (windows.base, windows.current) for cohort in _cohorts(table, window)
@@ -450,28 +452,24 @@ def _parts_sum_to_total(
     if data is None and retention is not None:
         if not retention.segment_columns:
             reason = "the retention table has no segment column"
-            return _check("parts_sum_to_total", "not_checkable", reason)
+            return _check("parts_sum_to_total", "not_checkable", reason, _RETENTION_COLUMN)
         return (
-            _check("parts_sum_to_total", "failed", broken[0])
+            _check("parts_sum_to_total", "failed", broken[0], _RETENTION_SUMS)
             if broken
             else _check("parts_sum_to_total", "passed")
         )
     found = _breakdown_parts(data)
     if found.state != "failed" and broken:
-        return _check("parts_sum_to_total", "failed", broken[0])
+        return _check("parts_sum_to_total", "failed", broken[0], _RETENTION_SUMS)
     return found
 
 
 def _segment_sums(table: RetentionTable, header: Header, windows: Windows) -> list[str]:
     """The segment columns whose rows do not add to the `all` row, at an age and in a window pair
     (the older pair only when the table holds cohorts of the window before the base)."""
-    pairs = [windows]
-    if any(cell.cohort_start <= windows.before.last for cell in table.cells):
-        pairs.append(replace(windows, current=windows.base, base=windows.before))
     return [
         f"the rows of {cell.dim} do not add to the all row at D{cell.age}"
-        for pair in pairs
-        for cell in retention_cells(table, header, pair)
+        for cell in (*retention_cells(table, header, windows), *older_cells(table, header, windows))
         if cell.segment_sum is False
     ]
 

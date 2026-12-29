@@ -113,13 +113,25 @@ _RESTATES: Final[frozenset[str]] = frozenset(
 )
 
 
-def number_fact(location: str, klass: EntryClass, value: Fraction | int | float) -> Fact:
-    """A fact whose text, value and unit are those of the class; rounded half up once, here."""
-    decimals, scale, unit, _ = _CLASSES[klass]
+def _written(klass: EntryClass, value: Fraction | int | float) -> Decimal:
+    """The number that an entry of the class writes for a result: rounded half up, a zero with no
+    sign."""
+    decimals, scale, _, _ = _CLASSES[klass]
     exact = Decimal(repr(float(value))) * scale
     rounded = exact.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
-    text = str(abs(rounded) if rounded == 0 else rounded)  # a zero has no sign
-    return _fact(location, klass, text, float(text), unit)
+    return abs(rounded) if rounded == 0 else rounded
+
+
+def number_fact(location: str, klass: EntryClass, value: Fraction | int | float) -> Fact:
+    """A fact whose text, value and unit are those of the class; rounded half up once, here."""
+    text = str(_written(klass, value))
+    return _fact(location, klass, text, float(text), _CLASSES[klass][2])
+
+
+def _excludes_zero(low: float, high: float) -> bool:
+    """Whether an interval leaves out 0 as its two entries print it, which is what the table, the
+    gate and the sentences read: a low of 0.0000000248 is printed 0.000000 and leaves it in."""
+    return _written("pp", low) > 0 or _written("pp", high) < 0
 
 
 def words_fact(location: str, text: str) -> Fact:
@@ -627,8 +639,8 @@ def _looks(computed: Computed) -> list[Fact]:
     ]
     looks = count_looks(
         tuple(s.rank.position == "beyond_all" for s in series),
-        tuple(i.low > 0 or i.high < 0 for i in intervals),
-        tuple(c.low > 0 or c.high < 0 for c in computed.contrasts),
+        tuple(_excludes_zero(i.low, i.high) for i in intervals),
+        tuple(_excludes_zero(c.low, c.high) for c in computed.contrasts),
     )
     values = {
         "m": looks.m,

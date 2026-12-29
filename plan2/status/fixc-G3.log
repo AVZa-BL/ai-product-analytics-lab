@@ -1,0 +1,12 @@
+2026-12-29T12:44:48Z start: no journal found, sandbox read; starting from reading code
+2026-12-29T12:50:53Z reproduced: R3-01 (v01.py: starts 11-12 and 11-15 fail parts sum) read code; design decided: cohorts.older_cells + segment_sum lenient on before window (None), sizes None; event_contrast largest w present; patch T34 blocks (unsafe), re-expand T33 (safe)
+2026-12-29T12:52:52Z step A done: cohorts.older_cells extracted (behaviour unchanged), diagnose/quality call it; suite files green (153); backups in work/fixc-G3/backup; next: tests red then fix
+2026-12-29T12:54:13Z test red (test_cohorts: 8 rows red for the right reasons: partial sizes/False sum/None contrast); next: fix cohorts.py
+2026-12-29T12:55:48Z fix green in cohorts.py (test_cohorts 86 pass); next: pipeline test (T34 file) + quality needs text, then whole suite
+2026-12-29T12:57:37Z test red (pipeline test red on original sources: parts_sum failed; needs text red); next: quality needs fix
+2026-12-29T13:01:32Z fix green: whole suite 4189 passed (work/fixc-G3/suite1.out), ruff clean; next: mutation checks, then sections (T33 re-expand safe; T34 patch blocks quality.py, diagnose.py, test_retention_pipeline.py)
+2026-12-29T13:07:49Z mutations done: 15 of 15 caught (work/fixc-G3/muts_out_all.json, #6 redone in muts_out_part.json); next: records and sections
+2026-12-29T13:09:19Z records: mutations.json T33 91 (+11), T34 46 (+4); T33.tpl.md prose edited; next: result.json, re-expand T33, red runs, T34 patch
+2026-12-29T13:12:07Z T34 section: prose edited (md+tpl), blocks quality/diagnose/pipeline test patched, red run re-recorded (43 failed); next: result.json, T33 re-expand
+2026-12-29T13:13:49Z records + sections done (T33 re-expanded 111 passed; T34 patched, 489 passed hand-patched); next: final suite, scratch cleanup, output
+2026-12-29T13:16:38Z final: suite 4189 passed (150.85s), ruff clean, check_sections 0, stale 0, deps 39 (unchanged); scratch removed; done

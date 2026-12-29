@@ -1,10 +1,11 @@
 """Retention in the pipeline: the cells, the installs and the contrasts it writes, the checks that
 read the table, the headline mode, the blockers and what is printed.
 
-The case's retention table (two weeks, set B) and its six-week table (`retention6w`) are counted
-again here from the CSV with the formulas written out (a Wilson interval, Newcombe's hybrid
-interval, sums over days), never read from the code. The checks have small worlds made by editing
-the case's table, so that each boundary has its own answer.
+The case's retention table (two weeks, set B) and its six-week table (`retention6w`) are held here
+as literals, counted once from the CSV outside the repository with the formulas written out (a
+Wilson interval, Newcombe's hybrid interval, sums over days), never read from the code. The two
+interval functions are pinned by `tests/test_cohorts.py`. The checks have small worlds made by
+editing the case's table, so that each boundary has its own answer.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ import functools
 import io
 import tempfile
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from fractions import Fraction
 from pathlib import Path
 
@@ -22,6 +23,7 @@ import pytest
 
 from analyst_iv_diagnose import tables
 from analyst_iv_diagnose.cli import main
+from analyst_iv_diagnose.cohorts import Interval
 from analyst_iv_diagnose.computed_table import facts, segment_names
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, prepare, run_diagnosis
 from analyst_iv_diagnose.errors import InputError
@@ -110,9 +112,9 @@ def rng(stat: str) -> str:
 
 # ----------------------------------------------------------------------------- the entries
 
-# Counted again from the CSV: the sums of the seven cohort days of each window at age 1, the
-# Wilson interval of each (z from the standard library's NormalDist) and Newcombe's interval of
-# the difference. A segment is at 1 - 0.05 / 2 (two segment values at one declared age).
+# Counted once from the CSV, outside the repository: the sums of the seven cohort days of each
+# window at age 1, the Wilson interval of each and Newcombe's interval of the difference. A segment
+# is at 1 - 0.05 / 2 (two segment values at one declared age).
 CELLS = {
     "all": ["6438", "4411", "2414", "1562", "36.32", "38.69", "34.01", "36.83",
             "-0.039204", "-0.002390", "95.0"],
@@ -253,6 +255,140 @@ def test_an_age_that_the_header_declares_and_the_file_has_no_row_of_is_refused()
         prepare(ask(files))
 
 
+def without_retention_keys(text: str) -> str:
+    lines = text.splitlines(keepends=True)
+    return "".join(line for line in lines if not line.startswith("retention."))
+
+
+def blanked(first: str, last: str, age: str):
+    """An edit that blanks `retained` in the total rows of the cohorts first..last at that age."""
+
+    def edit(text: str) -> str:
+        rows = [line.split(",") for line in text.splitlines()]
+        for row in rows[1:]:
+            if row[2] == age and first <= row[0] <= last and row[6] == "all":
+                row[5] = ""
+        return "".join(",".join(row) + "\n" for row in rows)
+
+    return edit
+
+
+@pytest.mark.parametrize(
+    ("make_files", "edits", "asked", "moved"),
+    [
+        pytest.param(
+            lambda: file_set("B"), {"header": without_retention_keys},
+            [(
+                "missing", "header.retention.metric",
+                "the header has no retention keys; give retention.metric and what a retained"
+                " install is (retention.kind, return_event, anchor_event, denominator and"
+                " window_model)",
+            )],
+            None,
+            id="a-retention-file-and-a-header-without-retention-keys",
+        ),
+        pytest.param(
+            headline_files, {"header": lambda t: t.replace("2026-12-01", "2026-11-24")},
+            [(
+                "data", "retention",
+                "the retention at D1 cannot be taken: no cohort of 2026-11-23..2026-11-29 has"
+                " reached D1 by as_of 2026-11-24; use an earlier age or a later as_of",
+            )],
+            None,
+            id="a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of",
+        ),
+        pytest.param(  # a blank that is due is a cohort that has reached the age: no "not reached"
+            headline_files,
+            {
+                "header": lambda t: t.replace("2026-12-01", "2026-11-25"),
+                "retention": blanked("2026-11-23", "2026-11-23", "1"),
+            },
+            [(
+                "data", "retention",
+                "the retention at D1 cannot be taken: the denominator of 2026-11-23..2026-11-29"
+                " is 0, so no rate is defined",
+            )],
+            None,
+            id="a-window-whose-only-reached-cohort-is-blank",
+        ),
+        pytest.param(  # a blank in the base week that is due is a missing cell, not an early one
+            headline_files,
+            {
+                "header": lambda t: t.replace("retention.ages: 1", "retention.ages: 1, 7"),
+                "retention": blanked("2026-11-16", "2026-11-22", "7"),
+            },
+            [],
+            {1},
+            id="an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on",
+        ),
+    ],
+)  # fmt: skip
+def test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out(
+    make_files, edits, asked, moved
+):
+    files = make_files()
+    for role, edit in edits.items():
+        files = edited(files, role, edit, scratch())
+
+    prepared = prepare(ask(files))
+
+    assert [(q.kind, q.path, q.text) for q in prepared.questions] == asked
+    got = None if prepared.computed is None else {m.age for m in prepared.computed.movements}
+    assert got == moved
+
+
+def sixty_countries_over_six_weeks(*ages: int):
+    """An edit that gives the retention file 42 install days of 60 countries and the total at each
+    age."""
+
+    def edit(text: str) -> str:
+        rows = ["cohort_start,cohort_end,age,age_unit,cohort_size,retained,country"]
+        for offset in range(42):
+            day = (date(2026, 10, 19) + timedelta(days=offset)).isoformat()
+            for age in ages:
+                rows.append(f"{day},{day},{age},day,6000,2100,all")
+                rows += [f"{day},{day},{age},day,100,35,c{n:02d}" for n in range(60)]
+        return "\n".join(rows) + "\n"
+
+    return edit
+
+
+@pytest.mark.parametrize(
+    ("edits", "holds"),
+    [
+        pytest.param(
+            {"retention": sixty_countries_over_six_weeks(1)}, "60 segment values and 1 age",
+            id="sixty-countries",
+        ),
+        pytest.param(
+            {
+                "header": lambda t: t.replace("retention.ages: 1", "retention.ages: 1, 7"),
+                "retention": sixty_countries_over_six_weeks(1, 7),
+            },
+            "60 segment values and 2 ages",
+            id="sixty-countries-at-two-ages",
+        ),
+        pytest.param(
+            {"brief": lambda t: t.rstrip("\n") + "x" * 400_000}, None, id="a-long-brief",
+        ),
+    ],
+)  # fmt: skip
+def test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family(
+    edits, holds
+):
+    files = file_set("B")
+    for role, edit in edits.items():
+        files = edited(files, role, edit, scratch())
+
+    (question,) = prepare(ask(files)).questions
+
+    assert (question.kind, question.path) == ("data", "ledger")
+    assert question.text.startswith("the ledger renders to ")
+    named = f"; the retention table writes the most of analyst-iv-diagnose: it holds {holds};"
+    assert (named in question.text) == (holds is not None)
+    assert question.text.endswith(" list fewer") == (holds is not None)
+
+
 # ----------------------------------------------------------------------------- range and looks
 
 LOOKS_B = {"m": "7", "k": "3", "m_series": "4", "m_intervals": "3", "m_contrasts": "0"}
@@ -283,6 +419,37 @@ def test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_th
 
     assert {stat: texts(diagnosis, "looks")[make("looks", stat=stat)] for stat in count} == count
     assert {stat: texts(diagnosis, "range")[rng(stat)] for stat in usual} == usual
+
+
+@pytest.mark.parametrize(
+    ("low", "high", "k"),
+    [
+        pytest.param(-0.01, 0.01, 3, id="an-interval-around-zero"),
+        pytest.param(2.48e-8, 0.05, 3, id="a-low-that-prints-as-0.000000"),
+        pytest.param(-0.05, -2.48e-8, 3, id="a-high-that-prints-as-0.000000"),
+        pytest.param(5e-7, 0.05, 8, id="a-low-that-prints-as-0.000001"),
+        pytest.param(-0.05, -5e-7, 8, id="a-high-that-prints-as-minus-0.000001"),
+    ],
+)
+def test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero(
+    low, high, k
+):
+    computed = six_weeks().computed  # 10 looks: 5 series (3 beyond all), 3 intervals, 2 contrasts
+    cells = tuple(
+        replace(c, newcombe=Interval(low=low, high=high, level=c.newcombe.level))
+        if c.newcombe
+        else c
+        for c in computed.retention
+    )
+    contrasts = tuple(replace(c, low=low, high=high) for c in computed.contrasts)
+
+    found = {
+        parse(f.location).keys["stat"]: f.text
+        for f in facts(replace(computed, retention=cells, contrasts=contrasts))
+        if family_of(f.location) == "looks"
+    }
+
+    assert (found["m"], found["k"]) == ("10", str(k))  # 3 series, and 5 when the figures differ
 
 
 # ----------------------------------------------------------------------------- the contrasts
@@ -395,8 +562,12 @@ def world(source="B", **changes):
     return header, windows, read_retention(table, header)
 
 
+def check_of(name, header, windows, table):
+    return next(c for c in run_checks(header, windows, None, retention=table) if c.name == name)
+
+
 def checked(name, header, windows, table):
-    check = next(c for c in run_checks(header, windows, None, retention=table) if c.name == name)
+    check = check_of(name, header, windows, table)
     return check.state, check.reason
 
 
@@ -494,6 +665,42 @@ def test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_
         "not_checkable",
         "the retention table has no segment column",
     )
+    assert check_of("parts_sum_to_total", header, windows, table_off).needs == (
+        "a retention table whose segment rows add to its all row"
+    )
+    assert check_of("parts_sum_to_total", header, windows, alone).needs == (
+        "a segment column in the retention table"
+    )
+
+
+def from_cohort(first: str):
+    """An edit of the retention file that leaves out the cohorts before `first`."""
+
+    def edit(text: str) -> str:
+        rows, out = list(csv.reader(io.StringIO(text))), io.StringIO()
+        kept = [rows[0], *(row for row in rows[1:] if row[0] >= first)]
+        csv.writer(out, lineterminator="\n").writerows(kept)
+        return out.getvalue()
+
+    return edit
+
+
+def test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count():
+    files = edited(six_weeks_files(), "retention", from_cohort("2026-11-12"), scratch())
+    diagnosis = run_diagnosis(ask(files)).diagnosis
+    retention = texts(diagnosis, "retention")
+    shown = {k: v for k, v in retention.items() if parse(k).keys["win"] == "W1"}
+    older = {parse(k).keys["stat"] for k in retention if parse(k).keys["win"] == "W0"}
+    dau_change = make("movement", metric=DAU, win="W1", seg="all", stat="change_pct")
+
+    assert {c.name: c.state for c in diagnosis.computed.checks}["parts_sum_to_total"] == "passed"
+    assert not blockers(diagnosis, "segment_sum_failed")
+    assert texts(diagnosis, "movement")[dau_change] == "-7.99"
+    assert shown == expected_cells()  # the current against the base is whole
+    assert {seg: retention[ret(seg, "cell_state", "W0")] for seg in ("all", IOS, ANDROID)} == (
+        dict.fromkeys(("all", IOS, ANDROID), "missing")
+    )
+    assert not older & {"cohort_size_base", "segment_sum"}  # the window before is not whole
 
 
 @pytest.mark.parametrize(
@@ -709,11 +916,10 @@ CONTRAST_HEADS = (
 )
 
 
-def test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger():
+def test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger():
     diagnosis = case()
 
     assert tables.retention_tables(diagnosis.ledger, diagnosis.computed) == RETENTION_B
-    assert tables.installs_table(diagnosis.ledger) == [*INSTALLS_B, *NULL_RATES]
     assert tables.contrast_table(six_weeks().ledger) == [
         CONTRAST_HEADS,
         "| " + " | ".join(["---"] * 9) + " |",

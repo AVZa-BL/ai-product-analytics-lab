@@ -1,0 +1,47 @@
+..F.......F............................                                  [100%]
+=================================== FAILURES ===================================
+_______ test_the_case_splits_by_platform_by_country_and_by_cell[crossed] _______
+
+case_splits = {'(crossed)': AdditiveSplit(dim='(crossed)', rows=(AdditiveRow(seg='platform=iOS;country=US', base=Fraction(17525, 7),...11484, 39821), share_current=Fraction(11723, 36641), rank=2)), residual=Fraction(0, 1), cuts=0, shares_withheld=False)}
+dim = '(crossed)'
+columns = ['base', 'current', 'change', 'own', 'share', 'contribution']
+expected = [('platform=iOS;country=US', 2503.6, 2214.6, -289.0, -11.54, 63.6, ...), ('platform=iOS;country=ROW', 1544.6, 1345.1, ...untry=ROW', 1245.1, 1274.1, 29.0, 2.33, None, ...), ('platform=Android;country=US', 395.4, 400.6, 5.1, 1.3, None, ...)]
+
+    @pytest.mark.parametrize(("dim", "columns", "expected"), CASE_SPLITS)
+    def test_the_case_splits_by_platform_by_country_and_by_cell(case_splits, dim, columns, expected):
+        split = case_splits[dim]
+    
+        got = [(row.seg, *(shown(row)[column] for column in columns)) for row in split.rows]
+>       assert got == expected  # a share that is None is withheld under the share floor
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [('platform=i...3, None, ...)] == [('platform=i...3, None, ...)]
+E         
+E         At index 0 diff: ('platform=iOS;country=US', 2503.6, 2214.6, -289.0, -11.54, 63.6, -11.54) != ('platform=iOS;country=US', 2503.6, 2214.6, -289.0, -11.54, 63.6, -5.08)
+E         Use -v to get more diff
+
+tests/test_decompose.py:144: AssertionError
+__________ test_the_cells_the_shares_and_the_total_row_add_up_exactly __________
+
+header = Header(metric='Daily active players', headline='breakdown', definition='distinct players with at least one session on ...ve='at least one session on the UTC calendar day', first_seen='the UTC date of the first session'), source='header.md')
+windows = Windows(current=DateRange(first=datetime.date(2026, 11, 23), last=datetime.date(2026, 11, 29)), base=DateRange(first=d...11, 22)), before=DateRange(first=datetime.date(2026, 11, 9), last=datetime.date(2026, 11, 15)), basis='week_over_week')
+case_table = Breakdown(kind='additive', grain='day', dimensions=('platform', 'country'), rows=(Row(period=datetime.date(2026, 8, 24...11, 29), dims=('(total)', '(total)'), value=Fraction(5201, 1), numerator=None, denominator=None, step=None, line=491)))
+
+    def test_the_cells_the_shares_and_the_total_row_add_up_exactly(header, windows, case_table):
+        whole = movement(case_table, windows, metric=header.metric, aggregation="mean")
+    
+        splits = additive_splits(case_table, windows, aggregation="mean", top=10, **NO_FLOORS)
+    
+        for split in splits:
+            rows = split.rows
+            assert sum(row.base for row in rows) == whole.base  # the cells make the (total) row
+            assert sum(row.current for row in rows) == whole.current
+            assert sum(row.change for row in rows) == whole.change
+>           assert sum(row.contribution_pp for row in rows) == whole.change_pct
+E           AssertionError: assert Fraction(-7437586403621, 35713910125050) == Fraction(-3180, 39821)
+E            +  where Fraction(-7437586403621, 35713910125050) = sum(<generator object test_the_cells_the_shares_and_the_total_row_add_up_exactly.<locals>.<genexpr> at 0x7f2dcd280100>)
+E            +  and   Fraction(-3180, 39821) = Movement(metric='Daily active players', kind='additive', age=None, base=Fraction(39821, 7), current=Fraction(36641, 7), change=Fraction(-3180, 7), change_pct=Fraction(-3180, 39821), change_pp=None).change_pct
+
+tests/test_decompose.py:209: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_decompose.py::test_the_case_splits_by_platform_by_country_and_by_cell[crossed]
+FAILED tests/test_decompose.py::test_the_cells_the_shares_and_the_total_row_add_up_exactly

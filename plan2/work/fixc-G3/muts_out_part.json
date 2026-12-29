@@ -1,0 +1,10 @@
+[
+ {
+  "task": "T33",
+  "change": "the contrast takes only the span's weeks and never a shorter count",
+  "caught": true,
+  "caught_by": [
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]"
+  ]
+ }
+]

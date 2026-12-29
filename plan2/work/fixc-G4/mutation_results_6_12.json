@@ -1,0 +1,88 @@
+[
+ {
+  "i": 6,
+  "task": "T34",
+  "change": "the looks count an interval on its exact float again (a low of 0.0000000248 exceeds)",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]"
+ },
+ {
+  "i": 7,
+  "task": "T34",
+  "change": "the looks count a contrast on its exact float again",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]"
+ },
+ {
+  "i": 8,
+  "task": "T34",
+  "change": "the looks read the interval at five decimals, not the six that are printed",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+ },
+ {
+  "i": 9,
+  "task": "T34",
+  "change": "the looks read only the low end of an interval",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]",
+   "tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation"
+  ],
+  "n_failed": 4,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation"
+ },
+ {
+  "i": 10,
+  "task": "T34",
+  "change": "the looks read only the high end of an interval",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]"
+ },
+ {
+  "i": 11,
+  "task": "T34",
+  "change": "the looks truncate the interval at six decimals in place of rounding half up",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+ },
+ {
+  "i": 12,
+  "task": "T34",
+  "change": "an entry's number is no longer rounded half up (the shared rounding of number_fact)",
+  "caught": true,
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+  ],
+  "n_failed": 2,
+  "tail": "FAILED tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]"
+ }
+]

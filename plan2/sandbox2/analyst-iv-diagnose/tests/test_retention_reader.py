@@ -201,6 +201,52 @@ def test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_name
     assert str(refusal(text)) == message
 
 
+def spread(*counts: int) -> str:
+    """A table of the total row and, for each segment column c0, c1, ..., that many values."""
+    fixed = "2026-11-23,2026-11-23,1,day,100,40"
+    rows = [f"{fixed},{','.join(['all'] * len(counts))}"]
+    for column, count in enumerate(counts):
+        for value in range(count):
+            named = ["all"] * len(counts)
+            named[column] = f"v{value}"
+            rows.append(f"{fixed},{','.join(named)}")
+    head = "cohort_start,cohort_end,age,age_unit,cohort_size,retained"
+    head += "".join(f",c{column}" for column in range(len(counts)))
+    return "\n".join([head, *rows]) + "\n"
+
+
+@pytest.mark.parametrize(
+    ("counts", "message"),
+    [
+        pytest.param((60,), None, id="sixty-values-in-a-column-are-read"),
+        pytest.param((30, 30), None, id="sixty-values-in-two-columns-are-read"),
+        pytest.param(
+            (61,),
+            f"{NAME}: its segment columns hold 61 distinct values (the most in c0: 61); the limit"
+            " is 60 in all; group the small ones into one value of their column, so that its rows"
+            " still add to the all row",
+            id="sixty-one-values-in-a-column",
+        ),
+        pytest.param(
+            (2, 59),
+            f"{NAME}: its segment columns hold 61 distinct values (the most in c1: 59); the limit"
+            " is 60 in all; group the small ones into one value of their column, so that its rows"
+            " still add to the all row",
+            id="sixty-one-values-in-two-columns",
+        ),
+    ],
+)
+def test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit(
+    counts, message
+):
+    text = spread(*counts)
+
+    if message is None:
+        assert len(read(text).segment_columns) == len(counts)
+    else:
+        assert str(refusal(text)) == message
+
+
 def test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept():
     error = refusal(HEAD + "".join(f"bad,2026-11-23,1,day,{n},0,all\n" for n in range(1, 26)))
     first = f"{NAME}: row 2, column cohort_start: bad {BAD_DATE}"

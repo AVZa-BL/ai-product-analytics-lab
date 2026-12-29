@@ -1,17 +1,17 @@
 [
  {
   "change": "D10: one of the two effects is enough (both effects of a split no longer needed)",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:31:D10-effects-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-effects-fail]",
   "caught": true
  },
  {
   "change": "D10: the dimension need not be named",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-dimension-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:28:D10-dimension-fail]",
   "caught": true
  },
  {
   "change": "D10: `marginal` need not be written",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-marginal-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-marginal-fail]",
   "caught": true
  },
  {
@@ -56,7 +56,7 @@
  },
  {
   "change": "D10 reversal form: a segment's rate term need not be cited",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:33:D10-reversal-terms-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:32:D10-reversal-terms-fail]",
   "caught": true
  },
  {
@@ -66,12 +66,12 @@
  },
  {
   "change": "D19: two ages allowed",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:19:D19-binding-fail]",
   "caught": true
  },
  {
   "change": "D19: the age may be written N-day",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
   "caught": true
  },
  {
@@ -136,7 +136,7 @@
  },
  {
   "change": "words: the mix and rate class is not read",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D10-mixrate-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:25:D10-mixrate-fail]",
   "caught": true
  },
  {
@@ -146,7 +146,7 @@
  },
  {
   "change": "words: the mix and rate class is read in every sentence, not only one that cites an effect",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:46:D10-no-effect-pass]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:44:D10-no-effect-pass]",
   "caught": true
  },
  {
@@ -156,37 +156,37 @@
  },
  {
   "change": "words: `binomial noise only` is not a registered phrase (`noise` is refused in it)",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
   "caught": true
  },
  {
   "change": "words: `distinguishable from sampling noise` is not a registered phrase",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
   "caught": true
  },
  {
   "change": "D19 `distinguishable`: `binomial noise only` need not stand in the sentence",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-binomial-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:34:D19w-binomial-fail]",
   "caught": true
  },
  {
   "change": "D19 `distinguishable`: the interval entries need not be cited",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-interval-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-interval-fail]",
   "caught": true
  },
  {
   "change": "D19 `distinguishable`: the looks entries need not be cited",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-looks-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-looks-fail]",
   "caught": true
  },
  {
   "change": "D19 `distinguishable`: allowed beside a contrast",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:38:D19w-contrast-fail]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-contrast-fail]",
   "caught": true
  },
  {
   "change": "D19: `cohort quality` and `the release hit everyone` refused in every kind",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:41:D19-hypothesis-pass]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:39:D19-hypothesis-pass]",
   "caught": true
  },
  {
@@ -196,7 +196,7 @@
  },
  {
   "change": "D8: `K of M looks exceeded` still needs a range entry",
-  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
   "caught": true
  },
  {
@@ -217,6 +217,211 @@
  {
   "change": "prompt: the reversal form is not taught as written",
   "caught_by": "test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects",
+  "caught": true
+ },
+ {
+  "change": "D19: a sentence that writes another age than it declares is met",
+  "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[the D1 of the label]",
+  "caught": true
+ },
+ {
+  "change": "D19: a sentence that writes no age is met",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:46:D19-age-fail]",
+  "caught": true
+ },
+ {
+  "change": "D19: the age a sentence must write is D1, whatever it declares",
+  "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[D7]",
+  "caught": true
+ },
+ {
+  "change": "D19: a sentence that cites a contrast entry is no retention sentence (only the metric makes it one)",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:47:D19-contrast-fail]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the percent is not read against change_pct",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the percent-in the filter]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the days are not read against days_below_base or days_above_base",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the length of the window is not read against window.length_days",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days of the window-in the filter]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the first day is not read against first_day_below_base or first_day_above_base",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the first day-in the filter]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the side that the statement says (below or above) is always below",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: a statement that rose is read with the sign of a fall",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: a statement that fell is read with the sign of a rise",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the entries of every segment are read, not those of the series",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D13-installs-all-pass]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: a sentence that declares no segment reads the entries of no series",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D13-installs-all-pass]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: a statement outside the filter of an event sentence is not read",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-on its own]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: a sentence with an event is never read outside its frames (a product action)",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in an action]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the clause of the filter is not read slot by slot",
+  "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+  "caught": true
+ },
+ {
+  "change": "D13 installs: the length of the window is not among the entries that are read",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+  "caught": true
+ },
+ {
+  "change": "D10: `shifted towards` is not `shifted toward`",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:49:D10-towards-fail]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-02): the cell state of the interval is not read (a provisional or not yet observable cell stands for `distinguishable`)",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-02): the cell state is read for the wording only, not for its negation",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): the sign test is turned round (the wording needs an interval that holds 0, its negation one that leaves 0 out)",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): only the upper end of the interval is read for its sign (an interval above 0 reads as holding 0)",
+  "caught_by": "test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): only the lower end of the interval is read for its sign",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): the interval entries of any segment stand for the segment the sentence declares",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): `not-distinguishable` is read as the positive wording (the hyphen of the negation)",
+  "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, hyphenated]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-10): the first number of `K of M looks exceeded` is not compared with the looks k",
+  "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 7]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-10): the second number of `K of M looks exceeded` is not compared with the looks m",
+  "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[3 of 3]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-10): each number of the looks phrase is compared with the other slot's entry (K with m, M with k)",
+  "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-10): a looks phrase that cites both looks entries is not compared with them",
+  "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the written words `mix effect` and `rate effect` do not trigger the word list of D10 (it needs an effect cited)",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the written words that trigger the word list of D10 are the mix ones only",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the written words that trigger the word list of D10 are the singular only",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list, plural]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the written words do not trigger the both-effects, dimension and marginal rules of the binding check",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the binding trigger reads the singular `effect` only",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the binding trigger is case sensitive",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the binding trigger reads `mix effect` only, not `rate effect`",
+  "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-04): the binding trigger reads the words of the brief that a premise sentence quotes as the sentence's own",
+  "caught_by": "test_retention_words.py::test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own",
+  "caught": true
+ },
+ {
+  "change": "G2 (R3-03): the printed ends of a withheld interval are read for their sign (a withheld end has no text)",
+  "caught_by": "test_retention_words.py::test_a_withheld_end_of_the_interval_says_nothing_of_its_sign",
+  "caught": true
+ },
+ {
+  "change": "installs clause: `daily` and `none` swapped (the clause `none` is allowed where only the weeks are read and `daily` where no entry is)",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]",
+  "caught": true
+ },
+ {
+  "change": "installs clause: the clause `daily` is never the one that a ledger allows",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]",
+  "caught": true
+ },
+ {
+  "change": "installs clause: the clause `none` is never the one that a ledger allows",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]",
   "caught": true
  }
 ]

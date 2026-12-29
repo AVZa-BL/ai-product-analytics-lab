@@ -21,19 +21,22 @@ frame is the one the entry it names holds; `days` reads `day` after the figure 1
 filter need the evidence level 1, `in_window` and `scope_moved` both `yes`; the filter ends with one
 of the three clauses about the installs, the one that the installs of the scope in the ledger allow
 (the statement where the days are read, `the daily installs of the scope were not read` where only
-the weeks are, `the installs of the scope were not read` where no entry of them is). The contrast
+the weeks are, `the installs of the scope were not read` where no entry of them is). The installs
+statement, in the filter, on its own or in a product action, reads its percent, its days, the length
+of the window and its first day against the installs entries of the series. The contrast
 frame (F5) states the event's contrast: each rate, the date, the days a side and the age are read
-against the `contrast` entry of the event. D10: a sentence that quotes a rate or a mix effect cites
-both effects of one split, names its dimension and holds `marginal`; `shifted toward`, `audience`
-and `mix shift` cite the segment's two shares, and `shifted toward` needs a rising one; the
-reversal form `although the rate rose in both <noun>` cites both effects, the overall change, the
-`reversal` entry and the rate term of every segment, and its direction word agrees with each of
-them (the rate terms of the other segments are exempt from `seg`). D19: a sentence about a
-retention metric that declares an age cites the retention `definition`, writes one age as `D<n>`
-and never `N-day`. The
-check of reasons and actions reads the F3 clause of an action by `lag_frame`, the way a sentence
-about the event is read, and the check of the gates finds the frames that place an event before the
-onset by `BEFORE_ONSET`, in the same normal text.
+against the `contrast` entry of the event. D10: a sentence that quotes a rate or a mix effect, or
+writes `mix effect` or `rate effect` (the words of a brief paragraph that a premise sentence quotes
+are not its own), cites both effects of one split, names its dimension and holds `marginal`;
+`shifted toward(s)`, `audience` and `mix shift` cite the segment's two shares, and `shifted
+toward(s)` needs a rising one; the reversal form `although the rate rose in both <noun>` cites both
+effects, the overall change, the `reversal` entry and the rate term of every segment, and its
+direction word agrees with each of them (the rate terms of the other segments are exempt from
+`seg`). D19: a sentence that declares an age and is about a retention metric, or cites a `contrast`
+entry, cites the retention `definition`, writes the age it declares as `D<n>` and no other, and
+never `N-day`. The check of reasons and actions reads the F3 clause of an action by `lag_frame`, the
+way a sentence about the event is read, and the check of the gates finds the frames that place an
+event before the onset by `BEFORE_ONSET`, in the same normal text.
 
 A problem line starts with the words that name its fault, which the rows of the rules assert; a
 sentence has at most MAX_PROBLEM_LINES lines and then one that counts the rest. A line names
@@ -121,14 +124,19 @@ _CLAUSE_BECAUSE: Final = {
 }
 _MIX_RATE_EFFECTS: Final = ("mix_effect_pp", "rate_effect_pp")
 _MARGINAL: Final = re.compile(r"\bmarginal\b", re.IGNORECASE)
+_EFFECT_WORDS: Final = re.compile(r"\b(?:mix|rate)\s+effects?\b", re.IGNORECASE)
 _REVERSAL: Final = re.compile(r"\balthough the rate (rose|fell) in both \w+", re.IGNORECASE)
 _AUDIENCE: Final = re.compile(r"\b(?:audience|mix shift)\b", re.IGNORECASE)
-_SHIFTED: Final = re.compile(r"\bshifted toward\b", re.IGNORECASE)
+_SHIFTED: Final = re.compile(r"\bshifted towards?\b", re.IGNORECASE)
 _AGE: Final = re.compile(r"\bD([0-9]+)\b")
 _N_DAY: Final = re.compile(r"\b[0-9]+-day\b", re.IGNORECASE)
+_PERCENT: Final = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
+# The installs statement: the percent (`fell` is below the base week, `rose` above it), the days on
+# that side, the length of the window and the first day on that side.
 INSTALLS: Final = re.compile(
-    rf"[^;]+? installs (?:fell [0-9][0-9.,]*\s*% and were below|rose [0-9][0-9.,]*\s*% and were "
-    rf"above) the same weekday of the base week on [0-9]+ of the [0-9]+ days?, first on {_DATE}"
+    rf"[^;]+? installs (?:fell (?P<fell>{_PERCENT})\s*% and were (?P<below>below)|rose "
+    rf"(?P<rose>{_PERCENT})\s*% and were (?P<above>above)) the same weekday of the base week on "
+    rf"(?P<days>[0-9]+) of the (?P<length>[0-9]+) days?, first on (?P<date>{_DATE})"
 )
 _PRECEDES: Final = "precedes the onset of"
 # The frames, in the order they are tried: the longer `is dated` first.
@@ -602,9 +610,10 @@ def _split_of(c: _Cited) -> tuple[str, str, str, str, str]:
 
 
 def _mix_rate(
-    sentence: Sentence, cited: list[_Cited], ledger: Ledger
+    sentence: Sentence, cited: list[_Cited], ledger: Ledger, brief: list[Entry]
 ) -> tuple[list[_Line], set[str]]:
-    """D10. A sentence that quotes a rate or a mix effect cites both effects of one split, names
+    """D10. A sentence that quotes a rate or a mix effect, or writes `mix effect` or `rate effect`
+    (the words of the brief that it quotes are not its own), cites both effects of one split, names
     the dimension and holds `marginal`. `shifted toward`, `audience` and `mix shift` cite the
     share_base and share_current of the declared segment, and `shifted toward` needs a share that
     rose. The reversal form cites the overall change, both effects, the `reversal` entry (reading
@@ -615,7 +624,7 @@ def _mix_rate(
     exempt: set[str] = set()
     effects = [c for c in cited if c.family == "split" and c.stat in _MIX_RATE_EFFECTS]
     said = _REVERSAL.search(text)
-    if effects:
+    if effects or _EFFECT_WORDS.search(_without_quotations(text, brief)):
         stats: dict[tuple[str, ...], set[str]] = defaultdict(set)
         for c in effects:
             stats[_split_of(c)].add(c.stat)
@@ -625,7 +634,7 @@ def _mix_rate(
                     "D10",
                     "both effects: a sentence that quotes a rate or a mix effect cites both "
                     f"effects of one split (mix_effect_pp and rate_effect_pp); it cites "
-                    f"{', '.join(c.entry.id for c in effects)}",
+                    f"{', '.join(c.entry.id for c in effects) or 'none'}",
                 )
             )
         for dim in sorted({c.keys["dim"] for c in effects}):
@@ -731,9 +740,11 @@ def _reversal(
 
 
 def _retention(sentence: Sentence, cited: list[_Cited], defined: set[str]) -> list[_Line]:
-    """D19. A sentence about a retention metric (one the ledger defines) that declares an age cites
-    the `definition` entry of the retention, writes one age as `D<n>` and never `N-day`."""
-    if sentence.age is None or sentence.metric not in defined:
+    """D19. A sentence that declares an age and is about a retention metric (one the ledger defines)
+    or cites a `contrast` entry, which carries no metric to tie it to one, cites the `definition`
+    entry of the retention, writes the age it declares as `D<n>` and no other, and never `N-day`."""
+    contrast = any(c.family == "contrast" for c in cited)
+    if sentence.age is None or not (contrast or sentence.metric in defined):
         return []
     lines: list[_Line] = []
     if not any(c.family == "retention" and c.stat == "definition" for c in cited):
@@ -751,6 +762,21 @@ def _retention(sentence: Sentence, cited: list[_Cited], defined: set[str]) -> li
                 "D19",
                 f"two ages: the sentence writes {', '.join(f'D{a}' for a in ages)}; it writes one "
                 "age, the one it declares",
+            )
+        )
+    elif not ages:
+        lines.append(
+            (
+                "D19",
+                f"writes no age: the sentence declares D{sentence.age} and writes it as "
+                f"`D{sentence.age}`; a sentence that is not about the retention declares no age",
+            )
+        )
+    elif ages != [str(sentence.age)]:
+        lines.append(
+            (
+                "D19",
+                f"the age written is D{ages[0]}; the sentence declares D{sentence.age}",
             )
         )
     if found := _N_DAY.search(sentence.text):
@@ -796,11 +822,19 @@ class _Reading:
 
 def _held(ledger: Ledger) -> list[_Cited]:
     """The entries that the frames read: relations, candidates, coverage, parameters, the installs
-    of the scope and the contrast of an event."""
+    of the scope, the length of the window and the contrast of an event."""
     found = []
     for entry in ledger:
         family = family_of(entry.location)
-        if family in ("relation", "candidates", "coverage", "parameters", "installs", "contrast"):
+        if family in (
+            "relation",
+            "candidates",
+            "coverage",
+            "parameters",
+            "installs",
+            "window",
+            "contrast",
+        ):
             found.append(_Cited(entry, family, parse(entry.location).keys))
     return found
 
@@ -907,7 +941,7 @@ def _level(reading: _Reading) -> list[_Line]:
 
 def _filter(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
     """F4: each figure is the entry it names, `days` after the figure 1 reads `day`, and the clause
-    of the installs is one of three."""
+    of the installs is one of three, the statement being read against the entries of the series."""
     sources = (
         ("the number of listed events", "n", reading.entry("coverage", stat="events_listed")),
         ("the events within L days before the onset", "k1", reading.count("n_in_L")),
@@ -923,11 +957,8 @@ def _filter(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
     lines += _day("the window of L days", str(given["l"]), str(given["ld"]))
     lines += _day("the days checked", str(given["b"]), str(given["bd"]))
     clause = given["installs"]
-    written = (
-        "statement"
-        if clause is not None and INSTALLS.fullmatch(clause)
-        else _NOT_READ.get(clause or "")
-    )
+    statement = None if clause is None else INSTALLS.fullmatch(clause)
+    written = "statement" if statement else _NOT_READ.get(clause or "")
     if written is None:
         lines.append(
             (
@@ -946,6 +977,9 @@ def _filter(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
                 f"because {_CLAUSE_BECAUSE[allowed]}",
             )
         )
+    elif statement:
+        seg = reading.seg or reading.sentence.segment or "all"
+        lines += _statement(statement, reading.held, seg, reading.sentence.windows or "W1")
     return lines
 
 
@@ -961,6 +995,44 @@ def _installs_allowed(reading: _Reading) -> str:
     if stats & {"first_day_below_base", "first_day_above_base"}:
         return "statement"
     return "daily" if stats else "none"
+
+
+def _statement(found: re.Match[str], held: list[_Cited], seg: str, win: str) -> list[_Line]:
+    """D13, installs. The figures of the installs statement are those of the installs entries of
+    its series: the percent (`fell` is a negative change), the days on the side it says, the length
+    of the window and the first day on that side."""
+    side = "below" if found["below"] else "above"
+    stats = {
+        c.keys["stat"]: c.entry
+        for c in held
+        if c.family == "installs" and c.keys["seg"] == seg and c.keys["win"] == win
+    }
+    length = next(
+        (
+            c.entry
+            for c in held
+            if c.family == "window" and c.keys["win"] == win and c.keys["stat"] == "length_days"
+        ),
+        None,
+    )
+    percent = (found["fell"] or found["rose"]).replace(",", "")
+    lines = _slot("the percent", percent, stats.get("change_pct"), -1 if found["fell"] else 1)
+    lines += _slot(f"the days {side} the base week", found["days"], stats.get(f"days_{side}_base"))
+    lines += _slot("the days of the window", found["length"], length)
+    first = stats.get(f"first_day_{side}_base")
+    if first is None or first.withheld:
+        lines.append(
+            ("D13", "frame slot: the first day has no entry in the ledger to be read against")
+        )
+    elif first.text != found["date"]:
+        lines.append(
+            (
+                "D13",
+                f"frame slot: the first day writes {found['date']}, but {first.id} reads "
+                f"{first.text}",
+            )
+        )
+    return lines
 
 
 def _contrast(reading: _Reading, given: Mapping[str, str | None]) -> list[_Line]:
@@ -1052,6 +1124,36 @@ def lag_frame(sentence: Sentence, ledger: Ledger, ev: str, clause: str) -> list[
     return None
 
 
+def _event_of(
+    sentence: Sentence, cited: list[_Cited], events: list[_Event], written: set[str]
+) -> _Event | None:
+    """The event that a sentence is about: the declared one, else the first that its text writes,
+    else the first whose description it cites."""
+    ids = [sentence.event] if sentence.event is not None else sorted(written)
+    ids = ids or [c.keys["ev"] for c in cited if c.family == "event"]
+    return next((e for e in events if ids and e.id == ids[0]), None)
+
+
+def _installs(
+    sentence: Sentence,
+    cited: list[_Cited],
+    events: list[_Event],
+    written: set[str],
+    held: list[_Cited],
+) -> list[_Line]:
+    """D13, installs. A clause of a sentence (clauses are joined by `;`) that is the installs
+    statement is read against the installs entries of the sentence's own series, whatever the
+    sentence is: one of its own in `where`, or a statement of a product action. The filter of an
+    event sentence reads its own clause, against the series of its frames."""
+    if sentence.kind in ("describes", "coincides") and _event_of(sentence, cited, events, written):
+        return []
+    lines: list[_Line] = []
+    for clause in squeezed(sentence.text).split(";"):
+        if found := INSTALLS.fullmatch(clause.strip().removesuffix(".")):
+            lines += _statement(found, held, sentence.segment or "all", sentence.windows or "W1")
+    return lines
+
+
 def _frames(
     sentence: Sentence,
     cited: list[_Cited],
@@ -1064,9 +1166,7 @@ def _frames(
     comma or a semicolon; each frame is read against the entries it names."""
     if sentence.kind not in ("describes", "coincides"):
         return []
-    ids = [sentence.event] if sentence.event is not None else sorted(written)
-    ids = ids or [c.keys["ev"] for c in cited if c.family == "event"]
-    event = next((e for e in events if ids and e.id == ids[0]), None)
+    event = _event_of(sentence, cited, events, written)
     if event is None:
         return []
     reading = _reading(sentence, event, held)
@@ -1146,13 +1246,13 @@ def check_binding(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tu
     for sentence in report.sentences:
         cited = _cited(sentence, ledger)
         shape, exempt = _enumeration(sentence, cited, ledger)
-        mixed, terms = _mix_rate(sentence, cited, ledger)
-        exempt |= terms
         paragraphs = [
             entry
             for cite in sentence.distinct_cites
             if (entry := ledger.get(cite)) is not None and entry.location.startswith("para")
         ]
+        mixed, terms = _mix_rate(sentence, cited, ledger, paragraphs)
+        exempt |= terms
         names, written = _names(sentence, paragraphs, events, closed)
         lines = [
             *_section(sentence, cited),
@@ -1166,6 +1266,7 @@ def check_binding(report: DraftReport, ledger: Ledger, closed: ClosedSets) -> tu
             *_range(sentence, cited),
             *_prediction(sentence, cited, ledger),
             *_frames(sentence, cited, events, written, held),
+            *_installs(sentence, cited, events, written, held),
         ]
         if len(lines) > MAX_PROBLEM_LINES:
             rest = len(lines) - MAX_PROBLEM_LINES

@@ -1,0 +1,28 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_cohorts.py ____________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G5/pre33/analyst-iv-diagnose/tests/test_cohorts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cohorts.py:17: in <module>
+    from analyst_iv_diagnose.cohorts import (
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.cohorts'
+_______________ ERROR collecting tests/test_retention_reader.py ________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixc-G5/pre33/analyst-iv-diagnose/tests/test_retention_reader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_retention_reader.py:16: in <module>
+    from analyst_iv_diagnose.readers.retention import Cell, RetentionTable, read_retention
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.readers.retention'
+=========================== short test summary info ============================
+ERROR tests/test_cohorts.py
+ERROR tests/test_retention_reader.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.21s
+exit 2

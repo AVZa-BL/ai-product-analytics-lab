@@ -1,0 +1,74 @@
+[
+ {
+  "id": "rules/R3-01",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "D19 never compares the age a sentence writes with the age it declares and cites. A sentence may write another age (D7 for a D1 change) or no D<n> at all. The contract says the sentence 'writes the age as D<n>', and the docstring of _retention says 'writes one age as D<n>'. The two-ages message even says 'the one it declares', but only the number of distinct ages is counted.",
+  "evidence_reviewer": "Probes p01.py and p17.py in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/, run with: cd <project> && PYTEST_ADDOPTS='-p no:cacheprovider' .venv/bin/python ../../work/review-T37/rules/p17.py. Declared metric D1 retention of installs, age 1, cites movement.change_pp[D1] and retention.definition[D1]. ACCEPTED (no problem lines): 'D7 retention of installs fell 2.08 pp between the two windows.' (fixture case, and also fixture multi with ages 1 and 7); 'D30 retention of installs fell 2.08 pp ...'; 'Retention of installs fell 2.08 pp ...' (no age); 'The retention of installs fell ...'; 'Next-day retention ...'; 'One-day retention ...'; 'Retention of installs on day one fell ...'; 'd1 retention ...'; 'W1 retention ...'; fullwidth 'Ｄ７ retention ...'. On fixture multi with age 7 declared and the age-7 definition and cohort_size cited: 'D1 retention of installs was observed for the cohort sizes of 4,411.' is ACCEPTED too. For contrast, 'D1 retention fell more than D7 retention.' is refused (two ages) and '1-day retention ...' is refused (N-day). verify_figures does not read D<n> tokens, so nothing else catches it.",
+  "fix_suggested": "In _retention, after the definition test, require set(_AGE.findall(sentence.text)) == {str(sentence.age)} and refuse otherwise with 'the age written is D<k>; the sentence declares D<age>' or 'writes no age'. Add one Fail row to retention_words.json (D7 written, D1 declared) and one with the age missing; the row with the age omitted also covers 'Next-day', 'd1' and 'W1'.",
+  "skeptic_evidence": "Own probe v01.py (case fixture, declared D1/age 1, cites movement.change_pp[D1] + retention.definition[D1]): 'D7 retention of installs fell 2.08 pp...' PASS, 'D30 ...' PASS, 'Retention of installs fell ...' PASS, 'Next-day retention ...' PASS; only 'D1 ... and D7 ...' (two ages) and '1-day' are refused. _retention (verify_binding.py ~747) only counts distinct D<n> tokens, and neither verify_figures nor verify_binding compares a written D<n> with the declared age. Design contract 8.2 row 'D2, age' says the number 'must be a declared age of a cited entry (D5)' and D19 says the sentence 'writes the age as D<n>', so this is a stated rule with no code. Caveat for the fix: the ledger's metric label is 'D1 retention of installs' for every age (E331 is age 7 with that label), so the written ages must be read after the metric name is taken out. Not in section 14.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-05",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "The F5 contrast guard 'cites the definition entry' is dodged by declaring metric none (or another metric). _retention returns early unless sentence.metric is a metric the ledger defines, and contrast entries carry no metric key, so D5 cannot tie them to one. The sentence then quotes retention rates and cites no definition.",
+  "evidence_reviewer": "Probe p12.py (run as above), fixture retention6w, the Pass sentence of contrast.json row 21 'iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.' with all cites except retention.definition[D1]. Declared metric D1 retention of installs: refused, 'D19 the definition entry is not cited'. Declared metric none: got pass (label f5-nodef-metric-none). Declared metric 'Daily active players': got pass (f5-nodef-metric-Daily). Citing the definition with those metrics fails (D5 metric differs: E305 is of D1 retention of installs), so a writer who drops the definition and the metric together gets through.",
+  "fix_suggested": "In _retention, also treat a sentence as a retention sentence when it cites any contrast entry or when the F5 frame matches, whatever the declared metric and age; or let D5 refuse metric none beside a cited contrast entry. One Fail row: the Pass of row 21 with metric none and no definition.",
+  "skeptic_evidence": "Own probe v08.py (retention6w, the F5 sentence of contrast.json row D13-contrast with all cites except retention.definition[D1]): declared metric D1 retention of installs -> FAIL 'D19 the definition entry is not cited'; declared metric none -> PASS; declared metric 'Daily active players' -> PASS. _retention returns [] unless sentence.metric is a metric the ledger defines, and contrast entries carry no metric key, so D5 does not tie them to one. Design contract D19 row says a sentence 'that cites ... a contrast entry, cites the definition entry', and the D13 F5 row says the same, so the rule is broken on a realistic declaration (a coincides sentence naturally declares the headline metric, and the relation entries carry it).",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-06",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:908",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "The installs statement is read for its shape only (the INSTALLS regex at line 129), not slot by slot. The design contract D13-installs says it 'reads them in those slots' (days_below_base, window.length_days, change_pct). In the F4 clause of an event sentence a wrong day count passes, because D2 only needs some cited entry of the frame to hold the number (listed events 6, L 14, and so on). T36 22(a) read the clause 'against the ledger' for which clause, not for its figures.",
+  "evidence_reviewer": "Probe p13.py (run as above), fixture case, the default F4 sentence of retention_words.json row 11 with the clause changed. ACCEPTED: '... on 6 of the 7 days, first on 2026-11-23' (true value 7 of 7); '... 2 of the 14 days'; '... 7 of the 14 days'; '... 11 of the 7 days'; '... 7 of the 6 days'; '... 1 of the 1 days'. Refused as wanted: another percent (D2 figure 12.07%), rose/above on a fell (D2 direction, D13 installs clause), Android (D5 segment), the date one day off (D2 period token). The same slot changes in a standalone where sentence are refused only because no cited entry holds 6, 0 or 14 (D2 figure); p19.py shows that dropping window.length_days from the where sentence's cites still passes ('7 of the 7' is held by days_below_base). The slot swap in the frame figures of F4 is refused ('D13 frame slot: the days with at least that many writes 14, but E281 reads 11').",
+  "fix_suggested": "In _filter, parse the clause with named groups (series, pct, d, w, date) and _slot them against installs.change_pct, days_below_base or days_above_base, window.length_days and first_day_*_base, as the frame figures already are; for a where sentence run the same reading. One Fail row per slot is not needed: one parametrized row over d and w.",
+  "skeptic_evidence": "Own probe v09.py (case, default F4 sentence of retention_words.json, true clause 'on 7 of the 7 days'): replacing the installs clause with '6 of the 7', '2 of the 14', '11 of the 7', '7 of the 6', '1 of the 1 day' and the plausible copy error '11 of the 14 days' (the frame's own figures) all PASS. _filter/INSTALLS in verify_binding.py check the shape only; D2 only needs each figure held by some cited entry, and F4 cites 6, 2, 14, 11. Design contract D13-installs says the statement 'cites installs.change_pct, days_below_base, window.length_days and first_day_below_base and reads them in those slots'; section 14 22(a) only added which of the three clauses is allowed. In a standalone where sentence '7 of the 14' is refused by D2, but dropping window.length_days from the cites still passes.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-08",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:126",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "_SHIFTED is r'\\bshifted toward\\b', so 'shifted towards' (the usual British form) escapes the rule that asks for both shares and refuses a falling share.",
+  "evidence_reviewer": "Probe p11.py (run as above), fixture case. 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.' refused (D10 shifted toward a falling share). 'The audience shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED, and 'Installs shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED (iOS share 61.7 to 45.6 is a fall).",
+  "fix_suggested": "r'\\bshifted towards?\\b' in _SHIFTED (and in the registered word list of verify_claims if it holds the same phrase); add 'towards' as a variant of data row 5.",
+  "skeptic_evidence": "Own probe v11.py (case, iOS share_base 61.7, share_current 45.6): 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.' FAIL (D10 shifted toward a falling share); 'The audience shifted towards iOS: ...' PASS; 'Installs shifted towards iOS: ...' PASS (shares check not even triggered); 'The audience moved toward iOS' PASS. _SHIFTED = r'\\bshifted toward\\b' (verify_binding.py line 126) misses the usual spelling variant. It is a code regex in the D10 binding check, not an 8.4 closed word list, so the closed-list-by-design clause does not cover it, but the scope is small (one spelling) and the sentence contradicts itself, so minor.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ }
+]

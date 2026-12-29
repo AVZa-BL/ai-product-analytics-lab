@@ -1,0 +1,80 @@
+[
+ {
+  "task": "T33",
+  "change": "a segment value count at the limit is refused",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "the `all` of a column is counted as a value",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "only the largest column is counted, not the columns together",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "the message names the first column, not the one with the most values",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "the limit is never applied",
+  "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-a-column]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "the cause of a retention headline with no cohort at its age is never named",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "a window with some cell that is not yet observable is called one that no cohort has reached",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-window-whose-only-reached-cohort-is-blank]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "a header without retention keys is read as if it had them",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-file-and-a-header-without-retention-keys]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "an age after the headline's whose rate cannot be taken stops the run",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-retention-headline-whose-window-has-no-cohort-at-its-age-by-as_of]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "any age whose rate cannot be taken, not only the headline's, makes the refusal",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[an-age-after-the-headlines-with-no-rate-to-take-is-left-out-and-the-run-goes-on]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "the too-large question blames the retention table whatever its largest family",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[a-long-brief]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "the ages of the table are always counted in the singular",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries-at-two-ages]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "the too-large question counts the segment values by their text and not by column",
+  "caught_by": "tests/test_retention_pipeline.py::test_a_ledger_over_its_limit_names_the_retention_table_when_that_is_the_largest_family[sixty-countries]",
+  "caught": true
+ }
+]

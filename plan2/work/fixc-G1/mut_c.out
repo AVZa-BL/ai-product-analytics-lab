@@ -1,0 +1,14 @@
+13 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D19-age-fail] | 1 failed, 248 passed in 27.13s
+total 30
+20 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass] | 1 failed, 214 passed in 25.09s
+21 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass] | 1 failed, 214 passed in 25.88s
+22 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement] | 1 failed, 7 passed in 18.38s
+23 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass] | 1 failed, 250 passed in 27.37s
+24 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:50:D13-installs-all-pass] | 1 failed, 250 passed in 30.82s
+25 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the ba | 1 failed, 19 passed in 26.47s
+26 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the ba | 1 failed, 20 passed in 17.97s
+27 True test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the ba | 1 failed, 18 passed in 20.99s
+28 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement] | 1 failed, 7 passed in 26.47s
+29 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:51:D10-towards-fail] | 1 failed, 251 passed in 26.86s
+total 30
+exit 0

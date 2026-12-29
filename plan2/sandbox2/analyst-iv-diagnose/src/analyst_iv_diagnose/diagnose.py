@@ -25,10 +25,12 @@ from analyst_iv_diagnose.cohorts import (
     cell_state,
     event_contrast,
     installs,
+    older_cells,
     retention_cells,
     retention_range,
 )
 from analyst_iv_diagnose.computed_table import (
+    FILE,
     Computed,
     change_texts,
     facts,
@@ -51,6 +53,7 @@ from analyst_iv_diagnose.header import Header, HeaderRead, leading_header, read_
 from analyst_iv_diagnose.inputs import Inputs, Role, read_inputs
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.lifecycle import transitions
+from analyst_iv_diagnose.locations import family_of
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import Windows, build_windows
 from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise, run_premise
@@ -245,7 +248,8 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
     ledger = ledger.extended(gate_facts(gates))
     size = len(ledger.render())
     if size > LEDGER_CHARACTERS:
-        return replace(stopped, questions=(_too_large(ledger, size),))
+        retention = None if table is None else _what_it_holds(table, header)
+        return replace(stopped, questions=(_too_large(ledger, size, retention),))
     return replace(stopped, computed=computed, ledger=ledger, gates=gates)
 
 
@@ -460,13 +464,35 @@ def _retention_reads(
             moved = movement(total, windows, metric=spec.metric, aggregation=None)
         except ValueError as error:
             if age == spec.ages[0]:
-                refusal = f"the retention at D{age} cannot be taken: {error}"
+                cause = _unreached(table, header, windows, age) or str(error)
+                refusal = f"the retention at D{age} cannot be taken: {cause}"
             continue
         movements.append(replace(moved, kind="retention", age=age))
         for column in table.segment_columns:
             part = _retention_breakdown(table, header, windows, age, column)
             splits += [replace(split, age=age) for split in ratio_splits(part, windows)]
     return tuple(movements), tuple(splits), refusal
+
+
+def _unreached(table: RetentionTable, header: Header, windows: Windows, age: int) -> str | None:
+    """Why the total of a window at one age has no rate to take, when no cohort of the base or the
+    current window has reached the age by as_of (all of the window's cells that the table holds are
+    not yet observable); else None."""
+    for window in (windows.base, windows.current):
+        states = {
+            cell_state(cell, header, header.as_of)
+            for cell in table.cells
+            if cell.dim is None
+            and cell.age == age
+            and window.first <= cell.cohort_start
+            and cell.cohort_end <= window.last
+        }
+        if states == {"not_yet_observable"}:
+            return (
+                f"no cohort of {window.iso()} has reached D{age} by as_of {header.as_of};"
+                " use an earlier age or a later as_of"
+            )
+    return None
 
 
 def _with_retention(
@@ -479,10 +505,7 @@ def _with_retention(
     header, windows = computed.header, computed.windows
     spec = header.retention
     assert spec is not None
-    cells = retention_cells(table, header, windows)
-    if any(cell.cohort_start <= windows.before.last for cell in table.cells):
-        older = replace(windows, current=windows.base, base=windows.before)
-        cells += tuple(replace(cell, win="W0") for cell in retention_cells(table, header, older))
+    cells = retention_cells(table, header, windows) + older_cells(table, header, windows)
     head = computed.movements[0]
     change = head.change if head.change is not None else head.change_pp
     way: Direction = "fall" if change is not None and change < 0 else "rise"
@@ -560,18 +583,32 @@ def _refuse_roles(header: Header, request: DiagnoseRequest) -> None:
         )
 
 
-def _too_large(ledger: Ledger, size: int) -> Question:
-    """The Question of a ledger over its limit: the files that hold it, the largest first."""
-    sizes: dict[str, int] = {}
+def _what_it_holds(table: RetentionTable, header: Header) -> str:
+    """The segment values and the ages that the ledger writes a row for, from a retention table."""
+    assert header.retention is not None  # a retention table is read only with the header's keys
+    values = len({(cell.dim, cell.seg) for cell in table.cells if cell.dim is not None})
+    ages = len(header.retention.ages)
+    return f"{values} segment values and {ages} age{'' if ages == 1 else 's'}"
+
+
+def _too_large(ledger: Ledger, size: int, retention: str | None) -> Question:
+    """The Question of a ledger over its limit: the files that hold it, the largest first, and,
+    when its largest family is the retention cells, which write every segment value and age of the
+    retention table, that table (`retention` says what it holds)."""
+    files: dict[str, int] = {}
+    families: dict[str | None, int] = {}
     for entry, line in zip(ledger, ledger.render().split("\n"), strict=True):
-        sizes[entry.file] = sizes.get(entry.file, 0) + len(line)
+        files[entry.file] = files.get(entry.file, 0) + len(line)
+        family = family_of(entry.location)
+        families[family] = families.get(family, 0) + len(line)
     parts = ", ".join(
         f"{file} ({characters:,} characters)"
-        for file, characters in sorted(sizes.items(), key=lambda part: -part[1])
+        for file, characters in sorted(files.items(), key=lambda part: -part[1])
     )
-    return Question(
-        kind="data",
-        path="ledger",
-        text=f"the ledger renders to {size:,} characters and the limit is {LEDGER_CHARACTERS:,};"
-        f" collapse the largest parts: {parts}",
+    text = (
+        f"the ledger renders to {size:,} characters and the limit is {LEDGER_CHARACTERS:,};"
+        f" collapse the largest parts: {parts}"
     )
+    if retention is not None and max(families, key=lambda name: families[name]) == "retention":
+        text += f"; the retention table writes the most of {FILE}: it holds {retention}; list fewer"
+    return Question(kind="data", path="ledger", text=text)

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "rules/R3-02",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "D19w 'distinguishable from sampling noise' is accepted when the cited cells are provisional. Design contract section 4.6 (line 219): 'with provisional cells it is printed as provisional and no distinguishable wording is allowed'. No code or test reads cell_state. The interval entries are still in the ledger for provisional cells (cohorts.py line 66), so the sentence is writable.",
+  "evidence_reviewer": "Probe p16.py (same run command; own fixture lag1 = file set B with retention.lag_days: 1, registered in probe.py, nothing written to the project). Ledger of lag1: retention cell_state E287 (seg all, age 1) = provisional, E300 and E314 provisional; looks k=2, m=4. Sentence 'The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 2 of 4 looks exceeded).' with cites movement.change_pp, definition, newcombe_low/high, interval_level, looks m and k: want fail, got pass. The same sentence on case (cell_state observable) passes, as it should. CONTRACT.md sections 8 and 9.4 and items 19 to 22 do not restate this rule, so it has no row either.",
+  "fix_suggested": "In _distinguishable, refuse when a cited interval entry (or the cell_state entry of the same seg and age) says provisional or not_yet_observable: either require the retention cell_state entry to be cited and read 'observable', or read it from the ledger by the declared seg and age. One Fail row on a lag1-like recipe.",
+  "skeptic_evidence": "Own probe v03.py: on fixtures lag1, lag2 and lag3 (retention.lag_days 1 to 3) every retention cell_state is 'provisional' and the interval entries newcombe_low/high/interval_level exist in the ledger; the full 'distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded)' sentence PASSES with no problem lines (case also passes, correctly). Design contract 4.6 says 'with provisional cells it is printed as provisional and no \"distinguishable\" wording is allowed'; CONTRACT.md section 14 does not amend it (grep finds no restatement), and _distinguishable in verify_claims.py never reads cell_state.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-03",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+  "severity_reviewer": "major",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "D19w reads the phrase and the entries it needs, never the meaning. 'distinguishable' and 'not distinguishable' are accepted whichever way the cited interval falls (it excludes 0 or includes it), and an iOS sentence may quote the total's interval as its own. A reader is told the opposite of the interval beside it, with code-checked figures. The contract text is silent on the match, so this is a rule gap for the owner rather than a contract breach.",
+  "evidence_reviewer": "Probe p14.py (run as above), fixture case. Interval -3.92 to -0.24 pp at 95% (excludes 0; newcombe_low -0.039204, newcombe_high -0.002390): 'The change of -2.08 pp in D1 retention of installs is NOT distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).' want fail, got pass. iOS interval -1.54 to +4.56 at 97.5% (includes 0): 'The change of +1.51 pp in iOS D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded).' got pass (the 'not distinguishable' version also passes). The iOS sentence with the total's interval, 'Newcombe interval -3.92 to -0.24 pp at the 95% level', citing retention newcombe_* of seg all, got pass. Synonyms with no binomial or looks needs also pass with the interval cited: 'is distinguishable from chance', 'lies beyond sampling error', 'is statistically distinguishable', 'The Newcombe interval of -3.92 to -0.24 pp ... excludes zero'.",
+  "fix_suggested": "Decide the rule and put it in the contract. Cheap form: in _distinguishable compare the sign test of the cited newcombe_low and newcombe_high (both same sign = distinguishable, else not) with the wording, and refuse interval entries whose seg is not the declared one. Add the synonyms of the closed list (chance, sampling error, excludes zero, statistically distinguishable) to the registered phrases, or note them as a known gap.",
+  "skeptic_evidence": "Own probes v04.py and v06.py (case): the total's interval is -3.92 to -0.24 (excludes 0) and both 'is distinguishable' and 'is not distinguishable' PASS; iOS's own interval is -1.54 to +4.56 (includes 0, 97.5%) and 'is distinguishable' PASSES; an iOS sentence that writes the total's interval (-3.92 to -0.24 at 95%) with the total's entries cited also PASSES; 'distinguishable from chance' and 'excludes zero' PASS. Reproduced, but the contract is silent on word-versus-interval agreement (D19 row only says 'allowed with the interval entries cited'), so it is a rule gap for the owner, not a breach; I rate it minor. The design does agree words with entries elsewhere (D2 direction, D8 position), and 'exceeded' is defined as the interval excluding 0, so a sign test on newcombe_low/high is cheap.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-04",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1227",
+  "severity_reviewer": "major",
+  "severity_skeptic": "major",
+  "verdict": "confirmed",
+  "claim": "The D10 rules (the mix_and_rate word list, both effects, dimension, marginal, shares) fire only when an effect or split entry is cited (_effect_cited in verify_claims, effects in verify_binding._mix_rate), never on what the text says. A sentence that says 'purely a mix effect' or 'no mix effect' and cites only movement and the definition is accepted, so the claim is made with no entry behind it and none of D10 applies.",
+  "evidence_reviewer": "Probe p10.py (output in p10.out), fixture case, cites only movement.change_pp[D1] and retention.definition[D1], declared D1, age 1: all ACCEPTED: 'There is no mix effect in the change of -2.08 pp in D1 retention of installs.'; 'The change of -2.08 pp in D1 retention of installs is purely a mix effect.'; '... is entirely a rate effect.'; '... is a mix effect.'; '... is a mix effect and a rate effect.'; '... is a mix effect, not in what players do.' With both effects cited the same wordings are refused (D10 refused phrase 'purely', 'no mix effect', and so on). Data row D10-no-effect (retention_words.json row 45) pins a Pass for 'not in what players do' with no effect cited, which is the reason for the keying, but it does not need the keying for 'mix effect' or 'rate effect'.",
+  "fix_suggested": "Trigger _mix_rate (both effects, dimension, marginal) and the mix_and_rate refusal also when the plain text holds 'mix effect' or 'rate effect' (singular and plural) or the other registered compounds, and keep the citation-only trigger for the words that are legitimate elsewhere ('not in what players do'). One Fail row: the change is purely a mix effect, citing only movement.",
+  "skeptic_evidence": "Own probe v07.py (case, cites only movement.change_pp[D1] + definition): 'There is no mix effect in the change...', '...is purely a mix effect.', '...is entirely a rate effect.', '...is a mix effect, not in what players do.' all PASS; with both effect entries cited the same sentences are refused (D10 dimension/marginal/refused phrase). Code: verify_claims.py line 1227 `refuse('mix_and_rate','D10') if _effect_cited(entries)` and verify_binding._mix_rate `if effects:` key on what the model cites, not on what it writes. Contract 8.4 says the class is 'refused in a sentence about a rate or a mix effect', and 22(f) repeats it. The writers' row D10-no-effect (Pass for 'not in what players do' with no effect cited) shows the keying was deliberate, but it does not need to cover the compounds 'mix effect' and 'rate effect'.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ },
+ {
+  "id": "rules/R3-10",
+  "lens": "rules",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:855",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "The slots of 'K of M looks exceeded' are not compared with looks.k and looks.m. D2 only sees that both numbers are held by some cited entry, so a swapped phrase passes.",
+  "evidence_reviewer": "Probe p14.py, fixture case (looks k=3, m=7, both cited). 'The change of -2.08 pp in D1 retention of installs: 7 of 3 looks exceeded.' ACCEPTED (want fail). Inside the distinguishable sentence, '... 7 of 3 looks exceeded).' ACCEPTED. '4 of 7 looks exceeded' is refused (D2 figure 4). With looks m alone or k alone the phrase is refused (D8 range phrase form), as the contract wants.",
+  "fix_suggested": "Where the phrase is read, compare the first number with looks.k and the second with looks.m, as the frame slots are compared. A single Fail row (7 of 3).",
+  "skeptic_evidence": "Own probe v13.py (case, looks k=3, m=7, both cited): 'The change of -2.08 pp in D1 retention of installs: 3 of 7 looks exceeded.' PASS (true); '7 of 3 looks exceeded' PASS, '3 of 3' PASS, '7 of 7' PASS (a wrong claim that all looks exceeded); '4 of 7' is refused only by D2 figure. verify_claims.py ~854-870: with both looks entries cited the phrase is skipped (`if kind == 'looks' and counted: continue`) and the slots are never compared with looks.k and looks.m. The contract text says only 'the looks entry cited' for this phrase, but K and M name the two entries, and a K greater than M is nonsense, so a small real gap; minor.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules-verify/"
+  ]
+ }
+]

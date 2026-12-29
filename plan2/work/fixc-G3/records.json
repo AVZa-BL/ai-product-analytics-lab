@@ -1,0 +1,92 @@
+[
+ {
+  "task": "T33",
+  "change": "segment_sum: the older pair's leniency for an absent row also covers the base window of the run",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "segment_sum: a cohort of the older window that lacks a row gives True, not None",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "segment_sum: the older pair is not lenient, an absent row of its older window fails the sum",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "segment_sum: an absent row of the older window ends the sum with None, hiding a row that does not add up",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "retention_cells: the older cell says the cohort size of its older window although a cohort of it is absent",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "older_cells: the cells are built also for a table that starts at the base window",
+  "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-at-the-base-week]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "event_contrast: only the weeks of the span are tried, a hole beyond the nearer weeks stops the contrast",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "event_contrast: the cohorts from the event are not asked to be there",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-from]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "event_contrast: the cohorts before the event are not asked to be there",
+  "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "event_contrast: a window of whole weeks of 7-day cohorts holds only its first cohort",
+  "caught_by": "tests/test_cohorts.py::test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side[three-cohorts]",
+  "caught": true
+ },
+ {
+  "task": "T33",
+  "change": "event_contrast: no lower bound on the weeks tried",
+  "caught_by": "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast[before-the-table-or-near-its-ends]",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "parts_sum_to_total: a failed retention sum keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "parts_sum_to_total: a retention table with no segment column keeps the checkable-with text of the breakdown",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "segment sums of the check: the cells of the window before the base are not read",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught": true
+ },
+ {
+  "task": "T34",
+  "change": "retention in the run: the cells of the base against the window before it are not added",
+  "caught_by": "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+  "caught": true
+ }
+]

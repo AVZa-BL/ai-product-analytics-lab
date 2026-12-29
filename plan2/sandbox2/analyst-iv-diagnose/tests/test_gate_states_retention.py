@@ -225,6 +225,27 @@ def test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval()
 
 
 @pytest.mark.parametrize(
+    ("an_entry", "printed"),
+    [
+        pytest.param("0.012250", "+1.23", id="a-tie-is-rounded-up"),
+        pytest.param("-0.012250", "-1.23", id="a-negative-tie-is-rounded-away-from-zero"),
+        pytest.param("0.020450", "+2.05", id="a-tie-after-an-even-digit-is-rounded-up-too"),
+        pytest.param("-0.000040", "0.00", id="a-figure-that-rounds-to-zero-has-no-sign"),
+        pytest.param("0.000000", "0.00", id="a-zero-has-no-sign"),
+    ],
+)
+def test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign(
+    an_entry, printed
+):
+    result = read(
+        RATE, movement("7.99"), *retention_table(IOS), *contrast("-0.020000", an_entry, an_entry)
+    )
+
+    assert result.state == "does_not_fit"  # the change is down against a rise: the words are read
+    assert result.detail.endswith(f", -2.00 pp, 95% interval {printed} to {printed} pp")
+
+
+@pytest.mark.parametrize(
     ("rows", "scope", "unread"),
     [
         pytest.param([movement()], IOS, RETENTION, id="no-retention-table"),
@@ -282,6 +303,15 @@ def test_the_segment_of_the_case_fell_against_a_rise_of_its_retention():
     assert (result.state, result.detail) == (
         "does_not_fit",
         "iOS D1 retention +1.51 pp, 97.5% interval -1.54 to +4.56 pp",
+    )
+
+
+def test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age():
+    result = fit(prepared("B").ledger, RATE, scope="all", event=None, headline_kind="additive")
+
+    assert (result.state, result.detail) == (
+        SAME_SIGN,
+        "all D1 retention -2.08 pp, 95% interval -3.92 to -0.24 pp",
     )
 
 

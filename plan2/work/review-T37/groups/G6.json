@@ -1,0 +1,92 @@
+[
+ {
+  "id": "pipeline/R3-03",
+  "lens": "pipeline",
+  "task": "T37",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "The README offline demo says it 'prints everything that code prints, with no model' but its command passes only --header, --breakdown and --changelog. make_files.py writes retention.csv, players.csv and brief.md into the same folder and the header carries retention.* and players.* keys, so the demo report has no Retention, Installs or Lifecycle section, none of the T35 blockers or contrast, and says 'not used: retention.* (no retention table was read)' and 'not used: players.*'.",
+  "evidence_reviewer": "I ran the README demo literally: python tests/case/make_files.py \"$case\" (writes breakdown.csv brief.md changelog.csv header.md players.csv retention.csv), then analyst-iv-diagnose diagnose --header --breakdown --changelog --no-model --out: exit 0, 202 lines, headings Inputs, Mapping, Data checks, Parameters, What moved, Outside the usual range?, Where, What coincides, Not shown, Provenance; Mapping lines 36 and 37 are the two 'not used' lines; What moved shows -7.99 as the README says. Adding --retention and --players (probes on set B) gives the Retention, Installs and Lifecycle sections.",
+  "fix_suggested": "Add --retention \"$case/retention.csv\" --players \"$case/players.csv\" to the demo command, or reword 'everything that code prints' to the parts the command reads.",
+  "skeptic_evidence": "I ran the README demo literally (make_files.py into a folder, then analyst-iv-diagnose diagnose --header --breakdown --changelog --no-model --out): exit 0, 243 lines. Headings are Inputs, Mapping, Data checks, Parameters, What moved, Outside the usual range?, Where, What coincides, Not shown, Provenance. Mapping lines 36 and 37 read 'not used: retention.* (no retention table was read)' and 'not used: players.* (no players file was read)', although make_files.py wrote retention.csv and players.csv beside the other files. So 'prints everything that code prints' overstates it. Adding --retention and --players gives Retention and Installs sections but no Lifecycle section on this header (week-over-week mean), so the reviewer's claim about Lifecycle is wrong, and the fix should say Retention and Installs only. It is a README wording gap and the demo itself works.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "pipeline/R3-05",
+  "lens": "pipeline",
+  "task": "T37",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "T38 (final.json, T38 writer_notes) tells the owner to write the live-run result as 'a new section under What is verified and what is not', but the README has no such heading: the section is '## What is not verified' (README.md:173), next to '## What the tests guard' (153). A later task or the owner will look for a heading that does not exist.",
+  "evidence_reviewer": "grep -n '^## ' README.md: 18 How it works, 32 Install and run, 68 The inputs, 104 What the report holds, 131 How the tests stand in for the model, 153 What the tests guard, 173 What is not verified, 218 Limits, 249 Imported names, 266 Named and never computed, 289 Decisions. The other T38 assumptions hold: all flags of its command exist (diagnose --help lists --header --brief --breakdown --retention --changelog --players --model --out), and the two ' (9.1)' gate texts are gates.py:265-266 with pins at tests/test_gate_states.py:63-64 and tests/test_gate_states_retention.py:47-48 only.",
+  "fix_suggested": "Change T38's wording to 'under What is not verified' (or rename the README section); optionally say in T38 that docs/plans is not in the analyst-iv-diagnose tree of this build (only docs/design), so its git rm line must name the folder that holds the plan.",
+  "skeptic_evidence": "grep -n '^## ' README.md gives 'What the tests guard' (153) and 'What is not verified' (173), and no heading 'What is verified and what is not'. The T38 writer_notes (final.json line 1927) say 'a new section under What is verified and what is not'. That heading name comes from T37's writer_notes (final.json line 1894), whose README split it in two. A grep of README.md and the design docs finds the phrase nowhere. The second part (docs/plans is not in this tree, only docs/design) is true in the sandbox but could differ in the real repository, so I did not weigh it. This is a stale cross-reference in a manual task's text and no code is affected.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-01",
+  "lens": "tests",
+  "task": "T36",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "T36 deletes tests/case/case_numbers.py because 'the pipeline tests assert every figure it printed'. That is false: six figures it printed are in no test.",
+  "evidence_reviewer": "I extracted the script from T01 (375 lines), generated the case data and ran it: 36 report lines, 45 two-decimal figures. 9 of the 45 appear as text in no tests/**/*.py or tests/data json. Three (-1.72, -4.23, 0.80) are held unrounded (-0.017171, -0.042337, 0.007980) in tests/test_retention_pipeline.py, so they are covered. Six are in no test in any form: country=US and country=ROW weekly-change min/max (-2.40 / +4.28 and -1.50 / +4.04) and the contribution_pp of the crossed cells iOS;US and iOS;ROW (-5.08, -3.51); tests/test_decompose.py pins the crossed rows with six fields, not contribution. The deletion itself is safe: `! grep -rn case_numbers src tests --include='*.py'` gives rc 0 and only T01 creates the file. Sentence at T36.md line 9961.",
+  "fix_suggested": "Reword to 'every figure that a test asserts is also asserted without the script', or pin the six figures in the test that holds the case's crossed rows and the country weekly changes, then keep the sentence.",
+  "skeptic_evidence": "I extracted case_numbers.py from T01 (375 lines, identical to the reviewer's copy), generated the case data and ran it: 36 lines, 45 unique two-decimal figures. A scan of tests/**/*.py and *.json finds 9 absent. 0.80, 1.72 and 4.23 are held unrounded in test_retention_pipeline.py. Six are in no test in either form: country=US and ROW weekly min/max (raw -0.02399, 0.04275, -0.01495, 0.04035) and the iOS;US and iOS;ROW contributions (raw -0.0508, -0.0351). The deletion is safe, since nothing imports the file. But 'the pipeline tests assert every figure it printed' (T36.md:9961, repeated in CONTRACT.md 22(k)) is false, and the six figures are not named as unverified.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-02",
+  "lens": "tests",
+  "task": "T34",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_pipeline.py",
+  "severity_reviewer": "minor",
+  "severity_skeptic": "minor",
+  "verdict": "confirmed",
+  "claim": "T34 and the docstring and comments of tests/test_retention_pipeline.py say the case figures are counted again 'with the formulas written out (a Wilson interval, Newcombe's hybrid interval, sums over days), never read from the code'. The file has no formula.",
+  "evidence_reviewer": "`grep -nEi 'NormalDist|sqrt|wilson|newcombe' tests/test_retention_pipeline.py` gives only the docstring line 5, the comment line 114, the column names at lines 126-127 and a table header at line 670: no interval is computed in the file. CELLS, CONTRASTS and SEGMENTS are literal numbers plus a pooled() helper that sums days. The formulas are in work/T34/ref.py, outside the project and outside the section's Files list. The same claim stands in the section at lines 3, 13 and 48-50 ('the Wilson and Newcombe formulas ... written out in the test'). CELLS also repeats the cell figures of COUNTS in tests/test_cohorts.py.",
+  "fix_suggested": "Reword the docstring, the comment and the section to 'literals computed once with a script that is not in the repository (the interval formulas are pinned by tests/test_cohorts.py)', or put the reference formulas into the test.",
+  "skeptic_evidence": "grep -nEi 'NormalDist|sqrt|wilson|newcombe|formula' tests/test_retention_pipeline.py gives only the docstring (line 5), the comment (line 114), the column names (lines 126-127) and a table header. No interval is computed in the file. CELLS, CONTRASTS and SEGMENTS are literals, and pooled() only sums days. The formulas are in work/T34/ref.py, which exists outside the project, so the literals cannot be regenerated from the repository. The docstring and the T34 prose (lines 3, 13, 48-50) say the formulas are 'written out' in the test.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ },
+ {
+  "id": "tests/R3-10",
+  "lens": "tests",
+  "task": "T37",
+  "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+  "severity_reviewer": "nit",
+  "severity_skeptic": "nit",
+  "verdict": "confirmed",
+  "claim": "README.md lines 259-260 say the package 'owns eight modules that slice 1 does not have (`errors`, `vocab`, `ledger`, ...)', but slice 1 on main has a `ledger.py`.",
+  "evidence_reviewer": "`find sandbox2 -name ledger.py` gives sandbox2/analyst-iv/src/analyst_iv/ledger.py (slice 1 on main; modules there: __init__, __main__, cli, documents, draft, ledger, mapping, proposers, readout, referee_bridge, report, verify) and src/analyst_iv_diagnose/ledger.py, whose header says 'slice 1's ledger.py as its plan tree wrote it (commit d9a6907; not on main)'. The same README says 'Not imported: slice 1's ledger', so the paragraph contradicts itself unless 'slice 1' means the plan tree.",
+  "fix_suggested": "Write 'owns its own `ledger`' or move `ledger` out of the list of modules that slice 1 does not have, e.g. 'seven modules that slice 1 does not have and its own `ledger`'.",
+  "skeptic_evidence": "README.md lines 259-260 list `ledger` among 'eight modules that slice 1 does not have'. ls sandbox2/analyst-iv/src/analyst_iv shows slice 1 on main has ledger.py (Entry/Ledger classes), a different file from the package's own ledger.py. The header of src/analyst_iv_diagnose/ledger.py says 'slice 1's ledger.py as its plan tree wrote it (not on main)'. The same README paragraph says 'Not imported: slice 1's ledger', so it contradicts itself. The other seven listed modules (errors, vocab, readers/text, readers/docx, problems, fence, repair) are not on main. The same text is in T37.md:349-350.",
+  "skeptic_other": {},
+  "probe_dirs": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests/",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/tests-verify/"
+  ]
+ }
+]

@@ -18,7 +18,6 @@ def test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contr
     rows = list(load_rows().values())
 
     found = {
-        "rows": len(rows),
         "pass": sum(row["ok"] for row in rows),
         "fail": sum(not row["ok"] for row in rows),
         "battery": sorted(row["battery"] for row in rows if "battery" in row),
@@ -27,9 +26,8 @@ def test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contr
     }
 
     assert found == {
-        "rows": 209,
-        "pass": 74,
-        "fail": 135,
+        "pass": 77,
+        "fail": 139,
         "battery": sorted(BATTERY),
         "forms": 487,
         "marker variants": 9,

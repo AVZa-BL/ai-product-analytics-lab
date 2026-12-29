@@ -331,6 +331,11 @@
    "change": "a change after the current window meets the windows",
    "caught_by": "tests/test_log_pipeline.py::test_the_check_fails_only_for_a_definition_or_tracking_change_that_meets_the_windows[the-day-after-the-current-window]",
    "caught": true
+  },
+  {
+   "change": "decompose.py: one earlier day (2026-10-15) of each country's daily series counted twice, the last day and the platforms' series left right",
+   "caught_by": "tests/test_rank.py::test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest[US]",
+   "caught": true
   }
  ],
  "cuts": [

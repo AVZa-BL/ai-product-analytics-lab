@@ -299,12 +299,12 @@ CASES: dict[str, tuple[str, dict[str, Any], str | None]] = {
     # F4: each slot is the entry it names; which of the three installs clauses stands is read in
     # tests/test_retention_words.py
     "F4": (f"iOS 3.4 {filter_frame()}.", {"cites": FILTER}, None),
-    "F4 with an installs statement that rose": (
+    "F4 with an installs statement that rose, where the ledger holds a fall": (
         "iOS 3.4 "
         + filter_frame(installs=STATEMENT.replace("fell", "rose").replace("below", "above"))
         + ".",
         {"cites": FILTER},
-        None,
+        "D13 frame slot",
     ),
     "F4 with another clause for the installs": (
         f"iOS 3.4 {filter_frame(installs='the installs were fine')}.",
