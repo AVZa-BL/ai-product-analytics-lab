@@ -5,8 +5,8 @@ into the ledger of another fixture and deletes others, and exists only for the r
 verifier: it says what the entries read, not how the data came to give them. A `put` replaces the
 entry at its location, in place, or adds one after the last entry; a `remove` that matches no
 entry is an error, because a fixture that did not take effect would let a row pass for the wrong
-reason. The `gate` entries are edited like any other: a recipe that changes what a gate reads
-says so with a `put`.
+reason. The harness computes the gates again from the ledger that a recipe gives and writes their
+`gate` entries again, so a recipe that changes what a gate reads needs no `put` for them.
 """
 
 from __future__ import annotations

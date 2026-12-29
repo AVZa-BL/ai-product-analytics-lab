@@ -27,12 +27,13 @@ from typing import Any, Final
 
 from analyst_iv_diagnose import draft, repair
 from analyst_iv_diagnose.diagnose import DiagnoseRequest, prepare
-from analyst_iv_diagnose.gates import ACTIONS, Gates
+from analyst_iv_diagnose.gates import ACTIONS, Gates, compute_gates, gate_facts
 from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.periods import Windows
 from analyst_iv_diagnose.premise import PremiseQuotes
 from analyst_iv_diagnose.problems import Problem
+from analyst_iv_diagnose.readers.changelog import Event
 from tests import recipes
 from tests.case_data import file_set
 
@@ -101,13 +102,15 @@ def load_rows() -> dict[str, dict[str, Any]]:
 
 @dataclass(frozen=True, kw_only=True)
 class Fixture:
-    """A fixture as the checks see it: the ledger, the closed sets, the header, gates, windows."""
+    """A fixture as the checks see it: the ledger, the closed sets, the header, gates, windows and
+    the events of the log (the gates are read from the ledger again after a recipe edits it)."""
 
     ledger: Ledger
     closed: draft.ClosedSets
     header: Header
     gates: Gates
     windows: Windows
+    events: tuple[Event, ...]
 
 
 def _run(data: recipes.Data) -> Fixture:
@@ -123,7 +126,12 @@ def _run(data: recipes.Data) -> Fixture:
         raise recipes.RecipeError("the files of the fixture give questions, not a run")
     closed = draft.closed_sets(run.ledger, run.header, run.gates, has_brief=True)
     return Fixture(
-        ledger=run.ledger, closed=closed, header=run.header, gates=run.gates, windows=run.windows
+        ledger=run.ledger,
+        closed=closed,
+        header=run.header,
+        gates=run.gates,
+        windows=run.windows,
+        events=run.computed.events,
     )
 
 
@@ -138,8 +146,13 @@ def fixture(name: str) -> Fixture:
     recipe = recipes.LEDGER[name]
     base = fixture(recipe.base)
     ledger = recipes.apply(base.ledger, recipe, windows=base.windows)
-    closed = draft.closed_sets(ledger, base.header, base.gates, has_brief=True)
-    return dataclasses.replace(base, ledger=ledger, closed=closed)
+    # The gates read the ledger, so a recipe that moves what they read moves them, and the `gate`
+    # entries say what the new gates say.
+    gates = compute_gates(ledger, header=base.header, events=base.events, has_brief=True)
+    say = tuple(recipes.Put(location=fact.location, text=fact.text) for fact in gate_facts(gates))
+    ledger = recipes.apply(ledger, recipes.LedgerRecipe(put=say), windows=base.windows)
+    closed = draft.closed_sets(ledger, base.header, gates, has_brief=True)
+    return dataclasses.replace(base, ledger=ledger, closed=closed, gates=gates)
 
 
 def id_of(ledger: Ledger, location: str) -> str:

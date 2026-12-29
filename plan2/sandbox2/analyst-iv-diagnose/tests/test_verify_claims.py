@@ -490,7 +490,8 @@ def test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series()
     )
     assert said("1 of 2 looks exceeded.", (series("n"), LOOKS_K, LOOKS_M), **RANGE) == []
     assert refused(said("1 of 2 looks exceeded.", (series("n"),), **RANGE), FORM)  # no looks
-    assert refused(said("1 of 2 looks exceeded.", (LOOKS_K, LOOKS_M), **RANGE), FORM)  # no range
+    assert said("1 of 2 looks exceeded.", (LOOKS_K, LOOKS_M), **RANGE) == []  # no range needed
+    assert refused(said("1 of 2 looks exceeded.", (LOOKS_M,), **RANGE), FORM)  # no k
     moved = Ledger(  # the n and the position of the series are entries of another segment
         replace(e, location=make("range", **{**parse(e.location).keys, "seg": IOS}))
         if e.location in (series("n"), series("position"))

@@ -164,7 +164,7 @@ CASES: dict[str, tuple[str, list[str], dict[str, Any], str | None]] = {
     ),
     "a relation carries the headline's metric": (
         "iOS 3.4 precedes the onset of iOS by 4 days.",
-        [EVENT5, RELATION],
+        [EVENT5, RELATION, NEW_FROM_DEFINITION],
         {
             "section": "coincides",
             "kind": "coincides",

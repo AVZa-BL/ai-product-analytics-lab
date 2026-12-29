@@ -85,11 +85,13 @@ def test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error() ->
     cut = recipes.apply(case, recipe, windows=fixture("case").windows)
 
     changed = [(a.location, b.text, b.value) for a, b in zip(case, short, strict=True) if a != b]
+    ranged = [c for c in changed if not c[0].startswith("gate|")]
     assert [e.id for e in short] == [e.id for e in case]  # a put replaces in place
-    assert changed == [
+    assert ranged == [
         (n, "4", 4.0),
         (n.replace('stat="n"', 'stat="p_min"'), "0.2000", 0.2),
     ]
+    assert len(changed) > len(ranged)  # the gates are read again, and their entries say so
     looks = sum(e.location.startswith("looks|") for e in case)
     ranges = sum(
         e.location.startswith("range|")

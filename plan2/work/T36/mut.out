@@ -1,0 +1,45 @@
+0 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:31:D10-effects-fail] | 1 failed, 215 passed in 22.54s
+1 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-dimension-fail] | 1 failed, 213 passed in 23.11s
+2 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-marginal-fail] | 1 failed, 214 passed in 22.92s
+3 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience | 1 failed, 16 passed in 17.88s
+4 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The mix shif | 1 failed, 17 passed in 18.46s
+5 True test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player b | 1 failed, 18 passed in 19.57s
+6 True test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did  | 1 failed, 20 passed in 19.02s
+7 True test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did  | 1 failed, 20 passed in 19.74s
+8 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass] | 1 failed, 191 passed in 22.95s
+9 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass] | 1 failed, 191 passed in 22.50s
+10 True test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the reversal e | 1 failed, 19 passed in 17.40s
+11 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:33:D10-reversal-terms-fail] | 1 failed, 217 passed in 22.73s
+12 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail] | 1 failed, 82 passed in 17.83s
+13 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail] | 1 failed, 204 passed in 22.33s
+14 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail] | 1 failed, 205 passed in 22.85s
+15 True test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split| | 1 failed, 950 passed in 29.37s
+16 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate from the | 1 failed in 16.19s
+17 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate before i | 1 failed, 1 passed in 18.25s
+18 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the days a side] | 1 failed, 2 passed in 17.07s
+19 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[day after a figur | 1 failed, 6 passed in 17.45s
+20 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the date of the e | 1 failed, 3 passed in 18.82s
+21 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the series] | 1 failed, 4 passed in 16.45s
+22 True test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the age] | 1 failed, 5 passed in 16.94s
+23 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily] | 1 failed, 8 passed in 18.05s
+24 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass] | 1 failed, 198 passed in 31.59s
+25 True test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily] | 1 failed, 14 passed in 20.64s
+26 False  | 730 passed in 35.78s
+27 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D10-mixrate-fail] | 1 failed, 210 passed in 22.27s
+28 True test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect] | 1 failed, 714 passed in 24.33s
+29 False  | 730 passed in 28.29s
+30 True test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes | 1 failed in 18.58s
+31 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass] | 1 failed, 211 passed in 23.91s
+32 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass] | 1 failed, 211 passed in 23.03s
+33 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-binomial-fail] | 1 failed, 219 passed in 23.66s
+34 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-interval-fail] | 1 failed, 220 passed in 23.36s
+35 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-looks-fail] | 1 failed, 221 passed in 23.73s
+36 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:38:D19w-contrast-fail] | 1 failed, 224 passed in 23.04s
+37 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:41:D19-hypothesis-pass] | 1 failed, 227 passed in 23.26s
+38 True test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:cohort quality] | 1 failed, 728 passed in 24.24s
+39 True test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass] | 1 failed, 213 passed in 23.32s
+40 True test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series | 1 failed, 857 passed in 28.64s
+41 True test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error | 1 failed, 4 passed in 16.88s
+42 True test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error | 1 failed, 4 passed in 16.74s
+43 True test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects | 1 failed, 23 passed in 17.90s
+total 44

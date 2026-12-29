@@ -62,7 +62,6 @@ FILTER = [
     make("parameters", name="L", stat="value"),
     *(candidates(s) for s in ("n_in_L", "n_window_scope", "n_days_at_least", "n_days_checked")),
 ]
-NOT_READ = "the installs of the scope were not read"
 STATEMENT = (
     "iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 "
     "days, first on 2026-11-23"
@@ -75,7 +74,7 @@ F4 = (
 )
 FIGURES = {
     "n": 6, "k1": 2, "l": 14, "ld": "days", "k2": 1, "k1b": 2, "a": 11, "b": 14, "bd": "days",
-    "installs": NOT_READ,
+    "installs": STATEMENT,
 }  # fmt: skip
 
 
@@ -297,18 +296,9 @@ CASES: dict[str, tuple[str, dict[str, Any], str | None]] = {
         {"lag": -2, "in_window": "no"},
         None,
     ),
-    # F4: each slot is the entry it names, the installs clause is one of three
+    # F4: each slot is the entry it names; which of the three installs clauses stands is read in
+    # tests/test_retention_words.py
     "F4": (f"iOS 3.4 {filter_frame()}.", {"cites": FILTER}, None),
-    "F4 with the daily installs not read": (
-        f"iOS 3.4 {filter_frame(installs='the daily installs of the scope were not read')}.",
-        {"cites": FILTER},
-        None,
-    ),
-    "F4 with an installs statement": (
-        f"iOS 3.4 {filter_frame(installs=STATEMENT)}.",
-        {"cites": FILTER},
-        None,
-    ),
     "F4 with an installs statement that rose": (
         "iOS 3.4 "
         + filter_frame(installs=STATEMENT.replace("fell", "rose").replace("below", "above"))
@@ -327,7 +317,7 @@ CASES: dict[str, tuple[str, dict[str, Any], str | None]] = {
         "D13 installs clause",
     ),
     "F4 without a clause for the installs": (
-        f"iOS 3.4 {filter_frame().replace(NOT_READ + '; ', '')}.",
+        f"iOS 3.4 {filter_frame().replace(STATEMENT + '; ', '')}.",
         {"cites": FILTER},
         "D13 installs clause",
     ),

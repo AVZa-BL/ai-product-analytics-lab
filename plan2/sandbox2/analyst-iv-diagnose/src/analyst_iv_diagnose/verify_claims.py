@@ -17,9 +17,10 @@
 # _Line, _stat, _effect_cited, _own_text, _words, _said, _registered, _series, _declared,
 # _parameter, _faults, _unusual, _fit, _shares, _event_lemmas, _named_checks, _causes, _contrary,
 # _directions, _premise_cite, _agreement, _read, _lines, _COINCIDENCE, _ABSENCE, _ENUMERATION,
-# _FRAME_PHRASES, _about_an_event, _singling, _absence, _lifecycle.
-"""Check 4: the words of a sentence (D6, D8, D9, D12, D13, D14, D15 and D18; the word classes of
-the contract but mix and rate and retention).
+# _FRAME_PHRASES, _about_an_event, _singling, _absence, _lifecycle, _HYPOTHESIS_ONLY, _REVERSAL,
+# _DISTINGUISHABLE, _BINOMIAL, _INTERVAL, _distinguishable.
+"""Check 4: the words of a sentence (D6, D8, D9, D10, D12, D13, D14, D15, D18 and D19; the word
+classes of the contract).
 
 A sentence is read as a person reads it. Character references are written out, a letter that is a
 symbol (a Latin letter in a box, a circle or brackets, or half of a flag) or that NFKC would cut in
@@ -44,6 +45,15 @@ The classes are searched in the order of the contract: causal wording, confidenc
 quantifiers, counterfactual words, equivalence words, noise words, the range phrases, the
 comparatives of a sentence that cites a `range` entry, the time words and the forecast words.
 
+The words of the mix and rate class are refused in a sentence that cites a rate, mix, numerator or
+denominator effect, and are read before the compounds are removed, so that `no mix effect` is
+refused (D10). Of the retention class (D19), `cohort quality` and `the release hit everyone` stand
+in kind `hypothesis` only. `distinguishable from sampling noise`, `not distinguishable from
+sampling noise` and `binomial noise only` are registered phrases that cite the three interval
+entries; the first two also write `binomial noise only`, cite the `k` and `m` of the looks and are
+refused beside a contrast. The reversal form `although the rate rose in both <noun>` is registered
+too (D10); check 3 reads what it cites.
+
 `unusual` and `unusually` are allowed only beside `larger than all N earlier changes`, and only when
 the smallest p of the declared series is at most `p_min_act`. The five after-words of the time
 class are refused in the kinds `coincides`, `hypothesis` and `acts`, and elsewhere unless the
@@ -55,7 +65,8 @@ needs the position `beyond_all` and `measured from the median of the N and this 
 the `median` entry cited; `within the range of the N earlier changes` needs the position `within`;
 `cannot be judged: history too short` needs an `n` below `n_min`. N is the `n` entry, and the
 first two write `the smallest p this check can give` with the `p_min` entry cited. At the position
-`edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own.
+`edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own, and stands
+without a range entry where the sentence cites the `k` and `m` entries of the looks.
 
 The verdict, proof and refutation words are refused in every sentence (D14). The fit words are
 refused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees
@@ -155,6 +166,8 @@ def _empty(*rules: str) -> WordClass:
 # rule is written. The Causal row and the closed world are tables of lemmas, here one line for each,
 # every form written out; the others are written as the contract lists them.
 # fmt: off
+# The two forms of the retention class that stand in kind `hypothesis` only (D19).
+_HYPOTHESIS_ONLY: Final = ("cohort quality", "the release hit everyone")
 # The closed world (D12): the lemmas of each cause kind's class and their forms, in lower case.
 _LEMMAS: Final[Mapping[str, Mapping[str, tuple[str, ...]]]] = {
     "release_content": {
@@ -337,13 +350,19 @@ WORD_CLASSES: Final[Mapping[str, WordClass]] = {
         rules=("D12",),
         forms=tuple(f for lemmas in _LEMMAS.values() for forms in lemmas.values() for f in forms),
     ),
-    "mix_and_rate": _empty("D10"),
+    "mix_and_rate": WordClass(
+        rules=("D10",),
+        forms=(
+            "no mix effect", "no rate effect", "pure rate change", "pure mix", "pure", "purely",
+            "entirely", "solely", "merely", "only in the mix", "not in what players do",
+        ),
+    ),
     "retention_lifecycle": WordClass(
         rules=("D19",),
         forms=(
             "hazard", "survival", "churn faster", "lifetime", "left the game", "players left",
             "quit", "lost for good", "gone for good", "abandoned", "individual players",
-            "individual users", "final", "settled", "locked",
+            "individual users", "final", "settled", "locked", *_HYPOTHESIS_ONLY,
         ),
     ),
     "premise_agreement": WordClass(
@@ -626,6 +645,15 @@ _FAULTS: Final = {
         "export may not be complete, so write the flow as the entry labels it (churned: "
         "inactive this period)",
     ),
+    "mix_and_rate": (
+        "refused phrase",
+        "is refused in a sentence about a rate or a mix effect: write the figure of each effect, "
+        "not that one of them is absent or alone",
+    ),
+    "hypothesis_only": (
+        "retention word",
+        "stands in kind `hypothesis` only: elsewhere write what the cited entries show",
+    ),
     "absence": (
         "absence form",
         "is refused unless the sentence cites `candidates.n_on_onset_day` and it reads 0: write "
@@ -652,7 +680,11 @@ _SEARCH: Final = {
     ),
     "coincidence": _pattern(_COINCIDENCE),
     "singling": _pattern(WORD_CLASSES["singling_out"].forms),
-    "lifecycle": _pattern(WORD_CLASSES["retention_lifecycle"].forms),
+    "lifecycle": _pattern(
+        tuple(f for f in WORD_CLASSES["retention_lifecycle"].forms if f not in _HYPOTHESIS_ONLY)
+    ),
+    "hypothesis_only": _pattern(_HYPOTHESIS_ONLY),
+    "mix_and_rate": _pattern(WORD_CLASSES["mix_and_rate"].forms),
     "churn": _pattern(("churn", "churned")),
     "the only": _pattern(("the only",)),
     "absence": _pattern(_ABSENCE),
@@ -665,6 +697,16 @@ _SEARCH: Final = {
 _COMPOUNDS: Final = _pattern(
     ("mix effect", "rate effect", "volume effect", "numerator effect", "denominator effect")
 )
+# The reversal form of D10, and the words of D19 that state what the interval says (registered, so
+# that `both` and `noise` stand in them; `_distinguishable` reads what they need).
+_REVERSAL: Final = re.compile(
+    r"(?<!\w)although\s+the\s+rate\s+(?:rose|fell)\s+in\s+both\s+\w+(?!\w)"
+)
+_DISTINGUISHABLE: Final = re.compile(
+    r"(?<!\w)(?:not\s+)?distinguishable\s+from\s+sampling\s+noise(?!\w)"
+)
+_BINOMIAL: Final = re.compile(r"(?<!\w)binomial\s+noise\s+only(?!\w)")
+_INTERVAL: Final = frozenset(("newcombe_low", "newcombe_high", "interval_level"))
 _DATE: Final = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
 _RERUN: Final = re.compile(rf"(?<!\w)rerun\s+when\s+{_DATE}\s+is\s+complete(?!\w)")
 _HOLDING: Final = re.compile(
@@ -743,6 +785,8 @@ def _registered(
     """The plain text without its registered phrases, the range phrases that it held (the kind of
     each and its match) and the `smallest p` phrases."""
     plain = _RERUN.sub(" ", _COMPOUNDS.sub(" ", plain))
+    for pattern in (_REVERSAL, _DISTINGUISHABLE, _BINOMIAL):
+        plain = pattern.sub(" ", plain)
     if _about_an_event(sentence, entries):
         plain = _FRAME_PHRASES.sub(" ", plain)
     if _effect_cited(entries):
@@ -808,6 +852,8 @@ def _faults(
     form` or `phrase against the position`."""
     cited = {entry.location for entry in entries}
     looks = any(family_of(entry.location) == "looks" for entry in entries)
+    # `K of M looks exceeded` needs no range entry of a series where it quotes both looks entries.
+    counted = {_stat(e) for e in entries if family_of(e.location) == "looks"} >= {"k", "m"}
     history, position = series.get("n"), series.get("position")
     lines: list[_Line] = []
 
@@ -820,6 +866,8 @@ def _faults(
 
     for kind, match in found:
         phrase = " ".join(match["phrase"].split())
+        if kind == "looks" and counted:
+            continue
         if not declared or history is None or position is None or history.value is None:
             wrong(phrase, "needs an entry of the `range` family of the declared series cited")
             continue
@@ -965,6 +1013,28 @@ def _lifecycle(plain: str, entries: list[Entry], own: str) -> list[_Line]:
     if SHORT_NAMES["late_arriving_data"] not in _named_checks(entries):
         lines += _said("churn", "D19", _words("churn", plain, own))
     return lines
+
+
+def _distinguishable(plain: str, entries: list[Entry]) -> list[_Line]:
+    """D19. `distinguishable from sampling noise`, `not distinguishable from sampling noise` and
+    `binomial noise only` cite the interval entries; the first two also write `binomial noise
+    only` and cite the `k` and `m` of the looks, and a sentence that cites a contrast is refused
+    them (the interval of a contrast is its own)."""
+    said, binomial = _DISTINGUISHABLE.search(plain), _BINOMIAL.search(plain)
+    if said is None and binomial is None:
+        return []
+    cited = {(family_of(e.location), _stat(e)) for e in entries}
+    lead = "distinguishable from sampling noise" if said else "binomial noise only"
+    needs = []
+    if missing := sorted(s for s in _INTERVAL if ("retention", s) not in cited):
+        needs.append(f"the interval entries cited ({', '.join(missing)} not cited)")
+    if said and binomial is None:
+        needs.append("`binomial noise only` in the sentence")
+    if said and not {("looks", "k"), ("looks", "m")} <= cited:
+        needs.append("the looks entries k and m cited")
+    if said and any(family == "contrast" for family, _ in cited):
+        needs.append("no contrast cited: the interval of a contrast is its own")
+    return [("D19", f"{lead}: it needs {'; '.join(needs)}")] if needs else []
 
 
 def _event_lemmas(entries: list[Entry]) -> set[str]:
@@ -1152,6 +1222,10 @@ def _read(
     def refuse(part: str, code: str) -> list[_Line]:
         return _said(part, code, _words(part, plain, own))
 
+    # D10 reads the text as it stands, before the compounds are registered, so that `no mix
+    # effect` is refused; D19 reads the words of the interval before they are.
+    mixed = refuse("mix_and_rate", "D10") if _effect_cited(entries) else []
+    interval = _distinguishable(plain, entries)
     plain, found, smallest = _registered(plain, sentence, entries)
     series = _series(sentence, at)
     lines: list[_Line] = []
@@ -1159,6 +1233,7 @@ def _read(
         lines += refuse(part, "D14")
     for part in ("quantifier", "counterfactual", "equivalence"):
         lines += refuse(part, "D6")
+    lines += mixed
     lines += refuse("noise", "D8")
     lines += _unusual(_words("unusual", plain, own), found, series, at)
     lines += _faults(entries, at, series, found, smallest, _declared(sentence, entries))
@@ -1199,6 +1274,9 @@ def _read(
     lines += _absence(plain, entries, own)
     lines += _causes(plain, sentence, entries)
     lines += _lifecycle(plain, entries, own)
+    if sentence.kind != "hypothesis":
+        lines += refuse("hypothesis_only", "D19")
+    lines += interval
     return lines + _agreement(plain, sentence, entries, own)
 
 

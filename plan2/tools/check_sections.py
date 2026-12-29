@@ -45,6 +45,7 @@ PROCESS = re.compile(
 )
 
 
+DELETE = re.compile(r"^- Delete[^:\n]*:(.*)$", re.M)
 CONTRACT_FILE = Path(
     os.environ.get("PLAN_CONTRACT", str(ROOT.parent / "base" / "analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md"))
 )
@@ -106,6 +107,24 @@ def main() -> int:
             last[(kind, path)] = i
         superseded = len(blocks) - len(last)
         blocks = [b for i, b in enumerate(blocks) if last[(b[3], b[1])] == i]
+        # A file that a later section lists under "- Delete" is not quoted any more: it must be gone from the sandbox.
+        deleted = {}
+        for k, name in enumerate(names):
+            if name.endswith(".tpl.md"):
+                continue
+            for m in DELETE.finditer(Path(name).read_text()):
+                for path in re.findall(r"`([^`]+)`", m.group(1)):
+                    deleted[path] = k
+        kept = []
+        for b in blocks:
+            if b[0] in names and deleted.get(b[1], -1) > names.index(b[0]):
+                superseded += 1
+                if (ROOT / b[1]).exists():
+                    print(f"STILL    {names[deleted[b[1]]]}: {b[1]} is deleted by a later section but is in the sandbox")
+                    bad += 1
+            else:
+                kept.append(b)
+        blocks = kept
     patched = {}
     for doc, path, body, kind, src in blocks:
         if kind == "copy":

@@ -1,11 +1,10 @@
 """The change log in the pipeline: the entries it adds, the data check it makes live, the blockers
 it gives, what is printed and what a flag does.
 
-The case is the fixture. Its figures are those of the stand-in script of the generator
-(tests/case/case_numbers.py: onsets, lags, overlaps and the chance count) and of the contract's
-reference values; the stand-in does not run here. The sentences of the contract that cite these
-entries are the rows of tests/data/rules/events.json, which test_rules.py runs. Nothing here needs a
-network, a key or a model.
+The case is the fixture. Its figures (onsets, lags, overlaps and the chance count) are those of
+the generator of the case and of the contract's reference values. The sentences of the contract
+that cite these entries are the rows of tests/data/rules/events.json, which test_rules.py runs.
+Nothing here needs a network, a key or a model.
 """
 
 from __future__ import annotations

@@ -1,0 +1,266 @@
+{
+ "0": {
+  "change": "D10: one of the two effects is enough (both effects of a split no longer needed)",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:31:D10-effects-fail]",
+  "caught": true,
+  "tail": "1 failed, 215 passed in 22.54s"
+ },
+ "1": {
+  "change": "D10: the dimension need not be named",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-dimension-fail]",
+  "caught": true,
+  "tail": "1 failed, 213 passed in 23.11s"
+ },
+ "2": {
+  "change": "D10: `marginal` need not be written",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-marginal-fail]",
+  "caught": true,
+  "tail": "1 failed, 214 passed in 22.92s"
+ },
+ "3": {
+  "change": "D10: `audience` no longer asks for the shares",
+  "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Android grew.]",
+  "caught": true,
+  "tail": "1 failed, 16 passed in 17.88s"
+ },
+ "4": {
+  "change": "D10: `mix shift` no longer asks for the shares",
+  "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The mix shift reached Android.]",
+  "caught": true,
+  "tail": "1 failed, 17 passed in 18.46s"
+ },
+ "5": {
+  "change": "D10: `shifted toward` no longer asks for the shares",
+  "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifted toward Android.]",
+  "caught": true,
+  "tail": "1 failed, 18 passed in 19.57s"
+ },
+ "6": {
+  "change": "D10: `shifted toward` allowed for a share that stayed the same (<= made <)",
+  "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+  "caught": true,
+  "tail": "1 failed, 20 passed in 19.02s"
+ },
+ "7": {
+  "change": "D10: `shifted toward` allowed for a falling share (the sign test removed)",
+  "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+  "caught": true,
+  "tail": "1 failed, 20 passed in 19.74s"
+ },
+ "8": {
+  "change": "D10 reversal form: the rate terms of the segments are no longer exempt from seg",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+  "caught": true,
+  "tail": "1 failed, 191 passed in 22.95s"
+ },
+ "9": {
+  "change": "D10 reversal form: the direction word is read against the opposite sign",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+  "caught": true,
+  "tail": "1 failed, 191 passed in 22.50s"
+ },
+ "10": {
+  "change": "D10 reversal form: stands whatever the reversal entry reads",
+  "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the reversal entry reads no]",
+  "caught": true,
+  "tail": "1 failed, 19 passed in 17.40s"
+ },
+ "11": {
+  "change": "D10 reversal form: a segment's rate term need not be cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:33:D10-reversal-terms-fail]",
+  "caught": true,
+  "tail": "1 failed, 217 passed in 22.73s"
+ },
+ "12": {
+  "change": "D19: the definition entry need not be cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail]",
+  "caught": true,
+  "tail": "1 failed, 82 passed in 17.83s"
+ },
+ "13": {
+  "change": "D19: two ages allowed",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
+  "caught": true,
+  "tail": "1 failed, 204 passed in 22.33s"
+ },
+ "14": {
+  "change": "D19: the age may be written N-day",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail]",
+  "caught": true,
+  "tail": "1 failed, 205 passed in 22.85s"
+ },
+ "15": {
+  "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+  "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+  "caught": true,
+  "tail": "1 failed, 950 passed in 29.37s"
+ },
+ "16": {
+  "change": "F5: the retention from the event is not read against rate_from",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate from the event]",
+  "caught": true,
+  "tail": "1 failed in 16.19s"
+ },
+ "17": {
+  "change": "F5: the retention before it is not read against rate_before",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate before it]",
+  "caught": true,
+  "tail": "1 failed, 1 passed in 18.25s"
+ },
+ "18": {
+  "change": "F5: the days of a side are not read against days_each_side",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the days a side]",
+  "caught": true,
+  "tail": "1 failed, 2 passed in 17.07s"
+ },
+ "19": {
+  "change": "F5: `day` and `days` are not told apart",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[day after a figure above 1]",
+  "caught": true,
+  "tail": "1 failed, 6 passed in 17.45s"
+ },
+ "20": {
+  "change": "F5: the date is not read against the event",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the date of the event]",
+  "caught": true,
+  "tail": "1 failed, 3 passed in 18.82s"
+ },
+ "21": {
+  "change": "F5: the series is not read against the contrast",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the series]",
+  "caught": true,
+  "tail": "1 failed, 4 passed in 16.45s"
+ },
+ "22": {
+  "change": "F5: the age is not read against the contrast entry",
+  "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the age]",
+  "caught": true,
+  "tail": "1 failed, 5 passed in 16.94s"
+ },
+ "23": {
+  "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+  "caught": true,
+  "tail": "1 failed, 8 passed in 18.05s"
+ },
+ "24": {
+  "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+  "caught": true,
+  "tail": "1 failed, 198 passed in 31.59s"
+ },
+ "25": {
+  "change": "installs clause: a ledger with no installs entry allows the daily clause",
+  "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+  "caught": true,
+  "tail": "1 failed, 14 passed in 20.64s"
+ },
+ "26": {
+  "change": "installs clause: the installs of every segment count, not those of the frames' series",
+  "caught_by": "test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+  "caught": true,
+  "tail": "1 failed, 16 passed in 17.02s"
+ },
+ "27": {
+  "change": "words: the mix and rate class is not read",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D10-mixrate-fail]",
+  "caught": true,
+  "tail": "1 failed, 210 passed in 22.27s"
+ },
+ "28": {
+  "change": "words: the mix and rate class is read after the compounds are removed",
+  "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect]",
+  "caught": true,
+  "tail": "1 failed, 714 passed in 24.33s"
+ },
+ "29": {
+  "change": "words: the mix and rate class is read in every sentence, not only one that cites an effect",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:46:D10-no-effect-pass]",
+  "caught": true,
+  "tail": "1 failed, 232 passed in 22.88s"
+ },
+ "30": {
+  "change": "words: the reversal form is not a registered phrase (`both` is a quantifier in it)",
+  "caught_by": "test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes",
+  "caught": true,
+  "tail": "1 failed in 19.31s"
+ },
+ "31": {
+  "change": "words: `binomial noise only` is not a registered phrase (`noise` is refused in it)",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught": true,
+  "tail": "1 failed, 211 passed in 23.91s"
+ },
+ "32": {
+  "change": "words: `distinguishable from sampling noise` is not a registered phrase",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught": true,
+  "tail": "1 failed, 211 passed in 23.03s"
+ },
+ "33": {
+  "change": "D19 `distinguishable`: `binomial noise only` need not stand in the sentence",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-binomial-fail]",
+  "caught": true,
+  "tail": "1 failed, 219 passed in 23.66s"
+ },
+ "34": {
+  "change": "D19 `distinguishable`: the interval entries need not be cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-interval-fail]",
+  "caught": true,
+  "tail": "1 failed, 220 passed in 23.36s"
+ },
+ "35": {
+  "change": "D19 `distinguishable`: the looks entries need not be cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-looks-fail]",
+  "caught": true,
+  "tail": "1 failed, 221 passed in 23.73s"
+ },
+ "36": {
+  "change": "D19 `distinguishable`: allowed beside a contrast",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:38:D19w-contrast-fail]",
+  "caught": true,
+  "tail": "1 failed, 224 passed in 23.04s"
+ },
+ "37": {
+  "change": "D19: `cohort quality` and `the release hit everyone` refused in every kind",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:41:D19-hypothesis-pass]",
+  "caught": true,
+  "tail": "1 failed, 227 passed in 23.26s"
+ },
+ "38": {
+  "change": "D19: `cohort quality` and `the release hit everyone` allowed in every kind",
+  "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:cohort quality]",
+  "caught": true,
+  "tail": "1 failed, 728 passed in 24.24s"
+ },
+ "39": {
+  "change": "D8: `K of M looks exceeded` still needs a range entry",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+  "caught": true,
+  "tail": "1 failed, 213 passed in 23.32s"
+ },
+ "40": {
+  "change": "D8: `K of M looks exceeded` stands with the looks m alone",
+  "caught_by": "test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+  "caught": true,
+  "tail": "1 failed, 857 passed in 28.64s"
+ },
+ "41": {
+  "change": "harness: a ledger recipe keeps the gates of the base fixture",
+  "caught_by": "test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+  "caught": true,
+  "tail": "1 failed, 4 passed in 16.88s"
+ },
+ "42": {
+  "change": "harness: the gate entries of the ledger are not written again after a recipe",
+  "caught_by": "test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+  "caught": true,
+  "tail": "1 failed, 4 passed in 16.74s"
+ },
+ "43": {
+  "change": "prompt: the reversal form is not taught as written",
+  "caught_by": "test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects",
+  "caught": true,
+  "tail": "1 failed, 23 passed in 17.90s"
+ }
+}

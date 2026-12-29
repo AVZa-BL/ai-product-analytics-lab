@@ -149,8 +149,13 @@ def refusals(section: str, kind: str, location: str) -> list[str]:
     )
     found = check_binding(DraftReport(sentences=(sentence,)), ledger, CLOSED)
     # A sentence that cites an event is read frame by frame (D13): that rule has its own tests
-    # (tests/test_event_frames.py), and the placeholder text here is no frame.
-    return [f"{problem.code} {problem.message}" for problem in found if problem.code != "D13"]
+    # (tests/test_event_frames.py), and the placeholder text here is no frame. The same holds for
+    # the definition that a sentence about an age cites (D19; tests/data/rules).
+    return [
+        f"{problem.code} {problem.message}"
+        for problem in found
+        if problem.code not in ("D13", "D19")
+    ]
 
 
 @pytest.mark.parametrize("section", TABLE)
