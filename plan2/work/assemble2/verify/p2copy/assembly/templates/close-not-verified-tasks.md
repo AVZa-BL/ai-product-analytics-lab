@@ -1,0 +1,7 @@
+### What each task could not check
+
+Each built task ends with a list of what it did not check, kept in its result record: {{items_total}} items for the {{tasks_built}} built tasks. They are printed here as the records state them, task by task. An item speaks of the plan as it stood at its own task: "yet" means "at this step", and a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them, and the figures at the end of the build are those of {{evidence_link}}. {{manual_task}} has no list: it is the live run, and nothing in it has been run.
+
+Two kinds of change were made to the task records. {{items_reworded}} items are reworded where they described how the task was built and not what is unverified; the facts that they state are unchanged, except that the clauses that named a test of an earlier base, which the plan no longer has, are dropped. {{items_omitted}} items are left out: they said only that the whole suite, a replay or the commit step of the task was not run when the task was built, or that a step was run by hand and has since been run by a replay. The whole suite has since run on the finished tree, and the replays are described under {{replays_link}}. A label that named a group of the fixes after a review (`G3`) is replaced by the review that the fix answered. The {{items_shown}} items that remain are listed for {{tasks_listed}} tasks.
+
+{{task_blocks}}

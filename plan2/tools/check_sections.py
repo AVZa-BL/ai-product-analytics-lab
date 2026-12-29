@@ -8,6 +8,7 @@ baseline/PATH (env PLAN_BASELINE) and the sandbox's PATH, and a path may be patc
 only the last block quoted for each path is compared (earlier quotes of a file that a later task
 edits are reported as superseded, not as errors). A file that is quoted (a file block, the destination of a copy, the new side of a patch) must end with exactly one newline, or be
 empty: the plan writes it back with one, so a file with none or with a blank line at the end could not be reproduced.
+A file that a later `- Delete` line names (a later position in the same document, or a later document) is not quoted any more: its block is dropped and the file must be gone from the sandbox.
 Exit 1 on any mismatch or missing file.
 The prose of a section (everything outside the fenced blocks) must not describe how the plan was produced: a phrase of PROCESS below is a problem.
 A number cited after the word contract in that prose must be a heading number of the committed contract (CITE below): the writers' CONTRACT.md
@@ -84,10 +85,10 @@ def main() -> int:
     args = sys.argv[1:]
     latest = "--latest-per-file" in args
     names = [a for a in args if not a.startswith("--")]
-    blocks = []  # (doc, path, body, kind)
+    blocks = []  # (doc, path, body, kind, src, offset in the document)
     for name in names:
         for m in BLOCK.finditer(Path(name).read_text()):
-            blocks.append((name, m.group("path"), m.group("body") or "", m.group("kind"), m.group("src")))
+            blocks.append((name, m.group("path"), m.group("body") or "", m.group("kind"), m.group("src"), m.start()))
     bad = 0
     sections = committed_numbers()
     for name in names:
@@ -103,7 +104,7 @@ def main() -> int:
     superseded = 0
     if latest:
         last = {}
-        for i, (_, path, _, kind, _) in enumerate(blocks):
+        for i, (_, path, _, kind, _, _) in enumerate(blocks):
             last[(kind, path)] = i
         superseded = len(blocks) - len(last)
         blocks = [b for i, b in enumerate(blocks) if last[(b[3], b[1])] == i]
@@ -114,19 +115,19 @@ def main() -> int:
                 continue
             for m in DELETE.finditer(Path(name).read_text()):
                 for path in re.findall(r"`([^`]+)`", m.group(1)):
-                    deleted[path] = k
+                    deleted[path] = (k, m.start())
         kept = []
         for b in blocks:
-            if b[0] in names and deleted.get(b[1], -1) > names.index(b[0]):
+            if b[0] in names and deleted.get(b[1], (-1, -1)) > (names.index(b[0]), b[5]):
                 superseded += 1
                 if (ROOT / b[1]).exists():
-                    print(f"STILL    {names[deleted[b[1]]]}: {b[1]} is deleted by a later section but is in the sandbox")
+                    print(f"STILL    {names[deleted[b[1]][0]]}: {b[1]} is deleted by a later section but is in the sandbox")
                     bad += 1
             else:
                 kept.append(b)
         blocks = kept
     patched = {}
-    for doc, path, body, kind, src in blocks:
+    for doc, path, body, kind, src, _ in blocks:
         if kind == "copy":
             a, b = ROOT / src, ROOT / path
             if not a.is_file() or not b.is_file():

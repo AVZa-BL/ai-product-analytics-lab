@@ -1,0 +1,2 @@
+extract_plan: T00, line 570, patch .github/workflows/ci.yml: git apply failed: error: patch failed: .github/workflows/ci.yml:32
+error: .github/workflows/ci.yml: patch does not apply (run it from the root of a fresh copy of the repository)

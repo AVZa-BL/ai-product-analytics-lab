@@ -1,0 +1,19 @@
+2026-12-04T05:55:01Z started: read decisions, task entry, notes, contract, slice 1 draft.py and test_draft.py, schemas.py
+2026-12-04T06:14:13Z tests written: tests/test_draft.py (969 lines before format), tests/schemas.py copied byte for byte; lint clean except the import group of draft (module not yet there)
+2026-12-04T06:14:24Z red run saved: sections/T16.red.txt (collection error, ModuleNotFoundError analyst_iv_diagnose.draft)
+2026-12-04T06:23:26Z code written: src/analyst_iv_diagnose/draft.py (header drift check clean, ruff clean); running tests
+2026-12-04T06:23:42Z green: tests/test_draft.py 76 passed in 12 s, ruff clean on draft.py, test_draft.py, schemas.py
+2026-12-04T06:28:45Z mutations: harness work/T16/mutate.py started (first run)
+2026-12-04T06:35:24Z mutations: first run done (116 changes, 115 refused, 1 equivalent: _one_of isinstance); 8 more added; full matrix without -x started (work/T16/matrix.py) to find tests that no change needs
+2026-12-04T06:53:35Z cuts applied to tests/test_draft.py (enums test, schema_with and 3 controls, forged fence, with_a_log row, case closed-sets test replaced); next: ruff, run
+2026-12-04T06:54:40Z tests green after cuts (69 rows), ruff clean; mutate.py extended to 149 changes; final matrix (no -x, 4 workers) starting
+2026-12-04T07:04:21Z final matrix done: 149 changes, 148 refused, 1 equivalent (_one_of isinstance); analysing
+2026-12-04T07:09:17Z second round of cuts applied: 13 MALFORMED rows + [action] + case closed-sets test removed (54 rows); next: extend mutate.py (caps, strip, allowed, +1) and rerun matrix
+2026-12-04T07:09:33Z mutate.py now 160 changes; matrix on the 54-row file started
+2026-12-04T07:19:27Z matrix on the 54-row file done: 160 changes, 159 refused, 1 equivalent
+2026-12-04T07:20:33Z one more row cut ([many]); final test file 53 rows (md5 380308b1...); final matrix started (160 changes)
+2026-12-04T07:20:57Z red output regenerated for the final test file (ModuleNotFoundError at collection, exit 2)
+2026-12-04T07:30:54Z final matrix on the 53-row file done: 160 changes, 159 refused, 1 equivalent; next: line monitor, mutations.json, step 5
+2026-12-04T07:31:43Z line monitor: draft.py 316 of 316 executable lines run; work/T16/mutations.json written (160 changes, 1 equivalent)
+2026-12-04T07:32:36Z section expanded: sections/T16.md (1519 lines), check_sections 0 problems
+2026-12-04T07:39:07Z closing: re-checked 53 passed, ruff clean, check_sections 0 problems; writing status/T16.result.json and returning the structured result

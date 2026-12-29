@@ -1,0 +1,15 @@
+2026-12-28T11:19:47Z T29 start: no result, no journal; reading context
+2026-12-28T11:26:07Z T29 contexts read; examples typable now: D15 P2,P4 + Fails instr/product-check/relation, D16-order noretention Pass + order Fails + cites-without-gate.state; reading verify_reasons/harness
+2026-12-28T11:31:50Z T29 design settled (rows via noretention variants; campaign_logged rivals ok); writing tests next
+2026-12-28T11:36:04Z T29 tests: reasons.json, act_markers.json, test_each_form edit, test_gate_seeds written; step5 test next
+2026-12-28T11:39:11Z T29 red run saved (sections/T29.red.txt): 49 failed 7 passed 1 collection error
+2026-12-28T11:42:22Z T29 code written (verify_reasons product rules, draft ACT_MARKERS+prompt, tables.data_needs_line, report wiring, verify_gates event frame); running green
+2026-12-28T11:43:36Z T29 new tests green (85); running seeds + affected existing files
+2026-12-28T11:52:29Z T29 verify.py stub removed, end-to-end free-text test adapted; checking rules/each_form/gate_seeds
+2026-12-28T11:58:46Z T29 green on own tests; building mutation tool (work/T29/mutate.py)
+2026-12-28T11:59:56Z T29 mutation run started (work/T29/mutate.out)
+2026-12-28T12:02:14Z T29 red run re-recorded against a pre-T29 copy with the final tests: 51 failed, 7 passed, 1 error
+2026-12-28T12:27:22Z T29 simplified (relation for every event sentence, order via one reads list, markers anywhere, exact unread phrases); rerunning mutations
+2026-12-28T12:39:00Z T29 mutations: 59 tried, 59 caught (work/T29/mutations.json)
+2026-12-28T12:45:29Z T29 section expanded: sections/T29.md, check_sections 0 problems
+2026-12-28T12:46:11Z T29 result written (status/T29.result.json)

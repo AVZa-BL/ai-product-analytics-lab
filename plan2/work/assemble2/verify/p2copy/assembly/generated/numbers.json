@@ -1,0 +1,2139 @@
+{
+  "act_markers": {
+    "how": "draft.py ACT_MARKERS (the string that it splits), read with ast",
+    "parts": [
+      "72-refinements",
+      "80-not-verified",
+      "90-owner-questions"
+    ],
+    "value": 32
+  },
+  "amendment_counts": {
+    "how": "number of the amendment of the build contract whose title matches '^The counts of section 8'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 9
+  },
+  "amendment_fix32": {
+    "how": "number of the amendment of the build contract whose title matches '^Fix of the review of T26 to T32'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 18
+  },
+  "amendment_fix37": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by the fix run for the review of T33 to T37'",
+    "parts": [
+      "72-refinements",
+      "90-owner-questions"
+    ],
+    "value": 24
+  },
+  "amendment_imports": {
+    "how": "number of the amendment of the build contract whose title matches '^Imports from'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 1
+  },
+  "amendment_model": {
+    "how": "number of the amendment of the build contract whose title matches '^The model layer is main'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 3
+  },
+  "amendment_modelflag": {
+    "how": "number of the amendment of the build contract whose title matches '^`--model` defaults'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 5
+  },
+  "amendment_modules": {
+    "how": "number of the amendment of the build contract whose title matches '^Eight modules'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 2
+  },
+  "amendment_nocopy": {
+    "how": "number of the amendment of the build contract whose title matches '^No copy marker'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 7
+  },
+  "amendment_nousage": {
+    "how": "number of the amendment of the build contract whose title matches '^No usage'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 6
+  },
+  "amendment_replayfile": {
+    "how": "number of the amendment of the build contract whose title matches '^The replay file'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 4
+  },
+  "amendment_rev25": {
+    "how": "number of the amendment of the build contract whose title matches '^Decided after the review of T18 to T25'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 11
+  },
+  "amendment_t25": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T25'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 10
+  },
+  "amendment_t26": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T26'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 12
+  },
+  "amendment_t27": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T27'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 13
+  },
+  "amendment_t28": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T28'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 14
+  },
+  "amendment_t29": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T29'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 15
+  },
+  "amendment_t31": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T31'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 16
+  },
+  "amendment_t32": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T32'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 17
+  },
+  "amendment_t33": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T33'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 19
+  },
+  "amendment_t34": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T34'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 20
+  },
+  "amendment_t35": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T35'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 21
+  },
+  "amendment_t36": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T36'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 22
+  },
+  "amendment_t37": {
+    "how": "number of the amendment of the build contract whose title matches '^Built by T37'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 23
+  },
+  "amendment_word": {
+    "how": "number of the amendment of the build contract whose title matches '^The Word reader is light'",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 8
+  },
+  "amendments": {
+    "how": "numbered items of section 14 of contract/CONTRACT.md",
+    "parts": [
+      "40-how-to-review",
+      "72-refinements"
+    ],
+    "value": 24
+  },
+  "amendments_changing": {
+    "how": "amendments of part 72 that quote a committed sentence",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 13
+  },
+  "base_commit": {
+    "how": "the commit of main named in the history of the base tree",
+    "parts": [
+      "20-environment"
+    ],
+    "value": "07c17df"
+  },
+  "battery_total": {
+    "how": "battery rows of the contract, from the same assertion",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 9
+  },
+  "blocks_copies": {
+    "how": "copy blocks of those sections (replay parser)",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 0
+  },
+  "blocks_patches": {
+    "how": "patch blocks of the task sections (replay parser)",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 2
+  },
+  "cap_columns": {
+    "how": "the timings sentence of the amendment on the fix run (one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 20
+  },
+  "cap_slow_seconds": {
+    "how": "the timings sentence of the amendment on the fix run (one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 21.5
+  },
+  "case_lint_findings": {
+    "how": "the sentence of T01 that counts the lint findings of the case scripts",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 155
+  },
+  "case_seed": {
+    "how": "the seed named in the docstring of tests/case/make_files.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 44
+  },
+  "checks_total": {
+    "how": "headings '### 8.N Check N:' of the contract",
+    "parts": [
+      "10-goal",
+      "14-architecture-stack",
+      "24-glossary",
+      "70-decisions"
+    ],
+    "value": 6
+  },
+  "cut_battery": {
+    "how": "battery rows passed after the cut task, from its first assertion in final.json",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 1
+  },
+  "cut_examples": {
+    "how": "examples_passing of the cut task's result record",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence",
+      "72-refinements"
+    ],
+    "value": 65
+  },
+  "cut_share_percent": {
+    "how": "est_source_lines of the tasks before the cut over all tasks (estimates of final.json), rounded",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 75
+  },
+  "cut_step": {
+    "how": "step of the cut task in final.json (the header goal names the same step)",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary",
+      "70-decisions"
+    ],
+    "value": 4
+  },
+  "cut_task": {
+    "how": "last task before the cut line",
+    "parts": [
+      "12-for-the-owner",
+      "22-executor",
+      "24-glossary",
+      "30-index",
+      "60-evidence",
+      "72-refinements",
+      "90-owner-questions"
+    ],
+    "value": "T25"
+  },
+  "cut_unbuilt_rows": {
+    "how": "design 12, the sentence on the owner's answers that stay unbuilt at the cut line",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": "rows 3, 4 and 8"
+  },
+  "data_checks": {
+    "how": "rows of the table of contract 6",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 7
+  },
+  "default_ages": {
+    "how": "header.py _DEFAULT_AGES, read with ast from the built tree",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "1, 7 and 30"
+  },
+  "default_model": {
+    "how": "DEFAULT_MODEL of slice 1's proposers.py",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": "claude-opus-5-5"
+  },
+  "defaults_n": {
+    "how": "numbered defaults of the build contract's section on defaults",
+    "parts": [
+      "60-evidence",
+      "70-decisions",
+      "90-owner-questions"
+    ],
+    "value": 15
+  },
+  "dependencies": {
+    "how": "dependencies of the built pyproject.toml",
+    "parts": [
+      "70-decisions"
+    ],
+    "value": 1
+  },
+  "design_decisions": {
+    "how": "first column of the design's table of decisions",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "scope, architecture, tests, independence; input; depth; metric kinds; size of version 1; package; reuse path; who writes; recommendations; plan shape; export form; lifecycle basis; product-action gate"
+  },
+  "design_revision": {
+    "how": "Status line of the design and the contract",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 8
+  },
+  "design_step4_sentences": {
+    "how": "the committed design, section 12, step 4",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 66
+  },
+  "docx_part_cap": {
+    "how": "readers/docx.py MAX_PART, read with ast from the built tree",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 20000000
+  },
+  "est_source_lines_before_cut": {
+    "how": "same, tasks before the cut line",
+    "parts": [
+      "12-for-the-owner",
+      "72-refinements"
+    ],
+    "value": 8653
+  },
+  "est_source_lines_total": {
+    "how": "sum of est_source_lines of final.json (an estimate of the plan, not a measurement)",
+    "parts": [
+      "12-for-the-owner",
+      "72-refinements"
+    ],
+    "value": 11483
+  },
+  "examples_contract": {
+    "how": "the count the contract states, from the assertion of the manual task in final.json",
+    "parts": [
+      "60-evidence",
+      "72-refinements",
+      "90-owner-questions"
+    ],
+    "value": 165
+  },
+  "examples_final": {
+    "how": "examples_passing of the last built task's result record",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence",
+      "72-refinements",
+      "90-owner-questions"
+    ],
+    "value": 164
+  },
+  "exit_bad_input": {
+    "how": "EXIT_BAD_INPUT of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 2
+  },
+  "exit_internal": {
+    "how": "EXIT_INTERNAL of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 3
+  },
+  "exit_model": {
+    "how": "EXIT_MODEL of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 4
+  },
+  "exit_needs_answers": {
+    "how": "EXIT_NEEDS_ANSWERS of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 5
+  },
+  "exit_ok": {
+    "how": "EXIT_OK of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 0
+  },
+  "exit_trimmed": {
+    "how": "EXIT_TRIMMED of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 1
+  },
+  "first_task": {
+    "how": "first task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T00"
+  },
+  "gate_conditions": {
+    "how": "numbered rows of the table of contract 9.4",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 7
+  },
+  "gate_copy_markers": {
+    "how": "the copy-marker line of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "gate_header_files": {
+    "how": "check_headers lines of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 19
+  },
+  "gate_header_problems": {
+    "how": "check_headers lines of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "gate_import_problems": {
+    "how": "check_imports line of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "gate_imports": {
+    "how": "check_imports line of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 15
+  },
+  "gate_passed": {
+    "how": "the pytest count of the newest work/gate-L*.out",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 4210
+  },
+  "gate_seconds": {
+    "how": "pytest line of the newest gate output",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 176.84
+  },
+  "gate_seeds": {
+    "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
+    "parts": [
+      "60-evidence",
+      "90-owner-questions"
+    ],
+    "value": 3
+  },
+  "green_tasks": {
+    "how": "result records with green true",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 38
+  },
+  "imported_names": {
+    "how": "names the built package imports from slice 1 (measured, ast scan of src)",
+    "parts": [
+      "60-evidence",
+      "72-refinements",
+      "90-owner-questions"
+    ],
+    "value": 9
+  },
+  "items_omitted": {
+    "how": "items of CURATED left out",
+    "parts": [
+      "80-not-verified-tasks"
+    ],
+    "value": 20
+  },
+  "items_reworded": {
+    "how": "items of CURATED that are reworded",
+    "parts": [
+      "80-not-verified-tasks"
+    ],
+    "value": 23
+  },
+  "items_shown": {
+    "how": "items printed in part 80-not-verified-tasks",
+    "parts": [
+      "80-not-verified-tasks"
+    ],
+    "value": 280
+  },
+  "items_total": {
+    "how": "items of the unverified lists of the result records",
+    "parts": [
+      "80-not-verified-tasks"
+    ],
+    "value": 300
+  },
+  "last_built": {
+    "how": "last task with a result record",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T37"
+  },
+  "last_task": {
+    "how": "last task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T38"
+  },
+  "layers": {
+    "how": "greatest layer of the tasks in final.json",
+    "parts": [
+      "70-decisions"
+    ],
+    "value": 32
+  },
+  "manual_task": {
+    "how": "the manual task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T38"
+  },
+  "max_output_tokens": {
+    "how": "MAX_OUTPUT_TOKENS of slice 1's proposers.py",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 32000
+  },
+  "model_calls_max": {
+    "how": "two model stages (premise, draft), each one call and at most DEFAULT_MAX_REPAIRS repairs",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 6
+  },
+  "model_calls_no_brief": {
+    "how": "the draft stage alone: one call and its repairs",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 3
+  },
+  "mut_t00_not": {
+    "how": "entries of work/T00/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t00_refused": {
+    "how": "entries of work/T00/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 57
+  },
+  "mut_t00_tried": {
+    "how": "entries of work/T00/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 57
+  },
+  "mut_t01_not": {
+    "how": "entries of work/T01/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t01_refused": {
+    "how": "entries of work/T01/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 55
+  },
+  "mut_t01_tried": {
+    "how": "entries of work/T01/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 56
+  },
+  "mut_t02_not": {
+    "how": "entries of work/T02/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 31
+  },
+  "mut_t02_refused": {
+    "how": "entries of work/T02/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 229
+  },
+  "mut_t02_tried": {
+    "how": "entries of work/T02/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 260
+  },
+  "mut_t03_not": {
+    "how": "entries of work/T03/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 2
+  },
+  "mut_t03_refused": {
+    "how": "entries of work/T03/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 73
+  },
+  "mut_t03_tried": {
+    "how": "entries of work/T03/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 75
+  },
+  "mut_t04_not": {
+    "how": "entries of work/T04/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t04_refused": {
+    "how": "entries of work/T04/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 192
+  },
+  "mut_t04_tried": {
+    "how": "entries of work/T04/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 193
+  },
+  "mut_t05_not": {
+    "how": "entries of work/T05/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 4
+  },
+  "mut_t05_refused": {
+    "how": "entries of work/T05/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 170
+  },
+  "mut_t05_tried": {
+    "how": "entries of work/T05/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 174
+  },
+  "mut_t06_not": {
+    "how": "entries of work/T06/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t06_refused": {
+    "how": "entries of work/T06/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 90
+  },
+  "mut_t06_tried": {
+    "how": "entries of work/T06/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 90
+  },
+  "mut_t07_not": {
+    "how": "entries of work/T07/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 8
+  },
+  "mut_t07_refused": {
+    "how": "entries of work/T07/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 213
+  },
+  "mut_t07_tried": {
+    "how": "entries of work/T07/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 221
+  },
+  "mut_t08_not": {
+    "how": "entries of work/T08/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t08_refused": {
+    "how": "entries of work/T08/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 89
+  },
+  "mut_t08_tried": {
+    "how": "entries of work/T08/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 89
+  },
+  "mut_t09_not": {
+    "how": "entries of work/T09/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 15
+  },
+  "mut_t09_refused": {
+    "how": "entries of work/T09/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 155
+  },
+  "mut_t09_tried": {
+    "how": "entries of work/T09/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 170
+  },
+  "mut_t10_not": {
+    "how": "entries of work/T10/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 3
+  },
+  "mut_t10_refused": {
+    "how": "entries of work/T10/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 112
+  },
+  "mut_t10_tried": {
+    "how": "entries of work/T10/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 115
+  },
+  "mut_t11_not": {
+    "how": "entries of work/T11/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t11_refused": {
+    "how": "entries of work/T11/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 98
+  },
+  "mut_t11_tried": {
+    "how": "entries of work/T11/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 99
+  },
+  "mut_t12_not": {
+    "how": "entries of work/T12/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t12_refused": {
+    "how": "entries of work/T12/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 94
+  },
+  "mut_t12_tried": {
+    "how": "entries of work/T12/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 95
+  },
+  "mut_t13_not": {
+    "how": "entries of work/T13/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t13_refused": {
+    "how": "entries of work/T13/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 54
+  },
+  "mut_t13_tried": {
+    "how": "entries of work/T13/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 54
+  },
+  "mut_t14_not": {
+    "how": "entries of work/T14/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 2
+  },
+  "mut_t14_refused": {
+    "how": "entries of work/T14/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 126
+  },
+  "mut_t14_tried": {
+    "how": "entries of work/T14/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 128
+  },
+  "mut_t15_not": {
+    "how": "entries of work/T15/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t15_refused": {
+    "how": "entries of work/T15/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 91
+  },
+  "mut_t15_tried": {
+    "how": "entries of work/T15/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 92
+  },
+  "mut_t16_not": {
+    "how": "entries of work/T16/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t16_refused": {
+    "how": "entries of work/T16/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 159
+  },
+  "mut_t16_tried": {
+    "how": "entries of work/T16/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 160
+  },
+  "mut_t17_not": {
+    "how": "entries of work/T17/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t17_refused": {
+    "how": "entries of work/T17/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 117
+  },
+  "mut_t17_tried": {
+    "how": "entries of work/T17/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 117
+  },
+  "mut_t18_not": {
+    "how": "entries of work/T18/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 2
+  },
+  "mut_t18_refused": {
+    "how": "entries of work/T18/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 64
+  },
+  "mut_t18_tried": {
+    "how": "entries of work/T18/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 66
+  },
+  "mut_t19_not": {
+    "how": "entries of work/T19/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t19_refused": {
+    "how": "entries of work/T19/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 107
+  },
+  "mut_t19_tried": {
+    "how": "entries of work/T19/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 107
+  },
+  "mut_t20_not": {
+    "how": "entries of work/T20/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t20_refused": {
+    "how": "entries of work/T20/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 124
+  },
+  "mut_t20_tried": {
+    "how": "entries of work/T20/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 124
+  },
+  "mut_t21_not": {
+    "how": "entries of work/T21/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t21_refused": {
+    "how": "entries of work/T21/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 72
+  },
+  "mut_t21_tried": {
+    "how": "entries of work/T21/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 72
+  },
+  "mut_t22_not": {
+    "how": "entries of work/T22/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t22_refused": {
+    "how": "entries of work/T22/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 76
+  },
+  "mut_t22_tried": {
+    "how": "entries of work/T22/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 76
+  },
+  "mut_t23_not": {
+    "how": "entries of work/T23/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t23_refused": {
+    "how": "entries of work/T23/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 86
+  },
+  "mut_t23_tried": {
+    "how": "entries of work/T23/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 86
+  },
+  "mut_t24_not": {
+    "how": "entries of work/T24/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t24_refused": {
+    "how": "entries of work/T24/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 77
+  },
+  "mut_t24_tried": {
+    "how": "entries of work/T24/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 77
+  },
+  "mut_t25_not": {
+    "how": "entries of work/T25/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t25_refused": {
+    "how": "entries of work/T25/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 50
+  },
+  "mut_t25_tried": {
+    "how": "entries of work/T25/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 50
+  },
+  "mut_t26_not": {
+    "how": "entries of work/T26/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t26_refused": {
+    "how": "entries of work/T26/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 70
+  },
+  "mut_t26_tried": {
+    "how": "entries of work/T26/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 70
+  },
+  "mut_t27_not": {
+    "how": "entries of work/T27/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 4
+  },
+  "mut_t27_refused": {
+    "how": "entries of work/T27/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 59
+  },
+  "mut_t27_tried": {
+    "how": "entries of work/T27/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 63
+  },
+  "mut_t28_not": {
+    "how": "entries of work/T28/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t28_refused": {
+    "how": "entries of work/T28/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 64
+  },
+  "mut_t28_tried": {
+    "how": "entries of work/T28/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 65
+  },
+  "mut_t29_not": {
+    "how": "entries of work/T29/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t29_refused": {
+    "how": "entries of work/T29/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 78
+  },
+  "mut_t29_tried": {
+    "how": "entries of work/T29/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 78
+  },
+  "mut_t30_not": {
+    "how": "entries of work/T30/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t30_refused": {
+    "how": "entries of work/T30/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 103
+  },
+  "mut_t30_tried": {
+    "how": "entries of work/T30/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 103
+  },
+  "mut_t31_not": {
+    "how": "entries of work/T31/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 1
+  },
+  "mut_t31_refused": {
+    "how": "entries of work/T31/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 51
+  },
+  "mut_t31_tried": {
+    "how": "entries of work/T31/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 52
+  },
+  "mut_t32_not": {
+    "how": "entries of work/T32/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t32_refused": {
+    "how": "entries of work/T32/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 69
+  },
+  "mut_t32_tried": {
+    "how": "entries of work/T32/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 69
+  },
+  "mut_t33_not": {
+    "how": "entries of work/T33/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t33_refused": {
+    "how": "entries of work/T33/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 96
+  },
+  "mut_t33_tried": {
+    "how": "entries of work/T33/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 96
+  },
+  "mut_t34_not": {
+    "how": "entries of work/T34/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 5
+  },
+  "mut_t34_refused": {
+    "how": "entries of work/T34/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 59
+  },
+  "mut_t34_tried": {
+    "how": "entries of work/T34/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 64
+  },
+  "mut_t35_not": {
+    "how": "entries of work/T35/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t35_refused": {
+    "how": "entries of work/T35/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 37
+  },
+  "mut_t35_tried": {
+    "how": "entries of work/T35/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 37
+  },
+  "mut_t36_not": {
+    "how": "entries of work/T36/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 0
+  },
+  "mut_t36_refused": {
+    "how": "entries of work/T36/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 85
+  },
+  "mut_t36_tried": {
+    "how": "entries of work/T36/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 85
+  },
+  "mut_t37_not": {
+    "how": "entries of work/T37/mutations.json with caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 3
+  },
+  "mut_t37_refused": {
+    "how": "entries of work/T37/mutations.json with caught true",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 21
+  },
+  "mut_t37_tried": {
+    "how": "entries of work/T37/mutations.json",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 24
+  },
+  "mutations_caught": {
+    "how": "of those, entries with caught true",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "61-mutation-table"
+    ],
+    "value": 3622
+  },
+  "mutations_earlier_base": {
+    "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 2245
+  },
+  "mutations_equivalent": {
+    "how": "not caught, and the writer's note says 'equivalent'",
+    "parts": [
+      "40-how-to-review",
+      "61-mutation-table"
+    ],
+    "value": 16
+  },
+  "mutations_not_caught": {
+    "how": "of those, entries with caught false",
+    "parts": [
+      "40-how-to-review",
+      "61-mutation-table"
+    ],
+    "value": 87
+  },
+  "mutations_total": {
+    "how": "entries of work/Tnn/mutations.json over all tasks",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "61-mutation-table"
+    ],
+    "value": 3709
+  },
+  "origin_commit": {
+    "how": "the commit named by the Origin headers of the adapted files",
+    "parts": [
+      "20-environment"
+    ],
+    "value": "d9a6907"
+  },
+  "origin_src": {
+    "how": "source files with an Origin header",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 19
+  },
+  "origin_tests": {
+    "how": "test files with an Origin header",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 4
+  },
+  "owned_modules": {
+    "how": "modules listed by amendment of part 72",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 8
+  },
+  "partial_blocks": {
+    "how": "blocks parsed by the newest finished partial replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 560
+  },
+  "partial_commands": {
+    "how": "commands run by that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 220
+  },
+  "partial_differences": {
+    "how": "output differences reported by that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 3
+  },
+  "partial_fatal": {
+    "how": "fatal problems reported by that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 0
+  },
+  "partial_files": {
+    "how": "files written by that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 253
+  },
+  "partial_patches": {
+    "how": "patches applied by that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 2
+  },
+  "partial_suite": {
+    "how": "tests passed at the end of that replay",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 4210
+  },
+  "pytest_line": {
+    "how": "the pytest line of the newest gate output",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": "4210 passed in 176.84s (0:02:56)"
+  },
+  "pytest_version": {
+    "how": "pytest of the measurement",
+    "parts": [
+      "14-architecture-stack"
+    ],
+    "value": "8.4.2"
+  },
+  "python_minor": {
+    "how": "lower bound of requires-python in pyproject.toml",
+    "parts": [
+      "14-architecture-stack",
+      "20-environment"
+    ],
+    "value": "3.12"
+  },
+  "python_run": {
+    "how": "python of the measurement",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack"
+    ],
+    "value": "3.12.3"
+  },
+  "questions_answered": {
+    "how": "entries of owner_questions.json with status answered",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 5
+  },
+  "questions_default": {
+    "how": "entries of owner_questions.json with status default",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 4
+  },
+  "questions_open": {
+    "how": "entries of owner_questions.json with status open",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 21
+  },
+  "questions_total": {
+    "how": "entries of assembly/data/owner_questions.json",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 30
+  },
+  "quote_tasks": {
+    "how": "result records with quote_check_clean true",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 38
+  },
+  "quoted_lines": {
+    "how": "body lines of every file block and patch block of the sections",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 108196
+  },
+  "red_tasks": {
+    "how": "result records with red_confirmed true",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 37
+  },
+  "refinements_differ": {
+    "how": "entries of part 72 that still differ from the design",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 15
+  },
+  "refinements_superseded": {
+    "how": "entries of part 72 that no longer differ",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 2
+  },
+  "repairs_max": {
+    "how": "DEFAULT_MAX_REPAIRS of repair.py",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack",
+      "24-glossary"
+    ],
+    "value": 2
+  },
+  "replays_whole": {
+    "how": "whole-plan replays recorded: data/replay.json does not exist",
+    "parts": [
+      "60-evidence",
+      "80-not-verified"
+    ],
+    "value": 0
+  },
+  "review_t18_t25_confirmed": {
+    "how": "confirmed findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 20
+  },
+  "review_t18_t25_findings": {
+    "how": "findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 42
+  },
+  "review_t18_t25_lenses": {
+    "how": "lenses of the review of T18 to T25 in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 4
+  },
+  "review_t18_t25_refuted": {
+    "how": "refuted findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 21
+  },
+  "review_t26_t32_confirmed": {
+    "how": "confirmed findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 21
+  },
+  "review_t26_t32_findings": {
+    "how": "findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 32
+  },
+  "review_t26_t32_fixed": {
+    "how": "fixed findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 19
+  },
+  "review_t26_t32_left": {
+    "how": "findings left on purpose in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 2
+  },
+  "review_t26_t32_lenses": {
+    "how": "lenses of the review of T26 to T32 in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 5
+  },
+  "review_t26_t32_refuted": {
+    "how": "refuted findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 9
+  },
+  "review_t33_t37_confirmed": {
+    "how": "confirmed findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 26
+  },
+  "review_t33_t37_cut": {
+    "how": "items cut by the fix run of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 5
+  },
+  "review_t33_t37_findings": {
+    "how": "findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 31
+  },
+  "review_t33_t37_fixed": {
+    "how": "fixed findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 21
+  },
+  "review_t33_t37_left": {
+    "how": "findings left on purpose in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 1
+  },
+  "review_t33_t37_lenses": {
+    "how": "lenses of the review of T33 to T37 in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 5
+  },
+  "review_t33_t37_refuted": {
+    "how": "refuted findings of that review in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 5
+  },
+  "reviews_confirmed": {
+    "how": "sum of the confirmed findings",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 67
+  },
+  "reviews_findings": {
+    "how": "sum of the findings of the reviews",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 105
+  },
+  "reviews_made": {
+    "how": "reviews in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 3
+  },
+  "reviews_plan_notes": {
+    "how": "findings that were notes on the plan in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 2
+  },
+  "reviews_refuted": {
+    "how": "sum of the refuted findings",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 35
+  },
+  "reviews_unclear": {
+    "how": "findings left unclear in the build notes",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 1
+  },
+  "rewritten_paths": {
+    "how": "paths quoted by more than one file block",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 39
+  },
+  "ruff_tasks": {
+    "how": "result records with ruff_clean true",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 38
+  },
+  "rule_last": {
+    "how": "highest rule id Dn of the contract",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 19
+  },
+  "rules_battery": {
+    "how": "rows with a 'battery' field",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 9
+  },
+  "rules_fail": {
+    "how": "rows with ok false",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 139
+  },
+  "rules_pass": {
+    "how": "rows with ok true",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 77
+  },
+  "rules_rows": {
+    "how": "rows (list items) of tests/data/rules/*.json of the built tree",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 216
+  },
+  "runs_calls_max": {
+    "how": "runs of the manual task times calls per run",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 30
+  },
+  "runs_count": {
+    "how": "lines 'run NAME ...' of the manual task's section",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 5
+  },
+  "section_lines": {
+    "how": "newlines of sections/Tnn.md for every task that has a section file",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 114881
+  },
+  "sections_count": {
+    "how": "rows of the table of contract 7.2",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 8
+  },
+  "seeds_seconds": {
+    "how": "the build notes, owner questions of the fix run for T26 to T32 (about)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 15
+  },
+  "segment_value_cap": {
+    "how": "readers/retention.py _MAX_SEGMENT_VALUES, read with ast from the built tree",
+    "parts": [
+      "80-not-verified",
+      "90-owner-questions"
+    ],
+    "value": 60
+  },
+  "slice1_names": {
+    "how": "names the package imports from analyst_iv (measured)",
+    "parts": [
+      "14-architecture-stack"
+    ],
+    "value": 9
+  },
+  "source_files": {
+    "how": "python files under src/analyst_iv_diagnose of the built tree",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack",
+      "60-evidence",
+      "72-refinements"
+    ],
+    "value": 45
+  },
+  "source_lines": {
+    "how": "newlines in those files (wc -l)",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack",
+      "60-evidence",
+      "72-refinements"
+    ],
+    "value": 15912
+  },
+  "spec_refinements": {
+    "how": "entries of 'spec_refinements' in final.json",
+    "parts": [
+      "40-how-to-review",
+      "72-refinements"
+    ],
+    "value": 17
+  },
+  "steps_total": {
+    "how": "distinct 'step' values of the tasks in final.json",
+    "parts": [
+      "24-glossary",
+      "70-decisions",
+      "72-refinements"
+    ],
+    "value": 8
+  },
+  "suite_seconds": {
+    "how": "seconds of the pytest line of the newest gate output",
+    "parts": [
+      "12-for-the-owner",
+      "20-environment"
+    ],
+    "value": 177
+  },
+  "swap_failed": {
+    "how": "the re-base rules, decision on the ledger (trial of option B in a copy of the tree)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 4
+  },
+  "task_depth": {
+    "how": "length of the longest chain of depends_on in final.json",
+    "parts": [
+      "70-decisions"
+    ],
+    "value": 30
+  },
+  "task_steps": {
+    "how": "distinct '### Step N' headings of every task section",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 6
+  },
+  "tasks_after_cut": {
+    "how": "tasks of final.json with cut 'after'",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 13
+  },
+  "tasks_before_cut": {
+    "how": "tasks of final.json with cut 'before'",
+    "parts": [
+      "12-for-the-owner",
+      "70-decisions"
+    ],
+    "value": 26
+  },
+  "tasks_built": {
+    "how": "tasks of final.json that have a status/Tnn.result.json (every task but the manual one)",
+    "parts": [
+      "10-goal",
+      "22-executor",
+      "60-evidence",
+      "70-decisions",
+      "72-refinements",
+      "80-not-verified-tasks"
+    ],
+    "value": 38
+  },
+  "tasks_listed": {
+    "how": "tasks that keep at least one item",
+    "parts": [
+      "80-not-verified-tasks"
+    ],
+    "value": 38
+  },
+  "tasks_total": {
+    "how": "number of tasks in final.json",
+    "parts": [
+      "10-goal",
+      "70-decisions",
+      "72-refinements"
+    ],
+    "value": 39
+  },
+  "tasks_unreviewed": {
+    "how": "built tasks outside the ranges of the reviews",
+    "parts": [
+      "60-evidence"
+    ],
+    "value": 18
+  },
+  "tasks_with_records": {
+    "how": "tasks with a result record and a mutation record",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 38
+  },
+  "tasks_with_unrefused": {
+    "how": "tasks with at least one entry that has caught false",
+    "parts": [
+      "61-mutation-table"
+    ],
+    "value": 19
+  },
+  "test_data_files": {
+    "how": "non-python files under tests of the built tree",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 23
+  },
+  "test_py_files": {
+    "how": "python files under tests of the built tree",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 78
+  },
+  "test_py_lines": {
+    "how": "newlines in those files (wc -l)",
+    "parts": [
+      "12-for-the-owner",
+      "60-evidence"
+    ],
+    "value": 28643
+  },
+  "tests_changed_tasks": {
+    "how": "tasks whose modifies_existing holds a file under analyst-iv-diagnose/tests/",
+    "parts": [
+      "30-index"
+    ],
+    "value": 10
+  },
+  "tests_collected": {
+    "how": "pytest --collect-only -q over the built project tree (assembly/data/measured.json)",
+    "parts": [
+      "12-for-the-owner",
+      "20-environment",
+      "30-index",
+      "60-evidence"
+    ],
+    "value": 4210
+  },
+  "tests_index_sum": {
+    "how": "sum of collected_tests of the result records",
+    "parts": [
+      "30-index"
+    ],
+    "value": 3949
+  },
+  "uncapped_seconds": {
+    "how": "the timings sentence of the amendment on the fix run (one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 587
+  },
+  "uncapped_values": {
+    "how": "the timings sentence of the amendment on the fix run (one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 4800
+  },
+  "word_classes": {
+    "how": "rows of the table of contract 8.4",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary",
+      "80-not-verified"
+    ],
+    "value": 17
+  }
+}

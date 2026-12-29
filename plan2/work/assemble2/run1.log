@@ -1,0 +1,3 @@
+build_parts: FAILED, nothing written
+  template assembly/templates/close-review.md is used by no part (its text is not in the document)
+EXIT 1

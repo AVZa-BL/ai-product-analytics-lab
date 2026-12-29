@@ -1,0 +1,5 @@
+## Goal
+
+The package `analyst_iv_diagnose` in `analyst-iv-diagnose/`: given a metric that moved between two 7-day windows (or one day and the same weekday a week earlier) and the strict files an analyst prepares (contract 2), it writes `diagnosis.md` and `diagnosis.json`: what moved, whether the move lies outside the metric's own earlier changes, where it sits, which logged changes coincide with it and when, [hypotheses](#glossary-and-labels) with the check that would test each, conclusions and recommendations. The model writes every section; code recomputes every figure, checks every sentence with the 6 [checks](#glossary-and-labels) of contract 8 (design 8) and prints the tables, flags and limits (contract 10). No causal wording passes; a product action exists only behind the [gate](#glossary-and-labels) of contract 9.4.
+
+A person reads every model-written section: code guarantees the figures, the cites, the bindings and the listed words, and nothing else (design 1). The plan has 39 tasks, T00 to T38: 38 of them are commits with their tests and code quoted in full, and T38 is the live run, which a person does by hand.

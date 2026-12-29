@@ -18,7 +18,7 @@ These runs show that a test can fail and that, with the code, it passes. They do
 
 ### Example sentences
 
-A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an [example sentence](#glossary-and-labels)). At [T25](#task-t25--the-six-checks-composed-the-model-steps-and-the-offline-end-to-end-cut-line), the cut line, the test passes 65 example sentences; at [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) and after it, 164. The contract states 165: [Q1](#q1-which-count-of-example-sentences-is-the-contracts-own-165-or-164) asks the owner which count is right. The rule data files hold 216 rows (77 Pass, 139 Fail), of which 9 are the battery.
+A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an [example sentence](#glossary-and-labels)). At [T25](#task-t25--the-six-checks-composed-the-model-steps-and-the-offline-end-to-end-cut-line), the cut line, the test passes 65 example sentences; at [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) and after it, 164. The contract states 165: [Q1](#q1-which-count-of-example-sentences-is-the-contracts-own-165-or-164) asks the owner which count is right. The rule data files hold 216 rows (77 Pass, 139 Fail), of which 9 are the battery. The rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches.
 
 Passing these sentences shows that the checks give the contract's verdicts on the contract's own examples. It does not show how the checks treat the free sentences that a model writes; no model was run (see [*What is not verified*](#what-is-not-verified)).
 
@@ -38,7 +38,7 @@ The 3 reviews made 105 findings; 67 were confirmed and 35 refuted, 1 left unclea
 
 No whole-plan replay is recorded for this text. The plan was replayed in parts, and the manual task is not replayed at all, because it needs the owner's key.
 
-The newest finished replay of a part of the plan typed [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) (560 blocks) on the one machine where the plan was prepared: 253 files written, 2 patches, 220 commands, 2 output differences and 0 fatal problems, and 4,136 tests passed at the end. The text of these tasks has changed since (the digest of its blocks differs), so that replay does not cover this text as it stands.
+The newest finished replay of a part of the plan typed [T00](#task-t00--scaffold-package-ci-job-independence-guard) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks) (560 blocks) on the one machine where the plan was prepared: 253 files written, 2 patches, 220 commands, 3 output differences and 0 fatal problems, and 4,210 tests passed at the end. The text of these tasks has changed since (the digest of its blocks differs), so that replay does not cover this text as it stands.
 
 The tool reports an output difference without stopping; each difference that the replays found was corrected in the section where it arose, and a corrected section is proved only by the next replay.
 

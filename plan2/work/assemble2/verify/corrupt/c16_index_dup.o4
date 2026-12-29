@@ -1,0 +1,3 @@
+LINT index /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/corrupt/c16_index_dup.md:419: T12: 2 index rows, not one
+LINT note /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/corrupt/c16_index_dup.md:12064: T09: the heading is `## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads`, final.json says `## Task T09 — Report: Markdown and JSON writer, the data fence and the repair loop`; align the section (and its commit message) or final.json
+lint_document: FAIL, 1 problem(s) (index 1), 1 note(s) that do not fail

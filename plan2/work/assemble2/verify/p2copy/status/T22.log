@@ -1,0 +1,9 @@
+2026-12-27T17:17:33Z T22 started (fresh)
+2026-12-27T17:33:00Z T22 table test and binding.json written
+2026-12-27T17:35:07Z T22 tests written (binding.json 10 rows, test_table_72, test_verify_binding)
+2026-12-27T17:35:41Z T22 red run saved (P/sections/T22.red.txt: 2 collection errors, 6 rows failed)
+2026-12-27T17:39:08Z T22 code written (verify_binding.py); binding tests + rules green first run
+2026-12-27T17:44:26Z T22 green: table 201 + binding 54 + rules (313 passed with test_rules); ruff clean
+2026-12-27T18:22:20Z T22 mutations: 76 hand-made changes, all caught (work/T22/mutations.json); caps test cut (dup of test_parameters)
+2026-12-27T18:26:30Z T22 template written
+2026-12-27T18:29:12Z T22 section expanded and checked (0 problems); result written

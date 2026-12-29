@@ -105,6 +105,7 @@ OWNER QUESTIONS (interchange file assembly/data/owner_questions.json, written by
                    `answer` holds it, the owner may veto)
       answer       text for answered and default, null for open
       recommended  the recommended option (non-empty for open)
+      built        the label of the option that the plan builds meanwhile (it may differ from `recommended`; '' when answered)
       options      list of {label, effect} (at least two for open)
       affects      task ids ('T25', ...) that exist in final.json
       source       where it is recorded (may name a planning record; the generators must not print it unchanged)
@@ -133,8 +134,10 @@ import importlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 import unicodedata
 from collections import Counter
@@ -178,7 +181,7 @@ REPLAY_JSON = DATA / "replay.json"
 REVIEW_JSON = DATA / "review.json"
 
 OPTIONAL_PARTS = {"62-review": REVIEW_JSON}
-MEASURE_SCHEMA = 1
+MEASURE_SCHEMA = 2
 
 
 # ----------------------------------------------------------------------------------------------- text helpers
@@ -287,6 +290,17 @@ def heading_anchors(markdown: str) -> list[tuple[int, str, str]]:
         occurrences[anchor] = 0
         found.append((len(m.group(1)), m.group(2), anchor))
     return found
+
+
+def section_title(task) -> str:
+    """The title in the heading of the task's section (`## Task T09 - title`), which is what a reader finds in the document;
+    final.json's title when the section does not exist or its heading does not read so."""
+    path = SECTIONS / f"{task.id}.md"
+    if path.exists():
+        m = re.match(r"^(?:Manual task|Task) " + task.id + r" \u2014 (.+)$", path.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").strip())
+        if m:
+            return m.group(1)
+    return task.title
 
 
 def anchor_link(label: str, heading: str) -> str:
@@ -907,6 +921,7 @@ def load_amendments(path: Path = CONTRACT_AMENDED) -> list[Amendment]:
 OWNER_QUESTION_SCHEMA = {
     "id": "Q<n>", "heading": "str, starts with '<id>. '", "summary": "str", "status": "open | answered | default",
     "answer": "str, or null when open", "recommended": "str (non-empty when open)",
+    "built": "str: the label of the option the plan builds meanwhile ('' when answered)",
     "options": "[{label: str, effect: str}] (at least two when open)", "affects": "[task id]", "source": "str",
 }
 
@@ -943,12 +958,16 @@ def validate_owner_questions(items: Any, task_ids: list[str]) -> list[dict]:
             problems.append(f"{where}: answer is null exactly when status is open, otherwise non-empty text")
         if not isinstance(q["recommended"], str) or (q["status"] == "open" and not q["recommended"].strip()):
             problems.append(f"{where}: recommended must be text (non-empty when open)")
+        if not isinstance(q["built"], str) or (q["status"] == "answered") != (q["built"] == ""):
+            problems.append(f"{where}: built is the label of an option, and empty exactly when the question is answered")
         opts = q["options"]
         if not (isinstance(opts, list) and all(isinstance(o, dict) and set(o) == {"label", "effect"}
                                                  and all(isinstance(v, str) and v.strip() for v in o.values()) for o in opts)):
             problems.append(f"{where}: options must be a list of {{label, effect}} with text")
         elif q["status"] == "open" and len(opts) < 2:
             problems.append(f"{where}: an open question needs at least two options")
+        elif q["built"] and q["built"] not in [o["label"] for o in opts]:
+            problems.append(f"{where}: built must be the label of one of the options")
         if not (isinstance(q["affects"], list) and all(a in task_ids for a in q["affects"])):
             problems.append(f"{where}: affects must be a list of task ids of final.json")
         for key, val in q.items():
@@ -1027,6 +1046,41 @@ def _collect() -> tuple[dict[str, int], str, str]:
     return by_file, versions[0] if versions else "?", versions[1] if len(versions) > 1 else "?"
 
 
+_LEDGER_SCRIPT = """
+import json
+from pathlib import Path
+from analyst_iv_diagnose.diagnose import LEDGER_CHARACTERS, DiagnoseRequest, prepare
+
+roles = {"header": "header.md", "brief": "brief.md", "breakdown": "breakdown.csv", "changelog": "changelog.csv",
+         "players": "players.csv", "retention": "retention.csv"}
+request = DiagnoseRequest(paths={r: str(Path("case") / f) for r, f in roles.items()}, current=None, base=None,
+                          no_model=True, max_repairs=2)
+ledger = prepare(request).ledger
+print(json.dumps({"entries": len(ledger.entries), "characters": len(ledger.render()), "limit": LEDGER_CHARACTERS}))
+"""
+
+
+def _ledger_size() -> dict:
+    """The rendered ledger of the case with every input, before the premise entries: the package's own `prepare`, run in
+    a temporary folder outside the built tree, on the files that the case's own scripts write there."""
+    py = Path(os.environ.get("PLAN_PYTHON") or PROJECT_DIR / ".venv/bin/python")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    tmp = Path(tempfile.mkdtemp(prefix="ledger-size-", dir=WORK))
+    try:
+        for script in ("make_files.py", "gen_retention.py"):
+            proc = subprocess.run([str(py), str(PROJECT_DIR / "tests" / "case" / script), "case"], cwd=tmp, env=env,
+                                  capture_output=True, text=True, timeout=300, check=False)
+            if proc.returncode != 0:
+                raise RuntimeError(f"tests/case/{script} failed: {proc.stderr[-500:]}")
+        proc = subprocess.run([str(py), "-c", _LEDGER_SCRIPT], cwd=tmp, env=env, capture_output=True, text=True,
+                              timeout=300, check=False)
+        if proc.returncode != 0:
+            raise RuntimeError(f"measuring the ledger failed: {proc.stderr[-500:]}")
+        return json.loads(proc.stdout.strip().split("\n")[-1])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def _modules() -> tuple[list[dict], list[str]]:
     mods, imports = [], set()
     src = PROJECT_DIR / "src"
@@ -1073,12 +1127,13 @@ def measure(force: bool = False) -> dict:
     result = {
         "schema": MEASURE_SCHEMA, "fingerprint": fp, "python": py_version, "pytest": pytest_version,
         "how": f"pytest --collect-only -q in the built project (Python {py_version}, pytest {pytest_version}); "
-               "files and lines counted on src/ and tests/; rows and forms counted in tests/data",
+               "files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the "
+               "package's own prepare() in a temporary folder",
         "tests_collected": sum(by_file.values()), "tests_by_file": dict(sorted(by_file.items())),
         "source_files": len(src), "source_lines": sum(_lines(p.read_bytes()) for p in src),
         "test_py_files": len(tests), "test_py_lines": sum(_lines(p.read_bytes()) for p in tests),
         "test_data_files": len([p for p in _tree_files("tests") if p.suffix != ".py"]),
-        **_data_stats(), "modules": mods, "slice1_imports": imports,
+        **_data_stats(), "modules": mods, "slice1_imports": imports, "ledger_case": _ledger_size(),
         "pyproject": {"name": project["name"], "version": project["version"], "requires_python": project["requires-python"],
                       "dependencies": project.get("dependencies", []),
                       "dev": project.get("optional-dependencies", {}).get("dev", []), "scripts": project.get("scripts", {})},

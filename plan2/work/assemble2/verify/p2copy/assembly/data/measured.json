@@ -1,0 +1,433 @@
+{
+  "fingerprint": "8232cd47d3879491e9577f767d4975ffea11257a03f03130f3b66310d81b8c2b",
+  "forms": 487,
+  "forms_files": 7,
+  "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data",
+  "marker_variants": 9,
+  "modules": [
+    {
+      "doc": "Analyst's IV Diagnose: where a metric moved, with every figure computed by code.",
+      "lines": 3,
+      "module": "analyst_iv_diagnose",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py",
+      "summary": "Analyst's IV Diagnose: where a metric moved, with every figure computed by code."
+    },
+    {
+      "doc": "`python -m analyst_iv_diagnose`: the same entry as the `analyst-iv-diagnose` script.",
+      "lines": 5,
+      "module": "analyst_iv_diagnose.__main__",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/__main__.py",
+      "summary": "`python -m analyst_iv_diagnose`: the same entry as the `analyst-iv-diagnose` script."
+    },
+    {
+      "doc": "`analyst-iv-diagnose diagnose`: one flag per input role, the exit codes and the status line.\n\nIt does four things and nothing else: it makes the three checks that cost nothing (two flags that\ncontradict each other, an --out that is a file, an --out that already holds results) before\nanything is paid for, makes the proposer that a model step will ask (a replay file, or the live\nmodel; none with --no-model), runs `diagnose.run_diagnosis` and writes the two files it returns.\nAn --out that cannot be written in any other way (no permission, a folder to be made under a file)\nis found only by the write, after the model calls.\nEvery status of the run is an exit status, so that a script can tell a complete diagnosis from a\ntrimmed one and from a stop for answers. Nothing is ever printed on stdout (but the version and the\nhelp, which are argparse's own): progress, the last line and every error go to stderr, each as one\nline (see `_say`).",
+      "lines": 247,
+      "module": "analyst_iv_diagnose.cli",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py",
+      "summary": "`analyst-iv-diagnose diagnose`: one flag per input role, the exit codes and the status line."
+    },
+    {
+      "doc": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast\nand the installs timing. Standard library only; intervals are the one place a float is used.",
+      "lines": 453,
+      "module": "analyst_iv_diagnose.cohorts",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
+      "summary": "Retention cells and intervals, the same-age comparison, the retention range, the event contrast"
+    },
+    {
+      "doc": "Typed results to `Fact`s, in the fixed order of the families, with withholding and top cuts.\n\nThe one place a result becomes an entry. Ids are assigned by the Ledger, never typed in code;\ncode finds an entry by its location.",
+      "lines": 884,
+      "module": "analyst_iv_diagnose.computed_table",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+      "summary": "Typed results to `Fact`s, in the fixed order of the families, with withholding and top cuts."
+    },
+    {
+      "doc": "Contribution and shares (additive), ratio split, effects, reversal, Shapley engine, funnel.\n\nEvery result is an exact Fraction; nothing is rounded here.",
+      "lines": 635,
+      "module": "analyst_iv_diagnose.decompose",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py",
+      "summary": "Contribution and shares (additive), ratio split, effects, reversal, Shapley engine, funnel."
+    },
+    {
+      "doc": "The pipeline: read, premise, compute, gates, draft, verify, report.\n\n`prepare` is the part that needs no model: the files, the header, the windows, the breakdown, the\nchecks, the arithmetic, the ledger and the gates. `run_diagnosis` asks the model its two questions\nwhen it has one (the quotes of the brief, then the draft, which the checks verify, repair and trim),\nputs what it gets into the `Diagnosis` that the report prints and looks at the final text before\nanything is written.\n\nA run that cannot go on for want of answers stops where it is. The `Prepared` that it returns holds\nwhat exists by then and the questions; its ledger holds the parsed entries and the lines of the\nheader, and nothing after the stop has been computed.",
+      "lines": 614,
+      "module": "analyst_iv_diagnose.diagnose",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+      "summary": "The pipeline: read, premise, compute, gates, draft, verify, report."
+    },
+    {
+      "doc": "The typed sentence, the closed sets of a run and the draft prompt.\n\nA sentence has fourteen fields, every one required, with `none` where a field is unused (the API\nschema has no null). Every closed field is an enum that is built for the run from its ledger,\nheader and gates (`closed_sets`), and the schema and the parser read the same lists. Parsing lists\nevery violation of the shape of an answer and repairs none of them: the repair loop sends the list\nback. It refuses an action outside a recommendation, but where `check`, `predicts`, `cause_kind`\nand `expect` stand is judged with the sentence, not here. How many sentences a section holds is not\nthe shape of the answer but a problem of a sentence (`check_sizes`), so that one sentence too many\nis sent back, and dropped if it stays, without costing the others; the length of a text and the\ncites of a sentence are the evidence check's. A metric, a segment or a dimension is a word that a\nfile wrote: it reaches the model inside the fence of the ledger and in the schema, and no\nmessage of a violation prints one.",
+      "lines": 613,
+      "module": "analyst_iv_diagnose.draft",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py",
+      "summary": "The typed sentence, the closed sets of a run and the draft prompt."
+    },
+    {
+      "doc": "The one exception every reader and the inputs door share.",
+      "lines": 19,
+      "module": "analyst_iv_diagnose.errors",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/errors.py",
+      "summary": "The one exception every reader and the inputs door share."
+    },
+    {
+      "doc": "Relations, candidates, the chance count and coverage of the change log.\n\nOnly for an additive headline on 7-day windows whose total is beyond all earlier changes.",
+      "lines": 223,
+      "module": "analyst_iv_diagnose.events",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/events.py",
+      "summary": "Relations, candidates, the chance count and coverage of the change log."
+    },
+    {
+      "doc": "Untrusted text reaches a prompt only inside a block bound to its own digest.\n\nA block opens with `<<<DATA name=\"...\" sha256=...>>>` and ends with `<<<END DATA sha256=...>>>`,\nand both markers carry the SHA-256 of the text between them. A document that tries to end its own\nblock cannot write the closing marker, because that marker holds the digest of the whole text,\nthe forged marker included. The system prompt says so (`DATA_HANDLING`). This lowers the chance\nthat text steers the model; it does not remove it. What keeps the model harmless is that it has no\ntools and that everything it returns is parsed and checked.",
+      "lines": 56,
+      "module": "analyst_iv_diagnose.fence",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/fence.py",
+      "summary": "Untrusted text reaches a prompt only inside a block bound to its own digest."
+    },
+    {
+      "doc": "Literal-preserving number matcher, cell grammar and hedge detection (pure leaf).\n\nEverything that decides \"is this the same number at the stated rounding\" lives here, so D2 and D4\n(`verify_figures`) and the other modules that read digits all read them the same way. Imports only\n`vocab`.\n\nReading. A number is read as it is written: sign, decimals (4.20 has two), unit (a percent sign or\nword, points, a currency sign or code), a size (24.3k, 2 million, 400 lakh, 400 K) and nothing\nmore. 6.72961e-10 is one figure whose decimals are those of its significand; a/b is the quotient; a\ndash of any kind right before the digits, or the word minus or negative right before a figure, is\na minus. The text is first made plain: character references decoded, NFKC, every character that has\na digit value written 0 to 9, the underscores of emphasis (_5_, __5__) read as spaces, the emphasis\nbetween a sign and its digits dropped, and a character that draws as nothing or as a blank (see\n`is_blank`) read as nothing, or as a space for the Braille blank. A text that holds such a\ncharacter can be read two ways, as nothing and as a space (see `readings`), and the verifier reads\nit both ways, so that the character cannot be at once the gap before a number and a part of it.\nNot returned, because they are not claims about the data: ledger ids, rule ids (RES-001),\nversions, \"7-day\" and ISO dates, which `scan_dates` reads. Returned: \"21 days\", \"5%\", \"95%\ninterval\", \"3 arms\", \"5 checks\", every other number. A unit makes a number a figure wherever it\nstands (x99%, p7 percent); a number with no unit that follows a letter, a digit or the underscore\nof a name is a name (x10, x_5) and is not read; digits joined by underscores that are no groups of\nthree (400_0000) are one figure that cannot be compared, like a dotted chain that is no version\n(1.234.567).\n\nUnits. The words that mean points are the unit pp (pp, ppt, pps, pts, point, percentage point,\nwith white space or a hyphen between the digits and the unit and between the words), the words that\nmean percent are the unit percent, and basis points and a percentile are units that no entry has,\nso that they equal nothing but the same words in a text. The word in may stand before a unit (11 in\npp, 32.25 in percent). A word that is plain English too (point, percentage) is a unit right after\ndigits only.\n\nMatching. A sentence figure agrees with a source when it equals the source rounded to the decimals\nthe sentence writes, and the sentence writes no more decimals than the source has. The tie rule is\nhalf up on the decimal representation: a tie goes away from zero (1.25 gives 1.3, -1.25 gives\n-1.3), and the digits of a float are the ones Python prints for it, never its binary expansion.\n\nLimits, stated in the README: a comma decimal is not read (1,5 is the figures 1 and 5); a range\nwritten with \"to\" is two exact figures (an interval is written that way); a hedge is attached to\nthe figure it stands next to, through emphasis marks, quotes, brackets, commas and dashes, and\nwith another word between them it is not; a name such as RES-001, x1000 or a 90-day period keeps\nits digits; a minus separated from its digits by a space is a dash; a quantity in words is found\nby `spelled_quantities` from three up, as a big unit, a fraction, a ratio or a multiple, and for one\nor two only within two words before a noun that the ledger counts (two checks, one other listed\nevent); not for a vague amount (most), a name or a size after digits (1.2 million is a figure).",
+      "lines": 705,
+      "module": "analyst_iv_diagnose.figures",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/figures.py",
+      "summary": "Literal-preserving number matcher, cell grammar and hedge detection (pure leaf)."
+    },
+    {
+      "doc": "What code decides may be said: checks, ranges, blockers, the premise state, the allowed\nactions, the seven conditions and the `gate` entries.\n\nCheck states are read from the `check` entries of the ledger, never passed in.",
+      "lines": 990,
+      "module": "analyst_iv_diagnose.gates",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
+      "summary": "What code decides may be said: checks, ranges, blockers, the premise state, the allowed"
+    },
+    {
+      "doc": "The run header: closed keys, each once; a missing needed key is a Question (exit 5).",
+      "lines": 342,
+      "module": "analyst_iv_diagnose.header",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/header.py",
+      "summary": "The run header: closed keys, each once; a missing needed key is a Question (exit 5)."
+    },
+    {
+      "doc": "The cause table, the fits and the rivals. Reads the entries of the ledger built so far.\n\nEverything here reads every family but `gate`; the gate entries are made from what this returns.\nA fit reads only the entries that are written: a prediction whose entries are not is `cannot_say`\nwith the phrase that names what was not read.",
+      "lines": 723,
+      "module": "analyst_iv_diagnose.hypotheses",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+      "summary": "The cause table, the fits and the rivals. Reads the entries of the ledger built so far."
+    },
+    {
+      "doc": "The door: every file is checked and read before any model call; all or nothing.\n\nThe CSV roles arrive as tables; the typed reading of the header and the tables is the pipeline's.\n\nA run on the files that happened to be readable would be wrong in a way nothing later could\nnotice (a table without the brief that explains it), so the first problem of any file ends the\nrun, and the door works in two phases, cheapest first:\n\n1. every path is checked and its bytes are read once: the name, the type (a symbolic link is\n   refused: what it points to is not what was passed), the suffix that the role reads, the size\n   and the names against each other;\n2. every file is read by the reader its role names: the strict table reader for a table, the text\n   reader for a header, and the text or the Word reader for a brief.\n\nThe ledger holds the facts of the brief alone, in file order, so an id means the same on every run.",
+      "lines": 198,
+      "module": "analyst_iv_diagnose.inputs",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/inputs.py",
+      "summary": "The door: every file is checked and read before any model call; all or nothing."
+    },
+    {
+      "doc": "The evidence ledger: numbered facts that every sentence of a diagnosis has to cite.\n\nReaders and the computed table hand over `Fact`s; the ledger numbers them E1, E2, ... in the order\ngiven and never renumbers them, because replays and golden files cite ids. It imports only\n`vocab`.",
+      "lines": 167,
+      "module": "analyst_iv_diagnose.ledger",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/ledger.py",
+      "summary": "The evidence ledger: numbered facts that every sentence of a diagnosis has to cite."
+    },
+    {
+      "doc": "Lifecycle accounting of the players active in a window: flows of two transitions.",
+      "lines": 90,
+      "module": "analyst_iv_diagnose.lifecycle",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/lifecycle.py",
+      "summary": "Lifecycle accounting of the players active in a window: flows of two transitions."
+    },
+    {
+      "doc": "The location grammar and the 18 entry families as data.\n\nThe only module that writes or reads a location.\n\nlocation = kind { \"|\" key \"=\" json_string }. Keys come only from KEY_ORDER and in that order; a\nlocation with an unknown key, a key out of order, a repeat or a missing required key is refused.\nValues are JSON strings written with ensure_ascii False.",
+      "lines": 406,
+      "module": "analyst_iv_diagnose.locations",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/locations.py",
+      "summary": "The location grammar and the 18 entry families as data."
+    },
+    {
+      "doc": "Parameters, registered lists and caps as data. A leaf: imports nothing of the package.\n\nEvery parameter is a row with the class and the text its `parameters` entry writes; the registered\nlists and the per-section caps are tuples. Nothing here is computed.",
+      "lines": 297,
+      "module": "analyst_iv_diagnose.parameters",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py",
+      "summary": "Parameters, registered lists and caps as data. A leaf: imports nothing of the package."
+    },
+    {
+      "doc": "ISO date and week grammar, the windows of a run, weekday composition. A leaf below `header`.",
+      "lines": 133,
+      "module": "analyst_iv_diagnose.periods",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/periods.py",
+      "summary": "ISO date and week grammar, the windows of a run, weekday composition. A leaf below `header`."
+    },
+    {
+      "doc": "The premise task: what the model is asked, which of its quotations are kept, and what each kept\nquotation is read against.\n\nThe only model call before the draft, and none without a brief. The model returns five quotations\nand never a judgement. Code keeps a quotation only when it is a verbatim snippet of one paragraph\nof the brief (one that is not found is dropped and nothing is sent back for it, since asking again\nwould reward a model that invents a quote), and reads each kept quotation against the computed\nfigures: the size against the change, the direction word against its sign, a segment and an event\nby the names the run holds, and another metric's direction against the change of the retention\nmetric.",
+      "lines": 293,
+      "module": "analyst_iv_diagnose.premise",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/premise.py",
+      "summary": "The premise task: what the model is asked, which of its quotations are kept, and what each kept"
+    },
+    {
+      "doc": "The records that say what is wrong with a model answer and what must be asked.\n\nPlain data, built by the checkers and read by the repair loop and the report. A `Problem` is\nsomething the model can be told and may fix; a `Question` is something only the analyst can\nanswer, and nothing is guessed in its place. Both write themselves as one line: what a sender\nwrote can sit inside their text (a cell, a quote, a model's note), and a line break in it would\notherwise make a line of its own in the block of problems that goes back to the model.",
+      "lines": 50,
+      "module": "analyst_iv_diagnose.problems",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/problems.py",
+      "summary": "The records that say what is wrong with a model answer and what must be asked."
+    },
+    {
+      "doc": "The seven data checks and their three states; all seven entries exist from the first run.",
+      "lines": 581,
+      "module": "analyst_iv_diagnose.quality",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py",
+      "summary": "The seven data checks and their three states; all seven entries exist from the first run."
+    },
+    {
+      "doc": "The quote check: a quotation is a verbatim snippet of one paragraph, or it is nothing.\n\nSpacing, case, Markdown emphasis, curly quotes and dashes, full-width digits and zero-width\ncharacters are not differences; a snippet that begins or ends inside a word or a number is not\nfound. How short a quotation may be is the caller's rule (`MIN_QUOTE_CHARS`).",
+      "lines": 64,
+      "module": "analyst_iv_diagnose.quotes",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/quotes.py",
+      "summary": "The quote check: a quotation is a verbatim snippet of one paragraph, or it is nothing."
+    },
+    {
+      "doc": "The usual range: rank entry, onset over the pair of windows, base-window check, looks.",
+      "lines": 249,
+      "module": "analyst_iv_diagnose.rank",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/rank.py",
+      "summary": "The usual range: rank entry, onset over the pair of windows, base-window check, looks."
+    },
+    {
+      "doc": "Readers of the strict input files: rows to typed tables.",
+      "lines": 1,
+      "module": "analyst_iv_diagnose.readers",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/__init__.py",
+      "summary": "Readers of the strict input files: rows to typed tables."
+    },
+    {
+      "doc": "Breakdown rows to a typed table. Gaps and duplicates are KEPT: `rows_complete` judges them.",
+      "lines": 183,
+      "module": "analyst_iv_diagnose.readers.breakdown",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py",
+      "summary": "Breakdown rows to a typed table. Gaps and duplicates are KEPT: `rows_complete` judges them."
+    },
+    {
+      "doc": "The change log: events enter only through this file, numbered ev1.. in file order.",
+      "lines": 164,
+      "module": "analyst_iv_diagnose.readers.changelog",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py",
+      "summary": "The change log: events enter only through this file, numbered ev1.. in file order."
+    },
+    {
+      "doc": "Word brief: the paragraphs and the cells of the tables of the body become facts.\n\nRead with the standard zip reader and defusedxml (the XML of an untrusted file may not expand\nentities). A file whose text depends on how it is viewed has no one text to quote, so it is\nrefused: tracked changes (which version?) and hidden text. Not looked for, so that it may be read\nas a paragraph or not at all: a text box, a header, a footer, a comment, an equation. Pictures are\ncounted, not read.",
+      "lines": 88,
+      "module": "analyst_iv_diagnose.readers.docx",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/docx.py",
+      "summary": "Word brief: the paragraphs and the cells of the tables of the body become facts."
+    },
+    {
+      "doc": "The players file: `player_id,date,first_seen`, one row per player and active day.",
+      "lines": 74,
+      "module": "analyst_iv_diagnose.readers.players",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py",
+      "summary": "The players file: `player_id,date,first_seen`, one row per player and active day."
+    },
+    {
+      "doc": "The retention table: counts only; a blank `retained` is a missing cell, never zero.",
+      "lines": 173,
+      "module": "analyst_iv_diagnose.readers.retention",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py",
+      "summary": "The retention table: counts only; a blank `retained` is a missing cell, never zero."
+    },
+    {
+      "doc": "Strict rows of a CSV: the typed table every CSV role arrives as.\n\nStrict means that nothing is guessed and nothing is read partially: a file that is not UTF-8, has\na NUL, another delimiter, a broken quote, an unnamed or repeated column or a row of another width\nis refused whole, naming the file and the place. A file is read to its end, whatever its size (the\ndoor limits its bytes), and no cell is judged: a decimal comma stays text, for the typed reader of\na table that has numbers to refuse. Rows are numbered as a spreadsheet numbers them (a blank row,\nabove the header too, and a quoted line break count as one row each). The process-wide field size\nlimit of the csv module is left alone: a field over 131,072 characters is refused.",
+      "lines": 116,
+      "module": "analyst_iv_diagnose.readers.table",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py",
+      "summary": "Strict rows of a CSV: the typed table every CSV role arrives as."
+    },
+    {
+      "doc": "Plain text and Markdown: one fact per paragraph (blank-line separated).\n\nMarkdown is not parsed: a heading, a list or a table stays in the text of its paragraph as the\nsender wrote it, so a quote of the paragraph is a quote of the file. That holds for text that a\nrenderer would hide (an HTML comment, a span with display:none): it is read like any other\nparagraph and can become a quote, which the report prints for a person to read. The two helpers\nbelow say what a reader keeps of a string, and the table reader uses them too: `decode_text`\nrefuses what is not text, `clean_text` removes what nobody should see.",
+      "lines": 74,
+      "module": "analyst_iv_diagnose.readers.text",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/text.py",
+      "summary": "Plain text and Markdown: one fact per paragraph (blank-line separated)."
+    },
+    {
+      "doc": "The repair loop of the model tasks, on slice 1's proposers.\n\nSlice 1 (`analyst_iv.proposers`) owns the call (`AnthropicProposer`), the offline answers\n(`ReplayProposer`) and the types `Request` and `Response`. A `Request` has no feedback argument, so\na repair round asks with a new `Request` whose content ends with one more text block: the previous\nanswer and the problems found in it, each fenced. This module holds the loop that does that and\nthe record of what each attempt asked and got.",
+      "lines": 143,
+      "module": "analyst_iv_diagnose.repair",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/repair.py",
+      "summary": "The repair loop of the model tasks, on slice 1's proposers."
+    },
+    {
+      "doc": "The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and\nthe files.\n\nEvery table is printed by `tables` from ledger entries; this module orders the sections and writes\na line of its own only where no table fits: the headline, Inputs, Questions, the lines that follow\nthe Mapping block, the sentences of the draft with the entries they cite, and Provenance. A section\nis written only when it has something to put in it. A string that a file or a model wrote reaches\nthe Markdown through `escape_prose` or `code_span`, and the JSON holds it as it is. A run that\nstopped for answers prints what it knows.",
+      "lines": 586,
+      "module": "analyst_iv_diagnose.report",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
+      "summary": "The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and"
+    },
+    {
+      "doc": "What code prints: the tables, lines and fixed texts of the report. Pure.\n\nEvery table is built from ledger entries read by location, so a table never shows a figure the\nledger does not hold. The one exception is `split_tables`, which prints the rows beyond the top\nsegments from the typed splits. A table returns its lines, with no heading: the report orders them.\nA cell that holds a text from a file or a model is escaped, so that it cannot change the structure\nof the table or of the page.",
+      "lines": 1090,
+      "module": "analyst_iv_diagnose.tables",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
+      "summary": "What code prints: the tables, lines and fixed texts of the report. Pure."
+    },
+    {
+      "doc": "The verifier composed, and the draft step: ask, verify, repair, drop, verify again.\n\n`verify` runs the size limits and the six checks on every sentence and joins what they find, so\none sentence that breaks several rules gets all their problems and the model can mend them in one\nround. The order is the contract's: sizes, evidence, figures, binding, claims, gates, reasons.\n\n`run_draft` asks for the draft through the repair loop, which sends the problems back at most\n`max_repairs` times. What still fails after the last attempt is dropped, not repaired and not\nsoftened, and listed with the rules it broke; the sentences that are left keep their ids, because a\nreader of the report cites them. The kept report is then looked at again, because the rules do not\nall judge a sentence alone: a conclusion may cite only what the body cites, and a product action\nrests on an investigation of the kept set (its condition 7), which fails when the sentence it\nrested on is gone. What fails then is dropped too, until nothing does. A problem that no sentence\ncan be dropped for means a bug, not a model fault.",
+      "lines": 109,
+      "module": "analyst_iv_diagnose.verify",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py",
+      "summary": "The verifier composed, and the draft step: ask, verify, repair, drop, verify again."
+    },
+    {
+      "doc": "Check 3: binding. The kinds, the typed fields and the cited locations agree with each other.\n\nD5: the kind is one of the section's; each cited entry's family is one the section may cite; the\n`metric`, `win`, `ev` and `age` of a cited entry equal the sentence's and its `seg` equals it or\nis `all` (a key an entry lacks is exempt, a relation's metric is exempt, and a sentence that\ndeclares no window is not read against the windows); the declared segment and event are carried by\na cited entry; the segments and events that the text writes are the declared one (event names are\ntaken out of the text first, a value that is an ordinary word counts only between back ticks);\n`<S> is the only <noun> that fell` cites the `own_change_pct` of every segment of the dimension and\nS alone has the sign. D9: the split words are of kind `accounts`, which cites a share that is not\nwithheld and has the sign the words need. D11: a segment's range is its own entry. A hypothesis\ncites an entry that its `predicts` reads, when one is written, and the entries it reads are of\nthe metric it reads. D13: a sentence about an event (it declares one, cites an `event` entry or\nwrites a name or an id of one) of kind `describes` or `coincides` begins with the event's name\n(`The release` may stand before it), then at most one apposition of the event's own words, then\nonly frames joined by `and`, a comma or a semicolon: `is dated <date>`, `has scope <scope>`, the\nlag (`precedes the onset of <series> by <N> days`, `is dated on the onset day of <series>`, `is\ndated <date>, <N> days after the onset of <series>`, by the sign of `lag_start`) and the filter of\nthe candidates (`is one of <N> listed events, ...`). Each figure, date, scope and series of a\nframe is the one the entry it names holds; `days` reads `day` after the figure 1; the lag and the\nfilter need the evidence level 1, `in_window` and `scope_moved` both `yes`; the filter ends with one\nof the three clauses about the installs, the one that the installs of the scope in the ledger allow\n(the statement where the days are read, `the daily installs of the scope were not read` where only\nthe weeks are, `the installs of the scope were not read` where no entry of them is). The installs\nstatement, in the filter, on its own or in a product action, reads its percent, its days, the length\nof the window and its first day against the installs entries of the series. The contrast\nframe (F5) states the event's contrast: each rate, the date, the days a side and the age are read\nagainst the `contrast` entry of the event. D10: a sentence that quotes a rate or a mix effect, or\nwrites `mix effect` or `rate effect` (the words of a brief paragraph that a premise sentence quotes\nare not its own), cites both effects of one split, names its dimension and holds `marginal`;\n`shifted toward(s)`, `audience` and `mix shift` cite the segment's two shares, and `shifted\ntoward(s)` needs a rising one; the reversal form `although the rate rose in both <noun>` cites both\neffects, the overall change, the `reversal` entry and the rate term of every segment, and its\ndirection word agrees with each of them (the rate terms of the other segments are exempt from\n`seg`). D19: a sentence that declares an age and is about a retention metric, or cites a `contrast`\nentry, cites the retention `definition`, writes the age it declares as `D<n>` and no other, and\nnever `N-day`. The check of reasons and actions reads the F3 clause of an action by `lag_frame`, the\nway a sentence about the event is read, and the check of the gates finds the frames that place an\nevent before the onset by `BEFORE_ONSET`, in the same normal text.\n\nA problem line starts with the words that name its fault, which the rows of the rules assert; a\nsentence has at most MAX_PROBLEM_LINES lines and then one that counts the rest. A line names\nentries by id and never prints a withheld entry's text or value.",
+      "lines": 1277,
+      "module": "analyst_iv_diagnose.verify_binding",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+      "summary": "Check 3: binding. The kinds, the typed fields and the cited locations agree with each other."
+    },
+    {
+      "doc": "Check 4: the words of a sentence (D6, D8, D9, D10, D12, D13, D14, D15, D18 and D19; the word\nclasses of the contract).\n\nA sentence is read as a person reads it. Character references are written out, a letter that is a\nsymbol (a Latin letter in a box, a circle or brackets, or half of a flag) or that NFKC would cut in\ntwo is the letter it is drawn as, NFKC is applied, accents and every other combining mark are\nremoved, the marks of Markdown emphasis (underscores, asterisks, tildes and back ticks) are spaces\nunless they stand between two letters or digits (a name such as variant_b keeps its underscore), a\ncapital that looks like a Latin one is read as it, case is folded, and every dash is a hyphen. A\ncharacter that draws as nothing or as a blank (`figures.is_blank`) may stand inside a word or in\nplace of the space between two words, so a text that holds one is read twice (`figures.readings`),\nonce with each such character removed and once with each as a space, and a listed word found in\neither reading is found. The words of a phrase are separated by whitespace or a hyphen, and `...`\nstands in a phrase for up to three words, none of them `to` or `out`. A word is found whole only.\n\nWhat a class is searched in is the sentence without three things: in a `premise` sentence the\nquotations that are a verbatim snippet of a cited brief paragraph (the quotations that check 2\nreads in the same way); the registered phrases (the compounds `mix effect`, `rate effect`, `volume\neffect`, `numerator effect` and `denominator effect`, `rerun when <ISO date> is complete`, the\ncounterfactual form `holding <factor> at its two-period average, <metric> would have <risen,\nfallen or changed> by <figure>` when the sentence cites a rate, mix, numerator or denominator\neffect, and the range phrases); and the words that the description of a cited event writes itself.\nThe classes are searched in the order of the contract: causal wording, confidence words,\nquantifiers, counterfactual words, equivalence words, noise words, the range phrases, the\ncomparatives of a sentence that cites a `range` entry, the time words and the forecast words.\n\nThe words of the mix and rate class are refused in a sentence that cites a rate, mix, numerator or\ndenominator effect or that writes `mix effect` or `rate effect` (in the plural and in any case),\nand are read before the compounds are removed, so that `no mix effect` is refused (D10). Of the\nretention class (D19), `cohort quality` and `the release hit everyone` stand in kind `hypothesis`\nonly. `distinguishable from sampling noise`, `not distinguishable from sampling noise` (`not-` too)\nand `binomial noise only` are registered phrases that cite the three interval entries of the\ndeclared segment; the first two also write `binomial noise only`, cite the `k` and `m` of the\nlooks and are refused beside a contrast. They are read against the interval too: `distinguishable`\nneeds both ends of it on one side of 0 and the negation needs the interval to hold 0 (the printed\nends decide, as the gates read them), and neither stands where the cell of the interval is\nprovisional or not yet observable. The reversal form `although the rate rose in both <noun>` is\nregistered too (D10); check 3 reads what it cites.\n\n`unusual` and `unusually` are allowed only beside `larger than all N earlier changes`, and only when\nthe smallest p of the declared series is at most `p_min_act`. The five after-words of the time\nclass are refused in the kinds `coincides`, `hypothesis` and `acts`, and elsewhere unless the\nsentence holds an ISO date; the five when-words are refused in every kind.\n\nA range phrase is allowed only when the `range` entry of the declared series (the metric, window\nand segment of the sentence) and a `looks` entry are cited. `larger than all N earlier changes`\nneeds the position `beyond_all` and `measured from the median of the N and this change, M`, with M\nthe `median` entry cited; `within the range of the N earlier changes` needs the position `within`;\n`cannot be judged: history too short` needs an `n` below `n_min`. N is the `n` entry, and the\nfirst two write `the smallest p this check can give` with the `p_min` entry cited. At the position\n`edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own, and stands\nwithout a range entry where the sentence cites the `k` and `m` entries of the looks; K is the `k`\nentry and M the `m` entry, in that order.\n\nThe verdict, proof and refutation words are refused in every sentence (D14). The fit words are\nrefused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees\nwith` in a `premise` sentence. A share word (`accounts for`, `is concentrated in`, `offsets`) is\nallowed only in kind `accounts` and with a `split` entry cited (D9); so is a coincidence word\n(`coincides with`, `is consistent with`, `is one of`, `precedes`), which the frames of an event\nsentence also hold (D13).\n\nA sentence is about an event when it declares one or cites an `event` entry. In such a sentence\nthe frames of D13 are registered phrases, as the range phrases are (`precedes the onset of`, `is\none of N listed events`, `N days after the onset of` and the last words of the filter, `a cause\nthat is not logged cannot be found`), and a singling-out word (`only`, `sole`, `single`, `alone`,\n`no other`, `uniquely`, `unique`, `lone`) is refused. In every other sentence `the only` is\nrefused, but for the enumeration `S is the only <noun> that fell` of D5. An absence form (`no\nlisted event`, `nothing in the log` and the other six of the contract) is refused unless the\nsentence cites `candidates.n_on_onset_day` and it reads 0.\n\nA cause word of the closed world (D12) is a form of one lemma of a table of six classes, one for\neach cause kind. It is allowed when a cited event writes a form of the same lemma in its kind (an\nunderscore read as a space) or in its description; in kind `hypothesis` or `acts` when the lemma is\nof the class of the sentence's `cause_kind`; and when it is part of the short name of a data check\nthat the sentence cites or that a cited `gate.unread` entry lists. The line says `without an event`\nwhen the sentence cites no event.\n\nA direction word (D6) is read against the first of these that the sentence gives: the figure right\nafter it (its sign, as written, and for the words that check 2 does not read, the sign of the cited\nentry that holds the magnitude); the order of the figures of `from A to B` after it; every cited\n`rate_term_pp`; the change entry of the declared segment, which must be cited (an enumeration\n`S is the only platform that fell` reads it too). `up`, `down`, `above`, `below`, `higher`,\n`lower`, `fall(s)` and `rise(s)` are read only beside a figure, and are nouns elsewhere.\n\nAn agree word (`is right`, `is correct`, `agrees`, `matches`) or a disagree word (`is wrong`, `is\nincorrect`, `differs`, `overstates`, `understates`, `is off`) stands only in a `premise` sentence\nwhose cites are the brief's paragraphs, `premise.size_*`, `premise.direction_*`,\n`premise.other_metric_*`, `movement` and the retention `definition`, and needs a cited agreement\nentry that says `yes` (`no` for a disagree word) (D18).\n\nA problem line starts with the words that name its fault, which the rows of the rules assert. It\nnames each word found once, in lower case as the check read it, at most MAX_PROBLEM_LINES of them\nand then how many more. A sentence has at most MAX_PROBLEM_LINES lines and then one that counts\nthe rest. A message quotes only listed words, the range phrase it refuses and the n, p_min and\nposition of the entry of the series it names.\n\nNot read: a word written in an alphabet whose look-alike letters are in no table, a digit for a\nletter (sh1p) and a digit glued to a word (cause2) can still hide a listed word. The lists are those\nof the contract; a word that is not listed is not refused.",
+      "lines": 1371,
+      "module": "analyst_iv_diagnose.verify_claims",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+      "summary": "Check 4: the words of a sentence (D6, D8, D9, D10, D12, D13, D14, D15, D18 and D19; the word"
+    },
+    {
+      "doc": "D1: every sentence cites at least one entry, each once and at most MAX_CITES of them, no cited\nentry is missing or withheld, every id the text writes is cited, the text is within its cap, and a\nconclusion cites only what the body of the draft cites.\n\nEvery part runs on every sentence, so a sentence with three faults gets three problems and the\nmodel can fix them in one round. Problems come in sentence order and, within a sentence, in the\norder cites, cap, conclusions. A message starts with the phrase that names its fault (the rows of\nthe rules assert the phrase), and a rule says at most MAX_PROBLEM_LINES lines of one sentence and\nthen counts the rest. The cites are read as written, to refuse a repeat and a list of more than\nMAX_CITES entries. No message prints the sentence's text or a withheld entry's text or value: the\nentry is withheld because its figure may not be shown, and a figure in a message would defeat it.",
+      "lines": 152,
+      "module": "analyst_iv_diagnose.verify_evidence",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_evidence.py",
+      "summary": "D1: every sentence cites at least one entry, each once and at most MAX_CITES of them, no cited"
+    },
+    {
+      "doc": "D2 (every figure, date and period token of a sentence is a cited entry's), D3 (parsed entries\nstand only in the premise) and D4 (a figure carries the hedge of the figure it quotes).\n\nD2 takes every figure that `figures.scan` finds in a sentence and looks for it among the figures\nof the entries the sentence cites, each as `figures.entry_figures` gives it. `figures.agrees`\ndecides: sign, unit, the decimals the sentence writes, never more than the entry has. Before the\nscan a sentence is made plain in three steps. In a premise sentence the text between quotation\nmarks that is a verbatim snippet of a cited brief paragraph (`quotes.quote_in`) is taken out. The\nnames that a cited entry holds are taken out ignoring case: its metric, the values of its segment\nand the name of an event whose description it is (a name of digits only, `2` or `18-24`, only\nbetween backticks, so a bare 7% stays a figure); the name and the id of an event are taken out of\nits description too, before its figures are read, so the 3 of `iOS 3.4` holds no figure 3. The\nperiod tokens, ISO weeks (2026-W48) and ranges (2026-11-16..2026-11-22), are taken out and must be\nwritten in the text of a cited entry; a date or an instant that no cited entry holds is refused in\nthe same way (`figures.scan_dates`).\n\nAn unsigned figure right after a direction word (fell, dropped, lost, rose, gained, up, down,\nbelow, above; after `by` and a hedge too) is compared by magnitude, and the word must agree with\nthe sign of the entry that holds it; `below` and `above` read the figure before them as well. A\nsigned figure is compared as written. Two phrases of the frames of an event sentence are read\nas the entry holds the figure: `names at least 2` as `names 2` and `1 day after the onset of` as\n`-1 day after the onset of`. `A to B pp`: the unit written once after the second figure\nis the unit of both, and two different units are refused. A percent that stands before a word of a\nlevel (95% level, a 5% significance level) may be the registered alpha or the confidence level,\nwhich a sentence cites like any other value. A quantity written in words (ten percent, doubled,\ntwo checks) is refused: code cannot compare it. A sentence that holds a character that draws as\nnothing or as a blank is read twice (`figures.readings`), once with each such character removed\nand once with each as a space: a figure that is wrong in either reading is refused, and said once\nfor the same text.\n\nA `describes` or `accounts` sentence of `what_moved`, `range` and `where` must write at least one\nfigure or date that a cited entry holds (the enumeration `S is the only <noun> that fell` and the\nphrase `cannot be judged: history too short` need none). A parsed entry, a brief paragraph or a\nheader line, may be cited by a premise sentence only.\n\nD4 judges the figures that D2 accepted, by their hedge: a figure carries the hedge of the figure\nit quotes, no more and no less. So `over 5%` for 4.60% and `5%` for `about 5%` are refused and\n`about 5%` for `about 5%` is not; the words that say \"about\" (approximately, roughly, around,\ncirca, ~) are one hedge, and any other word is another claim (nearly 5% is not about 5%). The hedge\nof an entry is read from its text by the same scan, so a paragraph is judged figure by figure. A\nfigure that equals several cited figures passes when one of them has its hedge. A figure that D2\nrefused gets no D4 line: it is a wrong number first.\n\nThe figures of a sentence are judged up to MAX_FIGURES of them: each is set against every figure\nof the cited entries, so a sentence of thousands of numbers over an entry of thousands would take\nminutes. The rest are not classified; one line, first, says that the sentence states more than\nMAX_FIGURES and must be split. A sentence's problems come in the order of its text, so the model\nsees them in one round: the first MAX_PROBLEM_LINES of them, and then one line that counts the\nrest (the message of a figure is written only for the lines that are said). A sentence cites each\nentry once and `MAX_CITES` at most as far as this rule goes (`Sentence.distinct_cites`; D1\nrefuses a repeat and a longer list). A cite that is not in the ledger is skipped (D1 says so) and\na withheld entry has no text, so no figure. Not caught here: a right number on the wrong metric\nor segment (check 3 reads the typed fields), a quantity in words beyond\n`figures.spelled_quantities`. A message starts with the phrase that names its fault\n(`direction`, `period token`, `figure`, `no figure`, `spelled quantity`, `parsed entry outside\nthe premise`, `hedge`); the rules of the rows assert it. The `closed` sets are part of the\nsignature of every check; the names come from the cited entries' locations.",
+      "lines": 556,
+      "module": "analyst_iv_diagnose.verify_figures",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py",
+      "summary": "D2 (every figure, date and period token of a sentence is a cited entry's), D3 (parsed entries"
+    },
+    {
+      "doc": "Check 5: gates. What the failed checks, the range of the headline and the brief allow to say.\n\nD7: after any check failed there is no hypothesis and no product action (an instrumentation\nhypothesis stays open when only `definition_or_tracking_change` failed), and the action that mends\nthe data cites the check that failed. D8: a hypothesis, a `coincides` sentence, an event sentence of\nthe frames that place an event before the onset (F3, F4) and a product action need the headline\nbeyond all its earlier changes with at least `n_min` of them, a product action also a smallest p of\nat most `p_min_act`, and `provide_data` a short history, a smallest p above `p_reference` or a\ncited check that could not run. D18: a premise sentence is written only when\nthe brief was read, only a premise sentence cites a premise entry, and it cites the entries of its\nown metric (the size and the direction are the headline's, the other metric's are the other's).\n\nEverything is read from the gates and from the entries a sentence cites. A problem line starts\nwith the words that name its fault, which the rows of the rules assert.",
+      "lines": 179,
+      "module": "analyst_iv_diagnose.verify_gates",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py",
+      "summary": "Check 5: gates. What the failed checks, the range of the headline and the brief allow to say."
+    },
+    {
+      "doc": "Check 6: reasons and actions. A hypothesis is typed as the cause table says, a typed field\nstands only in its place, and an action is one that the gates allow and is typed as its kind\nneeds.\n\nD15: the text of a sentence of `reasons` is `<subject> is one hypothesis for <object>.`, one phrase\non each side of the frame and no second clause, so that no other claim stands in it; a hypothesis\nhas a cause kind, a check that investigates (split, break location, audit or read a source of that\nkind, never a product test) and a `predicts` that its cause kind allows; an acquisition declares no\nevent, any other cause kind declares an event of its own kind, and an instrumentation hypothesis\ndeclares an event that admits one; a reason has no frame of the lag (it has no frame at all). D15\nplacement: `check` stands in a hypothesis and in the `split_by` investigation, `predicts` in a\nhypothesis, `cause_kind` in a hypothesis and in an action.\nD16: the action is among those the gates allow; a `split_by` investigation is kind `describes` with\n`cause_kind` and `predicts` none, every other investigation is a hypothesis, and after\n`definition_or_tracking_change` failed only an audit and a read of a source investigate; the actions\nthat ask for data, mend it or monitor take no cause kind and no expectation.\n\nD16, product actions: a `run_check` and a `product_action` declare an event whose gate is open\n(the state of a closed one is the fault, with the failed condition named) and cite the gate entries\nof that event. Of its seven conditions the gate decided 1 to 4 and 6; the sentence holds 5 (the\noverlap counts, L and `the log may be incomplete`, the cites that print them) and names each phrase\nof `gate.unread`, and the report holds 7: an `investigate` sentence for every rival whose\ndistinguishing prediction is not `does_not_fit`, of the rival's cause kind, for the event's\nsegment, reading a source of that kind. The recommendations are printed in the order of their\nactions, so an `investigate` sentence of the report always stands before a product action; the\ncheck is run again on the kept set after every drop (`run_draft`), so an investigation that was\ndropped takes the action that rests on it with it. A typed `run_check` tests an event kind that the\ncause table offers its check, is written in the shape of its check, with the new players of its\nsegment as its scope and only frames and statements after its first `;`, and its `expect` repeats\nthe figures it writes, holds its own metric and segment and the relation of its check, and is\n`none` in every field that no line reads; a free-text action is kind `acts`, has no typed test,\nnames its event once in its first clause, holds none of the markers of `ACT_MARKERS` (looked for as\nthe words of check 4 are, in every reading of the text), and every other clause is one frame or one\nstatement in its whole shape: F3, which cites `relation.lag_start` and is read as a sentence about\nthe event is, the overlap counts, `the log may be incomplete`, the installs statement, or what\ncould not be checked. A problem line starts with the words that name its fault,\nwhich the rows of the rules assert.",
+      "lines": 512,
+      "module": "analyst_iv_diagnose.verify_reasons",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+      "summary": "Check 6: reasons and actions. A hypothesis is typed as the cause table says, a typed field"
+    },
+    {
+      "doc": "Closed vocabularies shared by modules that cannot import each other.\n\n`figures` and `ledger` are both leaves of the import graph, so the two words they must agree on\nlive here. Types only, no behaviour.",
+      "lines": 24,
+      "module": "analyst_iv_diagnose.vocab",
+      "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/vocab.py",
+      "summary": "Closed vocabularies shared by modules that cannot import each other."
+    }
+  ],
+  "pyproject": {
+    "dependencies": [
+      "defusedxml>=0.7,<1"
+    ],
+    "dev": [
+      "pytest>=8.3,<9",
+      "ruff>=0.12,<1"
+    ],
+    "name": "analyst-iv-diagnose",
+    "requires_python": ">=3.12,<3.13",
+    "scripts": {
+      "analyst-iv-diagnose": "analyst_iv_diagnose.cli:main"
+    },
+    "version": "0.1.0"
+  },
+  "pytest": "8.4.2",
+  "python": "3.12.3",
+  "rules_battery": 9,
+  "rules_fail": 139,
+  "rules_files": 13,
+  "rules_pass": 77,
+  "rules_rows": 216,
+  "schema": 1,
+  "slice1_imports": [
+    "analyst_iv.__version__",
+    "analyst_iv.proposers.AnthropicProposer",
+    "analyst_iv.proposers.DEFAULT_MODEL",
+    "analyst_iv.proposers.Proposer",
+    "analyst_iv.proposers.ProposerError",
+    "analyst_iv.proposers.ReplayProposer",
+    "analyst_iv.proposers.Request",
+    "analyst_iv.proposers.Response",
+    "analyst_iv.proposers.text_block"
+  ],
+  "source_files": 45,
+  "source_lines": 15912,
+  "test_data_files": 23,
+  "test_py_files": 78,
+  "test_py_lines": 28643,
+  "tests_by_file": {
+    "tests/test_breakdown.py": 39,
+    "tests/test_case_files.py": 9,
+    "tests/test_changelog.py": 44,
+    "tests/test_claims_b.py": 155,
+    "tests/test_cli.py": 30,
+    "tests/test_cohorts.py": 85,
+    "tests/test_completeness.py": 1,
+    "tests/test_computed_table.py": 69,
+    "tests/test_decompose.py": 39,
+    "tests/test_decompose_ratio.py": 20,
+    "tests/test_diagnose.py": 20,
+    "tests/test_draft.py": 53,
+    "tests/test_each_form.py": 496,
+    "tests/test_end_to_end.py": 9,
+    "tests/test_event_frames.py": 110,
+    "tests/test_events.py": 41,
+    "tests/test_fence.py": 6,
+    "tests/test_figures.py": 471,
+    "tests/test_funnel.py": 20,
+    "tests/test_gate_actions.py": 17,
+    "tests/test_gate_seeds.py": 3,
+    "tests/test_gate_seeds_retention.py": 3,
+    "tests/test_gate_states.py": 80,
+    "tests/test_gate_states_retention.py": 60,
+    "tests/test_gates.py": 19,
+    "tests/test_harness.py": 16,
+    "tests/test_header.py": 91,
+    "tests/test_hypotheses.py": 40,
+    "tests/test_independence.py": 27,
+    "tests/test_inputs.py": 25,
+    "tests/test_ledger.py": 7,
+    "tests/test_lifecycle.py": 37,
+    "tests/test_lifecycle_pipeline.py": 42,
+    "tests/test_locations.py": 181,
+    "tests/test_log_pipeline.py": 82,
+    "tests/test_onset.py": 28,
+    "tests/test_parameters.py": 22,
+    "tests/test_periods.py": 93,
+    "tests/test_planted_ratio.py": 3,
+    "tests/test_players.py": 13,
+    "tests/test_premise.py": 56,
+    "tests/test_quality.py": 40,
+    "tests/test_quotes.py": 10,
+    "tests/test_rank.py": 51,
+    "tests/test_ratio_pipeline.py": 18,
+    "tests/test_reader_docx.py": 16,
+    "tests/test_reader_table.py": 18,
+    "tests/test_reader_text.py": 6,
+    "tests/test_reasons_step5.py": 77,
+    "tests/test_repair.py": 11,
+    "tests/test_report.py": 64,
+    "tests/test_report_sections.py": 47,
+    "tests/test_retention_pipeline.py": 53,
+    "tests/test_retention_reader.py": 29,
+    "tests/test_retention_replay.py": 2,
+    "tests/test_retention_words.py": 54,
+    "tests/test_rules.py": 217,
+    "tests/test_table_72.py": 200,
+    "tests/test_tables.py": 52,
+    "tests/test_tamper.py": 3,
+    "tests/test_verify.py": 5,
+    "tests/test_verify_binding.py": 59,
+    "tests/test_verify_claims.py": 176,
+    "tests/test_verify_evidence.py": 38,
+    "tests/test_verify_figures.py": 186,
+    "tests/test_verify_gates.py": 53,
+    "tests/test_verify_reasons.py": 63
+  },
+  "tests_collected": 4210
+}

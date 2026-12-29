@@ -1,0 +1,14 @@
+2026-12-28T06:34:06Z T26 started
+2026-12-28T06:42:01Z read contract, design, code; designing tests (case files in work/T26/case)
+2026-12-28T06:43:23Z tests/test_changelog.py written (leap-year row cut)
+2026-12-28T06:45:01Z tests/test_events.py written
+2026-12-28T06:45:12Z red run saved (sections/T26.red.txt: two collection errors, missing modules)
+2026-12-28T06:48:54Z code written (readers/changelog.py, events.py); 81 passed
+2026-12-28T06:49:19Z ruff clean on my 4 files; check_imports exit 0
+2026-12-28T06:49:39Z stub events.py, CONTRACT.md (3 rows), flow_check.py updated for candidates(..., found)
+2026-12-28T06:51:23Z mutations started (work/T26/mutate.py)
+2026-12-28T07:07:24Z mutations done: 55 tried, 2 survived first, fixed with 2 test edits, all 55 caught
+2026-12-28T07:11:53Z cuts made (kind rows 7->1, start-not-a-day, candidates tail of release test, caveat startswith); full mutation rerun started
+2026-12-28T07:13:56Z T26.tpl.md drafted
+2026-12-28T07:27:18Z mutations final: 57 tried, 57 caught; mutations.json written
+2026-12-28T07:28:29Z section expanded and checked (0 problems); result.json written

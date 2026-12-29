@@ -1,0 +1,14 @@
+2026-12-03T18:10:56Z T08 started (fresh)
+2026-12-03T18:35:04Z T08 tests written (tests/test_tables.py, 17 test functions)
+2026-12-03T18:35:25Z T08 red run saved (sections/T08.red.txt)
+2026-12-03T18:40:42Z T08 code written (src/analyst_iv_diagnose/tables.py); 46 tests green, ruff clean
+2026-12-03T18:51:19Z T08 mutation run started (60 changes, -x, background)
+2026-12-03T19:08:11Z T08 first mutation run finished: 60 records
+2026-12-03T19:15:44Z T08 mutations: 84 hand-made changes, 82 refused, 2 equivalent (mutations.json written)
+2026-12-03T19:18:24Z T08 green: 45 passed; ruff clean on tables.py and test_tables.py
+2026-12-03T19:18:40Z T08 red run re-recorded for the final test file (lines 10-16 are the frame)
+2026-12-03T19:25:12Z T08 table of blank characters cut to the ranges the format category does not hold (comparison with slice 1 over every code point: 0 differences); 7 rows added for the ranges no row named (52 rows); full run of 89 changes started in the background
+2026-12-03T19:53:02Z T08 mutations: 89 hand-made changes, 89 refused, 0 equivalent (mutations.json written)
+2026-12-03T19:53:26Z T08 green: 52 passed; ruff clean; red run re-recorded for the final test file
+2026-12-03T19:54:37Z T08 section expanded (sections/T08.md) and checked
+2026-12-03T19:56:47Z T08 result written (status/T08.result.json); section re-expanded and checked: 0 problems

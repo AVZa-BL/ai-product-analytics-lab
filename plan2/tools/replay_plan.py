@@ -189,7 +189,7 @@ def prepare(repo: Path, root: Path, exclude: list[str]) -> None:
     (root / PROJECT).mkdir(exist_ok=True)
 
 
-SCRATCH = re.compile(r"/tmp/|scratchpad|/home/user|claude-0|sandbox/analyst-iv|plan2/")
+SCRATCH = re.compile(r"/tmp/|scratchpad|/home/user|/root/|/Users/|claude-0|sandbox/analyst-iv|sandbox[0-9]|baseline[0-9]|\bbase[0-9]/|plan2/")
 PLACEHOLDER = re.compile(r"\b(?-i:TBD|TODO|FIXME|XXX)\b|fill in|left as an exercise|similar to task|same as task|"
                          r"\.\.\.\s*\((existing|rest|unchanged)|^\s*#\s*\.\.\.\s*$|<your |<insert ", re.I | re.M)
 

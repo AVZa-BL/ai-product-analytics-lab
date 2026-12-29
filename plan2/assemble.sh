@@ -90,7 +90,7 @@ done
 } > "$build"
 
 # Check 1: nothing of the planning workspace or of this machine may be named in the document.
-if grep -nE '/tmp/|scratchpad|/home/user|claude-0|plan2/|sandbox/analyst-iv' "$build"; then
+if grep -nE '/tmp/|scratchpad|/home/user|/root/|/Users/|claude-0|plan2/|sandbox/analyst-iv|sandbox[0-9]|baseline[0-9]|\bbase[0-9]/|\.ccr|\bwf[-_][a-z0-9]' "$build"; then
   echo "assemble: scratch or absolute paths in the document (lines above); fix the template of the section that holds them, expand it again and run this script again" >&2
   exit 1
 fi

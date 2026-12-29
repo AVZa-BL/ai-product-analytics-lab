@@ -411,7 +411,7 @@
   },
   {
    "id": "T09",
-   "title": "Report: Markdown and JSON writer, the data fence and the repair loop",
+   "title": "Report: Markdown and JSON writer, with the fence and the repair loop it reads",
    "step": 1,
    "source_files": [
     "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",

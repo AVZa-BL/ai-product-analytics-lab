@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_each_form.py ___________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T20/red/tests/test_each_form.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_each_form.py:20: in <module>
+    from analyst_iv_diagnose.verify_claims import check_claims
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_claims'
+_________________ ERROR collecting tests/test_verify_claims.py _________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T20/red/tests/test_verify_claims.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verify_claims.py:23: in <module>
+    from analyst_iv_diagnose import verify_claims
+E   ImportError: cannot import name 'verify_claims' from 'analyst_iv_diagnose' (/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T20/red/src/analyst_iv_diagnose/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_each_form.py
+ERROR tests/test_verify_claims.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.13s

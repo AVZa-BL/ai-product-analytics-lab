@@ -1,0 +1,334 @@
+{
+ "id": "T01",
+ "title": "Case files moved into tests with an md5 guard",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T01.md",
+ "source_files": [],
+ "test_files": [
+  "analyst-iv-diagnose/tests/case/sim.py",
+  "analyst-iv-diagnose/tests/case/make_files.py",
+  "analyst-iv-diagnose/tests/case/gen_retention.py",
+  "analyst-iv-diagnose/tests/case/case_numbers.py",
+  "analyst-iv-diagnose/tests/case_data.py",
+  "analyst-iv-diagnose/tests/test_case_files.py"
+ ],
+ "collected_tests": 9,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "sim.py: the iOS tutorial factor TUTORIAL_D1 1.05 -> 1.06",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the Android factor ANDROID_D1 1.03 -> 1.04",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the acquisition pause starts a day later (2026-11-24)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the random generator is seeded with seed + 1",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the weekly install trend 0.0025 -> 0.0026",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the pause applies from the day after UA_PAUSE (>= becomes >)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the tutorial applies from the day after its release (>= becomes >)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "sim.py: the daily activity ceiling min(0.97, pr) -> min(0.98, pr)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: one word of the brief (fell 8% -> fell 9%)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: the header's as_of 2026-12-01 -> 2026-12-02",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: the text of one change-log row",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: CSV line terminator \\n -> \\r\\n",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: the (total) rows of the breakdown are named (all)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: players sorted by id before date",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: last observable day of the retention table 2026-11-30 -> 2026-11-29",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: an unobservable retention cell is written 0 instead of blank",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: player ids written with five digits",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: the breakdown covers 97 days instead of 98",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: the players file starts one day later (w47 - 7 -> w47 - 6)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "make_files.py: a column of the change log renamed (rollout_share -> rollout)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: the first cohort day 2026-10-19 -> 2026-10-20",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: last observable day 2026-11-30 -> 2026-11-29",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: a column of the six-week table renamed (cohort_size -> cohort_n)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: CSV line terminator \\n -> \\r\\n",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: the all-platforms row leaves out the retained count",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "gen_retention.py: the six-week table is written as retention6.csv",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the seed-44 route runs make_files.py only",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the seed-44 route runs gen_retention.py first",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the folder of seed 44 gets one more file",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the folder of a seed is written again on every call (no cache)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: case_files() and case_files(44) are cached apart (no wrapper)",
+   "caught_by": "test_the_generator_writes_the_seven_files_with_the_sums_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the in-process route does not set the seed of make_files",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the in-process six-week table is built for seed 44",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the in-process route writes no six-week table",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the seed-44 route is taken for every seed",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: file_set ignores its seed",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: set A has no change log",
+   "caught_by": "test_a_file_set_holds_the_files_its_roles_name[A]",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: set B takes the six-week table",
+   "caught_by": "test_a_file_set_holds_the_files_its_roles_name[B]",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: set C also holds the players file",
+   "caught_by": "test_a_file_set_holds_the_files_its_roles_name[C]",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair has no players file",
+   "caught_by": "test_a_file_set_holds_the_files_its_roles_name[day_pair]",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: a role of a set points into the folder of the scripts",
+   "caught_by": "test_another_seed_changes_the_simulated_files_and_nothing_else",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair keeps the case header",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair header keeps its base line",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair header keeps its current line",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair header keeps basis week_over_week",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the day pair header loses its last newline",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: DAY_PAIR_FLAGS current 2026-11-29 -> 2026-11-28",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: DAY_PAIR_FLAGS base 2026-11-22 -> 2026-11-21",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited writes the file back into the case folder",
+   "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited writes under another name",
+   "caught_by": "test_a_file_set_holds_the_files_its_roles_name[day_pair]",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited does not apply the edit",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited changes the dict it was given and returns it",
+   "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited copies the other files of the set too",
+   "caught_by": "test_an_edit_rewrites_one_file_and_leaves_the_case_as_it_was",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: edited returns the paths of the original files",
+   "caught_by": "test_the_day_pair_hands_the_windows_of_its_header_to_the_flags",
+   "caught": true
+  },
+  {
+   "change": "case_data.py: the temporary folders are not removed at exit",
+   "caught_by": "test_the_folders_are_removed_when_the_process_ends",
+   "caught": true
+  },
+  {
+   "change": "case_numbers.py: the lag window L 14 -> 15 days",
+   "caught_by": "no test of this task runs case_numbers.py, a reference script that the task which deletes it runs against the real modules, so a changed constant is first seen there; its report on the case was compared once, byte for byte, with the original's.",
+   "caught": false
+  }
+ ],
+ "cuts": [
+  "Assertion cut from test_another_seed_changes_the_simulated_files_and_nothing_else: that the folder of seed 1 holds exactly the same seven file names as the case's. Redundant because the test reads all seven names of that folder (a missing file raises) and an extra file is read by nothing. Evidence: in the full 56-change run on the final files M34 (no six-week table written in process), M35 and M36 are still refused by the tests that remain. Not covered: an extra file written only into another seed's folder.",
+  "Assertion cut from test_a_file_set_holds_the_files_its_roles_name: that every path of a set is a file. Redundant because every set builds its paths in one comprehension that the seed test, the day-pair test and the edit test read through. Evidence: M41 (a role pointing into the folder of the scripts) is still refused, by the seed test, in the full run on the final files. Not covered: a set that names, identically in the helper and in the test, a file the generator never writes."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "Nine collected tests in six test functions, not one md5 test. Besides the md5 test (seven sums, and one run per process however the seed is spelled), five more guard what no reader of the later tasks can check from outside, because tests/case_data.py serves every later test: the in-process route for another seed (seed 1), the four sets (4 rows), the header and the flags of the day pair, edited, and the removal of the temporary folders at exit (checked in a child process).",
+  "The six E402 findings are removed by moving the imports to the top of the scripts (no sys.path edit: the folder of a script is already first on the path) instead of six inline noqa comments; the whole lint baseline (155 findings as committed, 58 left after ruff format and its safe fixes) is fixed by hand with no noqa and no config option.",
+  "gen_retention.py gained write(out, rows) and a COLUMNS constant (its own __main__ uses write too) so that tests/case_data.py can write the six-week table of another seed in process; no output byte changes.",
+  "The docstrings of the four scripts no longer cite the contract or its steps and no longer give line counts, row counts or sizes (they would go stale).",
+  "The saved red output leaves out the three traceback lines that name the interpreter's own import machinery (a machine-specific path); the replay compares a quoted excerpt line by line in order, so it passes. It was recorded again against the final test file (the import is at line 16). The raw output is in work/T01/red2.raw.txt.",
+  "The four old scripts are removed by a plain rm in Step 3 (a replayable bash block) and listed in the Step 6 git add, which stages a deletion of a tracked path (checked in a scratch repository and in a replay of the section); git rm is not used because git rm followed by git add of the same paths fails. The old files were removed from the sandbox after the section was expanded and checked.",
+  "-B is not passed to the generator subprocess (it stays in the scripts' documented command line); the replay sets PYTHONDONTWRITEBYTECODE.",
+  "One of the 56 hand-made changes (M56, a constant of case_numbers.py) is refused by no test, with the reason in mutations.json: a test would pin a reference script that a later task deletes after comparing it with the real modules. M55 (no removal at exit) first escaped every test and is what the sixth test function was added for.",
+  "The session title was not changed to done: the working rules ask for that mark when the whole requested work is finished, and this is one task of a running workflow whose parent session still has open tasks; the parent can rename at the end."
+ ],
+ "notes_for_later_tasks": [
+  "API of tests/case_data.py, imported as `from tests.case_data import case_files, file_set, edited, DAY_PAIR_FLAGS` (FILE_SETS is public too). case_files(seed=44) is a Path: a temporary folder with the seven files header.md, brief.md, breakdown.csv, changelog.csv, retention.csv, retention6w.csv and players.csv. file_set(name, seed=44) is {role: Path} for name in \"A\", \"B\", \"C\", \"day_pair\"; the roles are header, brief, breakdown and changelog in every set, retention (B: retention.csv, C: retention6w.csv) and players (B and day_pair). Set A already holds the changelog role. edited(files, role, edit, folder) returns a new dict with the file of `role` rewritten: `edit` maps the text of the file to the new text, which is written to folder / <same file name>; use pytest's tmp_path as folder; the given dict and the case folder are not touched and the other files are not copied.",
+  "DAY_PAIR_FLAGS is {\"current\": \"2026-11-29\", \"base\": \"2026-11-22\"}, the last day of each case week. The header of the day pair has no current: or base: line and says basis: day_vs_week_earlier. Every call of file_set(\"day_pair\") writes that header into a new temporary folder (removed at exit); call it once per test module or fixture, not in a loop.",
+  "Seed 44 is generated once per test process by running make_files.py and gen_retention.py in a child process (an estimate: 15 s). Any other seed is generated in this process (make_files.SEED is patched, gen_retention.build(seed=...) and write are called), also an estimate of 15 s, once per seed per process, so a test over seeds 1 and 2 pays each once. The first request for a seed other than 44 puts tests/case at the front of sys.path, so the module names sim, make_files and gen_retention become importable in that process: do not create modules with those names. make_files.main prints one line when it runs in process.",
+  "tests/case/case_numbers.py is moved here and pinned by no test; nothing imports it. Its report is made by `CASE_DATA=<case folder> python -B tests/case/case_numbers.py` and takes a fraction of a second on the case folder; it is byte for byte the report of the original script. The task that deletes it should compare that report with the real modules first, then rm the file and list it in its git add.",
+  "players.csv is the only large file of the case (an estimate: 3.5 MB); a test that copies the whole folder pays for it, edited() copies one file.",
+  "The seven md5 sums typed in tests/test_case_files.py equal the contract's data export (ground/oracle-reuse/data/case_files.md5) and the output of the original scripts; if a later task has to change a script, the sums and this test change with it, in the same commit."
+ ],
+ "unverified": [
+  "The replay of the whole plan from a bare checkout (with the CI patch and the environment step of the scaffold) and the whole suite with the other tasks' files were not run here. The section alone was replayed on a scratch repository holding the scaffold's files: every block ran, no recorded output differed, the whole-suite line passed (36 tests, ruff clean on src and tests) and the replayed tree equals the sandbox for this task's files.",
+  "The md5 sums were obtained and checked only under Python 3.12.13 and 3.13 on Linux; no other version, platform or line-ending setting was tried.",
+  "case_numbers.py is pinned by no test: its stdout was compared once with the original script's by cmp (identical), and M56 (a changed constant) is refused by no test.",
+  "An extra file written only into another seed's folder, and a set that names (identically in the helper and in the test) a file the generator never writes, would go unseen by this task's tests (the two cut assertions); both would surface in the first later test that reads the files.",
+  "The removal of the temporary folders at exit is tested through a child process and by the absence of case-* folders after this task's runs; it was not checked on another operating system, and a run killed by a signal leaves its folders.",
+  "The timings (about 15 s per generation, about 40 s for the test file) come from a busy shared machine and are estimates."
+ ]
+}

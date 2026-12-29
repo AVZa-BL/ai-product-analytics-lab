@@ -3,13 +3,14 @@
 Key: examples
 Status: open
 Summary: The contract says {{examples_contract}} example sentences are run; the plan finds {{examples_final}} in its tables and builds {{examples_final}}.
-Why: The contract and the design state {{examples_contract}} example sentences. Counted record by record from the contract's tables, the plan finds {{examples_final}} distinct ones, and each has a row of the same text and verdict in the rule data files (`tests/data/rules`). The plan cannot name the one that would make up the contract's count, and it will not add a row for a sentence that nobody can name.
+Why: The contract and the design state {{examples_contract}} example sentences. Counted record by record from the contract's tables, the plan finds {{examples_final}} distinct ones, and almost each has a row of the same text and verdict in the rule data files (`tests/data/rules`). The exceptions that the plan knows: the D10 Pass and Fail sentence that ends `to 54.4%.` has rows that end `at D1.` (the contract's text names no age), and a D13 Fail sentence has no row of its own text (tests written in code try that rule). The plan cannot name the one that would make up the contract's count, and it will not add a row for a sentence that nobody can name.
 Example: If the owner knows the missing sentence, the answer is `Q1: option 2` with the sentence and its rule id (`D<n>`) written beside it. If the owner does not, `Q1: option 1` stands and the contract's two statements of the count are corrected in its next revision.
 Options:
 - Count {{examples_final}} and correct the contract :: The plan stands as built. T36 and T37 state {{examples_final}}; the contract and the design each get one edit.
 - Name the missing example :: The owner gives the sentence, its rule and its verdict; T36 adds one row to the rule files, and the counts that the completeness test asserts, the README of T37 and the text of the plan change with it.
 Recommended: Count {{examples_final}} and correct the contract :: A row for a sentence that cannot be named would be invented, and the completeness test would then guard an invented number; every record that the contract's tables print is already a row.
 Basis: planner
+Built: recommended
 Meanwhile: The plan builds and states {{examples_final}} (T36 adds the last rows; T37 repeats the count) and says where it does that the contract's own count is {{examples_contract}}.
 Affects: T36, T37
 Source: build contract amendments on the counts and on T36 (counts of example sentences).
@@ -26,6 +27,7 @@ Options:
 - D8 wins :: The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of the first question may move with it, and T36 changes `verify_claims.py` and its rows.
 Recommended: D19 wins for this phrase (as built) :: One of the contract's own Pass examples depends on it, and the rule still ties K and M to the two entries that print them.
 Basis: planner
+Built: recommended
 Meanwhile: T36 builds the D19 reading and the fix run for T33 to T37 tightens it (K and M must equal the cited entries); the contract is not edited.
 Affects: T36
 Source: build contract amendments on the review of T18 to T25, on T36 and on the fix run for T33 to T37.
@@ -34,7 +36,7 @@ Source: build contract amendments on the review of T18 to T25, on T36 and on the
 
 Key: readings
 Status: open
-Summary: The fix run made the retention and mix-and-rate rules stricter than the contract's text in seven places; each is built and tested.
+Summary: The {{gl_fix_run}} made the retention and mix-and-rate rules stricter than the contract's text; each stricter reading is built and tested, and the options below name them.
 Why: The contract states D19 and D10 shortly. After the review of T33 to T37 the fix run turned each of the following into code, with rule rows and mutations. None of them is in the contract's text, so each is the plan's reading until the owner confirms it or the contract is revised.
 
 1. The age a retention sentence writes. It writes the age it declares as `D<n>` (writing it again is allowed) and no other. No `D<n>` at all (`Next-day`, `d1`, `W1`, a full-width digit) is refused as "writes no age", another age as "the age written is D<k>; the sentence declares D<n>". The contract says only that the sentence writes one age.
@@ -52,6 +54,7 @@ Options:
 - Accept those the owner names and take the contract's wording for the rest :: Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of the first question may move.
 Recommended: Accept all and revise the contract (as built) :: Each reading closes a way for a sentence to carry a figure or a verdict that its entries do not hold; the review found each by trying it.
 Basis: planner
+Built: recommended
 Meanwhile: The plan builds all seven (T36, re-quoted by the fix run); the contract is not edited.
 Affects: T34, T35, T36
 Source: build contract amendment on the fix run for T33 to T37, items a to i; build notes, owner questions of that fix run.
@@ -67,8 +70,9 @@ Options:
 - Leave them unbuilt and say so in the README (as built) :: No code. The live run shows from live sentences whether a model writes these words in a way worth refusing.
 - Build them after the live run :: One new task after T38: each word with its rows and forms, sized after the measured drop rates.
 - Build them now :: T36 grows by four rules and their rows and forms, and the false-reject rate of the new rules is as unmeasured as that of the old ones.
-Recommended: Build them after the live run :: The live run is the first way to measure what a refusal costs; the four rules would be built on a guess.
+Recommended: Build them after the live run :: The live run is the first way to measure what a refusal costs; the four rules would be built on a guess. It costs one more task after T38, outside this plan, and until then a sentence that breaks one of the four words passes.
 Basis: planner
+Built: Leave them unbuilt and say so in the README (as built)
 Meanwhile: T36 builds without them and says so under its limits.
 Affects: T36, T38
 Source: build contract amendment on T36, item h.
@@ -83,8 +87,9 @@ Example: "Survival at D1 fell in the current week." cites retention entries and 
 Options:
 - Keep the narrow reading (as built) :: A lifecycle word is refused only beside a lifecycle entry. No change.
 - Apply the words to every sentence that cites retention or lifecycle entries :: One trigger of the word class changes in `verify_claims.py`, with its rows and forms.
-Recommended: Apply the words to every sentence that cites retention or lifecycle entries :: This is what the contract says, and `survival` or `lifetime` over a D1 rate claims something that no entry holds.
+Recommended: Apply the words to every sentence that cites retention or lifecycle entries :: This is what the contract says, and `survival` or `lifetime` over a D1 rate claims something that no entry holds. It costs one changed trigger in `verify_claims.py` with its rows and forms, and a sentence like the example is refused, which costs a repair round.
 Basis: planner
+Built: Keep the narrow reading (as built)
 Meanwhile: The plan builds the narrow reading (T32, left as it was by T36).
 Affects: T32, T36
 Source: build contract amendments on T32, T36 (item h) and the fix run for T33 to T37 (item p).
@@ -101,6 +106,7 @@ Options:
 - Widen the lists now :: Each word or class is a row of the forms data and a rule edit; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run.
 Recommended: Keep the lists closed and add the known classes to the contract's list of known passes (as built) :: The false-reject rate of the lists is unmeasured, and a refused sentence costs a repair round; widen only the words that the live run shows a model writing.
 Basis: planner
+Built: recommended
 Meanwhile: The plan builds the lists as the contract gives them; the live run measures what they refuse.
 Affects: T20, T36, T38
 Source: build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g).
@@ -116,8 +122,9 @@ Options:
 - Decide both on the printed percent :: What the reader sees is what decides; the new-players fit changes (T32) with its test, and a printed `-10.00` always fits.
 - Decide both on the exact change :: The floor is a rule about the data and printing is its display; the installs fit changes (T35), and a printed `-10.00` can read `cannot_say`.
 - Keep both as built :: No change; the two fits disagree only when a figure rounds across the floor.
-Recommended: Decide both on the exact change :: One rule is easier to explain than two, and the review of T26 to T32 chose the exact change for the new-players fit.
+Recommended: Decide both on the exact change :: One rule is easier to explain than two, and the review of T26 to T32 chose the exact change for the new-players fit. It costs a change of the installs fit (T35) with its test, and a printed `-10.00` can then read `cannot_say`.
 Basis: planner
+Built: Keep both as built
 Meanwhile: The plan builds the installs fit on the printed percent (T35, which lists it under its limits) and the new-players fit on the exact counts (T32).
 Affects: T32, T35
 Source: build contract amendments on T35 (item d) and the fix run for T26 to T32 (item l).
@@ -134,6 +141,7 @@ Options:
 - Read the ages the file holds when the header declares none :: No refusal; the ages printed depend on the file, and the headline age (the first age) can change from one export to the next.
 Recommended: Refuse and name the age (as built) :: The message says the fix in one line, and a run never reads an age that the header did not name.
 Basis: planner
+Built: recommended
 Meanwhile: T34 builds the refusal; the contract is not edited.
 Affects: T04, T34
 Source: build contract amendment on T34 (item a); build notes, layer for T34.
@@ -151,6 +159,7 @@ Options:
 - Make the Word reader refuse a file that holds a part it does not read :: One more check in `readers/docx.py` and its rows; a brief with a header or a logo is then refused too.
 Recommended: Keep both limits as built :: The cap was measured and keeps the longest refusal short; refusing every brief that has a header or a picture would turn away ordinary briefs. The live run and one real Word brief are the way to learn whether either limit bites.
 Basis: planner
+Built: recommended
 Meanwhile: T33 builds the cap and T02 the Word reader as described; the README lists both limits.
 Affects: T02, T33
 Source: build contract amendments on the Word reader and on the fix run for T33 to T37 (item l).
@@ -167,6 +176,7 @@ Options:
 - Cut the value at a fixed length, with an ellipsis and the length :: One helper in `errors.py` called by each reader and one row in each reader's refusal tests; the message no longer holds the whole cell, and the contract's sentence changes.
 Recommended: Print the cell whole (as built) :: The contract asks for it, and the cost is a long line in the terminal of an analyst whose file holds a cell of that kind.
 Basis: planner
+Built: recommended
 Meanwhile: The readers (T02, T05, T26, T31, T33) print the cell whole.
 Affects: T02, T05
 Source: build contract amendment on the fix run for T33 to T37 (item p); build notes, review of T33 to T37.
@@ -181,8 +191,9 @@ Example: A breakdown with a platform value `(other)` gives a report whose platfo
 Options:
 - Leave it and say so under the limits (as built) :: No change; the case is unlikely and named.
 - Refuse such a name at the door :: One list of reserved names in the breakdown reader (T05) and one refusal row; an analyst whose export uses one of these names renames the value before the run.
-Recommended: Refuse such a name at the door :: A wrong row in a table is worse than a refusal that says what to rename, and the fix is one list and one row.
+Recommended: Refuse such a name at the door :: A wrong row in a table is worse than a refusal that says what to rename, and the fix is one list and one row. It costs one list in the breakdown reader (T05) and one refusal row, and an analyst whose export uses such a name renames the value before the run.
 Basis: planner
+Built: Leave it and say so under the limits (as built)
 Meanwhile: The plan builds the readers without it (T05, T12) and lists it under the limits.
 Affects: T05, T12
 Source: build notes, T12 revision outcome and review of T33 to T37; build contract amendment on the fix run for T33 to T37 (item p).
@@ -196,8 +207,9 @@ Why: The contract's table of actions gives `product_action` the kind `acts`. Not
 Options:
 - Refuse both mismatches :: One rule in `verify_binding.py` and its rows; the test above needs another way to build its case.
 - Leave the kind and the action independent (as built) :: The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks.
-Recommended: Refuse both mismatches :: The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow, and the rule table exists already.
+Recommended: Refuse both mismatches :: The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow, and the rule table exists already. It costs one rule in `verify_binding.py` with its rows, and the test named above needs another way to build its case.
 Basis: planner
+Built: Leave the kind and the action independent (as built)
 Meanwhile: The plan keys the notice on the action (T28); `KIND_RULES` is read by no check.
 Affects: T16, T28
 Source: build contract amendment on T28 (item c).
@@ -213,6 +225,7 @@ Options:
 - First clause only :: Exactly the contract's text; a purpose or a relative claim can stand in a later clause.
 Recommended: Every clause (as built) :: A later clause says the same thing that the first would, and no example of the contract is lost.
 Basis: planner
+Built: recommended
 Meanwhile: T29 builds every clause; the fix run reads the markers with the claims engine.
 Affects: T29
 Source: build contract amendments on T29 (item b) and on the fix run for T26 to T32 (item g).
@@ -230,6 +243,7 @@ Options:
 - Fail the tie-out on every missing day, also when the breakdown cell is zero :: An export that omits quiet days must add them.
 Recommended: Keep both refusals (as built) :: A reader must not guess which date is right, and a missing day with players in the breakdown is a real gap in the file.
 Basis: planner
+Built: recommended
 Meanwhile: T31 builds the reader and T32 the tie-out as described.
 Affects: T31, T32
 Source: build contract amendments on T31 (item a) and on the fix run for T26 to T32 (item j); build notes, owner questions of that fix run.
@@ -247,6 +261,7 @@ Options:
 - Name the event by the text before the first colon that is followed by a space :: A time of day stays in the name; the name rule changes in `readers/changelog.py`, which every check calls, and the rows of T26 and T30 change.
 Recommended: Accept both and list them in the contract (as built) :: One rule for the name is in the reader, the table and the verifiers; a second rule would need all of them to change together.
 Basis: planner
+Built: recommended
 Meanwhile: T26 builds both; the fix run makes one function the rule for the name.
 Affects: T26, T30
 Source: build contract amendment on the fix run for T26 to T32 (items d and e); build notes, owner questions of that fix run.
@@ -260,8 +275,9 @@ Why: First, the retention reader refuses, beyond the contract's list, a `retaine
 Options:
 - Accept both and revise the contract (as built) :: The contract's sections on the retention table and the retention range change.
 - Return `cannot_be_judged` for fewer than two windows instead of raising :: One change in `cohorts.py` and its caller; no catch is needed.
-Recommended: Return `cannot_be_judged` for fewer than two windows instead of raising :: The contract says the range is `cannot_be_judged`, an export that is too short is a normal input, and an error that every caller must remember to catch is a trap.
+Recommended: Return `cannot_be_judged` for fewer than two windows instead of raising :: The contract says the range is `cannot_be_judged`, an export that is too short is a normal input, and an error that every caller must remember to catch is a trap. It costs one change in `cohorts.py` and one in its caller (T34).
 Basis: planner
+Built: Accept both and revise the contract (as built)
 Meanwhile: T33 builds the error and T34 catches it.
 Affects: T33, T34
 Source: build contract amendment on T33 (items a and c); build notes, owner questions of layer T33.
@@ -275,8 +291,9 @@ Why: `diagnosis.json` holds a `verification.rules` list, and the plan fills it w
 Options:
 - List D1 to D19 from the start (as built) :: No change; the report overstates until T36.
 - List only the rules that have code, and add the rest as they are built :: One list in the report changes in T25 and again in T36; the cut-line report is honest.
-Recommended: List only the rules that have code, and add the rest as they are built :: A report that says "verified" must be true of what it names, and the change is one list.
+Recommended: List only the rules that have code, and add the rest as they are built :: A report that says "verified" must be true of what it names, and the change is one list. It costs one list in the report that changes in T25 and again in T36; between the two the report names fewer rules.
 Basis: planner
+Built: List D1 to D19 from the start (as built)
 Meanwhile: The plan builds the full list at the cut line (T25).
 Affects: T25, T36
 Source: build notes, review of T18 to T25 (not fixed, recorded); build contract amendment on that review (item d).
@@ -285,46 +302,33 @@ Source: build notes, review of T18 to T25 (not fixed, recorded); build contract 
 
 Key: pmin
 Status: open
-Summary: `p_min` prints with four decimals, rounded half to even, in three places; the ledger entry rounds half up.
+Summary: `p_min` prints with four decimals, rounded half to even, in every place that prints it; the ledger entry rounds half up.
 Why: The gate and the checks print `p_min` with the format `:.4f`, which rounds an exact half to even; the ledger entry `p4` rounds half up. They differ when `p_min` is an exact half of its last digit, as `1/32` is (it takes `31` earlier changes): it prints `0.0312` in the gate line and `0.0313` in the entry. The code is in `gates.py` (two places) and `verify_gates.py` (one); the fix run recorded it under T35's limits and did not change it.
 Options:
 - Leave it and record it under the limits (as built) :: A gate line and an entry can differ in the last digit for an exact half.
-- Print half up in all three places :: One rounding helper and three call sites, with the rows of the tasks that pin the printed gate lines.
-Recommended: Print half up in all three places :: A tool that checks every number against the entry that holds it should not print a figure that differs from that entry by one digit, and the change is small.
+- Print half up in every place :: One rounding helper and a call in each place, with the rows of the tasks that pin the printed gate lines.
+Recommended: Print half up in every place :: A tool that checks every number against the entry that holds it should not print a figure that differs from that entry by one digit, and the change is small. It costs one rounding helper and a call in each of the three places (`gates.py` twice, `verify_gates.py` once), with the rows of the tasks that pin the printed gate lines.
 Basis: planner
+Built: Leave it and record it under the limits (as built)
 Meanwhile: The plan builds the half-to-even print.
 Affects: T23, T35
 Source: build contract amendment on the fix run for T33 to T37 (item j).
 
-### Q. Are three gate seeds kept in the suite?
+### Q. Are {{gate_seeds}} gate seeds kept in the suite?
 
 Key: seeds
 Status: open
-Summary: The order rule of the product-action gate is tested on three seeds of generated data; one seed would cost less time.
-Why: The suite tests the order rule of the gate on three seeds of the generated case: a product action with no earlier `read_source` of the acquisition sources is refused, and passes after one. The design's testing section and the contract's gate section ask for three seeds, and the three together take about {{seeds_seconds}} seconds. The review of T26 to T32 kept them for that reason. The project's rule is that a test earns its place; the second and third seed catch a fault only if the first happens to hide it.
+Summary: The order rule of the product-action gate is tested on {{gate_seeds}} seeds of generated data; one seed would cost less time.
+Why: The suite tests the order rule of the gate on {{gate_seeds}} seeds of the generated case: a product action with no earlier `read_source` of the acquisition sources is refused, and passes after one. The design's testing section and the contract's gate section ask for {{gate_seeds}} seeds, and they together take about {{seeds_seconds}} seconds. The review of T26 to T32 kept them for that reason. The project's rule is that a test earns its place; the second and third seed catch a fault only if the first happens to hide it.
 Options:
-- Keep three seeds (as built) :: No change; the cost is the {{seeds_seconds}} seconds.
+- Keep {{gate_seeds}} seeds (as built) :: No change; the cost is the {{seeds_seconds}} seconds.
 - Keep one seed :: The design and the contract are revised to say one; a fault that only some tables show can pass.
-Recommended: Keep three seeds (as built) :: They are what the design and the contract ask for, and the question is open only if the owner revises both.
+Recommended: Keep {{gate_seeds}} seeds (as built) :: They are what the design and the contract ask for, and the question is open only if the owner revises both.
 Basis: recorded
-Meanwhile: T29 and T35 build three seeds.
+Built: recommended
+Meanwhile: T29 and T35 build the {{gate_seeds}} seeds.
 Affects: T29, T35
 Source: build notes, review of T26 to T32 (not fixed on purpose) and owner questions of its fix run.
-
-### Q. Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?
-
-Key: ledger
-Status: open
-Summary: The plan builds its own ledger module; subclassing main's `Entry` and `Ledger` is the literal reading of "use main's ledger" and costs a tenth import.
-Why: Slice 2 needs entries with a text, a file, a location, a withheld flag and a fact, and a builder that numbers them `E<n>`. Main's `Entry` has an id, a key, a label, a value, a unit, a source and a trust level, and its `Ledger` is mutable. A subclass would have to reach a private attribute, work around a closed `add`, give dummy values to `key` and `source`, and keep two row shapes. The plan therefore builds its own `ledger.py` and imports nothing from main's ledger. The alternative, subclassing, was built and its tests passed on its own files, but putting its files into a copy of the built tree gave {{swap_failed}} failing tests, and a full change needs more than those files: a public `entries` property, two names that `verify_evidence.py` imports, the list of allowed imports that the gate checks, the independence test, the collected counts and the README's import list. The owner's answer to the re-base allowed {{imported_names}} imported names; a subclass adds a tenth.
-Options:
-- Slice 2 owns its ledger (as built) :: Nothing changes; the imports stay at {{imported_names}} names, and the module is slice 2's to maintain.
-- Subclass main's `Entry` and `Ledger` :: A tenth import and the changes above, then a re-run of the suite and of the mutation lists of the tasks that read the ledger; a change to main's ledger can then break slice 2.
-Recommended: Slice 2 owns its ledger (as built) :: It keeps the owner's count of imported names, and nothing in slice 2 tests identity with main's `Entry`.
-Basis: recorded
-Meanwhile: T02 builds the own ledger; T00 and T37 state the imported names.
-Affects: T00, T02, T37
-Source: re-base rules, decision on the ledger; owner's answer to the re-base.
 
 ### Q. Should a run check that `--out` can be written before the paid calls?
 
@@ -336,11 +340,46 @@ Example: `analyst-iv-diagnose diagnose ... --out /readonly/report` runs both mod
 Options:
 - Leave it and keep the docstring's warning (as built) :: No change.
 - Check the folder before the first call :: One function in the command and one row of its test; the check creates the folder, or tries a small file in it and removes it.
-Recommended: Check the folder before the first call :: The check costs a file that is made and removed, and not checking costs a paid call that produces nothing.
+Recommended: Check the folder before the first call :: The check costs a file that is made and removed, and not checking costs a paid call that produces nothing. It costs one function in the command and one row of its test, and a small file made and removed in the folder.
 Basis: planner
+Built: Leave it and keep the docstring's warning (as built)
 Meanwhile: T25 builds the command without the check.
 Affects: T10, T25
 Source: build notes, review of T18 to T25 (not fixed, recorded).
+
+### Q. Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?
+
+Key: ledger
+Status: default
+Answer: Slice 2 owns its ledger. The design's section on the modules slice 2 newly owns lists `ledger.py` among them, and the owner's answers to the re-base ({{q_adapt}}) fix the imported names at {{imported_names}}; the plan took that reading and built no subclass. The owner may still ask for the subclass.
+Summary: The plan builds its own ledger module; subclassing main's `Entry` and `Ledger` is the literal reading of "use main's ledger" and costs a tenth import.
+Why: Slice 2 needs entries with a text, a file, a location, a withheld flag and a fact, and a builder that numbers them `E<n>`. Main's `Entry` has an id, a key, a label, a value, a unit, a source and a trust level, and its `Ledger` is mutable. A subclass would have to reach a private attribute, work around a closed `add`, give dummy values to `key` and `source`, and keep two row shapes. The plan therefore builds its own `ledger.py` and imports nothing from main's ledger. The alternative, subclassing, was built and its tests passed on its own files, but putting its files into a copy of the built tree gave {{swap_failed}} failing tests, and a full change needs more than those files: a public `entries` property, two names that `verify_evidence.py` imports, the list of allowed imports that the gate checks, the independence test, the collected counts and the README's import list. The owner's answer to the re-base allowed {{imported_names}} imported names; a subclass adds a tenth.
+Options:
+- Slice 2 owns its ledger (as built) :: Nothing changes; the imports stay at {{imported_names}} names, and the module is slice 2's to maintain.
+- Subclass main's `Entry` and `Ledger` :: A tenth import and the changes above, then a re-run of the suite and of the mutation lists of the tasks that read the ledger; a change to main's ledger can then break slice 2.
+Recommended: Slice 2 owns its ledger (as built) :: It keeps the owner's count of imported names, and nothing in slice 2 tests identity with main's `Entry`.
+Basis: recorded
+Built: recommended
+Meanwhile: T02 builds the own ledger; T00 and T37 state the imported names.
+Affects: T00, T02, T37
+Source: re-base rules, decision on the ledger; owner's answer to the re-base.
+
+### Q. How is the folded rest of a ratio dimension written?
+
+Key: ratio_rest
+Status: default
+Summary: For a ratio metric the plan sums the rate terms of the folded segments into `(other)`, gives that row no rank and writes a `cuts` entry; the committed contract lists `cuts` for an additive dimension only.
+Answer: The four defaults of the ratio split stand as built: the `(other)` row has the sum of the rate terms of the segments it folds, so that the rows add up to the rate effect; it has no rank; the whole of a ratio dimension has a `cuts` entry; the crossed cells of a ratio carry no cut.
+Why: A ratio dimension has the top of an additive one: its ten largest segments by the size of the rate term, and the rest as one `<dimension>=(other)` row. The contract is silent on four points of that row, and the plan took a default for each (T12 builds them): the rate term of `(other)` is the sum of the terms of its rows, `(other)` has no rank, the whole of a ratio dimension has a `cuts` entry that the committed contract (section 3.4) lists for an additive dimension only and that the blocker `segments_outside_top` reads, and the crossed cells of a ratio write no cut.
+Options:
+- Keep the four defaults (as built) :: No change.
+- The owner names the defaults to change :: T12 changes in the place each default names, with the rows of its tests and the tasks that read those entries.
+Recommended: Keep the four defaults (as built) :: The sum keeps the rows of a split adding up to the rate effect that the split reports.
+Basis: planner
+Built: recommended
+Meanwhile: T12 builds the four defaults; later tasks read them as built.
+Affects: T12
+Source: build notes, outcome of the revision of T12 (new defaults of the revision, which the owner may overturn).
 
 ### Q. Do the design and the contract stay in the repository until the live run is recorded?
 
@@ -354,6 +393,7 @@ Options:
 - Delete at the merge of the built tasks :: The plan stays but every contract reference in it is dead until the live run, and the live-run task must be read against the history.
 Recommended: Keep until the live run is recorded :: One rule governs all three documents, the plan's references stay valid, and committed code never cites them.
 Basis: recorded
+Built: recommended
 Meanwhile: The plan assumes the first option; T37 and T38 say so, and the closing step of T38 makes the deletion.
 Affects: T37, T38
 Source: planning record, user decision on the repository documents; owner decisions list.
@@ -371,6 +411,7 @@ Options:
 - The order of the example generator :: Relations, the data check, the cause kind, the numbered conditions, the campaign rule last; ev3 reads the second form on every file set.
 Recommended: The contract's gate row, with relations first :: The contract text wins where the two disagree, and this reading departs from it by one move that its own fixture needs.
 Basis: recorded
+Built: recommended
 Meanwhile: T28 builds the contract's row; T35 pins the six events on three file sets.
 Affects: T28, T35
 Source: planning record, user decision on the gate state; owner decisions list.
@@ -387,6 +428,7 @@ Options:
 - Drop ` (9.1)` now :: No committed text cites a design section at any time; the two texts and their tests differ from the contract's gate lines by those five characters.
 Recommended: Print both as the contract writes them, drop ` (9.1)` when the design is deleted :: The contract wins where a plan and it differ, and the change is one edit that T38 already makes.
 Basis: recorded
+Built: recommended
 Meanwhile: T28 and T35 print the reference; the closing step of T38 removes it.
 Affects: T28, T35, T38
 Source: planning record, user decision on the two texts; build contract, defaults, first item.
@@ -397,12 +439,13 @@ Key: partial
 Status: default
 Summary: The code withholds the lifecycle of the current window too; the contract says "the `W1` entries" and its fixture lists no lifecycle.
 Answer: Withhold the lifecycle of the current window too.
-Why: The contract's table of data checks says that a failed `partial_window` withholds "the `W1` entries". The lifecycle has a `W1` transition that ends on the last day of the current window; when that day holds partial data, the counts of the transition are biased (churned too high; new, retained and resurrected too low). The contract's own fixture for the failure lists eight entry families and no lifecycle, but its case is a week-over-week mean of daily values, where no lifecycle is offered, so the fixture neither confirms nor excludes it. The review of T26 to T32 left the code as it is and the contract's text as it is.
+Why: The contract's table of data checks says that a failed `partial_window` withholds "the `W1` entries". The lifecycle has a `W1` transition that ends on the last day of the current window; when that day holds partial data, the counts of the transition are biased (churned too high; new, retained and resurrected too low). The contract's own fixture for the failure lists eight entry families (`movement`, `split`, `range`, `relation`, `candidates`, `installs`, `retention`, `contrast`) and no lifecycle; the built table (`quality.py`) holds a ninth, `funnel`, which the plan withholds with the others (a default listed under *Decisions made while planning*), but its case is a week-over-week mean of daily values, where no lifecycle is offered, so the fixture neither confirms nor excludes it. The review of T26 to T32 left the code as it is and the contract's text as it is.
 Options:
-- Withhold the lifecycle of the current window too :: The row of `partial_window` holds the nine entry families and `lifecycle`; the tests of T05 and T07 pin it; the contract's text is revised to list it.
+- Withhold the lifecycle of the current window too :: The row of `partial_window` holds the nine entry families (the contract's eight and `funnel`) and `lifecycle`; the tests of T05 and T07 pin it; the contract's text is revised to list it.
 - Withhold the nine entry families only :: The lifecycle of a partial last day stays citable, with the counts of that day short; the row and the lines of the tests of T05 and T07 that name the lifecycle change back.
-Recommended: Withhold the lifecycle of the current window too :: The contract says the `W1` entries and defines the lifecycle's `W1` as a transition that ends on the partial day; reading its eight-family fixture as the whole rule would let a short day pass as churn.
+Recommended: Withhold the lifecycle of the current window too :: The contract says the `W1` entries and defines the lifecycle's `W1` as a transition that ends on the partial day; reading its fixture of eight families as the whole rule would let a short day pass as churn.
 Basis: recorded
+Built: recommended
 Meanwhile: T05 and T07 build the withholding; T11 and T32 read it.
 Affects: T05, T07, T11, T32
 Source: planning record, user decision on partial_window; build contract amendment on the fix run for T26 to T32 (items m and o).
@@ -427,7 +470,7 @@ Key: adapt
 Status: answered
 Summary: Slice 2 imports {{imported_names}} names from slice 1, builds the modules that main lacks itself, and takes main's replay file format.
 Answer: Adapt. Slice 2 imports exactly the names the contract lists and no others, builds whatever main lacks inside slice 2, reads the replay file in main's format (one object holding a list for each stage), and quotes a file that is derived from slice 1's plan tree whole, with an origin header.
-Why: Slice 1 on main is lighter than the slice 1 that the design was written against. The owner chose to adapt to it and not to bring the heavy tree across.
+Why: Slice 1 on main is lighter than the slice 1 that the design was written against. The owner chose to adapt to it and not to bring the larger tree across.
 Options:
 Recommended:
 Basis: recorded
@@ -446,20 +489,6 @@ Options:
 Recommended:
 Basis: recorded
 Meanwhile: The plan builds them.
-Affects:
-Source: owner decisions list.
-
-### Q. What did the owner answer to the question about the gap tests?
-
-Key: gap_tests
-Status: answered
-Summary: The owner answered "Both"; the text of the question is not kept with the plan.
-Answer: "Both". The plan reads no more into it than the design and the contract say about gap tests.
-Why: The answer is recorded without its question. The plan therefore changes nothing for it; if "Both" meant something that this plan does not do, the owner should say so.
-Options:
-Recommended:
-Basis: recorded
-Meanwhile: The plan builds what the design and the contract say.
 Affects:
 Source: owner decisions list.
 

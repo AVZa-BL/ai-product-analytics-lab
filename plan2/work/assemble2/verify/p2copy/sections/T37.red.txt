@@ -1,0 +1,30 @@
+9 names imported in src, 0 listed in README.md
+analyst_iv.proposers:AnthropicProposer
+analyst_iv.proposers:DEFAULT_MODEL
+analyst_iv.proposers:Proposer
+analyst_iv.proposers:ProposerError
+analyst_iv.proposers:ReplayProposer
+analyst_iv.proposers:Request
+analyst_iv.proposers:Response
+analyst_iv.proposers:text_block
+analyst_iv:__version__
+not named: interrupted time series
+not named: difference in differences
+not named: synthetic control
+not named: structural time series (CausalImpact)
+not named: STL and control charts
+not named: weekday-matched band with backtest coverage and a 95% label on the usual range
+not named: step against the weekday baseline with placebo dates
+not named: Holm and Benjamini-Hochberg
+not named: annual seasonality and holidays
+not named: tracking and bot audits
+not named: break location by install day against calendar day
+not named: history-based dispersion check for retention
+not named: last-day-shape check
+not named: Kaplan-Meier
+not named: rollback, holdout or ramp
+0 of 15 methods named
+../README.md lacks: ^| .`analyst-iv-diagnose/`.(analyst-iv-diagnose/) |
+../README.md lacks: ^Start with the lab.*(analyst-iv-diagnose/README.md)
+../README.md lacks: ^- .*`analyst-iv-diagnose/` builds on `analyst-iv/` only
+0 of 3 places name analyst-iv-diagnose in ../README.md

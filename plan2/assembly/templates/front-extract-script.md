@@ -3,10 +3,10 @@
 
 usage, from the root of a fresh copy of the repository:  python3 extract_plan.py PLAN.md [T05]
 
-Without a task id it handles every task section in order; with one (T05, or a manual task) only that
-section. A file block replaces the file whole, so a later block of the same path wins; a patch block is
-applied with `git apply`. It stops at the first block that cannot be applied, says which one, and prints
-what it did.
+Without a task id it handles every task section in order, so a path that several tasks quote ends as its
+last block; with one (T05) only that section. A file block replaces the file whole; a patch block is
+applied with `git apply`, and every patch is checked before the first file is written. It stops at the
+first block that cannot be applied, says which one, and prints what it did.
 """
 import re
 import subprocess
@@ -46,8 +46,9 @@ def blocks(lines):
         i = end + 1
 
 
-def apply_diff(diff, where):
-    done = subprocess.run(["git", "apply", "--whitespace=nowarn", "-"], input=diff.encode(), capture_output=True)
+def apply_diff(diff, where, check=False):
+    command = ["git", "apply", "--whitespace=nowarn"] + (["--check"] if check else []) + ["-"]
+    done = subprocess.run(command, input=diff.encode(), capture_output=True)
     if done.returncode:
         sys.exit(f"extract_plan: {where}: git apply failed: {done.stderr.decode().strip()[:300]}"
                  " (run it from the root of a fresh copy of the repository)")
@@ -57,14 +58,22 @@ def main(argv):
     if not 1 <= len(argv) <= 2:
         sys.exit(__doc__)
     only = argv[1] if len(argv) == 2 else None
+    if not Path(".git").exists():
+        sys.exit("extract_plan: run it from the root of a fresh copy of the repository (there is no .git here)")
+    if not Path(argv[0]).is_file():
+        sys.exit(f"extract_plan: the plan {argv[0]} is not a file")
     lines = Path(argv[0]).read_text(encoding="utf-8").split("\n")
-    made, paths = Counter(), set()
-    for task, kind, path, text, line in blocks(lines):
-        if only and task != only:
-            continue
-        where = f"{task}, line {line}, {kind} {path}"
+    chosen = [b for b in blocks(lines) if not only or b[0] == only]
+    for task, kind, path, text, line in chosen:
         if path.startswith("/") or ".." in Path(path).parts:
-            sys.exit(f"extract_plan: {where}: the path is not relative to the repository root")
+            sys.exit(f"extract_plan: {task}, line {line}, {kind} {path}: the path is not relative to the repository root")
+    written = {path for _, kind, path, _, _ in chosen if kind == "file"}
+    for task, kind, path, text, line in chosen:  # no file is written until every patch is known to apply
+        if kind == "patch" and path not in written:
+            apply_diff(text, f"{task}, line {line}, patch {path}", check=True)
+    made, paths = Counter(), set()
+    for task, kind, path, text, line in chosen:
+        where = f"{task}, line {line}, {kind} {path}"
         if kind == "patch":
             apply_diff(text, where)
         else:

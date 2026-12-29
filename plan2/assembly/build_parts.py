@@ -30,6 +30,8 @@ import common  # run as a script: python3 assembly/build_parts.py (its folder is
 sys.dont_write_bytecode = True
 
 MODULES = ("parts_front", "parts_close")
+# The template of an optional part is not read while that part is not built (62-review exists once data/review.json does).
+OPTIONAL_TEMPLATES = {"62-review": "close-review"}
 
 
 def _load(partial: bool, errors: list[str]) -> dict[str, tuple[str, object]]:
@@ -117,8 +119,10 @@ def main(argv: list[str]) -> int:
         errors.extend(common.part_problems("00-title", title.read_text(encoding="utf-8")))
     _check_owner_questions(texts, errors)
     if not partial:
+        waiting = {OPTIONAL_TEMPLATES[s] for s in optional if s in OPTIONAL_TEMPLATES}
         errors.extend(f"template assembly/templates/{p.name} is used by no part (its text is not in the document)"
-                      for p in sorted(common.TEMPLATES.glob("*.md")) if p.stem not in ctx.templates_used)
+                      for p in sorted(common.TEMPLATES.glob("*.md"))
+                      if p.stem not in ctx.templates_used and p.stem not in waiting)
 
     if errors and not partial:
         print("build_parts: FAILED, nothing written", file=sys.stderr)

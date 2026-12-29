@@ -1,0 +1,6 @@
+src/analyst_iv_diagnose/gates.py:265:_STATE_NO_TEST: Final = "closed: the cause kind {} has no product test (9.1)"
+src/analyst_iv_diagnose/gates.py:266:_STATE_NO_CAMPAIGN_TEST: Final = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states.py:63:HOLIDAY = "closed: the cause kind holiday has no product test (9.1)"
+tests/test_gate_states.py:64:CAMPAIGN = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states_retention.py:47:CAMPAIGN = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states_retention.py:48:HOLIDAY = "closed: the cause kind holiday has no product test (9.1)"

@@ -1,0 +1,10 @@
+2026-12-03T12:48:08Z T03 started: no result, no journal; reading decisions and notes
+2026-12-03T12:55:25Z read the contract, design, notes and the three finished sections; starting tests
+2026-12-03T13:06:16Z tests written: tests/test_locations.py, tests/test_parameters.py (typed tables, not yet run)
+2026-12-03T13:06:51Z red run saved: sections/T03.red.txt (2 errors in collection: analyst_iv_diagnose.locations and .parameters do not exist); raw copy in work/T03/red.raw.txt
+2026-12-03T13:08:01Z code written: src/analyst_iv_diagnose/parameters.py (the stub's data as it stands), locations.py (the stub's data, plus make, parse, family_of, stat_class and four helpers)
+2026-12-03T13:08:17Z green: tests/test_locations.py + tests/test_parameters.py 219 passed; ruff clean on the four files
+2026-12-03T13:13:47Z mutations run: 63 hand-made changes on a private copy, 61 refused, 2 not (B22 equivalent, P25 prose); results in work/T03/mut/results.json
+2026-12-03T13:21:53Z mutations: 75 hand-made changes after the cuts, 73 refused, 2 not (B22 equivalent, P25 prose); tests cut to 203 cases; results in work/T03/mut/results.json
+2026-12-03T13:35:43Z section expanded: sections/T03.tpl.md -> sections/T03.md (check_sections: 4 file blocks, 0 problems); work/T03/mutations.json written (75 changes, 73 refused, 2 not); the section alone replayed on a private scaffold copy: 4 files, 5 commands, 0 output differences, 0 fatal (whole suite of that copy 230 passed)
+2026-12-03T13:42:19Z section re-expanded after the last wording edit (Step 5 cut list: seven places); check_sections 0 problems; private partial replay repeated: 0 output differences, 0 fatal, suite of the copy 230 passed; result written to status/T03.result.json

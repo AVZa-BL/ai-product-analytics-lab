@@ -1,6 +1,6 @@
 ## For the owner
 
-Words you do not know are in the [glossary](#glossary-and-labels). "The design" and "the contract" are the two documents this plan builds from (linked under the title); a number after "design" or "contract" in this box is a section of one of them.
+Words you do not know are in the [glossary](#glossary-and-labels). "The design" and "the contract" are the two documents this plan builds from (linked under the title); a number after either is one of its sections.
 
 **What is built.** {{built_text}}
 
@@ -8,17 +8,15 @@ Words you do not know are in the [glossary](#glossary-and-labels). "The design" 
 
 **How it was checked.** {{checked_text}}
 
-**Your answers** (design 2: the cells are the design's words{{answers_note}}):
+**What you decided.** {{decided_text}}
 
-{{answers_table}}
-
-{{questions_block}}
+**Questions for you.** {{questions_block}}
 
 **What is not in the plan.** {{not_in_plan}}
 
 **The cut line.** {{cut_text}}
 
-**Biggest unverified items** (the full list is [*What is not verified*](#what-is-not-verified), and each task's own limits follow it):
+**Biggest unverified items** (the full list is [*What is not verified*](#what-is-not-verified)):
 
 {{unverified_list}}
 

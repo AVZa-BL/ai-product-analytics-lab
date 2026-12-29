@@ -1,0 +1,149 @@
+build_parts: FAILED, nothing written
+  part 12-for-the-owner raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 403, in owner
+    "built_text": _built_text(ctx), "first_task": first, "last_built": last_built, "manual_task": manual,
+                  ~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 342, in _built_text
+    none, shell = _no_red(ctx)
+                  ~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 213, in _no_red
+    red = [b for b in _parsed(ctx, t.id) if b.kind == "bash" and b.body.startswith("# expect: fail")]
+                      ~~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 157, in _parsed
+    return _cached(ctx, f"blocks-{tid}", make)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 35, in _cached
+    cache[key] = make()
+                 ~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 156, in make
+    return common._tool("replay_plan").parse((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8"))
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/sections/T05.md'
+
+  part 22-executor raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 695, in executor
+    patches, patches_n = _patch_places(ctx)
+                         ~~~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 636, in _patch_places
+    found = [(b.task, b.path) for t in ctx.built_tasks for b in _parsed(ctx, t.id) if b.kind == "patch"]
+                                                                ~~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 157, in _parsed
+    return _cached(ctx, f"blocks-{tid}", make)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 35, in _cached
+    cache[key] = make()
+                 ~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 156, in make
+    return common._tool("replay_plan").parse((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8"))
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/sections/T05.md'
+
+  part 30-index raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 817, in index
+    patched = sorted(_patched(t, ctx))
+                     ~~~~~~~~^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 802, in _patched
+    return {b.path for b in _parsed(ctx, t.id) if b.kind == "patch"}
+                            ~~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 157, in _parsed
+    return _cached(ctx, f"blocks-{tid}", make)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 35, in _cached
+    cache[key] = make()
+                 ~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_front.py", line 156, in make
+    return common._tool("replay_plan").parse((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8"))
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/sections/T05.md'
+
+  part 60-evidence raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 819, in part_evidence
+    "review_table": tab, "review_text": rtext, "replay_text": _replay_text(ctx),
+                                                              ~~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 776, in _replay_text
+    same = part["digest"] == _sections_digest()[1]
+                             ~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 420, in _sections_digest
+    text = "".join((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8") for tid in _built_ids())
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 420, in <genexpr>
+    text = "".join((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8") for tid in _built_ids())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/sections/T05.md'
+
+  part 80-not-verified raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 1484, in part_not_verified
+    "replay_item": _replay_item(ctx),
+                   ~~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 1461, in _replay_item
+    if part and part["digest"] != _sections_digest()[1]:
+                                  ~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 420, in _sections_digest
+    text = "".join((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8") for tid in _built_ids())
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/assembly/parts_close.py", line 420, in <genexpr>
+    text = "".join((common.SECTIONS / f"{tid}.md").read_text(encoding="utf-8") for tid in _built_ids())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/verify/p2copy/sections/T05.md'
+
+  template assembly/templates/close-evidence.md is used by no part (its text is not in the document)
+  template assembly/templates/close-not-verified.md is used by no part (its text is not in the document)
+  template assembly/templates/front-executor.md is used by no part (its text is not in the document)
+  template assembly/templates/front-extract-script.md is used by no part (its text is not in the document)
+  template assembly/templates/front-index.md is used by no part (its text is not in the document)
+  template assembly/templates/front-owner.md is used by no part (its text is not in the document)

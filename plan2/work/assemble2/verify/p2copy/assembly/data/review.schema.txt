@@ -1,0 +1,33 @@
+assembly/data/review.json: the critique of the whole plan, written by whoever reads the finished plan as a whole.
+
+The file does not exist until that critique is made. While it does not exist, part 62-review is not built and the
+document has no section for it. When it exists, part 62 prints it, so each field below is read, counted and shown.
+
+{
+  "date": "YYYY-MM-DD",
+  "summary": "two or three sentences: what was read, by what means, and what the critique found as a whole",
+  "lenses": [
+    {"name": "short name of the question put to the whole plan",
+     "checked": "what this lens looked at",
+     "not_checked": "what it did not look at"}
+  ],
+  "findings": [
+    {"id": "F1",
+     "severity": "blocker | major | minor | nit",
+     "area": "one or two words, for example rules, fence, numbers, tests, owner",
+     "claim": "what is wrong, in a sentence",
+     "disposition": "fixed | left_on_purpose | refuted | owner_question",
+     "note": "what was done (fixed), why it was left (left_on_purpose), why it is wrong (refuted), or what is asked (owner_question)",
+     "tasks": ["T25"],
+     "question": "Q7"}
+  ]
+}
+
+Rules, checked when part 62 is built (a break stops the build with the field named):
+- date is an ISO date; summary, lenses and findings are present; there is at least one lens.
+- id values are unique; every finding has a severity and a disposition from the lists above; tasks are ids of final.json.
+- question is present exactly when disposition is owner_question, and is the id of a question of owner_questions.json.
+- No text of the file holds a typed number: a count is made by the generator from the findings, and a number that is a
+  value of the plan (a limit, a size) goes between backticks. Task and rule ids (T25, D19) are fine.
+- Findings are listed most severe first by the generator; the order in the file does not matter.
+- No finding may be left without a disposition. A finding that is refuted stays in the file with its reason.

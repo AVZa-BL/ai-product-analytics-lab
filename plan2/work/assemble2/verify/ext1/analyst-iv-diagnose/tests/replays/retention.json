@@ -1,0 +1,315 @@
+{
+  "mapping": [
+    {
+      "size_quote": "fell 8% week over week",
+      "direction_quote": "fell 8% week over week",
+      "segment_quote": "iOS looks worst",
+      "cause_quote": "the new tutorial that shipped in iOS 3.4 caused it",
+      "other_metric_quote": "D1 retention also looks down"
+    }
+  ],
+  "draft": [
+    {
+      "sentences": [
+        {
+          "section": "premise",
+          "text": "The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction.",
+          "cites": [
+            "paragraph 2",
+            "premise|stat=\"other_metric_agrees\"",
+            "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "all",
+          "event": "none",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "where",
+          "text": "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.",
+          "cites": [
+            "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"mix_effect_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"rate_effect_pp\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "all",
+          "event": "none",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "where",
+          "text": "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.",
+          "cites": [
+            "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"mix_effect_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"rate_effect_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"reversal\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_term_pp\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|age=\"1\"|stat=\"rate_term_pp\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "all",
+          "event": "none",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "where",
+          "text": "The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).",
+          "cites": [
+            "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"newcombe_low\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"newcombe_high\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"interval_level\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\"",
+            "looks|stat=\"m\"",
+            "looks|stat=\"k\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "all",
+          "event": "none",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "where",
+          "text": "iOS D1 retention of installs rose from 44.34% to 45.85%.",
+          "cites": [
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_base\"",
+            "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_current\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "none",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "where",
+          "text": "iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.",
+          "cites": [
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+            "window|win=\"W1\"|stat=\"length_days\"",
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\""
+          ],
+          "kind": "describes",
+          "metric": "none",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "none",
+          "age": "none",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "recommendations",
+          "text": "Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+          "cites": [
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+            "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+          ],
+          "kind": "hypothesis",
+          "metric": "Daily active players",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "none",
+          "age": "none",
+          "cause_kind": "acquisition",
+          "predicts": "new_players_move_with_movement",
+          "check": "read_source acquisition_calendar",
+          "action": "investigate",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "recommendations",
+          "text": "Revert iOS 3.4 for iOS players, the point where the iOS fall starts; iOS 3.4 precedes the onset of iOS by 4 days; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+          "cites": [
+            "event|ev=\"ev5\"|stat=\"description\"",
+            "gate|ev=\"ev5\"|stat=\"state\"",
+            "gate|ev=\"ev5\"|stat=\"unread\"",
+            "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+            "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+            "parameters|name=\"L\"|stat=\"value\"",
+            "coverage|stat=\"caveat\"",
+            "parameters|name=\"share_percent\"|stat=\"list\"",
+            "parameters|name=\"duration_weeks\"|stat=\"list\"",
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+            "window|win=\"W1\"|stat=\"length_days\"",
+            "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+          ],
+          "kind": "acts",
+          "metric": "Daily active players",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "ev5",
+          "age": "none",
+          "cause_kind": "release_content",
+          "predicts": "none",
+          "check": "none",
+          "action": "product_action",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        }
+      ]
+    },
+    {
+      "sentences": [
+        {
+          "section": "coincides",
+          "text": "iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.",
+          "cites": [
+            "event|ev=\"ev5\"|stat=\"description\"",
+            "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+            "coverage|stat=\"caveat\"",
+            "contrast|seg=\"platform=iOS\"|ev=\"ev5\"|age=\"1\"|stat=\"rate_from\"",
+            "contrast|seg=\"platform=iOS\"|ev=\"ev5\"|age=\"1\"|stat=\"rate_before\"",
+            "contrast|seg=\"platform=iOS\"|ev=\"ev5\"|age=\"1\"|stat=\"days_each_side\"",
+            "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+          ],
+          "kind": "describes",
+          "metric": "D1 retention of installs",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "ev5",
+          "age": "1",
+          "cause_kind": "none",
+          "predicts": "none",
+          "check": "none",
+          "action": "none",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        },
+        {
+          "section": "recommendations",
+          "text": "Read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+          "cites": [
+            "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+            "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+          ],
+          "kind": "hypothesis",
+          "metric": "Daily active players",
+          "windows": "W1",
+          "segment": "platform=iOS",
+          "event": "none",
+          "age": "none",
+          "cause_kind": "acquisition",
+          "predicts": "new_players_move_with_movement",
+          "check": "read_source acquisition_calendar",
+          "action": "investigate",
+          "expect": {
+            "metric": "none",
+            "segment": "none",
+            "relation": "none",
+            "within_days": "none",
+            "share_percent": "none",
+            "duration_weeks": "none"
+          }
+        }
+      ]
+    }
+  ]
+}

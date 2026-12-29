@@ -1,8 +1,13 @@
 {
-  "fingerprint": "8232cd47d3879491e9577f767d4975ffea11257a03f03130f3b66310d81b8c2b",
+  "fingerprint": "b4b18788c2957667c0e1293b5e5ca96ecddb9e497f9a26e429d0e70b837e2907",
   "forms": 487,
   "forms_files": 7,
-  "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data",
+  "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the package's own prepare() in a temporary folder",
+  "ledger_case": {
+    "characters": 69008,
+    "entries": 353,
+    "limit": 400000
+  },
   "marker_variants": 9,
   "modules": [
     {
@@ -343,7 +348,7 @@
   "rules_files": 13,
   "rules_pass": 77,
   "rules_rows": 216,
-  "schema": 1,
+  "schema": 2,
   "slice1_imports": [
     "analyst_iv.__version__",
     "analyst_iv.proposers.AnthropicProposer",

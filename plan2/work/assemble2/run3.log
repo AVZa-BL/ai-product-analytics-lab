@@ -1,0 +1,8 @@
+build_parts: 15 part(s) written, 290 number(s) recorded in numbers.json
+151 file blocks checked, 104 superseded by a later quote, 0 problem(s)
+parsed 595 blocks: {'file': 253, 'patch': 2, 'copy': 0, 'bash': 126, 'run': 102, 'text': 110, 'other': 2}; tasks: ['T00', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28', 'T29', 'T30', 'T31', 'T32', 'T33', 'T34', 'T35', 'T36', 'T37']
+LINT task /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/plan.build.md:12049: T09: heading is `## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads`, final.json says `## Task T09 — Report: Markdown and JSON writer, the data fence and the repair loop`
+LINT wording /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/plan.build.md:115822: stale term '*Mutation evidence*': - **Every mutation count is a count of changes that someone thought of.** The ch
+LINT wording /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/plan.build.md:115839: stale term 'copy-drift': Two kinds of change were made to the task records. 23 items are reworded where t
+lint_document: FAIL, 3 problem(s) (task 1, wording 2)
+EXIT 1

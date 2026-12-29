@@ -1,0 +1,82 @@
+segments: [platform, acquisition_channel]
+kpis:
+  - id: new_installs
+    title: "New installs"
+    kind: count
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#new-installs"
+  - id: dau
+    title: "Daily active users"
+    kind: count
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#dau"
+  - id: d1_retention
+    title: "D1 retention"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 1
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#d1-retention"
+  - id: d7_retention
+    title: "D7 retention"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 7
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#d7-retention"
+  - id: session_frequency
+    title: "Sessions per active player"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#session-frequency"
+  - id: payer_conversion
+    title: "Payer conversion"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#payer-conversion"
+  - id: net_revenue_usd
+    title: "Net revenue (USD)"
+    kind: count
+    direction_of_good: increase
+    maturity_days: 0
+    signed: true
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#arpdau"
+  - id: arpdau
+    title: "ARPDAU (USD)"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: true
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#arpdau"
+  - id: event_participation_rate
+    title: "Event participation"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: false
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#event-participation"
+  - id: alliance_adoption_rate
+    title: "Alliance adoption"
+    kind: rate
+    direction_of_good: increase
+    maturity_days: 0
+    signed: false
+    default: false
+    governed_reference: "analytics-lab/docs/metrics/live_strategy.md#alliance-adoption"

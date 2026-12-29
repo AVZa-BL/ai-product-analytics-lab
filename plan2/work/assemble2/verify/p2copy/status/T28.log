@@ -1,0 +1,9 @@
+2026-12-28T09:22:40Z T28 started (fresh)
+2026-12-28T09:39:25Z T28 design settled (EventGate gains kind/name/scope/rival, line is prompt-safe); writing tests
+2026-12-28T09:42:19Z T28 tests written (tests/test_gate_states.py)
+2026-12-28T09:43:44Z T28 red run saved (ImportError: CONDITION_TEXTS)
+2026-12-28T09:50:27Z T28 hypotheses/gates/tables/report written; gate_states green except none; next diagnose notice + e2e + regressions
+2026-12-28T09:58:12Z T28 code complete incl diagnose notice + e2e test; T20/T24/T27 tests adjusted (test_report_sections, test_log_pipeline, test_verify_reasons); running regressions
+2026-12-28T10:00:18Z T28 green: gate_states 76, all other test files pass (adjusted: test_report_sections, test_log_pipeline, test_verify_reasons, test_harness); ruff, check_imports, check_headers clean. next: mutations
+11:11 T28 mutations done: 66 changes, 65 refused, 1 equivalent (21); notice test cut; hostile test extended to named cause row
+11:13 T28 section expanded, check_sections 0 problems

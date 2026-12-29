@@ -6,6 +6,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Count 164 and correct the contract",
+    "built": "Count 164 and correct the contract",
     "options": [
       {
         "label": "Count 164 and correct the contract",
@@ -29,6 +30,7 @@
     "status": "open",
     "answer": null,
     "recommended": "D19 wins for this phrase (as built)",
+    "built": "D19 wins for this phrase (as built)",
     "options": [
       {
         "label": "D19 wins for this phrase (as built)",
@@ -47,10 +49,11 @@
   {
     "id": "Q3",
     "heading": "Q3. Does the owner accept the readings of D19 and D10 that the fix run added?",
-    "summary": "The fix run made the retention and mix-and-rate rules stricter than the contract's text in seven places; each is built and tested.",
+    "summary": "The [fix run](#glossary-and-labels) made the retention and mix-and-rate rules stricter than the contract's text; each stricter reading is built and tested, and the options below name them.",
     "status": "open",
     "answer": null,
     "recommended": "Accept all and revise the contract (as built)",
+    "built": "Accept all and revise the contract (as built)",
     "options": [
       {
         "label": "Accept all and revise the contract (as built)",
@@ -75,6 +78,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Build them after the live run",
+    "built": "Leave them unbuilt and say so in the README (as built)",
     "options": [
       {
         "label": "Leave them unbuilt and say so in the README (as built)",
@@ -102,6 +106,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Apply the words to every sentence that cites retention or lifecycle entries",
+    "built": "Keep the narrow reading (as built)",
     "options": [
       {
         "label": "Keep the narrow reading (as built)",
@@ -125,6 +130,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+    "built": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
     "options": [
       {
         "label": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
@@ -149,6 +155,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Decide both on the exact change",
+    "built": "Keep both as built",
     "options": [
       {
         "label": "Decide both on the printed percent",
@@ -176,6 +183,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Refuse and name the age (as built)",
+    "built": "Refuse and name the age (as built)",
     "options": [
       {
         "label": "Refuse and name the age (as built)",
@@ -199,6 +207,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Keep both limits as built",
+    "built": "Keep both limits as built",
     "options": [
       {
         "label": "Keep both limits as built",
@@ -226,6 +235,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Print the cell whole (as built)",
+    "built": "Print the cell whole (as built)",
     "options": [
       {
         "label": "Print the cell whole (as built)",
@@ -249,6 +259,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Refuse such a name at the door",
+    "built": "Leave it and say so under the limits (as built)",
     "options": [
       {
         "label": "Leave it and say so under the limits (as built)",
@@ -272,6 +283,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Refuse both mismatches",
+    "built": "Leave the kind and the action independent (as built)",
     "options": [
       {
         "label": "Refuse both mismatches",
@@ -295,6 +307,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Every clause (as built)",
+    "built": "Every clause (as built)",
     "options": [
       {
         "label": "Every clause (as built)",
@@ -317,6 +330,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Keep both refusals (as built)",
+    "built": "Keep both refusals (as built)",
     "options": [
       {
         "label": "Keep both refusals (as built)",
@@ -344,6 +358,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Accept both and list them in the contract (as built)",
+    "built": "Accept both and list them in the contract (as built)",
     "options": [
       {
         "label": "Accept both and list them in the contract (as built)",
@@ -371,6 +386,7 @@
     "status": "open",
     "answer": null,
     "recommended": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+    "built": "Accept both and revise the contract (as built)",
     "options": [
       {
         "label": "Accept both and revise the contract (as built)",
@@ -394,6 +410,7 @@
     "status": "open",
     "answer": null,
     "recommended": "List only the rules that have code, and add the rest as they are built",
+    "built": "List D1 to D19 from the start (as built)",
     "options": [
       {
         "label": "List D1 to D19 from the start (as built)",
@@ -413,18 +430,19 @@
   {
     "id": "Q18",
     "heading": "Q18. Is the smallest p printed half up everywhere?",
-    "summary": "`p_min` prints with four decimals, rounded half to even, in three places; the ledger entry rounds half up.",
+    "summary": "`p_min` prints with four decimals, rounded half to even, in every place that prints it; the ledger entry rounds half up.",
     "status": "open",
     "answer": null,
-    "recommended": "Print half up in all three places",
+    "recommended": "Print half up in every place",
+    "built": "Leave it and record it under the limits (as built)",
     "options": [
       {
         "label": "Leave it and record it under the limits (as built)",
         "effect": "A gate line and an entry can differ in the last digit for an exact half."
       },
       {
-        "label": "Print half up in all three places",
-        "effect": "One rounding helper and three call sites, with the rows of the tasks that pin the printed gate lines."
+        "label": "Print half up in every place",
+        "effect": "One rounding helper and a call in each place, with the rows of the tasks that pin the printed gate lines."
       }
     ],
     "affects": [
@@ -435,14 +453,15 @@
   },
   {
     "id": "Q19",
-    "heading": "Q19. Are three gate seeds kept in the suite?",
-    "summary": "The order rule of the product-action gate is tested on three seeds of generated data; one seed would cost less time.",
+    "heading": "Q19. Are 3 gate seeds kept in the suite?",
+    "summary": "The order rule of the product-action gate is tested on 3 seeds of generated data; one seed would cost less time.",
     "status": "open",
     "answer": null,
-    "recommended": "Keep three seeds (as built)",
+    "recommended": "Keep 3 seeds (as built)",
+    "built": "Keep 3 seeds (as built)",
     "options": [
       {
-        "label": "Keep three seeds (as built)",
+        "label": "Keep 3 seeds (as built)",
         "effect": "No change; the cost is the 15 seconds."
       },
       {
@@ -458,11 +477,36 @@
   },
   {
     "id": "Q20",
-    "heading": "Q20. Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?",
-    "summary": "The plan builds its own ledger module; subclassing main's `Entry` and `Ledger` is the literal reading of \"use main's ledger\" and costs a tenth import.",
+    "heading": "Q20. Should a run check that `--out` can be written before the paid calls?",
+    "summary": "A folder that cannot be written is found only after the model has been called.",
     "status": "open",
     "answer": null,
+    "recommended": "Check the folder before the first call",
+    "built": "Leave it and keep the docstring's warning (as built)",
+    "options": [
+      {
+        "label": "Leave it and keep the docstring's warning (as built)",
+        "effect": "No change."
+      },
+      {
+        "label": "Check the folder before the first call",
+        "effect": "One function in the command and one row of its test; the check creates the folder, or tries a small file in it and removes it."
+      }
+    ],
+    "affects": [
+      "T10",
+      "T25"
+    ],
+    "source": "build notes, review of T18 to T25 (not fixed, recorded)."
+  },
+  {
+    "id": "Q21",
+    "heading": "Q21. Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?",
+    "summary": "The plan builds its own ledger module; subclassing main's `Entry` and `Ledger` is the literal reading of \"use main's ledger\" and costs a tenth import.",
+    "status": "default",
+    "answer": "Slice 2 owns its ledger. The design's section on the modules slice 2 newly owns lists `ledger.py` among them, and the owner's answers to the re-base ([Q28](#q28-how-does-slice-2-build-on-slice-1-as-it-stands-on-main)) fix the imported names at 9; the plan took that reading and built no subclass. The owner may still ask for the subclass.",
     "recommended": "Slice 2 owns its ledger (as built)",
+    "built": "Slice 2 owns its ledger (as built)",
     "options": [
       {
         "label": "Slice 2 owns its ledger (as built)",
@@ -481,35 +525,36 @@
     "source": "re-base rules, decision on the ledger; owner's answer to the re-base."
   },
   {
-    "id": "Q21",
-    "heading": "Q21. Should a run check that `--out` can be written before the paid calls?",
-    "summary": "A folder that cannot be written is found only after the model has been called.",
-    "status": "open",
-    "answer": null,
-    "recommended": "Check the folder before the first call",
+    "id": "Q22",
+    "heading": "Q22. How is the folded rest of a ratio dimension written?",
+    "summary": "For a ratio metric the plan sums the rate terms of the folded segments into `(other)`, gives that row no rank and writes a `cuts` entry; the committed contract lists `cuts` for an additive dimension only.",
+    "status": "default",
+    "answer": "The four defaults of the ratio split stand as built: the `(other)` row has the sum of the rate terms of the segments it folds, so that the rows add up to the rate effect; it has no rank; the whole of a ratio dimension has a `cuts` entry; the crossed cells of a ratio carry no cut.",
+    "recommended": "Keep the four defaults (as built)",
+    "built": "Keep the four defaults (as built)",
     "options": [
       {
-        "label": "Leave it and keep the docstring's warning (as built)",
+        "label": "Keep the four defaults (as built)",
         "effect": "No change."
       },
       {
-        "label": "Check the folder before the first call",
-        "effect": "One function in the command and one row of its test; the check creates the folder, or tries a small file in it and removes it."
+        "label": "The owner names the defaults to change",
+        "effect": "T12 changes in the place each default names, with the rows of its tests and the tasks that read those entries."
       }
     ],
     "affects": [
-      "T10",
-      "T25"
+      "T12"
     ],
-    "source": "build notes, review of T18 to T25 (not fixed, recorded)."
+    "source": "build notes, outcome of the revision of T12 (new defaults of the revision, which the owner may overturn)."
   },
   {
-    "id": "Q22",
-    "heading": "Q22. Do the design and the contract stay in the repository until the live run is recorded?",
+    "id": "Q23",
+    "heading": "Q23. Do the design and the contract stay in the repository until the live run is recorded?",
     "summary": "Design, contract and plan are deleted together in the commit that records the live run.",
     "status": "default",
     "answer": "Keep them until the live run is recorded, then delete all three in one commit (git keeps them).",
     "recommended": "Keep until the live run is recorded",
+    "built": "Keep until the live run is recorded",
     "options": [
       {
         "label": "Keep until the live run is recorded",
@@ -527,12 +572,13 @@
     "source": "planning record, user decision on the repository documents; owner decisions list."
   },
   {
-    "id": "Q23",
-    "heading": "Q23. In which order does an event's gate state name the reasons it is closed?",
+    "id": "Q24",
+    "heading": "Q24. In which order does an event's gate state name the reasons it is closed?",
     "summary": "The plan follows the contract's gate row, with \"relations are computed for additive headlines\" first.",
     "status": "default",
     "answer": "The contract's gate row, with relations first.",
     "recommended": "The contract's gate row, with relations first",
+    "built": "The contract's gate row, with relations first",
     "options": [
       {
         "label": "The contract's gate row, with relations first",
@@ -550,12 +596,13 @@
     "source": "planning record, user decision on the gate state; owner decisions list."
   },
   {
-    "id": "Q24",
-    "heading": "Q24. Do two gate texts keep the reference `(9.1)`?",
+    "id": "Q25",
+    "heading": "Q25. Do two gate texts keep the reference `(9.1)`?",
     "summary": "The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the design is deleted.",
     "status": "default",
     "answer": "Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the design.",
     "recommended": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+    "built": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
     "options": [
       {
         "label": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
@@ -574,16 +621,17 @@
     "source": "planning record, user decision on the two texts; build contract, defaults, first item."
   },
   {
-    "id": "Q25",
-    "heading": "Q25. Does a failed `partial_window` check also withhold the lifecycle?",
+    "id": "Q26",
+    "heading": "Q26. Does a failed `partial_window` check also withhold the lifecycle?",
     "summary": "The code withholds the lifecycle of the current window too; the contract says \"the `W1` entries\" and its fixture lists no lifecycle.",
     "status": "default",
     "answer": "Withhold the lifecycle of the current window too.",
     "recommended": "Withhold the lifecycle of the current window too",
+    "built": "Withhold the lifecycle of the current window too",
     "options": [
       {
         "label": "Withhold the lifecycle of the current window too",
-        "effect": "The row of `partial_window` holds the nine entry families and `lifecycle`; the tests of T05 and T07 pin it; the contract's text is revised to list it."
+        "effect": "The row of `partial_window` holds the nine entry families (the contract's eight and `funnel`) and `lifecycle`; the tests of T05 and T07 pin it; the contract's text is revised to list it."
       },
       {
         "label": "Withhold the nine entry families only",
@@ -599,23 +647,25 @@
     "source": "planning record, user decision on partial_window; build contract amendment on the fix run for T26 to T32 (items m and o)."
   },
   {
-    "id": "Q26",
-    "heading": "Q26. What are the owner's decisions of the design's second section?",
+    "id": "Q27",
+    "heading": "Q27. What are the owner's decisions of the design's second section?",
     "summary": "The decisions that the owner took before the plan are in the design's second section; the plan builds them and changes none.",
     "status": "answered",
     "answer": "They stand as the design's second section states them. The plan builds them as they are: scope, architecture, tests, independence; input; depth; metric kinds; size of version 1; package; reuse path; who writes; recommendations; plan shape; export form; lifecycle basis; product-action gate.",
     "recommended": "",
+    "built": "",
     "options": [],
     "affects": [],
     "source": "design, section on decisions already made with the owner."
   },
   {
-    "id": "Q27",
-    "heading": "Q27. How does slice 2 build on slice 1 as it stands on main?",
+    "id": "Q28",
+    "heading": "Q28. How does slice 2 build on slice 1 as it stands on main?",
     "summary": "Slice 2 imports 9 names from slice 1, builds the modules that main lacks itself, and takes main's replay file format.",
     "status": "answered",
     "answer": "Adapt. Slice 2 imports exactly the names the contract lists and no others, builds whatever main lacks inside slice 2, reads the replay file in main's format (one object holding a list for each stage), and quotes a file that is derived from slice 1's plan tree whole, with an origin header.",
     "recommended": "",
+    "built": "",
     "options": [],
     "affects": [
       "T00",
@@ -626,23 +676,13 @@
     "source": "owner decisions list, re-base decisions."
   },
   {
-    "id": "Q28",
-    "heading": "Q28. Do the 15 defaults of the plan stand?",
+    "id": "Q29",
+    "heading": "Q29. Do the 15 defaults of the plan stand?",
     "summary": "The defaults taken where the contract and the design are silent stand as the plan states them.",
     "status": "answered",
-    "answer": "The defaults stand as written. Two of them, the `(9.1)` texts and the words of the gate, may still be changed by the owner, as [Q24](#q24-do-two-gate-texts-keep-the-reference-91) and [Q23](#q23-in-which-order-does-an-events-gate-state-name-the-reasons-it-is-closed) say.",
+    "answer": "The defaults stand as written. Two of them, the `(9.1)` texts and the words of the gate, may still be changed by the owner, as [Q25](#q25-do-two-gate-texts-keep-the-reference-91) and [Q24](#q24-in-which-order-does-an-events-gate-state-name-the-reasons-it-is-closed) say.",
     "recommended": "",
-    "options": [],
-    "affects": [],
-    "source": "owner decisions list."
-  },
-  {
-    "id": "Q29",
-    "heading": "Q29. What did the owner answer to the question about the gap tests?",
-    "summary": "The owner answered \"Both\"; the text of the question is not kept with the plan.",
-    "status": "answered",
-    "answer": "\"Both\". The plan reads no more into it than the design and the contract say about gap tests.",
-    "recommended": "",
+    "built": "",
     "options": [],
     "affects": [],
     "source": "owner decisions list."
@@ -654,6 +694,7 @@
     "status": "answered",
     "answer": "The owner, or an engineer beside the owner, types the commands of the live-run task by hand in a shell on the owner's own machine. The key is in the environment of that shell and in no file, and the spend limit is set in the provider's console before the first call. No key is given to an agent on a hosted machine.",
     "recommended": "",
+    "built": "",
     "options": [],
     "affects": [
       "T38"

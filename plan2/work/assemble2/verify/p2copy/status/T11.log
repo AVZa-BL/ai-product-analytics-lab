@@ -1,0 +1,8 @@
+21:50:15 T11 tests written: tests/test_decompose_ratio.py, tests/test_funnel.py (not yet run)
+21:50:39 T11 red run saved to sections/T11.red.txt (2 collection errors: ratio_splits, funnel not in decompose)
+22:01:59 T11 design settled: shared _sum_rows/_pick/_periods in decompose; step key in quality._holes; ratio and funnel branches in the reader; writing code now
+22:04:28 T11 code written: decompose.py (624 lines), readers/breakdown.py (184), quality.py (362)
+22:04:28 T11 green: 55 passed in my two files; 173 passed with test_breakdown, test_quality, test_decompose; ruff check and format clean on the 5 files
+22:29:42 T11 mutations: 95 hand-made changes (85 earlier + 10 added for edge cases of kept tests), 94 refused, D38 equivalent; tests cut to 46 rows in 24 tests; work/T11/mutations.json written
+22:50:05 T11 second cut pass: 6 more rows cut (46 -> 40 rows, 24 tests), 3 changes added (D63, D64, Q21), all 99 changes rerun: 98 refused (97 by my rows, R11 by a T05 test only), D38 equivalent; mutations.json rewritten (99 entries); template tables and Step 5 updated
+22:52:47 T11 section expanded: sections/T11.md (2164 lines), check_sections 0 problems; 40 rows in 24 tests (20 + 20); 99 changes, 98 refused; ruff clean; result.json next

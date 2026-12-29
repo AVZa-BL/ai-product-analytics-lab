@@ -1,0 +1,865 @@
+{
+ "foundation": {
+  "files": [
+   "P2/assemble.sh (modified; before-copy P2/work/patches/L35/assemble.sh.before, sha256 prefix a77aefe07f74213a)",
+   "P2/assembly/common.py (new, 1,091 lines; module docstring = the API for the other three writers)",
+   "P2/assembly/build_parts.py (new, 152 lines, executable)",
+   "P2/assembly/data/measured.json (cache of the sandbox measurement, written by the first ctx.measured call; intended to stay, it is keyed by a tree fingerprint)",
+   "P2/assembly/{parts,generated,templates,installed} (empty folders; data/ holds only measured.json)",
+   "P2/work/assemble2/stubtest.sh and stubtest.out (the driver and the captured output of the stub test; the copy P2/work/assemble2/stubtest/ was deleted)"
+  ],
+  "notes": [
+   "API (full text in the common.py module docstring, 124 lines; the other writers should read only that): PARTS = {stem: f(ctx) -> str} in parts_front.py and parts_close.py. ctx.tasks / task(id) / steps / cut / results / result(id) / built_tasks / mutation_totals() / amendments / measured / final / design_table(prefix) / section_stats(id) / sections_total() / last_gate() / replay / review_exists / owner_questions() / num() / n() / template() / fill() / current / registry. Module level: slug, heading_anchors, anchor_link, fill, typed_numbers, scratch_hits, planning_refs, prose_problems, part_problems, write_part, expected_parts, measure, load_amendments, load_owner_questions, save_owner_questions, validate_owner_questions, load_replay, Registry, Num, Ctx, make_ctx, scrub, read_json, fmt_int, plus the path constants (P2, ASSEMBLY, GENERATED, TEMPLATES, DATA, SECTIONS, STATUS, WORK, SANDBOX, FINAL_JSON, CONTRACT_AMENDED, CONTRACT_COMMITTED, DESIGN, NOTES_MD, RELAY_MD, DECISIONS_TXT, OWNER_QUESTIONS, MEASURED, REPLAY_JSON, REVIEW_JSON, SLICE1_PLAN, LIGHT_PLAN).",
+   "assemble.sh: default install is assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md; only the single argument --repo also installs into the repository path; anything else prints the usage and exits 2. The environment of the plan tools (PLAN_SANDBOX, PLAN_BASELINE, PLAN_CONTRACT, PLAN_WORK) now defaults inside the script (an exported value wins), PLAN_P2 is exported for common.py, PYTHONDONTWRITEBYTECODE=1 is set. I never ran it with --repo.",
+   "build_parts.py: strict by default (all-or-nothing: every problem is collected and printed, exit 1, nothing written); `--partial` is an addition for the front/closing writers (a missing module or stem is skipped, passing parts are written, numbers to numbers.partial.json, nothing removed). Expected stems are parsed from assemble.sh (regex over assembly/generated/<stem>.md), never typed. 62-review is expected only when assembly/data/review.json exists (common.OPTIONAL_PARTS). A planning-file reference (work/, ground/, rebase/ ...) in a part is a warning on stderr, not an error. Two checks beyond the task text, each because something would be missed without it: a template in assembly/templates that no part loads fails the build (dead text), and each owner-question heading must be a heading of 90-owner-questions.",
+   "Prose constraints the closing and front writers will hit, found in tools/check_sections.py and tools/replay_plan.py and enforced per part by part_problems: PROCESS wording (the sandbox, final.json, the lead, the integrator, the oracle, the writer, 'at first', 'built the plan' ...) is refused in all prose; a number after the word 'contract' must be a section number of the COMMITTED revision-7 contract (so 'contract 14' fails: write 'amendment 10' or similar); PLACEHOLDER words (TBD, TODO, 'fill in', 'same as task' ...) fail on every line, fences included; a line that is exactly <!-- file|patch|copy: ... --> and a heading starting '## Task' are refused inside a part. The replay never runs front or closing parts, only parses them.",
+   "Decision: the per-task mutation record is work/Tnn/mutations.json (38 files, newer, 12-27), not the mutation list inside status/Tnn.result.json. They differ for T00 (same count, other entries), T02 (260 vs 134), T05 (174 vs 173) and T09 (170 vs 101). Totals 3,709 entries, 3,622 caught, 87 not caught. Result.record_differs flags the four. For a mutation that is not caught the note holds the writer's reason; Mutation.kind (equivalent 16 / gap 36 / other 35) is a keyword heuristic on that text (word 'equivalent', word 'gap'), so a generated sentence may say 'the writer calls N of them equivalent', not 'N are equivalent'.",
+   "Record facts the writers must know: final.json has no 'files' key; the file lists are source_files, test_files (files the task creates), modifies_existing and copies. The result records hold stale file lists and two stale titles (T02, T09) with old absolute sandbox paths, so Task fields come only from final.json. final.json header.tech_stack says '(dependencies = [])' while the built pyproject has dependencies ['defusedxml>=0.7,<1']: use ctx.measured['pyproject'], not the header. layers has 33 distinct values but checker_output says 32 layers, so no layer count is exposed. Cut: T00..T25 'before' (26 tasks), T26..T38 'after' (13). Recorded collected_tests sum to 3,949, the tree collects 4,210 (later tasks add tests to earlier files): both are exposed (tests_recorded_sum, tests_collected) and a sentence must not equate them. est_source_lines/est_test_lines are the plan's estimates, not measurements.",
+   "Cut.gives is parsed from final.json header.goal ('cut line after step 4 (a verified diagnosis for additive and ratio metrics with next checks)'). examples_contract (165) is parsed from T38's assertion text ('the contract's own count is 165'), examples_final (164) from T37's result record.",
+   "Owner-question interchange file assembly/data/owner_questions.json: list of {id 'Qn', heading (must start 'Qn. ', unique, appears as a heading in 90-owner-questions), summary, status open|answered|default, answer (text; null exactly when open), recommended (non-empty when open), options [{label, effect}] (>=2 when open), affects [task ids that exist in final.json], source}. 'default' means the planning took a default without the owner, the owner may veto. The file is written by the closing writer with save_owner_questions (validated, deterministic); the front writer reads it with ctx.owner_questions(). No real file was left behind.",
+   "Anchors: slug() follows github-slugger (lowercase, spaces to hyphens, punctuation and the em dash dropped, kept letters/digits/underscore/hyphen) and heading_anchors() adds -1, -2 for repeated headings and ignores headings inside fences (CommonMark fence rules). 'Task T00 — Scaffold: ...' becomes 'task-t00--scaffold-...'.",
+   "common.py imports two tools lazily (check_sections for PROCESS, CITE, prose_lines, committed_numbers; replay_plan for PLACEHOLDER, lint_text, parse) with sys.dont_write_bytecode set. NO file under P2/tools was changed, so there is no tool before-copy; the only before-copy is assemble.sh.before.",
+   "Text is scrubbed on load (absolute scratch prefixes /tmp/claude-0/.../plan2/(sandbox2/) cut away) but the free text of the records still names planning files (work/T05/mutate.py, ground/oracle-reuse/...). part_problems does not fail on those (they are warnings); a writer must not copy such text into the document, only say what is true of the project."
+  ],
+  "unverified": [
+   "Whole pipeline: build_parts has only been run with stub parts (a stub modules copy) and assemble.sh only up to the loud failure at build_parts; the byte-for-byte cat of the real parts, the four document checks over generated text, and the install step on success were not exercised. Only the argument handling and the failure path of the changed assemble.sh were run.",
+   "typed_numbers strictness (what counts as a reference or an identifier) was tested on small samples only, not on the writers' real templates; a legitimate phrase may be refused and needs `allow=`, or a typed number the rules do not know may slip through (for instance a number after a word not in the reference list).",
+   "Slug rule checked against the 59 internal links of slice 1's plan (all resolve) but not against GitHub's real rendering of headings with unusual characters (HTML entities, emoji, non-ASCII marks beyond the em dash).",
+   "Mutation kind (equivalent / gap / other) is a heuristic over the writers' wording; the text of 35 'other' notes was not read one by one.",
+   "Section-14 parser: items are joined from continuation lines and need the '**Title.**' form (all 24 parse now; an item without a bold title raises). The amendment titles are not checked against any other record.",
+   "The measure cache keys only src/, tests/ and pyproject.toml (excluding caches and .venv): a change elsewhere in the sandbox (docs, .github) does not trigger a re-measure, which is intended, but a changed Python version or pytest plugin set would not either (python/pytest versions are stored, not part of the key).",
+   "last_gate picks the newest work/gate-L*.out by mtime (today gate-L33.out: 4,210 passed in 176.84 s, ruff clean, gate PASS); whether that file describes the final tree is the lead's to confirm, and measured tests_collected equals it only because the tree has not changed since.",
+   "The sum of recorded results (3,949) versus collected tests (4,210) was not reconciled test by test; the reason given (later tasks append tests to earlier tasks' files) is the likely one, not proven.",
+   "common.py has 28 lines over 120 characters (E501 under an isolated ruff run); the default ruff config passes. Not wrapped on purpose (plan machinery, not project code)."
+  ]
+ },
+ "front": {
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts/00-title.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-goal.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-owner.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-live-run.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-architecture.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-environment.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-executor.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-extract-script.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-glossary.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-index.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-review.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/10-goal.md (output of build_parts.py --partial; rebuilt by every build)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/12-for-the-owner.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/14-architecture-stack.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/20-environment.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/22-executor.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/24-glossary.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/30-index.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/40-how-to-review.md (same)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/generated/numbers.partial.json (written by build_parts.py --partial)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/extract_plan.py (the tested extraction script; the text of front-extract-script.md is this file without its shebang line)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/extract_plan_with_copy.py (the earlier version that also handled copy blocks, kept only as a record)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/front_driver.py (test driver: builds the parts with a fake owner_questions.json, assembles a throwaway document, lists unresolved links)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/compare_extract.py, extract_from_doc.py, synth.md, synth2.md, fake_questions.json, front_*.md, front_doc.md, front_doc_full.md, real_doc.md, front_numbers.json (test inputs and outputs)"
+  ],
+  "notes": [
+   "Copy support was REMOVED from the extraction script and from the executor's text. The instruction asked for '<!-- copy: DEST from SRC -->', but tools/stale_terms.sh (applied by lint_document.py to the front part) lists the literal '<!-- copy:' as a stale term, the plan has 0 copy blocks, and the gate output counts 'copy markers in sections: 0'. executor() raises if the plan ever holds a copy block (blocks_copies must be 0), so the script cannot silently ignore one. The earlier version with copy support is kept as work/assemble2/extract_plan_with_copy.py.",
+   "The script's last line counts paths written or patched (patch paths included), so the T00 example reads 8 paths for 7 file blocks and 1 patch; the example in the part is computed from the same blocks and was compared with the real output.",
+   "T38 now exists (sections/T38.md) and the owner box was rewritten to agree with it: the commands are read from the T38 text (key lines, the run command, the count of 'run NAME' lines = 5 runs, at most 30 calls), the owner or an engineer beside the owner types in a bash shell on the owner's machine and a key is never given to an agent on a hosted machine, the cost is read from the console, README edits are by hand under *What is not verified*. The build fails if T38 stops holding those commands.",
+   "The glossary's table of rules D1 to D19 was dropped (a paraphrase of the contract that could drift); the glossary says that D1 to D19 are the rule ids of contract section 8, that each rule row has a Pass and a Fail sentence run by one test, and which ids are slice 1's.",
+   "The executor's text no longer claims a repository branch habit (the history shows cld/ branches and PR merges); it says 'for example git switch -c feat/analyst-iv-diagnose'. The commit-message paragraph (agent commits end with Co-Authored-By and Claude-Session) is taken from git log.",
+   "Design 15 items that matter to the owner are in the box and checked by assertion: no model call, no real data, word lists never met a model (C14 and A1 asserted to pass), the product-action gate protects less than it looks, Linux and Python 3.12.3 only with the CI job never run on GitHub, no whole-plan replay recorded (this item is conditional on ctx.replay being None and disappears when data/replay.json exists, replaced by a code-built sentence in 'How it was checked'). The 164 vs 165 example count is not repeated as an unverified item because it is Q1 of the questions table.",
+   "'How to review' gives the replay by hand as extraction script plus typed commands (the replay tool is outside the repository). Its pytest example line ('4210 passed in 176.84s (0:02:56)') is copied from the newest gate output, not re-run.",
+   "The owner box raises (strict build) if the newest work/gate-L*.out is not a pass, so it cannot say more than the record shows; it also needs assembly/data/owner_questions.json (the closing module writes it on import; it exists now).",
+   "assembly/generated/ holds my 8 parts and numbers.partial.json from the last partial build (the real owner_questions.json was present); a strict build rewrites them. Scratch directories I created under work/assemble2 (fresh copies, test trees) were removed; the other files there (drive.py, out90.md, lint, t38, stubtest.*) belong to other writers and were not touched.",
+   "Not touched: sandbox2 (read only), sections, final.json, contract, the repository, common.py, build_parts.py, lint_document.py, parts_close.py, the light plan. No git add or commit, no rename, no network, no key."
+  ],
+  "needs": [
+   "Fix the T09 heading: sections/T09.md says '## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads' but final.json says 'Report: Markdown and JSON writer, the data fence and the repair loop'; lint_document.py fails on it (the one remaining lint problem of my throwaway documents). My index uses the final.json title and links to the section heading.",
+   "parts_close.py failed at the last partial build with 'PARTS must be a dict from a stem (str) to a function of ctx'; a strict build needs both modules.",
+   "The closing headings my parts link to must exist exactly as: 'Verification evidence', 'Decisions made while planning', 'Refinements of the design spec', 'What is not verified', 'Decisions for the owner', and the '### Qn. ...' headings of owner_questions.json (the owner table links to them). I also assume that Refinements of the design spec lists the contract amendments (the review part says '17 places ... and 24 amendments'): confirm or change the sentence in templates/front-review.md.",
+   "The design and the contract committed in the repository (HEAD 0f35ba63) are revision 7, the plan is built on revision 8 (base2): the Environment text says the plan is valid only against that revision, so revision 8 must be committed with the plan, or the text must change.",
+   "Decide on the owner box length: the real part is about 2,850 words (30 questions, 21 open, in a table; the 12 design answers; the live-run block). If a shorter box is wanted, the cheapest cuts are the 'In short' column of the questions table or the design answers table (both required by the first instruction, so I kept them).",
+   "If a whole-plan replay is made, write assembly/data/replay.json (date, tasks, blocks, files, patches, commands, fatal, soft_differences, suite_passed); the box and the review text then switch from 'No whole-plan replay is recorded' to the recorded counts.",
+   "The plan file name 2026-12-03-analyst-iv-diagnose-replayable-plan.md is read from the name= line of assemble.sh and used in the commands of the executor and review parts; keep the two in step.",
+   "If the closing part wants the box's unverified items from data, no such file exists; my list is derived from the records, the design and the contract and links to What is not verified."
+  ],
+  "unverified": [
+   "The provider console: the names of its pages and fields, what it does at a spend limit and its prices; the example limit 20 is only an example of the form of the answer.",
+   "That uv can fetch a Python 3.12 where none is installed (stated as 'not tried here' in the Environment part).",
+   "The extraction script was run only on Linux with GNU git and Python 3.12; not on Windows, macOS or another Python minor version; read -rs is shown for a bash shell only.",
+   "How GitHub renders the anchors: the links use common.slug and lint_document's own resolver, not GitHub itself; a plan this size may not render on GitHub at all (the review text says to read it raw or locally).",
+   "The exact stderr lines of a live run beyond the final status line and exit statuses (T38 quotes shapes from code; nothing here ran a model).",
+   "The glossary and index are paraphrases of the contract and the records: C14 and A1, F1 to F6, the rule ids, the 17 word classes, the 7 gate conditions and the exit statuses are checked in code against their sources, but the wording of the glossary rows for usual range, onset, split, retention terms, lifecycle, premise and the event frames was read against the contract by eye, not mechanically.",
+   "The claim in 'How it was checked' that quoted outputs are real outputs with paths and durations normalised and that every quoted file is compared with the finished tree at assemble time rests on the lead's tools (check_sections --latest-per-file) and the T00 text; I did not run them.",
+   "The pytest summary line in the review text and the 177-second figure are one measurement from gate-L33.out (4210 passed, ruff clean); they were not re-run and the hand count of tests differs from the sum of the per-task records (3,949 against 4,210) because ten tasks add cases to files of earlier tasks, which the index text states.",
+   "Venv disk size and install time were not measured and are not stated.",
+   "Whether lint_document.py and the closing writer accept the box (length, the table of open questions with Qn anchors) once the real closing part is assembled; I tested with stub closing headings built from the real question headings only."
+  ],
+  "checks": [
+   "common.part_problems on all 8 parts, built by front_driver.py with a fake owner_questions.json in two variants (3 questions with open, answered and default; 1 answered with none open) and with the real assembly/data/owner_questions.json (30 questions) via build_parts.py: no problems in any variant",
+   "build_parts.py --partial (env exported): '8 part(s) written, 75 number(s) recorded in numbers.partial.json, 1 problem(s) in the parts not written'; the one problem is 'parts_close: PARTS must be a dict from a stem (str) to a function of ctx' (the closing writer's module, not mine); before owner_questions.json existed the run wrote 6 parts and 12 and 40 raised FileNotFoundError as intended",
+   "Unused templates: front-*.md all used by a part (driver printed 'front templates unused: []'); the build_parts check for unused templates also passed in the partial run",
+   "lint_document.py on throwaway documents (00-title + 8 generated parts + sections T00..T38 + stub closing headings, with the real question headings): 'FAIL, 1 problem(s)', the one being 'T09: heading is ... with the fence and the repair loop it reads, final.json says ... the data fence and the repair loop' (not in my files); no front, index, link, wording or step problem; without the stub closing headings the only other findings are links to the five closing headings and {{ lines inside task sections, all expected",
+   "Scratch grep (/tmp/, scratchpad, /home/user, claude-0, plan2/, sandbox/analyst-iv, sandbox, scratch) over generated/*.md and parts/00-title.md: no hit",
+   "Typed-number audit with common.typed_numbers on the generated parts: every number in the prose is a registered number except '18' in the quoted docstring of locations.py; index table cells come from records",
+   "Anchors: every ](#anchor) of the 8 parts resolves on the assembled throwaway document except the five closing headings and the Q-heading links (all resolve once the stub closing headings are added)",
+   "Owner box length: 2,190 words with the fake questions; the real generated part is 2,851 words with 30 questions (21 open, so a 21-row table of about 600 words) and the 12-row design table (about 500 words) and the live-run block (about 600 words); the old 1,100-word cap of decisions.txt F2 is not met and is not enforced by the lead's current text",
+   "Extraction script (86 lines in the python fence of 22-executor, identical to work/assemble2/extract_plan.py minus the shebang): on a fresh copy of base2 HEAD (git archive, git init, one commit) run on the full throwaway document: 'extract_plan: file blocks 253, patches 2; 152 paths written or patched', exit 0, 0.27 s; per-task lines such as 'T00: 7 file, 1 patch' and 'T37: 1 file, 1 patch'; T38 has no marker block and prints no line",
+   "Extraction vs independent tree: compare_extract.py (replay_plan.parse applied to a copy of the base): 253 file blocks, 2 patches, 0 copies; trees 830 vs 830 files, 0 differences; of the 150 project paths in blocks all are byte-identical to the sandbox built tree except analyst-iv-diagnose/tests/case/case_numbers.py (written by a block, deleted by T36 with rm -f, so absent from the built tree); 8 built-tree files that no block writes: 6 egg-info build products and 2 identical to the base",
+   "Extraction script, example in the part: the output printed in 22-executor for T00 ('T00: 7 file, 1 patch' and 'extract_plan: file blocks 7, patches 1; 8 paths written or patched ...') is identical to the real output of the extracted script on a fresh copy",
+   "Extraction script, negative and synthetic tests: empty directory fails at 'T00, line 548, patch .github/workflows/ci.yml: git apply failed ... (run it from the root of a fresh copy of the repository)', exit 1; 'T99' gives 'no block found for T99', exit 1; no arguments prints the usage, exit 1; synthetic document (ignored front-matter block, nested longer fence with an inner marker ignored, empty fence = 0-byte file, patch then later file block wins, Manual task heading handled, block under a non-task heading ignored): 5 file blocks, 1 patch, 4 paths, as expected",
+   "ruff check --isolated --select F,E9,B on parts_front.py (read-only, binary of the sandbox venv, no --fix): All checks passed",
+   "Slice 1 claims verified against T00: tests for 'no assignment to slice 1' and 'modules of slice 1 load without referee or the SDK' exist; CI patch sets analyst_iv_diagnose on a change to analyst-iv; commit d9a6907 exists in the repository but is not an ancestor of origin/main (only on origin/main-88v6ax); repository commits by an agent end with Co-Authored-By and Claude-Session lines",
+   "No sandbox2 test suite or gate was run; only reads, the earlier one-off run of tests/case/make_files.py into a temporary folder (removed), and the allowed ruff read"
+  ]
+ },
+ "close": {
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-evidence.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-mutation.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-review.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-decisions.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-refinements.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified-tasks.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-owner-questions.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-questions.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/data/owner_questions.json",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/data/review.schema.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/drive.py (test driver, not part of the build)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/review_sample.json (sample review file used only to exercise part 62; not in assembly/data)",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/out_*.md and amendments_dump.txt, final_dec_dump.txt (test outputs and dumps, not part of the build)"
+  ],
+  "notes": [
+   "No change under $P2/tools; no before-copy needed. common.py, build_parts.py, the sections, final.json, contract/, the repository, sandbox2 and the other writer's files were not touched. replay_plan.py was not run (no assembled document exists yet to lint); only build_parts.py --partial, drive.py and pytest-free reads were used.",
+   "Revision discrepancy: the repository's committed contract says revision 7, the base2 contract (PLAN_CONTRACT) says revision 8. No part names a revision; the lead should decide which is meant before the title block says anything about it.",
+   "T38's heading is read from sections/T38.md ('## Manual task T38 — Live run (manual)'); the manual task is found through _manual_id (title ends in '(manual)'). The glossary heading is assumed to be 'Glossary and labels' (it is, in the front writer's generated 24-glossary.md); links gl_<term> are generated as G(label) and all resolved in the partial build.",
+   "parts_close.py refreshes data/owner_questions.json at import time (and via `python3 assembly/parts_close.py`) so that front parts, which build before part 90, read a current file; it raises 'owner_questions.json was out of date and has been rewritten' once if the file had to change.",
+   "Part 80-not-verified is generated with two live checks: _prompt_check (draft.py must still teach D<N>, marginal and the installs statement and say nothing of distinguishable or looks exceeded) and the unreviewed range check (the tasks outside the reviews must be a first range). The replay item reads data/replay.json when it exists and adds a sentence when the newest finished partial replay's block digest differs from the digest of the sections now (that comparison is also what part 60 does).",
+   "Per-task items (part 80-not-verified-tasks): stale clauses about a copy-drift test or drift scan that the rebased plan no longer has were dropped or reworded (T02 0, T08 1/2, T15 2, T16 5 and others); process vocabulary (sandbox, shared tree, chat title, fix-run labels G3 etc.) is removed by hash-keyed curated rewrites; counts inside an item are the task's own count at the time it was written.",
+   "Part 80-not-verified labels the T18-T25 review's lists as 'as recorded then' because later tasks closed some of them (the notes do not re-check the rest); the 'not fixed' limits were checked against the built tree only for the premise quote (no clean_text in premise.py) and the FIFO case (no handling in src).",
+   "Part 61 and 60 got two small edits this session: the mutation sentence now says the glossary calls a refused change 'caught', and part 60 says the rule rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches."
+  ],
+  "needs": [
+   "Write assembly/data/review.json following assembly/data/review.schema.txt after the critique, so that 62-review is built; without it assemble.sh skips part 62 and part 60 says nothing of a critique.",
+   "Write assembly/data/replay.json ({date, tasks, blocks, files, patches, commands, fatal, soft_differences, suite_passed}) after the whole-plan replay; parts 60 and 80-not-verified switch from 'no replay of the whole plan is recorded' to the recorded replay only when it exists. Until then both parts say so honestly.",
+   "Rebuild (python3 assembly/build_parts.py, strict) after any change of numbers, sections or the replay: counts such as tests collected, rules rows and the replay digest are read at build time.",
+   "Re-set and re-embed the older counts that still stand in records and the T37 README/T36 entry of final.json: part 60 (last partial replay) still shows 4,136 tests and the T36/T37 records carry earlier counts (209 rows, 74/135) against the measured 4,210 tests, 216 rows, 77/139. The generated numbers are right; the quoted README and the records are not.",
+   "The front glossary must keep the heading 'Glossary and labels' and define the terms linked from my parts (replay, mutation, mutation check, red run, example sentence, word class and others used as gl_<term>); the partial build resolved all of them today.",
+   "Decide the revision of the contract (7 in the repository, 8 in the build contract) before the title block or the front owner section names one.",
+   "Per-task result records (T02, T08 and others) still mention a copy-drift test or scan that the plan no longer has; part 80-not-verified-tasks hides that by curated rewrites keyed on a hash of the original, so a corrected record will make the key raise and the rewrite must then be removed."
+  ],
+  "unverified": [
+   "Every recommendation line in part 90 is the planner's (Basis: planner) except where a record states the reason; the owner has not seen them.",
+   "Parsing of notes, amendments and the T01 lint-count sentence is by regular expressions over prose; a rewording of those sentences makes a part raise (loudly), but a rewording that still matches could change a meaning without raising.",
+   "The curated rewrites and omissions of per-task items rest on my reading; in particular the judgement that each omitted item (suite or replay not run while the task was built, commit step not run) is overtaken by the gate and the replays is mine, and the claim 'the whole suite has since run on the finished tree' rests on the last gate record.",
+   "The classification of the 24 amendments into 'changes a committed sentence' (13, quoted) and 'changes no committed sentence' (11) is by reading; the committed-text quotes rest on needles found by reading and verified only by their presence at generation time.",
+   "Part 80-not-verified: whether later tasks fixed the T18-T25 review's 'known passes' beyond those the notes name is not checked; the 'not fixed' limits were re-checked in the built tree only for the premise quote and the named pipe; 'Linux only' and 'Python 3.12' rest on the result records, not on my own runs; 'no review by a person' rests on the absence of a record in the notes.",
+   "Part 62 was exercised only with a sample file written by me, not with a real critique result.",
+   "The plan-tool checks mentioned (import and header checks, the replay tool) live outside the delivered repository; I did not run them. The whole-plan replay, the gate and the suite were not run by me (a replay was running against the built tree).",
+   "Counts inside per-task items (for example mutation or test counts) are the section writers' counts at the time; they are not recomputed and may differ from the generated totals in parts 60 and 61.",
+   "Whether the glossary text that defines each linked term is adequate was not reviewed by me; only that the anchor exists."
+  ],
+  "checks": [
+   "python3 work/assemble2/drive.py q (90-owner-questions): 516 lines, no problems",
+   "python3 work/assemble2/drive.py m (61-mutation-table): 198 lines, no problems (after the 'caught in the glossary' edit)",
+   "python3 work/assemble2/drive.py e (60-evidence): 46 lines, no problems (after the rows-sentence edit)",
+   "python3 work/assemble2/drive.py d (70-decisions): 54 lines, no problems",
+   "python3 work/assemble2/drive.py f (72-refinements): 90 lines, no problems",
+   "python3 work/assemble2/drive.py t (80-not-verified-tasks): 476 lines, no problems",
+   "python3 work/assemble2/drive.py n (80-not-verified): 50 lines, no problems (first runs failed on a typed '3.12' and on the process wording 'were run again'; both fixed)",
+   "Part 62 exercised with work/assemble2/review_sample.json (common.REVIEW_JSON patched in a one-off script): 26 lines, no problems; with no data/review.json the driver fails as expected because the part is not called then",
+   "All 24 AM_KEYS resolve through am(): no failures",
+   "python3 assembly/parts_close.py: data/owner_questions.json is up to date (30 questions)",
+   "python3 assembly/build_parts.py --partial (with the env block): 'build_parts: 15 part(s) written, 290 number(s) recorded in numbers.partial.json' (front parts exist now, so all 15 parts passed common.part_problems)",
+   "Exact top headings in the generated parts: '## Verification evidence' (60), '## Decisions made while planning' (70), '## Refinements of the design spec' (72), '## What is not verified' (80), '## Decisions for the owner' (90); 61 and 80-not-verified-tasks begin with ### headings by design",
+   "Anchor check over the generated parts plus sections/T00..T38.md headings (GitHub-style slugs): every #anchor used in my parts resolves; two apparent misses (q25-...partial_window, q12-...product_action) were my slugger dropping underscores and resolve with GitHub slugging",
+   "Every templates/close-*.md (9 files) is loaded by exactly one named part in parts_close.py",
+   "grep of my generated parts for /tmp, scratch, plan2, /home/user, claude-0, sandbox, the lead, the writer, subagent, oracle, heavy, fixer, CONTRACT.md, chat title: no hit except the code term 'writers' (of facts) in two mutation rows and 'larger tree' replaced for 'heavy tree' in a question; one 'private copy' in the 61 template replaced by 'a copy of the tree'",
+   "ruff check --no-cache --select F,E9 assembly/parts_close.py: All checks passed; ast.parse OK",
+   "Spelled-out-count scan of close-not-verified.md and fixes: removed 'three', 'two', 'one' where they were build counts",
+   "Facts of part 80-not-verified checked against records before writing: result-record unverified items (T00 0/5, T01 1, T02 3, T04 6, T05 8, T06 0, T10 2, T16 0/2, T26, T27 2, T28 0, T29 0-7, T31 0, T32 1-3, T33 0/1/5, T34 0/5, T35 0-3/7, T36 0/1/6/16, T37 0-5), the notes of the build, the README of the built tree (it says the nine-name rule is not read by any test, which corrected my first draft), the T38 section (text fences, no leading '$ ') and draft.py (grep: teaches D<N>, marginal, installs statement; contains neither 'distinguishable' nor 'looks exceeded'; _prompt_check raises if that changes)"
+  ]
+ },
+ "t38": {
+  "files": [
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.tpl.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/lint_document.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.gen.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.preflight.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.readme-grep.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.root-grep.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.gate-grep.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.read-example.txt",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/lint/make_doc.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/lint/corrupt.py",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/lint/doc.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/lint/doc-fixed.md",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/lint/lint-tests.log",
+   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/t38/ (scratch work: rec/real recorded outputs, read_runs.py, iv-live case files)"
+  ],
+  "notes": [
+   "Section structure learned and enforced (all 38 built sections T00..T37): first line exactly '## Task Tnn — <title>' and no other H2; then exactly six H3 in this order: 'Step 1 — ', 'Step 2 — ', 'Step 3 — ', 'Step 4 — run the tests and lint and watch them pass', 'Step 5, evidence (a record, not a step)', 'Step 6 — commit' (T00's steps 1 to 3 are 'create the project files and the CI job', 'create the environment', 'write the tests'; the others 'write the failing tests', 'run them and watch them fail', 'write the implementation'). No other heading (outside fences) and no link at all in the sections. The lint checks the prefixes 'Step 1 — ' .. 'Step 4 — ', 'Step 5, ', 'Step 6 — ', not the full titles. A manual task must have '### Step N — ' numbered from 1 without gaps and no other heading.",
+   "T38 form: '## Manual task T38 — Live run (manual)'; its heading is not a task for the replay tool (any non-'## Task' H2 resets task to None). All commands are in ```text fences without a leading '$ ' (a text fence whose first line starts with '$ ' would be run, bash/sh/shell/console fences are run); an HTML comment in the template and a 'Not replayed' paragraph say so. The section has Why / Files / Depends on / Before you start / Not replayed, six steps (1 inputs and no-key pre-flight, 2 key and spend limit, 3 runs and what each ending means, 4 read the records, 5 write into the README, 6 closing commit) and Limits.",
+   "T38 content follows final.json: false-reject rates of the 17 word classes of contract 8.4 and drop rates per problem code are unmeasured; whether drafts parse against the closed sets; bound of 6 propose() calls per run (3 without a brief), 30 for five runs, not HTTP requests; 32,000 token answers; ledger at most 400,000 characters; key via 'read -rs' into the environment, never in a file, the repository, an argument or a hosted session; spend limit in the provider's console with the wording explicitly not checked; the provider's console is the only cost ceiling; what to record (exit status, repairs, kept/dropped by problem code, cost from the console, date, model name); a bad result is a new task with its own test, never a hand edit; closing step with git rm -r, drop of ' (9.1)' from gates.py (lines 265, 266) and from tests/test_gate_states.py (63, 64) and tests/test_gate_states_retention.py (47, 48), pytest -q, ruff check src tests, and the commit message from final.json, with an explicit git add list and git status --short instead of 'git add -A'.",
+   "One addition beyond final.json: the status cell of the analyst-iv-diagnose row in the ROOT README (line 14, 'Slice 2 of 3 built and tested offline; not yet run against a live model') also says the live run has not happened, so T38 tells the owner to change it too (found by grep; lines 11 and 13 of the root README hold the same words for other projects, so the full phrase is matched). It is not in final.json's closing step; the lead may keep or drop it.",
+   "The closing edit is only in gates.py and the two test files (the six lines), not in hypotheses.py; verified by 'grep -rn --include=*.py \"(9\\.1)\" src tests' on the built tree and by sed on a copy.",
+   "Files created next to T38.tpl.md for @@INCLUDE: sections/T38.{gen,preflight,readme-grep,root-grep,gate-grep,read-example}.txt (recorded real outputs; the template names them by absolute scratch path, which is allowed in a template and does not reach T38.md). They are needed only to re-expand the template.",
+   "lint_document.py design: imports common (slug, heading_anchors, _outside_fences, _HEADING, FINAL_JSON, REPO, REVIEW_JSON, P2, ASSEMBLE_SH, read_json); reads the stale-term pattern and the allowed line from tools/stale_terms.sh and the installed file name from assemble.sh. Output: 'LINT <kind> <doc>:<line>: message', at most 25 lines per kind then a count, a last line 'lint_document: PASS (...)' or 'lint_document: FAIL, N problem(s) (...)', exit 0/1. Kinds: front, closing, task, step, index, link, wording. Relative links are resolved from analyst-iv-diagnose/docs/plans/ in the repository tree; a link also passes if a '<!-- file: -->' or '<!-- copy: ... -->' block of the document creates the path (or a directory above it) or if it names the installed document itself; '..' out of the repo, absolute paths and unknown files are errors; .md targets with a fragment are checked against that file's headings; http/https/mailto are not followed. Wording is read only in prose (outside fences, inline code spans and, for the first person, quotations and block quotes); stale terms and '{{' are read in the whole text of the front and closing parts; '{{' also in the prose of task sections; an '@@INCLUDE'-type marker is an error anywhere.",
+   "Assumptions in the lint that the part writers must meet (report to them if a real build fails here): (a) front part has exactly one each of the nine H2 headings, in order, before the first task; extra H2 in the front are tolerated; (b) closing: H2 'Verification evidence', 'Decisions made while planning', 'Refinements of the design spec', 'What is not verified', 'Decisions for the owner', each once and in this order after the last task; a heading (H2 or H3) containing the word 'mutation' between evidence and decisions; when assembly/data/review.json exists, a heading (H2 or H3) containing 'review' or 'critique' in that range (the planned 62-review is 'The critique of the whole plan', so it matches); extra closing H2 are tolerated; (c) the index table has one row per task with the id as the first cell and at least one link to that task's heading; (d) machine wording flagged in prose: sandbox, scratch (not 'from scratch'), workspace, container, 'cloud/chat/planning/this session'. 'container' or 'this session' used in a legitimate technical sense in a front part would be flagged.",
+   "Because TASK_H2 requires the em dash '—' with spaces, a heading written with a hyphen is reported as 'a task heading that is not `## Task Tnn — title`'.",
+   "No tool under tools/ was changed, so no before-copy in work/patches/L35 exists; common.py and build_parts.py were not touched; sandbox2 was only read (a find -newer check shows no new or changed file) except that tests/rules_harness code was imported once from its own virtualenv to read real problem-line wording (it writes to the system temp dir only)."
+  ],
+  "needs": [
+   "T09 title mismatch (blocks assemble check 4 and index links): final.json T09 title is 'Report: Markdown and JSON writer, the data fence and the repair loop' but sections/T09.md line 1 is '## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads' (its commit message uses the same words; the result records of T02/T09 also hold older titles). Neither file is mine. Change one of them: the lint compares headings to final.json exactly, and the generated index (30-index) will link to whichever title it uses.",
+   "assemble check 2 (check_sections --latest-per-file) fails on the whole document with 'MISSING analyst-iv-diagnose/tests/case/case_numbers.py': T01 quotes that file in a '<!-- file: -->' block and T36 deletes it ('rm -f tests/case/case_numbers.py'), so it is absent from the final tree. Not from T38, and not mine to change: either check_sections needs to tolerate a quoted file that a later task removes, or T01's quote needs another form.",
+   "Confirm the closing heading wording of parts 60 to 90 as built by parts_close.py matches my CLOSING list (Verification evidence / a heading with 'mutation' / a heading with 'review' or 'critique' when review.json exists / Decisions made while planning / Refinements of the design spec / What is not verified / Decisions for the owner), and the nine front H2s in FRONT. templates/ and generated/ were empty or partial when I looked (no closing headings could be read), so the first full assemble.sh run is the real test; the lint names each mismatch with its line.",
+   "Decide whether to keep the extra instruction in T38 Step 5 to update the root README's status cell for analyst-iv-diagnose (final.json only names the package README and the closing step); also that the front part 'front-live-run.md' (the owner's part) and T38 agree: both give 6 calls per run, 3 with no brief, key by 'read -rs', limit before the first call, the console not checked."
+  ],
+  "unverified": [
+   "Nothing in T38 was run against a model and no key was used: the status messages, the keys read by the reading script and the progress lines come from the code; the example outputs of Steps 3 and 4 are shapes with example numbers and the reading script was run only on a hand-edited diagnosis.json and on a real --no-model report.",
+   "The provider's console was not opened: the page and wording for a spend limit, the cost report, and what the provider does at the limit are unchecked (T38 says so); whether the account may use claude-opus-5-5, and whether the API accepts the request slice 1's proposer builds (JSON schema output, effort, server-side fallback beta), has never been tried; whether the SDK retries a failed request by itself (the proposer sets no retry limit) was not checked, so T38 only says calls are bounded, not requests.",
+   "The closing edit was applied only to a copy of gates.py and the two test files (6 lines changed, no '9.1' left); python -m pytest -q and ruff check src tests after the edit were NOT run (the sandbox suite and gate are off limits), and git rm / git commit of Step 6 were not run.",
+   "That a pre-flight started with env -i and an empty HOME keeps a saved 'ant auth login' out was not checked; it printed 'no credentials found' on this machine, which has no saved login.",
+   "The four set-B runs do not reach lifecycle words (not offered on a week-over-week mean), and no run uses ratio, funnel, retention-headline, day-pair or weekly-distinct-players inputs or a Word brief; T38 says these stay unmeasured. The three brief variants were accepted by the input door (--no-model, exit 0) but no model has answered them.",
+   "lint_document.py was tested on the real sections with stub front/closing parts that I wrote, not on the generated parts of the other writers (they did not exist yet); its assumptions about their headings (list above) are untested against them. Its wording checks found no hit in the prose of T00..T37, but a hit in a generated part is possible (e.g. 'container', 'this session')."
+  ],
+  "checks": [
+   "python3 tools/embed.py sections/T38.tpl.md > sections/T38.md : exit 0, 298 lines (re-run after every edit of the template)",
+   "python3 tools/replay_plan.py --only-lint on T37+T38 and on the whole test document (T00..T38 + stubs): exit 0; parsed T38 as 21 blocks, all with task None (20 text, 1 markdown), none runnable even if the heading were '## Task T38' (0 bash/run blocks)",
+   "python3 tools/check_sections.py sections/T38.md : 0 file blocks checked, 0 problem(s) (prose PROCESS and contract-number checks pass; the only contract number is 8.4)",
+   "bash tools/stale_terms.sh sections : stale_terms: 0 hits",
+   "grep -nE '/tmp/|scratchpad|/home/user|claude-0|plan2/|sandbox/analyst-iv' sections/T38.md : no match (also none in the five-part test document built from the real sections)",
+   "first-person and machine-wording scan of T38.md and of T00..T37 prose by lint_document: no hits (one real hit in my first T38 draft, 'cloud session', fixed)",
+   "recorded on the built tree (no key, no network): make_files.py exit 0; gen_retention.py exit 0 (differences 0); no-key pre-flight with env -i: 'analyst-iv-diagnose: error: no credentials found: ...' exit 4, nothing written; --no-model run on case set B and on all three brief variants and set C: status ok, exit 0; run() function with a stub command: exit status of the pipeline and runs.txt line correct; reading script on a hand-edited diagnosis.json and on the real no-model JSON works; sed -i 's/ (9\\.1)//' on a COPY of gates.py and the two test files changed exactly 6 lines, then grep 9.1 finds nothing",
+   "lint_document.py PASS case (T00..T38 real sections + stub front/closing parts, T09 heading replaced by final.json's title): 'lint_document: PASS (39 task sections, 289 headings, 43 links checked)' exit 0",
+   "lint_document.py on the UNMODIFIED sections: exit 1, 3 lines all naming T09: 'LINT task doc.md:11651: T09: heading is `## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads`, final.json says `## Task T09 — Report: Markdown and JSON writer, the data fence and the repair loop`' plus the index row and index link of T09 that follow from it",
+   "corruption 1 missing heading (the closing '## What is not verified' made plain text): FAIL exit 1: 'LINT closing ...:115012: closing heading missing: What is not verified'; also missing task heading T20: FAIL 'LINT task ...:0: T20: no section heading; expected `## Task T20 — ...`' plus the broken index link",
+   "corruption 2 duplicated task (T12 section twice): FAIL exit 1: 'LINT task ...:20185: T12: 2 section headings (lines 17084, 20185)' plus an ambiguous-anchor line and a step-structure line",
+   "corruption 3 broken anchor (index link of T15 loses a hyphen): FAIL exit 1: 'LINT link ...:50: internal link #task-t15-typed-hypotheses-... matches no heading' and 'LINT index ...:50: T15: the row links to no heading of T15'",
+   "corruption 4 broken relative link (design file name misspelt): FAIL exit 1: 'LINT link ...:5: relative link to a file that is neither in the repository nor created by the plan: ../design/2026-12-02-analyst-iv-diagnose-desgin.md (from analyst-iv-diagnose/docs/plans/, ...)'",
+   "corruption 5 TODO in front prose: FAIL exit 1: 'LINT wording ...:13: placeholder wording 'TODO': TODO: describe the layers.'",
+   "extra cases, each FAIL exit 1 with one naming line: ambiguous anchor (link to the slug shared by 38 step-5 headings), link out of the repository (../../../../etc/passwd), link to a .md file with a missing fragment, leftover {{term_count}} in a front part, 'I think' in a front part, stray '## A stray heading' inside T05, 'Step 9' in place of 'Step 2' in T00, leftover '@@INCLUDE', stale term usage_tokens in a closing part, 'The sandbox ... I ran it twice' in the prose of a task section",
+   "review requirement: with common.REVIEW_JSON patched to an existing file, the document with no review heading FAILs ('closing heading missing: the review'); with '## The critique of the whole plan' it PASSes",
+   "lint_document.py runs in about 0.7 s on a 115,000-line document and writes no bytecode",
+   "check_sections.py --latest-per-file on the whole test document: 1 problem, NOT from T38: 'MISSING doc-fixed.md: analyst-iv-diagnose/tests/case/case_numbers.py' (T01 quotes the file, T36 deletes it)"
+  ]
+ },
+ "integrated": {
+  "assemble_exit": 0,
+  "built_path": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md",
+  "lines": 116840,
+  "bytes": 5761421,
+  "sha256": "c8612e3912c2a6903ef7953d86dca589b8d64af56e22e2825345b7c2d88ca9fe",
+  "idempotent": true,
+  "checks": [
+   {
+    "name": "assemble.sh exit status",
+    "result": "EXIT 0 (runs 16 and 17; 15 parts written, 291 numbers recorded in numbers.json)"
+   },
+   {
+    "name": "idempotence",
+    "result": "Run 16 and run 17 gave the same sha256 (c8612e39...). Run 17 was made after deleting assembly/data/measured.json, so the numbers were re-measured with pytest --collect-only; measured.json came out byte-identical and the document hash did not change. Earlier pairs (runs 4/5/6, 9/10, 14/15) were also equal."
+   },
+   {
+    "name": "check 1: scratch-path grep (inside assemble.sh)",
+    "result": "passes; a separate grep of the installed document for /tmp, scratchpad, /home/user, claude-0, plan2, sandbox2, baseline3 gives 0 hits"
+   },
+   {
+    "name": "tools/check_sections.py --latest-per-file",
+    "result": "151 file blocks checked, 104 superseded by a later quote, 0 problem(s). This needed a narrow fix of the tool (see fixes)."
+   },
+   {
+    "name": "tools/replay_plan.py --only-lint",
+    "result": "exit 0. Parsed 597 blocks (file 253, patch 2, copy 0, bash 127, run 102, text 111, other 2); tasks T00 to T37."
+   },
+   {
+    "name": "assembly/lint_document.py",
+    "result": "PASS: 39 task sections, 375 headings, 676 links checked, 1 note that does not fail (the T09 heading, see unresolved)."
+   },
+   {
+    "name": "link check",
+    "result": "676 links checked by lint_document.py, 0 broken"
+   },
+   {
+    "name": "stale-term scan of sections",
+    "result": "tools/stale_terms.sh sections: 0 hits"
+   },
+   {
+    "name": "unfilled marks",
+    "result": "grep for {{ in the document: 0 hits"
+   },
+   {
+    "name": "repository and sandbox untouched",
+    "result": "git status in /home/user/ai-product-analytics-lab is empty; no file under sandbox2 is newer than the build; sections T00..T37 were not edited"
+   }
+  ],
+  "extraction_test": "Script text taken from the For the executor part of the assembled document (equals work/assemble2/extract_plan.py without its shebang). Run in a fresh copy of baseline3 (with git init), the plan placed at analyst-iv-diagnose/docs/plans/<name>. Output: \"extract_plan: file blocks 253, patches 2; 152 paths written or patched\" (150 distinct file paths, 39 of them quoted more than once, plus 2 patch paths: .github/workflows/ci.yml and README.md). The last-block-wins rule was applied. Compared with sandbox2/analyst-iv-diagnose byte for byte: 151 of the 152 paths are identical, and the 2 patched files equal sandbox2 as well. The one exception is analyst-iv-diagnose/tests/case/case_numbers.py, quoted by T01 and removed by the rm -f of T36, so sandbox2 does not hold it; this is the case the executor part describes. Whole project tree: the extraction gives 157 files against 151 in sandbox2; the extra ones are the 4 files in docs/design/case/ that T01 removes, tests/case/case_numbers.py (T36 removes it) and the plan file I put there. After the two rm commands of those tasks were applied, the 151 files equal sandbox2 exactly (no file only in one side, no difference). The per-task form (extract_plan.py ... T00) prints \"T00: 7 file, 1 patch\" and \"8 paths written or patched\", as in the document's example; T38 and T99 give \"no block found\" with exit 1. The test was repeated on the final build (sha c8612e39...).",
+  "fixes": [
+   "tools/check_sections.py (before-copy in work/patches/L35/check_sections.py.before-integrate): the supersede rule for a quoted file that a later task deletes compared the document index only, so a quote in T01 deleted by T36 inside one concatenated document was never dropped (MISSING analyst-iv-diagnose/tests/case/case_numbers.py). Blocks now carry their text offset and a later position within the same document also supersedes. Result: 0 problems.",
+   "assembly/build_parts.py: OPTIONAL_TEMPLATES = {62-review: close-review}; the unused-template check no longer fails on the template of an optional part whose data file (review.json) does not exist.",
+   "assembly/lint_document.py: a built-task heading that differs from final.json only in title words (same Task Tnn prefix) is a visible, non-failing LINT note; structure differences still fail.",
+   "assembly/common.py: new section_title(task); the index, the mutation table and the not-verified-tasks part now use the title of the task's own heading, so the document is consistent with itself.",
+   "assembly/parts_front.py: the index row of the manual task T38 reads 'by hand: see the task' in Creates and Changes instead of 'none'; the Base paragraph has two executor checks (git merge-base --is-ancestor 07c17df HEAD, and the Status: revision 8 grep) with expected output; new deleted-files sentence in the For the executor part, generated from the '- Delete' lines of the built sections and checked against each task's rm command; the owner box says that the 3,709 mutations of the tasks were tried at each task's build, that 2,245 of them (T00 to T17) were tried on an earlier, larger base, and that no whole-plan replay is recorded (generated number mutations_earlier_base).",
+   "assembly/parts_close.py: mutation-evidence link label changed to _Mutation evidence_ (it matched a stale term); mutation-table rows and the not-refused heading use the section title.",
+   "templates: close-not-verified-tasks (copy-drift wording), close-not-verified (blank line before a heading, 'Source' line), close-decisions ('The plan takes N defaults'), front-index (removed the causal claim 'because N tasks change files under tests/', since per-file attribution does not support it; it now says the records were taken as each task was built), front-glossary (new row: Review, fix run), close-questions (Q3 links the glossary term fix run), front-executor (deleted-files sentence).",
+   "assembly/parts/00-title.md: the Status line says 'First drafted 2026-12-03, rebuilt in full from 2026-12-27 (git log has the dates)'.",
+   "Verified in the front matter: the Base paragraph checks (base ok and two 'Status: revision 8' lines) on base2; the 17 places and 24 amendments of the Refinements part; the 3 output differences of the newest partial replay were repaired; T38 agrees with the owner box (6 calls per run, 5 runs, 30 calls, 32,000 tokens)."
+  ],
+  "unresolved": [
+   "T09 heading: sections/T09.md line 1 (document line 12063) is '## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads', while final.json says '...with the data fence and the repair loop'. Neither file is mine. lint_document now prints a non-failing LINT note; the index, mutation table and not-verified-tasks part show the heading wording. The lead should align T09.md (and its commit message) with final.json, or final.json with T09; the note then vanishes. The older result records of T02 and T09 hold older titles too.",
+   "Stale figures in T37 (final, not mine): the README that T37 quotes (document lines about 114731 and 114875) says '4,136 tests pass' and '209 rows, 74 that must pass and 135 that must be refused'; the finished tree measures 4,210 tests and 216 rows (77 pass, 139 refused; 487 forms is right). T37 Limits (line about 115105) and the mutation row '4,136 to 400' repeat the old figure. The README and the sandbox tree hold the same old text, so the extraction test agrees with it; only the plan's own generated numbers (4,210 and so on) differ from the README text.",
+   "Revision: repository HEAD (0f35ba63, branch main-88v6ax) holds the design and contract at revision 7; the plan is built on base2 at revision 8 and says it is valid only against revision 8. The revision 8 files must be committed with the plan. The Base paragraph now has an executor check of the Status line.",
+   "Branch base: HEAD does not contain main commit 07c17df (slice 1 package; HEAD's analyst-iv/ holds only docs; d9a6907 is on main-88v6ax only). The plan's Base paragraph has a git merge-base --is-ancestor check, so the commit and branch shape chosen by the lead must put the plan on top of main (or merge main in), or T00 fails.",
+   "No whole-plan replay.json and no review.json exist: the document says 'No replay of the whole plan, as it stands, is recorded' and lists the partial replays. Part 62 (reviews) and the replay lines of 60 and 80 switch on when assembly/data/replay.json or review.json exist; the close-review template is exempt from the unused-template check until then. The mutation counts of T00 to T17 come from an earlier, larger base and are stated as such.",
+   "tools/check_sections.py was changed (narrow, before-copy in work/patches/L35/check_sections.py.before-integrate). assemble.sh and the build now fail for check 2 without that change.",
+   "Per-task result records (T02, T08 and others) still mention a test of an earlier base (copy-drift); part 80-not-verified-tasks hides those clauses with hash-keyed rewrites, which will raise (fail the build) if a record is corrected without updating the rewrite.",
+   "T38 Step 5 also asks the person to update the status cell of the root README; the owner box mentions only the package README (not a contradiction, minor).",
+   "Provenance: the Source lines of the owner questions are kept in owner_questions.json and not printed; some parts still say 'the notes of the build' as the source of a statement; the term fix run is linked to the glossary at its first use in the Q3 table row only.",
+   "Not read in full by me: the body of assembly/generated/80-not-verified-tasks.md (about 71 KB; its head and the T00 to T03 items were read) and the bodies of owner questions Q22 to Q30. Counts inside the records are the tasks' own counts at the time of their build."
+  ]
+ },
+ "findings": [
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N1",
+   "part": "Closing: evidence/not-verified (README counts), T37 quoted README",
+   "severity": "minor",
+   "claim": "The README that T37 installs states counts that are already wrong on the final tree, and the closing parts describe them as 'as they stand' without saying they differ.",
+   "evidence": "Doc line 114731 'built and tested offline only (4,136 tests pass)'; line 114875 '`tests/data/rules` holds 209 rows, 74 that must pass and 135 that must be refused'; line 115105 'Its counts (4,136 tests, 209 rows, 487 forms) ... are written from the code and the tests as they stand ... the README's copy of them is not [pinned]'; line 115653 repeats '(4,136 to 400)'. Measured: pytest --collect-only = 4210 tests; tests/data/rules = 216 rows; tests/test_completeness.py pins pass 77, fail 139 (forms 487 does match). So the README is off by 74 tests and 7 rows (3 on pass, 4 on fail), and 'as they stand' is not true of the tree the plan builds.",
+   "suggested_fix": "Change the README figures in the T37 template to the final-tree values (4210, 216, 77, 139), or add one sentence to the line-115105 note and to 'What is not verified' that the README's counts are 74 tests and 7 rows behind the tree at the time of writing. Known to the integrator as 'stale figures in T37'; this finding is only that the closing text does not disclose it."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N2",
+   "part": "Closing: mutation table column 'Tried on' (T18-T37 rows)",
+   "severity": "minor",
+   "claim": "The column 'Tried on' says 'this tree' for T18-T37, but each task's mutations were tried on the tree as it stood when that task was built, and later tasks changed the same files.",
+   "evidence": "Header at doc line 115463: '| Task | Title | Changes tried | Refused | Not refused | Tried on |'. The note under the table and the not-verified item speak only about T00-T17 (heavy base). In the final tree files quoted by T19 (verify_figures) are quoted again by T30; T20 (verify_claims) by T21, T30, T32, T36; T22 (verify_binding) by T30, T36; T23 (verify_gates, verify_reasons) by T29, T30; T25 (verify.py) by T29. work/Tnn/mutations.json holds no re-run on the final tree.",
+   "suggested_fix": "Label the column 'at the task's own build' for T18-T37 (or state under the table that later tasks changed the files tried), and name the files that were changed again."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N3",
+   "part": "Front matter: Index, explanation of 3,949 vs 4,210",
+   "severity": "minor",
+   "claim": "The Index explains the gap between the summed per-task test counts (3,949) and the whole-tree 4,210 by the records being 'taken as each task was built and 10 tasks change files under tests/'. Measured, that cause covers only part of the gap.",
+   "evidence": "Sum of collected_tests over 39 rows = 3949; collect-only on the final tree = 4210 (+261). Summing the per-file final-tree collect over each task's created test files against its recorded count: T18 +212 (59 recorded vs 271: test_rules.py 217 cases, test_harness 16, test_verify_evidence 38) and T20 +239 (433 vs 672; test_each_form.py 496 cases). These are rule rows and forms that later tasks add to data files (tests/data/rules, tests/data/forms), which the Index lists as 'creates', not 'changes', of the test files. Offsets are negative for T24 (-65), T25 (-29), T30 (-45), T36 (-72), so the net +261 is the sum of larger opposite parts.",
+   "suggested_fix": "Say that the parametrized test files grow when later tasks add rows to their data files (so a task's count is 'as built'), or drop the sentence and keep 'the tests column is the count at each task's own build'."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N4",
+   "part": "Closing: review-table row for T33-T37",
+   "severity": "minor",
+   "claim": "The row for T33-T37 does not close: the outcomes add up to more than the confirmed findings, and the document does not say why.",
+   "evidence": "Row figures: 31 findings, 26 confirmed, 5 refuted; dispositions 21 fixed + 5 cut + 1 left on purpose = 27 > 26 confirmed. By work/final_report_notes.md the 5 cuts include tests item R3-08, which was counted among the 5 'refuted' (mostly refuted), so 27 handled items come from 26 confirmed plus one mostly-refuted item. The other two rows (T18-T25, T26-T32) close.",
+   "suggested_fix": "Add 'one cut was a mostly refuted finding' to the row, or count it as confirmed (27 confirmed, 4 refuted) and update review totals (105/67/35 would become 105/68/34)."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N5",
+   "part": "Front matter: how to review / closing: 'What is not verified'",
+   "severity": "minor",
+   "claim": "The document says T00-T17 were not read by a review ('The tasks T00 to T17 (18 tasks) were not read in this way', 'no review of T00 to T17'). The build notes record an early five-lens review of T07 and T08.",
+   "evidence": "work/final_report_notes.md line 34: 'Early review (five lenses) of T07/T08: 26 findings, 5 confirmed, 5 refuted, 16 nits; dispositions in work/review-t08/TRIAGE.md'. It was made on the earlier, heavier base; work/review-t08 no longer exists. numbers.json reviews_made = 3 and tasks_unreviewed = 18 leave this out.",
+   "suggested_fix": "Add one sentence: an early review of T07 and T08 was made on the earlier base and its record is lost, so it does not count for the re-based text."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N6",
+   "part": "Closing: 'Decisions made while planning', manual task",
+   "severity": "minor",
+   "claim": "The text says T38 has 'a stop value'; T38 has none.",
+   "evidence": "Doc line 115683: 'T38 has an owner-supplied key, a spend limit and a stop value'. Source: templates/close-decisions.md line 29. grep -c 'stop value' sections/T38.md = 0; T38 has the key and the spend limit (Step 2) but no number at which the owner stops the live run (the only 'stop' lines are about a missing key, the provider limit and a copy rule).",
+   "suggested_fix": "Delete 'and a stop value' from templates/close-decisions.md, or add the stop value to T38."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N7",
+   "part": "Closing: 'Decisions made while planning' (Reference values paragraph)",
+   "severity": "minor",
+   "claim": "Grammar defect from a number inserted into a template: 'the package has 1 dependencies'.",
+   "evidence": "Doc line 115673: 'an outside statistics package (the package has 1 dependencies); asserting only identities'. grep for 'has 1 dependencies' finds this line only (no other '1 <plural>' of this kind found in front matter or closing).",
+   "suggested_fix": "Use a singular form, e.g. 'the package has 1 dependency', via the template's plural helper, or reword to 'has one dependency'."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N8",
+   "part": "Front matter: Environment ('Base' paragraph)",
+   "severity": "minor",
+   "claim": "The text says the base check 'exits with status 1' when the commit is not in the history, but the command as written does not do that, and the ancestor test prints nothing on success.",
+   "evidence": "The two commands sit in one bash fence; the last command (grep) exits 0 whatever the ancestor test returned, and the ancestor test prints no 'base ok' line. In the repository HEAD (branch main-88v6ax) `git merge-base --is-ancestor 07c17df HEAD` says not an ancestor, so a reader who runs the fence there sees no failure signal.",
+   "suggested_fix": "Make the check one command that ends with the ancestor test (`git merge-base --is-ancestor 07c17df HEAD && echo base ok`) and say that it fails otherwise."
+  },
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "id": "N9",
+   "part": "Owner questions Q1/Q3 and not-verified item for T36",
+   "severity": "minor",
+   "claim": "Q1 says each of the 164 example sentences 'has a row of the same text and verdict' in tests/data/rules; the T36 item says it holds 'for 163 of 164'. Measured: 162 of 164 by text and 161 of 164 by text and verdict.",
+   "evidence": "examples.json (non-repeat records, 164): rows with equal text = 162; equal text and ok = 161. The three gaps: D10 cells 44 (Pass) and 45 (Fail), which carry the text without ' at D1.' (disclosed in Q3 and in the T36 item; but they are two records, not one: 162 not 163); and D13 cell 58 (why 'D13 installs clause', Fail), whose text exists in tests/data/rules/frames.json only as a Pass (fixture noretention, ok true). That Fail is covered in test code (tests/test_retention_words.py lines 93 and 111, tests/test_event_frames.py lines 312-322), not as a rule row. 'Same text' holds for 134 of 135 distinct texts, which is what 'all but one ... by text' in Q3 means.",
+   "suggested_fix": "In Q1 say 'a row, or a parametrized test, of the same text and verdict' and state 'all but 3 of 164 records (2 D10 records changed in Q3, 1 D13 Fail covered by test code)'; correct '163 of 164' to '162 of 164 records (134 of 135 distinct texts)'."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O1",
+   "part": "assembly/parts_front.py (owner-box table, lines 272-275), parts_close.py:679 (question table), common.py:103, templates/close-owner-questions.md:3; rendered in box line 40 and line 116328",
+   "severity": "major",
+   "claim": "The box and the Decisions intro say the plan runs on the recommended option while a question is open, but for eight open questions the plan as built runs on something else; the 'The plan runs on' column therefore shows the wrong option for those eight.",
+   "evidence": "Box line 40: 'While a question is open the plan runs on the recommended option'. Line 116328: 'the plan runs on the recommended option until the owner does'. The generator fills the column 'The plan runs on' from `recommended` (parts_close.py:679; common.py:103: \"'open' ... the plan runs on `recommended` meanwhile\"). But the 'Until it is decided' text of Q5 (narrow reading built), Q7 (installs fit on the printed percent, new-players fit on exact counts), Q11 (readers built without the refusal), Q12 (KIND_RULES read by no check), Q16 (cohorts raises on fewer than two tiles), Q17 (full D1..D19 list printed at the cut line), Q18 (half-to-even print) and Q21 (no pre-check of the --out folder) each describe the built behaviour, and in each the recommended option is a different one. Code agrees with the 'built' text (e.g. cohorts.py:239 raises; KIND_RULES unread; :.4f print). Q4 is borderline (recommended 'after the live run' vs built without them).",
+   "suggested_fix": "Add an 'as built' field per question in owner_questions.json and show two columns in the box table and in the Decisions table ('recommended' and 'built until you decide'); change the two sentences to say the plan runs on what is built, which for eight questions differs from the recommendation, and name those questions."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O2",
+   "part": "box (line 68) and delivery paragraph (line 343); T25 Limits (sections/T25.md:1957); Q17",
+   "severity": "major",
+   "claim": "The description of what the cut line gives overclaims for ratio metrics. The owner who decides to stop after T25 is told the tool verifies ratio-metric diagnoses, but the rule for sentences about a rate or mix effect has no code at the cut line, and the report at the cut line still lists it as verified.",
+   "evidence": "Box line 68: 'a complete tool: a verified diagnosis for additive and ratio metrics with next checks'. Line 343: 'it is a complete tool, a verified diagnosis for additive and ratio metrics'. Contract D10 ('Ratio and retention metrics': a sentence quoting a rate or mix effect must cite both effects, hold `marginal`, and use the mix-and-rate word class) has no code at T25: sections/T20.md:3154, T21.md:2095, T30.md:2846 and T32.md:5924 hold `\"mix_and_rate\": _empty(\"D10\")`, and D10 gets code only in T36. T25.md:1957: 'At the cut line the rules D10, D13 (...) and D19 have no code, and diagnosis.json still lists D1 to D19 as verified'. Contract section 14 item 11(d) says the same. Q17 covers only the report's rule list, not the box or delivery paragraph.",
+   "suggested_fix": "Qualify both sentences ('for ratio metrics the rule on rate and mix sentences, D10, is built after the cut line, in T36; until then a sentence about a ratio's effects is not checked against it') and link Q17 from the box's cut-line paragraph."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O3",
+   "part": "'For the owner' box (lines 13-106); assembly/parts_front.py",
+   "severity": "major",
+   "claim": "The box is 2.6 times the length the binding decision allows, and is heavy for a non-engineer reader.",
+   "evidence": "decisions.txt F2 (binding): 'The plan's For the owner box stays within 1,100 words (lint)'. Measured: lines 13-106 hold 2,903 words (1,702 outside the tables, 1,201 inside them); the slice 1 box is 1,052 words. lint_document.py does not check the limit, so nothing caught it.",
+   "suggested_fix": "Cut the box to 1,100 words (move the 12-row answers table and the per-question table to the Decisions section, which already holds them) and add the word-count check to the lint, or amend F2 with the reason."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O4",
+   "part": "Base paragraph, line 217 (Environment)",
+   "severity": "minor",
+   "claim": "The Base paragraph is false as worded against the repository as it stands, and the box does not tell the owner.",
+   "evidence": "Line 217: 'built on top of commit 07c17df of main, where analyst-iv/ holds slice 1 ... and the design and the contract are at revision 8'. `git ls-tree -r 07c17df` lists 0 files under analyst-iv-diagnose/; HEAD (0f35ba63, branch main-88v6ax) holds the design and contract at 'Status: revision 7'; `git grep` for 'revision 8' on origin/main, origin/main-88v6ax and the backup branches finds nothing (only the scratch base2 has it); `git merge-base --is-ancestor 07c17df HEAD` reports 'not ancestor'. The integrator's report lists this as unresolved (R5).",
+   "suggested_fix": "Either commit revision 8 and rebase the branch before the plan is installed, or word the paragraph as the state that must exist ('needs ... revision 8, which this change commits') and say so in the box."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O5",
+   "part": "Decisions for the owner, Q29",
+   "severity": "minor",
+   "claim": "Q29 carries no decision the owner can act on or check.",
+   "evidence": "Q29 heading: 'What did the owner answer to the question about the gap tests?'; answer 'Both'; the text itself says it is 'recorded without its question'. Its only source is owner_questions.json ('owner decisions list'); grep of the design, decisions.txt, work/*.md and CONTRACT.md finds no record of the question.",
+   "suggested_fix": "Drop Q29, or state in one line what 'both' means (which two things) from a record that can be cited."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O6",
+   "part": "Decisions for the owner, Q20 and the '21 open' count",
+   "severity": "minor",
+   "claim": "Q20 asks the owner to decide what the owner's own answers already settle, so the open count is overstated by one.",
+   "evidence": "Design section 2 row 6 (as printed in the box): 'the ledger, the Word reader and the repair loop are this package's own'; the design imports only `proposers` and `__version__` (9 names). Q26: the design section 2 decisions stand. Q27: 'Slice 2 imports exactly the names the contract lists and no others, builds whatever main lacks inside slice 2'. Yet Q20 ('Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?') is 'open' and its second option is a tenth import.",
+   "suggested_fix": "Mark Q20 as answered by Q26/Q27 (or reword it to the one residual choice that is open), and correct the count to 20 open."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O7",
+   "part": "box, sentence on the tasks after the cut line",
+   "severity": "minor",
+   "claim": "The count of tasks after the line is off by one.",
+   "evidence": "Box: 'the 13 tasks after the line add them, and the live run'. T26..T38 is 13 tasks including the live run T38 (12 build tasks plus the run); the sentence reads as 13 build tasks plus the run.",
+   "suggested_fix": "'the 12 build tasks after the line add them, and T38 is the live run'."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O8",
+   "part": "box and Glossary (lines 347-398)",
+   "severity": "minor",
+   "claim": "Unfamiliar words are not all defined, and most that are defined are not linked at first use; the shell the owner must use is not explained.",
+   "evidence": "'relations' (box rows 3-4 and Q23: 'relations are computed for additive headlines') has no glossary row (0 hits for 'relation' in the glossary). Words with a glossary row but no link at first use in the box (only 'glossary', 'fix run' and 'SDK' are linked): 'token(s)' (line 96, before the SDK link), 'usual-range check' (73), '17 word classes' (74), 'battery rows' and 'example sentences' (17), 'exit status' (94), 'CI job' (76), 'replay' (72), 'lifecycle accounting', 'contrast'. T38 uses a bash `run` function with `PIPESTATUS`, but nowhere says how to open a shell or that macOS defaults to zsh or what to do on Windows (the only 'Windows' hit in T38 is 'Windows players' inside a sample brief); I could not test zsh (not installed here).",
+   "suggested_fix": "Add a glossary row for 'relation'; link each of the listed terms at first use in the box; add one line before T38 Step 1 naming the shell required (bash), how to open it, and that the commands are not written for zsh or Windows if that is so."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O9",
+   "part": "box line 96 and T38 spend-limit step",
+   "severity": "minor",
+   "claim": "The owner is asked to set a spend limit with no number, although the size of the biggest input is measurable offline and the box leaves it out.",
+   "evidence": "Box line 96 says each answer is at most 32,000 tokens but does not say each draft request also carries the whole ledger (limit 400,000 characters, stated only in T38). The plan says no estimate exists. Measured offline with --no-model on the case files: 235 ledger entries / 75,008 characters of JSON (case without changelog, players and brief) and 353 entries / 112,571 characters of JSON (full case). Caveat: JSON size, not the rendered prompt length.",
+   "suggested_fix": "State the measured ledger size next to the 32,000-token cap and say what stays unknown (the price and the rendered prompt length), so the owner can pick a limit from a figure."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O10",
+   "part": "What is not verified, the Word-brief check (line 115827)",
+   "severity": "minor",
+   "claim": "The suggested Word-brief check cannot show what it says it shows with the command form the two neighbouring examples use.",
+   "evidence": "Line 115827: 'give the command a brief that someone wrote in Word ... and read what the report says about the premise.' With --no-model (the form of the two preceding examples) the report says 'premise: no model: the premise and the draft were not requested' (reproduced). The premise appears only with a live model and a key.",
+   "suggested_fix": "Say that this check needs the live run (add it to T38's checks) or ask the owner to read the brief section instead of the premise."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O11",
+   "part": "box line 101 (example command)",
+   "severity": "minor",
+   "claim": "The box's example command is not runnable as written; it does not say where to run it.",
+   "evidence": "Box line 101 gives `analyst-iv-diagnose diagnose --header header.md ... --out out/` with bare file names. Run in an empty folder it prints 'header.md: cannot be read: No such file or directory' and exits 2. T38 gives the real form with $live/case/... paths.",
+   "suggested_fix": "Point the box example at T38's paths, or add 'run this in the folder that holds your files'."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O12",
+   "part": "Decisions for the owner (list of questions) and Q25",
+   "severity": "minor",
+   "claim": "Defaults that the records mark as the owner's to overturn have no question, and Q25 gives two different counts of entry families without explaining the difference.",
+   "evidence": "work/final_report_notes.md: 'New defaults of the revision (the owner may overturn): `(other)` rate_term_pp = SUM of the folded terms (so rows add up to rate_effect_pp); no rank for `(other)`; `cuts` entry for ratio dimensions (committed contract 3.4 lists it for additive only); crossed cells of a ratio carry no cut.' sections/T12.md:3096 states them as defaults 'where the contract is silent'. None of Q1-Q30 asks about them (grep of the closing parts: only Q11 touches `(other)`, as a literal name); CONTRACT.md amendment 8 gives only the label `dimension=(other)`. I did not determine whether contract revision 8's own text (CONTRACT.md line 392 lists `split.cuts`) now covers the ratio case. Q25 says 'The row of `partial_window` holds the nine entry families and `lifecycle`' and, in the next paragraph, that the contract's fixture 'lists eight entry families'. quality.py `_ENTRY_FAMILIES` has nine (the ninth is `funnel`); contract table line 18 lists eight. The plan never says the ninth is the funnel.",
+   "suggested_fix": "Add one question (or one line in Q25's defaults) for the T12 ratio defaults, or state in the plan that revision 8 settles them; in Q25 name the ninth family ('funnel') as the one the fixture does not list."
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "id": "O13",
+   "part": "Decisions for the owner, recommendation lines",
+   "severity": "minor",
+   "claim": "'The planner' who recommends is never defined, and several recommendations do not say what the recommended option costs the owner.",
+   "evidence": "Each open question says 'the planner's recommendation; no record gave one' or 'as the planning record recommends'. 'planner' is an agent and has no glossary row. Q6 states the false-reject cost of its recommended option; Q5, Q7, Q11, Q12, Q16, Q17, Q18 and Q21 do not state what choosing the recommended option costs (tasks to redo, tests to change) beyond the option text.",
+   "suggested_fix": "Define 'planner' in the glossary (the agent that wrote the plan) and add a one-line cost to each recommended option, as Q6 does."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F1",
+   "part": "For the executor / Environment: Base paragraph (parts_front, templates/front-environment.md)",
+   "severity": "major",
+   "claim": "On the repository as it stands both Base checks fail, and the document gives no remedy; an engineer with only the document and a clone cannot reach T00.",
+   "evidence": "Text: 'the commit of main must be in the history of your branch (without it `analyst-iv/` holds no project file and the install of T00 fails), and the design and the contract must say that revision in their Status line (an older revision is another document)'; expected output 'base ok' and two 'Status: revision 8' lines. Measured at /home/user/ai-product-analytics-lab HEAD 0f35ba63: `git merge-base --is-ancestor 07c17df HEAD && echo base ok` prints nothing, exit 1; `grep -m1 -o 'Status: revision [0-9]*'` on design and contract prints 'Status: revision 7' twice. 07c17df exists locally (origin/main) but is not an ancestor, and HEAD's analyst-iv/ holds only docs. T37's README patch also fails on HEAD's README ('patch failed: README.md:11'); it applies on main's README. The text tells what the missing 'base ok' means but not what to do (merge main; where revision 8 of the two documents comes from).",
+   "suggested_fix": "Add one sentence and one example after the Expected output: if 'base ok' is missing run `git merge 07c17df` (or merge origin/main) before T00; if the Status line says revision 7, the revision 8 design and contract must be on the branch (they come with the commit that holds the plan). The lead must make that commit shape true (revision 8 files committed with the plan, main merged); the README and ci.yml patches then apply (HEAD did not touch them since the merge base)."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F2",
+   "part": "Index of the tasks (final.json modifies_existing, parts_front index)",
+   "severity": "major",
+   "claim": "The index column Changes omits two files that the task sections themselves modify, and the preface sentence '10 tasks change files under tests/ that earlier tasks wrote' is false by the document's own blocks (11).",
+   "evidence": "Index row T21 Changes = `src/analyst_iv_diagnose/verify_claims.py` only; T21's Files line says: 'Modify: ... `analyst-iv-diagnose/tests/test_verify_claims.py` (two sentences of T20's tests change ...; quoted whole in Step 1)' (document line 39915) and the block is quoted again in T21. Index row T24 Changes lacks `tests/test_tables.py`; T24's Files line (46290): 'Modify: `analyst-iv-diagnose/tests/test_tables.py` (T08's), quoted whole, replacing T08's quote'. final.json modifies_existing: T21 ['src/.../verify_claims.py'], T24 [report.py, tables.py, test_report.py, test_cli.py]. Counting tasks whose file blocks re-quote a tests/ file written by an earlier task (verify/idx_check.py): T21, T24, T25, T27, T28, T29, T30, T32, T34, T35, T36 = 11; the index gives 10 (T24, T25, T27-T30, T32, T34-T36) and the preface (line 402) says 10. Also: T01 and T36 list deleted files under Changes, which the preface defines as 'files that already exist when it runs' without saying deleted.",
+   "suggested_fix": "Derive Creates/Changes (and the count of tasks that change tests/) from the built sections' file blocks and Delete/Modify lines instead of final.json, or correct final.json for T21 and T24; mark deleted files in the cell (for example 'deletes `docs/design/case/sim.py`')."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F3",
+   "part": "assemble.sh check 2 (tools/check_sections.py --latest-per-file)",
+   "severity": "minor",
+   "claim": "A project file whose block (or marker) is dropped from the document passes all four checks; only the reverse direction (a quoted path missing in the sandbox) is checked.",
+   "evidence": "Copies of the built document: c8b removes the line `<!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/vocab.py -->` (quoted once), c9b deletes marker and block. check_sections prints '150 file blocks checked, 104 superseded by a later quote, 0 problem(s)' (exit 0), replay_plan --only-lint exit 0, lint_document exit 0, grep clean. A typo in a marker path (c18) is caught ('MISSING ... vocab...', 1 problem). The extracted tree would lack vocab.py and T02's tests would fail at Step 4 of an executor's run; nothing in assemble.sh notices.",
+   "suggested_fix": "In check_sections (or lint_document) add: every file of the sandbox project tree (minus .venv, caches, ignored paths) must be created by some file block or be deleted by a later Delete line."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F4",
+   "part": "For the executor: extract_plan.py script text (templates/front-extract-script.md) vs assemble.sh",
+   "severity": "minor",
+   "claim": "Nothing in assemble.sh runs or even compares the extraction script that the document ships; a bug in it passes all checks.",
+   "evidence": "Copy c13: in the document's script `len(closing) >= len(fence.group(1))` changed to `>` (the closing fence of every block then never matches): grep, check_sections, replay --only-lint and lint_document all exit 0. The script and tools/replay_plan.py parse() are different parsers; today they agree on all 255 file/patch blocks (identical (task, kind, path, body) sequences, verified) and the integrator's manual extraction test passed, but no check enforces either.",
+   "suggested_fix": "Have assemble.sh pull the python block out of the built document and (a) compare its block list with replay_plan.parse, or (b) run it on a fresh copy of baseline3 with a T00 argument and require the output line 'T00: 7 file, 1 patch'."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F5",
+   "part": "lint_document.py index check",
+   "severity": "minor",
+   "claim": "The lint reads only the presence, uniqueness and link of each index row, not its cells, so a wrong Depends on, Tests or Creates cell is not caught (the generator is the only guard).",
+   "evidence": "c3: T07 'Depends on' changed from 'T03, T05, T06' to 'T03'; c4: T07 Tests 101 changed to 7; c17: a file name in T05 Creates changed (`tests/test_quality.py` to `tests/test_qualty.py`); c5: '4,210 test cases' changed to '4,201' in For the owner. All four checks exit 0 for each.",
+   "suggested_fix": "lint_document: compare each index cell with final.json (depends_on, step, layer, cut, risk, source/test files) and with status collected_tests; it already loads final.json."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F6",
+   "part": "assemble.sh check 1 and tools/replay_plan.py SCRATCH",
+   "severity": "minor",
+   "claim": "The scratch-path grep covers /tmp/, scratchpad, /home/user, claude-0, plan2/, sandbox/analyst-iv only; hard rule 1 also names sandbox2, and sections (which bypass build_parts' stricter test) can carry planning-machine names unseen.",
+   "evidence": "Copy c19: appended 'Built in sandbox2/analyst-iv-diagnose from baseline3 under /root/work and /Users/alex/src.' to a task section's Depends-on paragraph: grep silent, check_sections 0 problems, replay lint passes, lint_document PASS (its MACHINE regex needs \\bsandbox\\b, which 'sandbox2' does not match). The current document has 0 hits for sandbox2, baseline3, base2, plan2, /root, /var/, /private, ccr, claude.ai, wf-.",
+   "suggested_fix": "Extend the pattern of check 1 (and SCRATCH) with sandbox2, baseline3, base2, /root/, /Users/, or run build_parts' scratch test over the whole built document."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F7",
+   "part": "assemble.sh check 2: superseded quotes",
+   "severity": "minor",
+   "claim": "The 104 quoted file blocks that a later quote replaces are compared with nothing by assemble.sh; a wrong intermediate version passes.",
+   "evidence": "Copy c7: in T08's quote of tests/test_tables.py (superseded by T24) one 'def test' renamed 'def tst': check_sections still prints '0 problem(s)', replay lint and lint_document pass. The executor types T08's version at T08; the plan records no whole-plan replay, only partial ones.",
+   "suggested_fix": "State it in the document under What is not verified if kept, or compare each superseded block with the sandbox's file at that task's commit (the build recorded per-task trees) or with the previous quote plus the task's recorded diff."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F8",
+   "part": "For the executor: guidance when things do not go as quoted",
+   "severity": "minor",
+   "claim": "The part tells how to start and what the extraction does, but not what to do when a quoted output differs, when `git commit` fails, or which steps of T00 remain after extracting it.",
+   "evidence": "Searched lines 1-490 for differ/identity/user.name/hook/'not red'/'if the output': no instruction. Only 'compare each output with the quoted output (durations are written 0.XXs)' (How to run one task again) and 'skip Step 2 for that task' (Getting the files out), which applied literally to T00 would skip T00's Step 2, the environment (T00 has its own order: Step 2 environment, Step 3 tests, no red run; the T00 note is in another bullet).",
+   "suggested_fix": "Add a short bullet: what counts as an expected difference (paths, durations, versions of dependencies, count of tests), what to do for a real difference (stop, do not edit the plan's file, report the line), for a failing commit (set user.name/user.email, a hook failure is a finding), and for T00 after extraction: 'run Step 2, Step 4 and Step 6; Steps 1 and 3 are done by the script'."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F9",
+   "part": "For the executor: extract_plan.py behaviour",
+   "severity": "minor",
+   "claim": "The script leaves stray files, overwrites silently and has a misleading usage line.",
+   "evidence": "(a) From analyst-iv-diagnose/ with T00: it writes analyst-iv-diagnose/analyst-iv-diagnose/... (7 files) then exits 1 on the ci.yml patch, the stray tree stays; no check that the current directory is a repository root. (b) T05 run twice: exit 0 both times and a line appended to src/analyst_iv_diagnose/quality.py is replaced without a word; only T00 and T37 (the patch tasks) refuse a second run, after rewriting their files. (c) Docstring: 'with one (T05, or a manual task) only that section' but `extract_plan.py ... T38` prints 'extract_plan: no block found for T38' and exits 1. (d) A wrong plan path ends in a FileNotFoundError traceback. (e) The whole-plan form (no task id) writes the final version of every file at once, so later commits of a task by task walk would hold final contents and Step 2 of every task is not red; the text only says 'or of one task' and does not say the whole-plan form is for comparison with the finished tree.",
+   "suggested_fix": "Exit early unless `.git` exists in the current directory and the plan path exists; apply patches before writing or say that a failed run leaves files; say in the text that the no-id form is for comparing with the finished tree and the task-by-task walk uses one task id at a time; drop 'or a manual task' from the docstring."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F10",
+   "part": "T09 heading vs final.json (known)",
+   "severity": "minor",
+   "claim": "T09's section heading and final.json differ, so index and mutation table follow the heading while the record says otherwise.",
+   "evidence": "lint_document prints 'LINT note ...: T09: the heading is `## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads`, final.json says `## Task T09 — Report: Markdown and JSON writer, the data fence and the repair loop`' (document line 12063). The index title cell shows the heading's wording.",
+   "suggested_fix": "Align sections/T09.md (and its commit subject) with final.json, or final.json with T09; the note then disappears."
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "id": "F11",
+   "part": "For the executor: Branch and delivery",
+   "severity": "minor",
+   "claim": "'The 38 commits hold 108,196 quoted lines of files' counts patch lines as file lines.",
+   "evidence": "Lines inside file blocks (outside fences, markers 'file:'): 108,111; lines inside the two patch blocks: 85; 108,111 + 85 = 108,196 = numbers.json quoted_lines ('body lines of every file block and patch block').",
+   "suggested_fix": "Say 'quoted lines of files and patches' or use 108,111."
+  }
+ ],
+ "verifier_not_checked": [
+  {
+   "lens": "NUMBERS AND CLAIMS",
+   "not_checked": [
+    "The body of 'What each task could not check' beyond the item counts: I compared counts per task and the 20 omitted items, but did not re-read the 23 reworded items one by one against their records, and my text-prefix comparison cannot tell a markdown change from a rewording.",
+    "Why the omitted T20 item 3 ('23 functions, 6 with a counterpart' of heavy slice 1 tests, from a static listing) is not stated elsewhere in the document; I could not tell whether the 'heavy' it names still applies on the re-based light base.",
+    "The mutation not-refused lists: totals and per-task numbers were reproduced from mutations.json, but I did not compare every listed entry text with the not-caught entries or with the headings' counts for each of the 19 tasks.",
+    "Q2-Q25 bodies beyond the figures listed under 'checked' (e.g. Q19 about 15 seconds for the gate seeds is taken from the T33/T13 records, not re-timed; Q7 and Q18 rounding claims, Q20 'a tenth import' and Q8-Q9 behaviour were not exercised).",
+    "The example count 164 was reproduced from the oracle export (169 records, 5 repeats) but not re-derived from the contract's own tables; my crude quote-scan of contract section 8 did not reproduce 165 or 164, so the contract's 165 is not independently confirmed here.",
+    "T38 content, apart from the owner-box cross-checks and the 'stop value' search; the section's internal numbers (outside this lens).",
+    "The claim that slice 1 accepts a login made with `ant auth login`: inferred from slice 1's error text only, and the plan does not claim to have verified it.",
+    "Whether the repository HEAD (revision 7 of design and contract) versus the plan's revision 8 and the missing ancestor 07c17df are described correctly beyond the facts checked above; the integrator already knows both.",
+    "The sandbox gate and the plan replay were not run (forbidden); only collect-only. Gate and replay figures were verified against records (gate-L33.out, partial-i log), not by reproduction."
+   ],
+   "checked": [
+    "Tree counts: 45 src files / 15,912 lines, 78 test .py files / 28,643 lines, 23 non-py test data files (find | xargs cat | wc -l on sandbox2/analyst-iv-diagnose); all equal the document.",
+    "Test count: PYTHONDONTWRITEBYTECODE=1 pytest --collect-only -q -p no:cacheprovider gives 4210 tests; per-file collect (67 files) sums to 4210. No suite or gate was run. The pycache files in tests/ date from 12-27 and 12-28, so I did not write them.",
+    "Gate evidence: work/gate-L33.out reads '4210 passed in 176.84s', ruff clean, 15 imports/0 problems, 19 header files/0 problems, copy markers 0, gate PASS. Its mtime is later than every sandbox source change, so it covers the final tree. '177 seconds' is consistent.",
+    "Mutation table: recomputed over all 38 work/Tnn/mutations.json: 3709 tried, 3622 caught, 87 not caught. Every per-task value, the T00-T17 sum (2245), 19 tasks with an unrefused entry, and 16 'equivalent' agree with the table and numbers.json. The heavy-base paragraph (T00, T09, T10, T16, T17 re-run) matches work/final_report_notes.md line 114.",
+    "Index vs final.json and status/Tnn.result.json: all 39 rows (step, layer, depends_on, part, risk, creates, changes); tests column = collected_tests, sum 3949; cut after T25 (26 before, 13 after); 8 steps; max layer 32; est. source lines 11,483 total and 8,653 before the cut (75.35%); 10 tasks change files under tests/; red_confirmed true for T01-T37 and false for T00; depth 30 with T38.",
+    "Quoted-block counts: section files 114,881 lines, 108,196 quoted body lines, 253 file blocks, 2 patch blocks, 152 distinct paths (39 quoted more than once). replay_plan.py --only-lint parses the installed document (597 blocks, tasks T00-T37).",
+    "Module table (45 rows) against the first docstring paragraph of each module (ast); imports from slice 1 (only analyst_iv.proposers plus __version__); 19 src + 4 test files with an 'Origin ... d9a6907' header = 11 adapted + 8 owned (design 13); tech stack against pyproject.toml; ci.yml job and analyst-iv path filter; base commit 07c17df holds analyst-iv/ (26 files).",
+    "Review counts: T18-T25 4 lenses, 42 findings (20 confirmed, 1 unclear, 21 refuted); T26-T32 5 lenses, 32 findings (21/9, 2 plan notes, 19 fixed, 2 left); T33-T37 5 lenses, 31 findings (26/5; 21 fixed, 5 cut, 1 left); totals 105/67/35 agree with work/final_report_notes.md lines 117, 171, 231.",
+    "Replay figures against work/partial-i/log.txt: 560 blocks, 253 files, 2 patches, 220 commands, 3 differences, 0 fatal, 4210 passed, digest 40e382b971802299. The three repaired lines (T27 275, T34 501, T35 107) are in the text, and the claim that the digest does not cover the text as it stands is true.",
+    "Per-task unverified items: sum of len(unverified) over status/T00..T37.result.json = 300 = items_total. The document shows 280. The 20 omitted items are the 20 _OMIT keys in parts_close.CURATED, and the per-task differences (T04 1, T05 1, T06 2, T07 1, T08 1, T09 1, T13 1, T15 1, T16 1, T20 2, T27 1, T28 1, T29 1, T30 1, T32 1, T36 2, T37 1) match them one for one. All 20 are 'whole suite / commit / replay not run' or 'chat not renamed' items except T20 item 3.",
+    "Owner questions: 30 total (21 open, 4 default, 5 answered) against work/owner_decisions.txt and assembly/data/owner_questions.json. Numeric claims in Q-bodies: 60 segment values (retention.py _MAX_SEGMENT_VALUES = 60), docx part cap 20,000,000 (docx.py MAX_PART, inputs.py), 3 gate seeds (test_gate_seeds.py SEEDS = (44, 1, 2)), default ages (1, 7, 30) (header.py), 4,800 values/587 s and 60 x 20 values/21.5 s (work/review-T37/groups/G5.json, work/fixc_results.json), about 15 s per seed set (T33 and T13 records), 32 markers.",
+    "Contract facts in the glossary: 6 checks, 17 word classes, 9 battery rows, 7 data checks, cause kinds 6, fits 4, actions 7, kinds 5, repair cap 2 (3 calls) against contract 8.x and cli.py/repair.py. Slice 1 constants DEFAULT_MODEL = claude-opus-5-5, MAX_OUTPUT_TOKENS = 32,000 and the 'no credentials found' text against analyst-iv/proposers.py. Refinements 'Committed:' quotes grepped in design/contract base2 (all found).",
+    "Example count: examples.json (oracle-reuse) has 169 records, 5 with repeat_of, 164 distinct, which matches the 164 in Q1/T36/T37. Compared with the rules data (216 rows, 13 files): 162 of 164 records have a row with the same text, 161 with the same text and verdict (see F9). A scan of the contract section 8 tables for quoted sentences did not give the contract's 165 (the quote pattern was too crude to count, so I did not use it).",
+    "Quoted text and prose in front matter and closing: stale figures and wording searched with grep (4,136, 209 rows, 'stop value', ' 1 dependencies')."
+   ]
+  },
+  {
+   "lens": "THE OWNER READS IT",
+   "not_checked": [
+    "The bodies of 80-not-verified-tasks (about 71 KB) and the middle of the 39 task sections, beyond the owner-facing items I traced into them (T12, T25, T36 and the sections quoted above).",
+    "The 'Source' lines of each owner question (the integrator notes that provenance Source lines are not printed); I checked the sources only through owner_questions.json and the records.",
+    "zsh and Windows behaviour of the T38 commands (zsh is not installed here; no Windows machine).",
+    "Real console wording, prices and the spend-limit screen of the provider (not verifiable offline).",
+    "The timing claims in Q9 (21.5 s / 587 s) and Q19 (15 s); I did not re-measure them.",
+    "The behaviours described in Q14 and Q15 beyond the Q15 event-name example; the Q8 and Q15 examples were run, the others were checked against code only.",
+    "Any live command (no key, no network): the live proposer path, the token and call counts in a real run, and T38 Steps 4-5 after a successful run.",
+    "The sandbox test suite and the gate (forbidden); the 4,210-test count was checked by counting test files and functions' collected totals recorded in the plan, not by running the suite.",
+    "Whether contract revision 8's text (only in base2) already settles the T12 ratio defaults in finding O12."
+   ],
+   "checked": [
+    "Read the front matter (lines 1-490: title, Status, Goal, 'For the owner' box 13-106, Architecture, Environment, For the executor, Glossary 347-398, Index, How to review), the manual task T38 (115112-115410), the closing parts (Verification evidence, Decisions made while planning, Refinements, What is not verified 115799-116325) and 'Decisions for the owner' Q1-Q30 (116326-116840), as the owner would, with the box and glossary extracted to verify/owner/box.md and gloss.md.",
+    "Box numbers against the sandbox2 tree (read only): 45 src files / 15,912 lines, 78 test files / 28,643 lines, 23 data files, 4,210 tests all match. The Index 'Tests' column sums to 3,949 over 38 rows. The mutation table sums to 3,709 / 3,622 / 87.",
+    "Question counts: 21 open, 4 defaults, 5 answered, 30 in all, against data/owner_questions.json and the rendered list. The box's 12 answer rows match design section 2 (row 6 is cut before 'Cost told', as the box says).",
+    "T38 Step 1 (make_files.py + gen_retention.py) run in an empty folder printed exactly the quoted lines ('breakdown rows 490 retention rows 84 player-days 116229 ...' and 'rows 126 case rows compared 42 differences 0').",
+    "T38 pre-flight with env -i, a fresh HOME and no key printed 'analyst-iv-diagnose: error: no credentials found: run `ant auth login`, set ANTHROPIC_API_KEY, or use --replay' with exit 4 and wrote nothing. The `read -rs ANTHROPIC_API_KEY && export` plus `test -n` example prints 'a key is set in this shell' under bash. The Step 3 `run` function works up to the missing key (exit 4, runs.txt lines written). The Step 4 script's diagnosis.json keys (attempts, dropped, sentences, status) exist.",
+    "CLI flags and constants against cli.py and friends: --header --breakdown --retention --brief --changelog --players --current --base --no-model --replay --model --out --force exist; DEFAULT_MODEL = claude-opus-5-5, MAX_OUTPUT_TOKENS = 32000, DEFAULT_MAX_REPAIRS = 2; run_draft makes no model call after the repair loop, so '6 propose() calls per run, 30 in all' holds. The provenance string 'from a live model call; nothing was replayed.' exists (report.py:87). The two --no-model example commands in the not-verified list exit 0 on the case files.",
+    "Q-claims 'as built' against code: p_min printed with :.4f (gates.py 422/761, verify_gates.py:40); KIND_RULES defined in verify_binding.py and read by no check; RESERVED holds only the structural names; _RULES = D1..D19 (report.py:74); _MAX_SEGMENT_VALUES = 60; MAX_PART = 20_000_000; cohorts.py:239 raises for fewer than two tiles; MOVE_FLOOR = 1/10; Q23's ev3 'closed at condition 4' on set A matches the tests; the cli.py comment confirms an unwritable --out is found after the model calls (Q21). Q8's example (header declares D30, file holds 1 and 7) gives 'retention.ages declares D30, of which the retention file holds no row; list the ages that it holds', exit 2, and the fix line `retention.ages: 1, 7` runs (exit 0). Q15's example (event name 'Maintenance 02:00-04:00 UTC: servers moved') is accepted and printed as 'ev7 Maintenance 02', as the question says.",
+    "Q20's facts against rebase/RULES.md and rebase/ledger.md (4 failed, 1,189 passed): match. Every question raised by work/final_report_notes.md, work/relay.md and CONTRACT.md section 14 that I found maps to a Q (Q1-Q19, Q21, Q25); none is missing except the T12 defaults in finding 12.",
+    "Questions against the box, the glossary and the not-verified list for contradictions: found the 'plan runs on the recommended option' contradiction (finding 1) and the cut-line overclaim (finding 2). The T01 item 'Python 3.12.13' against the box's Python: the sandbox is 3.12.3 and matches the box and Tech stack; I did not reproduce a defect there.",
+    "Ledger size for the spend-limit question: with --no-model the case without changelog, players and brief gives 235 entries / 75,008 characters of JSON; the full case with all inputs gives 353 entries / 112,571 characters of JSON (JSON size, not the rendered prompt).",
+    "Tree hygiene: no file under sandbox2 or elsewhere in P2 (outside work/assemble2/verify/) is newer than my first output file, and `git status --short` in the repository is empty. My outputs are under verify/owner/."
+   ]
+  },
+  {
+   "lens": "THE EXECUTOR AND THE STRUCTURE",
+   "not_checked": [
+    "Did not run the project's test suite, ruff or the gate (forbidden), so I did not confirm that typing each task's commands after extraction reproduces the quoted outputs; that is the replay's job and no whole-plan replay is recorded.",
+    "Did not run T38 against a model (no key, no network); the Step 4 script was checked against the code's JSON keys and the Problem.line() format, not against a diagnosis.json written by a run, and the success-path messages of Step 3 were read from the code (diagnose.py _progress, cli.py status line), not produced.",
+    "Ran the extraction script with the machine's python3 (3.13), not 3.12, and git of this machine; no other platform or git version.",
+    "Did not read the bodies of the closing sections (Verification evidence, Decisions made while planning, Refinements, What is not verified, Decisions for the owner) or the glossary for the first-use link rule, and did not recompute their numbers (other lenses); only the numbers quoted in the executor part and the owner box were recounted.",
+    "Ran assemble.sh only in a copy (verify/p2copy, with sandbox2, work, baseline3, base2, rebase symlinked); the live install step and --repo were not run. Corruptions were tried on a copy of the built document, not through build_parts, so a corruption of a template or generated part was tested only for the hand-written part 00-title.md and the section files.",
+    "Did not evaluate the effect of merging main into HEAD beyond comparing file histories (git merge-tree would write objects into the repository); the claim that the README and ci.yml patches then apply rests on HEAD not having changed those two files since the merge base b4dccdfd and on the patches applying to main's versions (baseline3)."
+   ],
+   "checked": [
+    "Extraction script: copied the python block of 'For the executor' (document lines 254-341) to verify/extract_plan.py; it equals work/assemble2/extract_plan.py apart from the shebang. Ran it in a fresh copy of baseline3 (git init, plan placed at analyst-iv-diagnose/docs/plans/<name>): exit 0, 'file blocks 253, patches 2; 152 paths written or patched'. 151 of 151 sandbox2 project files are byte-identical (cmp), root README.md and .github/workflows/ci.yml equal sandbox2. The extra files are the plan, the 4 docs/design/case/*.py (T01) and tests/case/case_numbers.py (T36); after the plan's own rm commands the trees match exactly. Per-task form T00 prints exactly the document's example ('T00: 7 file, 1 patch' / '8 paths'). T00..T37 extracted one at a time give the same tree as the whole-plan run. T38 and T99 give 'no block found', exit 1.",
+    "Extraction edge cases: no argument prints the docstring, exit 1. Nonexistent plan path gives a Python traceback. Second whole-plan run in the same tree exits 1 at T00's patch ('patch does not apply (run it from the root of a fresh copy ...)') and the tree is byte-unchanged. Run from analyst-iv-diagnose/ or from an empty directory: exit 1 on the patch, but a nested analyst-iv-diagnose/analyst-iv-diagnose tree (T00's files) is left behind. Re-running T05 in a non-empty tree: exit 0 and a local edit appended to quality.py is silently overwritten.",
+    "Parsers: loaded tools/replay_plan.py parse() and the script's blocks() on the built document: 255 file/patch blocks each, identical (task, kind, path, body) sequences; none has task None. The replay parse gives T38 only 'text' (21) and 'other' (1) blocks with task None (the replay skips task None, TASK regex needs '## Task'), and the front matter's 8 bash blocks and 1 run block also task None, so none of T38 or the front matter can be executed by the replay. Every one of the 38 commit blocks is the single bash block of Step 6, starts with a subshell and cd to the toplevel, and its git add set equals the paths written by its task (T01/T36 add deleted files).",
+    "Index vs final.json, every column, with my own script (verify/idx_check.py): Step, Layer, Depends on, Part (cut), Risk equal for all 39 rows. Titles equal except T09 (known) and T25 (bold cut-line marker appended by design). Tests column equals collected_tests of status/Tnn.result.json for T00-T37 and sums to 3,949 as the preface says. Creates equals source_files+test_files for T00-T37. Changes equals modifies_existing, but see findings. Layer is strictly lower than the layer of every dependency; document order is topological; no section's 'Depends on.' paragraph names a task outside the index closure of its dependencies.",
+    "Links and headings: independent GitHub-style slug check of every '](#anchor)' outside fences and code spans: 672 fragment links, 0 broken, 375 headings, 375 unique anchors. The 4 relative file links resolve in the repository at HEAD. H2 order: 9 front headings, T00..T38 in final.json order (T38 as '## Manual task T38'), 5 closing H2 plus the H3 'Mutation evidence'; no foreign H2 among the tasks; T38 has Steps 1-6.",
+    "T38 against the built tree (extracted copy, installed CLI via PYTHONPATH, no key, no network): Step 1 commands print exactly the quoted two lines ('breakdown rows 490 retention rows 84 player-days 116229 -> ../../iv-live/case' and 'rows 126 case rows compared 42 differences 0'). The pre-flight under env -i prints the quoted message and '(exit code 4)'; 'nothing written' prints. The run() function and the five runs, typed as in T38, each end with exit 4 and write runs.txt as shown; a corrupted retention header gives status 2 before the credentials error, and an --out that holds results gives status 2 ('already holds results; use --force'), so the claim that the command reads and checks every file first holds. Flags, exit-status table and message strings of Step 3 match cli.py, repair.py and slice 1's proposers.py (401, HTTP, 'could not reach the API', cut-off, refusal, wrong structure, repair round, internal error). DEFAULT_MODEL claude-opus-5-5 and MAX_OUTPUT_TOKENS 32,000 match. Step 4 script keys (attempts/stage/answer/problems, dropped id/section/problems code) match report.py and Problem.line() '[CODE] where: message'. Step 5 greps print exactly 12/174/176/181 and root line 14; Step 6 grep finds the six '(9.1)' lines and the sed on a copy leaves none. No committed README/src/test text cites docs/design or docs/plans.",
+    "assemble.sh and its checks, in a copy of the assembler (verify/p2copy, sandbox2/work symlinked read-only): baseline run reproduces sha256 c8612e39... byte for byte. A scratch path in assembly/parts/00-title.md, the words 'the sandbox', a missing final newline, a missing part (00-title.md) and a missing section (T05.md) each make assemble.sh exit 1 and leave the installed hash unchanged; 'assemble.sh foo' exits 2 with usage.",
+    "Corruptions of a copy of the built document, run through grep (check 1), check_sections --latest-per-file, replay_plan --only-lint and lint_document (outputs in verify/corrupt/*.oN). CAUGHT: broken index link (c1), swapped T05/T06 (c2), commit command removed (c10: replay lint), dead file link (c11), Step 6 renamed (c12), T38 heading without 'Manual' (c15), duplicated index row (c16), a changed last quote of a file (c6, c6b: check_sections), a path typo in a file marker (c18: MISSING). NOT CAUGHT by any check: see findings (c3, c4, c5, c7, c8b, c9b, c13, c17, c19). c14 (an executable bash fence and a '$ ' run added inside T38) is correctly not executed by the replay.",
+    "Repository /home/user/ai-product-analytics-lab: git status --short empty and HEAD 0f35ba63 at start and at end. Nothing under sandbox2 or elsewhere in plan2 outside work/assemble2/verify/ was modified (find -newer against a marker taken before my first run: none).",
+    "Base paragraph against the real repository: 'git merge-base --is-ancestor 07c17df HEAD' exits 1; design and contract at HEAD say 'Status: revision 7'. baseline3/analyst-iv equals main 07c17df (git archive diff: no difference), .github identical. The T00 ci.yml patch passes git apply --check on HEAD's ci.yml; the T37 README patch fails on HEAD's README.md ('patch failed: README.md:11') because HEAD's root README predates main's analyst-iv row (HEAD did not change README.md or ci.yml since the merge base b4dccdfd, so a merge of main gives main's files).",
+    "Counts quoted in 'For the executor' recomputed: 253 file blocks, 150 distinct paths, 39 quoted more than once, 38 commits; 45 src files / 15,912 lines, 78 test files / 28,643 lines, 23 data files in the extracted tree (owner box)."
+   ]
+  }
+ ],
+ "repaired": {
+  "fixed": [
+   {
+    "id": "N1",
+    "how": "New generated mark readme_compare (parts_close._readme_compare) reads the counts the built README states (4,136 tests; 209 rows, 74 pass, 135 refuse; 487 forms) and sets them against the measured ones; the README-counts item of What is not verified now says which differ (tests 4,136 vs 4,210; rows 209 vs 216; 74 vs 77; 135 vs 139; forms agree) and that the plan leaves them as T37 quotes them. Root cause (T37 text) not fixable here, see not_fixed."
+   },
+   {
+    "id": "N2",
+    "how": "Mutation table column 'Tried on' says 'its own build' (not 'this tree') for tasks off the earlier base; part_mutation_table derives, from the sections' own file blocks/patches (parts_front._file_events), the 5 of 20 such tasks that created a source file a later task changes and says the plan does not show those changes stay refused; the same count goes into the 'Every mutation count' item of What is not verified."
+   },
+   {
+    "id": "N3",
+    "how": "front-index.md: the 3,949 vs 4,210 explanation is generated from the final tree (tests_by_file) and the sections: tests change in both directions (6 tasks collect more, 8 fewer than recorded; 11 tasks change test files an earlier task wrote); the generator raises if the test files the sections create do not add up to the collected count."
+   },
+   {
+    "id": "N4",
+    "how": "review_sections() now keeps handled (fixed+cut+left) and 'mostly refuted' counts; _review_text adds a generated sentence that for T33 to T37 the 27 handled items exceed the 26 confirmed because a cut item was a finding the skeptic had mostly refuted, and raises if the notes do not say so."
+   },
+   {
+    "id": "N5",
+    "how": "New early_review() reads the notes' early review of T07/T08 (5 lenses, 26 findings, 5 confirmed, 5 refuted, 16 nits); the Reviews text says T00 to T17 were not read in this way except those two, that the notes place it in the first build on the earlier base, say nothing of a second reading after the move, and that the file named for its dispositions was not found at assembly; the 'Every review was made by agents' item is adjusted."
+   },
+   {
+    "id": "N6",
+    "how": "close-decisions.md: removed 'and a stop value' (T38 has none)."
+   },
+   {
+    "id": "N7",
+    "how": "parts_close.counted() gives 'no/one/N nouns'; the dependencies mark uses it ('the package has one dependency')."
+   },
+   {
+    "id": "N8",
+    "how": "_base_paragraph rewritten: first command prints nothing when the commit is not in the history (so 'base ok' is missing, no exit status 1 claimed), the second still runs, plus a remedy (git merge of the commit, git fetch origin main as the way to get it, neither tried here)."
+   },
+   {
+    "id": "N9",
+    "how": "Q1 text now says 'almost each' sentence has a row and names the exceptions measured (D10 Pass and Fail sentence ending to 54.4%. has rows ending at D1.; a D13 Fail sentence has no row of its own text); the T36 not-verified item (CURATED, hash-guarded) no longer says 163 of 164: it names the D10 Pass and Fail sentences and a D13 Fail sentence and points to Q1."
+   },
+   {
+    "id": "O1",
+    "how": "Owner questions carry a new Built key (validated, in owner_questions.json schema); the table gains a 'The plan builds' column; render_question says what is built; the box and the intro count the 9 questions where the built option differs from the recommended one and link each; every non-answered question has an explicit Built line (labels '(as built)' where the built option is not the recommended one)."
+   },
+   {
+    "id": "O2",
+    "how": "Box 'The cut line' states the gap from T25's own limits line (D10, D13 in part and D19 have no code at the line while the report lists D1 to D19 as verified; nothing yet checks a ratio metric's mix or rate-effect sentence) and links Q17."
+   },
+   {
+    "id": "O3",
+    "how": "Owner box rewritten from 2.6x the limit to 1,086 words; new lint check 'owner' in lint_document.py enforces <= 1,100 words and no task id except T00, the last built task, the manual task and the cut-line task (decision F2); mutation-checked (1,108 words and a stray T12 are both reported)."
+   },
+   {
+    "id": "O4",
+    "how": "Box says the plan builds on main at commit 07c17df and that the branch must hold it, linking the Environment Base check, which now has the remedy (see N8). The commit-shape change itself is for the lead, see not_fixed."
+   },
+   {
+    "id": "O5",
+    "how": "Q29 (gap_tests, no record behind it) dropped from close-questions.md."
+   },
+   {
+    "id": "O6",
+    "how": "Q20 ledger moved to the defaults group with an Answer drawn from the design's list of newly owned modules (status default, Built recommended), so the open count is no longer overstated (20 open, 6 defaults, 4 answered)."
+   },
+   {
+    "id": "O7",
+    "how": "_cut_text uses the build tasks after the line (tasks_after_cut minus the manual task): '12 build tasks after the line add them, and the live run follows'."
+   },
+   {
+    "id": "O8",
+    "how": "Glossary rows Planner and Relation added; glossary links at first use in the box; T38.tpl.md gets a 'Which shell' bullet (type bash, check with echo \"$BASH_VERSION\", zsh/Windows not tried) and T38.md is re-expanded with tools/embed.py (verified in sync); _live_values refuses a T38 without the BASH_VERSION line."
+   },
+   {
+    "id": "O9",
+    "how": "New measure() entry ledger_case runs the built project's own case generators and the offline pipeline in a temp folder outside the sandbox: 353 ledger entries, 69,008 characters against the 400,000 limit; the box gives the figure and says tokens and cost were not measured and the console was not looked at."
+   },
+   {
+    "id": "O10",
+    "how": "Word-brief 'what would check it' rewritten with the command form that works (--no-model with --header; compare the brief paragraphs diagnosis.json holds as entries; the premise is read only in the live run); verified by running the project CLI on a two-paragraph .docx in a temp folder (exit 0 with --header, exit 5 without)."
+   },
+   {
+    "id": "O11",
+    "how": "The box no longer carries the bare-filename example command; its only commands are the key lines, which say where they run (a bash shell) and show the expected output."
+   },
+   {
+    "id": "O12",
+    "how": "New default question ratio_rest for the T12 ratio defaults (folded rest of a ratio dimension), and Q25 now names the eight contract families and the ninth, funnel (quality.py _ENTRY_FAMILIES)."
+   },
+   {
+    "id": "O13",
+    "how": "Planner defined in the glossary; a cost sentence added to the Recommended reason of the nine questions that lacked one."
+   },
+   {
+    "id": "F1",
+    "how": "Same repair as N8 (Base paragraph with the remedy and the second command still running)."
+   },
+   {
+    "id": "F2",
+    "how": "Index Creates/Changes/deletes are derived from the sections by _file_events (first full quote = creates, re-quote or patch = changes, '- Delete' lines = deletes); new lint 'rows' re-derives them from the document's own markers and Delete lines and compares each index row's Step, Layer, Depends on, Part and Risk with final.json."
+   },
+   {
+    "id": "F3",
+    "how": "New lint 'tree': every file of the built tree that is new, differs or is missing against PLAN_BASELINE must be written/patched by a block or named by a Delete line (checked clean; mutation of one marker path reported)."
+   },
+   {
+    "id": "F4",
+    "how": "New lint 'script' execs the extraction script from For the executor, compares its blocks() with replay_plan.parse for every task (a '>=' to '>' mutation is reported), then runs it in two copies of the baseline with git init: for the first task it must print what the document shows, without a task id every file it writes or patches must equal the file of the built tree (a path a later task deletes must be absent). It found a real case on first run (tests/case/case_numbers.py, deleted by a later task), handled."
+   },
+   {
+    "id": "F5",
+    "how": "Same 'rows' lint as F2 (cells against final.json and against the document's blocks; mutation checks of a wrong layer and a dropped creates path both reported). The Tests cell is not re-derived by lint: the generator raises unless the created test files add up to the collected 4,210."
+   },
+   {
+    "id": "F6",
+    "how": "assemble.sh check 1 and tools/replay_plan.py SCRATCH extended with /root/, /Users/, sandbox[0-9], baseline[0-9], base[0-9]/ (assemble.sh also .ccr and wf-/wf_ names); the lint MACHINE pattern now matches sandbox with a number. Before-copies in work/patches/L35/. The built document has 0 hits."
+   },
+   {
+    "id": "F7",
+    "how": "The box and a new item of What is not verified state, from a count the generator computes (104, equal to check_sections' 'superseded' figure), that earlier quotes of a path that a later task quotes again or deletes are compared with no tree."
+   },
+   {
+    "id": "F8",
+    "how": "For the executor: new bullets for a command whose output differs (expected differences listed; any other is a finding: stop, do not edit the plan, report task/step/command), for commits (set user.name/user.email; a rejecting hook is a finding), and what the no-id form and T00's order mean."
+   },
+   {
+    "id": "F9",
+    "how": "Extraction script: docstring says what it does, exits early with no .git or no plan file, validates paths, checks every patch (git apply --check) before writing any file; output lines unchanged."
+   },
+   {
+    "id": "F11",
+    "how": "_quoted_lines counts file blocks only (patch lines no longer counted as quoted file lines)."
+   }
+  ],
+  "not_reproduced": [],
+  "not_fixed": [
+   {
+    "id": "F10",
+    "why": "T09's heading and final.json differ (lint note, not a failure). Needs a file I may not edit: either change final.json's T09 title to 'Report: Markdown and JSON writer, with the fence and the repair loop it reads' (the section's words), or change the T09 section heading and its commit message to 'the data fence and the repair loop'. The index and the mutation table follow the heading, so the document is consistent."
+   },
+   {
+    "id": "N1 (root cause)",
+    "why": "The README that T37 writes still says 4,136 tests and 209/74/135 rows; the tree pins 77/139/216 and collects 4,210. The document now states the difference, but T37 is frozen. Lead: re-expand T37 with the final figures (README lines 12 and 156 of the built tree: 4,210 tests; 216 rows, 77 that must pass, 139 refused; forms stay 487) and re-run assemble.sh; the readme_compare text then reports agreement by itself."
+   },
+   {
+    "id": "O4 (commit shape)",
+    "why": "HEAD of the repository (0f35ba63) holds design/contract revision 7 and main's commit 07c17df is not an ancestor of it; the T37 README patch fails on HEAD's README but applies on main's. The lead must put revision 8 of the design and the contract in the same commit as the plan and merge 07c17df into branch main-88v6ax before the commit; the plan only states the requirement and the check."
+   }
+  ],
+  "assemble_exit": 0,
+  "lines": 116818,
+  "sha256": "b9f789d881adccc5f283977bb532eb82f7fefd0c1a48fe9f01e0d686d0b3e2ed",
+  "idempotent": true,
+  "notes": [
+   "Built document: assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md, 116,818 lines, sha256 b9f789d881adccc5f283977bb532eb82f7fefd0c1a48fe9f01e0d686d0b3e2ed (two successive bash assemble.sh runs, byte-identical). After it: check_sections --latest-per-file exit 0 (151 file blocks checked, 104 superseded, 0 problems); replay_plan --only-lint exit 0 (596 blocks parsed); lint_document PASS (39 task sections, 375 headings, 696 links; 1 note, the T09 heading, see not_fixed F10). 308 numbers recorded in numbers.json.",
+   "Tool changes (narrow): tools/replay_plan.py SCRATCH regex extended (before-copy work/patches/L35/replay_plan.py.before); assemble.sh check-1 grep extended (before-copy work/patches/L35/assemble.sh.before-L35). No other file under tools/ changed.",
+   "measure() (assembly/common.py, MEASURE_SCHEMA now 2) now runs the sandbox project's venv python with PYTHONDONTWRITEBYTECODE=1 in a temp folder under work/ (outside sandbox2) to size the case ledger; sandbox2 was not written (no file newer than the start of my edits) and the repository is clean (git status empty). lint_document.py check_script also copies baseline3 into temp folders under work/ and runs git init plus the extraction script there; the folders are removed afterwards.",
+   "New lint checks in assembly/lint_document.py: owner (words and task ids), rows, tree, script. Mutation evidence: 40 extra words or a stray T12 in the box, a wrong layer cell, a dropped creates path, a renamed file marker and '>=' to '>' in the extraction script were each reported; the unmutated document passes.",
+   "Word count of the box is 1,086 against the 1,100 limit; the lint counts every whitespace-separated token of the section, headings and code fences included.",
+   "Still unverified, and said so in the document: the whole plan has not been replayed as it stands (only parts); the 104 superseded quotes are compared with no tree; mutation counts of T00 to T17 are mostly from the earlier base and 5 of the 20 own-build tasks wrote a source file a later task changes; the Tests cell of the index is generated from the records and not re-derived by lint; the console wording, prices and tokens of the live run were not checked or measured; T38's bash requirement was not tried in zsh or on Windows."
+  ]
+ }
+}

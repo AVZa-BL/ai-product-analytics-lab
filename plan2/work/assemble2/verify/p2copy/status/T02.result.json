@@ -1,0 +1,731 @@
+{
+ "id": "T02",
+ "title": "The door: table reader, inputs and the copy-drift scan",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T02.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/inputs.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_reader_table.py",
+  "analyst-iv-diagnose/tests/test_inputs.py",
+  "analyst-iv-diagnose/tests/test_copy_drift.py"
+ ],
+ "collected_tests": 45,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "table reader: the csv module is not strict (an unterminated quote swallows the rest)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: cells are not cleaned",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: a blank row is kept as a row",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: rows are numbered from 0",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote] (and 6 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: the message of a broken record names the record before it",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: reading stops after the hundredth data row (a cap on rows)",
+   "caught_by": "test_a_table_is_read_to_its_end_whatever_its_size",
+   "caught": true
+  },
+  {
+   "change": "table reader: a table of more than 30 columns is refused (a cap on columns)",
+   "caught_by": "test_a_table_is_read_to_its_end_whatever_its_size",
+   "caught": true
+  },
+  {
+   "change": "table reader: the text is read by physical lines (StringIO without newline='')",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[lone-cr-and-no-final-newline]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the row of a broken record is the physical line (reader.line_num)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[text-after-a-closing-quote-is-reported-by-record] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: rows are numbered among the rows that are kept (blank rows do not count)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet]",
+   "caught": true
+  },
+  {
+   "change": "table reader: a row of empty cells is a row (blank means no cells at all)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: empty cells are dropped from a row",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: a refusal of the widths loses its list of problems",
+   "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them",
+   "caught": true
+  },
+  {
+   "change": "table reader: the message of a broken record names the physical line (reader.line_num)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[text-after-a-closing-quote-is-reported-by-record]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the message of a broken record has no closing words",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unterminated-quote]",
+   "caught": true
+  },
+  {
+   "change": "table reader: an empty cell becomes None",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[an-empty-cell-stays-in-its-place]",
+   "caught": true
+  },
+  {
+   "change": "table reader: a line break inside a cell becomes a space",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[blank-rows-are-left-out-and-a-quoted-line-break-is-kept]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the byte-order mark is kept",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands]",
+   "caught": true
+  },
+  {
+   "change": "table reader: NUL bytes are removed before the bytes are decoded",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[nul]",
+   "caught": true
+  },
+  {
+   "change": "table reader: bytes that are not UTF-8 are replaced before the bytes are decoded",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the bytes are decoded without decode_text (no refusal of bytes that are not UTF-8 or of a NUL)",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[not-utf-8] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: an empty file is not refused as empty",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[nothing-but-blanks-and-invisible]",
+   "caught": true
+  },
+  {
+   "change": "table reader: a header with no row below it is returned",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[header-only]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the header is not checked",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: the width of the rows is not checked",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: the rows come back in reverse",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands] (and 6 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: the table is named for something else",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[byte-order-mark-crlf-quoted-thousands] (and 6 more)",
+   "caught": true
+  },
+  {
+   "change": "table reader: a number written with a decimal comma is refused here",
+   "caught_by": "test_a_normal_export_is_kept_whole_whatever_its_wrapping[a-decimal-comma-and-an-id-column-are-kept-as-text]",
+   "caught": true
+  },
+  {
+   "change": "table reader: the field size limit of the csv module is raised for the whole process",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[field-over-the-csv-limit]",
+   "caught": true
+  },
+  {
+   "change": "table reader: a file with semicolons and no commas is read with the semicolon as its delimiter",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon]",
+   "caught": true
+  },
+  {
+   "change": "table reader: an unnamed column is given a name before the header is checked",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column]",
+   "caught": true
+  },
+  {
+   "change": "table reader: a repeated column name is made unique before the header is checked",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[repeated-column-name]",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: a refusal keeps 21 problems",
+   "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: the semicolon is no delimiter",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[semicolon] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: the tab is no delimiter",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: the pipe is no delimiter",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: a pipe in a header of several columns is refused",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: an unnamed column is named by its number",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: only a row that is too wide is refused",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[blank-rows-and-a-quoted-line-break-are-rows-of-the-sheet] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: a refusal quotes the last problem and not the first",
+   "caught_by": "test_a_file_with_many_bad_rows_lists_twenty_of_them (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: the letters of the columns are one off",
+   "caught_by": "test_a_file_that_cannot_be_read_exactly_is_refused[unnamed-column] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the table reader: the type of a row list is changed (no effect at run time)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: a key is written with a space before the colon",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: a key is written with a capital",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: the line that names the slice 1 file is gone",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: a definition that was adapted is listed as the same",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: a recorded hash is mistyped",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the table reader: a definition that slice 1 does not have is listed",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: a kept constant changes (_MAX_PROBLEMS)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: a kept function changes (_check_header)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: an adapted function changes (_filled_rows)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: the decorator of an adapted class changes (Table)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: the last line of a kept function changes (_column_letters)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's csv reader: a kept function is renamed (_refusal)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "door: a symbolic link is read",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-link-to-a-file]",
+   "caught": true
+  },
+  {
+   "change": "door: a directory is not named as one",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-directory] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the message for a directory is shortened",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-directory]",
+   "caught": true
+  },
+  {
+   "change": "door: the suffix is checked before the link and the directory",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-directory]",
+   "caught": true
+  },
+  {
+   "change": "door: an OSError of the link or directory check is not an InputError",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-name-too-long-to-look-up]",
+   "caught": true
+  },
+  {
+   "change": "door: a header is read from a Word file too",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-header-is-not-read-from-a-word-file]",
+   "caught": true
+  },
+  {
+   "change": "door: a brief is read from a CSV file too",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-brief-is-not-read-as-a-table]",
+   "caught": true
+  },
+  {
+   "change": "door: a table is read from a text file too",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-table-is-read-from-a-csv-file-only]",
+   "caught": true
+  },
+  {
+   "change": "door: the limit for a CSV file is 25,000,000",
+   "caught_by": "test_a_file_over_its_limit_is_refused_without_being_read",
+   "caught": true
+  },
+  {
+   "change": "door: the limit for a Word file is 25,000,000",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over]",
+   "caught": true
+  },
+  {
+   "change": "door: the limit for a text file is 25,000,000",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]",
+   "caught": true
+  },
+  {
+   "change": "door: a CSV file is called a table in a refusal",
+   "caught_by": "test_a_file_over_its_limit_is_refused_without_being_read",
+   "caught": true
+  },
+  {
+   "change": "door: a Word file is called a document in a refusal",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over]",
+   "caught": true
+  },
+  {
+   "change": "door: a text file is called a note in a refusal",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-text-file-one-byte-over]",
+   "caught": true
+  },
+  {
+   "change": "door: the note of the pictures counts the facts",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "caught": true
+  },
+  {
+   "change": "door: the note of the pictures does not name the file",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "caught": true
+  },
+  {
+   "change": "door: a table that its reader refuses is left out of the result",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-table-that-its-reader-refuses]",
+   "caught": true
+  },
+  {
+   "change": "door: a Word file that its reader refuses is left out of the result",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-that-its-reader-refuses]",
+   "caught": true
+  },
+  {
+   "change": "door: a text file that its reader refuses is read as empty",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]",
+   "caught": true
+  },
+  {
+   "change": "door: a file that is not regular is read (a pipe)",
+   "caught_by": "test_a_pipe_is_refused_and_not_waited_for",
+   "caught": true
+  },
+  {
+   "change": "door: a file of exactly the limit is refused",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read]",
+   "caught": true
+  },
+  {
+   "change": "door: a file one byte over the limit is read",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the bytes are read before the size is compared",
+   "caught_by": "test_a_file_over_its_limit_is_refused_without_being_read",
+   "caught": true
+  },
+  {
+   "change": "door: an empty file is left to its reader",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[empty]",
+   "caught": true
+  },
+  {
+   "change": "door: no name is refused for its characters",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-control-character] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "door: only the listed characters of a name are refused",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-control-character] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "door: only the control, format and surrogate characters of a name are refused",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-quote]",
+   "caught": true
+  },
+  {
+   "change": "door: two files of one name are read",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[two-inputs-with-one-name]",
+   "caught": true
+  },
+  {
+   "change": "door: names are compared with their folders (two files of one name in two folders are read)",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[two-inputs-with-one-name]",
+   "caught": true
+  },
+  {
+   "change": "door: an OSError of the stat or the read is not an InputError",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[not-there]",
+   "caught": true
+  },
+  {
+   "change": "door: the message of a size limit has no thousands separator",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "door: any role reads any kind of file",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[no-extension] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "door: a suffix in capitals is not read",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: a refusal for a suffix lists every suffix and not the role's",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[no-extension] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "door: a refusal for no suffix says nothing of it",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[no-extension]",
+   "caught": true
+  },
+  {
+   "change": "door: the roles are read in the order they are given",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the files are checked one at a time, each read before the next is looked at",
+   "caught_by": "test_a_path_that_cannot_be_used_is_refused_before_any_file_is_parsed",
+   "caught": true
+  },
+  {
+   "change": "door: the text of a Word brief is left out",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[word] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the text of a header and of a brief is empty",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-text-file-of-exactly-the-limit-is-read] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the text of a header is trimmed",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the text of a header has its line ends normalised",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the lines of a header become facts",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the paragraphs of a text brief are not read",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown]",
+   "caught": true
+  },
+  {
+   "change": "door: the facts of a Word brief are not kept",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[word] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the facts are given in the reverse of the file's order",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the ledger is numbered from the facts in reverse",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: a Word file with no picture is noted",
+   "caught_by": "test_only_the_roles_that_are_given_are_in_the_result",
+   "caught": true
+  },
+  {
+   "change": "door: the note of a picture is worded otherwise",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[word]",
+   "caught": true
+  },
+  {
+   "change": "door: a table is keyed by its file name",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the ledger is empty",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the record holds the hash of the name",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: the record holds the length of the name",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: every record is a table",
+   "caught_by": "test_the_six_roles_become_records_tables_texts_and_one_ledger[markdown] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: the advice of a size refusal is shortened",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-word-file-one-byte-over] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a less-than sign is allowed in a name",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a greater-than sign is allowed in a name",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a backslash is allowed in a name",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a quote is allowed in a name",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-quote] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a control character is allowed in a name",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-control-character] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: an invisible format character is allowed in a name",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: a surrogate is allowed in a name",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "door: a control character is allowed in a name (at the use, not in the constant)",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-control-character]",
+   "caught": true
+  },
+  {
+   "change": "door: an invisible format character is allowed in a name (at the use, not in the constant)",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[an-invisible-format-character]",
+   "caught": true
+  },
+  {
+   "change": "door: a surrogate is allowed in a name (at the use, not in the constant)",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[a-byte-that-is-not-utf-8]",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: the record of a file gets a field of its own",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "copy of the door: the message of an unreadable file is shortened",
+   "caught_by": "test_a_bad_input_refuses_the_whole_run[not-there] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "header of the door: a recorded hash is mistyped",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the door: a definition that slice 1 does not have is listed",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the door: the header starts after the thirtieth line",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "header of the door: the header is deleted",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: a kept constant changes (_SPLIT)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: an adapted table changes (the suffix of a picture)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: an adapted table changes (the limit of a CSV file)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: the decorator of a kept class changes (_File)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: the last line of a kept function changes (_cannot_read)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: an adapted function changes (read_inputs)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "slice 1's door: a kept constant changes (_FORGEABLE)",
+   "caught_by": "test_nothing_that_slice_1_changed_or_a_copy_edited_goes_unseen",
+   "caught": true
+  },
+  {
+   "change": "tests: the conftest.py of the project is edited",
+   "caught_by": "test_a_support_module_of_the_tests_that_slice_1_has_too_is_slice_1s_byte_for_byte",
+   "caught": true
+  },
+  {
+   "change": "tests: the conftest.py of slice 1 is edited",
+   "caught_by": "test_a_support_module_of_the_tests_that_slice_1_has_too_is_slice_1s_byte_for_byte",
+   "caught": true
+  },
+  {
+   "change": "tests: tests/__init__.py is not empty",
+   "caught_by": "test_a_support_module_of_the_tests_that_slice_1_has_too_is_slice_1s_byte_for_byte",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "test_reader_table.py rows `tab` and `pipe` of the refusal table: their words are in `_DELIMITERS`, a `same` definition that the drift scan holds byte for byte; the semicolon row stays for the others. Evidence: 'the tab is no delimiter' and 'the pipe is no delimiter' were refused by their row and the drift test in the first campaign (93 changes) and by the drift test alone after the cut; the final campaign (134 changes) refuses all.",
+  "test_reader_table.py row `a-pipe-in-a-header-of-several-columns` of the export table: the one change it refused besides the drift test was a change to `_check_header` (`same`), which the drift test refuses alone.",
+  "test_reader_table.py row `header-and-cells-are-cleaned` of the export table: its cleaning of cells moved into the decimal-comma row; 'cells are not cleaned' is still refused by two rows (a-decimal-comma-and-an-id-column-are-kept-as-text, nothing-but-blanks-and-invisible).",
+  "test_inputs.py rows `a-backslash`, `a-less-than-sign` and `a-greater-than-sign`: the same constant (`_FORGEABLE`, `same`) as the kept quote row; every change to the constant is refused by the drift test and the quote row, and 'only the control, format and surrogate characters of a name are refused' by the quote row.",
+  "test_inputs.py row `a-csv-file-one-byte-over`: the CSV kind shares its code with the Word and text rows; 'a file one byte over the limit is read' and 'the size message has no thousands separator' are still refused by the Word row, the text row and the test that shows that a file over its limit is not read (a CSV file).",
+  "test_inputs.py case `a-table` of the test that a role not given is not in the result (now `test_only_the_roles_that_are_given_are_in_the_result`, one case, a Word brief): 'a table is keyed by its file name' is still refused by both rows of the six-roles test.",
+  "test_copy_drift.py: the walk over `tests/` for headers was removed from the scan: no test copy carries a header and no test reached the branch (the whole-file test holds the support modules)."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "The counts of definitions in the task text (5 kept, 9 adapted, 2 dropped) are not those of the finished files. inputs.py keeps 5 of slice 1's definitions (_SPLIT, _FORGEABLE, _NOT_TEXT, _File, _cannot_read), adapts 7 (Kind, SUFFIX_KINDS, _LIMITS, Inputs, _load, _load_one, read_inputs) and drops 4 (_MAX_CHARACTERS, _MAX_IMAGES, _SMALLER, _check_amount); table.py keeps 7 of csv.py's (_MAX_PROBLEMS, _Rows, _DELIMITERS, _check_header, _check_widths, _refusal, _column_letters), adapts 2 (Table, _filled_rows) and drops 13 (the two caps, the per-player classification, the dataset text and their constants). Role, ROLES and READER_OF are new.",
+  "A Word brief's texts['brief'] is the empty string with its key present (the contract's table names texts['brief'] for the brief and is silent on a Word one), so that a later step can tell a Word brief from no brief.",
+  "`Table` is slice 1's class with its docstring extended (the row numbering), so it is listed under adapted and not same; its fields and their order are the stub's.",
+  "No tests/docx_builder.py: the Word files are built inside test_inputs.py by the helper `word()` (python-docx, which slice 1 brings), because nothing else in the task needs one.",
+  "The drift scan is two tests (the definitions of the copies under src/, and the whole-file rule for the support modules of tests/), walks src/ only, and words its failure as the design does (slice 1's `<name>` changed ...: port the change or update the hash).",
+  "The red output has one machine-specific line normalised with sed (the importlib path becomes /usr/lib/python3.12/importlib/__init__.py:90); the rest is raw.",
+  "The door's reader-refusal row uses a width refusal and not the semicolon one, so that the semicolon row of the reader's tests is the only test of that message.",
+  "The chat was not renamed: this is one step of a workflow, and its parent session decides when the whole is done."
+ ],
+ "notes_for_later_tasks": [
+  "A later copy under src/ needs only a header in its first 30 lines: one `# copy: analyst-iv/src/analyst_iv/<file>` line and any number of `# same: name=hash8 ...` and `# adapted: name=hash8 ...` lines. hash8 is the first 8 hex digits of the sha256 of slice 1's source lines of the definition, from its first decorator or `def` line to end_lineno (a module constant: its assignment, with a trailing comment on the same line); `definitions` and `digest` in tests/test_copy_drift.py are the exact recipe, and the test finds the copy by walking src/**/*.py.",
+  "A copy of a slice 1 test file has no header and is not watched. A support module of tests/ that slice 1 has too and that is not named test_*.py (blanks.py and schemas.py, later) must stay byte-identical to slice 1's or the second drift test fails: quote it with @@COPY@@ and an empty diff.",
+  "If a `same` definition is later moved to `adapted` (in particular _DELIMITERS, _check_header, _FORGEABLE), put back the rows that stood for its members: tab, pipe, a pipe in a longer header, backslash, < and > (their evidence is in work/T02/mutation_log.run1.json).",
+  "read_inputs takes a Mapping[Role, str | Path] and returns Inputs(records in ROLES order, facts, ledger, tables, texts, notes). texts has no 'header' key when no header was given, texts['brief'] is '' for a Word brief, and notes hold '<name>: N picture(s) not read'. The ledger holds the brief's facts only: the header's lines, the computed families and the 400,000-character limit on the rendered ledger are the pipeline's.",
+  "Table keeps no row numbers: a typed reader that cites 'row <n>' by position (index + 2) names the sheet's row only when no blank row comes before it. If sheet numbers are needed, Table needs a field and the stub changes.",
+  "read_table has no cap on rows or columns and judges no number: a comma decimal, a percent or a date that is not ISO reaches the typed reader as text, and the typed reader refuses it with its own phrase (contract 2.2).",
+  "The helpers `make` and `word` of tests/test_inputs.py are local to that file; a later test that needs a Word file or a sparse file builds its own."
+ ],
+ "unverified": [
+  "What the copied helpers (_check_header, _check_widths, _refusal, _column_letters, _cannot_read, the name check) do beyond their wiring rests on the drift scan, which holds them to slice 1's byte for byte, and on slice 1's own tests, which were not run here.",
+  "decode_text, clean_text, read_text and read_docx are imported from slice 1 and not re-tested: the handling of a NUL, of bytes that are not UTF-8 and of a byte-order mark, and the Word reader's refusals, are theirs; the tests only show that the door and the reader pass them through.",
+  "The 134 changes are hand-made and not exhaustive (no mutation tool was run); each of the 45 tests is the only failing test for at least one of them, and a change that was not thought of may survive.",
+  "The messages of the csv module (three rows) are those of Python 3.12; the two sparse files of 20 million bytes, the name of 300 characters (ENAMETOOLONG) and the named pipe assume Linux or macOS. Nothing was run on another version or system.",
+  "The one machine-specific line of the red output (the importlib path) was normalised by sed.",
+  "The CI job on GitHub's runners was not run. The scaffold's boundary tests (27) were run on a private copy that held the five files, and passed; they were not run in the shared sandbox.",
+  "Line coverage (all lines of both sources run) comes from a sys.monitoring script, since no coverage tool is installed; module-level lines run at import before the monitoring began count as run.",
+  "A definition left out of a header is unwatched by design: a change in a part that a copy did not keep does not fail the scan."
+ ]
+}

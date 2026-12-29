@@ -245,35 +245,32 @@ def goal(ctx) -> str:
 # -------------------------------------------------------------------------------------------------- 12-for-the-owner
 
 
-def _answers_table(ctx) -> tuple[str, str]:
-    rows = ctx.design_table("2.")
-    out = ["| Question (design 2) | Decided |", "| --- | --- |"]
-    cut_note = ""
-    for decision, choice in rows[1:]:
-        if not re.match(r"\d+\. ", decision):
-            continue  # the first row is the owner's frame for the whole design, not one of the numbered answers
-        if "**Cost told" in choice:
-            choice = choice.split("**Cost told", 1)[0].rstrip()
-            cut_note = "; row 6 stops before the cost that the design tells, which it lists in full"
-        out.append(f"| {_cell(decision)} | {_cell(choice)} |")
-    return "\n".join(out), cut_note
+def _g(label: str) -> str:
+    """A link of a word to the glossary."""
+    return anchor_link(label, GLOSSARY)
+
+
+def _decided_text(ctx) -> str:
+    rows = [r for r in ctx.design_table("2.")[1:] if re.match(r"\d+\. ", r[0])]
+    n = _num(ctx, "design_decisions_n", len(rows), "numbered rows of the design's table of decisions already made with the owner")
+    return f"Your {n} decisions of design 2 stand, and the plan builds each as the design states it."
 
 
 def _questions_block(ctx) -> str:
+    import parts_close
+
     qs = ctx.owner_questions()
     n = {k: sum(q["status"] == k for q in qs) for k in ("open", "answered", "default")}
     total = _num(ctx, "questions_total", len(qs), "entries of assembly/data/owner_questions.json")
     cnt = {k: _num(ctx, f"questions_{k}", v, f"entries of owner_questions.json with status {k}") for k, v in n.items()}
-    head = (f"**Questions for you** ([*{OWNER_QUESTIONS}*](#{common.slug(OWNER_QUESTIONS)})): {total} in all, "
-            f"{cnt['open']} open, {cnt['answered']} answered by you and {cnt['default']} taken as a default that you may veto.")
-    open_qs = [q for q in qs if q["status"] == "open"]
-    if not open_qs:
-        return head + " Nothing is open: the plan can be applied as it stands."
-    rows = ["| Question | In short | The plan runs on |", "| --- | --- | --- |"]
-    for q in open_qs:
-        rows.append(f"| {anchor_link(q['id'], q['heading'])} | {_cell(q['summary'])} | {_cell(q['recommended'])} |")
-    return (head + " While a question is open the plan runs on the recommended option; the options and what each costs "
-            "are under its heading.\n\n" + "\n".join(rows))
+    differ = [q for q in qs if q["status"] != "answered" and q["built"] != q["recommended"]]
+    n_differ = _num(ctx, "questions_differ", len(differ), "questions of owner_questions.json whose built option is not the recommended one")
+    head = (f"[*{OWNER_QUESTIONS}*](#{common.slug(OWNER_QUESTIONS)}) holds {total} questions: {cnt['open']} open, "
+            f"{cnt['default']} defaults that the plan took and you may veto, {cnt['answered']} answered by you. "
+            "Each lists its options with their costs, its recommendation and what is built until you decide.")
+    if not differ:
+        return head
+    return (head + f" For {n_differ} of them the plan builds an option other than the recommended one: " + ", ".join(anchor_link(q["id"], q["heading"]) for q in differ) + ".")
 
 
 def _not_in_plan(ctx) -> str:
@@ -282,10 +279,7 @@ def _not_in_plan(ctx) -> str:
     for needle in ("semantic layer", "SQL", "Excel"):
         if needle not in section:
             raise ValueError(f"design 14 no longer names {needle!r}")
-    return ("A semantic layer (named metric and dimension definitions in place of the header's keys; your note of "
-            "2026-12-02, not designed here), read-only SQL (slice 2b, a separate step) and Excel, and everything else "
-            "that design 14 lists as out of scope. The plan builds design 12 from its first build step to its last "
-            "and nothing after it.")
+    return "A semantic layer, read-only SQL, Excel and the rest of what design 14 lists as out of scope."
 
 
 def _unbuilt_rows(ctx) -> str:
@@ -293,47 +287,54 @@ def _unbuilt_rows(ctx) -> str:
     return ctx.num("cut_unbuilt_rows", "rows " + m.group(1), "design 12, the sentence on the owner's answers that stay unbuilt at the cut line")
 
 
+def _cut_gap(ctx) -> str:
+    """What the cut task's own limits say about the rules without code at the line, read from its section."""
+    import parts_close
+
+    c = ctx.cut
+    text = (common.SECTIONS / f"{c.last_task}.md").read_text(encoding="utf-8")
+    m = re.search(r"^- At the cut line the rules (.+?) have no code, and `diagnosis\.json` still lists D1 to D(\d+) as verified", text, re.M)
+    if not m:
+        raise ValueError(f"{c.last_task} no longer says which rules have no code at the cut line")
+    rules = re.sub(r" \([^)]*\)", "", m.group(1))
+    last = _num(ctx, "cut_rules_listed", int(m.group(2)), f"the limits of {c.last_task}: the last rule that diagnosis.json lists as verified at the cut line")
+    return (f"The rules {rules} (D13 in part) have no code at the line, yet the report lists D1 to D{last} as verified "
+            f"({parts_close.question_mark(ctx, 'q_cutline')}): for a ratio metric, nothing yet checks a sentence about its mix or rate effect.")
+
+
 def _cut_text(ctx) -> str:
     c = ctx.cut
-    est_total, est_before = ctx.n("est_source_lines_total"), ctx.n("est_source_lines_before_cut")
-    share = _num(ctx, "cut_share_percent", round(100 * est_before.value / est_total.value),
-                 "est_source_lines of the tasks before the cut over all tasks (estimates of final.json), rounded")
+    after = _num(ctx, "cut_build_after", ctx.n("tasks_after_cut").value - ctx.n("tasks_manual").value,
+                 "tasks of final.json after the cut line, less the manual one")
     return (f"After {_num(ctx, 'cut_task', c.last_task, 'last task before the cut line')} (step "
             f"{ctx.n('cut_step')}), the first {ctx.n('tasks_before_cut')} tasks, the work can stop with a complete tool: "
             f"{c.gives}. It has no change log, no lifecycle of players, no retention and no product action (design 12); "
-            f"the {ctx.n('tasks_after_cut')} tasks after the line add them, and the live run. At the line "
-            f"{ctx.n('cut_examples')} of the contract's {ctx.n('examples_final')} example sentences and "
-            f"{ctx.n('cut_battery')} of its {ctx.n('battery_total')} battery rows pass, and the tasks before it are about "
-            f"{share}% of the plan's estimated source lines (an estimate made while planning, not a measurement). "
-            f"Design 12 notes that your answers in {_unbuilt_rows(ctx)} above stay unbuilt if the plan stops at the line.")
+            f"the {after} build tasks after the line add them, and the live run follows. At the line "
+            f"{ctx.n('cut_examples')} of the contract's {ctx.n('examples_final')} {_g('example sentences')} and "
+            f"{ctx.n('cut_battery')} of its {ctx.n('battery_total')} battery rows pass. "
+            f"{_cut_gap(ctx)} Design 12 notes that your answers in {_unbuilt_rows(ctx)} of design 2 stay unbuilt if the plan stops there.")
 
 
 def _unverified_items(ctx) -> list[str]:
     f = _facts(ctx)
     items = [
-        "**No model has been called.** Every model answer in the tests is a saved replay or a stand-in made for the "
-        "test, and the tests can reach neither a network nor a key. How a real model writes on these inputs, how often "
-        "its sentences pass the checks and how many repairs a run needs are unknown until the live run; slice 1's live "
-        "call, which this package inherits, has not been run either (design 15).",
-        "**No real data.** Every file is synthetic (the case \"Tiny Kingdoms\"). The behaviour of the usual-range check "
-        "on your metrics is unknown, its parameters are proposals tested on planted inputs only, and the shapes of real "
-        "exports (lag, definitions, crossed dimensions) are guesses (design 15).",
+        "**No model has been called.** The tests use saved replays and stand-ins, with neither a network nor a key: how a "
+        "real model writes on these inputs, how often its sentences pass the checks and how many repairs a run needs are "
+        "unknown until the live run.",
+        "**No real data.** Every file is synthetic: the usual-range check, its parameters and the shapes of real exports "
+        "are untried on your metrics.",
         f"**The word lists have never met a model.** How often the "
-        f"{_num(ctx, 'word_classes', f['word_classes'], 'rows of the table of contract 8.4')} word classes refuse a "
-        "sentence that a person would keep is unmeasured, and a paraphrase that uses no listed word passes (contract 8.7 "
-        "asserts two such sentences, and 8.8 lists the classes that still pass). A person reads every model-written "
-        "section: code guarantees the figures, the cites, the bindings and the listed words only.",
-        "**The product-action gate protects less than it looks.** Condition 7 does not read the cause: it asks, for every "
-        "rival the data do not rule out, for a sentence that recommends reading that rival, so a product action that "
-        "passes the gate is still a test to run and never a finding about cause (design 15).",
+        f"{_num(ctx, 'word_classes', f['word_classes'], 'rows of the table of contract 8.4')} {_g('word classes')} refuse a "
+        "sentence that a person would keep is unmeasured, and a paraphrase that uses no listed word passes.",
+        f"**The product-action {_g('gate')} protects less than it looks.** A product action that passes is still a test to "
+        "run, never a finding about cause.",
         f"**Built and run on Linux with Python {_num(ctx, 'python_run', ctx.measured['python'], 'python of the measurement')}"
-        " only.** The CI job has never run on GitHub: its patch was applied to a copy of main's workflow file and the result parsed as YAML, "
-        "and nothing was run on another platform.",
+        " only.** The CI job has never run on GitHub.",
     ]
     if ctx.replay is None:
-        items.append("**No whole-plan replay is recorded** in this plan: each task's outputs were recorded as the task was "
-                     "built, and nothing here shows that the whole plan, typed into a fresh copy of the repository in "
-                     "order, gives the same result.")
+        items.append("**No replay of the whole plan, as it stands, is recorded.** It was replayed in parts "
+                     f"([*Replays*](#replays) says what each covered), and nothing shows that all of it, typed in order into a "
+                     "fresh copy of the repository, gives the same result.")
     return items
 
 
@@ -342,15 +343,27 @@ def _built_text(ctx) -> str:
     ids = _task_ids(ctx)
     if set(none) != {ids["first"]}:
         raise ValueError(f"expected only the first task to have no red run, got {none}")
-    exceptions = _plain_list(none + shell)
+    exceptions = _num(ctx, "tasks_no_red_run", len(none + shell), "tasks of the sections with no red run or with shell checks in place of one")
     return (f"Analyst's IV Diagnose, slice 2, as the plan quotes it: {ctx.n('source_files')} source files with "
             f"{ctx.n('source_lines')} lines, {ctx.n('test_py_files')} test files with {ctx.n('test_py_lines')} lines "
             f"that collect {ctx.n('tests_collected')} test cases (a case is one row of a test) and "
-            f"{ctx.n('test_data_files')} test data files, written test-first in every task but {exceptions} (the executor's "
-            "notes say why). One command, `analyst-iv-diagnose diagnose`, with one flag for each input and an output "
-            "folder: it writes `diagnosis.md` and `diagnosis.json`. A model writes every section; code recomputes every "
+            f"{ctx.n('test_data_files')} test data files, written test-first in every task but {exceptions} (their "
+            "sections say why). One command, `analyst-iv-diagnose diagnose`, with one flag for each input and an output "
+            "folder, writes `diagnosis.md` and `diagnosis.json`. A model writes every section; code recomputes every "
             f"figure and checks every sentence. The tests run the contract's {ctx.n('examples_final')} example sentences "
-            f"and its {ctx.n('battery_total')} battery rows through the checks, each against the verdict that the contract gives.")
+            f"and its {ctx.n('battery_total')} battery rows through the checks.")
+
+
+def _earlier_base_text(ctx) -> str:
+    """How many of the changes were tried on the earlier, larger base (the records of the first tasks): the box must not
+    say that all of them were tried against the tree that the plan builds."""
+    import parts_close  # the same reading of the build notes as the mutation table (part 61)
+
+    span, again = parts_close._heavy_range(ctx)
+    n = sum(len(ctx.results[t].mutations) for t in span if t in ctx.results)
+    return (f"{_num(ctx, 'mutations_earlier_base', n, 'entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base')} "
+            "of them, those of the first tasks, were tried on an earlier, larger base, only some again on this tree; the "
+            "others when their own task was built, and later tasks changed some of those files")
 
 
 def _checked_text(ctx) -> str:
@@ -359,11 +372,12 @@ def _checked_text(ctx) -> str:
         raise ValueError("the newest gate output is not a pass: the box would say more than it shows")
     secs = _num(ctx, "suite_seconds", round(gate["seconds"]), "seconds of the pytest line of the newest gate output")
     text = (f"On the finished tree, `python -m pytest -q` passed {ctx.n('gate_passed')} tests in {secs} seconds and "
-            "`ruff check src tests` was clean: once, on one machine. Every quoted file is compared with the file of that "
-            "tree when the plan is assembled, and the quoted outputs are the real outputs of the commands, with paths and "
-            f"durations normalised. {ctx.n('mutations_total')} deliberate changes to the code were tried against the "
-            f"tests and {ctx.n('mutations_caught')} were refused by at least one test ([*{EVIDENCE}*](#{common.slug(EVIDENCE)}))."
-            )
+            "`ruff check src tests` was clean: once, on one machine. The last quote of every file is compared with the file "
+            f"of that tree when the plan is assembled; the {superseded_num(ctx)} "
+            "quotes of a file that a later task quotes again or deletes are not. "
+            f"{ctx.n('mutations_total')} deliberate changes to the code were tried against the tests of each task and "
+            f"{ctx.n('mutations_caught')} were refused by at least one test; "
+            f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)})).")
     if ctx.replay:
         r = ctx.replay
         text += (f" A whole-plan replay on {r['date']} typed the files and commands of "
@@ -377,18 +391,19 @@ def _checked_text(ctx) -> str:
 
 
 def _base_text(ctx) -> str:
-    return ("The plan builds on slice 1 as it stands on main (see [Environment](#environment), *Base*); if slice 1 changes, "
-            "the files adapted from its plan tree may need re-basing by hand.")
+    f = _facts(ctx)
+    commit = _num(ctx, "base_commit", f["base_commit"], "the commit of main named in the history of the base tree")
+    return (f"The plan builds on slice 1 as it stands on main at commit `{commit}`; your branch must hold that commit "
+            "before the first task ([Environment](#environment), *Base*, has the check).")
 
 
 def owner(ctx) -> str:
     first, last, last_built, manual = _ids(ctx)
-    table, note = _answers_table(ctx)
     live = ctx.fill("front-live-run", _live_values(ctx))
     return ctx.fill("front-owner", {
         "built_text": _built_text(ctx), "first_task": first, "last_built": last_built, "manual_task": manual,
-        "base_text": _base_text(ctx), "checked_text": _checked_text(ctx), "answers_note": note,
-        "answers_table": table, "questions_block": _questions_block(ctx), "not_in_plan": _not_in_plan(ctx),
+        "base_text": _base_text(ctx), "checked_text": _checked_text(ctx), "decided_text": _decided_text(ctx),
+        "questions_block": _questions_block(ctx), "not_in_plan": _not_in_plan(ctx),
         "cut_text": _cut_text(ctx), "unverified_list": "\n".join(f"- {i}" for i in _unverified_items(ctx)),
         "live_run": live,
     })
@@ -399,10 +414,6 @@ def _live_values(ctx) -> dict:
     example is the command that the task types; a command that is not there fails the build."""
     f = _facts(ctx)
     _, _, _, manual = _ids(ctx)
-    exits = f["exit"]
-    for need in ("ok", "trimmed", "model"):
-        if need not in exits:
-            raise ValueError(f"cli.py has no EXIT_{need.upper()}")
     text = (common.SECTIONS / f"{manual.value}.md").read_text(encoding="utf-8")
     key = re.search(r"^read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY\n"
                     r"test -n \"\$ANTHROPIC_API_KEY\" && echo \"([^\"]+)\"$", text, re.M)
@@ -414,22 +425,22 @@ def _live_values(ctx) -> dict:
         raise ValueError(f"sections/{manual.value}.md holds no run")
     if f["default_model"] not in run.group(0):
         raise ValueError("the run command of the manual task names another model than slice 1's default")
+    if "BASH_VERSION" not in text:
+        raise ValueError(f"sections/{manual.value}.md no longer tells how to check that the shell is bash")
     repairs = _num(ctx, "repairs_max", f["repairs_max"], "DEFAULT_MAX_REPAIRS of repair.py")
     calls = _num(ctx, "model_calls_max", 2 * (1 + f["repairs_max"]),
                  "two model stages (premise, draft), each one call and at most DEFAULT_MAX_REPAIRS repairs")
     runs_n = _num(ctx, "runs_count", runs, "lines 'run NAME ...' of the manual task's section")
+    ledger = ctx.measured["ledger_case"]
     return {
         "manual_task": manual, "runs_count": runs_n,
         "runs_calls_max": _num(ctx, "runs_calls_max", runs * calls.value, "runs of the manual task times calls per run"),
-        "key_commands": "\n".join(key.group(0).split("\n")[:2]),
-        "key_set_output": key.group(1), "run_command": run.group(0),
-        "exit_model": _num(ctx, "exit_model", exits["model"], "EXIT_MODEL of cli.py"),
-        "exit_ok": _num(ctx, "exit_ok", exits["ok"], "EXIT_OK of cli.py"),
-        "exit_trimmed": _num(ctx, "exit_trimmed", exits["trimmed"], "EXIT_TRIMMED of cli.py"),
+        "key_commands": "\n".join(key.group(0).split("\n")[:2]), "key_set_output": key.group(1),
         "model_calls_max": calls, "repairs_max": repairs,
-        "model_calls_no_brief": _num(ctx, "model_calls_no_brief", 1 + f["repairs_max"], "the draft stage alone: one call and its repairs"),
-        "max_output_tokens": _num(ctx, "max_output_tokens", f["max_output_tokens"], "MAX_OUTPUT_TOKENS of slice 1's proposers.py"),
-        "default_model": _num(ctx, "default_model", f["default_model"], "DEFAULT_MODEL of slice 1's proposers.py"),
+        "ledger_entries": _num(ctx, "ledger_case_entries", ledger["entries"], "entries of the case's ledger with every input, before the premise (package's own prepare, assembly/data/measured.json)"),
+        "ledger_characters": _num(ctx, "ledger_case_characters", ledger["characters"], "characters of that ledger rendered for the prompt (Ledger.render)"),
+        "ledger_limit": _num(ctx, "ledger_limit", ledger["limit"], "LEDGER_CHARACTERS of diagnose.py"),
+        "ledger_link": _g("ledger"),
     }
 
 
@@ -582,7 +593,29 @@ def _base_paragraph(ctx) -> str:
             "and says what is kept as written. They are not compared with slice 1 afterwards (design 3), so if slice 1 "
             "changes on main they may need re-basing by hand; CI runs this project's job on any change under "
             "`analyst-iv/`, which shows a break. "
-            "The plan is valid only against that revision of the design and the contract.")
+            "The plan is valid only against that revision of the design and the contract. Two checks before T00, from the "
+            "repository root: the commit of main must be in the history of your branch (without it `analyst-iv/` holds no "
+            "project file and the install of T00 fails), and the design and the contract must say that revision in their "
+            "Status line (an older revision is another document).\n\n"
+            "```bash\n"
+            f"git merge-base --is-ancestor {commit} HEAD && echo base ok\n"
+            "grep -m1 -o 'Status: revision [0-9]*' analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-design.md "
+            "analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md\n"
+            "```\n\n"
+            "Expected output. When the commit is not in your history the first command prints nothing (so the line `base ok` "
+            "is missing) and the second command still runs:\n\n"
+            "```text\n"
+            "base ok\n"
+            "analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-design.md:Status: revision "
+            f"{f['revision']}\n"
+            "analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md:Status: revision "
+            f"{f['revision']}\n"
+            "```\n\n"
+            f"If `base ok` is missing, run `git merge {commit}` from the repository root and repeat the check (if git does "
+            f"not know the commit, `git fetch origin main` brings it; neither was tried here). If a line names another "
+            "revision, or a file is not found, the branch holds an older design or contract (or none): it needs the commit "
+            "that brings revision "
+            f"{f['revision']} before T00 is applied.")
 
 
 def environment(ctx) -> str:
@@ -615,6 +648,27 @@ def _rewritten(ctx) -> int:
     return len(again)
 
 
+def _superseded(ctx) -> int:
+    """File blocks of built tasks that the finished tree is not compared with: a later file block quotes the path again,
+    or a later task deletes the file (the count of check_sections.py --latest-per-file)."""
+    last: dict[str, int] = {}
+    total = 0
+    for i, t in enumerate(ctx.built_tasks):
+        for b in _parsed(ctx, t.id):
+            if b.kind == "file":
+                total += 1
+                last[b.path] = i
+    events = _file_events(ctx)
+    gone = sum(1 for p, i in last.items()
+               if any(p in events[u.id]["deletes"] or p.removeprefix("analyst-iv-diagnose/") in events[u.id]["deletes"]
+                      for u in ctx.built_tasks[i + 1:]))
+    return total - len(last) + gone
+
+
+def superseded_num(ctx):
+    return _num(ctx, "quotes_superseded", _superseded(ctx), "file blocks that a later file block of the same path replaces or a later Delete line removes")
+
+
 def _extract_example(ctx, tid: str) -> str:
     """The output of the extraction script on one task: what it prints, worked out from the same blocks."""
     blocks = [b for b in _parsed(ctx, tid) if b.task == tid and b.kind in ("file", "patch")]
@@ -635,6 +689,25 @@ def _red_text(ctx) -> str:
     if shell:
         text += f"; {_plain_list(shell)} has shell checks in place of tests"
     return text + "."
+
+
+def _deleted_files(ctx) -> tuple[str, list[str]]:
+    """The files that a built task deletes ('- Delete' line of its section): '`a`, `b` in T01 and `c` in T36'. Each one must
+    be removed by a command of that section, which the extraction script does not run."""
+    parts: list[str] = []
+    found: list[str] = []
+    for t in ctx.built_tasks:
+        text = "\n".join(_lines(common.SECTIONS / f"{t.id}.md"))
+        paths = [p for m in re.finditer(r"^- Delete[^:\n]*:(.*)$", text, re.M) for p in re.findall(r"`([^`]+)`", m.group(1))]
+        if not paths:
+            continue
+        for path in paths:
+            rel = path.removeprefix("analyst-iv-diagnose/")
+            if not re.search(r"^.*\brm\b.*" + re.escape(rel), text, re.M):
+                raise ValueError(f"{t.id} lists {path} under Delete and no rm command of its section names it")
+        found.append(t.id)
+        parts.append(f"{_plain_list([f'`{p}`' for p in paths])} in {t.id}")
+    return _plain_list(parts), found
 
 
 def executor(ctx) -> str:
@@ -662,8 +735,9 @@ def executor(ctx) -> str:
         "task_steps": task_steps, "red_text": _red_text(ctx),
         "plan_path": plan, "example_task": first, "example_expected": _extract_example(ctx, first),
         "extract_script": script.rstrip("\n"),
+        "deleted_files": _deleted_files(ctx)[0],
         "tasks_built": ctx.n("tasks_built"),
-        "blocks_lines": _num(ctx, "quoted_lines", _quoted_lines(ctx), "body lines of every file block and patch block of the sections"),
+        "blocks_lines": _num(ctx, "quoted_lines", _quoted_lines(ctx), "body lines of every file block of the sections (patch blocks not counted)"),
         "cut_task": _num(ctx, "cut_task", c.last_task, "last task before the cut line"),
         "cut_gives": c.gives,
     })
@@ -673,7 +747,7 @@ def _quoted_lines(ctx) -> int:
     total = 0
     for t in ctx.built_tasks:
         for b in _parsed(ctx, t.id):
-            if b.kind in ("file", "patch") and b.end_line - b.line > 1:
+            if b.kind == "file" and b.end_line - b.line > 1:
                 total += b.end_line - b.line - 1
     return total
 
@@ -747,8 +821,27 @@ def _files(paths) -> str:
     return ", ".join(f"`{_rel(p)}`" for p in paths) if paths else "none"
 
 
-def _patched(t, ctx) -> set[str]:
-    return {b.path for b in _parsed(ctx, t.id) if b.kind == "patch"}
+_DELETE = re.compile(r"^- Delete[^:\n]*:(.*)$", re.M)
+
+
+def _file_events(ctx) -> dict[str, dict[str, list[str]]]:
+    """What each section does to the files, read from the section itself: the files it quotes whole (new when no
+    earlier section quoted the path, else changed), the files it patches and the files its Delete line names."""
+    def make():
+        seen: set[str] = set()
+        out = {}
+        for t in ctx.tasks:
+            blocks = _parsed(ctx, t.id)
+            text = (common.SECTIONS / f"{t.id}.md").read_text(encoding="utf-8")
+            files = list(dict.fromkeys(b.path for b in blocks if b.kind == "file"))
+            patches = list(dict.fromkeys(b.path for b in blocks if b.kind == "patch"))
+            deleted = [p for m in _DELETE.finditer(text) for p in re.findall(r"`([^`]+)`", m.group(1))]
+            out[t.id] = {"creates": [p for p in files if p not in seen],
+                         "changes": [p for p in files if p in seen] + [p for p in patches if p not in files],
+                         "deletes": deleted}
+            seen.update(files)
+        return out
+    return _cached(ctx, "file_events", make)
 
 
 def index(ctx) -> str:
@@ -756,35 +849,47 @@ def index(ctx) -> str:
     rows = ["| Task | Title | Step | Layer | Depends on | Part | Creates | Changes | Tests | Risk |",
             "| --- | --- | ---: | ---: | --- | --- | --- | --- | ---: | --- |"]
     layers = {t.id: t.layer for t in ctx.tasks}
-    test_sum, changed_tests = 0, 0
+    test_sum, changed_tests, more, fewer, final_sum = 0, 0, 0, 0, 0
+    by_file = ctx.measured["tests_by_file"]
     for t in ctx.tasks:
         if any(layers[d] >= t.layer for d in t.depends_on):
             raise ValueError(f"{t.id}: a dependency is not of a lower layer")
         r = ctx.result(t.id)
-        creates = list(t.files_created)
-        changes = list(t.modifies_existing)
-        patched = sorted(_patched(t, ctx))
+        ev = _file_events(ctx)[t.id]
+        creates, changes = ev["creates"], ev["changes"]
         if t.manual:
             tests = "manual"
         else:
             tests = common.fmt_int(r.tests)
             test_sum += r.tests
-        if any(p.startswith("analyst-iv-diagnose/tests/") for p in changes):
+            own = sum(by_file.get(p.split("analyst-iv-diagnose/", 1)[1], 0) for p in creates
+                      if p.startswith("analyst-iv-diagnose/tests/"))
+            final_sum += own
+            more, fewer = more + (own > r.tests), fewer + (own < r.tests)
+        if any(p.startswith("analyst-iv-diagnose/tests/") for p in ev["changes"]):
             changed_tests += 1
-        title = _cell(t.title) + (" **The cut line is after this task.**" if t.id == cut else "")
+        title = _cell(common.section_title(t)) + (" **The cut line is after this task.**" if t.id == cut else "")
         part = "first" if t.cut == "before" else "second"
         deps = ", ".join(t.depends_on) if t.depends_on else "none"
-        change_text = _files([p for p in changes if p not in patched] + []) if changes else "none"
-        if patched and changes:
-            change_text = _files(changes)
-        rows.append(f"| {_tlink(ctx, t.id)} | {title} | {t.step} | {t.layer} | {deps} | {part} | {_files(creates)} | "
+        change_text = _files(changes) if changes else "none"
+        if ev["deletes"]:
+            change_text = (change_text + "; " if changes else "") + "deletes " + _files(ev["deletes"])
+        creates_text = _files(creates)
+        if t.manual:  # a manual task edits files by hand, which the section lists: "none" would say it touches nothing
+            creates_text = change_text = "by hand: see the task"
+        rows.append(f"| {_tlink(ctx, t.id)} | {title} | {t.step} | {t.layer} | {deps} | {part} | {creates_text} | "
                     f"{change_text} | {tests} | {t.risk} |")
+    if final_sum != ctx.n("tests_collected").value:
+        raise ValueError(f"the test files that the sections create hold {final_sum} cases, the tree collects "
+                         f"{ctx.n('tests_collected').value}: a test file is created by no section")
     return ctx.fill("front-index", {
+        "tests_more": _num(ctx, "tests_final_more", more, "tasks whose own test files collect more cases in the finished tree than their record says"),
+        "tests_fewer": _num(ctx, "tests_final_fewer", fewer, "tasks whose own test files collect fewer cases in the finished tree than their record says"),
         "cut_task": _num(ctx, "cut_task", cut, "last task before the cut line"),
         "tests_index_sum": _num(ctx, "tests_index_sum", test_sum, "sum of collected_tests of the result records"),
         "tests_collected": ctx.n("tests_collected"),
         "tests_changed_tasks": _num(ctx, "tests_changed_tasks", changed_tests,
-                                    "tasks whose modifies_existing holds a file under analyst-iv-diagnose/tests/"),
+                                    "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/"),
         "index_table": "\n".join(rows),
     })
 
@@ -794,8 +899,9 @@ def index(ctx) -> str:
 
 def _proves_text(ctx) -> str:
     if ctx.replay is None:
-        replay = ("The plan records no whole-plan replay, so a green run of your own is the first evidence that the whole "
-                  "plan, typed in order into a fresh copy, gives the tree that is quoted.")
+        replay = ("The plan records no replay of the whole plan as it stands (the replays of parts of it are described under "
+                  f"{anchor_link('*Replays*', 'Replays')}), so a green run of your own is the first evidence that the whole "
+                  "plan as it stands, typed in order into a fresh copy, gives the tree that is quoted.")
     else:
         replay = ("A green replay says that the files and commands of the plan, typed in order into a fresh copy of the "
                   "repository, give the quoted outputs and a passing suite.")

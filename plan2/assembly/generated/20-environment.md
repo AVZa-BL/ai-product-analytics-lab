@@ -17,4 +17,19 @@ python -m pytest -q && ruff check src tests
 
 Tests need no network and no key: the guard of `tests/conftest.py` (T00) hides credentials and refuses connections in every test (its limits are in T00). T38, the live run, needs `ANTHROPIC_API_KEY` or a login made with `ant auth login`. Referee is neither installed nor imported, and nothing is imported from the analytics lab.
 
-**Base.** The plan was built on top of commit `07c17df` of main, where `analyst-iv/` holds slice 1 as a package (the module `proposers` and the version are all that this project imports) and the design and the contract are at revision 8. 19 source files and 4 test files are adapted from slice 1's plan tree (commit `d9a6907`, which is not on main): each starts with a header that names the origin and says what is kept as written. They are not compared with slice 1 afterwards (design 3), so if slice 1 changes on main they may need re-basing by hand; CI runs this project's job on any change under `analyst-iv/`, which shows a break. The plan is valid only against that revision of the design and the contract.
+**Base.** The plan was built on top of commit `07c17df` of main, where `analyst-iv/` holds slice 1 as a package (the module `proposers` and the version are all that this project imports) and the design and the contract are at revision 8. 19 source files and 4 test files are adapted from slice 1's plan tree (commit `d9a6907`, which is not on main): each starts with a header that names the origin and says what is kept as written. They are not compared with slice 1 afterwards (design 3), so if slice 1 changes on main they may need re-basing by hand; CI runs this project's job on any change under `analyst-iv/`, which shows a break. The plan is valid only against that revision of the design and the contract. Two checks before T00, from the repository root: the commit of main must be in the history of your branch (without it `analyst-iv/` holds no project file and the install of T00 fails), and the design and the contract must say that revision in their Status line (an older revision is another document).
+
+```bash
+git merge-base --is-ancestor 07c17df HEAD && echo base ok
+grep -m1 -o 'Status: revision [0-9]*' analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-design.md analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md
+```
+
+Expected output. When the commit is not in your history the first command prints nothing (so the line `base ok` is missing) and the second command still runs:
+
+```text
+base ok
+analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-design.md:Status: revision 8
+analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md:Status: revision 8
+```
+
+If `base ok` is missing, run `git merge 07c17df` from the repository root and repeat the check (if git does not know the commit, `git fetch origin main` brings it; neither was tried here). If a line names another revision, or a file is not found, the branch holds an older design or contract (or none): it needs the commit that brings revision 8 before T00 is applied.
