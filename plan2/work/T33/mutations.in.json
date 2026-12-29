@@ -1,0 +1,482 @@
+[
+ {
+  "file": "cohorts",
+  "old": "    if last_day > last_complete:",
+  "new": "    if last_day >= last_complete:",
+  "change": "cell_state: a cell ending on the last complete day is not yet observable (> to >=)"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if last_day + timedelta(days=lag_days) > last_complete:",
+  "new": "    if last_day + timedelta(days=lag_days) >= last_complete:",
+  "change": "cell_state: lag boundary, provisional one day early (> to >=)"
+ },
+ {
+  "file": "cohorts",
+  "old": "steps = cell.age if model == \"calendar\" else cell.age + 1",
+  "new": "steps = cell.age",
+  "change": "cell_state: the 24h model counts the age like the calendar one"
+ },
+ {
+  "file": "cohorts",
+  "old": "steps * (7 if cell.age_unit == \"week\" else 1)",
+  "new": "steps * 1",
+  "change": "cell_state: a week of age is one day"
+ },
+ {
+  "file": "cohorts",
+  "old": "    except OverflowError:  # past the last day the calendar has\n        return \"not_yet_observable\"",
+  "new": "    except OverflowError:  # past the last day the calendar has\n        return \"missing\"",
+  "change": "cell_state: a last day past the calendar is missing"
+ },
+ {
+  "file": "cohorts",
+  "old": "    return \"observable\" if cell.retained is not None else \"missing\"",
+  "new": "    return \"observable\"",
+  "change": "cell_state: a blank cell that is due is observable"
+ },
+ {
+  "file": "cohorts",
+  "old": "    low = 0.0 if x == 0 else max(0.0, centre - half)",
+  "new": "    low = max(0.0, centre - half)",
+  "change": "wilson: no exact 0 for x = 0"
+ },
+ {
+  "file": "cohorts",
+  "old": "    high = 1.0 if x == n else min(1.0, centre + half)",
+  "new": "    high = min(1.0, centre + half)",
+  "change": "wilson: no exact 1 for x = n"
+ },
+ {
+  "file": "cohorts",
+  "old": "z = NormalDist().inv_cdf(1 - (1 - level) / 2)",
+  "new": "z = NormalDist().inv_cdf(1 - (1 - level))",
+  "change": "wilson: one-sided z for the level"
+ },
+ {
+  "file": "cohorts",
+  "old": "centre = (p + z * z / (2 * n)) / scale",
+  "new": "centre = (p + z * z / n) / scale",
+  "change": "wilson: centre shift z^2/n instead of z^2/2n"
+ },
+ {
+  "file": "cohorts",
+  "old": "half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / scale",
+  "new": "half = z * math.sqrt(p * (1 - p) / n) / scale",
+  "change": "wilson: half-width without the z^2/4n^2 term"
+ },
+ {
+  "file": "cohorts",
+  "old": "(p1 - current.low) ** 2 + (base.high - p0) ** 2",
+  "new": "(p1 - current.low) ** 2 + (p0 - base.low) ** 2",
+  "change": "newcombe: base's lower distance in the lower bound"
+ },
+ {
+  "file": "cohorts",
+  "old": "return 1 - _BONFERRONI / m_seg",
+  "new": "return 1 - _BONFERRONI / (m_seg + 1)",
+  "change": "segment_level: m_seg + 1 comparisons"
+ },
+ {
+  "file": "cohorts",
+  "old": "segment_level(len(segments) * len(ages))",
+  "new": "segment_level(len(segments))",
+  "change": "retention_cells: m_seg ignores the declared ages"
+ },
+ {
+  "file": "cohorts",
+  "old": "row_level = _TOTAL_LEVEL if dim is None else level",
+  "new": "row_level = level",
+  "change": "retention_cells: the total row at the segment level"
+ },
+ {
+  "file": "cohorts",
+  "old": "state = min(base.state, current.state, key=_STRENGTH.__getitem__)",
+  "new": "state = max(base.state, current.state, key=_STRENGTH.__getitem__)",
+  "change": "retention_cells: the stronger of the two windows' states"
+ },
+ {
+  "file": "cohorts",
+  "old": "state in (\"observable\", \"provisional\")\n",
+  "new": "state == \"observable\"\n",
+  "change": "retention_cells: a provisional state is not compared"
+ },
+ {
+  "file": "cohorts",
+  "old": "                and base.whole\n",
+  "new": "",
+  "change": "retention_cells: a blank in the base window does not stop the interval"
+ },
+ {
+  "file": "cohorts",
+  "old": "                and current.whole\n",
+  "new": "",
+  "change": "retention_cells: a blank in the current window does not stop the interval"
+ },
+ {
+  "file": "cohorts",
+  "old": "                and base.size > 0\n",
+  "new": "",
+  "change": "retention_cells: a base window of nobody still gets an interval"
+ },
+ {
+  "file": "cohorts",
+  "old": "                and current.size > 0\n",
+  "new": "",
+  "change": "retention_cells: a current window of nobody still gets an interval"
+ },
+ {
+  "file": "cohorts",
+  "old": "windows.current.last - timedelta(days=6)",
+  "new": "windows.current.last - timedelta(days=7)",
+  "change": "retention_range: tiles of 8 days"
+ },
+ {
+  "file": "cohorts",
+  "old": "tile = tile.shifted(-7)",
+  "new": "tile = tile.shifted(-14)",
+  "change": "retention_range: tiles step back 14 days"
+ },
+ {
+  "file": "cohorts",
+  "old": "if found.state != \"observable\" or found.size == 0:",
+  "new": "if found.state == \"missing\" or found.size == 0:",
+  "change": "retention_range: a tile that is not yet observable or provisional is usable"
+ },
+ {
+  "file": "cohorts",
+  "old": "if found.state != \"observable\" or found.size == 0:",
+  "new": "if found.state != \"observable\":",
+  "change": "retention_range: a tile of nobody is usable"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if len(values) < 2:",
+  "new": "    if len(values) < 1:",
+  "change": "retention_range: one tile is enough"
+ },
+ {
+  "file": "cohorts",
+  "old": "window_change(\"rate\", newer, older)",
+  "new": "window_change(\"rate\", older, newer)",
+  "change": "retention_range: the change taken backwards"
+ },
+ {
+  "file": "cohorts",
+  "old": "if days < CONTRAST_MIN_DAYS:",
+  "new": "if days <= CONTRAST_MIN_DAYS:",
+  "change": "event_contrast: seven days a side are too few"
+ },
+ {
+  "file": "cohorts",
+  "old": "weeks = min(",
+  "new": "weeks = max(",
+  "change": "event_contrast: the larger side sets the weeks"
+ },
+ {
+  "file": "cohorts",
+  "old": "((last - event.start).days + 1) // 7",
+  "new": "(last - event.start).days // 7",
+  "change": "event_contrast: the day of the start is not counted on the later side"
+ },
+ {
+  "file": "cohorts",
+  "old": "(event.start - first).days // 7",
+  "new": "((event.start - first).days - 1) // 7",
+  "change": "event_contrast: the earlier side loses a day"
+ },
+ {
+  "file": "cohorts",
+  "old": "if before.state != \"observable\" or after.state != \"observable\":",
+  "new": "if before.state == \"missing\" or after.state == \"missing\":",
+  "change": "event_contrast: provisional or not yet observable sides are enough"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if before.size == 0 or after.size == 0:\n        return None\n",
+  "new": "",
+  "change": "event_contrast: a side of nobody still gets a rate"
+ },
+ {
+  "file": "cohorts",
+  "old": "level=_CONTRAST_LEVEL,",
+  "new": "level=_TOTAL_LEVEL,",
+  "change": "event_contrast: the level is 0.95, not 95.0"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if len(pairs) > 1:\n        return None\n",
+  "new": "",
+  "change": "event_contrast: a scope of two pairs reads its first"
+ },
+ {
+  "file": "cohorts",
+  "old": "change_pp=rate_from - rate_before,",
+  "new": "change_pp=rate_before - rate_from,",
+  "change": "event_contrast: the change taken backwards"
+ },
+ {
+  "file": "cohorts",
+  "old": "newcombe(after.kept, after.size, before.kept, before.size, _TOTAL_LEVEL)",
+  "new": "newcombe(before.kept, before.size, after.kept, after.size, _TOTAL_LEVEL)",
+  "change": "event_contrast: the interval with before as current"
+ },
+ {
+  "file": "cohorts",
+  "old": "        if total[\"base\"] == 0:  # a change from nothing is not a change\n            continue\n",
+  "new": "",
+  "change": "installs: a segment with no base installs is kept"
+ },
+ {
+  "file": "cohorts",
+  "old": "return now < week_earlier if direction == \"fall\" else now > week_earlier",
+  "new": "return now > week_earlier if direction == \"fall\" else now < week_earlier",
+  "change": "installs: below and above swapped"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if now is None or week_earlier is None:\n        return False\n",
+  "new": "",
+  "change": "installs: a day without a mate is compared anyway"
+ },
+ {
+  "file": "cohorts",
+  "old": "days_below_base=days_beyond,",
+  "new": "days_below_base=days_beyond + 1 if days_beyond is not None else None,",
+  "change": "installs: one day too many below the base"
+ },
+ {
+  "file": "cohorts",
+  "old": "onset = found if found.days_checked else None",
+  "new": "onset = found",
+  "change": "installs: an onset where the 42 days are not all there"
+ },
+ {
+  "file": "cohorts",
+  "old": "rise=direction == \"rise\",",
+  "new": "rise=False,",
+  "change": "installs: the rise flag is never set"
+ },
+ {
+  "file": "cohorts",
+  "old": "change_pct=Fraction(total[\"current\"], total[\"base\"]) - 1,",
+  "new": "change_pct=Fraction(total[\"current\"], total[\"base\"]),",
+  "change": "installs: the ratio instead of the change"
+ },
+ {
+  "file": "cohorts",
+  "old": "(table.segment_columns.index(pair[0]), pair[1])",
+  "new": "(table.segment_columns.index(pair[0]), pair[1][::-1])",
+  "change": "_segments: values in another order"
+ },
+ {
+  "file": "cohorts",
+  "old": "            self.rows.setdefault(\n                (cell.cohort_start, cell.cohort_end, cell.age, cell.dim, cell.seg), cell\n            )",
+  "new": "            self.rows[(cell.cohort_start, cell.cohort_end, cell.age, cell.dim, cell.seg)] = cell",
+  "change": "_View: the last of two equal rows rules, not the first"
+ },
+ {
+  "file": "cohorts",
+  "old": "            self.sizes.setdefault(\n                (cell.cohort_start, cell.cohort_end, cell.dim, cell.seg), cell.cohort_size\n            )",
+  "new": "            self.sizes[(cell.cohort_start, cell.cohort_end, cell.dim, cell.seg)] = cell.cohort_size",
+  "change": "_View: the cohort size of the last age row, not the first"
+ },
+ {
+  "file": "cohorts",
+  "old": "age_unit=self.units.get(age, \"day\"),",
+  "new": "age_unit=\"day\",",
+  "change": "_View: an absent cell is read in days whatever the age unit"
+ },
+ {
+  "file": "cohorts",
+  "old": "state=min(states, key=_STRENGTH.__getitem__),",
+  "new": "state=max(states, key=_STRENGTH.__getitem__),",
+  "change": "_View.window: the strongest cell sets the state"
+ },
+ {
+  "file": "cohorts",
+  "old": "        if self.table.cohort_grain == \"week\":",
+  "new": "        if False:",
+  "change": "_View.cohorts: seven-day cohorts read as days"
+ },
+ {
+  "file": "cohorts",
+  "old": "    \"missing\": 0,\n    \"not_yet_observable\": 1,",
+  "new": "    \"missing\": 1,\n    \"not_yet_observable\": 0,",
+  "change": "_STRENGTH: not yet observable ranks below missing"
+ },
+ {
+  "file": "cohorts",
+  "old": "                if sum(part.cohort_size for part in rows) != total.cohort_size:\n                    return False\n",
+  "new": "",
+  "change": "segment_sum: the sizes are not added"
+ },
+ {
+  "file": "cohorts",
+  "old": "if None not in kept and sum(kept[1:]) != kept[0]:",
+  "new": "if sum(x or 0 for x in kept[1:]) != (kept[0] or 0):",
+  "change": "segment_sum: a blank counts as 0"
+ },
+ {
+  "file": "cohorts",
+  "old": "return \"calendar\", 0, (1, 7, 30)",
+  "new": "return \"calendar\", 0, (1, 7)",
+  "change": "_definition: the default ages without a key lose 30"
+ },
+ {
+  "file": "cohorts",
+  "old": "return \"calendar\", 0, (1, 7, 30)",
+  "new": "return \"calendar\", 1, (1, 7, 30)",
+  "change": "_definition: the default lag is a day"
+ },
+ {
+  "file": "retention",
+  "old": "        if length < 1:",
+  "new": "        if length < 0:",
+  "change": "reader: a cohort ending the day before it starts is a cohort of 0 days"
+ },
+ {
+  "file": "retention",
+  "old": "elif length not in (1, 7):",
+  "new": "elif length not in (1, 3, 7):",
+  "change": "reader: a cohort of 3 days is allowed"
+ },
+ {
+  "file": "retention",
+  "old": "kind = \"day\" if length == 1 else \"week\"",
+  "new": "kind = \"week\" if length == 1 else \"day\"",
+  "change": "reader: day and 7-day cohorts swapped"
+ },
+ {
+  "file": "retention",
+  "old": "            if kind != first:",
+  "new": "            if False:",
+  "change": "reader: mixed cohort grains are not refused"
+ },
+ {
+  "file": "retention",
+  "old": "        if column == \"retained\" and not record[column]:\n            continue  # a blank is a missing cell, kept as None\n",
+  "new": "",
+  "change": "reader: a blank retained is refused"
+ },
+ {
+  "file": "retention",
+  "old": "r\"[0-9]{1,15}\"",
+  "new": "r\"-?[0-9]{1,15}\"",
+  "change": "reader: a count may be negative"
+ },
+ {
+  "file": "retention",
+  "old": "r\"[0-9]{1,15}\"",
+  "new": "r\"[0-9]+\"",
+  "change": "reader: a count may have any number of digits"
+ },
+ {
+  "file": "retention",
+  "old": "if record[\"age_unit\"] not in (\"day\", \"week\"):",
+  "new": "if record[\"age_unit\"] not in (\"day\", \"week\", \"month\"):",
+  "change": "reader: a month is an age unit"
+ },
+ {
+  "file": "retention",
+  "old": "counts.get(\"retained\", 0) > size:",
+  "new": "counts.get(\"retained\", 0) >= size:",
+  "change": "reader: retained equal to cohort_size is refused"
+ },
+ {
+  "file": "retention",
+  "old": "    if len(named) > 1:",
+  "new": "    if len(named) > 2:",
+  "change": "reader: two segment columns that are not all are allowed"
+ },
+ {
+  "file": "retention",
+  "old": "problems.extend(failures[: _MAX_PROBLEMS - len(problems)])",
+  "new": "problems.extend(failures)",
+  "change": "reader: every problem is kept, not the first 20"
+ },
+ {
+  "file": "retention",
+  "old": "message = first if found == 1 else",
+  "new": "message = first if found == 0 else",
+  "change": "reader: one problem is worded with the count"
+ },
+ {
+  "file": "retention",
+  "old": "retained=counts.get(\"retained\"),",
+  "new": "retained=counts.get(\"retained\", 0),",
+  "change": "reader: a blank retained is read as 0"
+ },
+ {
+  "file": "retention",
+  "old": "        line=line,\n    )\n    return cell",
+  "new": "        line=line - 1,\n    )\n    return cell",
+  "change": "reader: line numbers one low"
+ },
+ {
+  "file": "cohorts",
+  "old": "    last_complete = as_of - timedelta(days=1)\n",
+  "new": "    last_complete = as_of - timedelta(days=1)\n    if cell.retained is None:\n        return \"missing\"\n",
+  "change": "cell_state: a blank cell is missing before its last day is looked at"
+ },
+ {
+  "file": "cohorts",
+  "old": "if last_day + timedelta(days=lag_days) > last_complete:",
+  "new": "if last_day + timedelta(days=lag_days + 1) > last_complete:",
+  "change": "cell_state: the lag counted one day long"
+ },
+ {
+  "file": "cohorts",
+  "old": "if last_day + timedelta(days=lag_days) > last_complete:",
+  "new": "if last_day + timedelta(days=lag_days - 1) > last_complete:",
+  "change": "cell_state: the lag counted one day short"
+ },
+ {
+  "file": "cohorts",
+  "old": "                retained=None,\n                dim=dim,",
+  "new": "                retained=0,\n                dim=dim,",
+  "change": "_View.window: a cell the file lacks is a zero"
+ },
+ {
+  "file": "cohorts",
+  "old": "    if n <= 0:\n        raise ValueError(\"a cohort of no one has no interval\")\n",
+  "new": "",
+  "change": "wilson: a cohort of no one is not refused"
+ },
+ {
+  "file": "retention",
+  "old": "    for name in _FIXED:\n        if name not in columns:\n            raise InputError(f\"{file}: has no column named {name}\")\n",
+  "new": "",
+  "change": "reader: a missing column is not refused"
+ },
+ {
+  "file": "retention",
+  "old": "\"age_unit\", \"cohort_size\", \"retained\")",
+  "new": "\"age_unit\", \"retained\", \"cohort_size\")",
+  "change": "reader: the missing columns are named in another order"
+ },
+ {
+  "file": "retention",
+  "old": "        if cell is not None:\n            cells.append(cell)\n",
+  "new": "        if cell is not None:\n            key = (cell.cohort_start, cell.cohort_end, cell.age, cell.dim, cell.seg)\n            if any((c.cohort_start, c.cohort_end, c.age, c.dim, c.seg) == key for c in cells):\n                raise InputError(f\"{file}: row {line} repeats a cell\")\n            cells.append(cell)\n",
+  "change": "reader: a row given twice is refused"
+ },
+ {
+  "file": "retention",
+  "old": "        if cell is not None:\n            cells.append(cell)\n",
+  "new": "        if cell is not None:\n            for c in cells:\n                if (c.cohort_start, c.dim, c.seg) == (cell.cohort_start, cell.dim, cell.seg) and c.cohort_size != cell.cohort_size:\n                    raise InputError(f\"{file}: row {line} changes the cohort size\")\n            cells.append(cell)\n",
+  "change": "reader: a cohort size that changes between ages is refused"
+ },
+ {
+  "file": "retention",
+  "old": "        if cell is not None:\n            cells.append(cell)\n",
+  "new": "        if cell is not None:\n            if header.retention and cell.age not in header.retention.ages:\n                raise InputError(f\"{file}: row {line} has an age that is not declared\")\n            cells.append(cell)\n",
+  "change": "reader: an age the header does not declare is refused"
+ },
+ {
+  "file": "cohorts",
+  "old": "    dim, seg = pairs[0] if pairs else (None, \"all\")\n",
+  "new": "    dim, seg = pairs[0] if pairs and any(c.seg == pairs[0][1] for c in table.cells) else (None, \"all\")\n",
+  "change": "event_contrast: a segment value the table lacks reads as the total"
+ }
+]

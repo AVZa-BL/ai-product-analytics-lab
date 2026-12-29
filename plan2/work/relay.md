@@ -453,3 +453,29 @@ Contract changes:
 - A typed `run_check` meant to be accepted holds the segment's value in its scope (`new iOS players`) and an `expect` with the sentence's metric and segment and the relation of its check; the check must be a key of `CAUSE_TABLE[cause kind].product_checks`.
 - No reason may write `precedes the onset of` or `is dated on the onset day of` (D15 `frame in a reason`); the installs clause of a later row that writes `iOS installs` is the whole `verify_binding.INSTALLS` statement.
 - `T27.md` and `T28.md` quote the test and source files of their own tasks and are patched by exact string when a later fix changes a file they quote; do not re-expand `T27.tpl.md` or `T28.tpl.md` (839 and 331 lines of later-era text would enter the frozen quotes).
+
+## From T33
+(Retention reader and cohorts: cell states, intervals, range, contrast and installs; 98 tests; contract changes: 5)
+
+For later tasks:
+- T34: retention_range raises ValueError for fewer than two usable tiles; catch it and raise the cannot_be_judged blocker. Add the age key to _ranges and put the '"age" not in keys' clause back in gates._range.
+- T34: the looks counts (m 7, k 3 on set B; m 10, k 5 on set C) are the next task's; computed_table and quality should import cohorts and readers.retention late (inside the function) if an import cycle shows.
+- retention_cells order: all first, then the segments by segment-column order and then value, per declared age; level 0.95 for all and 1 - 0.05/m_seg for a segment, m_seg = segment values times declared ages.
+- Numbers: change_pct (installs) and change_pp (contrast) are Fractions of 1 (the pct2 class prints x100, the pp class has factor 1 and takes the plain fraction); contrast low/high and the intervals are floats.
+- InstallsResult.installs_onset is None for 7-day cohorts and when the table holds fewer than 42 days; rise = direction == 'rise', and for a rise the days counted are those above the base week.
+- tests/case/case_numbers.py (an independent cross-check of the installs and contrast figures) is not deleted here.
+
+Where it differs from its task entry:
+- event_contrast needs both sides observable (contract 4.9), not 'observable or provisional, flagged' as the task's writer note said; the contract wins and a provisional side gives none.
+- retention_cells emits the current-against-base cell (W1) only; the cell of the base against the window before it (W0) is for the next task to build from shifted windows with dataclasses.replace.
+- The segment level counts m_seg structurally (segment values times declared ages), so a segment whose own comparison is withheld still counts in the share.
+- segment_sum compares the sizes always and the retained counts only when none is blank, over the rows that are present.
+- read_retention keeps the header parameter of the stub but does not read it (the reading depends on the file alone).
+- Chat rename (CLAUDE.md) not done: this is one step of a larger workflow whose chat is not finished.
+
+Contract changes:
+- {"name": "read_retention refusals", "was": "contract 2.5 lists the refusals: a percent-only export, two non-all segment columns, a bad date, a bad count", "now": "also refuses a retained above its cohort_size ('is more than its cohort_size (N)') and a table that mixes day cohorts with 7-day cohorts ('one cohort grain only'); a blank retained, a hole, a duplicate, a changing cohort_size and an undeclared age are kept", "why": "a count above its cohort is not a retention count, and a table of mixed grains has no one window arithmetic; the checks of the next task cannot judge either"}
+- {"name": "retention_range with too few tiles", "was": "fewer than 6 usable tiles gave cannot_be_judged", "now": "the rank of rank_changes (cannot_be_judged when n < 4) for two or more usable tiles; ValueError('the retention at age N needs two whole windows of 7 cohort days') for fewer than two", "why": "rank_changes already owns the n_min rule; with one tile there is no change to rank, so the caller (the next task) must catch it and raise the blocker"}
+- {"name": "installs of a segment with no base installs", "was": "unstated: every segment value got a result", "now": "a segment whose base-window installs are 0 is left out of the result", "why": "a change from nothing is a division by zero, not a change"}
+- {"name": "absent cells", "was": "unstated", "now": "a cell the table lacks is read as a blank one in the unit of the other rows of that age: missing when due, not yet observable otherwise", "why": "the contract's missing state covers a blank or absent cell"}
+- {"name": "newcombe ends", "was": "clamped to [-1, 1]", "now": "no clamp: the ends stay in [-1, 1] by themselves; wilson still sets the ends of 0 of n and n of n to exactly 0.0 and 1.0 and clamps to [0, 1]", "why": "the clamp was dead code; the exact ends are needed because rounding leaves 1e-17 and 0.9999999999999999 for some sizes"}

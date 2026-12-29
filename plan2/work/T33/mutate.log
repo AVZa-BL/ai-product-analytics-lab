@@ -1,0 +1,80 @@
+0 CAUGHT 23 cell_state: a cell ending on the last complete day is not yet observable (> to >=) | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]
+1 CAUGHT 18 cell_state: lag boundary, provisional one day early (> to >=) | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]
+2 CAUGHT 1 cell_state: the 24h model counts the age like the calendar one | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[24h-late]
+3 CAUGHT 2 cell_state: a week of age is one day | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[a-week-age-late]
+4 CAUGHT 1 cell_state: a last day past the calendar is missing | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[past-the-calendar]
+5 CAUGHT 8 cell_state: a blank cell that is due is observable | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-due]
+6 CAUGHT 1 wilson: no exact 0 for x = 0 | tests/test_cohorts.py::test_wilson_matches_the_reference_values[none-retained-has-a-low-of-exactly-0]
+7 CAUGHT 1 wilson: no exact 1 for x = n | tests/test_cohorts.py::test_wilson_matches_the_reference_values[13-of-13-where-the-sum-is-a-hair-under-1]
+8 CAUGHT 13 wilson: one-sided z for the level | tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]
+9 CAUGHT 13 wilson: centre shift z^2/n instead of z^2/2n | tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]
+10 CAUGHT 11 wilson: half-width without the z^2/4n^2 term | tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]
+11 CAUGHT 7 newcombe: base's lower distance in the lower bound | tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[a-rise-of-0.2]
+12 CAUGHT 4 segment_level: m_seg + 1 comparisons | tests/test_cohorts.py::test_a_segment_level_is_95_percent_shared_by_the_comparisons_made[2-0.975]
+13 CAUGHT 1 retention_cells: m_seg ignores the declared ages | tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values
+14 CAUGHT 2 retention_cells: the total row at the segment level | tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
+15 CAUGHT 7 retention_cells: the stronger of the two windows' states | tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared
+16 CAUGHT 3 retention_cells: a provisional state is not compared | tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]
+17 CAUGHT 1 retention_cells: a blank in the base window does not stop the interval | tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]
+18 CAUGHT 1 retention_cells: a blank in the current window does not stop the interval | tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]
+19 CAUGHT 1 retention_cells: a base window of nobody still gets an interval | tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]
+20 CAUGHT 1 retention_cells: a current window of nobody still gets an interval | tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]
+21 CAUGHT 3 retention_range: tiles of 8 days | tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table
+22 CAUGHT 2 retention_range: tiles step back 14 days | tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table
+23 CAUGHT 2 retention_range: a tile that is not yet observable or provisional is usable | tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[no-tile-observable-at-the-age]
+24 CAUGHT 1 retention_range: a tile of nobody is usable | tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-tile-of-nobody]
+25 CAUGHT 1 retention_range: one tile is enough | tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]
+26 CAUGHT 1 retention_range: the change taken backwards | tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table
+27 CAUGHT 4 event_contrast: seven days a side are too few | tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it
+28 CAUGHT 4 event_contrast: the larger side sets the weeks | tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it
+29 CAUGHT 4 event_contrast: the day of the start is not counted on the later side | tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]
+30 CAUGHT 4 event_contrast: the earlier side loses a day | tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]
+31 CAUGHT 1 event_contrast: provisional or not yet observable sides are enough | tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-provisional-cell-on-the-later-side]
+32 CAUGHT 1 event_contrast: a side of nobody still gets a rate | tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[no-installs-before]
+33 CAUGHT 1 event_contrast: the level is 0.95, not 95.0 | tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it
+34 CAUGHT 1 event_contrast: a scope of two pairs reads its first | tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[two-pairs]
+35 CAUGHT 4 event_contrast: the change taken backwards | tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it
+36 CAUGHT 2 event_contrast: the interval with before as current | tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it
+37 CAUGHT 1 installs: a segment with no base installs is kept | tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report
+38 CAUGHT 3 installs: below and above swapped | tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell
+39 CAUGHT 1 installs: a day without a mate is compared anyway | tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week
+40 CAUGHT 3 installs: one day too many below the base | tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell
+41 CAUGHT 1 installs: an onset where the 42 days are not all there | tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell
+42 CAUGHT 1 installs: the rise flag is never set | tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week
+43 CAUGHT 2 installs: the ratio instead of the change | tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell
+44 CAUGHT 5 _segments: values in another order | tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
+45 CAUGHT 1 _View: the last of two equal rows rules, not the first | tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence
+46 CAUGHT 1 _View: the cohort size of the last age row, not the first | tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort
+47 CAUGHT 1 _View: an absent cell is read in days whatever the age unit | tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows
+48 CAUGHT 13 _View.window: the strongest cell sets the state | tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared
+49 CAUGHT 3 _View.cohorts: seven-day cohorts read as days | tests/test_cohorts.py::test_seven_day_cohorts_make_one_cell_per_window_and_a_week_of_age_is_7_days
+50 CAUGHT 1 _STRENGTH: not yet observable ranks below missing | tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window
+51 CAUGHT 1 segment_sum: the sizes are not added | tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]
+52 CAUGHT 1 segment_sum: a blank counts as 0 | tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]
+53 CAUGHT 1 _definition: the default ages without a key lose 30 | tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults
+54 CAUGHT 1 _definition: the default lag is a day | tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults
+55 CAUGHT 1 reader: a cohort ending the day before it starts is a cohort of 0 days | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-that-ends-before-it-starts]
+56 CAUGHT 1 reader: a cohort of 3 days is allowed | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-of-three-days]
+57 CAUGHT 37 reader: day and 7-day cohorts swapped | tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
+58 CAUGHT 2 reader: mixed cohort grains are not refused | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-seven-day-cohort-among-day-cohorts]
+59 CAUGHT 29 reader: a blank retained is refused | tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
+60 CAUGHT 1 reader: a count may be negative | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-negative-retained]
+61 CAUGHT 1 reader: a count may have any number of digits | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-count-of-sixteen-digits]
+62 CAUGHT 1 reader: a month is an age unit | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[an-age_unit-that-is-not-day-or-week]
+63 CAUGHT 5 reader: retained equal to cohort_size is refused | tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]
+64 CAUGHT 1 reader: two segment columns that are not all are allowed | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]
+65 CAUGHT 1 reader: every problem is kept, not the first 20 | tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+66 CAUGHT 13 reader: one problem is worded with the count | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]
+67 CAUGHT 8 reader: a blank retained is read as 0 | tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]
+68 CAUGHT 3 reader: line numbers one low | tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]
+69 CAUGHT 7 cell_state: a blank cell is missing before its last day is looked at | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-early]
+70 CAUGHT 18 cell_state: the lag counted one day long | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]
+71 CAUGHT 7 cell_state: the lag counted one day short | tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-short]
+72 CAUGHT 4 _View.window: a cell the file lacks is a zero | tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]
+73 CAUGHT 1 wilson: a cohort of no one is not refused | tests/test_cohorts.py::test_wilson_of_a_cohort_of_nobody_is_refused
+74 CAUGHT 2 reader: a missing column is not refused | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-export-with-sizes-has-no-retained-count]
+75 CAUGHT 1 reader: the missing columns are named in another order | tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-only-export-names-the-first-missing-column]
+76 CAUGHT 2 reader: a row given twice is refused | tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence
+77 CAUGHT 5 reader: a cohort size that changes between ages is refused | tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]
+78 CAUGHT 30 reader: an age the header does not declare is refused | tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals
+79 CAUGHT 1 event_contrast: a segment value the table lacks reads as the total | tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[a-value-that-is-not-in-the-table]
