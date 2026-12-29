@@ -203,14 +203,14 @@ Source: build notes, T12 revision outcome and review of T33 to T37; build contra
 Key: acts
 Status: open
 Summary: The contract gives the action `product_action` the kind `acts`; no check enforces the tie.
-Why: The contract's table of actions gives `product_action` the kind `acts`. Nothing in the code ties the two: a run accepts a sentence of kind `acts` with the action `provide_data`, and a `product_action` under another kind. `verify_binding.KIND_RULES` is read by no check, and one test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
+Why: The contract's table of actions gives `product_action` the kind `acts`. Nothing in the code ties the two: a run accepts a sentence of kind `acts` with the action `provide_data`, and a `product_action` under another kind. One test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
 Options:
-- Refuse both mismatches :: One rule in `verify_binding.py` and its rows; the test above needs another way to build its case.
+- Refuse both mismatches :: One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case.
 - Leave the kind and the action independent (as built) :: The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks.
-Recommended: Refuse both mismatches :: The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow, and the rule table exists already. It costs one rule in `verify_binding.py` with its rows, and the test named above needs another way to build its case.
+Recommended: Refuse both mismatches :: The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow. It costs one rule in `verify_binding.py` with its rows and the table of the typed fields that each kind may fill, which the plan does not carry, and the test named above needs another way to build its case.
 Basis: planner
 Built: Leave the kind and the action independent (as built)
-Meanwhile: The plan keys the notice on the action (T28); `KIND_RULES` is read by no check.
+Meanwhile: The plan keys the notice on the action (T28).
 Affects: T16, T28
 Source: build contract amendment on T28 (item c).
 

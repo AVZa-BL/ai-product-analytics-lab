@@ -1,0 +1,79 @@
+.FFFF.F                                                                  [100%]
+=================================== FAILURES ===================================
+___ test_a_row_is_met_by_the_checks_that_exist[claims_b:2:D6-direction-fail] ___
+
+name = 'claims_b:2:D6-direction-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D6 direction'; the problems are: []" is None
+E        +  where "no problem begins with 'D6 direction'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[claims_b:3:D9-share-fail] _____
+
+name = 'claims_b:3:D9-share-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D9 share word in kind describes'; the problems are: []" is None
+E        +  where "no problem begins with 'D9 share word in kind describes'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_b:4:D12-closed-fail] ____
+
+name = 'claims_b:4:D12-closed-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D12 cause word'; the problems are: []" is None
+E        +  where "no problem begins with 'D12 cause word'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+____ test_a_row_is_met_by_the_checks_that_exist[claims_b:5:D12-closed-fail] ____
+
+name = 'claims_b:5:D12-closed-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D12 cause word without an event'; the problems are: []" is None
+E        +  where "no problem begins with 'D12 cause word without an event'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+__ test_a_row_is_met_by_the_checks_that_exist[claims_b:7:D18-agreement-fail] ___
+
+name = 'claims_b:7:D18-agreement-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D18 disagree word against yes'; the problems are: []" is None
+E        +  where "no problem begins with 'D18 disagree word against yes'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'none', 'check': 'none', ...})
+
+tests/test_rules.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:2:D6-direction-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:3:D9-share-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:4:D12-closed-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:5:D12-closed-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_b:7:D18-agreement-fail]
+5 failed, 2 passed, 41 deselected in 21.03s

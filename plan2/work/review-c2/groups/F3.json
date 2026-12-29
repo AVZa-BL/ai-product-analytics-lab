@@ -1,0 +1,70 @@
+{
+ "group": "F3",
+ "title": "Close the gate bypasses in verify_reasons: investigate shape, condition 7 discharge, conditions 5 and 6 read in their clauses, week-grain installs clause, event names with a marker",
+ "tasks": [
+  "T23",
+  "T29"
+ ],
+ "findings": [
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-01",
+   "severity": "blocker",
+   "area": "T23/T29 verify_reasons._reason and _shape; contract 9.4 and D16 (investigate sentence); plan lines 46242 and 116103",
+   "claim": "A product action can reach the reader past a closed gate by typing the sentence as an `investigate` hypothesis. `_shape` runs only when `section == \"reasons\"`, and an investigate sentence in recommendations is checked by typed fields only. Such a sentence gets none of the product-action requirements: no gate cites, no counts, no installs statement, no unread names, no condition 7. `report._sentence` prints the gate line and the free-text notice only for run_check and product_action, so none is printed. The plan records only that the frame of an investigation 'has a frame that no check reads'. It does not say that this opens the product-action gate.",
+   "evidence": "cd copy; . ../env.sh; $PY ../repro_investigate_bypass.py. Output on the retention6w fixture, where ev5 is closed: `=== retention6w (gate of ev5 closed at condition 6...): status ok; ev5 gate: ['closed at condition 6: rate_moves_with_movement does_not_fit']; actions ('provide_data', 'investigate')`, `kept: [('S1','investigate','Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...'), ('S2','investigate','Run a holdout of iOS 3.4 for 20% of new iOS players for 4 weeks; read the release notes ...')]`, `dropped: []`. Both are printed under Recommendations as plain hypotheses with their cites and no gate line. Also accepted on `case` (a22_bypass3.py, 10 of 15 attempts). Code: verify_reasons.py:155 `lines = _shape(sentence) if sentence.section == \"reasons\" else []`; line 163 `where = ... \"an investigation\"`. The plan's file blocks equal the sandbox files (every line of verify_reasons.py and verify_gates.py is found verbatim in the plan). Plan lines 46242 and 116103 record the missing frame only.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_investigate_bypass.py",
+   "proposed_fix": "Read the contract's D16 shape for every sentence with action `investigate` (kind hypothesis), not only in `reasons`: the text must begin `Read the <registered source name> for <segment>:` and the sources must come from the sentence's own `check`. Run the ACT_MARKERS words and the typed-test heads (`Run a`, rollback, pause, hold back) over the investigate text and refuse them. Add one parametrized test of the Fail forms that repro_investigate_bypass.py uses. Update the T23/T29 'not verified' text: the unread frame is a gate bypass, not a style gap.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-02",
+   "severity": "major",
+   "area": "verify_reasons._order (condition 7); design 15 'The gate protects less than it looks'; plan line 36; relay.md:317",
+   "claim": "Condition 7 is discharged by typed fields alone (cause kind, segment, a registered `read_source`), so any text discharges it. That includes 'Ignore the acquisition calendar for iOS', 'Do not read ...', 'The acquisition calendar ... was read', 'Check iOS' and sentences that act on acquisition ('Pause paid acquisition ...', 'Resume iOS paid acquisition ...'). The acquisition cause kind has no product test (9.1), so those are acts with no gate. The design says condition 7 'asks for a sentence recommending the reading of every rival'. The code asks for no recommendation to read. relay.md:317 records matching by cause kind, segment and source rather than by event, but not that the text is unread.",
+   "evidence": "$PY ../repro_discharge.py (cwd copy): `[ok] control: Read the acquisition calendar for iOS: -> ACCEPT`, then `[FALSE ACCEPT]` for 'Ignore the acquisition calendar for iOS:', 'Do not read ...', 'The acquisition calendar for iOS was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...' and 'Resume iOS paid acquisition and read ...'. Each is accepted together with the typed holdout on `case`. a23_bypass4.py: 6 of 8 got through. Code: verify_reasons._order reads `action`, `cause_kind`, `segment` and `check` only.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_discharge.py",
+   "proposed_fix": "Same shape check as GATE-01, applied before `_order` counts a sentence as a discharge. Refuse negations and past-tense claims of a reading in an investigate sentence. Reword design 15 and plan line 36 to say what is built.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-04",
+   "severity": "major",
+   "area": "verify_reasons._holds and _free_text (conditions 5 and 6); plan line 79413; contract 8.8 A1/C14",
+   "claim": "Condition 6 (name the unread checks as not checked) is a substring test over the whole text. The free first clause can therefore name the unread checks as passed or checked, and the sentence passes with no 'could not be checked' clause. That asserts something false: those checks were `not_checkable`. The plan records that the first clause is free and that F3 phrases in it are read by no frame. It does not record that this satisfies the unread condition.",
+   "evidence": "$PY ../repro_unread_first_clause.py: `[ok] control: the legit text -> ACCEPT`; `[FALSE ACCEPT] unread names said passed in the first clause -> ACCEPT`; `[FALSE ACCEPT] unread names said checked in the first clause -> ACCEPT`. The first clause reads '... , with partial window, late-arriving data and definition or tracking change all passed and the retention contrast has too few comparable cohort days'. Refused only when a phrase is missing, or by an unlisted word such as 'clean' or 'fine' (D6 equivalence). Code: `_holds` tests `each gate.unread phrase in text`.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_unread_first_clause.py",
+   "proposed_fix": "Look for the unread phrases only in the clause that ends 'could not be checked' (the `_unchecked` clause), not in the first clause. Do the same for the counts and 'the log may be incomplete': look for them in the statement clauses, not in the free clause.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-05",
+   "severity": "major",
+   "area": "verify_reasons._statements/_holds (condition 5 installs statement) vs contract 9.4/D13 F4 and fixture `weekcohorts`",
+   "claim": "False stop: with week-grain cohorts (contract fixture `weekcohorts`, no `first_day_below_base`/`days_below_base`) the gate of ev5 is open, run_check and product_action are offered, and the acquisition rival fits. No product action can be written. Condition 5 demands an installs statement that needs the daily entries. The clause the ledger allows (`the daily installs of the scope were not read`, which `_installs_allowed` returns as 'daily' and the F4 filter accepts) is refused by D16 `_statements` as 'a clause that is no frame or statement'. The repair message 'write `iOS installs ...`' cannot be followed. The model burns its repairs and the action is dropped, with nothing in the gate state telling the reader why.",
+   "evidence": "$PY ../repro_weekcohorts_deadlock.py: `gate: open | rival: acquisition: ... fits; discharged only by a read_source ... | actions offered: ('provide_data','investigate','run_check','product_action')`; `[FALSE STOP] no installs clause -> refuse: D16 installs statement: a rival fits, so write `iOS installs ...``; `[FALSE STOP] daily-installs-not-read clause -> refuse: D16 free text: a clause that is no frame or statement: 'the daily installs of the scope were not read.'`; `[FALSE STOP] installs fell + not-read clause -> refuse: D16 free text: a clause that is no frame or statement: 'iOS installs fell 49.40%'`. The typed holdout fails the same way (a61_weekcohorts.py). No test of D16 runs on `weekcohorts`; the plan's T36 test of the installs clause covers F4 only.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_weekcohorts_deadlock.py",
+   "proposed_fix": "Let `_statements` and `_holds` accept the installs clause that `_installs_allowed` names for the scope (statement, 'the daily installs of the scope were not read', 'the installs of the scope were not read'). Alternatively close the gate when the rival fits and no statement can be written, with its own gate.state. Add a `weekcohorts` row to the D16 rules.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-03",
+   "severity": "minor",
+   "area": "T29/verify_reasons.py _free_text, amendment 15, Q13",
+   "claim": "The all-clause marker rule is stricter than the contract (confirmed, recorded), and it scans the whole sentence including the event name, which the record does not mention. A free-text action for an event whose NAME holds a marker is unwritable: 'iOS 3.4' and 'iOS 3.4 onboarding' pass; 'iOS 3.4 to improve onboarding' fails 'D16 free text: relative or purpose marker `to improve`'; 'iOS 3.4 hotfix that crashes' fails on `that`; 'Hotfix to stop crash loop', 'Fix that crash', 'Reward event for players who return', 'Bug fix to prevent logout', 'Whale offer behind paywall' hit markers too. The model must quote the name once, the repair message tells it to remove words of the name, the sentence is dropped after 2 repairs, listed under Not supported, 3 calls spent. The typed run_check form is not scanned. The contract's first-clause text has the same hole. The all-clause rule itself is guarded (mutant 'first clause only' is caught by test_reasons_step5 [a-marker-in-a-later-clause]).",
+   "evidence": "$PY $C/t2/name_marker.py (harness row D16-free, fixture noretention, changelog edited): the four names above. Mutation M2 (in _free_text: plains = _readings(sentence.text.replace(gate.name, ' '))) SURVIVED all 357 tests of test_reasons_step5.py, test_rules.py, test_verify_reasons.py: the fix breaks nothing and nothing guards it ($C/mutate.py $C/spec_markers.json).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t2/name_marker.py",
+   "proposed_fix": "Take the quoted event name out of the sentence before the marker scan (one line), and add one row to tests/data/forms/act_marker_variants.json or test_reasons_step5: an event named 'iOS 3.4 to improve onboarding' with a clean action passes, and the same marker after the name still refuses. Or record in Q13 that an event name holding a marker cannot be written.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

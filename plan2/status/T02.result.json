@@ -696,7 +696,8 @@
   "test_inputs.py rows `a-backslash`, `a-less-than-sign` and `a-greater-than-sign`: the same constant (`_FORGEABLE`, `same`) as the kept quote row; every change to the constant is refused by the drift test and the quote row, and 'only the control, format and surrogate characters of a name are refused' by the quote row.",
   "test_inputs.py row `a-csv-file-one-byte-over`: the CSV kind shares its code with the Word and text rows; 'a file one byte over the limit is read' and 'the size message has no thousands separator' are still refused by the Word row, the text row and the test that shows that a file over its limit is not read (a CSV file).",
   "test_inputs.py case `a-table` of the test that a role not given is not in the result (now `test_only_the_roles_that_are_given_are_in_the_result`, one case, a Word brief): 'a table is keyed by its file name' is still refused by both rows of the six-roles test.",
-  "test_copy_drift.py: the walk over `tests/` for headers was removed from the scan: no test copy carries a header and no test reached the branch (the whole-file test holds the support modules)."
+  "test_copy_drift.py: the walk over `tests/` for headers was removed from the scan: no test copy carries a header and no test reached the branch (the whole-file test holds the support modules).",
+  "tests/test_reader_table.py: test_a_file_with_many_bad_rows_lists_twenty_of_them moved into the one parametrized test of tests/test_reader_cap.py (T33); the caps changes are refused by its table row; the mutations of this record that name the old test (12, 32, 39, 90, 92, 93, 242, 249) are refused by that row now"
  ],
  "contract_changes": [],
  "deviations_from_task": [
@@ -726,6 +727,7 @@
   "The one machine-specific line of the red output (the importlib path) was normalised by sed.",
   "The CI job on GitHub's runners was not run. The scaffold's boundary tests (27) were run on a private copy that held the five files, and passed; they were not run in the shared sandbox.",
   "Line coverage (all lines of both sources run) comes from a sys.monitoring script, since no coverage tool is installed; module-level lines run at import before the monitoring began count as run.",
-  "A definition left out of a header is unwatched by design: a change in a part that a copy did not keep does not fail the scan."
+  "A definition left out of a header is unwatched by design: a change in a part that a copy did not keep does not fail the scan.",
+  "the cap of twenty problems of read_table is tried by tests/test_reader_cap.py of T33 and by no test of this task"
  ]
 }

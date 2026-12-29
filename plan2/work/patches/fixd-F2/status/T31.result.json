@@ -1,0 +1,316 @@
+{
+ "id": "T31",
+ "title": "Players reader and lifecycle flows",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T31.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/lifecycle.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_players.py",
+  "analyst-iv-diagnose/tests/test_lifecycle.py"
+ ],
+ "collected_tests": 50,
+ "examples_passing": 94,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "players: a missing column is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]",
+   "caught": true
+  },
+  {
+   "change": "players: the missing columns are named in the reverse order",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[no-player_id-is-named-before-the-other-missing-columns]",
+   "caught": true
+  },
+  {
+   "change": "players: another column is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[any-other-column]",
+   "caught": true
+  },
+  {
+   "change": "players: the date and the first_seen columns are swapped",
+   "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+   "caught": true
+  },
+  {
+   "change": "players: a date cell that is not ISO is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+   "caught": true
+  },
+  {
+   "change": "players: a first_seen cell that is not ISO is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-first_seen-that-is-not-iso]",
+   "caught": true
+  },
+  {
+   "change": "players: an empty cell is shown as nothing",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[an-empty-date]",
+   "caught": true
+  },
+  {
+   "change": "players: a player twice on one date is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-twice-on-one-date]",
+   "caught": true
+  },
+  {
+   "change": "players: a player on a second date is read as listed twice",
+   "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+   "caught": true
+  },
+  {
+   "change": "players: a second first_seen of a player is not refused",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-with-two-first_seen-dates]",
+   "caught": true
+  },
+  {
+   "change": "players: rows are numbered from 1",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+   "caught": true
+  },
+  {
+   "change": "players: 19 problems are kept",
+   "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught": true
+  },
+  {
+   "change": "players: 21 problems are kept",
+   "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught": true
+  },
+  {
+   "change": "players: a single problem is told with the count",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-date-that-is-not-a-day]",
+   "caught": true
+  },
+  {
+   "change": "players: a day is returned as a plain set",
+   "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+   "caught": true
+  },
+  {
+   "change": "players: the set of the day is copied sorted at every row (quadratic)",
+   "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+   "caught": true
+  },
+  {
+   "change": "players: a first_seen is the date of the row",
+   "caught_by": "test_players.py::test_the_case_players_file_is_read_whole_and_in_seconds",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the day pair is not offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-sum-additive]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a mean on days is not offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-mean-additive]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a weekly distinct headline is not offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-additive]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the mean of a week's daily values is offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-mean-additive]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a weekly distinct headline is offered on days",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-as_given-additive]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: any headline kind is offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a retention headline is offered",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[week_over_week-as_given-ratio]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the transitions come back as W0 then W1",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: W1 is read from the base window's first day",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: W0 is read from the current window's first day",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: W1 starts from the window before the base",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a new player is first seen after the day the window opens",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a resurrected player may be first seen on the day the window opens",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a resurrected player counts without the first_seen test",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: retained players are those active in either window",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: churned players are those only in the later window",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: new players are counted among those not active before",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a window is its first day only",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a window is seven days from its first day",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the players of a window are those of its last day",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the quick ratio is a float",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the quick ratio is 0 without churn",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the quick ratio leaves out the resurrected",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the quick ratio is none without any inflow",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[no-churn-has-no-quick-ratio-and-no-inflow-has-a-quick-ratio-of-zero]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the first identity is not asserted",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+   "caught": true
+  },
+  {
+   "change": "In lifecycle._flows, the identities field no longer asserts that the size of the earlier set equals retained plus churned.",
+   "caught_by": "an equivalent change: retained (earlier and later) and churned (earlier and not later) split the earlier set whatever the data, so no players file can fail that identity; the line stays because the contract asserts both identities.",
+   "caught": false
+  },
+  {
+   "change": "lifecycle: the identities hold when either does",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[a-first-seen-after-an-active-day-fails-the-identity-of-that-transition-only]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the identity compares the later set with the earlier one",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the sizes of the two sets are swapped",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: the label of a transition is always W1",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_the_day_pair_of_the_case_and_of_the_pair_before_it",
+   "caught": true
+  },
+  {
+   "change": "players: a first_seen that fails after a bad date is not counted",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[two-cells-of-one-row-are-two]",
+   "caught": true
+  },
+  {
+   "change": "players: the conflicting first_seen names the row's own date",
+   "caught_by": "test_players.py::test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it[a-player-with-two-first_seen-dates]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: a day with no players is an error",
+   "caught_by": "test_lifecycle.py::test_the_flows_of_two_transitions_on_hand_built_players[weeks-a-player-active-on-several-days-counts-once]",
+   "caught": true
+  },
+  {
+   "change": "lifecycle: no aggregation is offered on days",
+   "caught_by": "test_lifecycle.py::test_lifecycle_is_offered_for_daily_players_on_days_and_weekly_distinct_ones_on_weeks[day_vs_week_earlier-None-additive]",
+   "caught": true
+  },
+  {
+   "change": "players: the columns are taken by position",
+   "caught_by": "test_players.py::test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active_day",
+   "caught": true
+  }
+ ],
+ "cuts": [],
+ "contract_changes": [
+  {
+   "name": "readers.players.read_players: a second refusal",
+   "was": "the contract lists three refusals for the players file: a missing or another column, a date or first_seen that is not ISO, and a player twice on one date",
+   "now": "also refuses a player_id with two different first_seen dates: '<file>: row <n>, column first_seen: <value> is not <first>, the first_seen of <player_id> in an earlier row' (the row of the later one)",
+   "why": "the flows read one first_seen per player; a reader that kept the last would make new, resurrected and the identities depend on the order of the rows (the reader must not guess). The case has none (checked: 65,207 players, 0 conflicts). Added as a row of the players refusals in CONTRACT.md 2.2; no stub signature changes."
+  }
+ ],
+ "deviations_from_task": [
+  "No earlier file is edited and no stub or public name changes: Players, read_players, METRIC, Transition, lifecycle_offered and transitions are the stub's, with the same signatures and fields. The only change outside the four files is one added row in the players refusals of CONTRACT.md 2.2 (the second first_seen, see contract_changes).",
+  "Size: readers/players.py is 74 lines and lifecycle.py 90 (the entry estimated about 90 each); the tests are 314 lines (estimate 330). 50 tests are collected: 13 rows in test_players.py and 37 in test_lifecycle.py.",
+  "examples_passing is 94, as the entry says (this task adds none). The result file of T30 says 95 and one sentence of T30's section says 95 where another says 94; the lead's relay says 94 after T30. Not recounted here.",
+  "The entry's new_change_pct -37.72 is not a field of Transition (the stub has none and the contract makes it an entry stat of the lifecycle family): the test computes it from the two transitions' new counts (601 against 965) as an exact fraction and asserts -37.72; the entry's stat is T32's.",
+  "The entry says the day pair 'is the case with the window edited by the test (no header edit needed at function level)': the test builds the windows with build_windows(parse_period('2026-11-29'), parse_period('2026-11-22'), 'day_vs_week_earlier') and reads the players file of file_set('day_pair'); no header is read.",
+  "A bound of 20 s on the read of the case file is asserted (the read takes about 0.9 s: 0.8 s for read_table and 0.07 s for read_players); it is a guard against a quadratic reader (one hand-made change, a sorted copy of the day's set at every row, exceeds it), not a measure of speed."
+ ],
+ "notes_for_later_tasks": [
+  "T32: Players is dict[date, frozenset[str]] in file order (21 days on the case, 2026-11-09 to 2026-11-29); read_players(read_table(name, bytes)) returns (Players, first_seen: dict[str, date]). Reading the case takes about 0.9 s (0.8 s of it is read_table), so read it once per pipeline run.",
+  "T32: transitions(players, first_seen, windows) returns (W1, W0) in that order, each a Transition(win, active_before, active_after, new, retained, resurrected, churned, identities, quick_ratio). quick_ratio is a Fraction or None when churned is 0 (a quick ratio of 0 is Fraction(0), not None). The entry stats new_change_pct, <flow>_previous, <flow>_vs_previous and quick_ratio_previous are T32's, built from the two transitions: new_change_pct = (W1.new - W0.new) / W0.new, withheld when W0.new is 0; on the case's day pair it is -37.72, quick ratios 0.86 (W1) and 1.00 (W0).",
+  "T32: transitions does not check that a lifecycle reading is offered, that the windows are covered by the file or that the basis fits; call lifecycle_offered(header.basis-or-windows.basis, header.aggregation, kind) first and raise the blocker lifecycle_basis when a players file is given and it is False. It is True for exactly three readings of an additive headline: day_vs_week_earlier with sum, day_vs_week_earlier with mean, week_over_week with as_given. A missing aggregation (None) is False. The case's week-over-week header (aggregation mean) with the players file is therefore not offered.",
+  "T32: a window's set is the union of its days' sets, so on 7-day windows (a weekly distinct headline) a player active on several days counts once; a player first seen between two single days counts as resurrected (first_seen < the later window's first day), as the contract says. identities is False when a player is first seen on or after the later window's first day yet is active in the earlier window (the only way a file can fail it); that is the blocker identities_failed.",
+  "T32: lifecycle.METRIC ('Active players in the window') is defined and not yet used; the lifecycle entries' metric key is that constant. Computed.lifecycle takes the stub's type tuple[Transition, Transition] | None and quality.run_checks(players=...) takes Players | None (the late imports of CONTRACT.md 10.2/10.3); computed_table.facts must give a lifecycle family when the players file is read and the reading is offered, and Computed.lifecycle must be not None once the players file is read, or the Mapping says the key was not used (relayed note from T09).",
+  "T32: players_tie_out compares each day's len(players[day]) with the breakdown's (total) value of that day: on the case every one of the 21 days equals (checked apart from the code against the generator's files). Fixtures: tests.case_data.file_set('day_pair')['players'] and file_set('B')['players'] are the same file; DAY_PAIR_FLAGS give the pair 2026-11-29 / 2026-11-22.",
+  "T32: the reader's problems name rows as position + 2 (the sheet's row unless a blank row comes before it, as the other typed readers do) and the first 20 are kept on InputError.problems; a refusal with several cells reads '<file>: <n> cell(s) cannot be read; first: <problem>'.",
+  "The lead: the result file of T30 reports examples_passing 95 while the relay and the entry of T31 say 94; the counts of T34 (108), T35 (134) and T36 (165) in CONTRACT.md 11 follow the 94."
+ ],
+ "unverified": [
+  "A players file near the door's limit of 20,000,000 bytes (about six times the case's 3.5 MB) was not timed; the 20 s bound of the test only catches a reader that is quadratic in the rows.",
+  "An empty player_id is read as a player with an empty name (not refused), and a first_seen after a day on which the player is active is not refused by the reader: the second shows as a failed identity, the first only as a mismatch against the breakdown's daily totals, which T32's tie-out compares and nothing here tests.",
+  "A day of a window with no row in the file counts as a day with no players; whether a window is covered by the file is not asked here.",
+  "Nothing calls read_players, transitions or lifecycle_offered from the pipeline yet, so the lifecycle entries, the tie-out, the blockers identities_failed and lifecycle_basis and the sentences about the flows are not shown to work from a run.",
+  "The figures 0.86, 1.00 and -37.72 were checked as rounded values of exact fractions in the test; the printed texts of the entries (ratio2 and pct2) do not exist yet and were not compared.",
+  "One hand-made change is refused by no test (dropping the clause size(A) = retained + churned from the identities): it cannot fail for any file, retained and churned split the earlier set; the line stays because the contract asserts both identities."
+ ]
+}

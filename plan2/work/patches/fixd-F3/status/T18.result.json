@@ -1,0 +1,392 @@
+{
+ "id": "T18",
+ "title": "Check 1 (evidence) and the rule-row harness",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_evidence.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/rules_harness.py",
+  "analyst-iv-diagnose/tests/recipes.py",
+  "analyst-iv-diagnose/tests/test_rules.py",
+  "analyst-iv-diagnose/tests/test_harness.py",
+  "analyst-iv-diagnose/tests/test_verify_evidence.py",
+  "analyst-iv-diagnose/tests/data/rules/evidence.json"
+ ],
+ "collected_tests": 59,
+ "examples_passing": 4,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "D1 does not refuse a sentence that cites nothing",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]",
+   "caught": true
+  },
+  {
+   "change": "a cite written twice is not said to repeat",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]",
+   "caught": true
+  },
+  {
+   "change": "repeats are dropped before they are counted, so none is refused",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-cite-twice]",
+   "caught": true
+  },
+  {
+   "change": "sixteen cites are one too many",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[sixteen-entries-are-allowed]",
+   "caught": true
+  },
+  {
+   "change": "seventeen cites are allowed",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[seventeen-entries-are-one-too-many-and-say-nothing-else]",
+   "caught": true
+  },
+  {
+   "change": "the cap counts cites as written, repeats included",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[a-loop-of-the-same-cite-is-said-once]",
+   "caught": true
+  },
+  {
+   "change": "a list that is too long is also searched for unknown and unwritten ids",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule",
+   "caught": true
+  },
+  {
+   "change": "a malformed id is no longer said to be malformed",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[malformed-ids]",
+   "caught": true
+  },
+  {
+   "change": "a cite that is not in the ledger is not refused",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[unknown-id]",
+   "caught": true
+  },
+  {
+   "change": "a cite of a withheld entry is allowed",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure",
+   "caught": true
+  },
+  {
+   "change": "the withheld message loses its phrase",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_refuses_a_cite_of_a_withheld_entry_and_says_why_without_the_figure",
+   "caught": true
+  },
+  {
+   "change": "an id written in the text is refused even when it is cited",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]",
+   "caught": true
+  },
+  {
+   "change": "an id written in the text and not cited is not refused",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[id-in-the-text-not-in-the-ledger]",
+   "caught": true
+  },
+  {
+   "change": "full-width and mathematical spellings of an id are not read",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+   "caught": true
+  },
+  {
+   "change": "the Cyrillic look-alike of E is not read as E",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-a-cyrillic-capital-ie-is-read-as-the-id]",
+   "caught": true
+  },
+  {
+   "change": "a text of exactly the cap is over it",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]",
+   "caught": true
+  },
+  {
+   "change": "a describing sentence may hold 500 characters",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-describing-sentence]",
+   "caught": true
+  },
+  {
+   "change": "a coincides sentence has the cap of any other",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
+   "caught": true
+  },
+  {
+   "change": "a coincides sentence may hold 650 characters",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
+   "caught": true
+  },
+  {
+   "change": "a typed run_check has the cap of an ordinary sentence",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-typed-run-check]",
+   "caught": true
+  },
+  {
+   "change": "a product action may hold 500 characters",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-product-action]",
+   "caught": true
+  },
+  {
+   "change": "a conclusion may not restate what a where sentence cites",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[where]",
+   "caught": true
+  },
+  {
+   "change": "a conclusion may restate what the premise cites",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "a conclusion may restate what a reason cites",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "the conclusions rule is off",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "a cite that is not in the ledger is also said to be unstated",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_is_asked_for_the_cites_that_no_body_sentence_has_and_for_no_other",
+   "caught": true
+  },
+  {
+   "change": "every sentence, whatever its section, states what a conclusion may cite",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "the conclusions problem comes before the cap problem",
+   "caught_by": "tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order",
+   "caught": true
+  },
+  {
+   "change": "the cap problem comes before the cites problems",
+   "caught_by": "tests/test_verify_evidence.py::test_every_fault_is_said_and_the_problems_come_in_sentence_order",
+   "caught": true
+  },
+  {
+   "change": "the problem code is V1",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[no-cite]",
+   "caught": true
+  },
+  {
+   "change": "every problem is placed at S1",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "a sentence's cite problems are not cut at twenty lines",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_says_how_many_it_left_out_only_when_it_did_leave_some_out[40-21]",
+   "caught": true
+  },
+  {
+   "change": "the repeated ids of a sentence are all listed",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_rule",
+   "caught": true
+  },
+  {
+   "change": "a Fail row is met by its phrase anywhere in the line",
+   "caught_by": "tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[the-phrase-of-another-code]",
+   "caught": true
+  },
+  {
+   "change": "a Fail row is judged by the message alone, not the code",
+   "caught_by": "tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[a-fail-by-its-phrase]",
+   "caught": true
+  },
+  {
+   "change": "a Pass row with problems is accepted",
+   "caught_by": "tests/test_harness.py::test_a_row_is_met_by_the_whole_code_and_the_start_of_the_message[a-pass-with-a-problem]",
+   "caught": true
+  },
+  {
+   "change": "the problems of the context sentences count against the row",
+   "caught_by": "tests/test_harness.py::test_run_binds_a_check_by_the_names_of_its_arguments_and_keeps_the_rows_own_problems",
+   "caught": true
+  },
+  {
+   "change": "the first sentence of the draft is taken for the row's own",
+   "caught_by": "tests/test_harness.py::test_run_binds_a_check_by_the_names_of_its_arguments_and_keeps_the_rows_own_problems",
+   "caught": true
+  },
+  {
+   "change": "check discovery runs the modules that do not exist",
+   "caught_by": "tests/test_harness.py::test_only_the_check_modules_that_exist_are_found",
+   "caught": true
+  },
+  {
+   "change": "an action that the gates do not allow is a schema error",
+   "caught_by": "tests/test_harness.py::test_a_run_check_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow",
+   "caught": true
+  },
+  {
+   "change": "a segment outside the closed sets of the run is typed",
+   "caught_by": "tests/test_harness.py::test_a_value_outside_the_closed_sets_of_the_run_is_an_error_not_a_pass",
+   "caught": true
+  },
+  {
+   "change": "a dropped earlier sentence is typed",
+   "caught_by": "tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out",
+   "caught": true
+  },
+  {
+   "change": "the other sentence is left out of the draft",
+   "caught_by": "tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out",
+   "caught": true
+  },
+  {
+   "change": "the row's own sentence comes first in the draft",
+   "caught_by": "tests/test_harness.py::test_context_sentences_come_before_the_row_and_a_dropped_one_is_left_out",
+   "caught": true
+  },
+  {
+   "change": "two entries at one location are not refused",
+   "caught_by": "tests/test_harness.py::test_a_cite_is_the_location_of_an_entry_and_becomes_its_id",
+   "caught": true
+  },
+  {
+   "change": "the size quote of the case is read against the wrong figure (9% for 8%)",
+   "caught_by": "tests/test_harness.py::test_a_cite_is_the_location_of_an_entry_and_becomes_its_id",
+   "caught": true
+  },
+  {
+   "change": "a ledger recipe starts from the case, whatever its base",
+   "caught_by": "none: ratio is the only recipe with another base, and it cannot be applied until the relation entries exist (its remove matches nothing and raises before the base matters)",
+   "caught": false
+  },
+  {
+   "change": "the first row of every file is not run",
+   "caught_by": "tests/test_harness.py",
+   "caught": true
+  },
+  {
+   "change": "the rows are looked for in a folder that does not exist",
+   "caught_by": "tests/test_harness.py",
+   "caught": true
+  },
+  {
+   "change": "a put adds an entry beside the one it should replace",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "the ids are not numbered again after a remove",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "a remove that matches nothing is allowed",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "a remove ignores its segment",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "a remove ignores its families",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "the tier's second value changes by 1 on one day, so its change is not -3.10",
+   "caught_by": "tests/test_harness.py::test_a_data_recipe_changes_the_files_and_the_run_shows_it[tier]",
+   "caught": true
+  },
+  {
+   "change": "the partial window is complete after all",
+   "caught_by": "tests/test_harness.py::test_a_data_recipe_changes_the_files_and_the_run_shows_it[partial_failed]",
+   "caught": true
+  },
+  {
+   "change": "the expect of a row is left out of its typed sentence",
+   "caught_by": "tests/test_harness.py::test_a_run_check_row_is_typed_with_its_expect_and_an_action_that_the_gates_do_not_allow",
+   "caught": true
+  },
+  {
+   "change": "a remove ignores its statistics",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "a remove reads the location of a sender's own entry",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "a put that replaces an entry drops its number",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "an entry that a recipe adds is trusted as a sender's",
+   "caught_by": "tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "the text is normalised to NFC, not NFKC, before an id is looked for",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+   "caught": true
+  },
+  {
+   "change": "a digit of another script is not read as a digit",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-with-an-arabic-indic-digit-is-read-as-the-id]",
+   "caught": true
+  },
+  {
+   "change": "the case of the text is not folded before an id is looked for",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_cite_must_exist_and_every_sentence_must_cite[the-id-written-full-width-is-read-as-the-id]",
+   "caught": true
+  },
+  {
+   "change": "a conclusion is not asked to cite what the body cites when no body sentence cites anything",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_a_conclusion_cites_only_what_a_sentence_of_the_body_cites[premise]",
+   "caught": true
+  },
+  {
+   "change": "the five quotes of the case get no paragraph number (paragraph_of is empty)",
+   "caught_by": "none: nothing reads paragraph_of before the premise sentences of a later task do",
+   "caught": false
+  }
+ ],
+ "cuts": [
+  "test_verify_evidence.py: four of the nine look-alike spellings of E7 (full-width digit, subscript, superscript, mathematical bold E); the changes to NFKC, case fold and other-script digits are still refused through the full-width, Greek, Cyrillic and Arabic-Indic rows (the NFC, other-script-digit and case-fold changes are caught after the cut)",
+  "test_verify_evidence.py: the test of a conclusion with no body sentence at all; the premise, reasons and recommendations rows of the section test refuse the same change (the change 'not asked when no body sentence cites anything' is caught after the cut)",
+  "test_verify_evidence.py: the rows of 19 and 21 uncited ids of the count test; the rows of 20 and 40 refuse the cut at twenty lines and the count (the change 'not cut at twenty lines' is caught by the 40-21 row after the cut)",
+  "slice 1 test rows not carried: 33 of 57 (twin of an unadjusted figure, image cites, reason labels, the test field, the real-run twin, the second withheld row, the two 'asks no twin' and 'reads the place' tests)",
+  "rules_harness.py: the lookup of the command's flags (all six roles of file set B are always passed)",
+  "recipes.py: FIXTURES, say and the needs field of Data; withheld=False in the replace of apply (dead code)"
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "The harness does not look up the command's flags: every call of prepare gets all six roles of file set B, because a role that the pipeline does not use is ignored and the ledger is the same 148 entries with three roles as with six.",
+  "The 650 cap applies to run_check and to product_action (the contract defines a product action as either); the task text named product_action alone.",
+  "prepare's second parameter is named premise and takes a hand-built PremiseQuotes of the five brief quotes, all in paragraph 2.",
+  "verify_evidence.py adds four definitions (_BODY, _PRODUCT_ACTIONS, _cap, _conclusions), not one as the writer note said; it keeps 6, adapts 3 and leaves out 8 of slice 1's 17 top-level names.",
+  "The recount of slice 1's test_verify_evidence.py is 5 stay, 19 adapt and 33 go of 57 rows, not 32/4/21 as the note said: every message starts with a new phrase, so only the rows whose expected result is no problem or a line count stay.",
+  "recipes.apply does not drop gate entries; a recipe that changes what a gate reads says so with a put.",
+  "The `others` sentence of a row is typed as a what_moved sentence with those cites.",
+  "evidence.json holds four rows, not five: the Fail of the conclusions row cites coverage|stat=\"events_listed\", an entry that no task has written yet, so it waits for the task that writes it.",
+  "The test count is 20 tests and 59 rows after the cuts (66 before them).",
+  "A change that altered nothing a check can see (data_through 23:59 instead of 14:00 in partial_failed) was tried and left out of the list; 66 changes are listed, 64 refused."
+ ],
+ "notes_for_later_tasks": [
+  "The harness and recipes.py are finished: a later check adds rows to tests/data/rules/<file>.json and its own test file, and nothing to rules_harness.py. A check module is verify_<name> in the order evidence, figures, binding, claims, gates, reasons (CHECKS), with a function check_<name>(...) whose parameters are named from report, ledger, closed and gates.",
+  "A row that cites a location with no entry (or two) raises LookupError: do not put a row in the data folder before the entries it cites exist. The Fail row of the conclusions rule (cites coverage|stat=\"events_listed\") goes into evidence.json with the change-log task.",
+  "closed.events is empty until the change log is read, so a row with an event cannot be typed before that task; ledger recipes ratio, weekcohorts and rise raise RecipeError until the relation, candidates and installs entries exist.",
+  "Ledger recipes do not recompute gate entries: edit them with an explicit put. Data recipes noretention, daypair, retention6w and campaign_logged are built and tested by no test; the first task that uses each tests it.",
+  "The harness's PremiseQuotes gives paragraph 2 to all five quotes; nothing reads paragraph_of yet, so the first task that does should check the number against the case's brief.",
+  "check_evidence reads sentence.cites as written (repeats and a list over sixteen are its faults); every other rule reads distinct_cites. Its messages start with the Fail phrases of contract 8.1 and cap with first_lines (20 lines).",
+  "The fixture of the case takes 15-25 s once per test process; fixtures are cached per name, so a test file should not build more fixtures than it needs."
+ ],
+ "unverified": [
+  "No model and no network: every sentence is typed by hand; how a model uses the cap and the cites is shown by no test.",
+  "Four of the contract's 165 example sentences run; the other 161 and the 9 battery rows are not run.",
+  "Data recipes noretention, daypair, retention6w and campaign_logged, and ledger recipes ratio, weekcohorts and rise, are not exercised by any test (the last three cannot be applied yet).",
+  "The paragraph numbers of the harness's quotes and the ratio recipe's base are guarded by no test (the two unrefused changes).",
+  "The 500 cap is applied to every coincides sentence; whether a sentence earns the frame that goes with it is a later check's.",
+  "The look-alike spellings of an id are those listed in the tests; the mutation list is hand-made and not exhaustive."
+ ]
+}

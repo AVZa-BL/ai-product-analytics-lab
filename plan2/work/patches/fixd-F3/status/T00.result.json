@@ -1,0 +1,343 @@
+{
+ "id": "T00",
+ "title": "Scaffold: package, CI job, independence guard",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T00.md",
+ "source_files": [
+  "analyst-iv-diagnose/pyproject.toml",
+  "analyst-iv-diagnose/.gitignore",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/__init__.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/__init__.py",
+  "analyst-iv-diagnose/tests/conftest.py",
+  "analyst-iv-diagnose/tests/test_independence.py"
+ ],
+ "collected_tests": 27,
+ "examples_passing": 0,
+ "red_confirmed": false,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "the lab named in a README.md of the project",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "the lab named in a comment of a source file, in its hyphen spelling",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "the lab named in pyproject.toml",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "the lab named in a test file",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "the lab named in a file of examples/",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "numpy imported inside a function of a source file",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+   "caught": true
+  },
+  {
+   "change": "yaml imported in a test file",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+   "caught": true
+  },
+  {
+   "change": "referee imported in a source file",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+   "caught": true
+  },
+  {
+   "change": "scipy imported with the from form in a source file",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-referee-numpy-scipy-yaml]",
+   "caught": true
+  },
+  {
+   "change": "the source files moved, so that the scans find none",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]",
+   "caught": true
+  },
+  {
+   "change": "a source file sets an attribute of a slice 1 module imported by name",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]",
+   "caught": true
+  },
+  {
+   "change": "a test file patches a slice 1 module with monkeypatch.setattr",
+   "caught_by": "test_the_project_keeps_inside_its_boundaries[no-assignment-to-slice-1]",
+   "caught": true
+  },
+  {
+   "change": "the scan counts a set of an attribute no more, a delete only",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]",
+   "caught": true
+  },
+  {
+   "change": "the scan counts a delete of an attribute no more",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+   "caught": true
+  },
+  {
+   "change": "the scan counts a read of an attribute as an assignment",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-read]",
+   "caught": true
+  },
+  {
+   "change": "the scan forgets the alias of `import a.b as c` and keeps the package name",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[an-alias]",
+   "caught": true
+  },
+  {
+   "change": "the scan reads no from-import, so a module imported by name is not slice 1's",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+   "caught": true
+  },
+  {
+   "change": "the scan counts every from-import as slice 1's, whatever the package",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]",
+   "caught": true
+  },
+  {
+   "change": "the scan compares the whole module of a from-import and not its package",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "caught": true
+  },
+  {
+   "change": "the scan forgets the alias of `from a import b as c` and keeps the name",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[a-delete]",
+   "caught": true
+  },
+  {
+   "change": "the scan follows an attribute chain one step and no further",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[the-package-name]",
+   "caught": true
+  },
+  {
+   "change": "the scan reads the name of a plain call only (setattr(...)), not of a method",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]",
+   "caught": true
+  },
+  {
+   "change": "the scan reads the name of a method only (patch.object(...)), not of a plain call",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "caught": true
+  },
+  {
+   "change": "the scan does not follow a dotted string to its package",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]",
+   "caught": true
+  },
+  {
+   "change": "the scan compares the package by its start, so slice 2's own name matches",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[slice-2-itself]",
+   "caught": true
+  },
+  {
+   "change": "setattr is no longer one of the calls that patch",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "caught": true
+  },
+  {
+   "change": "delattr is no longer one of the calls that patch",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[delattr]",
+   "caught": true
+  },
+  {
+   "change": "patch is no longer one of the calls that patch",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch]",
+   "caught": true
+  },
+  {
+   "change": "patch.object is no longer one of the calls that patch",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[patch-object]",
+   "caught": true
+  },
+  {
+   "change": "the scan looks at the second argument of a call and not at the first",
+   "caught_by": "test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign[setattr]",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which errors.py, one of the nine, imports referee (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which errors.py, one of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which errors.py, one of the nine, imports scipy (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which errors.py, one of the nine, imports yaml (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which errors.py, one of the nine, imports anthropic (installed here)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which readers/docx.py, the last of the nine, imports numpy (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "a copy of slice 1 in which the __init__.py of the package, which every import runs first, imports numpy (not installed here, so a stand-in package lets the import work)",
+   "caught_by": "test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py keeps the ANTHROPIC_* variables",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py removes only ANTHROPIC_API_KEY",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py keeps the proxy variables",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py clears the upper-case proxy variables only",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py clears the lower-case proxy variables only",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect] on this machine; test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set in a bare environment",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py does not repoint HOME",
+   "caught_by": "test_the_guard_holds_on_a_machine_with_a_key_a_proxy_and_a_home_set",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py does not repoint USERPROFILE",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py does not repoint XDG_CONFIG_HOME",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets connect through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets connect_ex through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect_ex]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets sendto through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[sendto]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets a name lookup through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[name-lookup]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets a loopback address through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-a-proxy-on-this-machine]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets a loopback name through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-localhost-by-name]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets port 443 through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-to-the-api-port]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets a lookup of the API's name through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[name-lookup-of-the-api]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py does not apply the fixture to every test",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets a unix socket through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-over-a-unix-socket]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py lets an IPv6 socket through",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-over-ipv6]",
+   "caught": true
+  },
+  {
+   "change": "the guard of conftest.py refuses datagram sockets only",
+   "caught_by": "test_a_test_sees_no_credential_and_has_no_way_out[connect-with-a-stream-socket]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "Row monkeypatch-by-dotted-name of test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign (monkeypatch.setattr given a dotted name): it was never the only refusal of any change (each change it refused is also refused by the rows setattr, patch or patch-object), so it repeated them; cut, 27 tests remain, and all 57 changes were refused again after the cut, on this machine and in a bare environment.",
+  "Kept although another test repeats them: the 13 rows of test_a_test_sees_no_credential_and_has_no_way_out and the fresh-run test, because that half of the file is byte-identical to slice 1's; 11 of the 13 rows are the first refusal of at least one change, and the other two (connect-to-the-ipv6-loopback-by-name, connect-to-another-loopback-address) are refused together with a neighbouring row by the same changes.",
+  "Not written because nothing would break or be missed without it: a test of __version__, a test that reads ci.yml, a test that pins the names of slice 1, a README stub."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "No README is created or patched: the task text's generic mention of a root README patch was set aside because the task list gives ci.yml as the only existing file T00 modifies and gives both READMEs to T37; test_independence.py reads README.md for the lab's name only when the file exists (the list READMES), so T37's README is scanned without a change here.",
+  "__version__ = \"0.1.0\" stays in __init__.py exactly as in the contract stub (the task notes say one docstring); the import check of Step 2 prints it.",
+  "No red run: T00 has none by design (Step 2 is the environment), so red_confirmed is false; the mutation campaign (57 changes, all refused) shows that the tests can fail.",
+  "tests/test_independence.py is a FILE block (its diff against slice 1's is longer than half of the file) with a two-line header comment 'Adapted from ...' and no `# copy:` header; tests/conftest.py is a COPY block with an empty diff.",
+  "The scan for assignments to a slice 1 module has its own parametrized snippet test (9 rows), which the task notes do not list: the project has nothing to patch, so the scan would pass on the real tree even if it were broken.",
+  "Step 2 checks the install with an import line that also imports docx and anthropic (the task asked for analyst_iv_diagnose and analyst_iv).",
+  "Side effect of the plan's own install command: the editable install of slice 1 rewrote analyst-iv/src/analyst_iv.egg-info in the sandbox (git-ignored; nothing else of slice 1 was touched).",
+  "The changes that let a way out through made that call for real on private copies: an attempted one-byte UDP datagram to 192.0.2.1 and name lookups of example.invalid and api.anthropic.com; nothing else left the machine."
+ ],
+ "notes_for_later_tasks": [
+  "tests/test_independence.py has no `# copy:` header on purpose (its first lines say 'Adapted from analyst-iv/tests/test_independence.py'); a drift scan that walks `# copy:` headers will not see it. tests/conftest.py is byte-identical to slice 1's.",
+  "No file of src/ or tests/ may assign to, delete or patch an attribute of a slice 1 module, of an alias of one, or of a name imported from analyst_iv (setattr, delattr, monkeypatch.setattr, patch, patch.object, also with a dotted string 'analyst_iv.x.y'): pass fakes (a proposer, a client) as arguments instead. Patching this project's own modules is fine.",
+  "IMPORTED in tests/test_independence.py lists the nine slice 1 modules that this project imports (vocab, errors, ledger, fence, problems, proposers, repair, readers.text, readers.docx); the load test does not cover a tenth until it is added there.",
+  "The lab-name scan reads every .py file of src/ and tests/ (a case generator moved into tests/ included: the files of docs/design/case use the standard library only and do not name the lab), pyproject.toml, and README.md and the files of examples/ as soon as they exist; the import scan reads src/ and tests/ for referee, numpy, scipy and yaml.",
+  "The autouse fixture isolated_from_real_credentials (tests/conftest.py) applies to every test: no ANTHROPIC_* or proxy variable, HOME, USERPROFILE and XDG_CONFIG_HOME point at a fresh temporary folder, and connect, connect_ex, sendto and getaddrinfo fail the test; a test that needs a response uses an in-test fake or a mock transport that opens no socket.",
+  "The sandbox project has a venv (CPython 3.12.13) with slice 1 and slice 2 installed editable plus python-docx 1.2.0, lxml 6.2.1, anthropic 1.17.0, pytest 8.4.2 and ruff 0.17.6; referee, numpy, scipy and yaml are not installed. uv prints a UV_NATIVE_TLS deprecation warning on this machine, so no uv output can be quoted.",
+  "pyproject.toml registers analyst_iv_diagnose.cli:main, which the command-line task must define; readers/__init__.py exists (T00 owns it); .github/workflows/ci.yml is patched by T00 only."
+ ],
+ "unverified": [
+  "The CI workflow on GitHub's runners, and `uv pip install --system`, the install form CI uses. Checked instead: actionlint 1.7.12 exit 0 on the patched file, the YAML parse (10 jobs, the new job present), the `changes` step against 12 simulated events, and git apply in a one-section replay in a fresh copy of the base repository (6 files written, 1 copy, 1 patch, 6 commands, 0 output differences, clean git status, tree equal to the sandbox, 27 passed).",
+  "The guard against a real key, a real profile or a real proxy: it met a dummy key and made-up proxies only; it does not cover sendmsg with an address, gethostbyname, getnameinfo or a call of the C-level socket class.",
+  "Scan bypasses: an importlib.import_module('referee') or __import__ passes the import scan; the assignment scan does not follow a slice 1 module through another variable, sys.modules, vars(), patch.dict or monkeypatch.setitem, and does not see an in-place change of a value that slice 1 holds (a list appended to).",
+  "mentions and imports (kept from slice 1) were shown to refuse an offending file but not tried against a broken version of themselves; the new assignment scan was.",
+  "The load test shows that the nine modules load without referee, numpy, scipy, yaml and the SDK, not that every function of them works without them.",
+  "Platforms other than Linux (the USERPROFILE row of the guard reads a variable that Linux does not set), and the versions that uv resolves on another day.",
+  "The whole plan replays: only this section was replayed, alone, on the base repository."
+ ]
+}

@@ -1,4 +1,4 @@
-"""The fixtures of the rules' rows: the case and its sixteen variants.
+"""The fixtures of the rules' rows: the case and its eighteen variants.
 
 A data recipe changes the files of the case before a run reads them. A ledger recipe puts entries
 into the ledger of another fixture and deletes others, and exists only for the rows of the
@@ -7,6 +7,8 @@ entry at its location, in place, or adds one after the last entry; a `remove` th
 entry is an error, because a fixture that did not take effect would let a row pass for the wrong
 reason. The harness computes the gates again from the ledger that a recipe gives and writes their
 `gate` entries again, so a recipe that changes what a gate reads needs no `put` for them.
+
+At the end are the three builders that two test files each would otherwise write twice.
 """
 
 from __future__ import annotations
@@ -21,12 +23,18 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Final
+from typing import Final, Literal
 
-from analyst_iv_diagnose.computed_table import FILE, label_of
+from analyst_iv_diagnose.computed_table import FILE, Computed, label_of
+from analyst_iv_diagnose.decompose import analyse
+from analyst_iv_diagnose.gates import EventGate
+from analyst_iv_diagnose.header import Header
 from analyst_iv_diagnose.ledger import Entry, Ledger
 from analyst_iv_diagnose.locations import family_of, make, parse
 from analyst_iv_diagnose.periods import Windows
+from analyst_iv_diagnose.quality import run_checks
+from analyst_iv_diagnose.readers.breakdown import read_breakdown
+from analyst_iv_diagnose.readers.table import read_table
 from analyst_iv_diagnose.vocab import Unit
 from tests.case_data import DAY_PAIR_FLAGS, edited, file_set
 
@@ -119,6 +127,16 @@ def _retention6w() -> Data:
     return Data(files={**file_set("B"), "retention": file_set("C")["retention"]})
 
 
+def _named_marker() -> Data:
+    """The case without retention, where ev5 is named `iOS 3.4 to improve onboarding`: a name that
+    holds a purpose marker."""
+
+    def renamed(text: str) -> str:
+        return text.replace("iOS 3.4: new tutorial", "iOS 3.4 to improve onboarding: new tutorial")
+
+    return Data(files=edited(_noretention().files, "changelog", renamed, _folder()))
+
+
 PAUSE: Final = (
     "2026-11-23,,campaign,platform=iOS,,"
     "iOS paid acquisition pause: iOS paid user acquisition paused"
@@ -146,6 +164,7 @@ DATA: Final[Mapping[str, Callable[[], Data]]] = {
     "daypair": _daypair,
     "retention6w": _retention6w,
     "campaign_logged": _campaign_logged,
+    "named_marker": _named_marker,
     "lag1": _lag_one,
 }
 
@@ -184,11 +203,14 @@ class Put:
 
 @dataclass(frozen=True, kw_only=True)
 class LedgerRecipe:
-    """What a ledger fixture does to the ledger of another fixture (the case, unless it says)."""
+    """What a ledger fixture does to the ledger of another fixture (the case, unless it says), and
+    the headline of the header that the gates read it under (that of the other fixture, unless it
+    says)."""
 
     base: str = "case"
     put: tuple[Put, ...] = ()
     remove: tuple[Where, ...] = field(default_factory=tuple)
+    headline: Literal["breakdown", "retention"] | None = None
 
 
 def _range(stat: str, text: str, value: float | None = None) -> Put:
@@ -254,7 +276,11 @@ LEDGER: Final[Mapping[str, LedgerRecipe]] = {
             _check("(all)", "n_not_checkable", "5", 5.0),
         )
     ),
-    "ratio": LedgerRecipe(base="retention6w", remove=(Where(families=("relation", "candidates")),)),
+    "ratio": LedgerRecipe(
+        base="retention6w",
+        remove=(Where(families=("relation", "candidates")),),
+        headline="retention",
+    ),
     "weekcohorts": LedgerRecipe(
         remove=(
             Where(
@@ -263,6 +289,7 @@ LEDGER: Final[Mapping[str, LedgerRecipe]] = {
             ),
         )
     ),
+    "noinstalls": LedgerRecipe(remove=(Where(families=("installs",)),)),
     "installs_up": _installs_rose_by("4570", "15.00", 15.0),
     "installs_small": _installs_rose_by("4133", "4.00", 4.0),
     "rise": LedgerRecipe(
@@ -290,7 +317,7 @@ def apply(ledger: Ledger, recipe: LedgerRecipe, *, windows: Windows) -> Ledger:
         rows.append(
             Entry(
                 id="",
-                label=label_of(put.location, windows=windows),
+                label=label_of(put.location),
                 text=put.text,
                 value=put.value,
                 unit=put.unit,
@@ -305,3 +332,43 @@ def apply(ledger: Ledger, recipe: LedgerRecipe, *, windows: Windows) -> Ledger:
             raise RecipeError(f"the recipe removes {where}, and the ledger holds no such entry")
         rows = kept
     return Ledger(replace(entry, id=f"E{number}") for number, entry in enumerate(rows, start=1))
+
+
+# ------------------------------------------------------------------------------------- builders
+
+
+def case_computed(header: Header, windows: Windows) -> Computed:
+    """The case's breakdown through the checks and the arithmetic of the run."""
+    path = file_set("A")["breakdown"]
+    data = read_breakdown(read_table(path.name, path.read_bytes()), header)
+    analysis = analyse(data, windows, header)
+    return Computed(
+        header=header,
+        windows=windows,
+        checks=run_checks(header, windows, data),
+        movements=(analysis.movement,),
+        additive=analysis.additive,
+    )
+
+
+def two_weeks(columns: str, base: Mapping[str, object], current: Mapping[str, object]) -> str:
+    """A breakdown of the case's two weeks, one period each: a cell is its dimension values joined
+    by commas."""
+    lines = [f"period,{columns},value"]
+    for period, cells in (("2026-W47", base), ("2026-W48", current)):
+        lines += [f"{period},{cell},{value}" for cell, value in cells.items()]
+    return "\n".join(lines) + "\n"
+
+
+def event_gate(ev: str, state: str) -> EventGate:
+    """The gate of an event that says only its state: no condition, rival, fit or unread check."""
+    return EventGate(
+        ev=ev,
+        conditions=(),
+        state=state,
+        open=state == "open",
+        rivals=(),
+        fits=(),
+        unread=(),
+        line=f"{ev} gate line: {state}",
+    )

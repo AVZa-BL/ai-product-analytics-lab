@@ -1,0 +1,36 @@
+{
+ "group": "F10",
+ "title": "A window the table does not reach is never valued as zero; an absent cohort row is never 0 installs",
+ "tasks": [
+  "T05",
+  "T06",
+  "T07",
+  "T33"
+ ],
+ "findings": [
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-01",
+   "severity": "major",
+   "area": "decompose._values / quality._holes / contract 4.1 and 8.3 (rows_complete, window_shape): a breakdown that does not cover the windows",
+   "claim": "A day-grain breakdown that ends inside the current window, or starts inside the base window, passes every runnable data check and is valued with each absent day read as zero. 'What moved' prints a movement of -34.84% (true -7.99%) or +56.75%, with 'window shape', 'missing or duplicate rows' and 'parts sum to total' passed. 'partial window' is only 'not_checkable' without data_through and passes once an honest data_through is given, so the usual input (an export a few days short of the window) is not caught by any check. rows_complete looks for holes only between the table's own first and last period, and the contract defines it that way, so the plan is faithful to a contract that is silent on windows the table does not reach. The W1 rank row then disappears with no sentence saying why: _window_values cuts the history at the first window with a missing day, so the report prints '0 of 1 looks exceeded' and the headline change next to it.",
+   "evidence": "Run: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/repro_trunc.sh (project venv, sandbox CLI, --no-model). Case file set B with breakdown rows cut at 2026-11-27 (current window 2026-11-23..11-29): '| partial window | not_checkable | data_through is not given ...', '| missing or duplicate rows | passed', '| parts sum to total | passed', '| Daily active players | current against base | 5688.7 | 3707.0 | -1981.7 | -34.84 |'; 3707.0 = 25949/7 (five days summed, divided by window.days = 7). With 'data_through: 2026-12-01 06:00' added: '| partial window | passed |' and the same -34.84 row. Rows starting 2026-11-19 (base window cut): 'current against base | 3339.4 | 5234.4 | 1895.0 | 56.75'. Code: decompose.py _values 'cells = {cell: held / window.days ...}' after _sum_rows over window.dates(); quality.py _holes 'gaps = (last - first) // stride + 1 - len(days)' counts only periods between the table's first and last; contract line 302 'no missing period between the first and the last'. Plan test at line 18015 covers only the case where data_through is before the window end.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/repro_trunc.sh",
+   "proposed_fix": "Make 'every day of W1 and W0 (and of the window before the base when a rank is asked) lies between the table's first and last period and has a row' part of rows_complete (state failed, first missing day named, family withheld as for any other hole), or make window_value raise instead of dividing by window.days when a window day is absent. Add one parametrized test row for the end-cut table and one for the start-cut table, and say in contract 4.1 that a window is valued only when the table holds all its days. Do not rely on data_through for this: it is the analyst's word about the export time, not about the rows.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-03",
+   "severity": "minor",
+   "area": "cohorts.installs (sizes.get(cohort, 0)) with a retention table that has no segment column",
+   "claim": "installs() sums sizes.get(cohort, 0), so a cohort row that the table lacks counts as 0 installs. rows_complete does not fault an absent row for a cell that is not yet due (the contract reads it as not_yet_observable), and for a table of 'all' rows only, parts_sum_to_total has no segment to check. The Installs table then prints a fall that is partly the missing day. With segment columns the case is caught, but only by accident and with a wrong reason: segment_sum returns False for a missing row, and the report says 'the rows of platform do not add to the all row at D1' when the rows are absent.",
+   "evidence": "Run: repro_installs.sh. as_of 2026-11-30, total-only retention table. Full table: '| all | 6438 | 4411 | -31.48 | 2026-11-23 | 7 |'. Same table without the 2026-11-29 cohort (601 installs, not yet due at D1): checks 'missing or duplicate rows | passed', 'parts sum to total | passed', and '| all | 6438 | 3810 | -40.82 | 2026-11-23 | 6 |' (current 4411 - 601; one day fewer 'below base'). Segmented table with the row dropped: '| parts sum to total | failed | the rows of platform do not add to the all row at D1'. Code: cohorts.py line 308 'sum(sizes.get(cohort, 0) for cohort in view.cohorts(window))'; cohorts.py segment_sum 'if total is None or any(part is None ...): return False'. In the total-only run the rival read 'cannot_say (new players were not read)', so no wrong fit was printed here; the printed installs change is 9 pp off.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/repro_installs.sh",
+   "proposed_fix": "In installs(), return 'cannot_say' (or withhold the installs family) when any cohort of a window has no row at the headline age, instead of adding 0; and word the segment_sum failure as 'no row for <cohort>' when the row is absent. Same rule as SIGNAL-01 (an absent row is never a zero).",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

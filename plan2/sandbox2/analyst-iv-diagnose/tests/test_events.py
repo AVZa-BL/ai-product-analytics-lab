@@ -22,7 +22,6 @@ from analyst_iv_diagnose.events import (
     Relation,
     candidates,
     coverage,
-    evidence_level,
     relations,
 )
 from analyst_iv_diagnose.header import Header, read_header
@@ -159,14 +158,6 @@ def test_the_relations_of_the_six_events_of_the_case(case):
         "ev6": ("all", nov25, "no", -1, -1, "100.0", "100.0", "yes", 2, 2),
     }
     assert [r.ev for r in case.relations] == [f"ev{n}" for n in range(1, 7)]
-    assert {r.ev: evidence_level(r) for r in case.relations} == {
-        "ev1": 0,
-        "ev2": 0,
-        "ev3": 0,
-        "ev4": 0,
-        "ev5": 1,
-        "ev6": 0,
-    }
 
 
 def test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved(case):
@@ -434,28 +425,3 @@ def test_only_a_series_with_an_onset_that_is_a_date_has_candidates_and_in_the_or
     }
     found = candidates((event(1, "2026-11-19"),), WINDOWS, onsets, ())
     assert [c.seg for c in found] == ["platform=iOS", "country=US"]
-
-
-@pytest.mark.parametrize(
-    ("in_window", "moved", "level"),
-    [("yes", "yes", 1), ("yes", "no", 0), ("yes", "cannot_say", 0), ("no", "yes", 0)],
-)
-def test_the_evidence_level_is_1_only_when_the_event_is_in_the_window_and_its_scope_moved(
-    in_window, moved, level
-):
-    found = Relation(
-        ev="ev1",
-        series="all",
-        onset_series="all",
-        onset=onset("2026-11-25"),
-        in_window=in_window,
-        lag_start=0,
-        lag_end=0,
-        scope_share=F(1),
-        scope_share_base=F(1),
-        scope_moved=moved,
-        overlaps=0,
-        overlaps_in_scope=0,
-        installs_lag=None,
-    )
-    assert evidence_level(found) == level

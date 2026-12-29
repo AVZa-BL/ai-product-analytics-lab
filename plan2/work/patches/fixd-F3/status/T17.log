@@ -1,0 +1,10 @@
+2026-12-04T07:42:10Z T17 started: no journal, no result file found
+2026-12-04T07:49:41Z T17 read contract, notes, sandbox state; designing tests
+2026-12-04T08:09:39Z T17 tests written: tests/test_quotes.py (13 rows of one test), tests/test_premise.py (schema, request, quote check, repairs, readings, entries, withholding, rate)
+2026-12-04T08:10:19Z T17 red run saved: sections/T17.red.txt (two collection errors: no premise module, no quotes module)
+2026-12-04T08:17:23Z T17 code written: quotes.py (7 definitions of the quote helpers), premise.py, computed_table.py and diagnose.py edits
+2026-12-04T08:18:33Z T17 green: 107 tests of the two files pass, ruff clean on the six files; running the existing tests that touch the edited modules
+2026-12-04T08:51:46Z T17 red run saved again on the final test files: sections/T17.red.txt (two collection errors: no premise module, no quotes module; lines 10-12 and 20-27 are quoted)
+2026-12-04T08:59:36Z T17 mutations: 117 hand-made changes on the final files, 117 refused, 0 unrefused (work/T17/mutations.json); the line monitor found 211 of 211 executable lines of premise.py and quotes.py run
+2026-12-04T09:04:29Z T17 section expanded: sections/T17.md from sections/T17.tpl.md (66 passed, ruff clean on the six files), check_sections: 6 file blocks checked, 0 problems
+2026-12-04T09:09:50Z T17 result written: status/T17.result.json (66 tests, 117 hand-made changes all refused, check_sections 0 problems); returning it

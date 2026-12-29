@@ -1,0 +1,16 @@
+2026-12-28T01:30:12Z T25 started: no prior result or journal
+2026-12-28T01:30:32Z read final.json entry and notes_of (work/T25/notes_of.txt); next: read RULES, seam, relay, heavy verify, sandbox state
+2026-12-28T01:30:55Z read RULES, seam, relay; next: CONTRACT.md, heavy verify, sandbox code
+2026-12-28T01:34:14Z read heavy verify/test_verify, sandbox diagnose/cli/report/draft/repair; explored case ledger (work/T25/explore); next: design decisions, write tests
+2026-12-28T01:44:31Z replays clean.json blockers.json written and every answer pre-checked against the real checks (try_draft); next: write tests
+2026-12-28T01:48:57Z tests written: test_end_to_end, test_tamper, test_verify; next: test_cli rows then red run
+2026-12-28T01:50:40Z red run saved sections/T25.red.txt (collection error: no module verify); next: write verify.py, diagnose.py, cli.py
+2026-12-28T01:51:45Z verify.py written (derived, header ok), test_verify+test_tamper green (15); next: diagnose.py, cli.py
+2026-12-28T01:52:19Z diagnose.py cli.py written; next: run own tests green
+2026-12-28T01:53:33Z own tests green (31 + 15); ruff, imports, headers ok; next: review cut, mutations
+2026-12-28T01:56:20Z mutations started in background (work/T25/mut.log); run_draft simplified to one loop
+2026-12-28T02:10:13Z mutations done: 37, all caught; work/T25/mutations.json written; next: cuts evidence, section template
+2026-12-28T02:11:18Z final own run 45 passed; ruff/imports/headers ok; next: write T25.tpl.md
+2026-12-28T02:17:07Z test_tamper cut to 3 rows (one per check reached: figures, binding, claims); evidence: dropping check_figures fails number/direction/cite rows, dropping check_binding fails segment/window rows
+2026-12-28T02:24:23Z T25.md expanded and check_sections 0 problems; next: result json, final
+2026-12-28 T25 done: 42 tests, 40/40 mutations caught, section checked; result json written

@@ -14,7 +14,6 @@ from analyst_iv_diagnose.diagnose import DiagnoseRequest, run_diagnosis
 from analyst_iv_diagnose.gates import (
     ACTION_RULES,
     ACTIONS,
-    EventGate,
     allowed_actions,
     compute_gates,
     offered_events,
@@ -25,6 +24,7 @@ from analyst_iv_diagnose.locations import family_of, make
 from analyst_iv_diagnose.quality import CHECK_NAMES
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
 from tests.case_data import file_set
+from tests.recipes import event_gate
 
 METRIC = "Daily active players"
 PASSED = {name: "passed" for name in CHECK_NAMES}
@@ -147,19 +147,6 @@ def test_a_range_that_no_entry_says_allows_no_action_of_its_own(case):
 def test_every_action_has_its_rule_in_the_order_in_which_the_actions_are_offered():
     assert tuple(ACTION_RULES) == ACTIONS
     assert all(rule.strip() for rule in ACTION_RULES.values())
-
-
-def event_gate(ev, state):
-    return EventGate(
-        ev=ev,
-        conditions=(),
-        state=state,
-        open=state == "open",
-        rivals=(),
-        fits=(),
-        unread=(),
-        line=f"{ev} gate line: {state}",
-    )
 
 
 CLOSED = "closed at condition 3: the split does not concentrate in the scope"

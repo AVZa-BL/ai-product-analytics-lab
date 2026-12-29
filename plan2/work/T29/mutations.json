@@ -286,12 +286,12 @@
  },
  {
   "change": "the prompt leaves out the order of an investigation",
-  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-  "caught": true
+  "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+  "caught": false
  },
  {
   "change": "the prompt leaves out the markers",
-  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught_by": "test_reasons_step5.py::test_the_prompt_lists_every_marker_that_code_checks",
   "caught": true
  },
  {
@@ -381,12 +381,12 @@
  },
  {
   "change": "the prompt does not say what the scope of a typed test is",
-  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-  "caught": true
+  "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+  "caught": false
  },
  {
   "change": "the prompt does not say which relation an expect holds",
-  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-  "caught": true
+  "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+  "caught": false
  }
 ]

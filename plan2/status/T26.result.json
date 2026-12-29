@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_changelog.py",
   "analyst-iv-diagnose/tests/test_events.py"
  ],
- "collected_tests": 85,
+ "collected_tests": 80,
  "examples_passing": 65,
  "red_confirmed": true,
  "green": true,
@@ -89,7 +89,7 @@
   },
   {
    "change": "a refusal keeps 19 problems",
-   "caught_by": "test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[changelog]",
    "caught": true
   },
   {
@@ -273,11 +273,6 @@
    "caught": true
   },
   {
-   "change": "level 1 needs only one of the two",
-   "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
-   "caught": true
-  },
-  {
    "change": "a series with no onset entry reads as not located",
    "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
    "caught": true
@@ -375,7 +370,8 @@
   "the caveat startswith line in the log-span test: the case coverage test holds the whole caveat, and the change that counts one event too many is refused by it",
   "a leap-year test of the start date (2028-02-29 read, 2027-02-29 refused), dropped before the first run for the same reason as the 2026-02-30 row",
   "the row a-scope-value-that-no-cell-holds (platform=Windows) of the no-relation test, a copy of the row a-scope-value-in-another-case (platform=ios): every change that the first row refused (the check removed, a scope matched on a looser key) the other rows refuse as well, and the case-insensitive match that only the `ios` row refuses is the case it adds",
-  "test_the_coverage_caveat_is_the_text_of_the_standing_blocker (1 row; CAVEAT == TABLE_NOT_SHOWN['log_coverage'][0]) and the same assertion in tests/test_log_pipeline.py (T27, T28), with their imports: the caveat of events.py worded another way is still refused by test_the_coverage_of_the_case_and_its_caveat (typed text) and by test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (the blocker's text against the filled CAVEAT), the blocker of gates.py worded another way by the second alone; five drift mutants (gates.py: 'might be incomplete', '<D2>' written '<D1>', 'not a finding' dropped; events.py: 'might be incomplete', 'not a finding' dropped) failed one test fewer than with the copies kept and none passed; at T26's own gate only the typed text holds events.CAVEAT, the blocker being gates.py's and its test T27's"
+  "test_the_coverage_caveat_is_the_text_of_the_standing_blocker (1 row; CAVEAT == TABLE_NOT_SHOWN['log_coverage'][0]) and the same assertion in tests/test_log_pipeline.py (T27, T28), with their imports: the caveat of events.py worded another way is still refused by test_the_coverage_of_the_case_and_its_caveat (typed text) and by test_the_case_log_gives_its_coverage_and_the_overlaps_of_the_events_with_an_onset (the blocker's text against the filled CAVEAT), the blocker of gates.py worded another way by the second alone; five drift mutants (gates.py: 'might be incomplete', '<D2>' written '<D1>', 'not a finding' dropped; events.py: 'might be incomplete', 'not a finding' dropped) failed one test fewer than with the copies kept and none passed; at T26's own gate only the typed text holds events.CAVEAT, the blocker being gates.py's and its test T27's",
+  "tests/test_changelog.py: `test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept` moved into the one test of tests/test_reader_cap.py (T33), which tries the cap of twenty on every reader of a table; the change 'a refusal keeps 19 problems' (and 21, and all) is still refused, by its changelog row"
  ],
  "contract_changes": [
   {
@@ -456,6 +452,7 @@
   "coverage() of an empty log raises and candidates() counts base.first to current.last without looking at the basis; neither is tested",
   "the shares of the case were checked against a sum of the breakdown's rows made by a throwaway script, not kept as a test",
   "the committed contract (the changelog columns and the event entry's description) says nothing of the white-space rule or of the refusal of ' | '; both are recorded as contract changes and CONTRACT.md was not edited here",
-  "a log text with a vertical tab, a form feed or U+0085 was not run (the table reader removes or the same split reads them); the rows run a line feed, U+2028, a tab and runs of spaces"
+  "a log text with a vertical tab, a form feed or U+0085 was not run (the table reader removes or the same split reads them); the rows run a line feed, U+2028, a tab and runs of spaces",
+  "the cap of twenty problems of read_changelog is tried by tests/test_reader_cap.py of T33 and by no test of this task"
  ]
 }

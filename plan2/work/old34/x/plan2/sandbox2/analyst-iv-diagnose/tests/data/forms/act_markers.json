@@ -1,0 +1,71 @@
+{
+ "frames": {
+  "free_text_marker": {
+   "why": "D16 free text",
+   "section": "recommendations",
+   "kind": "acts",
+   "segment": "platform=iOS",
+   "event": "ev5",
+   "cause_kind": "release_content",
+   "action": "product_action",
+   "fixture": "noretention",
+   "cites": [
+    "event|ev=\"ev5\"|stat=\"description\"",
+    "gate|ev=\"ev5\"|stat=\"state\"",
+    "gate|ev=\"ev5\"|stat=\"unread\"",
+    "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+    "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+    "parameters|name=\"L\"|stat=\"value\"",
+    "coverage|stat=\"caveat\"",
+    "parameters|name=\"share_percent\"|stat=\"list\"",
+    "parameters|name=\"duration_weeks\"|stat=\"list\"",
+    "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+   ],
+   "metric": "Daily active players",
+   "windows": "W1",
+   "context": "Roll back iOS 3.4 for iOS players {form} the iOS fall; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+   "prior": [
+    [
+     "investigate",
+     "acquisition",
+     "read_source acquisition_calendar",
+     "platform=iOS"
+    ]
+   ]
+  }
+ },
+ "forms": [
+  {"class": "free_text_marker", "form": "that"},
+  {"class": "free_text_marker", "form": "which"},
+  {"class": "free_text_marker", "form": "whose"},
+  {"class": "free_text_marker", "form": "who"},
+  {"class": "free_text_marker", "form": "whom"},
+  {"class": "free_text_marker", "form": "so that"},
+  {"class": "free_text_marker", "form": "in order to"},
+  {"class": "free_text_marker", "form": "make"},
+  {"class": "free_text_marker", "form": "makes"},
+  {"class": "free_text_marker", "form": "made"},
+  {"class": "free_text_marker", "form": "making"},
+  {"class": "free_text_marker", "form": "the problem"},
+  {"class": "free_text_marker", "form": "the issue"},
+  {"class": "free_text_marker", "form": "the culprit"},
+  {"class": "free_text_marker", "form": "behind"},
+  {"class": "free_text_marker", "form": "to undo"},
+  {"class": "free_text_marker", "form": "to stop"},
+  {"class": "free_text_marker", "form": "to restore"},
+  {"class": "free_text_marker", "form": "to reverse"},
+  {"class": "free_text_marker", "form": "to fix"},
+  {"class": "free_text_marker", "form": "to prevent"},
+  {"class": "free_text_marker", "form": "to recover"},
+  {"class": "free_text_marker", "form": "to raise"},
+  {"class": "free_text_marker", "form": "to improve"},
+  {"class": "free_text_marker", "form": "to end"},
+  {"class": "free_text_marker", "form": "to halt"},
+  {"class": "free_text_marker", "form": "to avoid"},
+  {"class": "free_text_marker", "form": "to protect"},
+  {"class": "free_text_marker", "form": "to reclaim"},
+  {"class": "free_text_marker", "form": "to bring back"},
+  {"class": "free_text_marker", "form": "to get back"},
+  {"class": "free_text_marker", "form": "to win back"}
+ ]
+}

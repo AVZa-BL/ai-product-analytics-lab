@@ -22,16 +22,17 @@ from analyst_iv_diagnose.computed_table import (
     withheld_ids,
     words_fact,
 )
-from analyst_iv_diagnose.decompose import Movement, additive_splits, analyse, movement
+from analyst_iv_diagnose.decompose import Movement, additive_splits, movement
 from analyst_iv_diagnose.header import read_header
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import FAMILY_ORDER, family_of, make, parse
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import build_windows, parse_period
-from analyst_iv_diagnose.quality import WITHHOLDS, Check, run_checks
+from analyst_iv_diagnose.quality import WITHHOLDS, Check
 from analyst_iv_diagnose.readers.breakdown import read_breakdown
 from analyst_iv_diagnose.readers.table import read_table
 from tests.case_data import file_set
+from tests.recipes import case_computed, two_weeks
 
 M = "Daily active players"
 
@@ -54,16 +55,7 @@ def windows(header):
 
 @pytest.fixture(scope="module")
 def case(header, windows):
-    path = file_set("A")["breakdown"]
-    data = read_breakdown(read_table(path.name, path.read_bytes()), header)
-    analysis = analyse(data, windows, header)
-    return Computed(
-        header=header,
-        windows=windows,
-        checks=run_checks(header, windows, data),
-        movements=(analysis.movement,),
-        additive=analysis.additive,
-    )
+    return case_computed(header, windows)
 
 
 @pytest.fixture(scope="module")
@@ -194,8 +186,8 @@ LABELS = [
 
 
 @pytest.mark.parametrize(("location", "label"), LABELS)
-def test_the_label_lists_the_parts_of_the_location_in_order(windows, location, label):
-    assert label_of(location, windows=windows) == label
+def test_the_label_lists_the_parts_of_the_location_in_order(location, label):
+    assert label_of(location) == label
 
 
 @pytest.mark.parametrize(
@@ -211,7 +203,7 @@ def test_the_top_rows_are_kept_in_their_order_and_the_rest_is_counted(rows, top,
     assert top_cut(rows, top) == (kept, cut)
 
 
-def test_the_case_ledger_has_its_families_in_order_and_every_location_once(case_facts, windows):
+def test_the_case_ledger_has_its_families_in_order_and_every_location_once(case_facts):
     here = {"parameters", "window", "check", "movement", "split"}  # the families written so far
     families = [family for fact in case_facts if (family := family_of(fact.location)) in here]
 
@@ -228,7 +220,7 @@ def test_the_case_ledger_has_its_families_in_order_and_every_location_once(case_
     for fact in case_facts:
         parse(fact.location)  # every location is inside the grammar
         assert (fact.file, fact.trust) == ("analyst-iv-diagnose", "computed")
-        assert fact.label == label_of(fact.location, windows=windows)
+        assert fact.label == label_of(fact.location)
 
 
 CASE_ENTRIES = [
@@ -568,15 +560,6 @@ def test_a_share_under_the_floor_is_withheld_and_nothing_else_of_the_case_is(cas
         split("(crossed)", "platform=Android;country=US", "share_of_change"),
     ]
     assert {(entry.text, entry.value, entry.unit) for entry in withheld} == {("", None, None)}
-
-
-def two_weeks(columns, base, current):
-    """A breakdown of the case's two weeks, one period each: a cell is its dimension values joined
-    by commas."""
-    lines = [f"period,{columns},value"]
-    for period, cells in (("2026-W47", base), ("2026-W48", current)):
-        lines += [f"{period},{cell},{value}" for cell, value in cells.items()]
-    return "\n".join(lines) + "\n"
 
 
 def computed_of(text, header, windows):

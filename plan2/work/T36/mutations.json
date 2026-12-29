@@ -216,8 +216,8 @@
  },
  {
   "change": "prompt: the reversal form is not taught as written",
-  "caught_by": "test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects",
-  "caught": true
+  "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording",
+  "caught": false
  },
  {
   "change": "D19: a sentence that writes another age than it declares is met",
@@ -422,6 +422,116 @@
  {
   "change": "installs clause: the clause `none` is never the one that a ledger allows",
   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]",
+  "caught": true
+ },
+ {
+  "change": "ledger recipe ratio: the recipe names no headline, so the header keeps the breakdown headline of its base",
+  "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+  "caught": true
+ },
+ {
+  "change": "harness: a recipe that names the retention headline gives the header the headline and not the metric of its retention table",
+  "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D15-pass]",
+  "caught": true
+ },
+ {
+  "change": "harness: the headline that a recipe names is not given to the header that the gates read",
+  "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+  "caught": true
+ },
+ {
+  "change": "harness: the fixture of a ledger recipe returns the header of its base and not the one that the gates read",
+  "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+  "caught": true
+ },
+ {
+  "change": "D16: the frame of an investigation is read only in the section reasons",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: condition 7 is discharged by an investigation of any text",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:34:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: the frame may stand anywhere in the text of an investigation, not at its start",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:25:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: nothing is needed after the colon of an investigation",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:29:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: any source stands in the frame of an investigation, not the one of its own check",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:27:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: the overlap counts are looked for in the whole text, the free first clause included",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:39:D16-clauses-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: `the log may be incomplete` is looked for in the whole text",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:40:D16-clauses-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: each phrase of gate.unread is looked for in the whole text, not in the clause that says it could not be checked",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:38:D16-clauses-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: the marker scan of a free-text action reads the log's name of the event",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:45:D16-name-pass]",
+  "caught": true
+ },
+ {
+  "change": "D16: the first clause of a free-text action is not scanned for markers",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:11:D16-free-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: both clauses that read no installs stand, whatever the ledger allows",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:43:D16-installs-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: the clause that reads no installs is refused as no frame or statement",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+  "caught": true
+ },
+ {
+  "change": "D16: the ledger always allows the daily installs clause",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:44:D16-installs-pass]",
+  "caught": true
+ },
+ {
+  "change": "D16: the ledger always allows the clause of no installs",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+  "caught": true
+ },
+ {
+  "change": "D16: the installs statement no longer stands as the installs clause of a product action",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
+  "caught": true
+ },
+ {
+  "change": "D16: a split_by investigation is in no frame",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:30:D16-investigate-fail]",
+  "caught": true
+ },
+ {
+  "change": "D16: the segment of the frame of an investigation is always iOS, not the sentence's",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:31:D16-investigate-pass]",
+  "caught": true
+ },
+ {
+  "change": "tests/rules_harness.py: the earlier investigations of a row are written as `x`, not in the frame",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
   "caught": true
  }
 ]

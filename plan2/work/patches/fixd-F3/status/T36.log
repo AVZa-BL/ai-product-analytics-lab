@@ -1,0 +1,15 @@
+07:29 started T36; read notes
+07:34 context read (contract 8, design 11/12, harness, T35 style); uncovered contract examples: 34 (probe at work/T36/probe_unc.py); next: write tests+data
+07:43 read code needed (verify_claims, binding, gates, draft, e2e tests); decided: retention_words.json = 28 export rows + 3 battery + ~11 hand rows; contrast.json += cells 67,68,131,169,175,181; forms file 13; harness recompute gates; completeness states totals found
+07:44 data files written: rules/retention_words.json (44 rows), contrast.json +6, forms/retention_words.json (13); next: test files
+07:46 tests written: test_retention_words.py test_retention_replay.py test_completeness.py + replays/retention.json
+07:47 red run saved sections/T36.red.txt (52 failed, 672 passed; completeness passes already: data files complete)
+07:56 code written: rules_harness gate recompute, verify_binding D10/D13/D19, verify_claims mix_and_rate+D19, draft retention paragraph; replay C drops the action (schema offers none)
+08:04 green: whole suite 4127 passed, ruff check clean; earlier tests repaired: test_event_frames, test_verify_claims, test_harness, test_table_72, test_verify_binding
+08:05 case_numbers.py deleted (figures run once before: onset/lag/overlaps/contrast/installs asserted in pipeline tests)
+08:10 mutations running (44) work/T36/mut.py
+08:30 mutations done 44 caught 44 (two survived first, caught after one test + one row added); suite 4136 green
+08:36 red regenerated against pre-T36 sources (59 failed, 674 passed); replay helper stops on a refused run; new test (series of frame) + row D10-no-effect
+08:39 docstrings of test_log_pipeline.py and recipes.py fixed (modifies_existing +2)
+08:44 section T36.tpl.md written, expanded, check_sections 0 problems
+08:49 final: gate PASS (4136 passed), section checked 0 problems, result written

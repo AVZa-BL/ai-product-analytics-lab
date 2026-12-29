@@ -1,4 +1,4 @@
-"""ISO date and week grammar, the windows of a run, weekday composition. A leaf below `header`."""
+"""ISO date and week grammar and the windows of a run. A leaf below `header`."""
 
 from __future__ import annotations
 
@@ -118,16 +118,3 @@ def build_windows(current: DateRange, base: DateRange, basis: Basis) -> Windows 
     if current.days != _WINDOW_DAYS[basis] or base != expected_base:
         return None
     return Windows(current=current, base=base, before=before, basis=basis)
-
-
-def weekday_counts(window: DateRange) -> tuple[int, ...]:
-    """Days per weekday, Monday first: one of each for a 7-day window."""
-    counts = [0] * _WEEK_DAYS
-    for day in window.dates():
-        counts[day.weekday()] += 1
-    return tuple(counts)
-
-
-def earlier_windows(windows: Windows, n: int) -> tuple[DateRange, ...]:
-    """The n windows before `windows.before`, newest first, each shifted back 7 days."""
-    return tuple(windows.before.shifted(-_WEEK_DAYS * step) for step in range(1, n + 1))

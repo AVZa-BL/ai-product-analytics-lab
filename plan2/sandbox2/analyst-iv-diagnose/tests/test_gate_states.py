@@ -20,7 +20,6 @@ from analyst_iv_diagnose import hypotheses, tables
 from analyst_iv_diagnose.diagnose import prepare
 from analyst_iv_diagnose.draft import DraftReport
 from analyst_iv_diagnose.gates import (
-    CONDITION_TEXTS,
     compute_gates,
     gate_facts,
     offered_events,
@@ -601,7 +600,6 @@ def test_the_gate_line_of_the_open_event_has_seven_conditions_and_line_7_is_disc
         (6, "pass"),
         (7, "order"),
     ]
-    assert len(CONDITION_TEXTS) == 7
 
 
 def test_a_rival_that_still_fits_is_said_so_in_the_final_line():

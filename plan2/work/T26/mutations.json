@@ -71,7 +71,7 @@
  },
  {
   "change": "a refusal keeps 19 problems",
-  "caught_by": "test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[changelog]",
   "caught": true
  },
  {
@@ -252,11 +252,6 @@
  {
   "change": "the caveat words differ from the standing blocker's",
   "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat",
-  "caught": true
- },
- {
-  "change": "level 1 needs only one of the two",
-  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
   "caught": true
  },
  {

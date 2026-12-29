@@ -16,7 +16,6 @@ from analyst_iv_diagnose.computed_table import number_fact, words_fact
 from analyst_iv_diagnose.hypotheses import (
     CAUSE_KINDS,
     CAUSE_TABLE,
-    FIT_STATES,
     INSTRUMENTATION_WORDS,
     PAUSE_WORDS,
     PREDICTS,
@@ -81,11 +80,6 @@ FORMS = (
                 "none",
             ),
             id="predictions",
-        ),
-        pytest.param(
-            FIT_STATES,
-            ("fits", "same sign, size not read", "does_not_fit", "cannot_say"),
-            id="fit-states",
         ),
         pytest.param(
             PRODUCT_CHECKS,

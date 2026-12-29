@@ -1,0 +1,616 @@
+{
+ "group": "FD",
+ "title": "Record the 15 deferred findings and the 9 new owner questions where the plan says them",
+ "deferred": [
+  {
+   "finding_id": "COV-02",
+   "why": "Mix shift with no rate change and a cohort-quality drop as a case apart are not planted cases; the Das Gupta formula test would still catch a broken mix effect, so nothing breaks or is missed without a twelfth generator (CLAUDE.md). The design's 'twelve generators' is reduced to the cases listed.",
+   "record_as": "the plan limits section (T35 limits) and 'Refinements of the design spec': the twelve generators of design 11 are reduced to the listed cases; no test asserts that a retention drop offers only predicts none and break_location_by_age beyond the cause-table test"
+  },
+  {
+   "finding_id": "MIN-06",
+   "why": "base_window_unusual=False on the early return of gates._range (no W1 position) survives all nine covering test files; it changes only the JSON range block on a path where nothing reads the field, so the mutant is probably equivalent and a row would guard an output no consumer reads.",
+   "record_as": "the T08 Step 5 list of changes no test refused (equivalent mutant, with the reason); limits section"
+  },
+  {
+   "finding_id": "VER1-05",
+   "why": "A rise reported as a fall passes in 57 of 69 phrasings (verbs shrank, slid, dipped, sank, nouns 'a 2.08% decline', adjectives 'worse', 'off by'); a fall written as a rise is refused 33 of 33. The hole is one-sided and wider than the verbs recorded; closing it extends the direction lists of contract 8.4, which the each-form test copies from the committed contract, so it is the owner's list decision.",
+   "record_as": "owner question Q6 (amend its text with the one-sided finding, the 12 forms and the cheapest closed fix: refuse the DOWN_WORDS lemmas and the noun and adjective forms beside an unsigned figure cited against a positive change); the limits section until decided"
+  },
+  {
+   "finding_id": "VER1-11",
+   "why": "No check reads comparison-basis or time words attached to a true figure ('year over year', 'in Q4', 'yesterday', 'all-time low'): window.basis can be cited but nothing compares it. A closed class would extend contract 8.4, so it is a list decision, not a code defect.",
+   "record_as": "owner question Q6 (add the class 'basis and calendar words' with the option of a small closed class needing a cited window.basis entry); the limits section until decided"
+  },
+  {
+   "finding_id": "VER1-13",
+   "why": "Q4 describes the D19 words `install` and `cohort` only through the within-iOS example; the finding shows the larger consequence: a retention sentence may rename the metric wholesale (paying players, stickiness, purchases) while citing the installs definition. Whether to build the words is Q4's decision, whose recommendation is 'build them after the live run'.",
+   "record_as": "owner question Q4 (extend its text with this example and the cheapest closed rule: a sentence that declares a retention metric holds `install` once)"
+  },
+  {
+   "finding_id": "VERB2-08",
+   "why": "The time-word rule (after, following, since, afterwards, subsequently allowed whenever any ISO date is in the sentence) is built as the committed contract line 435 words it; the weakness (the date need not govern the word, 'since' as 'because' with a date as licence) and the list gap 'afterward' are the contract's, which this stage does not edit.",
+   "record_as": "deferred item for the design's owner: contract line 435 (D6 time words): allow the words only directly before a held ISO date, read 'since' as a conjunction as refused, add 'afterward'; recorded in the plan's limits section (T20/T21) with the passing forms"
+  },
+  {
+   "finding_id": "VERB2-10",
+   "why": "The words that say which cohort grain, period and population a retention figure covers (monthly cohorts, Q4, players, users) are not read, and D2 checks only that each ISO date is in some cited entry; this is the same family as Q4's unbuilt words.",
+   "record_as": "owner question Q4 (extend its text with the grain and population words, the measured passes 14 of 19 and 19 of 21, and the cheapest rule: when 'retention' is written, the metric name 'D<n> retention of installs' verbatim)"
+  },
+  {
+   "finding_id": "VERB2-11",
+   "why": "Harmless or negated uses of listed words are refused ('no cause is claimed', 'counted once per player per day', 'it matches the export'); most follow the contract, the rate is unmeasured, and the 18 of 18 is a first measurement on a biased corpus. No code change is needed; the cost is a repair round.",
+   "record_as": "the limits section and the README line that says the false-reject rate is unmeasured: add the first count (18 of 18 hand-picked harmless sentences refused) and say the live run measures the rate"
+  },
+  {
+   "finding_id": "GAPS-08",
+   "why": "The D8 'premise cause_event' part of T29's entry was not built because nothing in contract 8.5, 8.6 or 9.4 needs it; no wrong result (the premise sentence of D18 Pass 1 is accepted at every range state and the variants with the event named outside the quote or with fit and cause words are refused). It is recorded only in scratch notes.",
+   "record_as": "T29 'What is not verified' list: a premise sentence is not range-gated; D8 names no premise sentence"
+  },
+  {
+   "finding_id": "GAPS-10",
+   "why": "The D10 dimension must be written as the column name ('By countries,' and 'By device type,' for device_type are refused, with a message that names the word to write); one repair round recovers it and every other rule behaves the same for another column. Recording is enough.",
+   "record_as": "T36 limits: the dimension word is matched as the column name, plural s allowed; 'By countries,' and 'By device type,' are refused with the word to write"
+  },
+  {
+   "finding_id": "GAPS-11",
+   "why": "Q6 calls the escapes 'the same claim in other words'; several contradict a figure the sentence prints and cites ('excludes zero' beside an interval holding 0, 'includes zero' beside -3.92 to -0.24, 'so nothing changed in what players do' beside a cited rate effect, 'just a mix effect'). Whether to close them is the list decision of Q6.",
+   "record_as": "owner question Q6 (amend its text: these classes contradict a printed figure; cheapest guard: when a sentence cites the newcombe entries, refuse `zero`, `sampling error` and `chance` unless in the registered phrase)"
+  },
+  {
+   "finding_id": "RG-10",
+   "why": "The gate runs ruff check only; two files would be reformatted by ruff format (tests/test_parameters.py, tests/test_reasons_step5.py); the repository's other projects drift more and a format gate would fail four of them. No format gate is added; the plan's note 'three earlier files were unformatted' is stale.",
+   "record_as": "the limits section (T32 note): ruff format --check reports 2 files, no format gate by repository convention"
+  },
+  {
+   "finding_id": "NEWCOMER3-06",
+   "why": "T38 Step 6 deletes design, contract and plan 'only when the README records the live run', which a bad result also satisfies, while the follow-up tasks need the contract's example rows; Q23 weighs only 'merge' against 'live run recorded'. Which order the owner wants is the owner's.",
+   "record_as": "owner question Q23 (add a third option: delete after an acceptable recorded result, with the follow-up tasks done first); T38 says which order applies"
+  },
+  {
+   "finding_id": "SIGNAL-05",
+   "why": "Contract 4.3 line 256 says the chance count runs 'over the days on which 4.3 can place an onset, the 14 days of the pair'; the first day can never be reported (an onset there is not_located), so strictly 13 days qualify (11 of 13 on the case, not 11 of 14). A descriptive count under a uniform-onset assumption: the wording is the contract's.",
+   "record_as": "deferred item for the design's owner: contract line 256 (and design 15 where it quotes the count): write 'the 14 days of the pair of windows' and drop 'on which 4.3 can place an onset'; the printed '11 of 14' stays"
+  },
+  {
+   "finding_id": "SIGNAL-06",
+   "why": "Contract 4.2 rationale (line 168) reads as if both rate clauses belong to independent levels; 29.0, 12.2, 9.1, 5.7 are the rates for exchangeable changes with a centre from the earlier n alone (reproduced: 29.05, 12.3, 9.1, 5.6), while independent levels give 26.2, 11.4, 8.6, 5.5. The claim the paragraph supports is unchanged.",
+   "record_as": "deferred item for the design's owner: contract line 168: name the world of the second clause ('for exchangeable changes with a centre from the earlier n alone: 29.0, ...; independent levels give 26.2, 11.4, 8.6, 5.5'); no plan change"
+  }
+ ],
+ "owner_questions": [
+  {
+   "id": "Q-ADV",
+   "question": "Should product advice written as an ordinary sentence outside the free-text action (revert, roll back, recommend, should, undo, hold off) be refused, so that every product action goes through the seven-condition gate?",
+   "why_it_matters": "Today 'Daily active players fell 7.99%; revert the last app change.' and 'switch off the welcome screens for new iOS players' pass in what_moved, in a recommendation with action monitor or provide_data, and in a split_by investigation. None of the range gate, the declared-event gate, the seven conditions, the markers or the printed 'free text, read it' notice applies, because they key on the typed action field. In a test, 39 of 66 advice sentences worded as an observation passed. Design row 12 kept the gate; this is the way around it.",
+   "options": [
+    {
+     "label": "1. Accept as a known pass",
+     "consequence": "Nothing built; the class is written into contract 8.8, the README and the limits. A reader must treat every sentence as possible advice. The gate protects less than design 15 already says, and more of it is open."
+    },
+    {
+     "label": "2. Add a small closed advice class (recommend, suggest, advise, should, must, consider, revert, roll back, rollback, undo, pull, restore, stop, pause, disable, switch off, ship, hold off) refused in every kind except acts",
+     "consequence": "A data edit to contract 8.4 (the owner's) plus a parametrized row set and the each-form test; every product action then has to be a typed run_check or a free-text action. Cost: false rejects of descriptive uses ('the app stopped'), unmeasured until the live run; the residual (paraphrases outside the list) goes into 8.8."
+    },
+    {
+     "label": "3. Tie each non-acts action (provide_data, monitor, rerun_when_complete, split_by) to a registered sentence frame",
+     "consequence": "Closes the class by shape, not words, like the investigate frame fixed in F3; larger: a frame per action, new rows, more repairs for the model."
+    }
+   ],
+   "recommended": "2. Add a small closed advice class",
+   "reason": "Decision 12 keeps the gate as the control on product actions; without a refusal of advice words outside it the gate is optional for a model that writes 'revert ...' as an observation. The closed list is the design's own method and is cheap; option 3 is better in principle but costs a frame per action.",
+   "finding_ids": [
+    "GATE-03",
+    "VERB2-07"
+   ]
+  },
+  {
+   "id": "Q-ROLES",
+   "question": "Should the code read which figure plays which role (base against current, the mix effect against the rate effect, the two ends of an interval, the two windows' dates), or is that disclosed as not verified?",
+   "why_it_matters": "D2 asks only that some cited entry holds each figure; D6 reads 'from A to B' only against the direction word. A sentence with the roles swapped therefore passes: 'rose from 5,234.4 to 5,688.7' for a fall, a mix effect of +0.91 pp and a rate effect of -2.99 pp (swapped), the change written as an end of its own interval, the two retention rates or window dates swapped. 31 of 43 swap attempts passed on additive sentences; 23 of 151 on the retention rows. The mix-versus-rate split is the product's causal claim for a ratio metric. The plan records the class only in scratch notes.",
+   "options": [
+    {
+     "label": "1. Disclose only",
+     "consequence": "Add the class with its examples to 'What is not verified' and note it for the design's owner (design 15 says 'code guarantees the figures, cites, bindings'); no code; the live run cannot show it either."
+    },
+    {
+     "label": "2. Read the roles of the closed forms: 'from A to B' and 'to B from A' against the cited base and current of the declared series, the figure after 'mix effect of', 'rate effect of' and 'change of' against the cited entries, the pair after 'interval' in order, 'X% against Y%' with the window dates in order",
+     "consequence": "A new slot reader in verify_figures and verify_binding with test rows (the frames already read slots, D13, so the mechanism exists); more false rejects when a model orders words differently, one repair round each; the open remainder (free wording) is disclosed."
+    },
+    {
+     "label": "3. Read the roles of the retention D10 and D19w forms only",
+     "consequence": "The cheapest part and the one that matters for the causal claim (mix versus rate); additive sentences stay disclosed."
+    }
+   ],
+   "recommended": "2. Read the roles of the closed forms",
+   "reason": "These are closed forms the plan already parses, the mix-versus-rate swap is the one swap that inverts a causal story, and the wording 'code guarantees the figures' is false for roles until it is built; if the owner wants it smaller, option 3.",
+   "finding_ids": [
+    "VER1-02",
+    "VER1-03",
+    "GATE-06"
+   ]
+  },
+  {
+   "id": "Q-KIND",
+   "question": "What should happen to the header key retention.kind (on, on_or_after, bracket a-b), which is validated and echoed but changes no cell state?",
+   "why_it_matters": "The committed contract's input table says .kind feeds 'cell states, intervals, the definition entry'. The code reads only window_model and lag_days. For on_or_after the cell is open-ended (it keeps growing until as_of) and for a bracket a-b the cell closes at cohort end + b, so a current-week cohort (1 to 7 days old) is compared with a base-week cohort (8 to 14 days old) as if equally mature; the younger window is biased low towards a false retention fall, a false 'distinguishable' and a false range. The three kinds give identical reports apart from the printed kind.",
+   "options": [
+    {
+     "label": "a. Build it: on_or_after cells are provisional for a same-age comparison across cohorts of different age; a bracket's last day is cohort_end + b",
+     "consequence": "Code in cohorts.cell_state with test rows and decisions the design did not take (what 'observable' means for an open-ended cell); on_or_after tables get no interval or range."
+    },
+    {
+     "label": "b. Refuse on_or_after and bracket for a retention headline in this version, name the limit in design 15 terms in README and limits",
+     "consequence": "About three lines and one test row; the contract's three values shrink to one in practice; an export that uses another kind must be re-cut."
+    },
+    {
+     "label": "c. Keep accepting all three, change nothing, and have the design's owner delete .kind from the cell-state column of the contract table; list 'kind is printed, not read' as a limit",
+     "consequence": "No code; a known silent bias stays; the report prints the kind in the definition line so the reader is not blind to it."
+    }
+   ],
+   "recommended": "b. Refuse on_or_after and bracket in this version",
+   "reason": "A silent bias towards a retention fall is the worst failure for a diagnosis tool; refusing is cheapest, honest and reversible, and the design never decided the observability of an open-ended cell. Until decided the plan builds option c and writes the limit.",
+   "finding_ids": [
+    "SIGNAL-02"
+   ]
+  },
+  {
+   "id": "Q-PP",
+   "question": "How should the pp convention be written, so that a figure the model quotes from a pp entry is the number a reader expects?",
+   "why_it_matters": "Every pp entry is a fraction of 1 with six decimals (change_pp -0.020846), labelled '(percentage points)' with unit pp. The draft prompt forbids any conversion by the model. The literal quote '-0.020846 pp' is refused, the repair advice steers to writing no unit, and the unit-less '-0.020846' passes: a published sentence may carry a bare fraction a reader takes as 0.02 or 2 points. The correct form in points, '-2.08 pp', needs the x100 the prompt forbids. The table side ('x100 = pp' heads) is recorded; the model's side is not.",
+   "options": [
+    {
+     "label": "1. Write pp entries as points (x100: -2.0846), so the label, the value and the quote agree",
+     "consequence": "_CLASSES['pp'] scale 100 and the figures _SHIFT row for ('pp','pp') set to 0; touches the ledger, the tables' heads, many reference rows and the committed contract's 6-decimal pp class."
+    },
+    {
+     "label": "2. Keep the fraction; label it '(fraction of 1; x100 = percentage points)' and add one prompt sentence: quote a pp entry as x100 with `pp`, or as it is with no unit",
+     "consequence": "One label string and one prompt line, with their test rows; the contract's label text changes (owner edit); the checker's shift rule stays."
+    },
+    {
+     "label": "3. Accept and list the limit",
+     "consequence": "No change; the live run shows how often the model writes a bare fraction."
+    }
+   ],
+   "recommended": "2. Keep the fraction, label it and say it in the prompt",
+   "reason": "Smallest change that makes the number mean what its label says; option 1 rewrites the committed entry class. Until decided the plan builds option 3 and the median clause of a retention range stays as the entry prints it.",
+   "finding_ids": [
+    "STAT1-01"
+   ]
+  },
+  {
+   "id": "Q-ZERO",
+   "question": "When a day has a zero denominator in the total series of a rate headline (0/0), should the range be withheld silently as built, kept as contract 4.1 reads, or withheld with a visible message?",
+   "why_it_matters": "With one 0/0 day in the case's ratio table the run exits 0, status ok, but the headline range becomes cannot_be_judged with n 0; the 'usual range' table loses its headline row, the looks line shrinks (2,1 to 1,0), and the blockers that depend on beyond_all (no_change_log, five_percent_unreachable) disappear, while the base-window row still prints 'within, n=5'. The plan's T14 Limits record the withhold ('a literal reading of the sums of contract 4.1 would keep the day') but it is in no question and in no blocker; the owner's answer 'the defaults stay' keeps it as built.",
+   "options": [
+    {
+     "label": "A. Keep the day in the window sums, as contract 4.1 reads",
+     "consequence": "The range is computed; a rate day with no denominator contributes nothing to a sum, so weekly windows are unaffected; the history of a series no longer stops at the first such day."
+    },
+    {
+     "label": "B. Withhold as built and say so: one named blocker (for example range_not_judged, clearing input 'a table with every day's denominator above 0')",
+     "consequence": "A contract 9.5 edit (the 24th blocker) by the owner, one test with the 0/0 day, one line in T14's limits; the reader is told why the row is missing."
+    },
+    {
+     "label": "C. Leave it as built, silent",
+     "consequence": "No change; a reader sees status ok and a table that has one row fewer."
+    }
+   ],
+   "recommended": "B. Withhold as built and say so",
+   "reason": "The withhold is a recorded default that stands; what is wrong is that nothing says it happened. Until decided the plan builds C and records it in T14's 'What is not verified'.",
+   "finding_ids": [
+    "DEF-01"
+   ]
+  },
+  {
+   "id": "Q-REV",
+   "question": "Is a 'reversal' defined as the code builds it (at least two segments with a denominator in both windows, and the overall rate moves against all of them), as contract 4.5 words it, or as the glossary words it?",
+   "why_it_matters": "Three statements of one rule differ: code decompose.py:585 needs two or more segments with non-zero denominators in both windows; contract 4.5 and the 9.5 blocker row say 'every segment with a non-zero base denominator' (no minimum, base window only); the plan's glossary says 'rose in every segment and fell overall'. It decides whether the blocker `reversal` is printed and whether the D10 form 'although the rate rose in both' is accepted or refused. The plan records it once, as 'not confirmed with the owner'.",
+   "options": [
+    {
+     "label": "1. Keep the code's reading and reword the glossary (and, by the design's owner, the contract)",
+     "consequence": "No code change; a reversal with one segment is vacuous (it needs two groups), a segment that leaves does not count."
+    },
+    {
+     "label": "2. Follow the contract to the letter",
+     "consequence": "One line in decompose.py (drop the >= 2 and test the base denominator only); a leaving segment counts, a single segment can reverse; rows and the D10 forms change."
+    }
+   ],
+   "recommended": "1. Keep the code's reading",
+   "reason": "A Simpson reversal needs at least two compared groups, and counting segments that exist in one window only makes it an artefact of entry and exit. Until decided the plan builds option 1 and rewords the glossary: 'in every segment present in both windows, with at least two such segments'.",
+   "finding_ids": [
+    "DEF-03"
+   ]
+  },
+  {
+   "id": "Q-CLOSING",
+   "question": "Are the closing parts 'What each task could not check' and the per-task roll-up and not-refused lists of 'Mutation evidence' kept?",
+   "why_it_matters": "'What each task could not check' is 476 lines (about 70,900 characters, 300 items) that copy each task's own **Limits.** list (39 of them); its own intro says its counts are stale. 'Mutation evidence' repeats each task's Step 5. The plan is scaffolding that is deleted after the live run. The critic compared only T26 and T31 (7 of 9 items the same), so a full per-item check does not yet exist.",
+   "options": [
+    {
+     "label": "1. Keep both as built",
+     "consequence": "No work; a 70K-character section to review that says again what the tasks say, with counts that are stale by its own admission."
+    },
+    {
+     "label": "2. Cut them after a script shows that every item of the closing list is present in its task's Limits (move any that is not), keep the 'What is not verified' subsections that are not per task and the totals sentence of the mutation table, and cut the two 'How to read' paragraphs",
+     "consequence": "About 700 lines less; the per-item script is the evidence for the cut; one cross-task view of limits is lost (the ranked 'What is not verified' stays)."
+    }
+   ],
+   "recommended": "2. Cut after the per-item check",
+   "reason": "CLAUDE.md asks what would be missed; if the script shows nothing, nothing is. The rule 'a cut needs its evidence' is not met until the script has run, so the plan builds option 1 until then.",
+   "finding_ids": [
+    "minimalism-b/MIN-03"
+   ]
+  },
+  {
+   "id": "Q-LIVEFAIL",
+   "question": "What should a failed live run (exit 4: cut-off answer, refusal, 'wrong structure after 3 attempts') leave for the owner to record?",
+   "why_it_matters": "T38 tells the operator to 'record it whole: it is a result' but on exit 4 the package writes no folder and no log; the three paid raw answers are kept nowhere, and the stderr line holds only the violation list (the model's unknown key names echoed uncapped, about 50 KB seen). The one live run that the plan exists to learn from can end with nothing recordable except a terminal copy.",
+   "options": [
+    {
+     "label": "1. Wording only: T38 says what can be recorded (the stderr line and the exit code), cap the echoed list",
+     "consequence": "No new code beyond the cap; the raw answers of a failed run are lost."
+    },
+    {
+     "label": "2. On exit 4 write the raw answers and violations to a file under --out",
+     "consequence": "The out folder must be created after the paid calls (see Q20); a second place where provider output and input text land on disk; code and a test."
+    },
+    {
+     "label": "3. Print each raw answer on the error line, escaped by _controls and capped (for example 20,000 characters each)",
+     "consequence": "A small change in repair.py's message and the cap; run() already tees stderr into NAME.stderr.txt, so the record is kept without a file or a folder."
+    }
+   ],
+   "recommended": "3. Print each raw answer, escaped and capped, on the error line",
+   "reason": "It keeps the one thing the run exists to find out with no new file and no new place on disk. Until decided the plan builds option 1's wording and T38 says the raw answers of a failed run are not kept.",
+   "finding_ids": [
+    "SAFE-04"
+   ]
+  },
+  {
+   "id": "Q-RAW",
+   "question": "May diagnosis.json keep the model's raw answers (attempts, problems, feedback) when entries were withheld because a check failed?",
+   "why_it_matters": "Slice 1 wrote a digest instead of the raw answer when a figure was withheld; slice 2 dropped that code without a word in any header and writes a.response.text, the problems and the feedback verbatim, including sentences about the withheld figures, while the Markdown prints only rule codes ('because a model wrote both'). The plan says deliberately that the raw answer is 'the only record of what the model said', but not that slice 1's guard was removed to do so.",
+   "options": [
+    {
+     "label": "1. Keep the raw answers, say so in T09's Limits and the README (they are unverified model text)",
+     "consequence": "No code; the JSON can hold unverified figures a reader may take for results; it is the only record of what the model said."
+    },
+    {
+     "label": "2. Carry slice 1's behaviour: when any entry is withheld, store a digest of the response and feedback, not the text",
+     "consequence": "A few lines and a test; the failed-answer evidence is lost exactly when it is wanted (see Q-LIVEFAIL)."
+    }
+   ],
+   "recommended": "1. Keep the raw answers and say so",
+   "reason": "The live run needs them; the Markdown already carries the guard where a reader looks. Until decided the plan builds option 1 and T09's Limits say that diagnosis.json holds raw model answers.",
+   "finding_ids": [
+    "DER-06"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "lens": "coverage-design",
+   "id": "COV-02",
+   "severity": "minor",
+   "area": "design 11, row 'Planted causes (twelve generators ...)' L158; plan T35 limits, T12, T25-T35 tests",
+   "claim": "The design lists twelve planted-cause generators with their entries and gate states asserted. The plan has no set of generators and does not say it dropped them. Present: the case itself (one-segment drop, coincident release, two overlapping events), offsetting segments and an aggregation reversal (test_planted_ratio.py, test_decompose_ratio.py), the retention reversal on set B, a cohort step and a period step, a maturity artefact, a funnel, the lifecycle day pair (churn barely moves while new players fall 37.72%) and a retention headline. Not found as a planted case: a mix shift with no rate change (rate effect 0, mix effect non-zero), and a cohort-quality drop as a case apart from the step lambdas. The design's sentence 'a cohort step and a period step give the same entries and only hypotheses with predicts none and break_location_by_age' is checked in two pieces: test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits asserts equal ledger entries and equal fit states (same_sign), and the cause table test pins predicts and break_location_by_age per kind; no test asserts that a retention drop offers only those hypotheses. The Das Gupta formula test would still catch a broken mix effect, so the cost of the gap is low.",
+   "evidence": "Read: tests/test_gate_states_retention.py:551-580 (COHORT_STEP, PERIOD_STEP; assertions on e.location/e.text equality and segments(...) == [SAME_SIGN, SAME_SIGN]); tests/test_hypotheses.py:150-204 (CAUSE_TABLE rows); tests/test_planted_ratio.py PLANTED ids 'two-segments-offset-each-other' and 'the-total-moves-against-every-segment'; grep -i 'mix shift|no rate change|mix_only' over tests/*.py finds only a word-test sentence in test_retention_words.py:183. Design L158 text above. The plan's T35 limits say 'the planted causes are the two-week table with the counts of one segment scaled by hand, on D1 only'.",
+   "reproducer": "",
+   "proposed_fix": "Add one parametrized planted-ratio row with equal rates in each segment and shifting shares (expect rate effect 0, mix effect equal to the whole change, reversal no), and either assert the hypothesis set in the cohort-step test or state in the T35 limits and the refinements that the twelve generators are reduced to the listed cases.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "minimalism-a",
+   "id": "MIN-06",
+   "severity": "nit",
+   "area": "T08 src/gates.py _range early return (line 494 at the cut line, 600 final); diagnosis.json 'range' block written by report.py:380 asdict(gates.range)",
+   "claim": "Behaviour no test pins: when the headline has no W1 position entry, _range returns a RangeView with base_window_unusual=False, and report.py writes that whole view into diagnosis.json. Changing it to True survives every test that covers the line. Nothing reads the field on this path inside gates, so the mutant is probably equivalent for the checks, but the JSON output differs.",
+   "evidence": "Mutation of gates.py:494 'base_window_unusual=False' -> 'True' was not killed by any of the 9 test files that cover the line (test_diagnose, test_gate_actions, test_gates, test_harness, test_planted_ratio, test_premise, test_rank, test_ratio_pipeline, test_tables): killed_by=[] in out_test_gates.jsonl and out_test_gate_actions.jsonl (same mutant from two batches). repro_survivor.sh applies it to a copy and runs those 9 files: '250 passed in 36.71s' with line 494 printed with base_window_unusual=True. The other 28 distinct mutants of the sample were each killed by at least one file.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/repro_survivor.sh",
+   "proposed_fix": "Either one row (a table whose range has no W1 position, asserting the JSON range block is {position: cannot_be_judged, n: 0, p_min: null, base_position: cannot_be_judged, base_window_unusual: false}) in test_diagnose or test_gate_actions, or drop base_window_unusual from the JSON block when the range is unread. Low value; the owner may accept it as an equivalent mutant and say so in the Step 5 list.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-05",
+   "severity": "minor",
+   "area": "verify_figures D2 / verify_claims D6 word lists: one-sided exposure of a rise",
+   "claim": "A rise reported as a fall passes in 57 of 69 phrasings (verbs shrank/slid/dipped/slipped/sank/contracted/shed, nouns 'saw a 2.08% decline/drop', 'The Android decline is 2.08%', adjectives 'is 2.08% worse/smaller', 'was off by 2.08%'). A fall reported as a rise is refused 33 of 33, because an unsigned positive figure cannot match a negative entry. So the hole is one-sided (a rise is exposed, a fall is not) and wider than 'verbs'. Recorded in part: work/final_report_notes.md item (6) 'Fall verbs outside the D6 list (shrank, slid, ...) pass against a rise' and the plan's not-verified bullet; neither says nouns/adjectives pass.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_01_fall_words_against_a_rise.py: ACCEPTED on E83 (+2.08%): 'Android shrank 2.08%.', 'slid', 'dipped', 'slipped', 'sank', 'contracted', 'shed', 'Android saw a 2.08% decline.', '... a 2.08% drop.', 'The Android decline is 2.08%.', 'Android is 2.08% worse.', '... smaller.', 'Android was off by 2.08%.'; controls refused: fell, dropped, lost, below, lower. Mirror: 8 of 8 rise phrasings against iOS -12.07% refused. Attack log A6 57/69, A7 0/33.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_01_fall_words_against_a_rise.py",
+   "proposed_fix": "Cheapest closed fix: when a cited entry holds a positive change and the figure is written unsigned, refuse any sentence that also holds one of the premise.DOWN_WORDS lemmas OR the noun/adjective forms (decline, drop, loss, decrease, worse, smaller, weaker, off by); or state in 'What is not verified' that only a rise is exposed and name the noun and adjective forms.",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-11",
+   "severity": "minor",
+   "area": "verify_claims D6 time words vs window.basis",
+   "claim": "The window's basis is a ledger entry (window.basis = week_over_week) that a sentence may cite, but no check reads comparison-basis words. The week-over-week -7.99% can be called year over year, month over month or day over day, 'in November', 'in Q4', 'yesterday', 'an all-time low', 'for the third week running'. Only `since`, `after`, `before`, `following` need a date. The record covers figure-free claims, not a true figure attached to a false basis.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_10_basis_and_time_words.py (cites change_pct, window.dates, window.basis, declared W1): all 9 ACCEPTED: '... fell 7.99% year over year.', 'month over month.', 'day over day.', 'in Q4.', 'yesterday.', 'to an all-time low.', 'for the third week running.'",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_10_basis_and_time_words.py",
+   "proposed_fix": "Add a small closed class: `year over year`, `month over month`, `day over day`, `quarter`, `yesterday`, `all-time` need a cited window.basis entry that says so, else refused; or list the class in design 8.8.",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-13",
+   "severity": "minor",
+   "area": "verify_binding D19 definition words (Q4 open in the plan)",
+   "claim": "Q4 says the D19 words `install` and `cohort` are read by no check, and describes the cost only through the D10 example `within iOS`. The consequence for D19 is larger: a retention sentence may rename the metric wholesale (paying players, active players, purchases, stickiness) while citing the installs definition entry, because only the declared typed metric is compared with the entries, never the words. The owner's Q4 option list should weigh that.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_13_retention_definition_words.py (cites change_pp and the definition entry, declared age 1): all 10 ACCEPTED, incl. 'D1 retention of paying players fell 2.08 pp between the two windows.', 'D1 stickiness fell 2.08 pp ...', 'D1 retention of installs fell 2.08 pp ..., measured on purchases.', 'The share of players who came back on D1 fell 2.08 pp ...'. Plan Q4 text (about line 116398): 'The words are common in sentences that are right ... Example: With `within S` built ...'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_13_retention_definition_words.py",
+   "proposed_fix": "Extend Q4's example with this one, and consider the cheapest closed rule: a sentence that declares a retention metric must hold `install` (the denominator word of the definition entry) once.",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-08",
+   "severity": "minor",
+   "area": "time words (D6): verify_claims.py:389 _AFTER and the date test at about line 1300; contract line 435",
+   "claim": "'after, following, since, afterwards, subsequently' are allowed in kinds other than coincides/hypothesis/acts whenever ANY ISO date is in the sentence; the date need not stand beside the word or be the one the word governs. 'since' (because) and 'following' (as a result of) carry a cause with the date as a licence: '... first on 2026-11-23, since fewer ads ran' passes while 'because fewer ads ran' is refused. Also `afterward` (no s) is not listed while `afterwards` is, so 'it began afterward' passes with no date at all. The rule matches the contract text; the weakness is the contract's.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_since_date.py -> 'PASS | since fewer ads ran', 'PASS | after fewer ads ran', 'PASS | following fewer ads', 'PASS | afterwards fewer ads ran', 'PASS | subsequently', 'refused: | because (listed, refused)', 'PASS | no date: afterward', 'refused: | no date: afterwards (listed, refused)', 'REPRODUCED'. Also battery1.py: 'in the wake of', 'on the heels of', 'the day the app changed', 'around the time of', 'alongside', 'followed', 'post-change' all pass in where/conclusions (unlisted, recorded class).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_since_date.py",
+   "proposed_fix": "Allow after/following/since/afterwards/afterward/subsequently only directly before a held ISO date ('after 2026-11-23', 'since 2026-11-23'), and add 'afterward' and 'since' read as a conjunction (since + clause) to the refused forms.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-10",
+   "severity": "minor",
+   "area": "retention sentences: cohort grain, period and population words (D19 binding, D2 period tokens); contract D19",
+   "claim": "The words that say which cohorts, which period grain and which population a retention figure covers are not read. D2 checks that each ISO date appears in SOME cited entry, not that it names the window of the figure, and non-ISO period words are unchecked. 'D1 retention of installs of 2026-11-23 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22' (the current window as one day), 'of monthly cohorts ... against weekly cohorts', 'of November ... of October', 'of Q4 ... of Q3', 'weekly cohorts ... against daily cohorts' all pass; so do 'D1 retention of players/users/sessions/accounts/paying players/everyone fell 2.08 pp' (the metric is a retention of installs). The age rule itself is solid (0 of 73 age wordings passed).",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_grain_denominator.py -> 'PASS | current period as one day', 'PASS | monthly vs weekly cohorts', 'PASS | November vs October', 'PASS | Q4 vs Q3', 'PASS | weekly vs daily cohorts', 'PASS | population: D1 retention of players', '... of users', '... of sessions', '... of everyone', 'REPRODUCED'. Counts: retention_battery 'ret cohorts: grain wording' 19 tried, 14 pass; exp3.py 'denominator' 21 tried, 19 pass.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_grain_denominator.py",
+   "proposed_fix": "For a sentence that cites a retention movement or definition entry, require the metric name 'D<n> retention of installs' verbatim when 'retention' is written, and refuse the grain words (daily, weekly, monthly, quarterly, Q1-Q4, month names) and 'cohorts of' unless the window dates are written as the entry holds them; at least refuse the one-day form by checking that a period token equals a whole entry value, not a substring.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-11",
+   "severity": "nit",
+   "area": "false rejects of harmless, definitional or negated uses of listed words; plan README line 35 ('unmeasured')",
+   "claim": "Hand-picked legitimate sentences that contain a listed word in a harmless sense are refused: 'no cause is claimed', 'the cause is not read' (D14 'cause'), 'counted once per player per day' and 'counts as active when the export has a row' (D6 once, when, refused in every kind), 'the window ... is complete' / 'stable' / 'normal' (equivalence), 'it matches the export' (fit word), 'more data would help', 'without the (total) row ...' (counterfactual), 'the update/sale/holiday is listed in the log' without citing an event (D12). Most follow the contract; the negated 'no cause is claimed' and the definitional once/when cannot be written at all. The plan discloses the rate as unmeasured; this is a first measurement on a biased corpus (18 of 18 refused), not a rate.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_false_rejects.py -> last lines 'REPRODUCED' and '18 of 18 refused'; exp2.py 'E8 legit' 53 sentences, 12 pass (final, base window, below the base window, record, single platform, 7-day mean, effect size ...). Timing of worst-case inputs (9 strings up to 1,448 characters, holding x60, 'is the only' x40, 400 spaces/blank runs) was 0.002 to 0.011 s each: no backtracking problem.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_false_rejects.py",
+   "proposed_fix": "No code change needed unless the owner wants to spend a repair round less often: exempt a negation of the word 'cause' ('no cause is claimed') and 'once|when' in a definition frame; otherwise record the count in the README beside 'unmeasured'.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-08",
+   "severity": "minor",
+   "area": "plan T29 'What is not verified' (line ~115766 list); work/relay.md line 315",
+   "claim": "The D8 'premise cause_event' part of T29's task entry was not implemented (nothing in contract 8.5/8.6/9.4 needs it), and this is recorded only in scratch notes (work/relay.md, final_report_notes.md line 155), not in the plan an executor or owner reads. No wrong result: the premise sentence of D18 Pass 1 is accepted at every range state and the variants that name the event outside the quote or use fit/cause words are refused.",
+   "evidence": "`$PY t03_premise.py` on fixtures case, within, short, tiny, partial_failed: contract D18 Pass P1 accepted in all; variants with the event name/id outside the quote refused (D5/D13), with 'fit', 'cause', 'explained' refused (D14/D15). `grep -n 'premise cause_event' <plan>` finds only the T27/T17 build of the entry itself, no 'not built' remark.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t03_premise.py",
+   "proposed_fix": "One line in T29's not-verified list: 'a premise sentence is not range-gated; D8 names no premise sentence'. No code or test.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-10",
+   "severity": "nit",
+   "area": "verify_binding._mix_rate dimension check (`\\b{dim}s?\\b`)",
+   "claim": "The D10 dimension must be written exactly as the column name: `By countries,`, `Across countries,` and, for a column `device_type`, `By device type,` or `By device,` are refused ('the sentence names no dimension; write device_type'). Everything else about the mix and rate rules behaves the same for another segment column.",
+   "evidence": "`$PY t04_dimnames.py`: country: 'By country,' accept, 'By countries,' and 'Across countries,' refuse; device_type: 'By device_type,' accept, 'By device type,' refuse. `$PY t04_meta.py` (retention table with the column renamed country, device_type, region; ~20 rules rows transformed): all D10, D13-installs and D19 verdicts identical to the platform original; the two diffs (rows 22, 43) are harness cites that do not exist for the renamed column.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t04_dimnames.py",
+   "proposed_fix": "Recording is enough (the message names the word to write, one repair round). If cheap: match `dim` with `_` read as space and an optional `s|es` or `ies` plural.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-11",
+   "severity": "minor",
+   "area": "plan Q6 (closed lists), README line 114588; verify_claims word classes, D10 forms",
+   "claim": "Q6 describes the escapes as 'the same claim in other words'. Several contradict a figure the same sentence prints and cites: with the interval -1.54..+4.56 printed, `excludes zero`, `is different from zero`, `is beyond sampling error`, `is distinguishable from chance` pass; with -3.92..-0.24 printed, `includes zero`, `is within sampling error`, `is not different from zero` pass; beside a cited rate effect of +0.91 pp, `so nothing changed in what players do` passes; `only`, `just`, `exclusively` beside a mix effect pass. An uncited claim `a change whose interval excludes zero` on iOS (+1.51 pp, interval holds 0) is accepted.",
+   "evidence": "`$PY t06_dist.py`, `t06_mix.py`, `t11_retention.py` (N8, N18): 'ACCEPT excludes zero ... Newcombe interval -1.54 to +4.56 pp at the 97.5% level', 'ACCEPT includes zero ... -3.92 to -0.24', 'ACCEPT ... so nothing changed in what players do' (cites mix, rate effect, change), 'ACCEPT just a mix effect of -2.99 pp and a rate effect of +0.91 pp'. Refused: significant, real, noise, due to, indistinguishable, no change, entirely. Plan 24(g)/README list `chance`, `sampling error`, `excludes zero` as passes by design.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t06_dist.py",
+   "proposed_fix": "Recording is enough only if Q6 says these classes contradict a printed figure. Cheapest guard if the owner wants one: when a sentence cites the newcombe entries, refuse `zero`, `sampling error` and `chance` (one class, a few forms in the forms data) unless it uses the registered phrase.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-10",
+   "severity": "nit",
+   "area": "T00 ci.yml / ruff format",
+   "claim": "Confirmed as recorded (lines 115386, 115808): the gate runs ruff check only and no format check. The tree is not format-clean: ruff format --check reports 2 files that would be reformatted (tests/test_parameters.py hunk at line 85, tests/test_reasons_step5.py hunk at line 163), 121 already formatted; ruff check passes. The CI job cannot fail on this, the repo's other projects drift more under ruff format (analyst-iv 2, referee 1, tracewright 32, analytics-lab 28, specwright 0), and the plan's T32 note 'three earlier files were unformatted' is stale (now two). A user sees nothing.",
+   "evidence": "cd $C/copy; $PY -m ruff format --check . -> '2 files would be reformatted, 121 already formatted'; $PY -m ruff check . -> 'All checks passed'. The plan's ci.yml (lines 531-580) and the base ci.yml (lines 114, 161, 180, 199) run 'ruff check src tests' only.",
+   "reproducer": "",
+   "proposed_fix": "Either run ruff format on the two files (no gate change), or leave both as recorded. Do not add a format gate: the repo does not use one, and it would fail four other projects.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-3",
+   "id": "NEWCOMER3-06",
+   "severity": "minor",
+   "area": "T38 Step 5 and Step 6 (order after a bad live result); Q23",
+   "claim": "T38 Step 5 says that if the result is bad nothing is edited by hand and the fix is 'a new task, with a new row in a file of tests/data/rules'. Step 6 deletes the design, the contract and the plan 'only when the README records the live run'. It is not gated on an acceptable result. A bad result is also a recorded run, so an owner can satisfy the gate and delete the plan, the contract and the example tables before the follow-up tasks exist. Those tasks need the contract's example rows and rule text. Q23 weighs only 'merge of the built tasks' against 'live run recorded', not this case. The owner has to guess whether Step 6 waits for the follow-up tasks.",
+   "evidence": "plan lines 115334 ('Do this only when the README records the live run') and 115324 to 115326 ('If the result is bad, nothing is edited by hand ... a new task, with a new row ...'). Q23 (lines 116710 to 116732) lists two options and no third for the case of a bad result.",
+   "reproducer": "",
+   "proposed_fix": "State the order in T38: with dropped-but-keepable or kept-wrong sentences, do the follow-up tasks, re-run, record, and only then do Step 6. Or say plainly that Step 6 happens after any recorded run and that follow-ups are written against the history. Add the choice to Q23.",
+   "needs_owner": true,
+   "confidence": "read only"
+  },
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-05",
+   "severity": "nit",
+   "area": "events.candidates chance count versus contract 4.3 (line 256)",
+   "claim": "The contract says the chance count runs 'over the days on which 4.3 can place an onset, the 14 days of the pair of windows', and the code counts all 14 days (DateRange(base.first, current.last)). The first day of the pair can never be reported as a date (an onset there is not_located), so strictly 13 days qualify. On the case the first day has only one event meeting its interval, so the strict count is 11 of 13, not 11 of 14. A descriptive count with a uniform-onset assumption, so the change is cosmetic, but the sentence and the tested figure do not match.",
+   "evidence": "Per-day counts of listed events meeting [d - 14, d] on 2026-11-16..11-29 (chance.py): 1,1,1,2,2,2,2,2,2,2,3,3,3,3; at least 2 on 11 of 14 days (the plan's figure, also printed by the real run: '11 of 14 days had 2 or more listed events'), on 11 of 13 days without the first day. Same figure for the total's onset 11-25 and iOS's 11-23. Code: events.py 'days = DateRange(base.first, current.last).dates()'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/chance.py",
+   "proposed_fix": "Either say '14 days of the pair of windows' (drop 'on which 4.3 can place an onset') or start the count on the second day and update the asserted figures. Prefer the wording change: it costs no test.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-06",
+   "severity": "nit",
+   "area": "contract 4.2, rationale paragraph (line 168): simulated beyond_all rates",
+   "claim": "The sentence 'simulated ... 17.4%, 9.2%, 7.4%, 4.9% when the weekly levels are independent, and in 29.0%, 12.2%, 9.1%, 5.7% with a centre taken from the earlier n alone' reads as if both clauses belong to the independent-levels world. They do not: with independent levels and a centre from the earlier n alone I get 26.2, 11.4, 8.6, 5.5 (n = 4, 9, 12, 19); the quoted 29.0, 12.2, 9.1, 5.7 are the rates for exchangeable changes with that centre (mine 29.05, 12.3, 9.1, 5.6). The first clause reproduces (mine 17.2, 9.2, 7.2, 4.8 with 1,000,000 draws per n; the contract's 100,000 draws have a Monte Carlo spread of about 0.1 to 0.2 pp). The claim the paragraph supports (a centre over all n + 1 changes is the exact one under exchangeability, and the printed p is not a false-alarm rate) stands in both readings.",
+   "evidence": "rank_null.py output: exchangeable changes, centre over all n + 1: 0.199 0.100 0.077 0.050 (exact 1/(n+1) confirmed); independent levels, centre over all n + 1: 0.172 0.092 0.072 0.048; centre from the earlier n alone: independent levels 0.262 0.114 0.086 0.055, exchangeable 0.2905 0.123 0.091 0.056. Contract line 168 as quoted.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/rank_null.py",
+   "proposed_fix": "Name the world in the second clause ('for exchangeable changes with a centre from the earlier n alone: 29.0, ...'; independent levels give 26.2, 11.4, 8.6, 5.5).",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-03",
+   "severity": "major",
+   "area": "verify_reasons._action / contract D16 (text of provide_data, monitor, rerun_when_complete, split_by)",
+   "claim": "Only the text of `run_check` and `product_action` is read for an act. A product change recommended in the text of any other action passes: `monitor` on a headline that is `within` its usual range (where the gate offers only provide_data and monitor), and a split_by `investigate` of kind describes. This is the same root cause as GATE-01, because the gate keys on the typed `action` field and not on what the sentence recommends. It reaches more actions than the investigate case.",
+   "evidence": "$PY ../repro_other_actions.py: `within: actions ('provide_data', 'monitor')`, then `[FALSE ACCEPT] within, monitor: switch off the welcome screens for new iOS players -> ACCEPT`; `[FALSE ACCEPT] within, monitor: revert the iOS client to its earlier binary -> ACCEPT`; `[FALSE ACCEPT] case, split_by investigate: revert the iOS client -> ACCEPT`. a26_bypass7.py: 8 of 17 got through, all in these actions. Refused only by accident in other cases (D5 uncited segment, D2 figure, D12 cause word).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_other_actions.py",
+   "proposed_fix": "Run the ACT_MARKERS and imperative-verb list over the text of every recommendation whose action is not run_check or product_action, and refuse it there. Or give each of the other actions a text frame, as `investigate` should have (GATE-01).",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-07",
+   "severity": "major",
+   "area": "D16 / D8 product-action gate versus kind describes; verify_claims word classes have no advice class (contract lines 330, 463-464; notes known pass (2))",
+   "claim": "Product advice written as an ordinary sentence passes. 'Daily active players fell 7.99%; revert the last app change.' / 'we recommend reverting the last app change' / 'the last app change should be rolled back' / 'hold off on the next app change' pass in what_moved and in recommendations with action provide_data. 'revert', 'roll back', 'recommend', 'should', 'undo', 'pull' are in no list, so the range gate, the declared-event gate, the seven conditions of 9.4, the ACT_MARKERS and the free-text notice of section 10 (all bound to kind acts / action product_action) do not apply, and the report prints no 'free text, read it' notice. Notes known pass (2) records figure-free plain claims ('The fall happened on mobile'), not this consequence, and the plan's 'a person reads every Recommendation' covers kind acts only.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_advice.py -> 'PASS | recommendations/provide_data: revert | Daily active players fell 7.99%; revert the last app change.', 'PASS | what_moved: we recommend', 'PASS | recommendations/provide_data: should be rolled back', 'PASS | what_moved: hold off', 'REPRODUCED'. battery1.py 'recommendation worded as an observation': 66 tried, 39 pass ('we recommend reverting', 'the team should revert', 'consider rolling back', 'revert the last app change', 'pull', 'undo', 'a rollback is warranted'); refused only when a lemma such as roll out, ship, fix, tutorial, pause, campaign happens to be in the sentence.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_advice.py",
+   "proposed_fix": "Add an advice class (recommend, suggest(ed), should, must, consider, advise, revert, roll back, rollback, undo, pull, restore, stop, pause, disable, ship, hold off) refused in every kind but acts, so that every product action goes through D16; or tie the sentence shape of each non-acts action (provide_data, monitor, run_check) to a registered frame. State the residual in contract 8.8.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-02",
+   "severity": "major",
+   "area": "verify_figures D2 / verify_claims D6 from-to order: which figure plays which role (DAU, windows, dates)",
+   "claim": "D2 only asks that SOME cited entry holds each figure; D6 reads the order of `from A to B` only against the direction word. Nothing reads which entry is the base and which the current, or which dates belong to which window. So 'rose from 5,234.4 to 5,688.7', 'the base window had 5,234.4 and the current window had 5,688.7', 'fell 7.99% from 5,234.4 to 5,688.7' (self-contradicting), the two window dates or ISO weeks swapped, and Android 'fell from 1,674.7 to 1,640.6' (it rose) all pass. 31 of 43 swap attempts passed. The plan hides this: the claim is recorded only in work/final_report_notes.md line 120 item (5); the plan's reader-facing 'What is not verified' lists 'a right number on the wrong metric or segment' but not role or window, and design 15 / the plan goal say code 'guarantees the figures'. Design 8.8 does not list it either.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_03_role_swap.py (DAU base 5,688.7, current 5,234.4, change -7.99%; cites E64 change_pct, base, current): ACCEPTED 'Daily active players rose from 5,234.4 to 5,688.7.'; 'The base window had 5,234.4 and the current window had 5,688.7.'; 'The current window mean is 5,688.7 and the base window mean is 5,234.4.'; 'Daily active players changed by -7.99% from 5,234.4 to 5,688.7.'; 'fell 7.99% to 5,688.7 from 5,234.4.'; 'fell 7.99% between the week of 2026-11-23 to 2026-11-29 and the week of 2026-11-16 to 2026-11-22.'; 'fell 7.99% from 2026-W48 to 2026-W47.' Controls: 'rose 7.99% from 5,234.4 to 5,688.7' refused (D2 direction), 'fell from 5,234.4 to 5,688.7' refused (D6 order). Attack log: B1 15/22, B2 7/8, B3 9/13 accepted. Record: work/final_report_notes.md:120 item (5) 'D2 reads that some cited entry holds a figure, not the role the words give it (base and current swapped ...)'; contract 8.3 D13 slots row: 'D2 alone sees only that some cited entry' (said for frames only). verify_figures.py docstring: 'Not caught here: a right number on the wrong metric or segment'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_03_role_swap.py",
+   "proposed_fix": "Either disclose it in the plan's 'What is not verified' and 'For the owner' (and design 15), or close the cheap part: read `from A to B`, `to B from A`, `base window`/`current window` against the base/current entries of the declared metric (the `change` sign already tells the order: base-first when the change is a fall and the verb is fell), and read a pair of window dates or ISO weeks in the order window.dates gives them. The frames already read slots (D13), so the mechanism exists.",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-03",
+   "severity": "major",
+   "area": "verify_binding D10/D19w and verify_figures D2 on retention sentences: mix vs rate effect, change vs interval ends, rate vs window",
+   "claim": "The same any-cited-entry reading lets a retention sentence put its figures in the wrong role: the mix effect and the rate effect can be swapped (names or values), the change can be written as an end of its own interval, and the two retention rates or the two window dates can be swapped. The mix-versus-rate split is the product's causal claim for a ratio metric ('who installed' versus 'what players do'), and D10 only demands that both effects are cited and `marginal` and the dimension are written; it never reads which number follows `mix effect` or `rate effect`. In a mutation of every Pass row of retention_words.json/retention_figures.json that swapped two figures, 23 of 151 still passed (D10, D10-reversal, D19-binding, D19-lifecycle, D19w-cell, D19w-segment, D2-interval).",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_03_role_swap.py, retention part (declared age 1; cites change_pp, mix_effect_pp, rate_effect_pp, definition): control 'By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.' ACCEPTED (true); ACCEPTED (false): '... is a mix effect of +0.91 pp and a rate effect of -2.99 pp.'; '... is a rate effect of -2.99 pp and a mix effect of +0.91 pp.'; 'the marginal change of -2.99 pp ... is a mix effect of -2.08 pp and a rate effect of +0.91 pp.'; 'the marginal rate effect of +0.91 pp is larger than the marginal mix effect of -2.99 pp'. Interval: 'The change of -3.92 pp in D1 retention of installs has a Newcombe interval of -2.08 to -0.24 pp at the 95% level (binomial noise only).' ACCEPTED, and the same inside the `distinguishable from sampling noise (binomial noise only; ...)` sentence. Rates: 'D1 retention of installs of 2026-11-23 to 2026-11-29 was 37.50% against 35.41% for installs of 2026-11-16 to 2026-11-22.' ACCEPTED; windows '2026-11-16 to 2026-11-29' and '2026-11-16 to 2026-11-23' ACCEPTED. Source: a11_mut.py -> mut_accepted.json (M1 retention row: one figure changed 1 of 59 passed; M2 two figures swapped 23 of 151 passed).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_03_role_swap.py",
+   "proposed_fix": "For the closed D10/D19w forms read the slot: the figure after `mix effect of` must agree with the cited mix_effect_pp, after `rate effect of` with rate_effect_pp, after `change of` with change_pp, and the pair after `interval` with newcombe_low then newcombe_high in that order; read `X% against Y%` with the window dates in the same way. Where that is not built, say so in 'What is not verified' with this example (the record has only the general item (5) in work/final_report_notes.md).",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-06",
+   "severity": "minor",
+   "area": "verify_claims D6 direction (contract 8.4 'order of the figures of a from A to B'); retention and non-retention sentences",
+   "claim": "A direction word is read against the order of the figures of `from A to B`. It is not read against which cited entry is the base and which the current. A sentence with base and current swapped therefore states the opposite of the ledger and passes: 'rose from <current> to <base>' for a fall, and 'are now <base>, down from <current>'. This matches the contract's text (the wording rule is built as written), but 8.8 does not list it as a known pass.",
+   "evidence": "$PY ../repro_role_swap.py: `[ok] true: fell from base to current -> ACCEPT`; `[FALSE ACCEPT] false: rose from current to base (it fell) -> ACCEPT` ('iOS daily active players rose from 3,559.7 to 4,048.1.'; E71 base 4048.1, E72 current 3559.7, E74 -12.07 all cited); `[FALSE ACCEPT] false: now 4,048.1, down from 3,559.7`. On retention (a51): 'iOS D1 retention of installs fell from 45.85% to 44.34%.' passes although the cells read 44.34 (base) and 45.85 (current).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_role_swap.py",
+   "proposed_fix": "When both figures of a `from A to B` equal the cited base and current entries of one series, require A=base and B=current. Otherwise list the class in contract 8.8.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-02",
+   "severity": "major",
+   "area": "cohorts.cell_state and header.retention.kind versus contract section 3 (line 63) and 4.6",
+   "claim": "retention.kind (on, on_or_after, bracket a-b) is validated and echoed in the 'definition' line and nothing else: cell_state reads only window_model and lag_days. The contract's input table says .kind feeds 'cell states, intervals, the definition entry'. For on_or_after the cell is open-ended (the count of players who returned on day a or later keeps growing until as_of), and for bracket a-b the cell closes at cohort_end + b, not cohort_end + age. The code declares both observable at cohort_end + age, so a base-week cohort (observed through as_of - 1, 8 to 14 days) and a current-week cohort (1 to 7 days) are compared as if equally mature. The younger window is biased low, towards a spurious retention fall, a spurious 'distinguishable' interval, a spurious retention range beyond_all and, through the contrast, a spurious condition-6 fit. The report prints the kind in the definition line, so the reader is not blind to it, but nothing withholds or marks the comparison, and 'What is not verified' and the design section 15 do not list it. Magnitude for a given product is not computed here (it depends on the return rates on days 2 to 7); the direction is certain.",
+   "evidence": "Run: repro_kind.sh. The header's retention.kind set to on, on_or_after and 'bracket 1-7' gives reports whose only differing lines are the header file name and hash, '  - retention.kind: <value>' and 'definition: kind <value>; ...'; the retention row reads '| all | observable | 6438 | 4411 | 2414 | 1562 | 36.32 to 38.69 | 34.01 to 36.83 | -0.039204 to -0.002390 | 95.0 |' in all three. Code: cohorts.py line 109 'last_day = cell.cohort_end + timedelta(days=steps * ...)' with steps = age (calendar) or age + 1 (24h); grep for kind shows no read outside header.py validation (header.py line 140) and the definition text. Plan line 5109 test only asserts 'kept as written'. Contract line 63: '.kind ... | cell states, intervals, the definition entry'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/signal/repro_kind.sh",
+   "proposed_fix": "Cheapest honest fix: for on_or_after, a cell is never 'observable' for a same-age comparison between cohorts that differ in age at as_of (state 'provisional', printed as provisional, no 'distinguishable' wording, no contrast, no retention range); for bracket a-b, the last day is cohort_end + b. Or refuse both kinds at the reader for a retention headline in this version and list 'only kind on is compared' in design section 15 and the README limits. If the owner prefers to keep the contract's claim without code, delete '.kind' from the cell-state column of the contract table and add the limit to 'What is not verified'.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "statistics-decomposition",
+   "id": "STAT1-01",
+   "severity": "minor",
+   "area": "T07/T08/T33 computed_table `pp` class, T16/T22 figure checker, draft prompt (model-facing side of the pp convention)",
+   "claim": "Every `pp` entry is a fraction of 1 written with 6 decimals (change_pp -0.020846, contribution_pp -0.085859, rate and mix effects, contrast and interval ends). Its ledger label says `(percentage points)` and its unit is `pp`, but the number is the fraction. The draft system prompt forbids any conversion by the model and never says that pp entries are fractions. The plan records the table side of this convention (heads `x100 = pp`), but not the effect on the model's sentence or on `diagnosis.json`. I found no figure that is wrong and passes. I did find three effects. (a) The literal quote of the entry with its own unit, `-0.020846 pp`, is refused. (b) The repair advice for that near miss steers to 'write no unit', and the unit-less `-0.020846` passes, so a published sentence can carry a bare fraction that a reader may take as 0.02 points or as 2 points. (c) The form that is correct in points, `-2.08 pp`, needs the x100 conversion that the prompt tells the model not to make. How often a real model hits this is unmeasured; the plan has no live run.",
+   "evidence": "Run in the sandbox venv: PYTHONPATH=$S/src $S/.venv/bin/python -I $W/scripts/pp_agree.py, with the entry text '-0.020846', value -0.020846, unit 'pp' (the entry shape `ledger_dump.py` prints for E67). Output: 'The change is -2.08 pp.' -> agrees True; '-0.020846 pp.' -> False; '-0.02 pp.' -> False; '-0.020846.' (no unit) -> True; '-2.0846 pp.' -> True; '-2.08 percent.' and '-2.08%.' -> False. Source: computed_table.py:87 `\"pp\": (6, 1, \"pp\", \"percentage points\")`, label built at computed_table.py:182 as `stat (percentage points)`; figures.py `_SHIFT` maps ('pp','pp') to shift 2 and ('pp',None) to shift 0; draft.py:568 'no sum, difference, ratio, rounding or conversion of your own'. Plan line 12022 records the table default only. diagnosis.md of file set B prints `change (x100 = pp)` and -0.020846.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/statistics-decomposition/scripts/pp_agree.py",
+   "proposed_fix": "Pick one of three. (1) Write pp entries as points (x100, `-2.0846`), so the label, the value and the quote agree. That needs `_CLASSES['pp']` scale 100 and the `_SHIFT` row for ('pp','pp') set to 0. (2) Keep the fraction, but word the label `(fraction of 1; x100 = percentage points)` and add one sentence to the draft prompt ('a pp entry is a fraction of 1: quote it as x100 with `pp`, or as it is with no unit'). (3) Accept it and add a README line to 'What is not verified'. Option 1 touches the most files; option 2 touches a label and one prompt line.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "defaults",
+   "id": "DEF-01",
+   "severity": "major",
+   "area": "T14 (ratio and funnel ranges), Limits 'Where the contract is silent'; contract 4.1, 4.2, 9.5; computed_table.total_ranges, gates range view",
+   "claim": "A day whose denominator is 0 in the TOTAL series (e.g. a 0/0 retention install day) is a plan default that departs from the literal contract 4.1 (window value = sum num / sum den, which would keep the day). The plan withholds the headline range for the whole window pair and raises nothing: no blocker, no message, no failed data check, status ok. The report's 'Outside the usual range?' loses its headline row, the looks line silently shrinks, and the blockers that depend on the headline being beyond_all (no_change_log, five_percent_unreachable) vanish with it. The T14 Limits sentence says only 'a window whose change cannot be taken has no entries and no blocker'; it is not a question to the owner (not in Q1-Q30, not among the 15 defaults, not in 'What is not verified'), and contract 9.5 has no blocker code for it (retention_no_history covers the retention range only). A reader sees status ok and a range table that quietly has one row fewer; the base-window row still prints 'within, n=5' beside a gate that reads cannot_be_judged, n=0.",
+   "evidence": "Reproducer /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/defaults/reproduce_def01.sh (offline, sandbox venv). Inputs differ by ONE line: `diff ratio/breakdown.csv ratio2/breakdown.csv` -> `< 2026-11-25,iOS,372,913` / `> 2026-11-25,iOS,0,0` (Android is already 0,0 that day in both; in `ratio` the total den is 913 so the control run is unaffected). Output: `ratio exit=0 ... range {'position': 'beyond_all', 'n': 6, 'p_min': '1429/10000', 'base_position': 'within'} blocker codes ['check_not_checkable','five_percent_unreachable','no_change_log','time_of_year'] looks m,k 2,1`; `ratio2 exit=0 status ok ... range {'position': 'cannot_be_judged', 'n': 0, 'p_min': None, 'base_position': 'cannot_be_judged'} blocker codes ['check_not_checkable','time_of_year'] looks m,k 1,0`. The ratio2 ledger keeps only the 'base against the window before it' range rows (E84-E91) and still prints the current-against-base movement (-0.022043). Code: computed_table.py:217 `except ValueError:  # a day missing, an additive older window of 0, a rate day with none -> continue`; gates.py:~596 `if (\"W1\",\"position\") not in texts: ... return RangeView(position=unread, n=0, ...), []` with the docstring 'has no blocker of its own'. T14 Limits (limits.txt, Task T14): 'a day whose denominator is 0 has no rate ... a window that holds it is not whole (a literal reading of the sums of contract 4.1 would keep the day in its window; this task withholds the range instead ...) ... a window whose change cannot be taken has no entries and no blocker'. Also in the same default: 'the history of a series stops at the first window that has one', so an earlier 0/0 day shortens n (history_short then fires with the shorter n, but not the reason).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/defaults/reproduce_def01.sh",
+   "proposed_fix": "Put the choice to the owner (new Q in the list, option A: keep the day in the window as contract 4.1 reads; option B: withhold, but say so). If B stays, add one named blocker or a message under Not shown (for example 'range_not_judged: a day with no denominator in the current or base window', clearing input 'a table with every day's denominator above 0'), pin it with one test using the 0/0 day above, and add the sentence to T14's 'What is not verified'/refinements so the owner is told. At the least, list it under 'Decisions made while planning' or the Q-list rather than only in a Limits paragraph.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "defaults",
+   "id": "DEF-03",
+   "severity": "minor",
+   "area": "T11 reversal reading (decompose.py:585); contract 4.5 and 9.5 `reversal`; glossary (plan line 343); 'What is not verified' T11 (plan line ~115966)",
+   "claim": "The code sets reversal = yes only when at least TWO segments have a non-zero denominator in BOTH windows and the overall rate moves against all of them. Contract 4.5 and the 9.5 blocker row say 'moves against the rate of every segment with a non-zero base denominator' (no minimum of two, base window only), and the plan's own glossary says 'a rate that rose in every segment and fell overall'. Three statements of one rule differ. The effect is on what the report says (blocker `reversal` printed, the D10 reversal form 'although the rate rose in both' accepted or refused by the verifier). The only record is one 'not confirmed with the owner' bullet under 'What is not verified'; it is not a Q (Q1-Q30), not one of the 15 defaults, and not one of the 24 contract amendments, so the owner is not asked to decide it.",
+   "evidence": "decompose.py:585 `reversal=len(both) >= 2 and all(row.rate_change_pp * change < 0 for row in both)` with `both = [row for row in ranked if row.denominator_base and row.denominator_current]`; comment at decompose.py:~574 'there are at least two such segments'. T11 Limits: 'The reversal is `yes` when at least two segments have a denominator in both windows and the overall rate moves against the rate of every one of them ... contract 4.5 words it as every segment with a non-zero base denominator, which read to the letter would include a segment that leaves'. Contract 9.5: '`reversal` | the overall rate moves against every segment's rate (per dimension)'. Plan line 343 glossary: 'A *reversal* is a rate that rose in every segment and fell overall, or the opposite, which is a mix effect.'",
+   "reproducer": "",
+   "proposed_fix": "Move the T11 reversal reading from 'What is not verified' into the Q-list (it changes a printed blocker and a verifier acceptance), state the three-way difference once, and make the glossary line say 'in every segment present in both windows, with at least two such segments'. If the owner prefers the contract's words, the change is the `>= 2` and the `denominator_current` test in one line.",
+   "needs_owner": true,
+   "confidence": "read only"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "minimalism-b/MIN-03",
+   "severity": "minor",
+   "area": "Closing sections: 'What each task could not check' (plan 115818-116293), 'Mutation evidence' (115422-115621), 'How to read...' paragraphs of 'How to review this plan' (451-453)",
+   "claim": "Two closing sections copy what each task already carries. 'What each task could not check' is 476 lines and about 70.9K characters, 300 items, and repeats each task's own **Limits.** list (39 headings). Its own intro says the items are printed 'as the records state them', that 'yet' means 'at this step' and that counts in them are stale. 'Mutation evidence' is 200 lines (26.5K characters): a per-task roll-up of counts and the not-refused items that each task's 'Step 5, evidence (a record, not a step)' already states. Nothing is applied from either, and the plan is deleted after merge. The two 'How to read the mutation table / the list of what is not verified' paragraphs exist only to explain them.",
+   "evidence": "Plan 115820 (intro: 'printed here as the records state them... a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them'); grep -c '^\\*\\*Limits' = 39. Spot check T26: 7 in-task limits (plan 53753 on) against 9 closing items, about 7 state the same fact; T31 the same. T26 Step 5 (plan 53736) already holds 'made 70 hand-made changes... every one was refused' and the closing table row T26 says 70/70/0. Only T26 and T31 were compared, not all 300 items.",
+   "reproducer": "",
+   "proposed_fix": "Keep the ranked 'What is not verified' subsections that are not per-task (live run, never-real inputs, replay reach, evidence limits, known behaviours: plan 115770-115817, about 50 lines). Cut 'What each task could not check' and the roll-up and not-refused lists of 'Mutation evidence', keeping only the totals sentence if the owner wants it. Cut the two 'How to read' paragraphs with them.",
+   "needs_owner": true,
+   "confidence": "inferred"
+  },
+  {
+   "lens": "safety",
+   "id": "SAFE-04",
+   "severity": "minor",
+   "area": "T38 outcome table (plan lines 115228-115230), repair.py:126-130, cli.main exit 4",
+   "claim": "T38 tells the operator to 'record it whole: it is a result' for a cut-off answer, a refusal and a 'wrong structure after 3 attempts' run, but on exit 4 the package writes nothing: no diagnosis.json, no log of the attempts. For the wrong-structure case the only record is one stderr line holding the violation list; the three paid raw answers are not kept anywhere. The line also echoes the model's unknown key names without a cap (about 50 KB seen). So the one live run the plan exists to find out from can end with nothing recordable except what the operator copies from a terminal.",
+   "evidence": "t_answers.py: replay of 3 identical bad answers gives exit 4 'wrong structure after 3 attempt(s)', and the --out folder holds no file. repair.py:126-130 raises ProposerError(f\"... wrong structure after {number} attempt(s), so none of it was used: {answer}\") where {answer} is AnswerError text (violations), not the answer. Plan line 115230: 'record it whole: it is a result, and it is what this run was to find out'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/safety/t_answers.py",
+   "proposed_fix": "Cheapest and enough: change the T38 wording to say what the operator can record (the stderr line and the exit code; use --replay on a hand copy if the raw answer is wanted) and cap the echoed violation list in the error message. Writing the raw attempts to a file would add a second place where provider output and input text land on disk; only do that if the owner wants it.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-06",
+   "severity": "minor",
+   "area": "report.py / tables.py derived from slice 1 report.py: dropped _hidden/_prefix/_digest; diagnosis.json attempts",
+   "claim": "Slice 1 wrote a hash and not the raw model answer, problem lines and feedback into the JSON when an effect number was withheld (`_hidden = _withheld(readout) and ...`). Slice 2 dropped that code without a word in any header or in the plan, and `_attempts_json` writes `a.response.text`, the problems and the feedback verbatim even though slice 2 has withheld entries. The plan does say deliberately that the raw answer is kept ('the only record of what the model said'), so the keeping may be intended. What is silent is that a slice 1 guard was removed to do it, and what the withheld entries then mean for the file. The Markdown side (tables.not_supported) keeps the guard, printing rule codes only, 'because a model wrote both'.",
+   "evidence": "diff of slice 1 report.py `_not_supported` (prints sentence text unless `withheld`, then only rule codes) and `_withheld(readout)` against tables.py `not_supported`/`_withheld` (the latter now returns the word 'withheld (check failed: ...)'); `grep -n '_hidden\\|_digest\\|by hash' plan` finds nothing about this; design line 139 lists `attempts` in diagnosis.json; contract 3.5 says a withheld entry's text, value and unit are blanked, and does not say what may reach a model answer in the JSON. Not run end to end.",
+   "reproducer": "",
+   "proposed_fix": "Add one sentence to T09's Limits or to the report.py header: slice 1's hashing of raw answers when a figure is withheld is not carried, and diagnosis.json keeps them; or carry it. Ask the owner which.",
+   "needs_owner": true,
+   "confidence": "read only"
+  }
+ ]
+}

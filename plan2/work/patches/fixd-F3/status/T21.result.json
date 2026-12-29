@@ -1,0 +1,415 @@
+{
+ "id": "T21",
+ "title": "Check 4, part B: verdict, fit, share, agree words and the lemma tables",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T21.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_claims_b.py",
+  "analyst-iv-diagnose/tests/data/forms/claims_b.json",
+  "analyst-iv-diagnose/tests/data/rules/claims_b.json",
+  "analyst-iv-diagnose/tests/test_verify_claims.py"
+ ],
+ "collected_tests": 155,
+ "examples_passing": 46,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "verdict class: drop the form `verdict`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "verdict class: drop the refutation form `undermined`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "verdict class: drop the fit form `does not fit`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "verdict class: add a form the contract does not list (`overturn`)",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "verdict words give D15 instead of D14",
+   "caught_by": "tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[verdict:verdict]",
+   "caught": true
+  },
+  {
+   "change": "fit words give D14 instead of D15",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is consistent with-fields0-True]",
+   "caught": true
+  },
+  {
+   "change": "fit: `is consistent with` allowed in every kind",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is consistent with-fields0-True]",
+   "caught": true
+  },
+  {
+   "change": "fit: `is consistent with` allowed in kind describes, not coincides",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[is consistent with-fields0-True]",
+   "caught": true
+  },
+  {
+   "change": "fit: `matches` allowed in every section",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[matches-fields5-True]",
+   "caught": true
+  },
+  {
+   "change": "fit: `agrees with` allowed in every section",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[agrees with-fields6-True]",
+   "caught": true
+  },
+  {
+   "change": "fit: `fits` allowed in kind coincides too",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[fits-fields2-True]",
+   "caught": true
+  },
+  {
+   "change": "share: no split needed in kind accounts",
+   "caught_by": "tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields1-cites1-D9 share word without a split]",
+   "caught": true
+  },
+  {
+   "change": "share: any kind allowed",
+   "caught_by": "tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields2-cites2-D9 share word in kind hypothesis]",
+   "caught": true
+  },
+  {
+   "change": "share: a `movement` entry counts as the split",
+   "caught_by": "tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields1-cites1-D9 share word without a split]",
+   "caught": true
+  },
+  {
+   "change": "share: drop the form `offsetting`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "closed world: compare forms, not lemmas, with the event",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-singular-of-a-plural-of-the-text]",
+   "caught": true
+  },
+  {
+   "change": "closed world: the kind of the event is not read",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-word-of-the-kind]",
+   "caught": true
+  },
+  {
+   "change": "closed world: the text of the event is not read",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-plural-of-a-word-of-the-text]",
+   "caught": true
+  },
+  {
+   "change": "closed world: an underscore in the event's kind is not a space",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_read_in_the_kind_of_a_cited_event_with_its_underscore_a_space",
+   "caught": true
+  },
+  {
+   "change": "closed world: the scope of the event is read too",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[the-scope-of-the-event-is-not-its-text]",
+   "caught": true
+  },
+  {
+   "change": "closed world: the text of every cited entry is read, not only of events",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[another-entry-that-holds-the-word]",
+   "caught": true
+  },
+  {
+   "change": "closed world: the cause kind allows its class in every kind",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind[describes-campaign-promotion-True]",
+   "caught": true
+  },
+  {
+   "change": "closed world: kind `acts` does not follow the cause kind",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind[acts-release_content-tutorial-False]",
+   "caught": true
+  },
+  {
+   "change": "closed world: every class is allowed in a hypothesis",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-lemma-that-the-event-does-not-hold]",
+   "caught": true
+  },
+  {
+   "change": "closed world: `build` moved to the holiday class",
+   "caught_by": "tests/test_claims_b.py::test_a_form_belongs_to_the_class_of_its_lemma_and_to_no_other[build]",
+   "caught": true
+  },
+  {
+   "change": "closed world: `news` moved to the release class",
+   "caught_by": "tests/test_claims_b.py::test_a_form_belongs_to_the_class_of_its_lemma_and_to_no_other[news]",
+   "caught": true
+  },
+  {
+   "change": "closed world: drop the form `went live`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "closed world: drop the lemma `competitor`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "closed world: no `without an event` lead",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[no-event-is-cited]",
+   "caught": true
+  },
+  {
+   "change": "closed world: `without an event` also when an event is cited",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_when_a_cited_event_holds_a_form_of_its_lemma[a-lemma-that-the-event-does-not-hold]",
+   "caught": true
+  },
+  {
+   "change": "closed world: the short name of a cited check is not removed",
+   "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[check-cited]",
+   "caught": true
+  },
+  {
+   "change": "closed world: any cited check allows every short name",
+   "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[another-check-cited]",
+   "caught": true
+  },
+  {
+   "change": "closed world: gate.unread entries are not read",
+   "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[listed-as-unread]",
+   "caught": true
+  },
+  {
+   "change": "closed world: gate.unread allows every short name",
+   "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[nothing-unread]",
+   "caught": true
+  },
+  {
+   "change": "direction: a signed figure is read against the opposite sign",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-signed-figure-agrees]",
+   "caught": true
+  },
+  {
+   "change": "direction: the words that check 2 reads are read here too",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-word-of-check-2-is-left-to-it]",
+   "caught": true
+  },
+  {
+   "change": "direction: the magnitude of an unsigned figure is not read",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-unread-word-disagrees]",
+   "caught": true
+  },
+  {
+   "change": "direction: `from A to B` is read in the wrong order",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[from-high-to-low-is-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "direction: `from A to B` is not read",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[from-high-to-low-is-a-fall]",
+   "caught": true
+  },
+  {
+   "change": "direction: `from A to B` is read only when no change entry is cited (the segment first)",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-order-of-from-to-comes-before-the-segment]",
+   "caught": true
+  },
+  {
+   "change": "direction: one agreeing rate term is enough",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_of_the_reversal_form_is_read_against_every_cited_rate_term[one-term-fell]",
+   "caught": true
+  },
+  {
+   "change": "direction: cited rate terms are not read",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_of_the_reversal_form_is_read_against_every_cited_rate_term[every-term-rose]",
+   "caught": true
+  },
+  {
+   "change": "direction: no change entry of the segment is no fault",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-segments-change-is-not-cited]",
+   "caught": true
+  },
+  {
+   "change": "direction: a change of zero agrees with either word",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_disagrees_with_a_change_of_zero[rose]",
+   "caught": true
+  },
+  {
+   "change": "direction: the nouns count everywhere",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]",
+   "caught": true
+  },
+  {
+   "change": "direction: a noun counts beside a figure after it only",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[higher-beside-a-figure-disagrees]",
+   "caught": true
+  },
+  {
+   "change": "direction: the figure before a noun may stand apart from it",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[a-noun-apart-from-the-figure-before-it-is-no-direction]",
+   "caught": true
+  },
+  {
+   "change": "direction: the change entry is read of any segment",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-enumeration-reads-the-named-segment]",
+   "caught": true
+  },
+  {
+   "change": "direction: `rate_change_pp` is not a change entry",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[the-rate-change-of-the-segment-is-its-change]",
+   "caught": true
+  },
+  {
+   "change": "direction: drop the down words from the class",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "agreement: allowed outside a premise sentence",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[not-a-premise-sentence]",
+   "caught": true
+  },
+  {
+   "change": "agreement: any cite allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-cause-is-cited]",
+   "caught": true
+  },
+  {
+   "change": "agreement: `premise.cause_*` allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-cause-is-cited]",
+   "caught": true
+  },
+  {
+   "change": "agreement: `movement` not allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+   "caught": true
+  },
+  {
+   "change": "agreement: the retention definition not allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[the-retention-definition-is-allowed]",
+   "caught": true
+  },
+  {
+   "change": "agreement: a brief paragraph not allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+   "caught": true
+  },
+  {
+   "change": "agreement: `split` allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[a-split-is-cited]",
+   "caught": true
+  },
+  {
+   "change": "agreement: `premise.direction_*` not allowed",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+   "caught": true
+  },
+  {
+   "change": "agreement: yes and no swapped",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+   "caught": true
+  },
+  {
+   "change": "agreement: the word is checked against a cited entry of any state",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[an-agree-word-against-no]",
+   "caught": true
+  },
+  {
+   "change": "agreement: the lead always names the opposite state",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[a-state-that-is-not-yes-or-no]",
+   "caught": true
+  },
+  {
+   "change": "agreement: only `size_agrees` is read",
+   "caught_by": "tests/test_claims_b.py::test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_premise_sentence[direction-agrees-is-yes]",
+   "caught": true
+  },
+  {
+   "change": "agreement: drop the disagree word `is off`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "agreement: drop the agree word `is correct`",
+   "caught_by": "tests/test_claims_b.py::test_the_classes_of_this_part_hold_the_forms_of_their_lists_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "closed world: a short name is allowed when no check is named",
+   "caught_by": "tests/test_claims_b.py::test_the_short_name_of_a_check_is_allowed_when_the_check_is_cited_or_unread[nothing-unread]",
+   "caught": true
+  },
+  {
+   "change": "fit: `matches` is refused in a premise sentence too",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[matches-fields3-False]",
+   "caught": true
+  },
+  {
+   "change": "fit: `agrees with` is never allowed",
+   "caught_by": "tests/test_claims_b.py::test_a_fit_word_is_refused_unless_its_kind_or_section_allows_it[agrees with-fields4-False]",
+   "caught": true
+  },
+  {
+   "change": "share: a sentence of kind accounts is refused too",
+   "caught_by": "tests/test_claims_b.py::test_a_share_word_stands_only_in_kind_accounts_with_a_split_cited[fields0-cites0-None]",
+   "caught": true
+  },
+  {
+   "change": "direction: the digits of an unsigned figure are read with the opposite sign",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-unread-word-agrees]",
+   "caught": true
+  },
+  {
+   "change": "direction: a cited change entry of the segment is always wrong",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-enumeration-reads-the-named-segment]",
+   "caught": true
+  },
+  {
+   "change": "direction: a reversal sentence with no rate term cited is no fault",
+   "caught_by": "tests/test_claims_b.py::test_a_direction_word_is_read_against_the_figure_the_order_or_the_segment[an-enumeration-of-the-wrong-segment]",
+   "caught": true
+  },
+  {
+   "change": "closed world: kind `hypothesis` does not follow the cause kind",
+   "caught_by": "tests/test_claims_b.py::test_a_cause_word_is_allowed_in_a_hypothesis_or_an_act_of_its_own_cause_kind[hypothesis-campaign-promotion-False]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "test_the_short_name_of_a_check...: the repeated case 'no check cited and nothing unread'. Evidence: the change 'a short name is allowed when no check is named' is still refused, by the row whose gate lists nothing as unread.",
+  "test_a_direction_word_is_read_against_the_figure...: the row 'lower beside a figure agrees' (it only repeated the path of 'declined 12.07%'). Evidence: the change 'the digits of an unsigned figure are read with the opposite sign' is still refused, by an-unread-word-agrees and an-unread-word-disagrees.",
+  "same test: the row 'the rate change of the segment is read against the word' (rose against a negative rate_change_pp; the sign is read by the same code as every other change entry). Evidence: the change 'rate_change_pp is not a change entry' is still refused, by the row of fell; no change can single out the cut row."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "tests/test_verify_claims.py (T20's file) is edited in two sentences: 'The _new_ tutorial matched the **iOS** fall.' becomes '... page ...' and 'The page will cause a likely, steady, real rise, most of it, after the sale.' becomes '... after the page.', because the closed world now refuses tutorial and sale where no event is cited. The section re-quotes that file whole and lists it in the commit.",
+  "The forms file keeps verdict and refutation words in one frame/class 'verdict' (36 records, D14), the six fit words in a class 'fit' (D15, a hypothesis frame), and the closed-world records carry an extra key cause_kind that test_claims_b.py reads (test_each_form.py ignores it). Direction words have no forms records.",
+  "WORD_CLASSES['share_coincidence'] holds only the 7 share forms (the coincidence words are written where D13 is); the count test asserts 7 and the task that writes D13 must change it.",
+  "An event's cause words are read from its kind (underscore a space) and its text (fields 2 and 4 on of 'id | date | kind | scope | text'); its id, date and scope are not read.",
+  "Direction rules where the contract is silent: a change of zero disagrees with both words; words that check 2 reads against figures are left to it; a noun word counts only beside a figure; the change entries of a segment are own_change_pct, change_pct, change_pp, rate_change_pp and change, and one must be cited.",
+  "test_claims_b.py holds 12 tests and 155 rows (the task text did not give a count); examples_passing counts 46 = 39 (T20 convention) + the 7 rows of claims_b.json.",
+  "The red outputs were recorded on a private copy of the project holding T20's engine file and the final tests (no binding module), since the shared sandbox is in use by T22; the quoted lines are summary lines only."
+ ],
+ "notes_for_later_tasks": [
+  "The parent must rename this chat to '✅ [done] <original title>' (a subagent has no session-title tool; per CLAUDE.md, use get_session first, then set_session_title).",
+  "T30 (D13): share_coincidence currently holds the 7 share forms and tests/test_claims_b.py asserts 7; adding coincidence forms means changing that count and the share frame, and 'is consistent with' (kind coincides) is already allowed by the D15 rule only. Frames and rows of D13 and singling out are not here.",
+  "T36 (mix and rate, retention, lifecycle) and every task that writes event entries: rows of the contract that cite an event or a retention definition (the D12 Pass 'iOS 3.4, a release with ... is dated 2026-11-19.', verdict rows with event or retention cites) are not in claims_b.json yet; add them when the entries exist.",
+  "Any later test sentence that holds a closed-world word (release, tutorial, sale, build, update, holiday, outage...) needs a cited event holding it, a hypothesis/acts sentence with that cause_kind, or it is refused with 'D12 cause word'; two sentences of T20's tests were changed for this.",
+  "tests/test_rules.py runs claims_b rows through every check that exists, T22's binding included; at embed time the section's RUN of test_rules.py printed '58 passed' with binding present, so a replay in plan order before T22 shows fewer rows. The red-rules quote says '41 deselected', which also depends on the other rows that exist.",
+  "The mutation set is reproducible: work/T21/mut_spec.py (72 changes as old/new text) and work/T21/run_mut.py (private copy of the project, PYTHONPATH pointing at it); mutations.json holds the first failing test of each.",
+  "Messages and codes added: D14 'verdict word', D15 'fit word', D9 'share word in kind <kind>' / 'share word without a split', D12 'cause word' / 'cause word without an event', D6 'direction: ...', D18 'agree word against no' / 'disagree word against yes' / 'agree or disagree words'."
+ ],
+ "unverified": [
+  "The reversal form of the direction words (read against every cited rate term) and the gate.unread path of the short names are tested only with hand-made entries; no ledger of the case holds a rate term or an unread gate naming a check.",
+  "Agreement words are read against the cited *_agrees entry whatever metric it carries; the premise entries of the case carry no metric key, so the contract's 'for the metric the entry carries' has nothing to read here.",
+  "The 154 form sentences are frames, not natural prose; the lists in the code and the data file were both written from the contract's table, so a form missing from the table is missing from both.",
+  "The direction choices where the contract is silent (zero change, check-2 words, nouns) were not compared with any other source; no model-drafted sentences were read.",
+  "The 72 mutations are hand-made and not exhaustive; the three cut rows were judged by them only.",
+  "Examples count: 46 follows T20's convention (39+7); the contract's rows that need event, retention or D13 entries do not run yet.",
+  "The Step 4 output of tests/test_rules.py in the section was recorded with T22's binding rows present in the sandbox."
+ ]
+}

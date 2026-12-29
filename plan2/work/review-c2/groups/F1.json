@@ -1,0 +1,87 @@
+{
+ "group": "F1",
+ "title": "Delete the definitions and tests that nothing in src reads",
+ "tasks": [
+  "T04",
+  "T07",
+  "T15",
+  "T20",
+  "T22",
+  "T26",
+  "T28"
+ ],
+ "findings": [
+  {
+   "lens": "minimalism-a",
+   "id": "MIN-02",
+   "severity": "minor",
+   "area": "T02 src/periods.py weekday_counts, earlier_windows; T11 src/hypotheses.py FIT_STATES; tests/test_periods.py (2 test functions, 5 cases) and the 'fit-states' row of tests/test_hypotheses.py",
+   "claim": "Three production names are read by nothing in src, at the cut line and in the final tree after T37, and only a test pins them: periods.weekday_counts, periods.earlier_windows and hypotheses.FIT_STATES. The contract and design never name the first two (grep of CONTRACT.md and the design finds no 'weekday_counts' or 'earlier_windows'), and the plan's notes do not list them as recorded. FIT_STATES is a hand copy of the Literal FitState; if it changed, no product behaviour would change, so its row guards a constant nobody reads.",
+   "evidence": "grep -rn '\\bweekday_counts\\b|\\bearlier_windows\\b' sandbox2/analyst-iv-diagnose/src -> only the two 'def' lines (periods.py:123 and :131); in tests only tests/test_periods.py. grep FIT_STATES src -> only hypotheses.py:54 (its definition); tests only tests/test_hypotheses.py:19,86. cover_lines.py periods.py 123 134 -> 'covered by 2 test functions in [test_periods]' (from the per-test-function branch coverage of the cut-line suite, 3,169 passed, 99% total): every line of both functions is run only by those two tests, so deleting both together with their tests leaves the coverage of every other line unchanged. DateRange.shifted stays tested through build_windows (plan line 115880 says it is tested 'through build_windows and earlier_windows'). Unverified: that nothing outside slice 2 (a later slice) wants these two helpers; the suite was not rerun after the deletion.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/cover_lines.py",
+   "proposed_fix": "Delete periods.weekday_counts and periods.earlier_windows with test_weekday_counts_start_on_monday (3 rows) and test_earlier_windows_step_back_a_week_each_newest_first (2 rows) and their two rows of the plan's Guards table; delete FIT_STATES and the 'fit-states' row (the FitState Literal stays). 17 lines of src and 6 cases go.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "minimalism-a",
+   "id": "MIN-04",
+   "severity": "nit",
+   "area": "T07 src/computed_table.py label_of (line 151 at the cut line, 160 final); contract section 3.5",
+   "claim": "label_of(location, *, windows) is not called by production code: number_fact builds the label with the private _label. Its parameter `windows` is never read (its own docstring says 'so `windows` is not read'). Only tests call it: tests/recipes.py:282 builds the expected facts of the whole recipe-based suite with it, tests/test_computed_table.py:199 pins it with a hand-written table and :232 ties it to fact.label. The table keeps the loop closed, so nothing is missed today, but the function exists only to be the test's name for _label, with a dead parameter.",
+   "evidence": "grep -rn label_of src -> only the definition (computed_table.py:151 / final :160); tests: recipes.py:26,282; test_computed_table.py:20,199,232; plus 4 other test files that import recipes. computed_table.py:141 'label=_label(location, klass)' is the production call. CONTRACT.md line 287 mandates the signature 'computed_table.label_of(location, *, windows)'. Not run: a rerun with the parameter removed.",
+   "reproducer": "",
+   "proposed_fix": "Amend section 3.5 to `label_of(location)` and have number_fact call it (delete _label's wrapper), or keep the signature and say in the docstring that windows is for symmetry. Smallest: drop `windows` and the 8 keyword arguments in tests.",
+   "needs_owner": true,
+   "confidence": "read only"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "minimalism-b/MIN-01",
+   "severity": "minor",
+   "area": "T26 events.py evidence_level and tests/test_events.py (plan lines 52980, 53279, 53674)",
+   "claim": "events.evidence_level and the tests of it are dead weight. No production code calls it. tables._evidence_level (T27, tables.py:892) reimplements the same rule from ledger entries and is the one that prints. The 4-row parametrized test, the assert inside the six-events relations test and one of the writers' T26 mutants (#33, 'level 1 needs only one of the two') guard a function whose output nothing reads.",
+   "evidence": "Ran p2/repro_dead_code.sh. Before the cut the only src hit for evidence_level (grep -w, _evidence_level excluded) is events.py:184. After deleting the function, its import, the assert and the test: 'uses after the cut: none', 'ruff check: All checks passed!', test_events+test_gate_states+test_tables+test_log_pipeline '251 passed'. Whole suite on the cut copy (p2/A.out): '4206 passed' = 4210 minus the 4 parametrized rows. AST scan p2/astdead.py: 'events.py:184 evidence_level src-loads=0 in-strings=0 tests=3'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/repro_dead_code.sh",
+   "proposed_fix": "In T26 drop events.py:184-187, its import in test_events.py, the evidence_level assert block and the 4-row test, and the matching row of the T26 mutation record. The rule stays guarded where it is printed (tables._evidence_level, through the pipeline tests). Unverified: run on a copy of the finished tree, not by replaying the plan.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "minimalism-b/MIN-02",
+   "severity": "minor",
+   "area": "T28 gates.py CONDITION_TEXTS and tests/test_gate_states.py:604 (plan 61542, 62865; the constant is quoted again at 82937, 92647, 102337)",
+   "claim": "gates.CONDITION_TEXTS (a 7-string tuple, 14 lines) is read by no production code and printed nowhere; the gate line prints gate.conditions[i].text, which holds the readings. Its only reader is 'assert len(CONDITION_TEXTS) == 7', a count of a constant nobody uses. The plan quotes it in four whole-file quotes of gates.py.",
+   "evidence": "p2/repro_dead_code.sh: before the cut the only src hit for CONDITION_TEXTS is the definition gates.py:247; the sentence 'The split concentrates in the event's scope' occurs only at gates.py:251 (grep -rn src tests). After removing the constant and the assert: ruff clean, 251 tests pass, whole suite 4206 passed (p2/A.out). astdead.py: 'gates.py:247 CONDITION_TEXTS src-loads=0 in-strings=0 tests=2'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/repro_dead_code.sh",
+   "proposed_fix": "Delete the constant (gates.py:246-259 comment and tuple), the import and the len assert in T28, and its re-quotes in T32, T34 and T35. If the seven condition titles are wanted as prose they belong in the README or contract, which already hold them.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "MIN-10",
+   "severity": "nit",
+   "area": "Outside my part, seen in passing: T04, T07, T15, T19, T20, T22",
+   "claim": "Definitions with no reader in src, some kept alive only by tests: hypotheses.FIT_STATES (T15; its test compares it with the same literal tuple), verify_binding.KIND_RULES (T22; no test either), verify_claims._empty (T20; stale comment 'A class with no forms yet is filled where its rule is written'), computed_table.label_of (T07; 5 tests), figures.read_figure (T19; 6 tests), periods.weekday_counts and periods.earlier_windows (T04; 2 tests each). For the lead to merge with the part-1 critic.",
+   "evidence": "p2/astdead.py on the sandbox tree: 'hypotheses.py:54 FIT_STATES src-loads=0 tests=2', 'verify_binding.py:70 KIND_RULES src-loads=0 tests=0', 'verify_claims.py:167 _empty src-loads=0 tests=0', 'computed_table.py:160 label_of src-loads=0 tests=5', 'figures.py:524 read_figure src-loads=0 tests=6', 'periods.py:123 weekday_counts src-loads=0 tests=2', 'periods.py:131 earlier_windows src-loads=0 tests=2'. Not tried as cuts; only the two of my part were run.",
+   "reproducer": "",
+   "proposed_fix": "Delete the seven definitions and the tests that exist only for them, after the part-1 critic confirms nothing later in the plan needs them.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-09",
+   "severity": "nit",
+   "area": "T22 `verify_binding.py::KIND_RULES` (line 43914), re-quoted in T30 and T36; Q12",
+   "claim": "`KIND_RULES` is carried from T22 to the end as data that nothing reads and no test touches, so a change to it cannot be caught. Its comment asserts a rule (\"every other restricted field must be `none`\") that no check enforces. The plan discloses it (T22 prose: \"nothing in this task reads it\"; Q12; `relay.md` lines 112 and 122), but only Q12 option 1 would use it. If the owner takes option 2 (as built), the plan does not say that the table should then be deleted. This is the case CLAUDE.md names (keeping a helper that nothing needs).",
+   "evidence": "`grep -rn KIND_RULES scratchpad/plan2/sandbox2/analyst-iv-diagnose` returns only the definition at src/analyst_iv_diagnose/verify_binding.py:70 (no reader, no test). Plan line 43869: \"nothing in this task reads it\". Q12 (line 116537): \"`verify_binding.KIND_RULES` is read by no check\".",
+   "reproducer": "",
+   "proposed_fix": "Add one sentence to Q12 option 2: \"and `KIND_RULES` is deleted\". Or delete it now and add it back with option 1.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  }
+ ]
+}

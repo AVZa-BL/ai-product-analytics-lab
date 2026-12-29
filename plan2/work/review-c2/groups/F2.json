@@ -1,0 +1,103 @@
+{
+ "group": "F2",
+ "title": "Share duplicated test helpers, merge twin tests, cut tests that pin prose or an unguarded helper",
+ "tasks": [
+  "T07",
+  "T12",
+  "T16",
+  "T18",
+  "T19",
+  "T26",
+  "T29",
+  "T31",
+  "T33",
+  "T35",
+  "T36"
+ ],
+ "findings": [
+  {
+   "lens": "minimalism-a",
+   "id": "MIN-05",
+   "severity": "nit",
+   "area": "tests: test_computed_table.py:57,574 and test_tables.py:64,107 (case, two_weeks); test_draft.py:561 and test_gate_actions.py:152 (event_gate)",
+   "claim": "Three test helpers are copied verbatim between pairs of test files (about 28 lines) instead of living in tests/recipes.py, where the other shared builders are.",
+   "evidence": "AST comparison of the function bodies (python script, bodies compared with ast.dump): case 57-67 == 64-74, two_weeks 574-580 == 107-113, event_gate 561-571 == 152-162: 'identical bodies' for all three. The pair `sentence` (test_verify_evidence.py:34 and test_verify_figures.py:116) differs and is not a duplicate.",
+   "reproducer": "",
+   "proposed_fix": "Move case, two_weeks and event_gate into tests/recipes.py and import them. No test is removed.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "MIN-07",
+   "severity": "nit",
+   "area": "T26, T31, T33 readers/changelog.py, readers/players.py, readers/retention.py and their tests",
+   "claim": "The same refusal-summary code is pasted into three readers of this part (and breakdown.py from part 1): _MAX_PROBLEMS = 20, the line 'message = first if found == 1 else f\\\"{file}: {found} cell(s) cannot be read; first: {first}\\\"' and _BAD_DATE (3 copies). Each reader has a same-named test, test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept, with the same four asserts.",
+   "evidence": "grep -n '_MAX_PROBLEMS\\|cell(s) cannot be read\\|_BAD_DATE =' readers/*.py: changelog.py:14,18,124; players.py:15,17,72; retention.py:15,27,84; breakdown.py:19,121. Tests: test_changelog.py:361, test_players.py:128, test_retention_reader.py:250, test_breakdown.py:267 (and a fifth in test_reader_table.py:72).",
+   "reproducer": "",
+   "proposed_fix": "One helper in errors.py (summary(file, found, first), and the cap) used by all readers; then one parametrized test of the helper's wording, with each reader keeping only a check that its loop stops collecting at the cap. Not run; it is a refactor of slice 2 code and small, so skip it if the owner prefers the readers self-contained.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "minimalism-b/MIN-05",
+   "severity": "nit",
+   "area": "T36 test_retention_words.py:369 and T29 test_reasons_step5.py:505 (prompt-fragment tests)",
+   "claim": "Two tests assert that English sentences occur in the system prompt: 5 fragments in test_the_prompt_teaches_the_age_the_definition_and_the_two_effects and 7 plus *ACT_MARKERS in test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks. No code reads the prompt text, and the checks in verify_* refuse the same errors whatever the prompt says. Only the *ACT_MARKERS loop ties the prompt to a list that code checks. The rest matches prose, which CLAUDE.md rules out, and T37 itself rejects as 'would only repeat the README'.",
+   "evidence": "p2/repro_prompt.sh: eight prose fragments in draft.py changed in a copy (p2/mprompt.json). With only test_retention_words and test_reasons_step5: caught (rprompt_pair.json, by test_the_prompt_tells_the_shapes...). With the other 65 test files: SURVIVED, '4079 passed in 228.39s' (rprompt_rest.json). The ten fragments occur in src only in draft.py and in tests only in those two files (grep -rln -F). Counter-evidence: test_draft.py:782 uses the same style for the 14 fields and the caps, which are code constants, so the family exists from part 1.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/repro_prompt.sh",
+   "proposed_fix": "Keep the *ACT_MARKERS assertion (and the caps and field names already pinned in test_draft); drop the English-sentence fragments of both tests, or accept them as a deliberate regression guard on prompt wording. Dropping them loses a notice when a later edit removes a sentence that teaches a rule; the repair loop then pays for it in a live run.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "minimalism-b",
+   "id": "minimalism-b/MIN-06",
+   "severity": "nit",
+   "area": "T29 tests/test_gate_seeds.py and T35 tests/test_gate_seeds_retention.py",
+   "claim": "The two files are one test written twice. They differ in the docstring, the data file and fixture filter (reasons.json vs contrast.json plus fixture == case), the file set ('A' vs 'B') and one function name; order_problems, the seeds and the body are identical. CLAUDE.md asks for one parametrized test. The three seeds and the two-week variant are design-mandated and Q19 is recorded; this is only about the copy.",
+   "evidence": "p2/repro_seeds_diff.sh (diff of the two files) shows changes on lines 1-9 (docstring), 24-25 (ROWS, HOLDOUT), 34 (name) and 37-38 (file set). Coverage: no arc unique to either file (p2/uniq.json: test_gate_seeds 0, test_gate_seeds_retention 0). Writers' mutation tables attribute no mutant to either file. Timing in my base run (loaded machine): 24.5 s and 4.1 s, against 'about 15 seconds' in Q19; not a reliable figure.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/repro_seeds_diff.sh",
+   "proposed_fix": "One test_gate_seeds.py parametrized over (set, rules file, fixture filter) x SEEDS, one shared order_problems: about 35 fewer lines, one file less, and one fewer row in the README table (see MIN-04). T35 then changes the file T29 created instead of creating a twin.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-11",
+   "severity": "nit",
+   "area": "Minimalism of the ten largest test files",
+   "claim": "No row is shown redundant with confidence in 8 of the 10 files; the sample says more about missed mutants than about redundancy. Per file, 10-12 sampled mutants of the module under test (120 for test_figures) against that file alone: verify_figures 12/12 killed; cohorts 10/10; draft 10/10; rank 11/12; retention_pipeline 9/10; report 8/10; gate_states 7/10; verify_claims 6/12; report_sections 3/10; figures 92/120. Survivors are only 'not caught by this file', not shown missed by the suite. For every file a row can be named whose sampled kills are all shared by at least 7 other rows and which stays caught when deselected (cohorts [24h], draft [event], rank [beyond-all-below], report [naming], gate_states [html], report_sections [html], retention_pipeline [six-weeks-have-history], verify_claims [p-min-not-cited], verify_figures [a-date]) but that proves little: the mutants are dominated by shared code paths; a cut on that evidence is not justified. One cut is justified on content: tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has row `&#xfff...(5000 f);` exercises Python's html.unescape (hex is not subject to the 4,300-digit limit) and never the slice's fallback: with the fallback removed the row still passes; it is killed only by a mutant that also kills the plain-path row and four other rows. Also the four identical-body D2 tests in test_verify_figures.py and two in test_figures.py differ only in their data rows (could be one parametrized test, a code cut, not a row cut). Three boundary mutants survive test_figures (len(digits) > 7 to > 6 or > 8, digits or '0' to digits): > 8 is equivalent (html.unescape also writes U+FFFD), the other two need a 7-digit valid reference beside a 4,301-digit one.",
+   "evidence": "$PY $C/t9/auto.py TESTFILE MODULE N SEED 2 (kill matrices in $C/t9/out_*.json, logs $C/t9/log_*.txt); $PY $C/t9/select_verify.py TESTFILE MODULE re-runs a candidate's mutants with --deselect: all CAUGHT (e.g. test_cohorts: 'mutant 109:cmp#3108: CAUGHT (28 failed, 56 passed, 1 deselected)'). $PY $C/t9/rows.py $C/t9/spec_charref.json 1: no-fallback mutant kills the three long-decimal rows and not the hex row; plain-path mutant kills all five rows (8 failures in total); limit-8, limit-6, zero-kept-as-empty SURVIVED.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t9/rows.py",
+   "proposed_fix": "Delete the hex row of test_a_character_reference_is_written_out_however_many_digits_it_has (or keep it with a comment that it pins Python's behaviour); make no other cut without a wider mutant run (all 39 plan notes record a mutation run for the added tests, which is the stronger evidence).",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-07",
+   "severity": "minor",
+   "area": "tests/schemas.py (api_schema_problems, assert_api_schema)",
+   "claim": "Confirmed: no test guards tests/schemas.py (recorded at plan lines 115384-115388, 115806-115812). Ten mutants of its checks all survive the only two users (test_draft.py:529 draft_schema and test_premise.py:71 PREMISE_SCHEMA; 109 tests pass each): checker returns [], KEYWORDS gains minItems/pattern/anyOf, TYPES gains null, enum-strings check off, additionalProperties check off, required check off, FORBIDDEN_NAMES empty, arrays not descended, properties not descended, assert_api_schema does nothing. Consequence: nothing today (the real schemas are static); a later edit of the checker or of draft_schema that leaves the provider's schema subset passes CI and gives a live HTTP 400 in T38 (Step 3 table: 'stop; copy the text whole'). Under CLAUDE.md the helper earns its place only if guarded, or it should go.",
+   "evidence": "$PY $C/mutate.py $C/spec_schemas.json 2: 10 of 10 SURVIVED. With $C/extra_tests/test_schemas_guard.py (8 parametrized refusal rows, 1 accept row, 1 assert_api_schema raising row; about 30 lines) $C/spec_schemas_guard.json: 10 of 10 CAUGHT (mutant 10 needed the raising row).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/mutate.py",
+   "proposed_fix": "Add tests/test_schemas.py from the guard file, or delete tests/schemas.py and its two calls. Recording alone leaves the live run as the only detector.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-08",
+   "severity": "nit",
+   "area": "tests/recipes.py ledger recipe `ratio` vs contract fixture table (row `ratio`)",
+   "claim": "The ledger recipe `ratio` removes only the relation and candidates entries and leaves the additive header. The gates therefore read 'closed at condition 3: the scope's share was not read', not the 'closed: relations are computed for additive headlines' that the contract's fixture table promises for every gate.state. The real state is produced only by a run with a retention headline or ratio data (tests/test_gate_states*.py). The plan records that the recipe is not exercised, not that it cannot give its stated state.",
+   "evidence": "a01_states.py on the `ratio` fixture: ev5 state 'closed at condition 3: the scope's share was not read'. recipes.py:257 `\"ratio\": LedgerRecipe(base=\"retention6w\", remove=(Where(families=(\"relation\",\"candidates\")),))`. Contract fixture table: '`ratio` | ledger | ... every `gate.state` reads `closed: relations are computed for additive headlines`'. Plan line 116046: 'ratio, weekcohorts and rise, are not exercised by any test'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/a01_states.py",
+   "proposed_fix": "Delete the unexercised `ratio` recipe, or set `header.headline='retention'` in the harness for it. Per CLAUDE.md, a recipe that no test uses can go.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

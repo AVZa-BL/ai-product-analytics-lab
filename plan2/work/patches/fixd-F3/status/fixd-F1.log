@@ -1,0 +1,22 @@
+2026-12-29T20:57:32Z start F1: read findings, journal empty
+2026-12-29T21:02:16Z baseline suite 4210 passed (work/fixd-F1/baseline.out); plan: cuts in sandbox first, then sections
+2026-12-29T21:03:07Z cut A applied in sandbox (periods.weekday_counts, earlier_windows, tests, BEFORE const); test_periods+test_header 179 passed
+2026-12-29T21:03:28Z cut B applied in sandbox (FIT_STATES + fit-states row); test_hypotheses 39 passed
+2026-12-29T21:03:32Z cut C applied in sandbox (verify_binding.KIND_RULES + Kind import)
+2026-12-29T21:03:48Z cut D applied in sandbox (verify_claims._empty, stale comment, header list); check_headers 0 problems
+2026-12-29T21:04:20Z cut E applied in sandbox (events.evidence_level + 4-row test + assert); test_events 37 passed (was 41 rows)
+2026-12-29T21:04:33Z cut F applied in sandbox (gates.CONDITION_TEXTS, import, len assert)
+2026-12-29T21:05:35Z cut G applied in sandbox (label_of windows param; 3 call sites; recipes.apply keeps its own windows kwarg, now unread: not dropped on purpose, fan-out 25 blocks); ruff clean; running whole suite
+2026-12-29T21:08:18Z whole suite after cuts: 4200 passed (4210 - 5 periods - 1 fit-states - 4 evidence_level), ruff clean; next: mutants, then sections
+2026-12-29T21:14:11Z mutants on tables._evidence_level: 'either holds' caught by test_log_pipeline row-test; 'in_window only' NOT caught by whole suite (pre-existing gap, T27 rule). Decision: _empty cut only in T36 (earlier eras T20-T32 call it); other cuts in all era quotes; recipes.apply(windows=) kept (fan-out). Next: write section patch tool
+2026-12-29T21:14:19Z before-copies of the sections, T26 records, Q12 and CONTRACT.md kept in work/patches/fixd-F1
+2026-12-29T21:14:43Z fenced blocks of sections patched (patch_blocks.py); prose, T26, T28 red, Q12, CONTRACT.md still to do
+2026-12-29T21:16:25Z prose edits applied (T04, T07, T15, T22+tpl, T28+tpl, T26.tpl); next: red runs T26/T28, re-expand T26, T28 line 59, Q12, CONTRACT.md, T26 records
+2026-12-29T21:17:17Z T26 records updated (69 mutants, 81 collected); T28 red line + section done; next: re-expand T26, Q12, CONTRACT.md
+2026-12-29T21:17:43Z T26 re-expanded (embed exit 0, 69 mutants, 14 tests of 37 rows)
+2026-12-29T21:18:02Z Q12 text and CONTRACT.md lines 287/658/666 updated (section 14 item 14 still names the two symbols: left for the lead)
+2026-12-29T21:19:00Z check_sections 0, stale_terms 0, check_deps 39, assemble exit 0; now grep installed doc for leftovers
+2026-12-29T21:20:32Z result.json records updated: T04 T07 T15 T22 T23 T28 (counts, unverified, cuts, notes); T26 earlier
+2026-12-29T21:22:24Z mutants run (periods 2, gate cond 7, label_of param class, same-sign word): all caught after the cuts; sandbox files restored byte-identical
+2026-12-29T21:25:17Z final: assemble exit 0 (lint PASS), check_sections 0 problems, stale_terms 0, check_deps 39, ruff clean, suite 4200 passed; scratch pre26/pre28/bak deleted; returning result
+2026-12-29T21:26:45Z extra mutant (rate-term same-sign word -> fits) caught by whole suite (test_gate_states_retention); hypotheses.py restored

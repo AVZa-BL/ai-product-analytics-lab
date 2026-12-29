@@ -502,17 +502,9 @@ def test_the_data_needs_line_is_written_from_the_typed_check(
     assert data_needs_line(check, k_weeks=k_weeks) == line
 
 
-def test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks() -> None:
+def test_the_prompt_lists_every_marker_that_code_checks() -> None:
     made = fixture("noretention")
     system = build_request(made.ledger, made.gates, made.closed).system
 
-    for fragment in (
-        "Run a <check> of <event name> for <share>% of <scope> for <weeks> weeks",
-        "Run a <check> of <event name> and read the move within <days> days",
-        "the log may be incomplete",
-        "an investigate sentence",
-        "<scope> is `new <value> players`",
-        "the relation inside_range for a rollback or a pause and none for any other check",
-        *ACT_MARKERS,
-    ):
-        assert fragment in system, fragment
+    for marker in ACT_MARKERS:
+        assert marker in system, marker

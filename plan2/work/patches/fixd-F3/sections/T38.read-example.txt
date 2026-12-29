@@ -1,0 +1,8 @@
+../../iv-live/out/case: status trimmed; calls 4; repairs 2; kept 2; dropped 2
+  dropped by code: {'D5': 1, 'D6': 1}
+  raised by code, every attempt: {'D5': 2, 'D6': 2, 'SCHEMA': 1}
+  S2 (what_moved): Daily active players will keep falling.
+    [D6] S2: forecast ('will') is refused: write what the data shows up to its last day
+  S3 (where): iOS accounts for -8.59 pp of the -7.99% change.
+    [D5] S3: declared segment not carried: no cited entry is of platform=iOS; cite an entry of that segment
+../../iv-live/out/no-premise: no diagnosis.json (read its stderr record)

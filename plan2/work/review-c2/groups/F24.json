@@ -1,0 +1,120 @@
+{
+ "group": "F24",
+ "title": "Recompute every total and tally last",
+ "tasks": [
+  "T02",
+  "T09",
+  "T18",
+  "T19",
+  "T20",
+  "T21",
+  "T22",
+  "T23",
+  "T27",
+  "T29",
+  "T30",
+  "T32",
+  "T34",
+  "T35",
+  "T36",
+  "T37"
+ ],
+ "findings": [
+  {
+   "lens": "newcomer-1",
+   "id": "NEWC1-01",
+   "severity": "minor",
+   "area": "Index of the tasks, Tests column (T02, T09); totals",
+   "claim": "The index 'Tests' count is wrong for two tasks in this range, and T02 carries three different numbers in the plan. The grand total and the 'tasks more / fewer' sentence rest on these figures.",
+   "evidence": "I compared the index column with each task's quoted Step 4 pass counts by script. T02: the index says 45; Step 1 says the five files collect 7+6+16+18+25 = 72; Step 4 (about line 3835) prints '72 passed'; the Step 5 mutation paragraph says 'Of the 71 tests'. T09: the index says 58; Step 1 says 75 rows (58+6+11); Step 4 prints '58 passed' and '17 passed'. The other tasks in T00-T12 agree.",
+   "reproducer": "",
+   "proposed_fix": "Correct the two cells to 72 and 75 and recompute the total. Better: write the column from the Step 1 sentence of each task, or have the plan's gate compare it with the Step 4 counts. Make T02's '71' agree.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-02",
+   "severity": "minor",
+   "area": "Front matter lines 17 and 29; Verification evidence (line 115396); Refinements (line 115682); T18 to T25 Limits",
+   "claim": "The plan's own cumulative tallies of example sentences at the cut line sum to 64, not 65. The sections say: T18 four, T19 to 18, T20 to 39, T21 to 46, T22 adds ten, T23 adds eight, and T25 states that it adds none. The front matter, the Verification evidence and the Refinements say 65. The Refinements explain the gap from the design's 66 by two sentences that move later, which gives 64, not 65. `relay.md` line 158 records that the measured count was 64 while `final.json` asserted 65, but the plan was not corrected. The later chain to 164 (T29 \"95 ... was not recounted\", T36 \"132 + 32\") builds on the unrecounted figure, so one sentence of drift would be absorbed unseen.",
+   "evidence": "Plan Limits lines: T18 \"Four of the contract's 165 example sentences run\"; T19 \"18 run\"; T20 \"39 now run\"; T21 \"46 now run\"; T22 \"Ten ... are rows of `binding.json`\"; T23 \"Eight ... are rows of `gates.json`\"; T25 line 52358 \"adds no example sentence\". Row counts extracted from the plan's JSON blocks by rows.py: evidence 4, figures 15 (one is battery S7, so 14), claims_a 21, claims_b 7, binding 10, gates 13 (8 examples plus 5 extra rows), which gives 4+14+21+7+10+8 = 64, total 70 rows. Front matter line 29: \"At the line 65\". Line 115682: \"passes 65 example sentences, not the design's 66\" with two moved sentences. relay.md line 158: \"examples_passing is 64 rows of tests/data/rules ... whereas final.json asserts 65 and this task adds no row\".",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/newcomer2/rows.py",
+   "proposed_fix": "Change 65 to 64 at the three places (or find the missing sentence and say which task adds it). Restate the Refinements sentence so that 66 minus the two named moves gives the number stated. Then check that T26 to T36 add up to 164 from 64.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-06",
+   "severity": "minor",
+   "area": "Front matter lines 17 and 29 against Q1 and every task section T13 to T25",
+   "claim": "The front matter calls 164 \"the contract's\" count of example sentences (\"the contract's 164 example sentences\", \"65 of the contract's 164\"). Every task section from T13 to T25 says \"the contract's 165\", and Q1 says the contract states 165 and the plan finds 164. The owner box does not point to Q1 at this place, so the one number is given two ways in the opening and the sections. A reader who counts 164 against a contract that says 165 sees a gap that the box does not explain.",
+   "evidence": "Plan line 17: \"run the contract's 164 example sentences\". Line 29: \"65 of the contract's 164\". Line 20560 and the Limits of T18 to T23: \"the contract's 165 example sentences\". Q1 (line 116304): \"The contract says 165 example sentences are run; the plan finds 164 in its tables and builds 164.\" The Verification evidence paragraph (line 115396) does say \"The contract states 165\" and links Q1.",
+   "reproducer": "",
+   "proposed_fix": "Write \"the 164 example sentences that the plan finds in the contract (it states 165, Q1)\" in lines 17 and 29, or use one number everywhere.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-01",
+   "severity": "minor",
+   "area": "For the owner box (L29) and Q1 (L116339, L116343) versus committed contract 1 and design 11, 12, 15",
+   "claim": "The plan quotes the committed count wrongly and gives Q1 an incomplete edit list. L29 says 'the contract's 164 example sentences', but the committed contract says 165 (contract 1) and the design says 165 in three places. Only Amendment 9 and Q1 disclose the difference. Q1 says 'the contract's two statements of the count are corrected' and 'the contract and the design each get one edit', but the committed files hold four statements: contract 1 once, design 11 (verifier rows), design 12 step 4 ('66 of the 165 sentences') and design 15 ('every example (165)').",
+   "evidence": "python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py -> 'CIT-01 \"165\" in the contract: committed contract section(s) [\\'1.\\'] (1 ...)' and 'CIT-01 \"165\" in the design: committed design section(s) [\\'11.\\', \\'12.\\', \\'15.\\'] (3 ...)'. Plan L29: 'At the line 65 of the contract's 164 example sentences'. Plan L116339: 'the contract's two statements of the count are corrected'. Plan L116343: 'the contract and the design each get one edit'. Committed: contract L30 '165 sentences run, in 58 rows'; design L157, L178, L219.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "At L29 write 'of the plan's 164 example sentences (the contract states 165, see Q1)'. In Q1 name the four places (contract 1; design 11, 12 step 4, 15) and say the design gets three edits, or give the number of edits that Option 1 really needs.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-02",
+   "severity": "minor",
+   "area": "Running counts of example sentences in T30 (L79384, L79412), T35 (L103897) and T36 (L114537)",
+   "claim": "The running totals of 'the contract's example sentences that the rule files hold' do not reconcile with the plan's own final figure. T30 gives 94 (L79384) and 95 (L79412) in the same section. T35 ends at 127 of 165, T36 adds 32, and T36 and the Verification evidence state 164, written as 132 of the earlier tasks plus 32. 127 + 32 = 159, so 5 sentences are missing from the chain. The only note (L79412) says the T30 figure 'was not recounted'. The later totals 99, 106 and 127 inherit the same sum.",
+   "evidence": "python3 .../citations/running_counts.py -> '79384 T30 to 94 of 165', '79412 T30 count of 95 of the contract', '87662 T32 to 99 of 165', '98717 T34 to 106 of 165', '103897 T35 to 127 of 165', '114537 T36 come to 164 (the 132 of the earlier tasks and the 32 of this one)', 'T35 running total 127 + T36 additions 32 = 159 but ... 164 (132 + 32)'. The completeness test (sandbox2 tests/test_completeness.py) pins only 216 rows (77 Pass, 139 Fail) and the 9 battery tags, not 164.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/running_counts.py",
+   "proposed_fix": "Recount per rules file the rows whose text is a contract example (the data files carry no such flag, so add one or count by the contract's cells) and correct T27 to T36 to one chain that ends at the stated final figure. Make L79384 and L79412 agree. Say in Q1 how 164 was counted.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "cross-task",
+   "id": "XT-02",
+   "severity": "minor",
+   "area": "Running counts of the contract's example sentences: T27 Step 4, T30 Step 4 and Limits, T36 Step 4",
+   "claim": "The running tally of example sentences held by the rule files does not add up. Adding the increments the sections state (T18 4, T19 +14, T20 +21, T21 +7, T22 +10, T23 +8, T24-T26 +0, T27 +11, T29 +7, T30 +11, T32 +5, T34 +7, T35 +21) gives 75 at T27, 82 at T29, 93 at T30, 98 at T32, 105 at T34 and 126 at T35. The sections say 76, 83 (implied), 94, 99, 106 and 127: one more at every point after T27. T30 says two things about the same count: 94 of 165 in Step 4 and 95 in its Limits ('the count of 95 ... adds this task's 11 to the count that the earlier tasks give'). T36 says '164 (the 132 of the earlier tasks and the 32 of this one)', but the earlier total stated by T35 is 127 and the sum of the stated increments is 126. 164 cannot be derived from the per-task tallies; only the final figure agrees with the contract's own repeated-sentence explanation (Q1 and T36 Limits).",
+   "evidence": "PL 39865 (T20: 39 = 18+21), 42813 (T21: 46), 44445 (T22: ten rows of binding.json), 46237 (T23: eight rows of gates.json), 60857 (T27: 'adds 11 ... 76 of 165'), 67385 (T29: reasons.json adds 23 rows, 7 of them examples of the contract), 79384 (T30 Step 4: '94 of 165'), 79412 (T30 Limits: 'The count of 95'), 87662 (T32: +5 to 99), 98717 (T34: +7 to 106), 103897 (T35: +21 to 127), 114537 (T36: '164 (the 132 of the earlier tasks and the 32 of this one)'). 127 + 32 = 159 and 132 + 32 = 164; neither agrees with the other. Row totals in tests/data/rules agree with each other (10+21+7+27+13+4+15+18+13+5+23+7+53 = 216).",
+   "reproducer": "",
+   "proposed_fix": "Drop the running tallies from Steps 4 and Limits, or compute them from the rows (ids of the rows that come from the contract's examples) with a one-line script at each task, and state the totals once in T36 and the README. At the least, correct T30 Limits (95 to 94) and T36's '132' so that the stated figures add up to the stated 164.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "newcomer-3",
+   "id": "NEWCOMER3-01",
+   "severity": "minor",
+   "area": "T30 Step 4 and Limits; T36 Step 4 (running totals of example sentences)",
+   "claim": "The running totals of the contract's example sentences contradict themselves in two places. Inside T30, Step 4 says the count reaches 94 of 165, and its own Limits say 95 of 165. In T36 Step 4 the 164 is split as 'the 132 of the earlier tasks and the 32 of this one', but T35 ends at 127 of 165. The 127 + 37 split gives the same 164, so the total is right and both parts are wrong. 'What is not verified' records only that the 95 assumes T29 adds 8 rows. It does not say T30 states both numbers, and it does not say the 132 + 32 split is stale.",
+   "evidence": "plan line 79384: 'brings the count that the rule files hold to 94 of 165'; line 79412: 'The count of 95 of the contract's 165 example sentences was not recounted'; line 116191: '`examples_passing` 95 of 165 assumes T29 adds 8 rows (94 if it adds 7)'. T29's own text adds 7 (3 Pass + 4 Fail), and 76 + 7 + 11 = 94. Line 103897 (T35): 'to 127 of 165'; line 114537 (T36): 'come to 164 (the 132 of the earlier tasks and the 32 of this one)'. work/final_report_notes.md line 200 says T35 ends at 127, not 132, and line 209 says 'Harness examples: 164 (127 + 37)'. That is a record the plan text does not follow.",
+   "reproducer": "",
+   "proposed_fix": "In T30 Limits write 94 of 165 and drop the '95 ... assumes T29 adds 8' line from 'What is not verified'. In T36 Step 4 write 'the 127 of the earlier tasks and the 37 of this one'. Check the final total with one grep over the rule files.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "newcomer-3",
+   "id": "NEWCOMER3-02",
+   "severity": "minor",
+   "area": "T30 Step 4 (battery rows)",
+   "claim": "T30 Step 4 says the rules file adds 'seven rows of the battery (T1, T3 and X1, and the rows C2, C3, C5 and C6 of the clauses of an action)'. Contract 8.7 has exactly 9 battery rows: T1, T3, X1, F1w, S7, O3, FT2, C14 and A1. C2, C3, C5 and C6 are not among them. T30's own Why says 'three rows of the battery ... and four rows of the clauses of an action'. T27 puts the battery at 3 of 9, and T32, T34 and T35 say it stays 'at the 6 of the 9 that it held'. So T30 adds three battery rows (3 + 3 = 6). The 'seven' conflates them with the four clause rows.",
+   "evidence": "plan line 79384 ('seven rows of the battery (T1, T3 and X1, and the rows C2, C3, C5 and C6 ...)') against line 73166 ('three rows of the battery and four rows of the free-text action'), line 60857 ('three of the nine'), line 87662 ('leaves the rows of the battery at the 6 of the 9'). CONTRACT 8.7 table tags (sed -n 470,485p of the contract): T1, T3, X1, F1w, S7, O3, FT2, C14, A1.",
+   "reproducer": "",
+   "proposed_fix": "Write 'three rows of the battery (T1, T3 and X1), which brings it to 6 of 9, and four rows of the clauses of an action' in T30 Step 4.",
+   "needs_owner": false,
+   "confidence": "read only"
+  }
+ ]
+}

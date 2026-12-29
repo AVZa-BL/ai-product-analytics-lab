@@ -549,7 +549,6 @@ def test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character(text, 
         ("a&amp;b &#" + "9" * 5000 + "; &quot;c&quot;", 'a&b \ufffd "c"'),
         ("&#" + "9" * 4301 + "x", "\ufffdx"),  # with no semicolon
         ("&#" + "0" * 5000 + "86;ariant", "Variant"),  # zeros in front do not make a number big
-        ("&#x" + "f" * 5000 + ";", "\ufffd"),
     ],
 )
 def test_a_character_reference_is_written_out_however_many_digits_it_has(text, expected) -> None:

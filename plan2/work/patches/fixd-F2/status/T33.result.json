@@ -1,0 +1,585 @@
+{
+ "id": "T33",
+ "title": "Retention reader and cohorts: cell states, intervals, range, contrast and installs",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_retention_reader.py",
+  "analyst-iv-diagnose/tests/test_cohorts.py"
+ ],
+ "collected_tests": 114,
+ "examples_passing": 99,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "cell_state: a cell ending on the last complete day is not yet observable (> to >=)",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: lag boundary, provisional one day early (> to >=)",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: the 24h model counts the age like the calendar one",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[24h-late]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: a week of age is one day",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[a-week-age-late]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: a last day past the calendar is missing",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[past-the-calendar]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: a blank cell that is due is observable",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-due]",
+   "caught": true
+  },
+  {
+   "change": "wilson: no exact 0 for x = 0",
+   "caught_by": "tests/test_cohorts.py::test_wilson_matches_the_reference_values[none-retained-has-a-low-of-exactly-0]",
+   "caught": true
+  },
+  {
+   "change": "wilson: no exact 1 for x = n",
+   "caught_by": "tests/test_cohorts.py::test_wilson_matches_the_reference_values[13-of-13-where-the-sum-is-a-hair-under-1]",
+   "caught": true
+  },
+  {
+   "change": "wilson: one-sided z for the level",
+   "caught_by": "tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]",
+   "caught": true
+  },
+  {
+   "change": "wilson: centre shift z^2/n instead of z^2/2n",
+   "caught_by": "tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]",
+   "caught": true
+  },
+  {
+   "change": "wilson: half-width without the z^2/4n^2 term",
+   "caught_by": "tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]",
+   "caught": true
+  },
+  {
+   "change": "newcombe: base's lower distance in the lower bound",
+   "caught_by": "tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[a-rise-of-0.2]",
+   "caught": true
+  },
+  {
+   "change": "segment_level: m_seg + 1 comparisons",
+   "caught_by": "tests/test_cohorts.py::test_a_segment_level_is_95_percent_shared_by_the_comparisons_made[2-0.975]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: m_seg ignores the declared ages",
+   "caught_by": "tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: the total row at the segment level",
+   "caught_by": "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: the stronger of the two windows' states",
+   "caught_by": "tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: a provisional state is not compared",
+   "caught_by": "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: a blank in the base window does not stop the interval",
+   "caught_by": "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: a blank in the current window does not stop the interval",
+   "caught_by": "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: a base window of nobody still gets an interval",
+   "caught_by": "tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: a current window of nobody still gets an interval",
+   "caught_by": "tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "caught": true
+  },
+  {
+   "change": "retention_range: tiles of 8 days",
+   "caught_by": "tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "caught": true
+  },
+  {
+   "change": "retention_range: tiles step back 14 days",
+   "caught_by": "tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "caught": true
+  },
+  {
+   "change": "retention_range: a tile that is not yet observable or provisional is usable",
+   "caught_by": "tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[no-tile-observable-at-the-age]",
+   "caught": true
+  },
+  {
+   "change": "retention_range: a tile of nobody is usable",
+   "caught_by": "tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-tile-of-nobody]",
+   "caught": true
+  },
+  {
+   "change": "retention_range: one tile is enough",
+   "caught_by": "tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]",
+   "caught": true
+  },
+  {
+   "change": "retention_range: the change taken backwards",
+   "caught_by": "tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: seven days a side are too few",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the larger side sets the weeks",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the day of the start is not counted on the later side",
+   "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the earlier side loses a day",
+   "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: provisional or not yet observable sides are enough",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-provisional-cell-on-the-later-side]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: a side of nobody still gets a rate",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[no-installs-before]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the level is 0.95, not 95.0",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: a scope of two pairs reads its first",
+   "caught_by": "tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[two-pairs]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the change taken backwards",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the interval with before as current",
+   "caught_by": "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "caught": true
+  },
+  {
+   "change": "installs: a segment with no base installs is kept",
+   "caught_by": "tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report",
+   "caught": true
+  },
+  {
+   "change": "installs: below and above swapped",
+   "caught_by": "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "caught": true
+  },
+  {
+   "change": "installs: a day without a mate is compared anyway",
+   "caught_by": "tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week",
+   "caught": true
+  },
+  {
+   "change": "installs: one day too many below the base",
+   "caught_by": "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "caught": true
+  },
+  {
+   "change": "installs: an onset where the 42 days are not all there",
+   "caught_by": "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "caught": true
+  },
+  {
+   "change": "installs: the rise flag is never set",
+   "caught_by": "tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "caught": true
+  },
+  {
+   "change": "installs: the ratio instead of the change",
+   "caught_by": "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "caught": true
+  },
+  {
+   "change": "_segments: values in another order",
+   "caught_by": "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "caught": true
+  },
+  {
+   "change": "_View: the last of two equal rows rules, not the first",
+   "caught_by": "tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence",
+   "caught": true
+  },
+  {
+   "change": "_View: the cohort size of the last age row, not the first",
+   "caught_by": "tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort",
+   "caught": true
+  },
+  {
+   "change": "_View: an absent cell is read in days whatever the age unit",
+   "caught_by": "tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows",
+   "caught": true
+  },
+  {
+   "change": "_View.window: the strongest cell sets the state",
+   "caught_by": "tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "caught": true
+  },
+  {
+   "change": "_View.cohorts: seven-day cohorts read as days",
+   "caught_by": "tests/test_cohorts.py::test_seven_day_cohorts_make_one_cell_per_window_and_a_week_of_age_is_7_days",
+   "caught": true
+  },
+  {
+   "change": "_STRENGTH: not yet observable ranks below missing",
+   "caught_by": "tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: the sizes are not added",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: a blank counts as 0",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "caught": true
+  },
+  {
+   "change": "_definition: the default ages without a key lose 30",
+   "caught_by": "tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "caught": true
+  },
+  {
+   "change": "_definition: the default lag is a day",
+   "caught_by": "tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "caught": true
+  },
+  {
+   "change": "reader: a cohort ending the day before it starts is a cohort of 0 days",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-that-ends-before-it-starts]",
+   "caught": true
+  },
+  {
+   "change": "reader: a cohort of 3 days is allowed",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-of-three-days]",
+   "caught": true
+  },
+  {
+   "change": "reader: day and 7-day cohorts swapped",
+   "caught_by": "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "caught": true
+  },
+  {
+   "change": "reader: mixed cohort grains are not refused",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-seven-day-cohort-among-day-cohorts]",
+   "caught": true
+  },
+  {
+   "change": "reader: a blank retained is refused",
+   "caught_by": "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "caught": true
+  },
+  {
+   "change": "reader: a count may be negative",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-negative-retained]",
+   "caught": true
+  },
+  {
+   "change": "reader: a count may have any number of digits",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-count-of-sixteen-digits]",
+   "caught": true
+  },
+  {
+   "change": "reader: a month is an age unit",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[an-age_unit-that-is-not-day-or-week]",
+   "caught": true
+  },
+  {
+   "change": "reader: retained equal to cohort_size is refused",
+   "caught_by": "tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "caught": true
+  },
+  {
+   "change": "reader: two segment columns that are not all are allowed",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]",
+   "caught": true
+  },
+  {
+   "change": "reader: every problem is kept, not the first 20",
+   "caught_by": "tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught": true
+  },
+  {
+   "change": "reader: one problem is worded with the count",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]",
+   "caught": true
+  },
+  {
+   "change": "reader: a blank retained is read as 0",
+   "caught_by": "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "caught": true
+  },
+  {
+   "change": "reader: line numbers one low",
+   "caught_by": "tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: a blank cell is missing before its last day is looked at",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-early]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: the lag counted one day long",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]",
+   "caught": true
+  },
+  {
+   "change": "cell_state: the lag counted one day short",
+   "caught_by": "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-short]",
+   "caught": true
+  },
+  {
+   "change": "_View.window: a cell the file lacks is a zero",
+   "caught_by": "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "caught": true
+  },
+  {
+   "change": "wilson: a cohort of no one is not refused",
+   "caught_by": "tests/test_cohorts.py::test_wilson_of_a_cohort_of_nobody_is_refused",
+   "caught": true
+  },
+  {
+   "change": "reader: a missing column is not refused",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-export-with-sizes-has-no-retained-count]",
+   "caught": true
+  },
+  {
+   "change": "reader: the missing columns are named in another order",
+   "caught_by": "tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-only-export-names-the-first-missing-column]",
+   "caught": true
+  },
+  {
+   "change": "reader: a row given twice is refused",
+   "caught_by": "tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence",
+   "caught": true
+  },
+  {
+   "change": "reader: a cohort size that changes between ages is refused",
+   "caught_by": "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]",
+   "caught": true
+  },
+  {
+   "change": "reader: an age the header does not declare is refused",
+   "caught_by": "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: a segment value the table lacks reads as the total",
+   "caught_by": "tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[a-value-that-is-not-in-the-table]",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: the older pair's leniency for an absent row also covers the base window of the run",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: a cohort of the older window that lacks a row gives True, not None",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: the older pair is not lenient, an absent row of its older window fails the sum",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+   "caught": true
+  },
+  {
+   "change": "segment_sum: an absent row of the older window ends the sum with None, hiding a row that does not add up",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]",
+   "caught": true
+  },
+  {
+   "change": "retention_cells: the older cell says the cohort size of its older window although a cohort of it is absent",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+   "caught": true
+  },
+  {
+   "change": "older_cells: the cells are built also for a table that starts at the base window",
+   "caught_by": "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-at-the-base-week]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: only the weeks of the span are tried, a hole beyond the nearer weeks stops the contrast",
+   "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the cohorts from the event are not asked to be there",
+   "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-from]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: the cohorts before the event are not asked to be there",
+   "caught_by": "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[a-hole-in-the-second-week-before]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: a window of whole weeks of 7-day cohorts holds only its first cohort",
+   "caught_by": "tests/test_cohorts.py::test_seven_day_cohorts_are_contrasted_over_the_whole_cohorts_each_side[three-cohorts]",
+   "caught": true
+  },
+  {
+   "change": "event_contrast: no lower bound on the weeks tried",
+   "caught_by": "tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast",
+   "caught": true
+  },
+  {
+   "change": "retention reader: a table with exactly 60 distinct segment values is refused (the limit read as at least 60)",
+   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+   "caught": true
+  },
+  {
+   "change": "retention reader: the `all` of each segment column is counted as a value of it",
+   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-values-in-a-column-are-read]",
+   "caught": true
+  },
+  {
+   "change": "retention reader: only the column with the most values is counted against the limit, not the columns together",
+   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+   "caught": true
+  },
+  {
+   "change": "retention reader: the refusal names the first segment column and not the one with the most values",
+   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-two-columns]",
+   "caught": true
+  },
+  {
+   "change": "retention reader: no limit on the segment values",
+   "caught_by": "tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_the_limit[sixty-one-values-in-a-column]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "Reader refusal rows no-cohort_start, a-cohort_end-that-is-not-a-day, a-negative-age and a-comma-in-a-count: no change of the list was caught by them alone (leave-one-out over the 69-change list); the same phrases are held by the not-ISO-date, age-with-a-decimal, sixteen-digit and negative-retained rows. The final 80-change run still refuses every change.",
+  "Wilson rows half (50 of 100) and a-small-rate (15 of 148), Newcombe row an-interval-across-zero (7 of 10 against 3 of 10) and the m_seg = 1 row of the segment-level test: no unique catch; the formulas stay pinned by 8 of 10, 81 of 263 at 95% and 97.5%, 0 of 20, 20 of 20, 13 of 13 and four Newcombe literals.",
+  "Contrast rows six-days-before-is-too-few and six-days-from-is-too-few, and scope row a-dimension-that-is-not-a-column: caught no change; exactly-one-week-before/from and two-weeks-before-and-only-one-from hold the boundary, a-value-that-is-not-in-the-table holds the scope.",
+  "Cell-state row a-day-later: caught no change alone; ends-on-the-last-day and blank-and-early bracket the same boundary (the change that moves it is refused by blank-and-early).",
+  "Code cut: the clamp of the Newcombe ends to [-1, 1] (dead: sqrt(a^2+b^2) <= a+b keeps the ends inside, checked on 124,848 combinations, 0 outside), the segment_columns scope check in event_contrast (an unknown column or value has no cells and gives none anyway) and the header.metric fallback in retention_range (an assert instead).",
+  "Cut after the review: the row before-the-table-or-near-its-ends of test_an_event_without_a_whole_week_on_each_side_has_no_contrast (set C, events 1, 2, 3 and 6 have no contrast); of 14 changes of event_contrast (the most weeks as a maximum, the before side or the after side alone, no state or size guard, the sign dropped, the first or the last day read from the wrong end of the cohort, no lower bound on the weeks, one day more or less on a side, no fewer weeks than the most, a minimum or a maximum one week off) only the change with no lower bound failed it, and then with 51 other tests, among them the row two-weeks-no-event that is now the whole test; the pipeline test of the contrast family asserts that the other four events of set C have no contrast. The test is a plain test over the six events of set B."
+ ],
+ "contract_changes": [
+  {
+   "name": "read_retention refusals",
+   "was": "contract 2.5 lists the refusals: a percent-only export, two non-all segment columns, a bad date, a bad count",
+   "now": "also refuses a retained above its cohort_size ('is more than its cohort_size (N)') and a table that mixes day cohorts with 7-day cohorts ('one cohort grain only'); a blank retained, a hole, a duplicate, a changing cohort_size and an undeclared age are kept",
+   "why": "a count above its cohort is not a retention count, and a table of mixed grains has no one window arithmetic; the checks of the next task cannot judge either"
+  },
+  {
+   "name": "retention_range with too few tiles",
+   "was": "fewer than 6 usable tiles gave cannot_be_judged",
+   "now": "the rank of rank_changes (cannot_be_judged when n < 4) for two or more usable tiles; ValueError('the retention at age N needs two whole windows of 7 cohort days') for fewer than two",
+   "why": "rank_changes already owns the n_min rule; with one tile there is no change to rank, so the caller (the next task) must catch it and raise the blocker"
+  },
+  {
+   "name": "installs of a segment with no base installs",
+   "was": "unstated: every segment value got a result",
+   "now": "a segment whose base-window installs are 0 is left out of the result",
+   "why": "a change from nothing is a division by zero, not a change"
+  },
+  {
+   "name": "absent cells",
+   "was": "unstated",
+   "now": "a cell the table lacks is read as a blank one in the unit of the other rows of that age: missing when due, not yet observable otherwise",
+   "why": "the contract's missing state covers a blank or absent cell"
+  },
+  {
+   "name": "newcombe ends",
+   "was": "clamped to [-1, 1]",
+   "now": "no clamp: the ends stay in [-1, 1] by themselves; wilson still sets the ends of 0 of n and n of n to exactly 0.0 and 1.0 and clamps to [0, 1]",
+   "why": "the clamp was dead code; the exact ends are needed because rounding leaves 1e-17 and 0.9999999999999999 for some sizes"
+  },
+  {
+   "name": "the cells of the base against the window before it (older_cells)",
+   "was": "retention_cells made the current-against-base cells only; the next task built the base-against-before cells from shifted windows and counted an absent row of the older window as a failed sum",
+   "now": "cohorts.older_cells makes them: none when the table holds no cohort of the base week or before it, else the same cells over the shifted windows with W0; a cohort of the older window that the file lacks is a blank cell (missing), the older cohort_size_base is None unless the table holds every cohort of that window, and segment_sum is None for such a pair (an absent row is no fault of the sum; a row that is there and does not add up still fails)",
+   "why": "a table that starts inside the window before the base week failed parts_sum_to_total for rows it never had and withheld every figure, the DAU headline included"
+  },
+  {
+   "name": "event_contrast weeks",
+   "was": "the weeks of each side came from the span between the table's first and last cohort day, and that exact window was required",
+   "now": "the most whole weeks that the table holds on both sides, every cohort of them (at least one week, 7 cohort days, as before); a hole in the table beyond the nearest weeks shortens the contrast, and a table of 7-day cohorts has w cohorts a side; a blank or not yet observable cell inside the window still gives no contrast",
+   "why": "a hole before or after the event beyond the nearest week ended a contrast that the cells nearer the event could give, and 7-day cohorts with two or more cohorts a side gave none"
+  },
+  {
+   "name": "the limit on the segment values of a retention file",
+   "was": "the committed contract's limits on an input (a file of 20 MB) say nothing of the segment values of a retention table; every value was written to the ledger (retention and installs families) and a table of many values was computed for minutes before the ledger limit stopped it",
+   "now": "read_retention refuses a table whose segment columns hold more than 60 distinct values together (the `all` of a column is not counted) with an InputError that gives the count, names the column with the most values and the limit; one constant, not one per column and one for the number of columns, because the cost follows the values of all columns together (60 values in each of 20 columns took 21 seconds on 60 days of cohorts, 60 values in all take under 4 seconds on two years)",
+   "why": "the ledger writes every segment value, about 70 values fill its 400,000 characters whatever the columns, and the computing before that check grows with the square of the values (300 values 2 seconds, 2,400 values two minutes, then a Question that named no input)"
+  }
+ ],
+ "deviations_from_task": [
+  "event_contrast needs both sides observable (contract 4.9), not 'observable or provisional, flagged' as the task's writer note said; the contract wins and a provisional side gives none.",
+  "retention_cells emits the current-against-base cell (W1) only; the cells of the base against the window before it (W0) come from cohorts.older_cells, made from the same function over the shifted windows (the review of this task moved them from the pipeline).",
+  "The segment level counts m_seg structurally (segment values times declared ages), so a segment whose own comparison is withheld still counts in the share.",
+  "segment_sum compares the sizes always and the retained counts only when none is blank, over the rows that are present; for the older pair a cohort of its older window that has no row gives None (not read) and not False.",
+  "read_retention keeps the header parameter of the stub but does not read it (the reading depends on the file alone).",
+  "Chat rename (CLAUDE.md) not done: this is one step of a larger workflow whose chat is not finished."
+ ],
+ "notes_for_later_tasks": [
+  "T34: retention_range raises ValueError for fewer than two usable tiles; catch it and raise the cannot_be_judged blocker. Add the age key to _ranges and put the '\"age\" not in keys' clause back in gates._range.",
+  "T34: the looks counts (m 7, k 3 on set B; m 10, k 5 on set C) are the next task's; computed_table and quality should import cohorts and readers.retention late (inside the function) if an import cycle shows.",
+  "retention_cells order: all first, then the segments by segment-column order and then value, per declared age; level 0.95 for all and 1 - 0.05/m_seg for a segment, m_seg = segment values times declared ages.",
+  "Numbers: change_pct (installs) and change_pp (contrast) are Fractions of 1 (the pct2 class prints x100, the pp class has factor 1 and takes the plain fraction); contrast low/high and the intervals are floats.",
+  "InstallsResult.installs_onset is None for 7-day cohorts and when the table holds fewer than 42 days; rise = direction == 'rise', and for a rise the days counted are those above the base week.",
+  "tests/case/case_numbers.py (an independent cross-check of the installs and contrast figures) is not deleted here.",
+  "readers/retention.py refuses more than 60 distinct segment values (all columns together) before reading a row; T34's diagnose.py names the retention table when the ledger is still too large, and the README Limits of T37 states the limit."
+ ],
+ "unverified": [
+  "No real retention export has been seen: the reader, the six fixed columns and the cell rules are proposals tried on the case's two tables and on small typed tables.",
+  "The Wilson and Newcombe literals were computed with a Decimal script, not compared with a published table or another statistics package.",
+  "The contrast on a table of 7-day cohorts is tried on a typed table of six week cohorts only, not through the pipeline; the 24h window model is tried through cell_state only, not through a whole table; a blank or a not yet observable cell in the larger window gives no contrast and no smaller window is tried (a smaller window is tried for an absent row only).",
+  "The mutation list is hand-made and not exhaustive; 91 of 91 changes are refused by the final tests (the last 11 were made after the review of this task and are refused by the rows of the older pair and of the contrast weeks); one row (set C events with no contrast) is the only row that caught none of the first 80, and the rows added after the review were not counted again.",
+  "Whole suite after the last change: 3925 passed, ruff check src tests clean, check_imports exit 0 with no import of analyst_iv from the four new files.",
+  "The limit of 60 segment values was measured on one machine (4 cores): the smallest table that the ledger can hold (one age, two whole windows of cohorts) fits 66 values on 7-day cohorts and 72 on day cohorts, so 60 is the largest round number below both. A table that holds the current window only and more than 60 values (up to about 150 fit the ledger) ran before and is refused now; the columns are not limited apart from their values, and a file of many columns that only say `all` was not timed.",
+  "G7: the cut row (set C, events 1, 2, 3 and 6) is shown to be no sole catcher of 14 changes of event_contrast (3 of the most-weeks bound are equivalent since the loop falls back to fewer weeks); a change that only it would catch was not found"
+ ]
+}

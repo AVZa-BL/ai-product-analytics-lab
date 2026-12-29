@@ -51,12 +51,6 @@ PREDICTS: Final[tuple[Predicts, ...]] = (
     "new_players_move_with_movement",
     "none",
 )
-FIT_STATES: Final[tuple[FitState, ...]] = (
-    "fits",
-    "same sign, size not read",
-    "does_not_fit",
-    "cannot_say",
-)
 # The product tests a run_check may name; the other checks are investigations.
 PRODUCT_CHECKS: Final[tuple[str, ...]] = ("rollback", "pause", "holdout", "ramp", "experiment")
 SHARE_NOT_READ: Final = "the scope's share was not read"

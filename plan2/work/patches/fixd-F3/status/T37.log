@@ -1,0 +1,12 @@
+09:00 started; read task, rules, design; sandbox has T36 built; no README yet
+09:05 tests written: three checks c1.sh c2.sh c3.sh in work/T37/checks
+09:06 red run saved to sections/T37.red.txt (c1 lines 1-10, c2 11-26, c3 27-30); all three fail for the right reason
+09:09 README.md written and corrected once; checks next
+09:09 root README patched (3 places, git apply ok), README.md written
+09:10 green: three checks pass; starting mutations (driver work/T37/mutate.py)
+09:11 mutations: 48 runs in 33 entries, 30 caught, 3 not caught by design; mutations.json written
+09:11 mutations done: 38 runs in 24 entries, 21 caught, 3 not caught (reasons recorded); mutations.json written
+09:14 suite 4136 passed, ruff clean, imports 0 problems, README demo run as written (exit 0); building section
+09:15 T37.tpl.md written
+09:16 section expanded: T37.md, check_sections 0 problems
+09:16 result written

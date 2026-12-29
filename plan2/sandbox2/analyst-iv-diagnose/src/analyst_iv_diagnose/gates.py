@@ -243,20 +243,6 @@ TABLE_NOT_SHOWN: Final[Mapping[BlockerCode, tuple[str, str]]] = {
 }
 
 
-# The seven conditions of the gate, in order; the line printed for an event adds its readings.
-CONDITION_TEXTS: Final[tuple[str, ...]] = (
-    "No data check failed (a not_checkable one is named in the sentence, cited through "
-    "`gate.unread`)",
-    "The move is outside the usual range with the history an action needs",
-    "The split concentrates in the event's scope",
-    "The event precedes the onset within L days and the onset is located",
-    "The overlapping events are stated, the coverage caveat is printed and, when the rival "
-    "fits, the installs are stated",
-    "None of the fits of every `predicts` that the event's cause kind allows is `does_not_fit`; "
-    "each `cannot_say` but `none` is named in the sentence by its unread phrase",
-    "No rival has a distinguishing prediction whose fit is not `does_not_fit`, unless an "
-    "`investigate` sentence for that rival comes earlier in the report",
-)
 # The words of `gate.state` that no condition gives, and the reasons of the conditions that code
 # decides before the draft (the number of days is L).
 STATE_RELATIONS: Final = "closed: relations are computed for additive headlines"

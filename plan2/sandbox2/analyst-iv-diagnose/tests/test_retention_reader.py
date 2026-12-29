@@ -247,14 +247,6 @@ def test_a_table_of_very_many_segment_values_is_refused_naming_the_column_and_th
         assert str(refusal(text)) == message
 
 
-def test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept():
-    error = refusal(HEAD + "".join(f"bad,2026-11-23,1,day,{n},0,all\n" for n in range(1, 26)))
-    first = f"{NAME}: row 2, column cohort_start: bad {BAD_DATE}"
-    assert str(error) == f"{NAME}: 25 cell(s) cannot be read; first: {first}"
-    assert len(error.problems) == 20
-    assert error.problems[-1] == f"{NAME}: row 21, column cohort_start: bad {BAD_DATE}"
-
-
 @pytest.mark.parametrize(
     ("text", "kept"),
     [

@@ -1,0 +1,1147 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+F....................................................................... [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+.........................................................F.............. [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+.............................................................FF......... [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+.........................FFFFFFF.FFFF......F                             [100%]
+=================================== FAILURES ===================================
+_ test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists _
+
+    def test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists() -> None:
+        rows = list(load_rows().values())
+    
+        found = {
+            "pass": sum(row["ok"] for row in rows),
+            "fail": sum(not row["ok"] for row in rows),
+            "battery": sorted(row["battery"] for row in rows if "battery" in row),
+            "forms": sum(1 for name in FORMS if not name.startswith("marker_variant:")),
+            "marker variants": sum(1 for name in FORMS if name.startswith("marker_variant:")),
+        }
+    
+>       assert found == {
+            "pass": 77,
+            "fail": 139,
+            "battery": sorted(BATTERY),
+            "forms": 487,
+            "marker variants": 9,
+        }
+E       AssertionError: assert {'battery': [...ants': 9, ...} == {'battery': [...ants': 9, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'pass': 81} != {'pass': 77}
+E         {'fail': 156} != {'fail': 139}
+E         Use -v to get more diff
+
+tests/test_completeness.py:28: AssertionError
+_ test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not_written _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2049276ab0>
+
+    def test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not_written(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        request = with_log()
+        run = prepare(request)
+        gate = next(held for held in run.gates.events if held.ev == "ev5")
+        entry = 'metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"'
+        platform = 'metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"'
+        cites = [
+            'event|ev="ev5"|stat="description"',
+            f'relation|{entry}|stat="overlaps"',
+            f'relation|{entry}|stat="overlaps_in_scope"',
+            'gate|ev="ev5"|stat="state"',
+            'gate|ev="ev5"|stat="unread"',
+            'parameters|name="L"|stat="value"',
+            'coverage|stat="caveat"',
+        ]
+        texts = {held.location: held.text for held in run.ledger}
+        days = texts['parameters|name="L"|stat="value"']
+        overlaps, in_scope = texts[cites[1]], texts[cites[2]]
+        text = (
+            f"Hold back part of the iOS players from {gate.name}; "
+            f"other listed events within {days} days of the onset: {overlaps}, {in_scope} of them in "
+            f"its scope; the log may be incomplete; {', '.join(gate.unread)} could not be checked."
+        )
+        plain = dict.fromkeys(("metric", "segment", "relation", "within_days"), "none")
+        typed = {
+            "metric": "Daily active players",
+            "windows": "W1",
+            "segment": "platform=iOS",
+            "age": "none",
+            "predicts": "none",
+            "expect": {**plain, "share_percent": "none", "duration_weeks": "none"},
+        }
+        investigation = {
+            **typed,
+            "section": "recommendations",
+            "text": "Read the acquisition calendar for the iOS players.",
+            "cites": [f'split|{platform}|stat="own_change_pct"'],
+            "kind": "hypothesis",
+            "event": "none",
+            "cause_kind": "acquisition",
+            "check": "read_source acquisition_calendar",
+            "action": "investigate",
+        }
+        action = {
+            **typed,
+            "section": "recommendations",
+            "text": text,
+            "cites": cites,
+            "kind": "acts",
+            "event": "ev5",
+            "cause_kind": "release_content",
+            "check": "none",
+            "action": "product_action",
+        }
+    
+        result = run_diagnosis(request, drafted(request, investigation, action))
+    
+>       assert result.status == "ok"
+E       AssertionError: assert 'trimmed' == 'ok'
+E         
+E         - ok
+E         + trimmed
+
+tests/test_end_to_end.py:418: AssertionError
+_ test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated] _
+
+row = {'action': 'run_check', 'age': 'none', 'cause_kind': 'release_content', 'check': 'holdout', ...}
+fit = 'fits', stated = True, prior = True, problems = []
+
+    @pytest.mark.parametrize(
+        ("row", "fit", "stated", "prior", "problems"),
+        [
+            pytest.param(HOLDOUT, "fits", False, True, ["installs statement"], id="fits-unstated"),
+            pytest.param(HOLDOUT, "fits", True, True, [], id="fits-stated"),
+            pytest.param(FREE, "fits", True, True, [], id="fits-stated-in-free-text"),
+            pytest.param(HOLDOUT, "does_not_fit", False, False, [], id="does-not-fit-needs-nothing"),
+        ],
+    )
+    def test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing(
+        row: dict[str, Any], fit: str, stated: bool, prior: bool, problems: list[str]
+    ) -> None:
+        made = fixture("noretention")
+        (rival,) = next(held for held in made.gates.events if held.ev == "ev5").rivals
+        held = replace(rival, fit=replace(rival.fit, state=fit))
+        gates = replace(
+            made.gates,
+            events=tuple(
+                replace(gate, rivals=(held,)) if gate.ev == "ev5" else gate
+                for gate in made.gates.events
+            ),
+        )
+        text = row["text"].replace("; other", INSTALLS) if stated else row["text"]
+        report = typed({**row, "text": text, "prior": row["prior"] if prior else []})
+    
+        found = check_reasons(report, made.ledger, made.closed, gates)
+    
+>       assert [p.message.split(":")[0] for p in found if p.code == "D16"] == problems
+E       AssertionError: assert ['installs statement'] == []
+E         
+E         Left contains one more item: 'installs statement'
+E         Use -v to get more diff
+
+tests/test_reasons_step5.py:336: AssertionError
+_ test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text] _
+
+row = {'action': 'product_action', 'age': 'none', 'cause_kind': 'release_content', 'check': 'none', ...}
+fit = 'fits', stated = True, prior = True, problems = []
+
+    @pytest.mark.parametrize(
+        ("row", "fit", "stated", "prior", "problems"),
+        [
+            pytest.param(HOLDOUT, "fits", False, True, ["installs statement"], id="fits-unstated"),
+            pytest.param(HOLDOUT, "fits", True, True, [], id="fits-stated"),
+            pytest.param(FREE, "fits", True, True, [], id="fits-stated-in-free-text"),
+            pytest.param(HOLDOUT, "does_not_fit", False, False, [], id="does-not-fit-needs-nothing"),
+        ],
+    )
+    def test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing(
+        row: dict[str, Any], fit: str, stated: bool, prior: bool, problems: list[str]
+    ) -> None:
+        made = fixture("noretention")
+        (rival,) = next(held for held in made.gates.events if held.ev == "ev5").rivals
+        held = replace(rival, fit=replace(rival.fit, state=fit))
+        gates = replace(
+            made.gates,
+            events=tuple(
+                replace(gate, rivals=(held,)) if gate.ev == "ev5" else gate
+                for gate in made.gates.events
+            ),
+        )
+        text = row["text"].replace("; other", INSTALLS) if stated else row["text"]
+        report = typed({**row, "text": text, "prior": row["prior"] if prior else []})
+    
+        found = check_reasons(report, made.ledger, made.closed, gates)
+    
+>       assert [p.message.split(":")[0] for p in found if p.code == "D16"] == problems
+E       AssertionError: assert ['installs statement'] == []
+E         
+E         Left contains one more item: 'installs statement'
+E         Use -v to get more diff
+
+tests/test_reasons_step5.py:336: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-is-a-description] _
+
+fields = {'action': 'investigate', 'check': 'split_by platform', 'kind': 'describes', 'section': 'recommendations', ...}
+failed = (), phrase = None
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 investigation shape: write `Split the change by platform: <observation>`'], None)
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind] _
+
+fields = {'action': 'investigate', 'cause_kind': 'acquisition', 'check': 'split_by platform', 'kind': 'describes', ...}
+failed = (), phrase = 'D16 a split_by investigation is kind describes'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 a split_by investigation is kind describes with cause_kind and predicts none', 'D16 investigation shape: write `Split the change by platform: <observation>`'], 'D16 a split_by investigation is kind describes')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis] _
+
+fields = {'action': 'investigate', 'cause_kind': 'acquisition', 'check': 'split_by platform', 'kind': 'hypothesis', ...}
+failed = (), phrase = 'D16 a split_by investigation is kind describes'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 a split_by investigation is kind describes with cause_kind and predicts none', 'D16 investigation shape: write `Split the change by platform: <observation>`'], 'D16 a split_by investigation is kind describes')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis-with-no-cause-kind] _
+
+fields = {'action': 'investigate', 'cause_kind': None, 'check': 'split_by platform', 'kind': 'hypothesis', ...}
+failed = (), phrase = 'D16 a split_by investigation is kind describes'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D15 a hypothesis needs a cause kind', 'D16 a split_by investigation is kind describes with cause_kind and predicts none', 'D16 investigation shape: write `Split the change by platform: <observation>`'], 'D16 a split_by investigation is kind describes')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-prediction] _
+
+fields = {'action': 'investigate', 'check': 'split_by platform', 'kind': 'describes', 'predicts': 'segment_holds_movement', ...}
+failed = (), phrase = 'D16 a split_by investigation is kind describes'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D15 placement: `predicts` stands only in a hypothesis', 'D16 a split_by investigation is kind describes with cause_kind and predicts none', 'D16 investigation shape: write `Split the change by platform: <observation>`'], 'D16 a split_by investigation is kind describes')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-a-hypothesis] _
+
+fields = {'action': 'investigate', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', 'kind': 'hypothesis', ...}
+failed = (), phrase = None
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 investigation shape: write `Read the acquisition calendar for iOS: <observation>`'], None)
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-that-is-a-description] _
+
+fields = {'action': 'investigate', 'check': 'read_source acquisition_calendar', 'kind': 'describes', 'section': 'recommendations', ...}
+failed = ()
+phrase = 'D16 an investigation that is not a split_by is a hypothesis'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D15 placement: `check` stands only in a hypothesis and in a split_by investigation', 'D16 an investigation that is n...pothesis with its cause kind', 'D16 investigation shape: write `Read the acquisition calendar for iOS: <observation>`'], 'D16 an investigation that is not a split_by is a hypothesis')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-split-by-after-a-changed-definition] _
+
+fields = {'action': 'investigate', 'check': 'split_by platform', 'kind': 'describes', 'section': 'recommendations', ...}
+failed = ('definition_or_tracking_change',)
+phrase = 'D16 after a failed definition_or_tracking_change only'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 after a failed definition_or_tracking_change only instrumentation_audit and read_source investigate', 'D16 investigation shape: write `Split the change by platform: <observation>`'], 'D16 after a failed definition_or_tracking_change only')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-break-location-after-a-changed-definition] _
+
+fields = {'action': 'investigate', 'cause_kind': 'acquisition', 'check': 'break_location_by_age', 'kind': 'hypothesis', ...}
+failed = ('definition_or_tracking_change',)
+phrase = 'D16 after a failed definition_or_tracking_change only'
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 after a failed definition_or_tracking_change only instrumentation_audit and read_source investigate', 'D16 investigation shape: write `Read the break location by age for iOS: <observation>`'], 'D16 after a failed definition_or_tracking_change only')
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-still-read] _
+
+fields = {'action': 'investigate', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', 'kind': 'hypothesis', ...}
+failed = ('definition_or_tracking_change',), phrase = None
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       AssertionError: assert False
+E        +  where False = d16(['D16 investigation shape: write `Read the acquisition calendar for iOS: <observation>`'], None)
+
+tests/test_verify_reasons.py:392: AssertionError
+_ test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[an-audit-is-still-run] _
+
+fields = {'action': 'investigate', 'cause_kind': 'instrumentation', 'check': 'instrumentation_audit sdk_changelog', 'event': 'ev5', ...}
+failed = ('definition_or_tracking_change',), phrase = None
+
+    @pytest.mark.parametrize(
+        ("fields", "failed", "phrase"),
+        [
+            pytest.param(SPLIT, (), None, id="a-split-by-is-a-description"),
+            pytest.param(
+                SPLIT | {"cause_kind": "acquisition"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-cause-kind",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "split_by platform", "cause_kind": None, "predicts": None},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-that-is-a-hypothesis-with-no-cause-kind",
+            ),
+            pytest.param(
+                SPLIT | {"predicts": "segment_holds_movement"},
+                (),
+                "D16 a split_by investigation is kind describes",
+                id="a-split-by-with-a-prediction",
+            ),
+            pytest.param(INVESTIGATE, (), None, id="a-read-source-is-a-hypothesis"),
+            pytest.param(
+                SPLIT | {"check": "read_source acquisition_calendar"},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="a-read-source-that-is-a-description",
+            ),
+            pytest.param(
+                SPLIT | {"check": None},
+                (),
+                "D16 an investigation that is not a split_by is a hypothesis",
+                id="an-investigation-with-no-check",
+            ),
+            pytest.param(
+                SPLIT,
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-split-by-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE | {"check": "break_location_by_age"},
+                ("definition_or_tracking_change",),
+                "D16 after a failed definition_or_tracking_change only",
+                id="no-break-location-after-a-changed-definition",
+            ),
+            pytest.param(
+                INVESTIGATE, ("definition_or_tracking_change",), None, id="a-read-source-is-still-read"
+            ),
+            pytest.param(
+                SDK | {"section": "recommendations", "action": "investigate"},
+                ("definition_or_tracking_change",),
+                None,
+                id="an-audit-is-still-run",
+            ),
+        ],
+    )
+    def test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis(
+        fields: dict[str, Any], failed: tuple[str, ...], phrase: str | None
+    ) -> None:
+        found = said([OWN_IOS], gates=gates_of(failed=failed), **fields)
+    
+>       assert d16(found, phrase)
+E       assert False
+E        +  where False = d16(['D16 investigation shape: write `Read the sdk changelog for iOS: <observation>`', "D13 the event's relation is not cited: cite an entry of the relation of ev5"], None)
+
+tests/test_verify_reasons.py:392: AssertionError
+________________ test_a_problem_names_the_sentence_that_has_it _________________
+
+    def test_a_problem_names_the_sentence_that_has_it() -> None:
+        ledger = held()
+        clean = sentence("x", [OWN_IOS], ledger, id="S1", **SPLIT)
+        faulty = sentence("x", [OWN_IOS], ledger, id="S2", **(SPLIT | {"check": "rollback"}))
+    
+        found = check_reasons(
+            DraftReport(sentences=(clean, faulty)), ledger, fixture("case").closed, gates_of()
+        )
+    
+>       assert {problem.where for problem in found} == {"S2"}
+E       AssertionError: assert {'S1', 'S2'} == {'S2'}
+E         
+E         Extra items in the left set:
+E         'S1'
+E         Use -v to get more diff
+
+tests/test_verify_reasons.py:435: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_completeness.py::test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists
+FAILED tests/test_end_to_end.py::test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not_written
+FAILED tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated]
+FAILED tests/test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-is-a-description]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis-with-no-cause-kind]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-prediction]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-a-hypothesis]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-that-is-a-description]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-split-by-after-a-changed-definition]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-break-location-after-a-changed-definition]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-still-read]
+FAILED tests/test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[an-audit-is-still-run]
+FAILED tests/test_verify_reasons.py::test_a_problem_names_the_sentence_that_has_it
+16 failed, 4204 passed in 140.93s (0:02:20)
+exit 1

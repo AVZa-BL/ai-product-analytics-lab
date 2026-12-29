@@ -1,0 +1,506 @@
+{
+ "id": "T08",
+ "title": "Tables printed by code",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T08.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_tables.py"
+ ],
+ "collected_tests": 52,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "the table-cell mark `|` is no longer escaped",
+   "caught_by": "test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure",
+   "caught": true
+  },
+  {
+   "change": "the strike-through mark `~` is no longer escaped",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "the backslash is no longer escaped",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "every underscore is escaped, those inside a word too",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "an underscore at the edge of a word is no longer escaped",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "a line that starts with a number and a dot is no longer protected",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "a minus sign before a digit is protected as a list marker",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "the protecting backslash of `2024.` goes before the number",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "the line separator U+2028 is no longer escaped",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "the paragraph separator U+2029 is no longer escaped",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-paragraph-separator]",
+   "caught": true
+  },
+  {
+   "change": "a lone surrogate is no longer escaped",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-lone-surrogate]",
+   "caught": true
+  },
+  {
+   "change": "a control character is no longer escaped",
+   "caught_by": "test_a_failed_check_is_a_row_with_its_reason_and_a_reason_cannot_break_the_row",
+   "caught": true
+  },
+  {
+   "change": "a character above U+FFFF is written with four digits",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-variation-selector-of-the-supplement]",
+   "caught": true
+  },
+  {
+   "change": "the Braille blank is no longer escaped",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-braille-blank]",
+   "caught": true
+  },
+  {
+   "change": "the format characters are no longer escaped by their category",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-zero-width-space]",
+   "caught": true
+  },
+  {
+   "change": "the table of default-ignorable ranges is no longer read",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-combining-grapheme-joiner]",
+   "caught": true
+  },
+  {
+   "change": "the Hangul filler U+3164 is left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-hangul-filler]",
+   "caught": true
+  },
+  {
+   "change": "the variation selectors U+FE00 to U+FE0F are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-variation-selector]",
+   "caught": true
+  },
+  {
+   "change": "the tags and variation selectors supplement is left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-variation-selector-of-the-supplement]",
+   "caught": true
+  },
+  {
+   "change": "the combining grapheme joiner U+034F is left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-combining-grapheme-joiner]",
+   "caught": true
+  },
+  {
+   "change": "the Hangul fillers U+115F and U+1160 are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-hangul-jungseong-filler]",
+   "caught": true
+  },
+  {
+   "change": "the Khmer inherent vowels U+17B4 and U+17B5 are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-khmer-inherent-vowel]",
+   "caught": true
+  },
+  {
+   "change": "the Mongolian variation selectors U+180B to U+180F are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-mongolian-variation-selector]",
+   "caught": true
+  },
+  {
+   "change": "the invisible operators U+2060 to U+206F are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[an-unassigned-point-among-the-invisible-operators]",
+   "caught": true
+  },
+  {
+   "change": "the halfwidth Hangul filler U+FFA0 is left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[the-halfwidth-hangul-filler]",
+   "caught": true
+  },
+  {
+   "change": "the unassigned specials U+FFF0 to U+FFF8 are left out of the ranges",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[an-unassigned-special]",
+   "caught": true
+  },
+  {
+   "change": "the text is not stripped",
+   "caught_by": "test_prose_escaping_keeps_what_a_reader_needs_and_nothing_that_makes_structure",
+   "caught": true
+  },
+  {
+   "change": "a backtick inside a code span is kept",
+   "caught_by": "test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure",
+   "caught": true
+  },
+  {
+   "change": "only the first backtick inside a code span is replaced",
+   "caught_by": "test_a_code_span_holds_the_text_whatever_it_contains",
+   "caught": true
+  },
+  {
+   "change": "a code span does not escape control characters",
+   "caught_by": "test_a_hidden_character_is_written_as_the_escape_that_reads_back_as_it[a-control]",
+   "caught": true
+  },
+  {
+   "change": "a blocker line always adds a full stop",
+   "caught_by": "test_a_blocker_line_is_the_code_the_text_and_the_input_that_clears_it[a-text-with-one-keeps-it]",
+   "caught": true
+  },
+  {
+   "change": "the text of a blocker is not escaped",
+   "caught_by": "test_a_blocker_line_is_the_code_the_text_and_the_input_that_clears_it[a-name-from-a-file-is-escaped]",
+   "caught": true
+  },
+  {
+   "change": "the clearing input of a blocker is escaped",
+   "caught_by": "test_a_blocker_line_is_the_code_the_text_and_the_input_that_clears_it[the-clearing-input-keeps-its-code-span]",
+   "caught": true
+  },
+  {
+   "change": "Not shown holds the first blocker only",
+   "caught_by": "test_not_shown_holds_the_line_of_every_blocker_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a check of the current window withholds the base pair as well",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-the-current-window-leaves-the-base-pair-alone]",
+   "caught": true
+  },
+  {
+   "change": "a check of every window withholds the current window only",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-every-window-pair]",
+   "caught": true
+  },
+  {
+   "change": "only the first failed check is named",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[two-checks-are-both-named]",
+   "caught": true
+  },
+  {
+   "change": "a failed check is named whatever family it holds back",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-failed-check-of-another-family-is-not-named]",
+   "caught": true
+  },
+  {
+   "change": "a check that is only not checkable is named too",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-every-window-pair]",
+   "caught": true
+  },
+  {
+   "change": "a withheld cell does not name the failed check",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-the-current-window-leaves-the-base-pair-alone]",
+   "caught": true
+  },
+  {
+   "change": "a cell with no entry is printed empty instead of n/a",
+   "caught_by": "test_a_share_withheld_by_the_gross_floor_says_so",
+   "caught": true
+  },
+  {
+   "change": "a share withheld by the gross floor says share floor",
+   "caught_by": "test_a_share_withheld_by_the_gross_floor_says_so",
+   "caught": true
+  },
+  {
+   "change": "the typed split is not asked whether the gross floor holds",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the ledger's fold row stays beside the rows beyond the top",
+   "caught_by": "test_the_rows_beyond_the_top_come_from_the_typed_split_and_the_fold_stays_in_the_ledger",
+   "caught": true
+  },
+  {
+   "change": "the fold row of a crossed split stays beside its rows beyond the top",
+   "caught_by": "test_the_crossed_cells_beyond_the_top_come_from_computed_with_the_reason_only_it_knows",
+   "caught": true
+  },
+  {
+   "change": "the rows beyond the top are not read from the typed split",
+   "caught_by": "test_the_rows_beyond_the_top_come_from_the_typed_split_and_the_fold_stays_in_the_ledger",
+   "caught": true
+  },
+  {
+   "change": "a row beyond the top is not withheld by a failed check",
+   "caught_by": "test_the_rows_beyond_the_top_are_withheld_by_the_same_failed_check_as_the_ledger_rows",
+   "caught": true
+  },
+  {
+   "change": "a share under its floor beyond the top is printed n/a",
+   "caught_by": "test_the_rows_beyond_the_top_come_from_the_typed_split_and_the_fold_stays_in_the_ledger",
+   "caught": true
+  },
+  {
+   "change": "a segment is printed with its dimension in front",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the name of a segment is not escaped",
+   "caught_by": "test_a_name_from_a_file_cannot_break_a_table",
+   "caught": true
+  },
+  {
+   "change": "the name of a dimension in the head is not escaped",
+   "caught_by": "test_a_name_from_a_file_cannot_break_a_table",
+   "caught": true
+  },
+  {
+   "change": "the metric of a movement row is not escaped",
+   "caught_by": "test_a_name_from_a_file_cannot_break_a_table",
+   "caught": true
+  },
+  {
+   "change": "every movement row is called current against base",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-the-current-window-leaves-the-base-pair-alone]",
+   "caught": true
+  },
+  {
+   "change": "the reason of a check is not escaped",
+   "caught_by": "test_a_failed_check_is_a_row_with_its_reason_and_a_reason_cannot_break_the_row",
+   "caught": true
+  },
+  {
+   "change": "the summary of the checks swaps passed and failed",
+   "caught_by": "test_the_data_checks_name_the_input_that_would_make_each_checkable",
+   "caught": true
+  },
+  {
+   "change": "a percent parameter is printed without its sign",
+   "caught_by": "test_the_parameters_table_lists_the_twenty_entries_with_their_values_and_notes",
+   "caught": true
+  },
+  {
+   "change": "a parameter name is not a code span",
+   "caught_by": "test_the_parameters_table_lists_the_twenty_entries_with_their_values_and_notes",
+   "caught": true
+  },
+  {
+   "change": "the time zone is printed without the note that it is a label",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the header keys are printed in alphabetical order",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a day pair is not described",
+   "caught_by": "test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure",
+   "caught": true
+  },
+  {
+   "change": "the window before the base is shifted the wrong way",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a window is printed without its week label",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the retention ages are joined without a separator",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the source of the header is not a code span",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a header value is not escaped",
+   "caught_by": "test_a_day_pair_says_what_it_compares_and_the_text_of_a_file_cannot_make_structure",
+   "caught": true
+  },
+  {
+   "change": "the reason and the input of a check swap columns",
+   "caught_by": "test_the_data_checks_name_the_input_that_would_make_each_checkable",
+   "caught": true
+  },
+  {
+   "change": "the input of a check is read after another word",
+   "caught_by": "test_the_data_checks_name_the_input_that_would_make_each_checkable",
+   "caught": true
+  },
+  {
+   "change": "a check that passed is printed as ok",
+   "caught_by": "test_the_data_checks_name_the_input_that_would_make_each_checkable",
+   "caught": true
+  },
+  {
+   "change": "the base and current columns of the movement swap",
+   "caught_by": "test_the_movement_table_prints_the_entries_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the head of the change % column of the movement says change",
+   "caught_by": "test_the_movement_table_prints_the_entries_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the base window is printed before the current one",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the window before the base is called the window before",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "a split is not labelled marginal",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the line under a split calls the values beyond the top cuts",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the share of the base and of the current window swap columns",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the crossed cells print their own change % before their change",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the first head of the crossed table says segment",
+   "caught_by": "test_the_splits_of_the_case_are_every_row_marginal_with_the_crossed_cells_beside_them",
+   "caught": true
+  },
+  {
+   "change": "the clearing input of a blocker follows `Clears by:`",
+   "caught_by": "test_a_blocker_line_is_the_code_the_text_and_the_input_that_clears_it[a-text-with-no-full-stop-gets-one]",
+   "caught": true
+  },
+  {
+   "change": "Not shown lists the blockers in the other order",
+   "caught_by": "test_not_shown_holds_the_line_of_every_blocker_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the parameter table swaps the columns used by and note",
+   "caught_by": "test_the_parameters_table_lists_the_twenty_entries_with_their_values_and_notes",
+   "caught": true
+  },
+  {
+   "change": "the parameters are printed in the other order",
+   "caught_by": "test_the_parameters_table_lists_the_twenty_entries_with_their_values_and_notes",
+   "caught": true
+  },
+  {
+   "change": "a withheld cell gives its reason after a colon",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-the-current-window-leaves-the-base-pair-alone]",
+   "caught": true
+  },
+  {
+   "change": "a cell that a row has no entry for is empty",
+   "caught_by": "test_the_rows_beyond_the_top_come_from_the_typed_split_and_the_fold_stays_in_the_ledger",
+   "caught": true
+  },
+  {
+   "change": "the header line does not say source",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the windows are separated by commas",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "the keys of the header are indented by one space",
+   "caught_by": "test_the_mapping_block_prints_the_header_the_windows_and_the_basis_of_the_case",
+   "caught": true
+  },
+  {
+   "change": "two failed checks are joined by a semicolon",
+   "caught_by": "test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[two-checks-are-both-named]",
+   "caught": true
+  },
+  {
+   "change": "the gross floor is called the gross",
+   "caught_by": "test_a_share_withheld_by_the_gross_floor_says_so",
+   "caught": true
+  },
+  {
+   "change": "a row beyond the top is written in the class of a change",
+   "caught_by": "test_the_rows_beyond_the_top_come_from_the_typed_split_and_the_fold_stays_in_the_ledger",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "tests/test_tables.py, a musical control (U+1D173) in the hidden-character test (1 row): the format category escapes it as it escapes the zero-width space, so no change to one of the two rules could fail it alone; the change that left out its range of the table was refused by no test, since the category holds it; with the row gone every one of the 89 changes is refused.",
+  "tests/test_tables.py, the row of U+0600 (a format character that no range lists) of the hidden-character test was replaced by a row for U+200B: the same rule (the category of format characters), with a character that a reader knows; the change that turns the category rule off is refused by that row alone.",
+  "tests/test_tables.py, the line-break row of the code-span test (1 row): only the change that makes a code span stop escaping its controls refused it, and 11 rows refused that change before the cut and all 15 rows of the hidden-character test refuse it now.",
+  "tests/test_tables.py, one assertion of the hidden-character test (no control or surrogate left in the shown text) and the unicodedata import it needed: it repeated the assertion before it (the escape is in the text and the character is not); the tests still passed and every change was still refused.",
+  "src/analyst_iv_diagnose/tables.py, seven ranges of the table of blank characters (U+00AD, U+061C, U+200B to U+200F, U+202A to U+202E, U+FEFF, U+1BCA0 to U+1BCA3, U+1D173 to U+1D17A): each holds only format characters, which the category rule escapes, and the changes that left out two of them were refused by no test; with the ten ranges that are left the function gives slice 1's answer for each of the 1,114,112 code points (4,207 blank), before the cut and after it.",
+  "src/analyst_iv_diagnose/tables.py, escape_prose on a figure, on the input that a check names and on the value of a parameter: none can hold a mark (number_fact writes digits, a sign and a point, and the other two are code's own words); every change to the escape of a name or a reason that a file can write is still refused.",
+  "src/analyst_iv_diagnose/tables.py, the guard that returned no lines for a movement table with no row and the filter on the window of a split entry: nothing in the case or in a test reaches them (only the current window has split entries yet); the tests and the 89 changes are unaffected."
+ ],
+ "contract_changes": [
+  {
+   "name": "blocker line (contract 7.6)",
+   "was": "`- <code>: <text> Clears with: <input>.` with the text as the table gives it",
+   "now": "a full stop is added after the text when it has none, so the line is `- <code>: <text>. Clears with: <input>.`; a text that ends with a stop keeps it and gets no second one",
+   "why": "22 of the 23 default texts end without a stop, so the line as written would run the text into `Clears with`; log_coverage ends with one."
+  }
+ ],
+ "deviations_from_task": [
+  "mapping_block takes `closed` with the loose type `object | None` and ignores it: it prints no closed-set lines, no premise line and no notes on unused keys. The draft step's types do not exist yet (contract 10.2, T24 adds them), and the report prints the premise line and the notes itself.",
+  "The ledger holds no gross-floor flag for the crossed cells, so split_tables reads the reason a share is withheld from the typed split (Computed.additive); given no typed split, a withheld crossed share says only `withheld`. A test of its own pins this (the crossed cells beyond the top).",
+  "The predicate for characters that draw as blanks is private to tables.py (a table of ten ranges, the category of format characters, and the Braille blank), because slice 1's figures.is_blank is not among the nine slice 1 modules that slice 2 imports. The copy header names report.py only, and slice 1's _code is listed as adapted although the definition here is named code_span.",
+  "Where the contract is silent, defaults were taken: a contribution in points is printed as the entry holds it under the head `contribution (x100 = pp)`; a withheld cell is `withheld (<reason>)`, with the failed checks that hold back its window and family named in the order of the checks, else the floor; an absent entry is `n/a`.",
+  "The window words, the day-pair words and the label `(crossed)` repeat private constants of computed_table instead of importing them.",
+  "The test file has 18 tests and 52 rows, more than the first plan of the task: the rows beyond the top and the crossed cells beyond the top came from the typed split, and one row was written for each range of the table of blank characters."
+ ],
+ "notes_for_later_tasks": [
+  "T09 (report): use tables.escape_prose and tables.code_span for every text of a file or a model; their rows are tested here (13, 15 and 3 rows), so the report's tests need not repeat them. mapping_block does not print the premise line or the notes on unused keys, so the report prints them.",
+  "T19 or T24: the private _is_blank, _IGNORABLE and _BRAILLE_BLANK of tables.py may be replaced by a copy of slice 1's figures.is_blank with its own copy header (and the header of tables.py then lists it); the 15 rows of the hidden-character test then guard that copy.",
+  "T24: add the draft import to tables, the closed-set lines of mapping_block (and tighten the loose type of `closed`), and fit_line, support_line and not_supported (contract 10.2).",
+  "split_tables does not filter by window: only the entries of the current window exist yet. The task that writes the splits of the base window must filter by `win` (or print both) and add a test.",
+  "movement_table ignores the `age` key and the change_pp column of a rate movement; the retention task must extend the table and its test.",
+  "A test file that holds hidden characters must be written with their escapes built from a backslash made by chr(92) (or by a script): the tool that writes files decodes backslash-u escapes in the text it is given, so a literal U+2028 or a zero-width space ends up in the file. Check the file with a search for any character above U+007E.",
+  "The private constants _WINDOW_WORDS, _DAY_PAIR and the label `(crossed)` of tables.py repeat those of computed_table: a change to the words must be made in both until one module exports them."
+ ],
+ "unverified": [
+  "No Markdown renderer was run on any output: the tests pin the text that the escaping writes, not what a renderer shows (the block-start protection and the code span included).",
+  "The private table of blank characters was compared with slice 1's once, over every code point (no difference), by a script that is not part of the tests; no test compares them, each range is pinned by one of its characters only (a range cut short at its other end is seen by no test), the header of tables.py names report.py only so that the copy-drift test does not see a change to slice 1's table, and the format characters come from the interpreter's Unicode database (one Python version).",
+  "The real copy-drift test (T02) was not run on this file: its logic was run on the header of tables.py with no problem (six same definitions, two adapted, none unread). The whole suite, ruff over src and tests, and the replay of the section were not run here, as instructed.",
+  "None of the contract's 165 example sentences and none of its 9 battery rows can pass yet (examples_passing is 0): no harness reads the tables.",
+  "The hand-made changes are not exhaustive: the heading branch of the block-start marker, the limit of nine digits of a list number, a range cut short at one end, and the pairs of failed checks beyond the ones tested were not tried.",
+  "The bracketed form of the reason of a withheld cell and the head of the contribution column are this task's defaults (the contract says only that the failed check is named); neither was compared with an example of the contract."
+ ]
+}

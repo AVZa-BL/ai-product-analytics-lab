@@ -241,16 +241,16 @@ The report writes the folded rest of a split as `(other)`, the whole as `(total)
 
 **Status:** open: the owner decides. **Tasks affected:** [T16](#task-t16--the-typed-sentence-closed-sets-and-the-draft-schema), [T28](#task-t28--the-rival-the-gate-and-the-six-event-gate-states).
 
-The contract's table of actions gives `product_action` the kind `acts`. Nothing in the code ties the two: a run accepts a sentence of kind `acts` with the action `provide_data`, and a `product_action` under another kind. `verify_binding.KIND_RULES` is read by no check, and one test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
+The contract's table of actions gives `product_action` the kind `acts`. Nothing in the code ties the two: a run accepts a sentence of kind `acts` with the action `provide_data`, and a `product_action` under another kind. One test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
 
 **Options.**
 
-1. **Refuse both mismatches.** One rule in `verify_binding.py` and its rows; the test above needs another way to build its case.
+1. **Refuse both mismatches.** One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case.
 2. **Leave the kind and the action independent (as built).** The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks.
 
-**Recommended: Refuse both mismatches** (the planner's recommendation; no record gave one). The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow, and the rule table exists already. It costs one rule in `verify_binding.py` with its rows, and the test named above needs another way to build its case.
+**Recommended: Refuse both mismatches** (the planner's recommendation; no record gave one). The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow. It costs one rule in `verify_binding.py` with its rows and the table of the typed fields that each kind may fill, which the plan does not carry, and the test named above needs another way to build its case.
 
-**Until it is decided the plan builds an option other than the recommended one: Leave the kind and the action independent (as built).** The plan keys the notice on the action ([T28](#task-t28--the-rival-the-gate-and-the-six-event-gate-states)); `KIND_RULES` is read by no check.
+**Until it is decided the plan builds an option other than the recommended one: Leave the kind and the action independent (as built).** The plan keys the notice on the action ([T28](#task-t28--the-rival-the-gate-and-the-six-event-gate-states)).
 
 ### Q13. Is a marker refused in every clause of a free-text action, or in the first only?
 

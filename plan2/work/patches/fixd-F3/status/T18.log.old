@@ -1,0 +1,2 @@
+2026-12-04T09:13:54Z T18 started: read context (decisions, final.json entry, notes_of, contract 8.1/6, oracle D1, slice1 verify_evidence + tests, draft.py, diagnose.py); no files written yet
+2026-12-04T09:40Z T18 re-read context after restart (task text, contract 8.1, draft.py, diagnose.py, slice 1 evidence + tests, recipes data); design settled; writing tests next

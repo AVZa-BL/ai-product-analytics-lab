@@ -69,19 +69,6 @@ def test_a_file_that_cannot_be_read_exactly_is_refused(data, fragment):
     assert fragment in str(caught.value)
 
 
-def test_a_file_with_many_bad_rows_lists_twenty_of_them():
-    short_rows = b"".join(b"p%d\n" % number for number in range(1, 25))
-    with pytest.raises(InputError) as caught:
-        read_table(NAME, b"player_id,arm\np0,control,extra\n" + short_rows)
-    assert str(caught.value) == (
-        "results.csv: 25 row(s) do not match the header;"
-        " first: results.csv: row 2 has 3 cell(s) but the header has 2"
-    )
-    assert len(caught.value.problems) == 20
-    assert caught.value.problems[0] == "results.csv: row 2 has 3 cell(s) but the header has 2"
-    assert caught.value.problems[-1] == "results.csv: row 21 has 1 cell(s) but the header has 2"
-
-
 NORMALISATIONS = [
     # A byte-order mark in front of a quoted header, CRLF line endings, quoted thousands.
     pytest.param(

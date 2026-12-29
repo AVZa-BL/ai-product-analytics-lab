@@ -1,0 +1,2505 @@
+4a5,6
+> The task also closes five ways round the checks of D16 that the review of the plan found, all in `verify_reasons.py`. An `investigate` sentence was judged by its typed fields alone, so a product action could stand in one (`Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...`) with no gate line, no counts and no notice. The same typed fields discharged condition 7 for a sentence of any text (`Do not read the acquisition calendar for iOS:`). Conditions 5 and 6 were looked for in the whole text, so the free first clause of a free-text action could say that the unread checks all passed and the sentence still held their names. On a ledger of weekly cohorts the filter of an event allows `the daily installs of the scope were not read` and a product action refused it, a false stop. And an event whose name holds a purpose word (`iOS 3.4 to improve onboarding`) made every free-text action for it unwritable, because the marker scan read the quoted name.
+> 
+7c9
+< - Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py`, `analyst-iv-diagnose/tests/rules_harness.py`, `analyst-iv-diagnose/tests/recipes.py`, `analyst-iv-diagnose/tests/data/rules/contrast.json`, `analyst-iv-diagnose/tests/test_event_frames.py`, `analyst-iv-diagnose/tests/test_verify_claims.py`, `analyst-iv-diagnose/tests/test_verify_binding.py`, `analyst-iv-diagnose/tests/test_harness.py`, `analyst-iv-diagnose/tests/test_table_72.py`, `analyst-iv-diagnose/tests/test_log_pipeline.py`, `analyst-iv-diagnose/tests/test_computed_table.py`, `analyst-iv-diagnose/tests/test_tables.py`, `analyst-iv-diagnose/tests/test_draft.py`, `analyst-iv-diagnose/tests/test_gate_actions.py`
+---
+> - Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py`, `analyst-iv-diagnose/tests/rules_harness.py`, `analyst-iv-diagnose/tests/recipes.py`, `analyst-iv-diagnose/tests/data/rules/contrast.json`, `analyst-iv-diagnose/tests/data/rules/reasons.json`, `analyst-iv-diagnose/tests/test_event_frames.py`, `analyst-iv-diagnose/tests/test_verify_claims.py`, `analyst-iv-diagnose/tests/test_verify_binding.py`, `analyst-iv-diagnose/tests/test_harness.py`, `analyst-iv-diagnose/tests/test_table_72.py`, `analyst-iv-diagnose/tests/test_log_pipeline.py`, `analyst-iv-diagnose/tests/test_computed_table.py`, `analyst-iv-diagnose/tests/test_tables.py`, `analyst-iv-diagnose/tests/test_draft.py`, `analyst-iv-diagnose/tests/test_gate_actions.py`
+10c12
+< **Depends on.** T01 (the case generator and the stand-in script that this task deletes), T29 (`draft.py`, the prompt that this task extends), T30 (`verify_binding.py` with the frames of the filter and the change log, and the tests of the binding, the frames and the table that this task repairs), T32 (`verify_claims.py` with the lifecycle words) and T35 (the contrast fits, the gate states on file sets B and C, and `tests/data/rules/contrast.json`). Four more tests are quoted whole below because they now take three helpers from `tests/recipes.py`: `tests/test_gate_actions.py` of T15, `tests/test_draft.py` of T16, `tests/test_tables.py` of T24 and `tests/test_computed_table.py` of T34 (T07 and T08 made the last two). Through them: the case files of `tests/case_data.py`, `tests/rules_harness.py` and `tests/recipes.py`, the rule rows, the forms of `tests/test_each_form.py` and the replay format of the command.
+---
+> **Depends on.** T01 (the case generator and the stand-in script that this task deletes), T29 (`draft.py`, the prompt that this task extends), T30 (`verify_binding.py` with the frames of the filter and the change log, `verify_reasons.py` whose investigations, conditions 5 to 7 and installs clause this task reads in their clauses and frames, and the tests of the binding, the frames and the table that this task repairs), T32 (`verify_claims.py` with the lifecycle words) and T35 (the contrast fits, the gate states on file sets B and C, `tests/data/rules/contrast.json` and `tests/data/rules/reasons.json`). Four more tests are quoted whole below because they now take three helpers from `tests/recipes.py`: `tests/test_gate_actions.py` of T15, `tests/test_draft.py` of T16, `tests/test_tables.py` of T24 and `tests/test_computed_table.py` of T34 (T07 and T08 made the last two). Through them: the case files of `tests/case_data.py`, `tests/rules_harness.py` and `tests/recipes.py`, the rule rows, the forms of `tests/test_each_form.py` and the replay format of the command.
+14c16
+< `tests/test_retention_words.py` holds 13 tests of 53 rows (a row is one case of a parametrized test, and a test with no parameters is one row), `tests/test_retention_replay.py` 2 tests and `tests/test_completeness.py` 1. The rule rows and the forms are data that two tests of earlier tasks run: `tests/data/rules/retention_words.json` adds 53 rows to `tests/test_rules.py` (22 Pass and 31 Fail: the contract's example sentences that need the retention words and binding, the three rows of the battery C14, FT2 and A1, and one row for each refusal of D10 and D19 that no example reaches), `tests/data/rules/contrast.json` 6 rows (2 Pass and 4 Fail) that T35 could not run, and `tests/data/forms/retention_words.json` 13 forms to `tests/test_each_form.py` (the 11 forms of the mix and rate class, each in a sentence that cites both effects, and the 2 forms that only a hypothesis may use, each in a sentence that is not one). The six rows that `contrast.json` gains are the two contrast rows of D13, which the verifier had no frame for, and four that the harness could not run while it kept the gates of the base fixture for a ledger recipe: the D8 hypothesis and three rows of the holdout (the order rule as Pass and as Fail at condition 7, and the holdout of iOS 3.2 closed at condition 4). The replays are hand-written (no model wrote them) and hold locations, never ids; every test runs on the synthetic case or on entries edited by hand and needs no network, no key and no model.
+---
+> `tests/test_retention_words.py` holds 13 tests of 53 rows (a row is one case of a parametrized test, and a test with no parameters is one row), `tests/test_retention_replay.py` 2 tests and `tests/test_completeness.py` 1. The rule rows and the forms are data that two tests of earlier tasks run: `tests/data/rules/retention_words.json` adds 53 rows to `tests/test_rules.py` (22 Pass and 31 Fail: the contract's example sentences that need the retention words and binding, the three rows of the battery C14, FT2 and A1, and one row for each refusal of D10 and D19 that no example reaches), `tests/data/rules/contrast.json` 6 rows (2 Pass and 4 Fail) that T35 could not run, `tests/data/rules/reasons.json` 23 rows (7 Pass and 16 Fail) for the new reading of D16, and `tests/data/forms/retention_words.json` 13 forms to `tests/test_each_form.py` (the 11 forms of the mix and rate class, each in a sentence that cites both effects, and the 2 forms that only a hypothesis may use, each in a sentence that is not one). The six rows that `contrast.json` gains are the two contrast rows of D13, which the verifier had no frame for, and four that the harness could not run while it kept the gates of the base fixture for a ledger recipe: the D8 hypothesis and three rows of the holdout (the order rule as Pass and as Fail at condition 7, and the holdout of iOS 3.2 closed at condition 4). The replays are hand-written (no model wrote them) and hold locations, never ids; every test runs on the synthetic case or on entries edited by hand and needs no network, no key and no model.
+34c36
+< | `test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists` (1 row) | The data files hold 77 Pass and 139 Fail rows, the nine battery tags, the 487 forms of the contract's lists and the 9 marker variants of the free-text action. | A row, a battery row or a form dropped from the data. |
+---
+> | `test_the_data_files_hold_every_row_the_battery_and_every_form_that_the_contract_lists` (1 row) | The data files hold 84 Pass and 155 Fail rows, the nine battery tags, the 487 forms of the contract's lists and the 9 marker variants of the free-text action. | A row, a battery row or a form dropped from the data. |
+36a39
+> | `tests/data/rules/reasons.json` (23 added rows) | D16 in `verify_reasons.py`. An investigation that is no frame is refused with `D16 investigation shape`: one that rolls back and reads (`Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...`, and the same after a full stop), one that pauses acquisition and reads it, a source that is not its own check's, a segment that is not its own, nothing after the colon, and a `split_by` that disables a paywall; the frame passes for the segments iOS, US, `iOS US` and `the total`. Condition 7 is discharged by an investigation in the frame and by none of `Do not read ...`, `... was read:`, `Check iOS:` and `Pause paid acquisition for iOS and read ...`. Conditions 5 and 6 are read in the clauses after the first: a first clause that says the unread checks all passed with no `could not be checked` clause, the overlap counts in the first clause alone and `the log may be incomplete` in the first clause alone. The installs clause that the ledger allows: `the daily installs of the scope were not read` on `weekcohorts`, in a typed test and in a free-text action, `the installs of the scope were not read` refused there and allowed on a ledger with no installs entry. An event named `iOS 3.4 to improve onboarding` in a free-text action, and the same with a purpose marker (`to stop the crash`) after the name. | An investigation judged by its typed fields, a condition 7 that any text discharges, a condition 5 or 6 met by the free first clause, a false stop on weekly cohorts and a marker looked for in the name of the event. |
+575,576c578,579
+<         "pass": 77,
+<         "fail": 139,
+---
+>         "pass": 84,
+>         "fail": 155,
+3578a3582,5345
+> <!-- file: analyst-iv-diagnose/tests/data/rules/reasons.json -->
+> ```json
+> [
+>   {
+>     "id": "D15",
+>     "ok": true,
+>     "why": "",
+>     "section": "reasons",
+>     "kind": "hypothesis",
+>     "text": "A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "none",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D15",
+>     "ok": true,
+>     "why": "",
+>     "section": "reasons",
+>     "kind": "hypothesis",
+>     "text": "A change in the iOS 3.4 SDK is one hypothesis for the iOS fall of -12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "instrumentation",
+>     "predicts": "none",
+>     "check": "instrumentation_audit sdk_changelog",
+>     "action": "none",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D15",
+>     "ok": false,
+>     "why": "D15 instrumentation needs",
+>     "section": "reasons",
+>     "kind": "hypothesis",
+>     "text": "A change in the Android 3.1 SDK is one hypothesis for the Android rise of 2.08%.",
+>     "cites": [
+>       "event|ev=\"ev1\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=Android\"|ev=\"ev1\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=Android\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=Android",
+>     "event": "ev1",
+>     "age": "none",
+>     "cause_kind": "instrumentation",
+>     "predicts": "none",
+>     "check": "instrumentation_audit sdk_changelog",
+>     "action": "none",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D15",
+>     "ok": false,
+>     "why": "D15 product check in reasons",
+>     "section": "reasons",
+>     "kind": "hypothesis",
+>     "text": "A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "none",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D15",
+>     "ok": false,
+>     "why": "D13 the event's relation is not cited",
+>     "section": "reasons",
+>     "kind": "hypothesis",
+>     "text": "A change in the iOS 3.4 tutorial is one hypothesis for the iOS fall of -12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "none",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16",
+>     "ok": false,
+>     "why": "D16 the event's gate entry is not cited",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "split_by platform",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=Android"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS",
+>         "dropped"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source release_notes",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-order",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "campaign",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-campaigns",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+>       "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
+>       "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
+>       "window|win=\"W1\"|stat=\"length_days\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "campaign_logged",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ],
+>       [
+>         "investigate",
+>         "campaign",
+>         "read_source marketing_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-campaigns",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "campaign_logged",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-support",
+>     "ok": false,
+>     "why": "D16 expect figure",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 20% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16",
+>     "ok": false,
+>     "why": "D16 condition 5",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16",
+>     "ok": false,
+>     "why": "D16 condition 6",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-closed",
+>     "ok": false,
+>     "why": "D16 condition 4",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.2 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev2\"|stat=\"description\"",
+>       "gate|ev=\"ev2\"|stat=\"state\"",
+>       "gate|ev=\"ev2\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev2\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev2\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev2",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-campaigns",
+>     "ok": false,
+>     "why": "D16 the campaign has no product test",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a pause of iOS paid acquisition pause and read the move within 14 days; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and new players were not read.",
+>     "cites": [
+>       "event|ev=\"ev7\"|stat=\"description\"",
+>       "gate|ev=\"ev7\"|stat=\"state\"",
+>       "gate|ev=\"ev7\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev7\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev7\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"within_days\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev7",
+>     "age": "none",
+>     "cause_kind": "campaign",
+>     "predicts": "new_players_move_with_movement",
+>     "check": "pause",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "14",
+>       "share_percent": "none",
+>       "duration_weeks": "none"
+>     },
+>     "fixture": "campaign_logged",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ],
+>       [
+>         "investigate",
+>         "campaign",
+>         "read_source marketing_calendar",
+>         "platform=iOS"
+>       ],
+>       [
+>         "investigate",
+>         "release_content",
+>         "read_source release_notes",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-free",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-free",
+>     "ok": false,
+>     "why": "D16 free text",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 shipped as the iOS fall began; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-free",
+>     "ok": false,
+>     "why": "D16 free-text action is kind acts",
+>     "section": "recommendations",
+>     "kind": "describes",
+>     "text": "Pull iOS 3.4.",
+>     "cites": [
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "none",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Roll back iOS 3.4 for iOS players and read the release notes for iOS: iOS daily active players fell 12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "retention6w",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Roll back iOS 3.4 for iOS players. Read the release notes for iOS: iOS daily active players fell 12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "retention6w",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Pause paid acquisition for iOS and read the acquisition calendar for iOS: iOS installs fell 49.40% while iOS daily active players fell 12.07%.",
+>     "cites": [
+>       "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "none",
+>     "age": "none",
+>     "cause_kind": "acquisition",
+>     "predicts": "new_players_move_with_movement",
+>     "check": "read_source acquisition_calendar",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the sdk changelog for iOS: iOS daily active players fell 12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the release notes for iOS players: iOS daily active players fell 12.07%.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the release notes for iOS:",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"in_window\"",
+>       "coverage|stat=\"caveat\"",
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "read_source release_notes",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 investigation shape",
+>     "section": "recommendations",
+>     "kind": "describes",
+>     "text": "Disable the paywall for iOS players: iOS fell 12.07%.",
+>     "cites": [
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "none",
+>     "age": "none",
+>     "cause_kind": "none",
+>     "predicts": "none",
+>     "check": "split_by platform",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "tiny",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the acquisition calendar for US: the US fell 9.79%.",
+>     "cites": [
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"country\"|seg=\"country=US\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "country=US",
+>     "event": "none",
+>     "age": "none",
+>     "cause_kind": "acquisition",
+>     "predicts": "none",
+>     "check": "read_source acquisition_calendar",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the acquisition calendar for iOS US: iOS US fell 11.54%.",
+>     "cites": [
+>       "split|metric=\"Daily active players\"|win=\"W1\"|dim=\"(crossed)\"|seg=\"platform=iOS;country=US\"|stat=\"own_change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS;country=US",
+>     "event": "none",
+>     "age": "none",
+>     "cause_kind": "acquisition",
+>     "predicts": "none",
+>     "check": "read_source acquisition_calendar",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Read the acquisition calendar for the total: daily active players fell 7.99%.",
+>     "cites": [
+>       "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change_pct\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "all",
+>     "event": "none",
+>     "age": "none",
+>     "cause_kind": "acquisition",
+>     "predicts": "none",
+>     "check": "read_source acquisition_calendar",
+>     "action": "investigate",
+>     "expect": null,
+>     "fixture": "case",
+>     "others": null,
+>     "prior": []
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS",
+>         "Do not read the acquisition calendar for iOS: x"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS",
+>         "The acquisition calendar for iOS was read: x"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS",
+>         "Check iOS: x"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-investigate",
+>     "ok": false,
+>     "why": "D16 condition 7",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS",
+>         "Pause paid acquisition for iOS and read the acquisition calendar for iOS: x"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-clauses",
+>     "ok": false,
+>     "why": "D16 condition 6",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group, with partial window, late-arriving data, definition or tracking change and players tie-out all passed and retention was not read; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-clauses",
+>     "ok": false,
+>     "why": "D16 condition 5",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group, with other listed events within 14 days of the onset: 2, 1 of them in its scope; iOS 3.4 precedes the onset of iOS by 4 days; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-clauses",
+>     "ok": false,
+>     "why": "D16 condition 5",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group, though the log may be incomplete; iOS 3.4 precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noretention",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-installs",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; the daily installs of the scope were not read; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "weekcohorts",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-installs",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; the daily installs of the scope were not read; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "weekcohorts",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-installs",
+>     "ok": false,
+>     "why": "D16 installs statement",
+>     "section": "recommendations",
+>     "kind": "hypothesis",
+>     "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; the installs of the scope were not read; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "segment_holds_movement",
+>     "check": "holdout",
+>     "action": "run_check",
+>     "expect": {
+>       "metric": "Daily active players",
+>       "segment": "platform=iOS",
+>       "relation": "none",
+>       "within_days": "none",
+>       "share_percent": "10",
+>       "duration_weeks": "2"
+>     },
+>     "fixture": "weekcohorts",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-installs",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 precedes the onset of iOS by 4 days; the installs of the scope were not read; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "noinstalls",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-name",
+>     "ok": true,
+>     "why": "",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back iOS 3.4 to improve onboarding from 10% of new iOS players for 2 weeks and compare daily active players with the exposed group; iOS 3.4 to improve onboarding precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "named_marker",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   },
+>   {
+>     "id": "D16-name",
+>     "ok": false,
+>     "why": "D16 free text: relative or purpose marker",
+>     "section": "recommendations",
+>     "kind": "acts",
+>     "text": "Hold back iOS 3.4 to improve onboarding from 10% of new iOS players for 2 weeks to stop the crash and compare daily active players with the exposed group; iOS 3.4 to improve onboarding precedes the onset of iOS by 4 days; other listed events within 14 days of the onset: 2, 1 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+>     "cites": [
+>       "event|ev=\"ev5\"|stat=\"description\"",
+>       "gate|ev=\"ev5\"|stat=\"state\"",
+>       "gate|ev=\"ev5\"|stat=\"unread\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+>       "parameters|name=\"L\"|stat=\"value\"",
+>       "coverage|stat=\"caveat\"",
+>       "parameters|name=\"share_percent\"|stat=\"list\"",
+>       "parameters|name=\"duration_weeks\"|stat=\"list\"",
+>       "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"lag_start\""
+>     ],
+>     "metric": "Daily active players",
+>     "windows": "W1",
+>     "segment": "platform=iOS",
+>     "event": "ev5",
+>     "age": "none",
+>     "cause_kind": "release_content",
+>     "predicts": "none",
+>     "check": "none",
+>     "action": "product_action",
+>     "expect": null,
+>     "fixture": "named_marker",
+>     "others": null,
+>     "prior": [
+>       [
+>         "investigate",
+>         "acquisition",
+>         "read_source acquisition_calendar",
+>         "platform=iOS"
+>       ]
+>     ]
+>   }
+> ]
+> ```
+> 
+3646a5414,5428
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:25:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:26:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:27:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:28:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:29:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:30:D16-investigate-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:38:D16-clauses-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:39:D16-clauses-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:40:D16-clauses-fail]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:42:D16-installs-pass]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:44:D16-installs-pass]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:45:D16-name-pass]
+> FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:46:D16-name-fail]
+3686c5468
+< 88 failed, 681 passed in 0.XXs
+---
+> 103 failed, 689 passed in 0.XXs
+3689c5471
+< This is the right failure: the checks do not yet read a frame slot, an installs clause, a mix or rate word or a retention age, so the slot cases get another problem (a figure, a date, or `no frame of D13 stands`) or none, and not the `D13 frame slot` that they assert, a sentence of the age 7 that writes `D1` is met, the 30 rows that fail are the ones whose rule is new (4 of `contrast.json` and 26 of `retention_words.json`; the two of them that run on the fixture `lag1` stop at `KeyError: 'lag1'`, since that recipe comes with Step 3), the 13 forms are not refused, the 11 cases of `tests/test_retention_words.py` that put a sentence to its interval, its segment, its cell or a written `mix effect` fail for the same reason, and both replays exit with status 4 because the old checks refuse the retention sentences of the draft. The three cases of the looks numbers pass here for the old reason (no range entry is cited, so the phrase is refused for that), and the cases of a withheld end and of a quoted brief pass because the old code reads neither. The 27 rows of `retention_words.json` that pass are the ones that the checks of the earlier tasks already decide (the metric of D5, the verdict words of D14, the battery rows) and the ones that must stay allowed; the guard of the counts passes, since the data files exist.
+---
+> This is the right failure: the checks do not yet read a frame slot, an installs clause, a mix or rate word or a retention age, so the slot cases get another problem (a figure, a date, or `no frame of D13 stands`) or none, and not the `D13 frame slot` that they assert, a sentence of the age 7 that writes `D1` is met, the 45 rows that fail are the ones whose rule is new (4 of `contrast.json`, 26 of `retention_words.json` and 15 of `reasons.json`; the two of `retention_words.json` that run on the fixture `lag1` stop at `KeyError: 'lag1'`, and the three of `reasons.json` that run on `named_marker` or `noinstalls` at the same error, since those recipes come with Step 3), the 13 forms are not refused, the 11 cases of `tests/test_retention_words.py` that put a sentence to its interval, its segment, its cell or a written `mix effect` fail for the same reason, and both replays exit with status 4 because the old checks refuse the retention sentences of the draft. The three cases of the looks numbers pass here for the old reason (no range entry is cited, so the phrase is refused for that), and the cases of a withheld end and of a quoted brief pass because the old code reads neither. The 27 rows of `retention_words.json` that pass are the ones that the checks of the earlier tasks already decide (the metric of D5, the verdict words of D14, the battery rows) and the ones that must stay allowed; the guard of the counts passes, since the data files exist. Eight rows of `reasons.json` pass here: the three that put an investigation in its frame for a segment other than iOS (the old check reads no text, so they pass before and after), the refusal of `the installs of the scope were not read` on `weekcohorts` (the old check refuses it too, with the same first words), and the four rows of condition 7, which pass for another reason, because the harness of T18 reads a fifth word of a prior as `dropped` and leaves the sentence out; with the harness of Step 3 that writes it, they are red against the old check and green against the new.
+3693c5475
+< `verify_binding.py` reads four more things from the entries. The F5 frame `has <series> installs retaining <rate>% at D<n> from <date> against <rate>% in the <N> days before` is compared slot by slot with the `contrast` entry of the event at that age. The installs clause of an event filter is compared with what the ledger holds for the series of the frame: the statement where its days are read, `daily` where only its weeks are, `none` where it has no installs entry. A statement is read slot by slot against those entries, in the filter, in a sentence of its own and in the clause of a product action: its percent (with the sign of its verb) against `change_pct`, its days below or above the base week against `days_below_base` or `days_above_base`, the days of the window against the `length_days` of the window and its first day against `first_day_below_base` or `first_day_above_base`; the series is not read from the words, because D5 already refuses a segment that is not the declared one. A sentence that quotes a rate or a mix effect, or writes `mix effect` or `rate effect` (in the plural and in any case; the words of the brief that a premise sentence quotes are not its own), cites both effects of one split, names the dimension and says `marginal` (D10); `audience`, `mix shift` and `shifted toward` or `shifted towards` cite the two shares of the declared segment, the last needs a rising share, and the reversal form `although the rate rose in both <noun>` cites the overall change, both effects, the `reversal` entry reading yes and the rate term of every segment, whose direction agrees with the word (the rate terms are exempt from the segment rule). A sentence that declares an age and is about a retention metric that the ledger defines, or cites a contrast entry whatever metric it declares (the contrast entries carry no metric), cites the definition entry, writes the age it declares as `D<N>` and no other age, and writes no age in another form (D19): a sentence that writes `D7` for the age 1, writes no `D<n>` (`Next-day`, `d1`, `W1`, nothing), writes two ages or writes `N-day` is refused. A sentence that cites an installs, relation or event entry is not a retention sentence for that reason: sentences of other metrics cite those entries. `verify_claims.py` adds the class of mix and rate (read before the compounds `mix effect` and `rate effect` are removed, so that `no mix effect` is still refused, in a sentence that cites an effect or writes one of those two compounds), the two forms that only a hypothesis may use, the registered phrases (the reversal form, `distinguishable from sampling noise` with its negation, `binomial noise only`), the rule that the first two need the interval entries of the declared segment, the looks and `binomial noise only` and are refused beside a contrast, and the rule that the interval and its cell must say what the wording says: `distinguishable` needs both ends of the interval on one side of 0 and the negation needs it to hold 0 (the printed text of the ends decides, as the gate that reads the interval does), and neither stands where the retention cell of the interval is provisional or not yet observable. `K of M looks exceeded` is allowed on the looks entries alone, with K the looks k and M the looks m. `draft.py` says the same in the prompt, and `tests/rules_harness.py` computes the gates again from the ledger that a ledger recipe gives and writes their `gate` entries again, which is what lets the rows that T35 left out run. A recipe may name the headline of the header that the gates read it under (`headline` of a `LedgerRecipe`), and the recipe `ratio` names `retention`: the harness then gives the header that headline and the metric of its retention table, since the gates read the range from the header, and without it `ratio` would keep the breakdown headline of its base and close every event at condition 3 (`the scope's share was not read`), where the contract's table of fixtures says `closed: relations are computed for additive headlines`.
+---
+> `verify_binding.py` reads four more things from the entries. The F5 frame `has <series> installs retaining <rate>% at D<n> from <date> against <rate>% in the <N> days before` is compared slot by slot with the `contrast` entry of the event at that age. The installs clause of an event filter is compared with what the ledger holds for the series of the frame: the statement where its days are read, `daily` where only its weeks are, `none` where it has no installs entry. A statement is read slot by slot against those entries, in the filter, in a sentence of its own and in the clause of a product action: its percent (with the sign of its verb) against `change_pct`, its days below or above the base week against `days_below_base` or `days_above_base`, the days of the window against the `length_days` of the window and its first day against `first_day_below_base` or `first_day_above_base`; the series is not read from the words, because D5 already refuses a segment that is not the declared one. A sentence that quotes a rate or a mix effect, or writes `mix effect` or `rate effect` (in the plural and in any case; the words of the brief that a premise sentence quotes are not its own), cites both effects of one split, names the dimension and says `marginal` (D10); `audience`, `mix shift` and `shifted toward` or `shifted towards` cite the two shares of the declared segment, the last needs a rising share, and the reversal form `although the rate rose in both <noun>` cites the overall change, both effects, the `reversal` entry reading yes and the rate term of every segment, whose direction agrees with the word (the rate terms are exempt from the segment rule). A sentence that declares an age and is about a retention metric that the ledger defines, or cites a contrast entry whatever metric it declares (the contrast entries carry no metric), cites the definition entry, writes the age it declares as `D<N>` and no other age, and writes no age in another form (D19): a sentence that writes `D7` for the age 1, writes no `D<n>` (`Next-day`, `d1`, `W1`, nothing), writes two ages or writes `N-day` is refused. A sentence that cites an installs, relation or event entry is not a retention sentence for that reason: sentences of other metrics cite those entries. `verify_claims.py` adds the class of mix and rate (read before the compounds `mix effect` and `rate effect` are removed, so that `no mix effect` is still refused, in a sentence that cites an effect or writes one of those two compounds), the two forms that only a hypothesis may use, the registered phrases (the reversal form, `distinguishable from sampling noise` with its negation, `binomial noise only`), the rule that the first two need the interval entries of the declared segment, the looks and `binomial noise only` and are refused beside a contrast, and the rule that the interval and its cell must say what the wording says: `distinguishable` needs both ends of the interval on one side of 0 and the negation needs it to hold 0 (the printed text of the ends decides, as the gate that reads the interval does), and neither stands where the retention cell of the interval is provisional or not yet observable. `K of M looks exceeded` is allowed on the looks entries alone, with K the looks k and M the looks m. `draft.py` says the same in the prompt, with the frame of an investigation (see below), and `tests/rules_harness.py` computes the gates again from the ledger that a ledger recipe gives and writes their `gate` entries again, which is what lets the rows that T35 left out run. A recipe may name the headline of the header that the gates read it under (`headline` of a `LedgerRecipe`), and the recipe `ratio` names `retention`: the harness then gives the header that headline and the metric of its retention table, since the gates read the range from the header, and without it `ratio` would keep the breakdown headline of its base and close every event at condition 3 (`the scope's share was not read`), where the contract's table of fixtures says `closed: relations are computed for additive headlines`.
+6333a8116,8699
+> `verify_reasons.py` reads what D16 left to the typed fields. The text of an `investigate` sentence, in any section, is a frame and an observation: `Read the <source> for <segment>: <observation>`, with the source of the sentence's own check (its underscores as spaces: `release notes`, `sdk changelog`, `break location by age`) and the values of its segment (`iOS`, `iOS US` for a crossed cell, `the total` for all), or `Split the change by <dimension>: <observation>` for a `split_by`. Any other start, or nothing after the colon, gives `D16 investigation shape`, whatever the typed fields say; a sentence whose check is a product test or none is refused for that by the checks of D15, and not for its shape. Condition 7 counts a sentence only if its text is in that frame. Conditions 5 and 6 are read in the clauses after the first, each clause whole: the overlap counts and `the log may be incomplete` as clauses of their own, every phrase of `gate.unread` in a clause that says `could not be checked`, and, where a rival fits, the installs clause that the ledger allows for the scope of the event (the statement where the days of its series are read, `the daily installs of the scope were not read` where only its weeks are, `the installs of the scope were not read` where it holds no installs entry): the three clauses that the filter of an event reads, with the rule written again here from the ledger, since the filter reads the entries that its sentence cites. The first clause of a free-text action stays free, as the contract has it, and is read only by the figures, the cites and the word classes. The marker scan of a free-text action leaves out the log's own name of the event, so that an event named `iOS 3.4 to improve onboarding` can be written about, and reads every other word of the clause.
+> 
+> <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py -->
+> ```python
+> """Check 6: reasons and actions. A hypothesis is typed as the cause table says, a typed field
+> stands only in its place, and an action is one that the gates allow and is typed as its kind
+> needs.
+> 
+> D15: the text of a sentence of `reasons` is `<subject> is one hypothesis for <object>.`, one phrase
+> on each side of the frame and no second clause, so that no other claim stands in it; a hypothesis
+> has a cause kind, a check that investigates (split, break location, audit or read a source of that
+> kind, never a product test) and a `predicts` that its cause kind allows; an acquisition declares no
+> event, any other cause kind declares an event of its own kind, and an instrumentation hypothesis
+> declares an event that admits one; a reason has no frame of the lag (it has no frame at all). D15
+> placement: `check` stands in a hypothesis and in the `split_by` investigation, `predicts` in a
+> hypothesis, `cause_kind` in a hypothesis and in an action.
+> D16: the action is among those the gates allow; a `split_by` investigation is kind `describes` with
+> `cause_kind` and `predicts` none, every other investigation is a hypothesis, and after
+> `definition_or_tracking_change` failed only an audit and a read of a source investigate; the actions
+> that ask for data, mend it or monitor take no cause kind and no expectation. The text of an
+> `investigate` sentence, in any section, is its frame and an observation: `Read the <source> for
+> <segment>: <observation>` (the source of its own check, its own segment), or `Split the change by
+> <dimension>: <observation>`, so that no product action stands in a sentence that no gate reads.
+> 
+> D16, product actions: a `run_check` and a `product_action` declare an event whose gate is open
+> (the state of a closed one is the fault, with the failed condition named) and cite the gate entries
+> of that event. Of its seven conditions the gate decided 1 to 4 and 6; the sentence holds 5 (the
+> overlap counts, L and `the log may be incomplete`, the cites that print them) and names each phrase
+> of `gate.unread`, each in a clause after the first (the first clause of a free-text action is free),
+> and the report holds 7: an `investigate` sentence in the frame above for every rival whose
+> distinguishing prediction is not `does_not_fit`, of the rival's cause kind, for the event's
+> segment, reading a source of that kind. The recommendations are printed in the order of their
+> actions, so an `investigate` sentence of the report always stands before a product action; the
+> check is run again on the kept set after every drop (`run_draft`), so an investigation that was
+> dropped takes the action that rests on it with it. A typed `run_check` tests an event kind that the
+> cause table offers its check, is written in the shape of its check, with the new players of its
+> segment as its scope and only frames and statements after its first `;`, and its `expect` repeats
+> the figures it writes, holds its own metric and segment and the relation of its check, and is
+> `none` in every field that no line reads; a free-text action is kind `acts`, has no typed test,
+> names its event once in its first clause, holds none of the markers of `ACT_MARKERS` (looked for as
+> the words of check 4 are, in every reading of the text, but in the event's name, which is the
+> log's), and every other clause is one frame or one statement in its whole shape: F3, which cites
+> `relation.lag_start` and is read as a sentence about the event is, the overlap counts, `the log may
+> be incomplete`, the installs clause that the ledger allows (the statement, `the daily installs of
+> the scope were not read` or `the installs of the scope were not read`, as the filter of D13 has
+> it), or what could not be checked. A problem line starts with the words that name its fault,
+> which the rows of the rules assert.
+> """
+> 
+> from __future__ import annotations
+> 
+> import re
+> from dataclasses import dataclass
+> from typing import Final, cast
+> 
+> from analyst_iv_diagnose.draft import ACT_MARKERS, ClosedSets, DraftReport, Expect, Sentence
+> from analyst_iv_diagnose.gates import ACTION_RULES, EventGate, Gates
+> from analyst_iv_diagnose.hypotheses import (
+>     CAUSE_TABLE,
+>     PRODUCT_CHECKS,
+>     UNREAD_PHRASES,
+>     CauseRow,
+>     admits_instrumentation,
+>     cause_kind_of,
+> )
+> from analyst_iv_diagnose.ledger import Ledger
+> from analyst_iv_diagnose.locations import Location, family_of, parse
+> from analyst_iv_diagnose.parameters import EVENT_KINDS, EventKind
+> from analyst_iv_diagnose.problems import Problem
+> from analyst_iv_diagnose.quality import SHORT_NAMES
+> from analyst_iv_diagnose.verify_binding import INSTALLS, LAG_WORDS, lag_frame, squeezed
+> from analyst_iv_diagnose.verify_claims import _pattern, _readings
+> 
+> _PLAIN_ACTIONS: Final = ("provide_data", "rerun_when_complete", "fix_tracking", "monitor")
+> _PRODUCT_ACTIONS: Final = ("run_check", "product_action")
+> _SHARED_TESTS: Final = ("holdout", "ramp", "experiment")  # the checks that hold a share out
+> _FIGURES: Final = ("within_days", "share_percent", "duration_weeks")  # the figures of an `expect`
+> _MARKERS: Final = tuple((marker, _pattern((marker,))) for marker in ACT_MARKERS)
+> # The statements of an action, each a whole clause: the counts (the one template that the clause
+> # is checked against and is told to be written as), the log and what could not be checked.
+> _COUNTS: Final = "other listed events within {} days of the onset: {}, {} of them in its scope"
+> _COUNTS_SHAPE: Final = re.compile(_COUNTS.replace("{}", "[0-9]+"))
+> _INCOMPLETE: Final = "the log may be incomplete"
+> _UNCHECKED: Final = "could not be checked"
+> # The two clauses of the installs that read nothing, by what the ledger holds of the scope's
+> # installs (the statement itself is the third: D13's filter reads the same three).
+> _NOT_READ: Final = {
+>     "daily": "the daily installs of the scope were not read",
+>     "none": "the installs of the scope were not read",
+> }
+> # What that statement names: a check by its short name, or a phrase that says what was not read.
+> _NAMES: Final = tuple(sorted((*SHORT_NAMES.values(), *UNREAD_PHRASES), key=len, reverse=True))
+> _GLUE: Final = re.compile(r"(?:[\s,]|\band\b)*")
+> _FRAME: Final = " is one hypothesis for "
+> # What opens a second clause: a semicolon, a colon, or a comma or full stop that no digit follows
+> # (`1,234` and `12.07` are one figure, and `iOS 3.4` is one name).
+> _CLAUSE: Final = re.compile(r"[;:]|[,.](?!\d)")
+> _Line = tuple[str, str]
+> 
+> 
+> @dataclass(frozen=True)
+> class _Logged:
+>     """An event of the change log as its description entry writes it."""
+> 
+>     kind: EventKind
+>     text: str
+> 
+> 
+> def _log(ledger: Ledger) -> dict[str, _Logged]:
+>     """The events of the log by id: `ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new
+>     tutorial and SDK update` is a release whose text is the last field."""
+>     found: dict[str, _Logged] = {}
+>     for entry in ledger:
+>         if family_of(entry.location) != "event":
+>             continue
+>         keys = parse(entry.location).keys
+>         fields = entry.text.split(" | ")
+>         if keys["stat"] == "description" and len(fields) >= 4 and fields[2] in EVENT_KINDS:
+>             found[keys["ev"]] = _Logged(kind=cast(EventKind, fields[2]), text=fields[-1])
+>     return found
+> 
+> 
+> def _investigates(row: CauseRow, verb: str, source: str) -> bool:
+>     """Whether the cause table lists this check among the investigations of the cause kind."""
+>     return (
+>         (verb == "split_by" and row.split_by)
+>         or (verb == "break_location_by_age" and row.break_location_by_age)
+>         or (verb == "read_source" and source in row.read_sources)
+>         or (verb == "instrumentation_audit" and source in row.audit_sources)
+>     )
+> 
+> 
+> def _event(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
+>     """The event a hypothesis declares: none for an acquisition, an event that admits it for
+>     instrumentation, an event of its own cause kind for every other."""
+>     cause = sentence.cause_kind
+>     event = log.get(sentence.event) if sentence.event else None
+>     if cause == "acquisition":
+>         return [("D15", "acquisition declares no event")] if sentence.event else []
+>     if cause == "instrumentation":
+>         admitted = event is not None and (
+>             cause_kind_of(event) == "instrumentation" or admits_instrumentation(event)
+>         )
+>         if admitted:
+>             return []
+>         said = "instrumentation needs an event of kind tracking_change or definition_change, "
+>         return [("D15", said + "or one whose text holds an instrumentation word")]
+>     if sentence.event is None:
+>         return [("D15", f"cause kind {cause} declares an event")]
+>     if event is not None and cause_kind_of(event) != cause:
+>         said = f"cause kind {cause} does not match the event {sentence.event}, "
+>         return [("D15", said + f"whose cause kind is {cause_kind_of(event)}")]
+>     return []
+> 
+> 
+> def _shape(sentence: Sentence) -> list[_Line]:
+>     """D15: the text is `<subject> is one hypothesis for <object>.` and no more: both phrases are
+>     there, neither holds the frame again or a second clause, and a full stop ends the text."""
+>     subject, _, rest = sentence.text.strip().partition(_FRAME)
+>     phrases = (subject, rest.removesuffix("."))
+>     shaped = rest.endswith(".") and all(
+>         phrase.strip() and _FRAME not in phrase and not _CLAUSE.search(phrase) for phrase in phrases
+>     )
+>     said = "shape: write `<subject> is one hypothesis for <object>.` with a subject, an object "
+>     return [] if shaped else [("D15", said + "and no second clause")]
+> 
+> 
+> def _label(segment: str | None) -> str:
+>     """How a frame names a segment: its values (`iOS` for `platform=iOS`, `iOS US` for a crossed
+>     cell) and `the total` for `all`."""
+>     values = [pair.partition("=")[2] for pair in (segment or "all").split(";") if "=" in pair]
+>     return " ".join(values) or "the total"
+> 
+> 
+> def _investigation(sentence: Sentence) -> list[_Line]:
+>     """D16: the text of an `investigate` sentence is `Read the <source> for <segment>:
+>     <observation>` (the source of its own check, with its underscores as spaces, and its own
+>     segment) or, for a `split_by` investigation, `Split the change by <dimension>: <observation>`,
+>     with something after the colon. A check that is none, or no investigation, is refused on its
+>     own account."""
+>     verb, _, source = (sentence.check or "").partition(" ")
+>     if verb == "split_by":
+>         head = f"Split the change by {source}"
+>     elif sentence.check is None or verb in PRODUCT_CHECKS:
+>         return []
+>     else:
+>         head = f"Read the {(source or verb).replace('_', ' ')} for {_label(sentence.segment)}"
+>     text = squeezed(sentence.text)
+>     if text.startswith(f"{head}: "):
+>         return []
+>     return [("D16", f"investigation shape: write `{head}: <observation>`")]
+> 
+> 
+> def _reason(sentence: Sentence, log: dict[str, _Logged]) -> list[_Line]:
+>     """D15: the text of a reason and the typed fields of a hypothesis, read against the row of
+>     its cause kind."""
+>     lines = _shape(sentence) if sentence.section == "reasons" else []
+>     if sentence.section == "reasons" and LAG_WORDS.search(squeezed(sentence.text)):
+>         said = "frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on "
+>         lines.append(("D15", said + "the onset day of` stand in a sentence about an event"))
+>     verb, _, source = (sentence.check or "").partition(" ")
+>     if sentence.check is None:
+>         lines.append(("D15", "a hypothesis needs a check: the investigation that would test it"))
+>     elif verb in PRODUCT_CHECKS:
+>         where = "reasons" if sentence.section == "reasons" else "an investigation"
+>         lines.append(("D15", f"product check in {where}: {verb} tests the product, not the reason"))
+>     if sentence.cause_kind is None:
+>         return [*lines, ("D15", "a hypothesis needs a cause kind")]
+>     row = CAUSE_TABLE[sentence.cause_kind]
+>     if sentence.predicts is not None and sentence.predicts not in row.predicts:
+>         lines.append(
+>             (
+>                 "D15",
+>                 f"predicts {sentence.predicts} is not allowed for cause kind {sentence.cause_kind}",
+>             )
+>         )
+>     if sentence.check and verb not in PRODUCT_CHECKS and not _investigates(row, verb, source):
+>         lines.append(
+>             (
+>                 "D15",
+>                 f"check {sentence.check} is not an investigation of cause kind "
+>                 f"{sentence.cause_kind}",
+>             )
+>         )
+>     return [*lines, *_event(sentence, log)]
+> 
+> 
+> def _placement(sentence: Sentence) -> list[_Line]:
+>     """D15 placement: a typed field stands only where the sentence kinds put it."""
+>     investigation = (
+>         sentence.action == "investigate"
+>         and sentence.kind == "describes"
+>         and (sentence.check or "").startswith("split_by ")
+>     )
+>     hypothesis = sentence.kind == "hypothesis"
+>     lines: list[_Line] = []
+>     if sentence.check is not None and not (hypothesis or investigation):
+>         said = "placement: `check` stands only in a hypothesis and in a split_by investigation"
+>         lines.append(("D15", said))
+>     if sentence.predicts is not None and not hypothesis:
+>         lines.append(("D15", "placement: `predicts` stands only in a hypothesis"))
+>     if sentence.cause_kind is not None and not hypothesis and sentence.action is None:
+>         lines.append(("D15", "placement: `cause_kind` stands only in a hypothesis and an action"))
+>     return lines
+> 
+> 
+> def _action(sentence: Sentence, gates: Gates) -> list[_Line]:
+>     """D16: the action is allowed by the gates and typed as its kind needs."""
+>     action = sentence.action
+>     if action is None:
+>         return []
+>     lines: list[_Line] = []
+>     if action not in gates.actions:
+>         allows = ", ".join(gates.actions) or "none"
+>         said = f"action {action} is not allowed: it needs {ACTION_RULES[action]}; "
+>         lines.append(("D16", said + f"this run allows {allows}"))
+>     if action in _PLAIN_ACTIONS and (sentence.cause_kind or sentence.expect):
+>         lines.append(
+>             ("D16", f"the typed fields of {action} are none: no cause kind, no expectation")
+>         )
+>     if action == "investigate":
+>         verb = (sentence.check or "").partition(" ")[0]
+>         if verb == "split_by":
+>             if sentence.kind != "describes" or sentence.cause_kind or sentence.predicts:
+>                 said = (
+>                     "a split_by investigation is kind describes with cause_kind and predicts none"
+>                 )
+>                 lines.append(("D16", said))
+>         elif sentence.kind != "hypothesis":
+>             said = "an investigation that is not a split_by is a hypothesis with its cause kind"
+>             lines.append(("D16", said))
+>         changed = any(
+>             check.name == "definition_or_tracking_change" and check.state == "failed"
+>             for check in gates.checks
+>         )
+>         if changed and verb not in ("instrumentation_audit", "read_source"):
+>             said = "after a failed definition_or_tracking_change only instrumentation_audit and "
+>             lines.append(("D16", said + "read_source investigate"))
+>     return lines
+> 
+> 
+> def _cited(sentence: Sentence, ledger: Ledger) -> list[tuple[Location, str]]:
+>     """The location and the text of each entry that the sentence cites, but the entries of the
+>     brief, which have no place in the grammar."""
+>     entries = (ledger.get(cite) for cite in sentence.distinct_cites)
+>     return [
+>         (parse(entry.location), entry.text)
+>         for entry in entries
+>         if entry is not None and family_of(entry.location) is not None
+>     ]
+> 
+> 
+> def _stands(cited: list[tuple[Location, str]], kind: str, stat: str, **keys: str) -> str | None:
+>     """The text of the cited entry of this kind, statistic and keys, or None when none is cited."""
+>     for location, text in cited:
+>         if location.kind == kind and location.keys["stat"] == stat:
+>             if all(location.keys.get(key) == value for key, value in keys.items()):
+>                 return text
+>     return None
+> 
+> 
+> def _relation(
+>     sentence: Sentence, cited: list[tuple[Location, str]], related: set[str]
+> ) -> list[_Line]:
+>     """D13: a sentence that declares an event cites an entry of the event's relation, when the
+>     ledger holds one."""
+>     event = sentence.event
+>     if event is None or event not in related:
+>         return []
+>     if any(location.kind == "relation" and location.keys["ev"] == event for location, _ in cited):
+>         return []
+>     return [("D13", f"the event's relation is not cited: cite an entry of the relation of {event}")]
+> 
+> 
+> def _scope(segment: str | None) -> str:
+>     """The players that a share is held out of: `new iOS players` for the segment `platform=iOS`
+>     and `new players` for the segment `all`."""
+>     values = [pair.partition("=")[2] for pair in (segment or "").split(";") if "=" in pair]
+>     return " ".join(("new", *values, "players"))
+> 
+> 
+> def _unchecked(clause: str) -> bool:
+>     """`<what>, <what> and <what> could not be checked`, then perhaps `, and <phrase>`: the clause
+>     is names (of checks, or the phrases of what was not read), `could not be checked` once, and
+>     commas and `and`, and nothing else."""
+>     rest, named = clause, 0
+>     for phrase in _NAMES:
+>         rest, found = re.subn(rf"(?<!\w){re.escape(phrase)}(?!\w)", " ", rest)
+>         named += found
+>     return (
+>         named > 0
+>         and rest.count(_UNCHECKED) == 1
+>         and _GLUE.fullmatch(rest.replace(_UNCHECKED, " ")) is not None
+>     )
+> 
+> 
+> def _installs_allowed(gate: EventGate, ledger: Ledger) -> str:
+>     """The clause of the installs that the ledger allows for the scope of the event, as the filter
+>     of D13 reads it: `statement` where the days of the series are read (an entry of its first day
+>     on a side), `daily` where only its weeks are, `none` where the ledger holds no entry of it."""
+>     held = [parse(e.location).keys for e in ledger if family_of(e.location) == "installs"]
+>     stats = {keys["stat"] for keys in held if keys["seg"] == gate.scope}
+>     if stats & {"first_day_below_base", "first_day_above_base"}:
+>         return "statement"
+>     return "daily" if stats else "none"
+> 
+> 
+> def _statements(
+>     clauses: list[str],
+>     sentence: Sentence,
+>     gate: EventGate,
+>     ledger: Ledger,
+>     cited: list[tuple[Location, str]],
+>     label: str,
+> ) -> list[_Line]:
+>     """D16: every clause after the first part of an action is one frame or one statement, in its
+>     whole shape. F3 is read as a sentence about the event is (and the lag is cited); the others are
+>     the counts of the other listed events, `the log may be incomplete`, the installs clause that the
+>     ledger allows and what could not be checked (`_holds` sees that every phrase of `gate.unread`
+>     is named)."""
+>     installs = f"{gate.scope.partition('=')[2]} installs "
+>     not_read = _NOT_READ.get(_installs_allowed(gate, ledger))
+>     lines: list[_Line] = []
+>     for clause in clauses:
+>         text = squeezed(clause).removesuffix(".")
+>         lag = lag_frame(sentence, ledger, gate.ev, text)
+>         if lag is not None:
+>             lines += lag
+>             if _stands(cited, "relation", "lag_start", ev=gate.ev) is None:
+>                 said = f"{label}: the lag is not cited: cite relation.lag_start of {gate.ev}"
+>                 lines.append(("D16", said))
+>         elif not (
+>             _COUNTS_SHAPE.fullmatch(text)
+>             or text == _INCOMPLETE
+>             or (text.startswith(installs) and INSTALLS.fullmatch(text))
+>             or text == not_read
+>             or _unchecked(text)
+>         ):
+>             lines.append(("D16", f"{label}: a clause that is no frame or statement: {clause!r}"))
+>     return lines
+> 
+> 
+> def _run_check(
+>     sentence: Sentence,
+>     check: str,
+>     expect: Expect,
+>     gate: EventGate,
+>     ledger: Ledger,
+>     cited: list[tuple[Location, str]],
+> ) -> list[_Line]:
+>     """D16: a typed `run_check` is written `Run a <check> of <event name> for <share>% of <scope>
+>     for <weeks> weeks` (a check that holds a share out; the scope is the new players of the
+>     sentence's segment) or `Run a <check> of <event name> and read the move within <days> days`,
+>     then `;` and its statements, each a frame or a statement. Its `expect` repeats the figures it
+>     writes, holds the sentence's own metric and segment and the relation of its check, and is
+>     `none` in every figure that no line reads."""
+>     text = sentence.text
+>     head = f"Run a {check} of {gate.name}"
+>     if check in _SHARED_TESTS:
+>         scope = _scope(sentence.segment)
+>         form = f"{head} for <share>% of {scope} for <weeks> weeks"
+>         shape = rf"{re.escape(head)} for (\d+)% of {re.escape(scope)} for (\d+) weeks"
+>         read, relation = ("share_percent", "duration_weeks"), "none"
+>     else:
+>         form = f"{head} and read the move within <days> days"
+>         shape = rf"{re.escape(head)} and read the move within (\d+) days"
+>         read, relation = ("within_days",), "inside_range"
+>     found = re.match(rf"{shape}(?=;|\Z)", text)
+>     if not found:
+>         return [("D16", f"shape: write `{form}`, then `;` and its statements")]
+>     wanted = {
+>         "metric": sentence.metric or "none",
+>         "segment": sentence.segment or "none",
+>         "relation": relation,
+>         **{field: "none" for field in _FIGURES if field not in read},
+>     }
+>     written, expected = found.groups(), tuple(getattr(expect, field) for field in read)
+>     lines: list[_Line] = []
+>     if written != expected:
+>         lines.append(("D16", f"expect figure: the sentence writes {written}, expect {expected}"))
+>     lines += [
+>         ("D16", f"expect {field}: it holds {getattr(expect, field)}, write {value}")
+>         for field, value in wanted.items()
+>         if getattr(expect, field) != value
+>     ]
+>     clauses = [clause.strip() for clause in text[found.end() :].split(";")[1:]]
+>     return [*lines, *_statements(clauses, sentence, gate, ledger, cited, "typed test")]
+> 
+> 
+> def _holds(
+>     sentence: Sentence, gate: EventGate, cited: list[tuple[Location, str]], ledger: Ledger
+> ) -> list[_Line]:
+>     """Conditions 5 and 6, which the sentence holds: the cites that print the overlap counts, L and
+>     the caveat, and, each as a clause after the first (the first clause of a free-text action is
+>     free, and would say anything), the counts and `the log may be incomplete`, the installs clause
+>     that the ledger allows when a rival fits, and every phrase of `gate.unread` in the clause that
+>     says what could not be checked."""
+>     overlaps = _stands(cited, "relation", "overlaps", ev=gate.ev)
+>     in_scope = _stands(cited, "relation", "overlaps_in_scope", ev=gate.ev)
+>     days = _stands(cited, "parameters", "value", name="L")
+>     clauses = [squeezed(clause).removesuffix(".") for clause in sentence.text.split(";")[1:]]
+>     lines: list[_Line] = []
+>     if None in (overlaps, in_scope, days) or _stands(cited, "coverage", "caveat") is None:
+>         said = "condition 5: cite relation.overlaps and relation.overlaps_in_scope of the event, "
+>         lines.append(("D16", said + "parameters.L and coverage.caveat"))
+>     else:
+>         counts = _COUNTS.format(days, overlaps, in_scope)
+>         if counts not in clauses:
+>             lines.append(("D16", f"condition 5: state `{counts}`"))
+>     if _INCOMPLETE not in clauses:
+>         lines.append(("D16", f"condition 5: say that {_INCOMPLETE}"))
+>     if any(rival.fit.state == "fits" for rival in gate.rivals):
+>         segment = gate.scope.partition("=")[2]
+>         not_read = _NOT_READ.get(_installs_allowed(gate, ledger))
+>         if not any(
+>             clause == not_read
+>             or (clause.startswith(f"{segment} installs ") and INSTALLS.fullmatch(clause))
+>             for clause in clauses
+>         ):
+>             written = f"{segment} installs ..." if not_read is None else not_read
+>             lines.append(("D16", f"installs statement: a rival fits, so write `{written}`"))
+>     unchecked = [clause for clause in clauses if _unchecked(clause)]
+>     lines += [
+>         ("D16", f"condition 6: name `{phrase}` as not checked, in the words of gate.unread")
+>         for phrase in gate.unread
+>         if not any(phrase in clause for clause in unchecked)
+>     ]
+>     return lines
+> 
+> 
+> def _order(gate: EventGate, report: DraftReport) -> list[_Line]:
+>     """Condition 7: for every rival whose distinguishing prediction is not `does_not_fit`, an
+>     `investigate` sentence of the rival's cause kind, for the event's segment, that reads a source
+>     registered for that kind, in the frame of an investigation (a `split_by` cannot, nor another
+>     segment's investigation, nor a sentence that is no `Read the <source> for <segment>:`)."""
+>     lines: list[_Line] = []
+>     for rival in gate.rivals:
+>         if rival.fit.state == "does_not_fit":
+>             continue
+>         reads = [f"read_source {source}" for source in rival.sources]
+>         discharged = any(
+>             other.action == "investigate"
+>             and other.cause_kind == rival.cause_kind
+>             and other.segment == gate.scope
+>             and other.check in reads
+>             and not _investigation(other)
+>             for other in report.sentences
+>         )
+>         if not discharged:
+>             said = f"condition 7: an investigate sentence of cause kind {rival.cause_kind} for "
+>             lines.append(("D16", said + f"{gate.scope} that reads {' or '.join(rival.sources)}"))
+>     return lines
+> 
+> 
+> def _free_text(
+>     sentence: Sentence, gate: EventGate, ledger: Ledger, cited: list[tuple[Location, str]]
+> ) -> list[_Line]:
+>     """D16, free text: no typed test; the first clause names the event once, no clause holds a
+>     marker of what the action is for, and every other clause is a frame or a statement."""
+>     lines: list[_Line] = []
+>     if sentence.check or sentence.predicts or sentence.expect:
+>         lines.append(("D16", "free text: check, predicts and expect are none"))
+>     first, *rest = (clause.strip() for clause in sentence.text.split(";"))
+>     if first.count(gate.name) != 1:
+>         lines.append(("D16", f"free text: the first clause names the event once, as {gate.name}"))
+>     plains = _readings(sentence.text.replace(gate.name, " "))  # the log's own name is no marker
+>     lines += [
+>         ("D16", f"free text: relative or purpose marker `{marker}`")
+>         for marker, pattern in _MARKERS
+>         if any(pattern.search(plain) for plain in plains)
+>     ]
+>     return [*lines, *_statements(rest, sentence, gate, ledger, cited, "free text")]
+> 
+> 
+> def _product(
+>     sentence: Sentence, report: DraftReport, ledger: Ledger, gates: Gates, log: dict[str, _Logged]
+> ) -> list[_Line]:
+>     """D16: a typed `run_check` or a free-text `product_action` for an event whose gate is open;
+>     for one that is closed, the state of its gate is the fault."""
+>     if sentence.event is None:
+>         return [("D16", "a product action declares an event of the log")]
+>     gate = next(held for held in gates.events if held.ev == sentence.event)
+>     if not gate.open:
+>         return [("D16", gate.state.removeprefix("closed at ").removeprefix("closed: "))]
+>     cited = _cited(sentence, ledger)
+>     lines: list[_Line] = []
+>     event = log[gate.ev]
+>     kind = cause_kind_of(event)
+>     if sentence.cause_kind != kind:
+>         said = f"cause kind of {gate.ev} is {kind}, not {sentence.cause_kind}"
+>         lines.append(("D16", said))
+>     if not all(_stands(cited, "gate", stat, ev=gate.ev) for stat in ("state", "unread")):
+>         said = "the event's gate entry is not cited: cite gate.state and gate.unread"
+>         lines.append(("D16", said))
+>     if sentence.action == "run_check":
+>         check, expect = sentence.check, sentence.expect
+>         if sentence.kind == "hypothesis" and check in PRODUCT_CHECKS and expect:
+>             if event.kind not in CAUSE_TABLE[kind].product_checks.get(check, ()):
+>                 lines.append(("D16", f"the check {check} does not test a {event.kind}"))
+>             lines += _run_check(sentence, check, expect, gate, ledger, cited)
+>         else:
+>             lines.append(("D16", "a run_check is a hypothesis with a product check and an expect"))
+>     elif sentence.kind != "acts":
+>         lines.append(("D16", "free-text action is kind acts"))
+>     else:
+>         lines += _free_text(sentence, gate, ledger, cited)
+>     return [*lines, *_holds(sentence, gate, cited, ledger), *_order(gate, report)]
+> 
+> 
+> def check_reasons(
+>     report: DraftReport, ledger: Ledger, closed: ClosedSets, gates: Gates
+> ) -> tuple[Problem, ...]:
+>     """Return one Problem per violation of D13 (the relation), D15 and D16, each with where = the
+>     sentence id.
+> 
+>     `closed` is the signature of every check that reads the sets of the run; the log that a
+>     declared event is read from is the ledger's."""
+>     log = _log(ledger)
+>     related = {
+>         parse(entry.location).keys["ev"]
+>         for entry in ledger
+>         if family_of(entry.location) == "relation"
+>     }
+>     problems: list[Problem] = []
+>     for sentence in report.sentences:
+>         is_reason = sentence.kind == "hypothesis" and sentence.action in (None, "investigate")
+>         lines = [
+>             *_placement(sentence),
+>             *(_reason(sentence, log) if is_reason else []),
+>             *_action(sentence, gates),
+>             *(_investigation(sentence) if sentence.action == "investigate" else []),
+>             *_relation(sentence, _cited(sentence, ledger), related),
+>             *(
+>                 _product(sentence, report, ledger, gates, log)
+>                 if sentence.action in _PRODUCT_ACTIONS
+>                 else []
+>             ),
+>         ]
+>         problems += [
+>             Problem(code=code, where=sentence.id, message=message) for code, message in lines
+>         ]
+>     return tuple(problems)
+> ```
+> 
+6908c9274,9278
+<     "kind, declared for the event's segment) for every rival that its gate line lists. It cites "
+---
+>     "kind, declared for the event's segment) for every rival that its gate line lists; an "
+>     "investigate sentence, wherever it stands, reads `Read the <source> for <segment>: "
+>     "<observation>` (the source of its own check, written with spaces; <segment> as the values "
+>     "of its segment, `the total` for all) or, for a split_by, `Split the change by <dimension>: "
+>     "<observation>`, and orders no product action. A product action cites "
+7131,7132c9501,9503
+<     sentences as `[action, cause_kind, check, segment]` (a fifth word, `dropped`, leaves one
+<     out); both are context for a rule and are written with no other field in use."""
+---
+>     sentences as `[action, cause_kind, check, segment]` (a fifth word, `dropped`, leaves one out,
+>     and any other fifth word is its text, which is `Read the <source> for <segment>: x` else);
+>     both are context for a rule and are written with no other field in use."""
+7142,7143c9513,9517
+<     for action, cause_kind, check, segment, *dropped in row["prior"]:
+<         if not dropped:
+---
+>     for action, cause_kind, check, segment, *more in row["prior"]:
+>         if more != ["dropped"]:
+>             source = check.partition(" ")[2].replace("_", " ")
+>             values = [pair.partition("=")[2] for pair in segment.split(";") if "=" in pair]
+>             label = " ".join(values) or "the total"
+7147a9522
+>                     text=more[0] if more else f"Read the {source} for {label}: x",
+7198c9573
+< """The fixtures of the rules' rows: the case and its sixteen variants.
+---
+> """The fixtures of the rules' rows: the case and its eighteen variants.
+7326a9702,9711
+> def _named_marker() -> Data:
+>     """The case without retention, where ev5 is named `iOS 3.4 to improve onboarding`: a name that
+>     holds a purpose marker."""
+> 
+>     def renamed(text: str) -> str:
+>         return text.replace("iOS 3.4: new tutorial", "iOS 3.4 to improve onboarding: new tutorial")
+> 
+>     return Data(files=edited(_noretention().files, "changelog", renamed, _folder()))
+> 
+> 
+7353a9739
+>     "named_marker": _named_marker,
+7477a9864
+>     "noinstalls": LedgerRecipe(remove=(Where(families=("installs",)),)),
+7561a9949,9950
+> The harness writes the earlier investigations of a row (`prior`) in the frame, `Read the <source> for <segment>: x`, because a sentence that is no frame no longer discharges condition 7; a fifth word of a prior that is not `dropped` is its text, which is how a row puts a sentence that is not in the frame. `recipes.py` gets two fixtures for the new rows: `named_marker` (the log of the case with the iOS 3.4 release named `iOS 3.4 to improve onboarding`) and `noinstalls` (the ledger of the case without its installs entries); `weekcohorts`, which holds the installs of the weeks only, is the case of the `daily` clause.
+> 
+12937,12947c15326,15337
+< ........................................................................ [ 10%]
+< ........................................................................ [ 20%]
+< ........................................................................ [ 30%]
+< ........................................................................ [ 40%]
+< ........................................................................ [ 50%]
+< ........................................................................ [ 60%]
+< ........................................................................ [ 70%]
+< ........................................................................ [ 80%]
+< ........................................................................ [ 90%]
+< .................................................................        [100%]
+< 713 passed in 0.XXs
+---
+> ........................................................................ [  9%]
+> ........................................................................ [ 19%]
+> ........................................................................ [ 29%]
+> ........................................................................ [ 39%]
+> ........................................................................ [ 48%]
+> ........................................................................ [ 58%]
+> ........................................................................ [ 68%]
+> ........................................................................ [ 78%]
+> ........................................................................ [ 88%]
+> ........................................................................ [ 97%]
+> ................                                                         [100%]
+> 736 passed in 0.XXs
+12968c15358
+< $ ruff check src/analyst_iv_diagnose/draft.py src/analyst_iv_diagnose/verify_binding.py src/analyst_iv_diagnose/verify_claims.py tests/rules_harness.py tests/recipes.py tests/test_retention_words.py tests/test_retention_replay.py tests/test_completeness.py tests/test_event_frames.py tests/test_verify_claims.py tests/test_verify_binding.py tests/test_harness.py tests/test_table_72.py tests/test_log_pipeline.py tests/test_computed_table.py tests/test_tables.py tests/test_draft.py tests/test_gate_actions.py
+---
+> $ ruff check src/analyst_iv_diagnose/draft.py src/analyst_iv_diagnose/verify_binding.py src/analyst_iv_diagnose/verify_claims.py src/analyst_iv_diagnose/verify_reasons.py tests/rules_harness.py tests/recipes.py tests/test_retention_words.py tests/test_retention_replay.py tests/test_completeness.py tests/test_event_frames.py tests/test_verify_claims.py tests/test_verify_binding.py tests/test_harness.py tests/test_table_72.py tests/test_log_pipeline.py tests/test_computed_table.py tests/test_tables.py tests/test_draft.py tests/test_gate_actions.py
+12980,12981c15370,15373
+< The writers made **89 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 88 were refused by at least one test and 1 was refused by no test; the 1 is listed below with the reason given for it.
+< The changes are to D10 (both effects, the dimension, `marginal`, the words that ask for the shares, the sign of a share, and the reversal form's entry, direction word, rate terms and exemption), to D19 (the definition entry, the number of ages, the age written against the age declared, no age written, the `N-day` form, the metrics it applies to, the sentence that cites a contrast entry), to each slot of the contrast frame, to each of the three installs clauses and the series they are read for, to each figure of the installs statement (the percent and its sign, the side, the days, the window, the first day) and each place where the statement is read (the filter, a sentence of its own, a product action), to the class of mix and rate (read at all, before the compounds are removed, where an effect is cited or the sentence writes `mix effect` or `rate effect`, in each of the two words, the plural and any case, and not in the words of the brief that a premise sentence quotes), to the registered phrases and each condition of `distinguishable` (the cell, with and without the negation, the sign of each end of the interval, a withheld end, the segment of the interval entries and the hyphen of the negation), to the two hypothesis-only forms in either direction, to `shifted towards`, to the looks phrase without a range entry and each of its two numbers, to the `gate` entries that the harness writes after a ledger recipe, to the headline and the metric that the harness gives a header for a recipe that names a headline, and to the sentence of the prompt.
+---
+> The writers made **107 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. 106 were refused by at least one test and 1 was refused by no test; the 1 is listed below with the reason given for it.
+> The changes are to D10 (both effects, the dimension, `marginal`, the words that ask for the shares, the sign of a share, and the reversal form's entry, direction word, rate terms and exemption), to D19 (the definition entry, the number of ages, the age written against the age declared, no age written, the `N-day` form, the metrics it applies to, the sentence that cites a contrast entry), to each slot of the contrast frame, to each of the three installs clauses and the series they are read for, to each figure of the installs statement (the percent and its sign, the side, the days, the window, the first day) and each place where the statement is read (the filter, a sentence of its own, a product action), to the class of mix and rate (read at all, before the compounds are removed, where an effect is cited or the sentence writes `mix effect` or `rate effect`, in each of the two words, the plural and any case, and not in the words of the brief that a premise sentence quotes), to the registered phrases and each condition of `distinguishable` (the cell, with and without the negation, the sign of each end of the interval, a withheld end, the segment of the interval entries and the hyphen of the negation), to the two hypothesis-only forms in either direction, to `shifted towards`, to the looks phrase without a range entry and each of its two numbers, to the `gate` entries that the harness writes after a ledger recipe, to the headline and the metric that the harness gives a header for a recipe that names a headline, to the sentence of the prompt, and, for the reading of D16 in `verify_reasons.py`, to the frame of an investigation (read in every section and not only in `reasons`, at the start of the text, with the source of the sentence's own check, the segment of the sentence, something after the colon, and a `split_by` in its own frame), to the order rule counting only a sentence in that frame, to conditions 5 and 6 read in the clauses after the first (the counts, the incomplete log, the unread phrases), to the installs clause that the ledger allows (each of the two clauses that read nothing, the ledger that allows each, the statement, and the refusal of the clause that the ledger does not allow), to the marker scan that leaves out the name of the event and still reads the first clause, and to the prior sentences that the harness writes.
+> 
+> Two cases of `tests/test_event_frames.py` (the daily clause, the stated clause) were cut as redundant: the matrix of `tests/test_retention_words.py` puts the same clauses to three ledgers, and the change that lets any clause stand is refused by its `case-daily` row. The two rows of `retention_words.json` that refused the installs clause on `weekcohorts` and on `case` were cut for the same reason: they are the cells `weekcohorts-none` and `case-daily` of that matrix, and each of the four changes of the clause (none refused, `daily` and `none` swapped, `daily` never allowed, `none` never allowed) is still refused, by 7, 7, 4 and 3 tests (9, 8, 5 and 3 with the rows). The guard of the counts holds the Pass and the Fail rows and not their sum, which cannot fail alone. The change that does not write the `gate` entries again after a ledger recipe is refused by `tests/test_harness.py` and by no rule row, and so is the one that leaves the headline out of the recipe `ratio`; the one that gives the header the headline and not the metric is refused by three rule rows (`retention_words` 27, 39 and 40) and by no test of the harness. The change to the sentences of the prompt that teach the reversal form and the frame of an investigation is refused by no test: the test that repeated the sentences of the prompt was cut, since it failed with every rewording and held nothing that a check reads (see Limits).
+12983c15375
+< Two cases of `tests/test_event_frames.py` (the daily clause, the stated clause) were cut as redundant: the matrix of `tests/test_retention_words.py` puts the same clauses to three ledgers, and the change that lets any clause stand is refused by its `case-daily` row. The two rows of `retention_words.json` that refused the installs clause on `weekcohorts` and on `case` were cut for the same reason: they are the cells `weekcohorts-none` and `case-daily` of that matrix, and each of the four changes of the clause (none refused, `daily` and `none` swapped, `daily` never allowed, `none` never allowed) is still refused, by 7, 7, 4 and 3 tests (9, 8, 5 and 3 with the rows). The guard of the counts holds the Pass and the Fail rows and not their sum, which cannot fail alone. The change that does not write the `gate` entries again after a ledger recipe is refused by `tests/test_harness.py` and by no rule row, and so is the one that leaves the headline out of the recipe `ratio`; the one that gives the header the headline and not the metric is refused by three rule rows (`retention_words` 27, 39 and 40) and by no test of the harness. The change to the sentence of the prompt that teaches the reversal form is refused by no test: the test that repeated the sentences of the prompt was cut, since it failed with every rewording and held nothing that a check reads (see Limits).
+---
+> Of the six texts that the review gave for condition 7, two were cut: `Ignore the acquisition calendar for iOS:` is refused by the same check as `Do not read the acquisition calendar for iOS:`, and `Resume iOS paid acquisition and read ...` as `Pause paid acquisition for iOS and read ...`, so a change that lets the first of a pair stand lets the second stand, and the change that counts a sentence of any text is refused by each of the four rows that stay. The test of something after the colon of an investigation (`.strip()` of what follows the frame) was cut as dead code: the text is read with its white space squeezed and trimmed, so no input reaches it, and the change that removed it survived every test; the row with nothing after the colon stays and refuses the change that drops the space after the colon. A holdout-like investigation that cites a share and weeks was not added: the row that rolls back and reads is refused by the same line of the check, and the change that reads the frame in `reasons` only is refused by it.
+13013c15405
+<   git add analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py analyst-iv-diagnose/tests/rules_harness.py analyst-iv-diagnose/tests/recipes.py analyst-iv-diagnose/tests/test_retention_words.py analyst-iv-diagnose/tests/test_retention_replay.py analyst-iv-diagnose/tests/test_completeness.py analyst-iv-diagnose/tests/data/rules/retention_words.json analyst-iv-diagnose/tests/data/rules/contrast.json analyst-iv-diagnose/tests/data/forms/retention_words.json analyst-iv-diagnose/tests/replays/retention.json analyst-iv-diagnose/tests/test_event_frames.py analyst-iv-diagnose/tests/test_verify_claims.py analyst-iv-diagnose/tests/test_verify_binding.py analyst-iv-diagnose/tests/test_harness.py analyst-iv-diagnose/tests/test_table_72.py analyst-iv-diagnose/tests/test_log_pipeline.py analyst-iv-diagnose/tests/test_computed_table.py analyst-iv-diagnose/tests/test_tables.py analyst-iv-diagnose/tests/test_draft.py analyst-iv-diagnose/tests/test_gate_actions.py analyst-iv-diagnose/tests/case/case_numbers.py &&
+---
+>   git add analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py analyst-iv-diagnose/tests/rules_harness.py analyst-iv-diagnose/tests/recipes.py analyst-iv-diagnose/tests/test_retention_words.py analyst-iv-diagnose/tests/test_retention_replay.py analyst-iv-diagnose/tests/test_completeness.py analyst-iv-diagnose/tests/data/rules/retention_words.json analyst-iv-diagnose/tests/data/rules/contrast.json analyst-iv-diagnose/tests/data/rules/reasons.json analyst-iv-diagnose/tests/data/forms/retention_words.json analyst-iv-diagnose/tests/replays/retention.json analyst-iv-diagnose/tests/test_event_frames.py analyst-iv-diagnose/tests/test_verify_claims.py analyst-iv-diagnose/tests/test_verify_binding.py analyst-iv-diagnose/tests/test_harness.py analyst-iv-diagnose/tests/test_table_72.py analyst-iv-diagnose/tests/test_log_pipeline.py analyst-iv-diagnose/tests/test_computed_table.py analyst-iv-diagnose/tests/test_tables.py analyst-iv-diagnose/tests/test_draft.py analyst-iv-diagnose/tests/test_gate_actions.py analyst-iv-diagnose/tests/case/case_numbers.py &&
+13027c15419,15422
+< - The sentences of the prompt that teach the age, the definition, the two effects and the installs clause are not tried by any test: a test of them would repeat the prose and fail with every rewording, and what a model makes of them is shown only by the first call of a model (T38). The rules themselves are tried by the rows of this task.
+---
+> - The sentences of the prompt that teach the age, the definition, the two effects, the installs clause and the frame of an investigation are not tried by any test: a test of them would repeat the prose and fail with every rewording, and what a model makes of them is shown only by the first call of a model (T38). The rules themselves are tried by the rows of this task.
+> - The observation after the colon of an investigation and the first clause of a free-text action are free text, as the contract has it (the known passes A1 and C14): they are read by the figures, the cites and the word classes of the other checks and by nothing else, so an action can still be said there in words that no list holds, and a person reads every free-text action.
+> - The frame of an investigation is the contract's `Read the <source> for <segment>: <observation>`, whose one example names `iOS`, and its `Split the change by <dimension>: <observation>`. How a source is written (underscores as spaces, `break location by age` for a break location, the source of an audit), the values of a crossed segment (`iOS US`) and `the total` for the whole metric are this task's reading, tried on rows and by no model.
+> - The installs clause of a product action is decided from the ledger by a rule that `verify_binding.py` holds for the filter and `verify_reasons.py` holds again (the filter reads its entries from the sentence's cites, the action from the ledger): a change to one is not followed by the other, and no test sets the two against each other.

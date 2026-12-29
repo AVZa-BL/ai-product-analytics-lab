@@ -362,7 +362,7 @@
   {
    "name": "new public names",
    "was": "gates and hypotheses had a stub gate per event",
-   "now": "gates.CONDITION_TEXTS, gates.product_test_state, gates.rival_name, hypotheses.distinguishing, fits_of_event, rivals, relation_of, fit_words, fit_reading, pauses; tables.gate_line, named_cause_row, free_text_notice",
+   "now": "gates.product_test_state, gates.rival_name, hypotheses.distinguishing, fits_of_event, rivals, relation_of, fit_words, fit_reading, pauses; tables.gate_line, named_cause_row, free_text_notice",
    "why": "later tasks read the seven conditions, the fits and rivals, and the printed gate line and notice"
   },
   {
@@ -393,7 +393,7 @@
   "The notice test and the distinguishing/entries-order/fits candidates are discussed under cuts; one test was cut (78 rows in test_gate_states.py, 87 collected with test_end_to_end.py)."
  ],
  "notes_for_later_tasks": [
-  "T29 reads Condition texts (gates.CONDITION_TEXTS, EventGate.conditions), EventGate.rivals, and checks conditions 5 and 7 on the kept set; conditions_on_kept_set still returns ().",
+  "T29 reads Condition texts (EventGate.conditions), EventGate.rivals, and checks conditions 5 and 7 on the kept set; conditions_on_kept_set still returns ().",
   "Order after a kept run_check: support line, then data-needs line, then the final-form gate line (report._sentence), and the notice follows a product_action before its gate line.",
   "statement() prints only the one-liner EventGate.line; tables.gate_line splits Condition.text on newline and escapes each piece, continuation lines indented 10 spaces.",
   "Rival of every event is acquisition first (cannot_say, new players not read), so new_players_not_read appears once for any run that has a log on an additive headline.",

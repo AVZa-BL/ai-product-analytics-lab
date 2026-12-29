@@ -326,7 +326,7 @@
  },
  {
   "change": "reader: every problem is kept, not the first 20",
-  "caught_by": "tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught_by": "tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[retention]",
   "caught": true
  },
  {

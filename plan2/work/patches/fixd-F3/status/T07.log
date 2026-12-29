@@ -1,0 +1,12 @@
+2026-12-03T16:11:41Z started T07 (fresh start, no result or journal found); read decisions, final.json T07 entry, header, CONTRACT.md 0/3/10/11/12, stubs of computed_table and gates; next: read sections 4, 7.6, 9.5, design 5 6, slice-1 ledger, sandbox files, then write tests
+2026-12-03T16:32:54Z grounding finished after context reset; design fixed (W1-only movement/split, NOT_YET table, label via private _label, gates data part); next: re-read stubs, write tests
+tests/test_computed_table.py written (expectations verified by an independent calculation); next: tests/test_gates.py
+tests/test_gates.py written; next: red run saved to sections/T07.red.txt
+red run saved to sections/T07.red.txt (both modules missing: computed_table, gates); next: write src
+code written (computed_table.py, gates.py); ruff clean; next: green run
+green: 104 passed on the first run of tests/test_computed_table.py and tests/test_gates.py; ruff clean; next: planned test additions, then mutations
+two planned tests added (NOT_YET names a real family; a reason with semicolon and line break is read back); 105 expected; next: mutation campaign on private copies
+2026-12-03T17:48:47Z T07: cuts applied (113 -> 101 tests: 13 rows cut, 1 added: two dimensions); mutants 221; next: final mutation run, then the section
+2026-12-03T17:53:06Z T07: mutations done: 221 changes, 213 refused, 8 not (each with its reason), written to work/T07/mutations.json; after 17 rows cut every earlier change is still refused; next: section template
+2026-12-03T18:00:15Z T07: section expanded (sections/T07.md), check_sections 0 problems; final: 101 tests, ruff clean, 221 changes (213 refused, 8 not); next: result json and the structured output
+2026-12-03T18:07:44Z T07: final checks run again after the section (101 passed, ruff and format clean on the four files, check_sections 0 problems); cut evidence read from the first run's detail (no row refused a change alone, except the one change of 'points' that the rate-movement test now refuses); next: result json written last, then the structured output

@@ -1,0 +1,34 @@
+{
+ "group": "F9",
+ "title": "Gate line for an onset that does not exist",
+ "tasks": [
+  "T28",
+  "T35"
+ ],
+ "findings": [
+  {
+   "lens": "statistics-signal",
+   "id": "SIGNAL-04",
+   "severity": "minor",
+   "area": "gates._onset_read (gates.py lines 272, 787 to 792) versus contract 4.3 and the blocker onset_not_located",
+   "claim": "The gate line and gate.state print 'the onset is not located' for both onset results 'none' (no day qualifies; the series did not fall) and 'not_located' (the move began on or just before the base window's first day). Contract 4.3 gives the two different meanings, and the blocker onset_not_located (advice: move --current and --base so the base starts before the fall) fires only for not_located. For an event whose scope series has no fall (Android on the case), the gate text sends the reader to move the windows when the finding is that nothing fell. The events table itself prints 'none' correctly.",
+   "evidence": "gates.py line 790 '    if not onset.text[:1].isdigit():  # `none` and `not_located` are no dates ... return False, _NOT_LOCATED, _NOT_LOCATED'; gates.py line 962 'if onsets.get(series) == \"not_located\"' for the blocker; case file set B: 'onset of Android: none'. Not rerun as a test; read from code and the replayed report.",
+   "reproducer": "",
+   "proposed_fix": "Two phrases: 'the onset is not located: the move began on or before the base window's first day' for not_located and 'no onset: the series does not move in the headline's direction on any day of the pair' for none; keep one test row per phrase.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "defaults",
+   "id": "DEF-02",
+   "severity": "minor",
+   "area": "T28 gate condition 4 and gate.state text; contract 4.3, 9.1, 9.5 (onset_not_located); gates.py _onset_read / _NOT_LOCATED",
+   "claim": "The gate line and gate.state print 'the onset is not located' both for onset `not_located` (contract 4.3: the move began on or before the base window's first day) and for onset `none` (no day passes the rule at all). The events table prints `none` / 'no onset date' for the same series, and the blocker onset_not_located (clearing input: move --current/--base so the base window starts before the fall) is raised only for not_located. So a series with no onset at all gets a gate line that names the not_located state, beside a table that says none, with no blocker behind it, and the clearing advice does not apply to it. The plan's T28 test pins the two cases to one expected text (ids `no-onset` and `an-onset-that-is-not-located`), the code comment says '`none` and `not_located` are no dates', and neither T28's Limits nor 'What is not verified' lists the merge as a choice; it is not in the 15 defaults or the Q-list.",
+   "evidence": "Reproducer .../critique2/defaults/reproduce_def02.sh (seed-44 case, --no-model): `exit=0`; `203:  4 FAIL; the onset is not located` and `240:  4 FAIL; the onset is not located`; the events table rows for the same events: `190:| ev1 | 2026-09-17 | release | platform=Android | ... | none | n/a | n/a | no | no | withheld | n/a | 0 | no onset date |` and `193:| ev4 | 2026-11-17 | ... platform=Android ... | none | ...`. gates.py:272 `_NOT_LOCATED = \"the onset is not located\"`; gates.py:785-794 `_onset_read` returns it for both values. Contract 9.5 table: `onset_not_located | a log scope's series has an onset that is not_located (4.3)`.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/defaults/reproduce_def02.sh",
+   "proposed_fix": "Either print a separate word for `none` ('no onset was found') in condition 4 and gate.state (two strings, the T28 test already has one row per case), or record the merge as a default in T28 Limits and the 'Decisions made while planning' table so the owner can accept it. Not a safety problem: both close the gate.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  }
+ ]
+}

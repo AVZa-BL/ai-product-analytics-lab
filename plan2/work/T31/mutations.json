@@ -56,12 +56,12 @@
  },
  {
   "change": "players: 19 problems are kept",
-  "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]",
   "caught": true
  },
  {
   "change": "players: 21 problems are kept",
-  "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]",
   "caught": true
  },
  {

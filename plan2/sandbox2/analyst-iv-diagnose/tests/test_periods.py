@@ -18,10 +18,8 @@ from analyst_iv_diagnose.periods import (
     PeriodError,
     Windows,
     build_windows,
-    earlier_windows,
     parse_instant,
     parse_period,
-    weekday_counts,
 )
 
 
@@ -30,10 +28,9 @@ def span(first: str, last: str | None = None) -> DateRange:
     return DateRange(first=date.fromisoformat(first), last=date.fromisoformat(last or first))
 
 
-# The case: week 48 of 2026 against week 47, and week 46 before that.
+# The case: week 48 of 2026 against week 47.
 CURRENT = span("2026-11-23", "2026-11-29")
 BASE = span("2026-11-16", "2026-11-22")
-BEFORE = span("2026-11-09", "2026-11-15")
 
 
 @pytest.mark.parametrize(
@@ -198,43 +195,3 @@ def test_seven_days_that_are_not_an_iso_week_still_make_windows():
 )
 def test_windows_that_do_not_fit_the_basis_are_not_built(current, base, basis):
     assert build_windows(current, base, basis) is None
-
-
-@pytest.mark.parametrize(
-    ("window", "counts"),
-    [
-        (CURRENT, (1, 1, 1, 1, 1, 1, 1)),
-        (span("2026-11-25"), (0, 0, 1, 0, 0, 0, 0)),
-        (span("2026-11-23", "2026-12-02"), (2, 2, 2, 1, 1, 1, 1)),
-    ],
-)
-def test_weekday_counts_start_on_monday(window, counts):
-    assert weekday_counts(window) == counts
-
-
-@pytest.mark.parametrize(
-    ("windows", "n", "earlier"),
-    [
-        (
-            Windows(current=CURRENT, base=BASE, before=BEFORE, basis="week_over_week"),
-            3,
-            [
-                ("2026-11-02", "2026-11-08"),
-                ("2026-10-26", "2026-11-01"),
-                ("2026-10-19", "2026-10-25"),
-            ],
-        ),
-        (
-            Windows(
-                current=span("2026-11-29"),
-                base=span("2026-11-22"),
-                before=span("2026-11-15"),
-                basis="day_vs_week_earlier",
-            ),
-            2,
-            [("2026-11-08", "2026-11-08"), ("2026-11-01", "2026-11-01")],
-        ),
-    ],
-)
-def test_earlier_windows_step_back_a_week_each_newest_first(windows, n, earlier):
-    assert earlier_windows(windows, n) == tuple(span(*pair) for pair in earlier)

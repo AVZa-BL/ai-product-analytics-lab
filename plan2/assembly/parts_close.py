@@ -146,6 +146,7 @@ AM_KEYS = {
     "t32": r"^Built by T32", "fix32": r"^Fix of the review of T26 to T32", "t33": r"^Built by T33",
     "t34": r"^Built by T34", "t35": r"^Built by T35", "t36": r"^Built by T36", "t37": r"^Built by T37",
     "fix37": r"^Built by the fix run for the review of T33 to T37",
+    "fix2": r"^Built by the second fix run",
 }
 
 
@@ -1228,6 +1229,11 @@ def refinements(ctx: common.Ctx) -> list[str]:
          f"the plan's proposals (the defaults *the blocker texts* and *the layout* of each file in the table of {common.anchor_link('Decisions made while planning', 'Decisions made while planning')}); "
          "each is pinned on the case by an expected string.",
          [mod("gates.py"), mod("tables.py"), mod("report.py")], None),
+        ("Where the two schemas are checked",
+         [quote("contract", "the schema passes `schemas.py`"), quote("design", "`schemas.py` on the premise and draft schemas")],
+         "No `tests/schemas.py` is kept: only the two schema tests used it, and the comparison of each closed schema with its expected text refused "
+         "every mutant of the schema that was tried. That the provider accepts both schemas is checked only by the first call of the live run.",
+         ["T16", "T17", _manual_id(ctx)], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:
@@ -1269,6 +1275,9 @@ AM_PLAIN = {  # key -> (what it states, built by (file or task))
     "t27": ("The gate of each logged event exists, in the state `not read`, from the task that reads the log; a relation's scope share under its "
             "floor is an entry with no text, and the events table prints `withheld`.", ["T27"]),
     "t37": ("No contract change: the README states the measured counts, and three shell checks guard what it lists.", ["T37"]),
+    "fix2": ("The second fix run, for the critique of the whole plan, deleted definitions that nothing read, did not keep `tests/schemas.py`, and made "
+             "every sentence of action `investigate`, in any section, read the frame of D16; where it changed a rule, the built file wins.",
+             ["T16", "T36"]),
 }
 
 AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]]] = {

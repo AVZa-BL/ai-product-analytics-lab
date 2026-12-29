@@ -1,0 +1,35 @@
+{
+ "group": "F13",
+ "title": "One header-value function for the Markdown block and the JSON, and the four missing no-change rates beside the headline onset",
+ "tasks": [
+  "T07",
+  "T10",
+  "T24"
+ ],
+ "findings": [
+  {
+   "lens": "minimalism-a",
+   "id": "MIN-01",
+   "severity": "minor",
+   "area": "T07/T10/T11 src: tables.py mapping_block and report.py _header_values (cut-line tree: tables.py 261-282, report.py 310-330; final tree: tables.py 280-292, report.py 370-382)",
+   "claim": "The 11-key header dictionary and the two optional branches (retention.*, players.*) that build the header values are written twice, token for token. report._header_values says in its own docstring that it returns 'the values that tables.mapping_block prints, as they are'. The plan names this nowhere (only a line of scratch notes does). report.py already imports from tables, so one public function in tables.py removes about 25 lines, and the case where a key is added to one copy and not the other.",
+   "evidence": "python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/dup_header.py <src/analyst_iv_diagnose> printed, for the cut-line tree and for the final tree: 'first dict identical: True | retention and players branches identical: True' (cut-line: tables.py 261-273 and report.py 310-322; final: tables.py 280-292 and report.py 370-382). A third copy of the expected values is HEADER in tests/test_report.py, which is a reference value and stays. Not run: the suite after the merge of the two functions.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/dup_header.py",
+   "proposed_fix": "Make tables.mapping_block build its `values` from a new `tables.header_values(header) -> dict[str, str | None]` and have report.py call that (drop report._header_values and its docstring). No test goes: the Markdown test (mapping block) and the JSON test (diagnosis.json header) both still read the one function, and a change to a key now moves both outputs together.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "coverage-contract",
+   "id": "coverage-contract/COV-02",
+   "severity": "minor",
+   "area": "contract 4.3 (line 177) and 10 (line 626) / tables._HEADLINE_RATE",
+   "claim": "Contract 4.3 gives four more no-change rates for the headline onset: 'not located 0.00% and 0.16%, `onset_days` above 7 in 0.01% and 6.69%'. Contract 10 says the usual-range table prints 'the no-change rates of 4.3 ... for a change beyond all 12 earlier changes'. The sandbox prints the pair 38.7% and 62.1% and the rise with earlier changes, but not these four. The plan does not mention the omission, and no test would notice it.",
+   "evidence": "Contract line 177: '... in 38.7% and 62.1% (not located 0.00% and 0.16%, `onset_days` above 7 in 0.01% and 6.69%), rising with the number of earlier changes ...'. Code, src/analyst_iv_diagnose/tables.py:149-157, `_ONSET_RATES` and `_HEADLINE_RATE`: the text ends 'more with more earlier changes (34% and 45% with 4, 41% and 72% with 25, 44% and 78% with 51); this run has {n}' with nothing on not_located or onset_days. Script: `python3 .../coverage/s/onset_rates_missing.py` prints `0.16% in contract: True | in report: False | in src: False`, the same for 6.69%, 0.01% and 0.00%, and `report prints the headline pair: True`. The report is the Tiny Kingdoms case run with `--no-model` (diagnosis.md, 298 lines). Not in the plan (grep for '6.69', '0.16%' and 'onset_days above' finds nothing) and not in work/final_report_notes.md. Mutants that change the printed 38.7 or 26.3/37.7 figures were killed, so the printed part is pinned and the missing part is not.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/coverage/s/onset_rates_missing.py",
+   "proposed_fix": "Add the parenthetical to `_HEADLINE_RATE` (a clause with 0.00% and 0.16% not located, 0.01% and 6.69% for onset_days above 7) and pin it in the test that pins the other rates. If the owner reads contract 10 as not asking for these four figures, say so in the contract.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  }
+ ]
+}

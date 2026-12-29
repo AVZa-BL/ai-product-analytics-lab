@@ -1,0 +1,10 @@
+2026-12-03T19:57:55Z started T09 (no result, no journal found)
+2026-12-03T20:33:56Z tests written (tests/test_report.py, 902 lines; blanks.py copied)
+2026-12-03T20:34:37Z red run saved (sections/T09.red.txt: collection ModuleNotFoundError analyst_iv_diagnose.report; include lines 10-16)
+2026-12-03T20:40:37Z code written (src/analyst_iv_diagnose/report.py, copy header hashes filled)
+2026-12-03T20:42:20Z green (55 passed in tests/test_report.py; ruff check and format clean on report.py, test_report.py, blanks.py)
+2026-12-03T21:02:16Z first mutation run: 86 changes, 84 refused; gaps found and fixed (sorted result, JSON header keys data_through and funnel_steps and several ages, rivals and fits, problems and feedback, replayed before stopped, non-ASCII write, str folder, temp names); one test cut (12-platform split through the report: its only mutation M08 is still caught by the first test); second run of 98 changes started
+2026-12-03T21:11:48Z second mutation run: 98 changes, 97 refused (only the Path.replace spelling, which is equivalent); no-model row of the headline test cut (58 rows), 3 changes added (header keys named by no key, words of a run with no model); final run of 101 started
+2026-12-03T21:19:52Z mutations: 101 hand-made changes on the final 58 rows, 100 refused, 1 equivalent (Path.replace for os.replace); work/T09/mutations.json written; red recorded again on the final file (import at line 40)
+2026-12-03T21:23:14Z section expanded (sections/T09.md, 1469 lines): check_sections 0 problems; tests 58 passed; ruff and format clean; line tracer 267 of 267 lines of report.py run
+2026-12-03T21:24:47Z done: result written to status/T09.result.json (58 rows, 101 changes of which 100 refused, section reproduced byte for byte, check_sections 0 problems)

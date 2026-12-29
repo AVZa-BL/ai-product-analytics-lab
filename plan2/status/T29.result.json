@@ -314,12 +314,12 @@
   },
   {
    "change": "the prompt leaves out the order of an investigation",
-   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-   "caught": true
+   "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+   "caught": false
   },
   {
    "change": "the prompt leaves out the markers",
-   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+   "caught_by": "test_reasons_step5.py::test_the_prompt_lists_every_marker_that_code_checks",
    "caught": true
   },
   {
@@ -409,19 +409,20 @@
   },
   {
    "change": "the prompt does not say what the scope of a typed test is",
-   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-   "caught": true
+   "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+   "caught": false
   },
   {
    "change": "the prompt does not say which relation an expect holds",
-   "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
-   "caught": true
+   "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording (the whole suite passes with this sentence and three others out of the prompt)",
+   "caught": false
   }
  ],
  "cuts": [
   "verify_reasons.conditions_on_kept_set (a stub that returned ()) is deleted with its import and its call in verify.run_draft, because conditions 5 and 7 are read by check_reasons, which run_draft already re-runs on the kept set after every drop; the fake-based test test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is (tests/test_verify.py, plus its now-unused Gates import) and test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate (tests/test_verify_reasons.py, which asserted == ()) go with it. Evidence: the real cascade test test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it replaces them and the mutation 'the kept set is not checked again' is caught by it.",
   "Rule lines that the mutation run showed no test could tell from a plainer form are not kept: condition 7 matched by verb and source (now one membership test of the whole check in the rival's read_source list), condition 6 matched case-insensitively (now the exact words of gate.unread), the D13 relation cite restricted to hypotheses and acts (now every sentence that declares an event whose relation is in the ledger; the concurrent task's test_event_frames.py and all rules and forms still pass), the declared-event test in the event-frame label of verify_gates, and a 'gate is None' and a 'cause kind not in the log' branch in _product (a declared event always has both). The family_of guard in _cited is kept: removing it crashes on brief paragraph cites, which the rule row claims_a:1 catches.",
-  "No separate test of the new sentence markers beyond the 32 forms in act_markers.json plus two cases (capital, word boundary): the forms are the one list, read by the existing test_each_form.py."
+  "No separate test of the new sentence markers beyond the 32 forms in act_markers.json plus two cases (capital, word boundary): the forms are the one list, read by the existing test_each_form.py.",
+  "tests/test_reasons_step5.py: the English fragments of the prompt test (the two shapes of a typed test, the incomplete log, the investigation, the scope and the relation of an expect) were cut and the loop over ACT_MARKERS kept, under the name test_the_prompt_lists_every_marker_that_code_checks; with the order of an investigation, the scope, the relation and the reversal sentence left out of the prompt together the whole suite passes (4199 passed), so those changes are refused by no test; leaving out the markers (all, or the last) is still refused"
  ],
  "contract_changes": [
   {
@@ -516,6 +517,7 @@
   "G3: the scope slot of a typed share check is `new <value> players` (`new players` for `all`, `new iOS US players` for a segment of two pairs); only `new iOS players` (platform=iOS) is reached by a fixture, since D5 binds the segment of a sentence to the scope of its event; the other two spellings of _scope are untested.",
   "G3: the clauses after the first `;` of a typed run_check are read with the rule of a free-text action (a frame, `the log may be incomplete`, or the words `could not be checked`), so a story that follows a frame in the same clause still passes both (R2-02, group G4), and a last clause `the log may be incomplete.` that ends in a full stop is refused as no statement, as it is for free text; neither is tested. Closed in T30, which reads each clause in its whole shape and takes the full stop off the last.",
   "G3: no real model was tried with the new prompt text (scope, relation, none in unread figures); the prompt is checked by its fragments, and the model is not told which checks test which event kinds (the repair line names the fault only).",
-  "G3: no example, form or replay was refused by the stricter typed run_check: old and new verify_reasons were run over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms and pass the same cases (one Fail row prints a shorter tuple in its message); the replays hold no run_check."
+  "G3: no example, form or replay was refused by the stricter typed run_check: old and new verify_reasons were run over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms and pass the same cases (one Fail row prints a shorter tuple in its message); the replays hold no run_check.",
+  "what the prompt tells the model (the shapes of a typed test, the order of an investigation, the scope and the relation of an expect) is tried by no test and is shown only by the first call of a model (T38); leaving the first marker out of the prompt is refused by no test either, since `that` also stands in the prompt in another sentence"
  ]
 }

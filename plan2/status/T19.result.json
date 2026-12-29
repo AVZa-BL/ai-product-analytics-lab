@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_verify_figures.py",
   "analyst-iv-diagnose/tests/data/rules/figures.json"
  ],
- "collected_tests": 657,
+ "collected_tests": 656,
  "examples_passing": 18,
  "red_confirmed": true,
  "green": true,
@@ -552,6 +552,16 @@
    "change": "verify_figures.py: a text is read in its first reading only (a blank character as nothing)",
    "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
    "caught": true
+  },
+  {
+   "change": "unescaped: the fallback for a decimal reference of more than 4,300 digits is left out",
+   "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the three rows of a decimal reference of 5,000 digits or more)",
+   "caught": true
+  },
+  {
+   "change": "unescaped: a decimal reference of more than seven digits is kept as written and not read as U+FFFD",
+   "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the rows of 5,000 and of 4,301 digits)",
+   "caught": true
   }
  ],
  "cuts": [
@@ -559,7 +569,8 @@
   "test_figures.py: the heavy row only-an-interval-at-ninety-five-is-exempt (95% of players and a 90% interval). With the 95% interval exemption deleted it shows nothing the row ninety-five-percent-is-a-figure-before-interval-and-confidence does not; it failed for none of the 99 changes, and the reinstated exemption (fg-interval-exempt) is still refused by that other row.",
   "Slice 1's rows that test what a diagnosis has not (31 of 241 in test_verify_figures.py): the 15 rows that counted the parts of a test, the 5 rows of arm names and the row of a test of a hypothesis, the 8 rows of arm names made of digits, the test of fifty figures in a test of a hypothesis and the test that read a Referee run; the last is replaced by a test over the case's ledger.",
   "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check.",
-  "tests/test_verify_figures.py: 112 of the 126 rows of test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space (slice 1's grid of 18 blank characters in 7 places), cut after the review of the cut line to 2 characters, a zero-width space and the Braille blank (the one character with a branch of its own in figures.py), 14 rows. Evidence: tests/test_figures.py holds all 18 characters, and each of them made non-blank alone fails 1 to 6 of its rows (work/fixcut-G4/perchar_cut.out), so the 16 characters cut gave the grid 4 or 5 rows each (none for U+3164 and U+FFA0, which NFKC folds into U+1160) that those rows already gave (work/fixcut-G4/perchar_full.out); six hand-made changes of figures.py and verify_figures.py (the last six mutations) are each refused with the 14-row grid, the two that make one of the kept characters non-blank by 4 grid rows each and the two that read a text in one way only by 10 each."
+  "tests/test_verify_figures.py: 112 of the 126 rows of test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space (slice 1's grid of 18 blank characters in 7 places), cut after the review of the cut line to 2 characters, a zero-width space and the Braille blank (the one character with a branch of its own in figures.py), 14 rows. Evidence: tests/test_figures.py holds all 18 characters, and each of them made non-blank alone fails 1 to 6 of its rows (work/fixcut-G4/perchar_cut.out), so the 16 characters cut gave the grid 4 or 5 rows each (none for U+3164 and U+FFA0, which NFKC folds into U+1160) that those rows already gave (work/fixcut-G4/perchar_full.out); six hand-made changes of figures.py and verify_figures.py (the last six mutations) are each refused with the 14-row grid, the two that make one of the kept characters non-blank by 4 grid rows each and the two that read a text in one way only by 10 each.",
+  "tests/test_figures.py: the row of a hexadecimal reference of 5,000 digits of test_a_character_reference_is_written_out_however_many_digits_it_has: html.unescape has no limit for a hexadecimal reference, so the row never reaches the fallback that the decimal rows reach; with the fallback left out the three decimal rows fail and this row passes, and the line and branch coverage of figures.py is the same with and without it"
  ],
  "contract_changes": [],
  "deviations_from_task": [
@@ -581,7 +592,7 @@
   "Rows waiting for entries: D2 names (event ev4, relation in_window, coverage caveat) with the change-log and relation tasks; D2 interval, age and the counts Fail (movement and retention rows of D1 retention, age 1) with the retention tasks; the counts Pass 'Three checks could not be run' needs a fixture with a players file (the case fixture of the harness holds 4 checks that could not be run, and the check correctly says 3 is not 4); D3 Pass 2 and the D8 Fail with the words check.",
   "Entries with value None (paragraphs) hold figures as written (unsigned, positive); a quotation of the brief in a premise sentence is exempt only when it is verbatim, at least MIN_QUOTE_CHARS (8) characters after strip, and the paragraph is cited.",
   "A rule row is a Fail when startswith(f'{code} {message}') of the row's why: D2 messages start direction:, period token:, figure:, no figure:, spelled quantity:; D3 parsed entry outside the premise:; D4 hedge:.",
-  "Chat rename after a fully successful task: `\u2705 [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename)."
+  "Chat rename after a fully successful task: `✅ [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename)."
  ],
  "unverified": [
   "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",

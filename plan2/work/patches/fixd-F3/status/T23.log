@@ -1,0 +1,11 @@
+2026-12-27T18:43:48Z T23 started: no result, no journal; reading context
+2026-12-27T18:59:32Z T23 gates.json written (7 rows: export 115,118,119,120,124,137,138)
+2026-12-27T19:02:17Z T23 tests written: tests/test_verify_gates.py, tests/test_verify_reasons.py, tests/data/rules/gates.json
+2026-12-27T19:02:49Z T23 red run saved: sections/T23.red.txt (2 collection errors missing modules, D15-placement row fails; cmd: pytest tests/test_verify_gates.py tests/test_verify_reasons.py tests/test_rules.py -q --continue-on-collection-errors)
+2026-12-27T19:05:19Z T23 code written: verify_gates.py, verify_reasons.py (ruff clean, formatted)
+2026-12-27T19:07:28Z T23 green: 166 passed (gates, reasons, rules); ruff clean; check_imports 0 problems; test_harness green
+2026-12-27T19:09:05Z T23 mutation run started in background: work/T23/mut.out (66 mutations on private copy)
+2026-12-27T19:40:58Z T23 mutations: 71 hand-made changes (70 caught, 1 equivalent removed); mutations.json written; new tests added for 6 first-run misses
+2026-12-27T19:43:40Z T23 mutations final: 71 changes on the final code, all refused (one equivalent change was removed with its code); mutations.json rewritten
+2026-12-27T20:11:53Z T23 mutations re-run on the final code: 71 of 71 refused; mutations.json rewritten from that run
+2026-12-27T20:13:10Z T23 section expanded: sections/T23.md, check_sections 0 problems

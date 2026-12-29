@@ -1,0 +1,17 @@
+2026-12-29T01:44:00Z started; no status existed
+2026-12-29T01:50:55Z orientation done (contract, rules, notes, stubs, sandbox read); computing reference literals
+2026-12-29T01:54:52Z tests written: test_retention_reader.py done (refusals, holes, case reads); next test_cohorts.py
+2026-12-29T02:00:00Z tests written: test_cohorts.py done (intervals, states, cells, range, contrast, installs)
+2026-12-29T02:00:17Z red run saved to sections/T33.red.txt (two collection errors: cohorts and readers.retention missing)
+2026-12-29T02:03:05Z code written: readers/retention.py done and green (28 tests); next cohorts.py
+2026-12-29T02:03:44Z green: cohorts.py and readers/retention.py written; 91 tests of the two files pass; ruff clean; next mutations
+2026-12-29T02:07:28Z mutations started: 69 hand-made changes via work/T33/mutate.py
+2026-12-29T02:27:20Z mutation round 1: 69 changes, 2 survived (newcombe clamp no-op removed; a window of nobody in the current week tested); round 2 on a copy under work/T33/mut
+2026-12-29T02:49:35Z cuts applied (11 rows, evidence: unique catches of round 2); round 3 running on the copy, 79 changes
+2026-12-29T02:50:34Z red run saved again against the final tests: sections/T33.red.txt (2 collection errors, modules missing)
+2026-12-29T02:54:53Z whole suite on the real tree: 3926 passed, ruff check src tests clean, check_imports exit 0; section template written (sections/T33.tpl.md), evidence paragraph waits for round 3
+2026-12-29T03:11:32Z mutation round 3: 79 changes, 79 caught, 0 survivors; work/T33/mutations.json written
+2026-12-29T03:12:48Z cut the row a-day-later (no change caught only by it); added a change for an unknown segment value; round 4 (final) running on the copy, 80 changes, 98 test rows
+2026-12-29T03:38:08Z mutation round 4 (final): 80 changes, 80 caught, 0 survivors; work/T33/mutations.json rewritten from this run
+2026-12-29T03:40:32Z section expanded, check_sections 0 problems; whole suite and ruff rerun on the final tests
+2026-12-29T03:41:11Z result written (status/T33.result.json); done

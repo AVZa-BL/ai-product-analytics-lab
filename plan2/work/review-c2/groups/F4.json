@@ -1,0 +1,70 @@
+{
+ "group": "F4",
+ "title": "Read every binding-side trigger on the normalised text; fold ages and segment names; refuse a negated segment and a wrong enumeration noun",
+ "tasks": [
+  "T22",
+  "T36"
+ ],
+ "findings": [
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-01",
+   "severity": "major",
+   "area": "verify_binding.py _REVERSAL (line 128) and _SHIFTED (line 130): D10 reversal form and `shifted toward`",
+   "claim": "The binding-side D10 triggers search the RAW text with one literal ASCII space. A double space, line break, no-break space, thin space or tab inside `although the rate fell in both  platforms` or `shifted  toward` skips the whole D10 reversal check (reversal entry, every rate term cited, direction word against the sign of the terms) and the `shifted toward a falling share` check, while check 4 still lets the phrase stand (it normalises the text and allows `both` there). So a FALSE sentence passes. The plan records the raw-text evasion only for `mix effect`/`mix-effect`, and says the mix-and-rate words 'read the text as a person reads it', which hides that the only code that reads the rate terms and the share direction is the raw-text one.",
+   "confidence": "verified by running",
+   "evidence": "cd /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1 && <sandbox venv python> repro/repro_VER1_04_reversal_form_whitespace.py 2>/dev/null. In the case the rate ROSE in both platforms (E136 +0.008101, E149 +0.000953, reversal E125 'yes'). 'although the rate fell in both platforms' with one space: 'refused ... binding:D10 reversal form: the rate fell in both, but E136 reads 0.008101'. The same text with a double space, line break, no-break space, thin space or tab, cites [change_pp, mix, rate, definition]: 'ACCEPTED' (5 of 5 blanks). repro_VER1_04b_shifted_toward_whitespace.py: 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6% at D1.' refused 'binding:D10 shifted toward a falling share'; with 'shifted  toward' (double space, newline, nbsp, tab) ACCEPTED 4 of 4. Plan record: plan section 'What is not verified', bullet 'After the review of T33 to T37: the D10 trigger of the binding check reads the raw text ... `mix effect` or `mix-effect` can evade it' (about line 116276 of the installed plan); it names no other trigger. Mutation run (a13/a11): 'platform->country' on D10-reversal also passes because the dimension is satisfied by the word `platforms` anywhere in the text.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_04_reversal_form_whitespace.py",
+   "proposed_fix": "Run every binding-side trigger (_REVERSAL, _SHIFTED, _AUDIENCE, _ENUMERATION, _ACCOUNTS, _CONCENTRATED, the mix/rate words) over the same normalised text check 4 reads (NFKC, invisible characters removed, runs of white space as one space; `squeezed` already exists in this file) and write the patterns with \\s+. Add one row per blank kind to retention_words.json for the reversal and shifted-toward forms. Also correct the sentence in 'What is not verified' so it does not imply the words class covers the case.",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-06",
+   "severity": "minor",
+   "area": "verify_binding.py _retention / _AGE (line 131) / _N_DAY (132): D19 'writes the age it declares as D<n> and no other'",
+   "claim": "Only ASCII `D<digits>` and `<digits>-day` are read as ages. Any other age written next to one `D1` stands: `d7`, `Wk1`, `W4`, `seventh-day`, `day-two`, `day-one`, `long-term`, `first-week`, full-width `Ｄ７`, Arabic-Indic `D٧`, Cyrillic `Д7`. The contract's 'never compares ages' and amendment 24 (a) 'writes the age it declares as D<n> and no other' therefore hold only for the ASCII spelling. The claim 'D7 retention fell more' is a claim with no ledger entry behind it.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_05_other_ages_in_other_words.py (declared age 1, one `D1`): refused: 'D7', 'D07' (D19 two ages), 'Day-7', 'D-7', 'week-1' (D2 figure), '7-day', '30-day' (D19 N-day). ACCEPTED: 'd7', 'Wk1', 'W4', 'seventh-day', 'day-two', 'day-one', 'long-term', 'first-week', 'Ｄ７', 'D٧', 'Д7'. Attack log R1: 11 of 49 forms accepted by this route. Amendment 24 (a) in contract/CONTRACT.md:1234 states the rule without the limit.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_05_other_ages_in_other_words.py",
+   "proposed_fix": "Read ages on the NFKC-folded text with a case-insensitive pattern for D/Wk/W/day/week followed by a number or a number word, and refuse any age other than the declared one; or state in the plan that only the `D<n>` spelling is guarded.",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-09",
+   "severity": "minor",
+   "area": "verify_binding.py _names lines 266-269: D5 'text names a segment that is not the declared one'",
+   "claim": "The scan is a literal, case-sensitive whole-word search of the raw text. 'android', 'ANDROID', 'ios', 'IOS', a zero-width or soft hyphen inside the name, or a look-alike letter (Greek A, Cyrillic o/і) evades it; 'the United States' is not a name for US. 'Daily active players on android fell 7.99%.' with the headline cited and segment `all` is accepted. The plan's limit about lower-case values concerns values like `free`, not this.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_08_segment_name_scan.py: refused 'Android', 'iOS', 'US'; ACCEPTED 'android', 'ANDROID', 'An\\u200bdroid', 'An\\u00addroid', 'Αndroid', 'Andrоid', 'ios', 'IOS', 'i\\u200bOS', 'іOS', 'U\\u200bS', 'the United States'. Attack log H1: 23 of 34. verify_binding.py:268-269 `plain = value == value.lower()` ... `_whole(value, ignore_case=False)`. Event names are safe (an event name written with a hidden character is caught by the D2 figure of its version number).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_08_segment_name_scan.py",
+   "proposed_fix": "Search the NFKC-folded, invisible-stripped, case-folded text for a capitalised value (keep back-tick-only for values that are plain words).",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-10",
+   "severity": "minor",
+   "area": "verify_binding.py _ENUMERATION (line 100) and _enumeration: `S is the only <noun> that fell`",
+   "claim": "The noun is any run of word characters; it is never compared with the dimension of the cited split. 'iOS is the only country that fell.' (US and ROW also fell), '... only device/metric/player/region/store/cohort/day that fell' all pass.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_12_enumeration_noun.py (cites iOS and Android own_change_pct, segment platform=iOS): ACCEPTED 9 of 10 nouns incl. 'country', 'device', 'metric', 'day'; refused only 'customer segment' (as 'no figure'). Mutation N3 on the D5-enum row: platform->country passes.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_12_enumeration_noun.py",
+   "proposed_fix": "Require the noun to equal the dimension (or its plural) of the cited own_change_pct entries, or write the form with the dimension as a slot.",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-05",
+   "severity": "major",
+   "area": "D5 segment binding in verify_claims / negation of a segment name (where, accounts and retention sentences)",
+   "claim": "A sentence that names the complement of the declared segment passes as that segment: the name 'iOS' is present, its negation is not read. 'Everything but iOS fell 12.07%.', 'Non-iOS fell 12.07%.', 'All platforms but iOS fell 12.07%.', 'The total excluding iOS fell 12.07%.' all pass with the iOS own_change_pct entry cited, so the 'where' section can attach a segment's figure to the opposite population. The same holds for retention: 'non-iOS D1 retention of installs' and 'other-than-iOS' pass beside the iOS interval entries. Only a second NAMED value (Android) is refused (D5). Negation words (non, but, except, excluding, minus, other than, not) are in no class.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_negated_segment.py -> 'PASS | control', 'PASS | non-iOS', 'PASS | but iOS', 'PASS | except iOS', 'PASS | platforms but iOS', 'PASS | other-than-iOS', 'PASS | excluding iOS', 'PASS | minus iOS', 'refused: | Android named: refused', 'REPRODUCED'. Retention: retention_battery.py 'ret segment: value wording' 25 tried, 17 pass, among them 'non-iOS', 'other-than-iOS', 'all iOS', 'iOS-only', 'mobile', 'Apple', 'iPhone'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_negated_segment.py",
+   "proposed_fix": "Refuse a segment name that is preceded by non-, not, but, except, excluding, minus, without, other than, apart from or followed by '-free'/'-only' variants unless it is the registered phrasing; or require the declared segment's name to open the sentence or follow a registered frame ('iOS fell', 'iOS accounts for'). Add Fail rows for 'Everything but iOS fell 12.07%.' and 'non-iOS'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

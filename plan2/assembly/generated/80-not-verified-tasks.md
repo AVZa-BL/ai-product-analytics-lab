@@ -1,8 +1,8 @@
 ### What each task could not check
 
-Each built task ends with a list of what it did not check, kept in its result record: 300 items for the 38 built tasks. They are printed here as the records state them, task by task. An item speaks of the plan as it stood at its own task: "yet" means "at this step", and a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them, and the figures at the end of the build are those of [Verification evidence](#verification-evidence). [T38](#manual-task-t38--live-run-manual) has no list: it is the live run, and nothing in it has been run.
+Each built task ends with a list of what it did not check, kept in its result record: 313 items for the 38 built tasks. They are printed here as the records state them, task by task. An item speaks of the plan as it stood at its own task: "yet" means "at this step", and a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them, and the figures at the end of the build are those of [Verification evidence](#verification-evidence). [T38](#manual-task-t38--live-run-manual) has no list: it is the live run, and nothing in it has been run.
 
-Two kinds of change were made to the task records. 23 items are reworded where they described how the task was built and not what is unverified; the facts that they state are unchanged, except that the clauses that named a test of an earlier base, which the plan no longer has, are dropped. 20 items are left out: they said only that the whole suite, a replay or the commit step of the task was not run when the task was built, or that a step was run by hand and has since been run by a replay. The whole suite has since run on the finished tree, and the replays are described under [Replays](#replays). A label that named a group of the fixes after a review (`G3`) is replaced by the review that the fix answered. The 280 items that remain are listed for 38 tasks.
+Two kinds of change were made to the task records. 23 items are reworded where they described how the task was built and not what is unverified; the facts that they state are unchanged, except that the clauses that named a test of an earlier base, which the plan no longer has, are dropped. 20 items are left out: they said only that the whole suite, a replay or the commit step of the task was not run when the task was built, or that a step was run by hand and has since been run by a replay. The whole suite has since run on the finished tree, and the replays are described under [Replays](#replays). A label that named a group of the fixes after a review (`G3`) is replaced by the review that the fix answered. The 293 items that remain are listed for 38 tasks.
 
 #### T00: Scaffold: package, CI job, independence guard
 
@@ -39,6 +39,7 @@ Section: [T02](#task-t02--the-door-ledger-readers-and-inputs).
 - The CI job on GitHub's runners was not run. The scaffold's boundary tests (27) were run on a copy that held the five files, and passed.
 - Line coverage (all lines of both sources run) comes from a sys.monitoring script, since no coverage tool is installed; module-level lines run at import before the monitoring began count as run.
 - A definition left out of a header is unwatched by design: a change in a part that a copy did not keep does not fail the scan.
+- The cap of twenty problems of `read_table` is tried by `tests/test_reader_cap.py` of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) and by no test of this task
 
 #### T03: Parameters and the location grammar
 
@@ -60,7 +61,7 @@ Section: [T04](#task-t04--periods-and-the-run-header).
 
 - No consumer of Header, HeaderRead, Windows or DateRange exists yet: that later tasks can use these shapes as they are is unverified
 - `time_zone` is only a label and is not checked against the IANA names; header facts hold text only (no typed value); the number of funnel steps is not capped here
-- DateRange.shifted is tested only through `build_windows` and `earlier_windows`, which shift back: a shift forward and a shift past 9999-12-31 are untested, and `parse_day` has no direct test (it is read through the `as_of` rows)
+- DateRange.shifted is tested only through `build_windows`, which shifts back: a shift forward and a shift past 9999-12-31 are untested, and `parse_day` has no direct test (it is read through the `as_of` rows)
 - The wording of a refusal is pinned exactly only for the rows of `test_a_refusal_names_the_file_the_line_and_the_words` and for the flag refusal; the wording of questions is pinned by form, kind and path and by the two windows or metric names it quotes, not beyond
 - The 193 hand-made changes are not exhaustive: they show that those changes are refused, not that no other fault is; one change (a number may be empty) is equivalent and was kept as not refused with its reason
 - Behaviour on Python other than 3.12 (date.fromisoformat and date.fromisocalendar accept different forms in earlier versions) is not tested
@@ -77,6 +78,7 @@ Section: [T05](#task-t05--breakdown-reader-and-the-four-live-data-checks).
 - The compact date 20261123, the week 2026-W54 and the week 2026-W9 have no row in this task since the cut: a second reader of the compact form alone would pass; `parse_day`'s refusal of them is pinned by [T04](#task-t04--periods-and-the-run-header)'s tests, not here
 - The 173 mutations are hand-made and not exhaustive; 5 are not refused (three lines of the ratio and funnel stopgap, the line of `_check` that gives a failed check the nine families instead of those of its row, and the choice of the first of two total rows), each with its reason in the record
 - Python other than 3.12 was not tried (Fraction and the date grammar are read by the standard library of 3.12); the time that the case's files take to write (about twenty seconds, and about 17 seconds for the whole run of the two files here) is an estimate for this machine
+- The cap of twenty problems of the breakdown reader is tried by `tests/test_reader_cap.py` of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) and by no test of this task; its row no longer pins the whole tuple of twenty problems, so a change that skips a problem in the middle is refused by no test
 
 #### T06: Additive contribution, shares and the crossed cells
 
@@ -200,7 +202,7 @@ Section: [T15](#task-t15--typed-hypotheses-allowed-actions-and-range-views).
 
 Section: [T16](#task-t16--the-typed-sentence-closed-sets-and-the-draft-schema).
 
-- No real model call: the schema is checked only against the repo's own API-subset checker (slice 1's file), and the prompt prose beyond the fragments that the prompt test pins is untested; both need the live run ([T38](#manual-task-t38--live-run-manual))
+- No real model call: that the provider accepts both closed schemas (this one and the premise's) is checked only by the first call of [T38](#manual-task-t38--live-run-manual), no test of the repo tries it any more; the prompt prose beyond the fragments that the prompt test pins is untested; both need the live run ([T38](#manual-task-t38--live-run-manual))
 - Closed sets with a change log, a retention table or a players file are tried only on a ledger that the test extends by hand, until the pipeline builds them ([T27](#task-t27--the-log-in-the-pipeline-events-relations-coverage-and-the-log-blockers), [T28](#task-t28--the-rival-the-gate-and-the-six-event-gate-states), [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair), [T34](#task-t34--retention-in-the-pipeline-families-the-headline-mode-and-the-installs-timing)); event scopes enter the segments only through the `seg` key of an entry
 - A metric that is literally named none would repeat the enum member none, which the API refuses; no test and no guard covers it
 - The wording of the repair message is asserted for the fields that have a row or stand in the eight-fault test, not field by field for all fourteen; each field's check is refused-when-removed by at least one row
@@ -219,6 +221,7 @@ Section: [T17](#task-t17--the-premise-task-quote-check-schema-and-entries).
 - The events and the retention change reach `read_premise` empty through `diagnose._read_premise` until [T27](#task-t27--the-log-in-the-pipeline-events-relations-coverage-and-the-log-blockers) and [T34](#task-t34--retention-in-the-pipeline-families-the-headline-mode-and-the-installs-timing), so how the reading handles a real log and a real retention change is tried only on events and figures typed by hand.
 - None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: no step of the run writes a sentence.
 - The 117 changes are hand-made and not exhaustive.
+- That the provider accepts the premise schema is checked only by the first call of [T38](#manual-task-t38--live-run-manual); no test of the repo tries it
 
 #### T18: Check 1 (evidence) and the rule-row harness
 
@@ -328,6 +331,7 @@ Section: [T26](#task-t26--change-log-reader-relations-candidates-chance-count-an
 - The shares of the case were checked against a sum of the breakdown's rows made by a throwaway script, not kept as a test
 - The committed contract (the changelog columns and the event entry's description) says nothing of the white-space rule or of the refusal of ' | '; both are recorded as contract changes, and the committed contract text is not edited by the plan
 - A log text with a vertical tab, a form feed or U+0085 was not run (the table reader removes or the same split reads them); the rows run a line feed, U+2028, a tab and runs of spaces
+- The cap of twenty problems of `read_changelog` is tried by `tests/test_reader_cap.py` of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) and by no test of this task
 
 #### T27: The log in the pipeline: events, relations, coverage and the log blockers
 
@@ -363,6 +367,7 @@ Section: [T29](#task-t29--reasons-free-text-actions-and-the-order-rule).
 - After the review of [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) to [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair): the clauses after the first `;` of a typed `run_check` are read with the rule of a free-text action (a frame, `the log may be incomplete`, or the words `could not be checked`), so a story that follows a frame in the same clause still passes both, and a last clause `the log may be incomplete.` that ends in a full stop is refused as no statement, as it is for free text; neither is tested. Closed in [T30](#task-t30--event-frames-d13-slots-singling-out-and-the-absence-form), which reads each clause in its whole shape and takes the full stop off the last.
 - After the review of [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) to [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair): no real model was tried with the new prompt text (scope, relation, none in unread figures); the prompt is checked by its fragments, and the model is not told which checks test which event kinds (the repair line names the fault only).
 - After the review of [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) to [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair): no example, form or replay was refused by the stricter typed `run_check`: old and new `verify_reasons` were run over all 125 rows of tests/data/rules and all 474 forms of tests/data/forms and pass the same cases (one Fail row prints a shorter tuple in its message); the replays hold no `run_check`.
+- What the prompt tells the model (the shapes of a typed test, the order of an investigation, the scope and the relation of an expect) is tried by no test and is shown only by the first call of a model ([T38](#manual-task-t38--live-run-manual)); leaving the first marker out of the prompt is refused by no test either, since `that` also stands in the prompt in another sentence
 
 #### T30: Event frames (D13): slots, singling-out and the absence form
 
@@ -388,6 +393,7 @@ Section: [T31](#task-t31--players-reader-and-lifecycle-flows).
 - Nothing calls `read_players`, transitions or `lifecycle_offered` from the pipeline yet, so the lifecycle entries, the tie-out, the blockers `identities_failed` and `lifecycle_basis` and the sentences about the flows are not shown to work from a run.
 - The figures 0.86, 1.00 and -37.72 were checked as rounded values of exact fractions in the test; the printed texts of the entries (ratio2 and pct2) do not exist yet and were not compared.
 - One hand-made change is refused by no test (dropping the clause size(A) = retained + churned from the identities): it cannot fail for any file, retained and churned split the earlier set; the line stays because the contract asserts both identities.
+- The cap of twenty problems of `read_players` is tried by `tests/test_reader_cap.py` of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) and by no test of this task
 
 #### T32: Lifecycle in the pipeline: players tie-out and the day pair
 
@@ -410,6 +416,7 @@ Section: [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-ran
 - Whole suite after the last change: 3925 passed, ruff check src tests clean, `check_imports` exit 0 with no import of `analyst_iv` from the four new files.
 - The limit of 60 segment values was measured on one machine (4 cores): the smallest table that the ledger can hold (one age, two whole windows of cohorts) fits 66 values on 7-day cohorts and 72 on day cohorts, so 60 is the largest round number below both. A table that holds the current window only and more than 60 values (up to about 150 fit the ledger) ran before and is refused now; the columns are not limited apart from their values, and a file of many columns that only say `all` was not timed.
 - After the review of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks): the cut row (set C, events 1, 2, 3 and 6) is shown to be no sole catcher of 14 changes of `event_contrast` (3 of the most-weeks bound are equivalent since the loop falls back to fewer weeks); a change that only it would catch was not found
+- The row of the breakdown reader asserts the first, the last and the count of the twenty problems and no longer the whole tuple, so a change that keeps twenty problems but skips one in the middle is refused by no test of the cap
 
 #### T34: Retention in the pipeline: families, the headline mode and the installs timing
 
@@ -439,6 +446,7 @@ Section: [T35](#task-t35--contrast-fits-the-premises-retention-reading-and-the-g
 - The four rows that cannot run in the harness (export cells 131, 169, 175, 181) are not verified through the rules harness; their rules are refused by tests of earlier tasks (shown by mutation).
 - The 37 hand-made changes are not exhaustive.
 - The `p_min` of the gate lines (gates.py, `verify_gates.py`) is still written with Python's :.4f, which rounds half to even where the ledger's p4 entry rounds half up (1/32 prints 0.0312 against 0.0313: it needs 31 earlier changes); only the points of a fit were made half up here.
+- The order rule is tried on the same seeds, files and rows as before; the three changes of the order rule that both versions let through are not new
 
 #### T36: Retention words and binding, the retention replay and the last cleanup
 
@@ -462,6 +470,11 @@ Section: [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-t
 - After the review of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks): the list gaps seen by the probe p10 (`only`, `just`, `exclusively`, `wholly`, `completely`, `simply`, `mainly` before `a mix effect`, `no mix effects`, `both of the platforms`) belong to other findings and closed lists and are not changed here
 - After the review of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks): the reading of the cell state looks up the `cell_state` entry of the interval's own retention keys in the ledger; a ledger that holds no `cell_state` entry for it is read as observable
 - After the review of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks): the cut of the two installs-clause rows is shown against the four changes of the clause and the change that lets any clause stand; a change of the clause that only those rows (and no cell of the matrix) would catch was not found, and cannot be shown not to exist
+- The sentences of the prompt that teach the age, the definition, the two effects and the installs clause are tried by no test; what a model makes of them is shown only by the first call of a model ([T38](#manual-task-t38--live-run-manual))
+- F3: the observation after the colon of an investigation and the first clause of a free-text action stay free (known passes A1 and C14), read by figures, cites and word classes only
+- F3: the label of the frame for a crossed segment ('iOS US'), for 'all' ('the total'), for an audit source and for a break location is this plan's reading of a contract that gives the iOS example only; no model was run against the frame, and the prompt sentence that teaches it is tried by no test
+- F3: the installs-allowed rule is written in `verify_binding.py` (from the cited entries) and again in `verify_reasons.py` (from the ledger); no test sets the two against each other
+- F3: the segment label of a crossed cell was not mutated apart from the always-iOS change (M17), which the US row refuses
 
 #### T37: README, the root README row and three shell checks
 

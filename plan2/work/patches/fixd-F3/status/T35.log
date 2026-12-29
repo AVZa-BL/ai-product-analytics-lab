@@ -1,0 +1,14 @@
+2026-12-29T06:01:58Z start: reading notes, contract, RULES; nothing written yet
+2026-12-29T06:08:28Z T35 contrast.json drafted from the export (26 cells); not yet run
+2026-12-29T06:12:33Z contrast.json final: 26 rows = 8 Pass + 18 Fail (cells in work/T35/cells.json)
+2026-12-29T06:27:27Z tests written (test_gate_states_retention.py first part, test_gate_seeds_retention.py, contrast.json); planted causes test and tidy still to do
+2026-12-29T06:33:02Z red run saved (T35.red.txt, 52 failed for the right reasons); next: implement hypotheses.py and gates.py
+2026-12-29T06:36:39Z code written (hypotheses.py, gates.py); tests/test_gate_states_retention.py green; next: rules rows, seeds, whole suite
+2026-12-29T06:42:50Z rows cut: contrast 1,17,20,25 (gates not recomputed by harness), 21 moved into reasons.json row 14 (repair); contrast.json now 21 rows
+2026-12-29T06:44:44Z red run re-recorded on pre-change sources (T35.red.txt, 49 failed 34 passed); sources restored
+2026-12-29T06:49:51Z repaired: tests/test_report_sections.py (cut 1 row: new-players fit line, now readable); Fit.gate_detail dropped (JSON keys of the contract), fit_reading derives the brief; whole suite next
+2026-12-29T06:51:48Z whole suite green: 4043 passed; ruff check clean; check_imports 0
+2026-12-29T07:05:20Z mutations done: 30 hand-made changes (28 own + 2 for the cuts), all refused; mutations.json written; next: section
+2026-12-29T07:11:46Z tpl written; expanding
+2026-12-29T07:20:41Z section expanded (T35.md, check_sections 0 problems); result json written
+2026-12-29T07:22:49Z T35 done: suite 4046 passed, ruff clean, imports 0, check_sections 0 problems

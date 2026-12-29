@@ -4,9 +4,9 @@ What was checked while the plan was built, and what each check can and cannot sh
 
 ### The plan and its suite
 
-The 38 built tasks add 45 modules (15,912 lines) and 78 test files (28,643 lines), with 23 data files for the tests. The suite collects 4,210 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
+The 38 built tasks add 45 modules (15,925 lines) and 77 test files (28,522 lines), with 23 data files for the tests. The suite collects 4,222 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
 
-The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,210 tests in 176.84 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,210 tests.
+The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,222 tests in 131.50 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,222 tests.
 
 Two limits of this evidence. The import and header tools belong to the plan and are not delivered with the repository; in the delivered repository `tests/test_independence.py` is what keeps slice 2 to slice 1's module `proposers`. And the gate runs `ruff check` only: `ruff format --check` is not part of it, and two test files, `tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean.
 
@@ -18,7 +18,7 @@ These runs show that a test can fail and that, with the code, it passes. They do
 
 ### Example sentences
 
-A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an [example sentence](#glossary-and-labels)). At [T25](#task-t25--the-six-checks-composed-the-model-steps-and-the-offline-end-to-end-cut-line), the cut line, the test passes 65 example sentences; at [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) and after it, 164. The contract states 165: [Q1](#q1-which-count-of-example-sentences-is-the-contracts-own-165-or-164) asks the owner which count is right. The rule data files hold 216 rows (77 Pass, 139 Fail), of which 9 are the battery. The rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches.
+A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an [example sentence](#glossary-and-labels)). At [T25](#task-t25--the-six-checks-composed-the-model-steps-and-the-offline-end-to-end-cut-line), the cut line, the test passes 65 example sentences; at [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) and after it, 164. The contract states 165: [Q1](#q1-which-count-of-example-sentences-is-the-contracts-own-165-or-164) asks the owner which count is right. The rule data files hold 239 rows (84 Pass, 155 Fail), of which 9 are the battery. The rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches.
 
 Passing these sentences shows that the checks give the contract's verdicts on the contract's own examples. It does not show how the checks treat the free sentences that a model writes; no model was run (see [*What is not verified*](#what-is-not-verified)).
 

@@ -1,0 +1,690 @@
+{
+ "fixed": [
+  {
+   "group": "F1",
+   "findings": [
+    {
+     "id": "MIN-02",
+     "note": "periods.weekday_counts, periods.earlier_windows and hypotheses.FIT_STATES deleted with their tests: 3 weekday-count rows, 2 earlier-windows rows, the 'fit-states' row, and the two Guards-table rows in T04. DateRange.shifted and the FitState Literal stay. grep over src showed no reader of any of the three.",
+     "outcome": "cut"
+    },
+    {
+     "id": "MIN-04",
+     "note": "computed_table.label_of(location) no longer takes the unread `windows`; its 3 test call sites and tests/recipes.py are fixed; CONTRACT.md line 287 updated. recipes.apply(ledger, recipe, *, windows) keeps its own now-unread `windows` kwarg on purpose: dropping it touches 16 call sites in 11 test files and about 25 quoted blocks across T18 to T36, including frozen T27 to T29. Follow-up for the lead.",
+     "outcome": "fixed"
+    },
+    {
+     "id": "minimalism-b/MIN-01",
+     "note": "events.evidence_level, its import, the assert block in the six-events test, the 4-row test and the T26 mutation-record row are gone. tables._evidence_level (the live code) still has its mutant 'level 1 if either in_window or moved' caught by test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count. The mutant 'level 1 if in_window only' is NOT caught by the whole suite: the deleted test pinned only the dead function, so that gap was already there.",
+     "outcome": "cut"
+    },
+    {
+     "id": "minimalism-b/MIN-02",
+     "note": "gates.CONDITION_TEXTS, its comment, the test import, the `len(...) == 7` assert and its re-quotes in T28, T32, T34, T35 are removed. The seven conditions are still pinned by test_the_gate_line_of_the_open_event_has_seven_conditions_and_line_7_is_discharged_at_the_end (a mutant that drops condition 7 fails it).",
+     "outcome": "cut"
+    },
+    {
+     "id": "MIN-10",
+     "note": "Done: KIND_RULES, FIT_STATES, weekday_counts, earlier_windows, the label_of parameter, and verify_claims._empty (cut only in T36, the last quote; T20, T21, T30 and T32 still call it in their eras). Accepted remainder, to go in the group's commit text: figures.read_figure (6 tests) stays because figures.py is kept as written from slice 1's plan tree. Unverified: that no later slice wants periods.weekday_counts or earlier_windows.",
+     "outcome": "fixed"
+    },
+    {
+     "id": "NEW2-09",
+     "note": "verify_binding.KIND_RULES and the now-unused Kind import deleted rather than documented. Q12 (key acts) now says option 1 would bring the table of typed fields that each kind may fill, which the plan does not carry. CONTRACT.md KIND_RULES sentence (about line 658) removed.",
+     "outcome": "cut"
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_periods.py: deleted test_weekday_counts (3 rows) and test_earlier_windows (2 rows), the unused BEFORE constant and the imports; they guarded only the two dead functions",
+    "tests/test_hypotheses.py::test_the_closed_lists_hold_their_words_in_their_order: removed the 'fit-states' row (guarded the dead FIT_STATES tuple)",
+    "tests/test_events.py: deleted the 4-row evidence_level test and the evidence_level assert block of the six-events test (they guarded only the dead events.evidence_level; the live tables._evidence_level stays guarded by test_log_pipeline.py)",
+    "tests/test_gate_states.py: removed the `len(CONDITION_TEXTS) == 7` assert and its import",
+    "tests/test_computed_table.py and tests/recipes.py: dropped the unread `windows` argument from 3 label_of calls and the two test signatures that only passed it on",
+    "No new test: cuts only. 4210 passed before, 4200 after (5 periods + 1 fit-states + 4 evidence_level)."
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4200 passed in 130.32s (baseline before any edit: 4210 passed; difference is exactly the 10 deleted rows)",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T26/T27",
+     "change": "tables._evidence_level: level 1 if either in_window or scope_moved is yes",
+     "caught_by": "tests/test_log_pipeline.py::test_the_events_table_has_a_row_for_each_event_with_its_level_and_the_chance_count (1 failed, 116 passed with -x); the T27 record already holds 'an event is at level 1 when either holds' for it, so nothing was appended",
+     "caught": true
+    },
+    {
+     "task": "T26/T27",
+     "change": "tables._evidence_level: level 1 if in_window only, ignoring scope_moved",
+     "caught_by": "nothing: whole suite 4200 passed (work/fixd-F1/mutant_inwindow_only.out). Pre-existing gap: the deleted test pinned only the dead events.evidence_level",
+     "caught": false
+    },
+    {
+     "task": "T26",
+     "change": "removed from work/T26/mutations.json (70 to 69): 'level 1 needs only one of the two', a mutant of the deleted events.evidence_level",
+     "caught_by": "n/a (record row deleted with the function)",
+     "caught": true
+    },
+    {
+     "task": "T04",
+     "change": "periods.build_windows: before = base shifted by -6 days instead of -7",
+     "caught_by": "tests/test_periods.py::test_seven_days_that_are_not_an_iso_week_still_make_windows",
+     "caught": true
+    },
+    {
+     "task": "T04",
+     "change": "periods.build_windows: base compared to the expected base by its first day only",
+     "caught_by": "tests/test_periods.py::test_windows_that_do_not_fit_the_basis_are_not_built[current5-base5-week_over_week]",
+     "caught": true
+    },
+    {
+     "task": "T28",
+     "change": "gates: the gate has no condition 7",
+     "caught_by": "tests/test_gate_states.py::test_the_gate_line_of_the_open_event_has_seven_conditions_and_line_7_is_discharged_at_the_end",
+     "caught": true
+    },
+    {
+     "task": "T07",
+     "change": "computed_table.label_of: a parameter row's class is ignored",
+     "caught_by": "tests/test_computed_table.py::test_the_label_lists_the_parts_of_the_location_in_order[a-parameter-has-the-class-of-its-row]",
+     "caught": true
+    },
+    {
+     "task": "T15",
+     "change": "hypotheses segment fit: the same-sign state is worded 'same sign' instead of 'same sign, size not read'",
+     "caught_by": "tests/test_hypotheses.py::test_a_segment_holds_the_movement_when_its_share_of_the_change_is_above_its_share_of_the_base",
+     "caught": true
+    },
+    {
+     "task": "T15",
+     "change": "hypotheses._decide: the same-sign state is worded 'fits'",
+     "caught_by": "whole suite only: tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-excluding-zero]; tests/test_hypotheses.py alone passes it",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/periods.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/events.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_periods.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_hypotheses.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_events.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_gate_states.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_computed_table.py",
+    "sandbox2/analyst-iv-diagnose/tests/recipes.py",
+    "sections/T04.md",
+    "sections/T07.md",
+    "sections/T12.md",
+    "sections/T14.md",
+    "sections/T15.md",
+    "sections/T17.md",
+    "sections/T18.md",
+    "sections/T22.md",
+    "sections/T22.tpl.md",
+    "sections/T26.md",
+    "sections/T26.tpl.md",
+    "sections/T26.red.txt (re-recorded, unchanged but timing)",
+    "sections/T27.md",
+    "sections/T28.md",
+    "sections/T28.tpl.md",
+    "sections/T28.red.txt",
+    "sections/T30.md",
+    "sections/T32.md",
+    "sections/T34.md",
+    "sections/T35.md",
+    "sections/T36.md",
+    "work/T26/mutations.json",
+    "status/T26.result.json",
+    "status/T04.result.json",
+    "status/T07.result.json",
+    "status/T15.result.json",
+    "status/T22.result.json",
+    "status/T23.result.json",
+    "status/T28.result.json",
+    "assembly/templates/close-questions.md",
+    "contract/CONTRACT.md",
+    "status/fixd-F1.log",
+    "assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (regenerated by assemble.sh)"
+   ],
+   "tasks_touched": [
+    "T04",
+    "T07",
+    "T12",
+    "T14",
+    "T15",
+    "T17",
+    "T18",
+    "T22",
+    "T23",
+    "T26",
+    "T27",
+    "T28",
+    "T30",
+    "T32",
+    "T34",
+    "T35",
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T26 (T26.tpl.md re-expanded with embed.py, exit 0, moved over T26.md: now 69 hand-made changes and 81 passed). All the other sections were patched in their fenced bodies with scripts that copy the sandbox text (T04, T15, T28, T34, T35, T36 last quotes) or cut the dead lines from earlier quotes (T07, T12, T14, T15, T17, T18, T22, T27, T28, T30, T32); T22.tpl, T28.tpl and T28.red.txt were edited to match."
+   ],
+   "contract_changes": [
+    "CONTRACT.md line 287 now reads computed_table.label_of(location); the KIND_RULES sentence at about line 658 is removed; line 666 now reads '(the third column is when the condition is decided)'. These are scaffolding edits, not design changes. CONTRACT.md section 14 item 14 (line 1224) still names verify_binding.KIND_RULES and gates.CONDITION_TEXTS: I did not edit it, the lead should either drop the two names or record it as an item 25 or later."
+   ],
+   "cuts": [
+    "periods.weekday_counts and periods.earlier_windows, their two tests (3 and 2 rows) and the two Guards-table rows in T04 (DateRange.shifted stays)",
+    "hypotheses.FIT_STATES and its 'fit-states' row (the FitState Literal stays)",
+    "verify_binding.KIND_RULES, its comment and the unused Kind import",
+    "verify_claims._empty and its stale comment sentence (cut in T36 only; earlier eras still call it)",
+    "events.evidence_level, its import, the assert block, the 4-row test and the T26 mutation-record row",
+    "gates.CONDITION_TEXTS, its comment, its import, the len==7 assert and its re-quotes in T28, T32, T34, T35",
+    "the unread `windows` parameter of computed_table.label_of with its 3 call sites",
+    "Evidence: 4210 passed before, 4200 after, exactly the 10 deleted rows; ruff check src tests clean; check_sections --latest-per-file 151 blocks and 0 problems; stale_terms 0 hits; check_deps 39 missing (the same 39 known); assemble exit 0 with lint_document PASS; the installed document has 0 hits for earlier_windows, weekday_counts, FIT_STATES, KIND_RULES and CONDITION_TEXTS; the 10 hits for evidence_level are all the live private tables._evidence_level. Mutants of tables._evidence_level: 'either holds' is caught by test_log_pipeline, 'in_window only' is not caught (pre-existing gap)."
+   ],
+   "unverified": [
+    "That no later slice wants periods.weekday_counts or earlier_windows (named in the brief, not checkable here).",
+    "The patched earlier quotes were checked only statically (ruff --stdin-filename per block, check_sections, check_deps, stale_terms); I did not run the replay or the gate, as the brief says. The era-by-era consistency of T07 to T36 is for the lead's replay.",
+    "tables._evidence_level 'in_window only' mutant is not caught by any test (pre-existing gap, now more visible because the dead function's test is gone). I did not add a test: the brief says cuts only.",
+    "recipes.apply(ledger, recipe, *, windows) still takes an unread `windows` kwarg (16 call sites, 11 test files, about 25 quoted blocks including frozen T27 to T29); left on purpose.",
+    "figures.read_figure (6 tests) stays: accepted remainder, figures.py is kept as written from slice 1's plan tree.",
+    "ruff format --check would reformat tests/test_parameters.py and tests/test_reasons_step5.py; this was already so before my edits and I did not touch them.",
+    "tools/check_headers.py was run on verify_claims.py earlier in the group (0 problems) but not re-run in the last pass: its heavy-tree source (slice 1 plan tree, commit d9a6907, not on main) is not in the sandbox.",
+    "Recorded RUN outputs that the cuts make false are left for the lead's replay to re-record: T04 Step 4 '184 passed' (now 179), T15 Step 4 '57 passed' (now 56), and every recorded whole-suite pass count from T04 on (5 fewer from T04, 6 fewer from T15, 10 fewer from T26). T26 was re-expanded and holds the new counts. T00 to T17 Step 5 text and mutations.json were not edited by rule."
+   ],
+   "final_json_notes": [
+    "No modifies_existing or depends_on change is needed: the cuts delete names, they add no cross-task dependency.",
+    "writer_notes (stale text, do not edit here): T04 names weekday_counts and earlier_windows(windows, n); T07 names label_of(location) correctly but check its other notes; T15 lists FIT_STATES; T22 says verify_binding.py holds KIND_RULES; T26 behaviours_guarded '[10] coverage dates and evidence_level' and writer_notes list evidence_level; T27 writer_notes says the events table prints the level 'from events.evidence_level' (it is tables._evidence_level); T28 writer_notes lists CONDITION_TEXTS.",
+    "T26 behaviours_guarded and T04 behaviours_guarded may also count the deleted tests; the lead should recount against the 81 and 179 of the result records."
+   ],
+   "notes_for_later_tasks": [
+    "T00 to T17 text left stale by rule: T04 Step 4 '184 passed' (now 179) and its Step 5 text on weekday counts, earlier windows, '32 tests', '184 rows', the 193 mutants and the mutants at indexes 52 to 57, 166 and 167 of work/T04/mutations.json; the T04 Step 5 sentence 'the windows and the earlier windows make the shifts by days'; T15 Step 4 '57 passed' (now 56) and its Step 5 text '86 rows' and '57 rows' and the mutant 'FIT_STATES loses the same-sign state' (index 14 of work/T15/mutations.json).",
+    "status/T04.result.json unverified[3] was edited to drop earlier_windows (not a curated item, so assemble's CURATED keys stay valid). Do not edit curated unverified items (T07 3, 6, 8; T12; T15 idx 2; T20; T21; T26 idx 7; T27; T28 idx 7; T30; T32; T36) without updating CURATED in parts_close.py.",
+    "The `windows` kwarg of recipes.apply is dead; removing it is a follow-up that touches frozen T27 to T29 quotes.",
+    "The scope_moved condition of tables._evidence_level has no test; a pipeline test with a moved scope and an in_window of no would close it.",
+    "If Q12 option 1 is chosen, it must add back the table of typed fields that each kind may fill (the plan no longer carries it).",
+    "In the plan, _empty is still defined and called in the T20, T21, T30 and T32 eras and is cut only in T36; keep those quotes."
+   ]
+  },
+  {
+   "group": "F2",
+   "findings": [
+    {
+     "id": "a",
+     "outcome": "fixed",
+     "note": "case, two_weeks and event_gate now come from tests/recipes.py (builders case_computed, two_weeks, event_gate); test_computed_table, test_tables, test_draft and test_gate_actions import them and quote them whole in T36."
+    },
+    {
+     "id": "b",
+     "outcome": "fixed",
+     "note": "The five unreadable-cells tests (table reader, breakdown, change log, players, retention) are one parametrized test of 5 rows in the new tests/test_reader_cap.py (quoted in T33). Reader source untouched. Fifteen cap mutants (5 readers x one more, one fewer, keep all) are each refused by their own row. The breakdown row asserts first, last and count, not all 20 problems."
+    },
+    {
+     "id": "c",
+     "outcome": "fixed",
+     "note": "tests/test_gate_seeds.py is now one test of 6 rows and test_gate_seeds_retention.py is deleted. T35 changes the file T29 created. The three order-rule mutants that failed before fail the same rows after (6 of 6, 3 and 3). Three mutants survived both versions and are not new."
+    },
+    {
+     "id": "d",
+     "outcome": "fixed",
+     "note": "The English fragments are out of both prompt tests. test_the_prompt_lists_every_marker_that_code_checks keeps the ACT_MARKERS loop. test_the_prompt_teaches_the_age_the_definition_and_the_two_effects is deleted (it held only sentences). Cost: with four prose sentences removed from the system prompt the whole suite still passes, so those prose mutants are now refused by no test (T29 entries 57, 76, 77 and T36 entry 43, recorded as uncaught with a reason)."
+    },
+    {
+     "id": "e",
+     "outcome": "fixed",
+     "note": "The hex row is out of the charref test of test_figures.py (4 rows left). html.unescape takes a hex reference of any length, so the row never reaches the except ValueError fallback. With the fallback removed the three decimal rows fail and the hex row passes."
+    },
+    {
+     "id": "f",
+     "outcome": "fixed",
+     "note": "tests/schemas.py and its two calls (test_draft, test_premise) are deleted. The two schema tests compare the whole schema with the expected one. All 7 schema-structure mutants tried again are refused. T16 has the limit line that the provider accepts both closed schemas is checked only by the first call of T38. The close-not-verified template had a sentence about schemas.py, now reworded to the same limit."
+    },
+    {
+     "id": "g",
+     "outcome": "fixed",
+     "note": "The ratio recipe was named, so it was not deleted. It now sets header.headline to retention (and the header metric to the retention metric), so the gates read closed: relations are computed for additive headlines. LedgerRecipe.headline and a fixture() change in rules_harness.py (T36) do it. A new guard test in test_harness.py catches the three mutants that the old suite did not. Recorded in the T18 limits."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept (new, 5 rows, replaces five tests; guards the cap of 20 problems and the count of the rest in every reader of a table)",
+    "tests/test_gate_seeds.py::test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed (merged, 6 rows; guards the order rule of verify_reasons on sets A and B)",
+    "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under (new; guards that the ratio recipe's gates are read under its own headline)",
+    "tests/test_reasons_step5.py::test_the_prompt_lists_every_marker_that_code_checks (kept the ACT_MARKERS loop, sentence fragments dropped)",
+    "tests/test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects (deleted)",
+    "tests/test_figures.py charref test (hex row dropped, 4 rows)",
+    "tests/test_draft.py::test_the_schema_of_the_case_types_fourteen_fields (renamed, checker call dropped)",
+    "tests/test_premise.py::test_the_schema_is_five_required_strings (renamed, checker call dropped)",
+    "tests/test_computed_table.py, tests/test_tables.py, tests/test_draft.py, tests/test_gate_actions.py (fixtures moved to recipes.py)",
+    "tests/schemas.py and tests/test_gate_seeds_retention.py (deleted)"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4199 passed in 131.94s (work/fixd-F2/suite2.out; run after the last sandbox change, 4200 before minus the prompt test, minus the hex row, plus the harness guard)",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T33",
+     "change": "each of 5 readers: cap one more (21), one fewer (19), keep all problems (15 mutants)",
+     "caught_by": "tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[<reader>] (own row each; 1 failed, 4 passed)",
+     "caught": true
+    },
+    {
+     "task": "T35",
+     "change": "verify_reasons._order never refuses",
+     "caught_by": "all 6 rows of test_gate_seeds.py (the old twin tests failed on all 6 as well)",
+     "caught": true
+    },
+    {
+     "task": "T35",
+     "change": "verify_reasons._order investigates only a rival that fits / skips a rival that fits",
+     "caught_by": "3 rows each in test_gate_seeds.py (same rows as the old twins)",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "verify_reasons._order: any cause kind discharges / another segment discharges / a source the rival does not list discharges",
+     "caught_by": "none: these three survive both the old twin tests and the merged test; other tests refuse them",
+     "caught": false
+    },
+    {
+     "task": "T29",
+     "change": "ACT_MARKERS left out of the prompt, or the last marker",
+     "caught_by": "test_reasons_step5.py::test_the_prompt_lists_every_marker_that_code_checks (and the old test)",
+     "caught": true
+    },
+    {
+     "task": "T29",
+     "change": "first marker left out of the prompt",
+     "caught_by": "none: survived before and after, since 'that' occurs elsewhere in the prompt",
+     "caught": false
+    },
+    {
+     "task": "T29",
+     "change": "four prose sentences left out of draft._SYSTEM together (order of an investigation, scope of a typed test, relation of an expect, reversal form)",
+     "caught_by": "none: the whole suite passes (4199 passed); the cut prompt tests were the only readers",
+     "caught": false
+    },
+    {
+     "task": "T19",
+     "change": "unescaped: the fallback for a decimal reference of 5,000 digits left out",
+     "caught_by": "test_figures.py charref test, the three decimal rows (the hex row passes, the old suite failed the same three)",
+     "caught": true
+    },
+    {
+     "task": "T19",
+     "change": "unescaped: a long decimal reference not read as U+FFFD",
+     "caught_by": "test_figures.py charref test, 2 rows (old and new)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "ratio recipe names no headline",
+     "caught_by": "test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under (the only test)",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "ratio names the headline but not the metric",
+     "caught_by": "test_rules retention_words:27:D15-pass, :39, :40",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "fixture() does not give the recipe's headline to the header / returns the base header",
+     "caught_by": "test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+     "caught": true
+    },
+    {
+     "task": "T16",
+     "change": "7 schema-structure changes (length on text, count on cites, enum without type, expect/sentence/answer take other keys, expect does not require its keys)",
+     "caught_by": "test_draft.py::test_the_schema_of_the_case_types_fourteen_fields (each 1 failed, 108 passed)",
+     "caught": true
+    },
+    {
+     "task": "T17",
+     "change": "the premise schema leaves out the last field",
+     "caught_by": "test_premise.py::test_the_schema_is_five_required_strings (1 failed, 55 passed)",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/recipes.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/rules_harness.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_harness.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reader_cap.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reader_table.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_breakdown.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_changelog.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_players.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_reader.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_seeds.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_seeds_retention.py (deleted)",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/schemas.py (deleted)",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_draft.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_premise.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_computed_table.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_tables.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_actions.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_retention_words.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_reasons_step5.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_figures.py",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T02.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T05.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T16.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T17.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T26.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T31.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T31.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.red.txt",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T19/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T26/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T29/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T31/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T33/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json",
+    "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/ (result.json of T02, T05, T16, T17, T19, T26, T29, T31, T33, T35, T36; fixd-F2.log)"
+   ],
+   "tasks_touched": [
+    "T02",
+    "T05",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T26",
+    "T29",
+    "T31",
+    "T33",
+    "T35",
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T26 (template re-expanded)",
+    "T31 (template re-expanded)",
+    "T33 (template re-expanded, red re-recorded)",
+    "T36 (template re-expanded, red re-recorded)",
+    "hand-patched with sandbox text (unsafe or frozen, not re-expanded): T02, T05, T16, T17, T18, T19, T29, T35 (T35 red re-recorded)"
+   ],
+   "contract_changes": [
+    "None made. The contract still names tests/schemas.py: the committed contract line 314, design lines 55 and 163, and scratch contract/CONTRACT.md line 544. Those lines should say that the provider's acceptance of the two closed schemas is checked only by the first call of T38, and that tests/schemas.py is not kept."
+   ],
+   "cuts": [
+    "tests/schemas.py (slice 1's API-subset checker, a byte-for-byte copy) and its two calls. Evidence: the schema tests compare the whole schema, 7 structural mutants are all still refused. Earlier group evidence (read, not re-run) said 10 mutants survived both of its users.",
+    "Five reader cap tests merged into one parametrized test of 5 rows. Evidence: 15 cap mutants refused by their own row, as by the old tests.",
+    "test_gate_seeds_retention.py merged into test_gate_seeds.py (6 rows). Evidence: order-rule mutants fail the same rows before and after.",
+    "The English fragments of the two prompt tests, and the whole test_the_prompt_teaches_the_age_... test. Evidence: the loop over ACT_MARKERS still refuses markers omitted. Cost: prose mutants are now refused by no test.",
+    "The hex row of the charref test. Evidence: the decimal rows refuse the same mutants and the hex row never reaches the fallback.",
+    "Coverage of the 45 source files is identical (6681 of 6693 lines, 2165 of 2178 branches, same executed lines and branches in every file) with the old and the new tests; work/fixd-F2/cov_before.json and cov_after.json."
+   ],
+   "unverified": [
+    "The prose of the system prompt (order of an investigation, scope of a typed test, relation of an expect, reversal form, age and definition text) is tried by no test: removing four of these sentences together leaves 4199 passed. T29 entries 57, 76, 77 and T36 entry 43 are now uncaught, recorded with a reason. Only the first call of a model (T38) shows what the prompt does.",
+    "The breakdown row of test_reader_cap asserts first, last and count, not the whole tuple of 20 problems, so a mutant that keeps 20 but skips one in the middle is refused by no test.",
+    "Leaving the first marker out of the prompt survives both the old and the new test ('that' occurs elsewhere in the prompt).",
+    "That the provider accepts the case's and the premise's closed schemas is checked only by the first call of T38.",
+    "Three order-rule mutants (any cause kind discharges, another segment discharges, a source the rival does not list discharges) survive both old and new seeds tests; they were not caught before either.",
+    "The schemas.py evidence of 10 surviving mutants was read from the earlier group's record and not re-run.",
+    "T02 and T05 mutations.json and Step 5 were not edited (rule for T00 to T17): their entries that name the old cap tests (T02 indices 12, 32, 39, 90, 92, 93, 242, 249; T05 indices 51, 52) now hold for the row of test_reader_cap.py. T02 and T05 result.json mutations were already different from mutations.json before F2 (134 against 260, and 173 against 174), as were T09, T20 and T28.",
+    "Recorded 'N passed' outputs that F2 made false: T02 and T05 (sections not re-expanded), T19 Step 4 ('657 passed', now 656), and any unsafe section that quotes a run of a changed test file.",
+    "Contract lines that still name schemas.py: committed contract line 314, design lines 55 and 163, scratch contract/CONTRACT.md line 544.",
+    "The README row of T37 (sandbox README.md line 167, quoted in T37) still lists test_gate_seeds_retention; the group did not name it, so it was left."
+   ],
+   "final_json_notes": [
+    "T16: no longer creates tests/schemas.py; test_files and the file-list note in final.json (lines about 762, 778, 788 mention schemas.py) must drop it.",
+    "T17: depends_on must drop T16 (the section's prose now says T10, T14); final.json still lists T16.",
+    "T33: creates tests/test_reader_cap.py (add to test_files) and its depends_on must add T31 (layer 25 is before 27; the cap test imports the players reader).",
+    "T35: test_files drops tests/test_gate_seeds_retention.py; modifies_existing adds tests/test_gate_seeds.py (created by T29).",
+    "T36: modifies_existing must add tests/test_computed_table.py, tests/test_tables.py, tests/test_draft.py and tests/test_gate_actions.py (quoted whole there because they import case_computed, two_weeks and event_gate from tests/recipes.py).",
+    "T18 section text gained a limit line; no change to its creates or depends_on."
+   ],
+   "notes_for_later_tasks": [
+    "T36 is the last quote of tests/recipes.py, tests/rules_harness.py, tests/test_computed_table.py, tests/test_tables.py, tests/test_draft.py, tests/test_gate_actions.py and tests/test_harness.py. T07, T08, T15, T16, T18, T24 and T34 now show SUPERSEDED blocks that differ from the sandbox, so none of them can be re-expanded. A re-expansion of T24 or T34 would write recipes-importing test text at the wrong task. T16, T17, T19, T29 and T35 are unsafe by design (T29 frozen).",
+    "The checks are clean: check_sections --latest-per-file 0 problems (it needs the PLAN_* env, without it 130 false hits), stale_terms 0, check_deps 39 missing (the known 39, no new hit), assemble exit 0 (parts_close CURATED stays valid because the omitted T16 unverified item 5 was kept as it was).",
+    "collected_tests now: T19 656, T26 80, T31 49, T33 118, T35 63 (60 rows + 3 new seeds rows), T36 128. T05 would be 78 but its record was not edited (T00 to T17 rule).",
+    "tests/test_reader_cap.py is the single place that tries the cap of 20 problems of every reader of a table: a new reader adds a row there.",
+    "A ledger recipe may name a headline (LedgerRecipe.headline); ratio names retention, and rules_harness.fixture() gives its header that headline and the retention table's metric.",
+    "The chat was not renamed: F2 is one group of a larger workflow, so the lead renames the chat (this agent has no confirmation that the whole task is done)."
+   ]
+  },
+  {
+   "group": "F3",
+   "findings": [
+    {
+     "id": "GATE-01",
+     "outcome": "fixed",
+     "note": "Reproduced: on retention6w (ev5 closed) 'Roll back iOS 3.4 for iOS players and read the release notes for iOS: ...' was kept with no gate line. verify_reasons._investigation now applies the D16 frame to every sentence of action investigate in any section: 'Read the <source> for <segment>: <observation>' (source of the sentence's own check, underscores as spaces; segment as its values, 'the total' for all) or 'Split the change by <dimension>: <observation>'. Refused with 'D16 investigation shape: write `<head>: <observation>`'. A split_by that says 'Disable the paywall for iOS players:' was the same bypass and is closed too. Red on the old code, green now (rows reasons:24-30 of reasons.json)."
+    },
+    {
+     "id": "GATE-02",
+     "outcome": "fixed",
+     "note": "Reproduced: 'Ignore ...', 'Do not read ...', '... was read:', 'Check iOS:', 'Pause paid acquisition for iOS and read ...' and 'Resume iOS paid acquisition and read ...' all discharged condition 7. _order now counts a sentence only if _investigation(other) is empty. Four rows stay (Do not read, was read, Check iOS, Pause ... and read); Ignore and Resume were cut as the same refusal by the same line. The 4 rows are red on the old code with the new harness (they pass in the Step 2 run of T36 only because the T18 harness reads a fifth word of a prior as 'dropped')."
+    },
+    {
+     "id": "GATE-04",
+     "outcome": "fixed",
+     "note": "Reproduced: a first clause saying the unread checks 'all passed' / 'were all checked' was accepted with no 'could not be checked' clause. _holds now reads the clauses after the first, each whole: the counts and 'the log may be incomplete' as clauses, each gate.unread phrase in a clause that _unchecked() accepts. The first clause of a free-text action stays free (known passes A1/C14). Three rows (reasons:38-40), red before, green now."
+    },
+    {
+     "id": "GATE-05",
+     "outcome": "fixed",
+     "note": "Reproduced on weekcohorts: 'the daily installs of the scope were not read' was a false stop in the typed test and in free text. New _installs_allowed(gate, ledger) in verify_reasons (statement / daily / none, as the D13 filter has it, written again from the ledger); _statements accepts the clause the ledger allows and _holds requires it where a rival fits. Rows: weekcohorts typed and free Pass, the 'none' clause refused there, 'none' clause allowed on a new fixture noinstalls. Not a shared import: verify_binding's version reads cited entries, so the rule exists twice (reported under unverified)."
+    },
+    {
+     "id": "RG-03",
+     "outcome": "fixed",
+     "note": "Reproduced: an event named 'iOS 3.4 to improve onboarding' gave 'relative or purpose marker `to improve`'. _free_text now scans sentence.text.replace(gate.name, ' '). New fixture named_marker; Pass row with the name, Fail row with 'to stop the crash' after it (still refused)."
+    }
+   ],
+   "tests_added_or_changed": [
+    "tests/data/rules/reasons.json: 23 rows appended (7 Pass, 16 Fail) run by test_rules.py: D16-investigate x11 (Roll back and read, same after a full stop, Pause acquisition and read on case, wrong source, 'iOS players' label, empty observation, split_by that disables a paywall, 3 Pass rows for the frame with US / 'iOS US' / 'the total'), 4 condition-7 rows (priors with bad text), 3 D16-clauses rows (conditions 5 and 6 in the first clause), 4 D16-installs rows (weekcohorts typed + free Pass, none-clause refused, noinstalls Pass), 2 D16-name rows (Pass, Fail with a marker after the name)",
+    "tests/recipes.py: DATA recipe named_marker and LEDGER recipe noinstalls (eighteen variants)",
+    "tests/rules_harness.py: prior investigations written in the frame 'Read the <source> for <segment>: x'; a fifth word other than 'dropped' is the prior's text",
+    "tests/test_completeness.py: pins 77/139 -> 84/155 Pass/Fail",
+    "tests/test_verify_reasons.py: framed() helper; said() writes an investigation with a check in its frame (conforming text, passes old and new code); the S1 sentence of test_a_problem_names_the_sentence_that_has_it uses framed(SPLIT). Patched in T29 (last quote)",
+    "tests/test_end_to_end.py: the investigation text is 'Read the acquisition calendar for iOS: the iOS players are the ones that moved.' (conforms to old and new code). Patched in T29 (last quote)"
+   ],
+   "red_confirmed": true,
+   "green": true,
+   "suite_summary": "4222 passed in 130.82s (0:02:10) (4199 before + 23 new rows); ruff check src tests clean",
+   "ruff_clean": true,
+   "assemble_exit": 0,
+   "mutations": [
+    {
+     "task": "T36",
+     "change": "D16: the frame of an investigation is read only in the section reasons",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: condition 7 is discharged by an investigation of any text",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:34:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the frame may stand anywhere in the text of an investigation, not at its start",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:25:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: nothing is needed after the colon of an investigation",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:29:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: any source stands in the frame of an investigation, not the one of its own check",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:27:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the overlap counts are looked for in the whole text, the free first clause included",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:39:D16-clauses-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: `the log may be incomplete` is looked for in the whole text",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:40:D16-clauses-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: each phrase of gate.unread is looked for in the whole text, not in the clause that says it could not be checked",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:38:D16-clauses-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the marker scan of a free-text action reads the log's name of the event",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:45:D16-name-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the first clause of a free-text action is not scanned for markers",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:11:D16-free-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: both clauses that read no installs stand, whatever the ledger allows",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:43:D16-installs-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the clause that reads no installs is refused as no frame or statement",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the ledger always allows the daily installs clause",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:44:D16-installs-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the ledger always allows the clause of no installs",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the installs statement no longer stands as the installs clause of a product action",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: a split_by investigation is in no frame",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:30:D16-investigate-fail]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "D16: the segment of the frame of an investigation is always iOS, not the sentence's",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:31:D16-investigate-pass]",
+     "caught": true
+    },
+    {
+     "task": "T36",
+     "change": "tests/rules_harness.py: the earlier investigations of a row are written as `x`, not in the frame",
+     "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
+     "caught": true
+    }
+   ],
+   "files_changed": [
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py",
+    "sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py",
+    "sandbox2/analyst-iv-diagnose/tests/data/rules/reasons.json",
+    "sandbox2/analyst-iv-diagnose/tests/recipes.py",
+    "sandbox2/analyst-iv-diagnose/tests/rules_harness.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_completeness.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_verify_reasons.py",
+    "sandbox2/analyst-iv-diagnose/tests/test_end_to_end.py",
+    "sections/T36.tpl.md",
+    "sections/T36.md",
+    "sections/T36.red.txt",
+    "sections/T29.md",
+    "sections/T29.tpl.md",
+    "sections/T23.md",
+    "sections/T23.tpl.md",
+    "work/T36/mutations.json",
+    "status/T36.result.json",
+    "assembly/parts_front.py",
+    "assembly/templates/close-not-verified.md",
+    "assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (rebuilt by assemble.sh)",
+    "status/fixd-F3.log"
+   ],
+   "tasks_touched": [
+    "T23",
+    "T29",
+    "T36"
+   ],
+   "sections_regenerated": [
+    "T36 (re-expanded with embed.py, exit 0, check_sections 0 problems; red record re-made from the tree before T36 plus the Step 1 files: 103 failed, 689 passed; INCLUDE ranges now 13-19 and 116-220)",
+    "T29 (frozen, not re-expanded: the fenced blocks of test_verify_reasons.py and test_end_to_end.py replaced by script with the sandbox text; prose and template edited by hand, identically)",
+    "T23 (unsafe, not re-expanded: the 'not verified' sentence edited by hand in section and template, identically)"
+   ],
+   "contract_changes": [
+    "D16 investigate text: the contract says an investigation 'is typed like a reason and reads `Read the <source> for <segment>: <observation>`' but gives an example for iOS only. The plan now reads this frame for every investigate sentence in any section. Its own readings, to put to the owner: source of an audit or read check written with underscores as spaces ('sdk changelog', 'release notes'); 'break location by age' for break_location_by_age; the values of a crossed segment joined by a space ('iOS US'); 'the total' for segment all; a split_by reads 'Split the change by <dimension>: <observation>'.",
+    "D16 installs clause of a product action: the contract names the 'iOS installs ...' statement only. The plan now accepts the clause the ledger allows, as the D13 filter has it: the statement where the days of the series are read, 'the daily installs of the scope were not read' where only its weeks are (weekcohorts), 'the installs of the scope were not read' where there is no installs entry.",
+    "Conditions 5 and 6 are read in the clauses after the first, not in the whole text; the first clause of a free-text action stays free as the contract has it.",
+    "draft.py system prompt gains one clause teaching the investigate frame (T36 is its last quote)."
+   ],
+   "cuts": [
+    "Two of the six condition-7 texts of the review ('Ignore the acquisition calendar for iOS:' and 'Resume iOS paid acquisition and read ...') were not kept as rows: each is refused by the same line as 'Do not read ...' and 'Pause paid acquisition for iOS and read ...'; the mutant that counts any text is caught by each of the four rows that stay. Not shown beyond that argument.",
+    "A holdout-like investigation row with share and weeks cites was not added: mutants 1 and 3 are caught by the row that rolls back and reads.",
+    "The text-after-the-colon test (.strip() of the observation) was removed from _investigation as dead code: squeezed() trims the text, so no input reaches it and the first mutant of it survived every test. The empty-observation row stays and kills the change that drops the space after the colon (M4).",
+    "No separate Fail row for a wrong segment label (the D5 check already refuses another segment); the label is guarded by the three Pass rows (US, 'iOS US', 'the total') through M17."
+   ],
+   "unverified": [
+    "The observation after the colon of an investigate sentence and the first clause of a free-text action are still free text (known passes A1/C14), read only by figures, cites and word classes.",
+    "No model was run: whether a model writes the frame (the prompt now teaches it; the D16 refusal prints the exact head, so a repair round should fix it) is unknown until T38.",
+    "The frame's label for a crossed segment ('iOS US'), for 'all' ('the total'), for an audit source and for break_location_by_age is the plan's own reading; the contract gives the iOS example only. Only the always-iOS mutant of the label was tried; a mutant that keeps only the first value of a crossed cell was not.",
+    "The installs-allowed rule exists twice (verify_binding reads cited entries, verify_reasons reads the ledger); no test sets them against each other.",
+    "T36 Step 2 red record: the four condition-7 rows are not red there (the T18 harness drops a prior with a fifth word); red-with-new-harness was shown on the old code in a separate run, not in the plan text beyond the prose.",
+    "The whole-plan replay and the gate were not run (not my task); T36 was checked by the sandbox suite (4222 passed) and by re-expansion, not by a replay of T36 on the tree before it. The README of T37 may state counts of rows or tests that changed; not chased.",
+    "check_imports.py was not run (no import from analyst_iv was added)."
+   ],
+   "final_json_notes": [
+    "T36: modifies_existing must list analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py and analyst-iv-diagnose/tests/data/rules/reasons.json (new quotes in T36); depends_on already holds T29, T30 and T35, and verify_reasons.py was made in T23. The T36 Modify list in the section was extended the same way.",
+    "T29: modifies_existing already holds test_verify_reasons.py and test_end_to_end.py; their T29 blocks now carry the framed investigation texts (no new entry needed).",
+    "No change to T23, T30, T35 entries: their quotes of verify_reasons.py (T23, T29, T30) and reasons.json (T29, T35) are the old text on purpose (last quote wins at T36)."
+   ],
+   "notes_for_later_tasks": [
+    "The new verify_reasons.py cannot be quoted before T36: the T18-era rules_harness.py (quoted at T18, kept) writes priors with text 'x', which the strict condition 7 refuses.",
+    "The chat title was not changed (a subagent, no rename of the lead's chat); the parent should rename it if the whole job is done: new title = '✅ [done] <original title>'.",
+    "verify_gates.py did not change. The design (section 15 'The gate protects less than it looks') and the contract were not edited; the design sentence should be reworded by the owner to say what is built (the frame and clauses are read; the observation and the first clause of a free-text action are free).",
+    "Check counts: whole suite 4222 collected and passing; assembly numbers re-measured by the build (4,222 shown in the installed document; its 'newest gate run' line still shows the old gate figure until the lead re-runs the gate).",
+    "T38 manual run: look at whether the model writes the investigate frame on the first attempt and how many repairs it needs."
+   ]
+  }
+ ],
+ "failed": []
+}

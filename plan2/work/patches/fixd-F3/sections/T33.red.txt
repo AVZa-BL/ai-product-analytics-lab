@@ -1,0 +1,38 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_cohorts.py ____________________
+ImportError while importing test module '<project>/tests/test_cohorts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cohorts.py:17: in <module>
+    from analyst_iv_diagnose.cohorts import (
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.cohorts'
+__________________ ERROR collecting tests/test_reader_cap.py ___________________
+ImportError while importing test module '<project>/tests/test_reader_cap.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reader_cap.py:14: in <module>
+    from analyst_iv_diagnose.readers.retention import read_retention
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.readers.retention'
+_______________ ERROR collecting tests/test_retention_reader.py ________________
+ImportError while importing test module '<project>/tests/test_retention_reader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_retention_reader.py:16: in <module>
+    from analyst_iv_diagnose.readers.retention import Cell, RetentionTable, read_retention
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.readers.retention'
+=========================== short test summary info ============================
+ERROR tests/test_cohorts.py
+ERROR tests/test_reader_cap.py
+ERROR tests/test_retention_reader.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.21s

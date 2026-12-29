@@ -75,6 +75,14 @@ PLAIN = {"section": "recommendations", "kind": "describes"}
 SHAPED = "Fewer new iOS players is one hypothesis for the iOS fall of -12.07%."
 
 
+def framed(fields: dict[str, Any]) -> str:
+    """The text of an investigation in the frame of D16, for the check of its fields."""
+    verb, _, source = fields["check"].partition(" ")
+    if verb == "split_by":
+        return f"Split the change by {source}: iOS fell 12.07%."
+    return f"Read the {(source or verb).replace('_', ' ')} for iOS: iOS fell 12.07%."
+
+
 @functools.cache
 def held() -> Ledger:
     case = fixture("case")
@@ -82,11 +90,15 @@ def held() -> Ledger:
 
 
 def said(
-    cites: Sequence[str], *, gates: Gates | None = None, text: str = SHAPED, **fields: Any
+    cites: Sequence[str], *, gates: Gates | None = None, text: str | None = None, **fields: Any
 ) -> list[str]:
     """The problems of one sentence typed by hand on the case with the log put in, as
-    `code message` lines."""
+    `code message` lines. An investigation with a check is written in its frame."""
     ledger = held()
+    if text is None:
+        text = (
+            framed(fields) if fields.get("action") == "investigate" and fields["check"] else SHAPED
+        )
     report = DraftReport(sentences=(sentence(text, cites, ledger, **fields),))
     found = check_reasons(report, ledger, fixture("case").closed, gates or gates_of())
     return [f"{problem.code} {problem.message}" for problem in found]
@@ -425,7 +437,7 @@ def test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation(
 
 def test_a_problem_names_the_sentence_that_has_it() -> None:
     ledger = held()
-    clean = sentence("x", [OWN_IOS], ledger, id="S1", **SPLIT)
+    clean = sentence(framed(SPLIT), [OWN_IOS], ledger, id="S1", **SPLIT)
     faulty = sentence("x", [OWN_IOS], ledger, id="S2", **(SPLIT | {"check": "rollback"}))
 
     found = check_reasons(

@@ -1,0 +1,15 @@
+2026-12-29T13:53:23Z start: journal created, nothing done yet
+2026-12-29T13:58:10Z reproduced: R-fence-02 (v2.py: 300 values 1.8s, 600 5.9s, 1200 20s, 2400 126s; 80 cols 1.8s, 300 cols 6.1s), R3-02 (100 values 14 cohorts exit 5); fit limits: min table fits ~66 (week2) to ~72 (day14) values at one age; probes in work/fixc-G5/probe
+2026-12-29T14:04:36Z baseline: 4200 passed (work/fixc-G5/base.out), line coverage cov0.json
+2026-12-29T14:07:27Z test red: tests/test_retention_reader.py::test_a_table_of_very_many_segment_values_or_columns_is_refused_naming_the_limit (2 of 5 rows fail: DID NOT RAISE); backups of src/tests/README in work/fixc-G5/*.orig; constants chosen 60 values per column, 20 columns (see log below)
+2026-12-29T14:10:47Z decision: two per-column caps do not bound the time (60 values x 20 columns: 6.7 s at 14 cohorts, 11.5 s at 42, 21.5 s at 60), so ONE cap on the distinct values of all segment columns together (60); to report to the lead
+2026-12-29T14:13:14Z test red: tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out (row as_of fails with the old wording; the other two rows pass at once and guard branches 169 and 462-465); cap moved to one total cap in reader (tests green); next: _too_large test + code, as_of wording code
+2026-12-29T14:14:44Z fix green: tests/test_retention_reader.py, test_retention_pipeline.py, test_diagnose.py pass (100); code: readers/retention.py (_MAX_SEGMENT_VALUES 60 total), diagnose.py (_unreached, _what_it_holds, _too_large cause); next: whole suite, mutations
+2026-12-29T14:23:53Z mutations: 13 run (5 reader, 8 diagnose), all caught (work/fixc-G5/mutation_results.json), files restored; next: whole suite, records, sections
+2026-12-29T14:26:47Z red re-made for T34 (work/fixc-G5/red_new.txt: 54 failed 6 passed; each new test fails for the right reason pre-T34); T33 red unchanged (collection errors only); next: records T33/T34 (mutations.json, result.json), sections T33 (safe), T34 (blocks by script), T37 README
+2026-12-29T14:28:41Z records: work/T33,T34/mutations.json (+5,+8), status/T33,T34.result.json (collected_tests 115, 60; contract_changes, unverified, notes); README.md Limits bullet; next: sections T33 (tpl prose + re-expand), T34 (blocks by script + prose md/tpl + red + step 5), T37 re-expand
+2026-12-29T14:29:31Z T33 section re-expanded and moved (7 tests of 29 rows, 115 passed in RUN)
+2026-12-29T14:29:45Z T37 re-expanded (README bullet); next: T34 by hand
+2026-12-29T14:30:10Z T34.md: blocks diagnose.py and test_retention_pipeline.py replaced by script (now equal the sandbox); next: T34 prose, red, step 5 in md and tpl
+2026-12-29T14:31:31Z T34.md and T34.tpl.md prose (counts, 2 table rows, Step 2/3/5, Limits), T34.red.txt re-recorded (54 failed 6 passed); next: checks
+2026-12-29T14:35:25Z final: suite 4211 passed, ruff clean, check_sections 0, stale 0, deps 39 (no new); scratch copies pre/pre33 deleted

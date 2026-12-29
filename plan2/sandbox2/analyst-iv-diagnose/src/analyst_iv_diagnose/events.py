@@ -181,11 +181,6 @@ def coverage(events: tuple[Event, ...]) -> Coverage:
     return Coverage(events_listed=len(events), first_date=first, last_date=last, caveat=caveat)
 
 
-def evidence_level(relation: Relation) -> Literal[0, 1]:
-    """1 when the onset is in the window and the scope moved, else 0."""
-    return 1 if relation.in_window == "yes" and relation.scope_moved == "yes" else 0
-
-
 def _meets(event: Event, first: date, last: date) -> bool:
     """True when the event's interval meets the days `first` to `last`."""
     return event.start <= last and event.end >= first

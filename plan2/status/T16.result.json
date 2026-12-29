@@ -6,8 +6,7 @@
   "analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py"
  ],
  "test_files": [
-  "analyst-iv-diagnose/tests/test_draft.py",
-  "analyst-iv-diagnose/tests/schemas.py"
+  "analyst-iv-diagnose/tests/test_draft.py"
  ],
  "collected_tests": 53,
  "examples_passing": 0,
@@ -821,7 +820,7 @@
   "16 rows of test_a_malformed_answer_is_refused_with_the_violation_named (no-log, no-retention-table, a-missing-key, action-outside-recommendations, cites-string, expect-missing-key, expect-metric, expect-segment, kind, segment, metric, section, age, source, split, action): each repeated a fault class that a row or test that stays also refuses (a value outside a closed set, a missing key, a string where a list is due, an action outside a recommendation); no change of the 160 is refused only by them, and the 53 rows that stay refuse all 159 non-equivalent changes",
   "test_the_enums_of_a_run_are_what_the_run_has_and_none_stands_once: its three changes (a second none in predicts, break_location_by_age offered without a retention table, an action enum without none) are refused by the schema test, by the row no-location-by-age-without-a-retention-table and by every row that writes none in action",
   "test_the_closed_sets_of_the_case_hold_what_the_command_reads_of_it: its nine changes (premise never offered, segments sorted, every declared age closed, the crossed cells as a dimension, no read source, no audit source, actions out of the gates' order, an entry of the sender's files read as a family's, action without none) are refused by test_the_closed_sets_follow_the_ledger_the_header_and_the_gates, the no-brief test and the tests that write none in action",
-  "3 negative-control rows of the API-subset checker (an unsupported keyword, a forbidden property name, a schema over the size limit): tests/schemas.py is slice 1's file byte for byte and slice 1's own test of that checker tries it; no change to draft.py could make it accept them, and the schema test of the case still runs it on the draft schema",
+  "tests/schemas.py (slice 1's API-subset checker, copied byte for byte) and its two calls (the schema test of the case here and of the premise in T17): no change to draft.py or premise.py that the checker alone refused is lost to the schema tests, which compare the whole schema with the expected one; the 7 changes of the schema's structure tried again (a length on the text, a count on the cites, an enum without its type, expect, a sentence and the answer taking other keys, expect not requiring its keys) are all refused by test_the_schema_of_the_case_types_fourteen_fields",
   "test_the_ledger_reaches_the_model_only_inside_a_fence_that_its_text_cannot_close (the forged end marker): the fence is slice 1's code, whose test_fence.py tries forged markers; its three changes (the sender's entries read as a family's, the ledger block named otherwise, the ledger not fenced) are refused by the request test, the hostile-names test and the closed-sets tests",
   "the with-a-change-log row of the request test (a log of two events, the statement offering ev1 and the action enum holding run_check): the seven changes it refused are refused by the row without a log that stays, and the statement is printed by the same call whatever the gates hold",
   "the 5,000-line row of test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest: its four changes (21 lines, 19 lines, a line that counts all, a line worded otherwise) are refused by the as-many-as-allowed and one-more rows"
@@ -869,10 +868,10 @@
   "the placement of check, predicts, cause_kind and expect is the verifier's (T23, the phrase placement); parse_report refuses only the placement of `action`, so a verifier rule for the placement of action sees only a report built by hand",
   "the prompt's \"Rules that code checks\" list is in _SYSTEM; a later task that adds a rule to the prompt adds its words there, a fragment to the prompt test and a mutation",
   "closed.events lists every event of gates.events, and the schema's event enum lists them all; closed.offered_events (the open ones, from gates.offered_events) is for the product-action rule, not for the enum",
-  "tests.schemas.assert_api_schema is the API-subset checker for any later schema; read_blocks, which reads the fence back with its grammar, is local to test_draft.py"
+  "read_blocks, which reads the fence back with its grammar, is local to test_draft.py; there is no tests/schemas.py (cut in F2): a later schema is compared with the expected one by its own test"
  ],
  "unverified": [
-  "no real model call: the schema is checked only against the repo's own API-subset checker (slice 1's file), and the prompt prose beyond the fragments that the prompt test pins is untested; both need the live run (T38)",
+  "no real model call: that the provider accepts both closed schemas (this one and the premise's) is checked only by the first call of T38, no test of the repo tries it any more; the prompt prose beyond the fragments that the prompt test pins is untested; both need the live run (T38)",
   "closed sets with a change log, a retention table or a players file are tried only on a ledger that the test extends by hand, until the pipeline builds them (T27, T28, T32, T34); event scopes enter the segments only through the `seg` key of an entry",
   "a metric that is literally named none would repeat the enum member none, which the API refuses; no test and no guard covers it",
   "the wording of the repair message is asserted for the fields that have a row or stand in the eight-fault test, not field by field for all fourteen; each field's check is refused-when-removed by at least one row",

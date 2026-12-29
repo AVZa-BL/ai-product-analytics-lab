@@ -1,0 +1,436 @@
+{
+ "id": "T03",
+ "title": "Parameters and the location grammar",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T03.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/locations.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_parameters.py",
+  "analyst-iv-diagnose/tests/test_locations.py"
+ ],
+ "collected_tests": 203,
+ "examples_passing": 0,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "locations.py: FAMILY_ORDER: gate and contrast swapped, so gate is no longer last",
+   "caught_by": "test_the_keys_and_the_families_come_in_the_fixed_orders",
+   "caught": true
+  },
+  {
+   "change": "locations.py: KEY_ORDER: dim and seg swapped",
+   "caught_by": "test_the_keys_and_the_families_come_in_the_fixed_orders (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: split: the statistic share_of_change renamed",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[split] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: split.rate_effect_pp given the class pct2 in place of pp",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[split.rate_effect_pp]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: gate: the statistic unread dropped",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[gate] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: retention: age no longer a required key",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[retention]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: movement: age made a required key in place of an optional one",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: looks: the statistics m and k written in the other order",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: the pair (cnt, val) written the other way round",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[split.numerator_base] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: the pair (val, pct2) of a level written the other way round",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[movement.base] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: contrast: ev no longer a required key",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[contrast]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: looks: metric added as an optional key",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[looks] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parameters.value listing pct2 in place of pct1",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[parameters.value]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: split.numerator_base given one class (val) in place of cnt or val",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[split.numerator_base]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: the keys written in the order of the call",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[movement] (and 7 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: non-ASCII written as \\u escapes",
+   "caught_by": "test_a_location_is_written_with_its_keys_in_the_fixed_order_and_non_ascii_as_written",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a value written between quotes with no escaping",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[backslash] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a value read up to the next | in place of being decoded in place",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a key out of order accepted",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[out of order-window|stat=\"dates\"|win=\"W1\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a repeated key accepted",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[repeated-window|win=\"W1\"|win=\"W0\"|stat=\"dates\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: text after a value accepted",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[after a value-window|win=\"W1\"x|stat=\"dates\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a key with no = accepted",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a key the family does not hold accepted",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[takes no key-looks-pairs2]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a value that is no string accepted",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[JSON string-window-pairs4]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a missing required key accepted",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters] (and 17 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a statistic the family does not list accepted",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: an unknown key left to the next check (wrong reason)",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown key-window-pairs1]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: family_of: any head taken for a family",
+   "caught_by": "test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: family_of: a location that starts with a family name taken for it",
+   "caught_by": "test_a_location_that_is_no_family_belongs_to_none[window_data.csv, row 2]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: family_of: any text with a | taken for a family",
+   "caught_by": "test_a_location_that_is_no_family_belongs_to_none[bogus|stat=\"x\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: stat_class: either flag picks the second class of any pair",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[movement.base] (and 10 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: stat_class: the value of a parameter given its first class in place of a refusal",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[parameters.value]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: stat_class: the default taken for numbers with a fraction",
+   "caught_by": "test_a_statistic_has_the_class_of_the_table[split.numerator_base] (and 4 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: the keys returned in alphabetical order",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window] (and 10 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a raw line break inside a string accepted",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse compares the order of the keys with `<=` in place of `<`.",
+   "caught_by": "an equivalent change: a repeated key is refused before the order of the keys is compared, so the two comparisons refuse exactly the same texts.",
+   "caught": false
+  },
+  {
+   "change": "locations.py: make: nothing checked",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters] (and 22 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: nothing checked after the scan",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters] (and 21 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a kind that is no family sent to the looks family",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[unknown kind-bogus-pairs0]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: check: a statistic the family does not list given the class words",
+   "caught_by": "test_a_location_outside_the_grammar_is_refused_by_make_and_by_parse[no statistic-window-pairs3]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: family_of: no location is ever of a family",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[parameters] (and 17 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a value written with its quotes escaped and nothing else",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[backslash] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a value written with its quotes and backslashes escaped and nothing else",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a value written with its quotes, backslashes and \\n escaped and nothing else",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[line break]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a value written with its quotes and line breaks escaped, its backslashes not",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[backslash]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a value ends at the first quote that is followed by a | or the end",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[pipe, equals sign and quotes that look like the rest of a location] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: a | at the very end of the text never read",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[no =-window|win=\"W1\"|stat=\"dates\"|]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: parse: the error of the JSON reader let through as it is",
+   "caught_by": "test_a_location_that_is_not_written_as_the_grammar_says_is_refused_by_parse[JSON string-window|win=\"W\\n1\"|stat=\"dates\"]",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: the keys written in alphabetical order",
+   "caught_by": "test_a_family_has_its_keys_and_statistics_and_needs_its_required_keys[window] (and 15 more)",
+   "caught": true
+  },
+  {
+   "change": "locations.py: make: a key whose value is empty left out",
+   "caught_by": "test_a_name_with_awkward_characters_survives_the_round_trip[empty]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: N_MIN 5 in place of 4",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[n_min]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: P_MIN_ACT a float in place of the exact fraction",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_min_act]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: P_REFERENCE 5 in place of 5%",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: L_DAYS 15 in place of 14",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: GROSS_FLOOR 20% in place of 10%",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[gross_floor]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: MAX_CITES 15 in place of 16",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_cites]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of L holding 15 while the constant holds 14",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[L]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of p_reference given the class pct2",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of p_reference written 5 in place of 5.0",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[p_reference]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of share_floor renamed",
+   "caught_by": "test_the_twenty_entries_come_in_the_order_of_the_family (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the rows of gross_floor and move_floor swapped",
+   "caught_by": "test_the_twenty_entries_come_in_the_order_of_the_family",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of within_days dropped (19 entries)",
+   "caught_by": "test_the_twenty_entries_come_in_the_order_of_the_family (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of max_sentences a value statistic in place of a list",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the text of read_source without incident_log, the constant unchanged",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: READ_SOURCES without incident_log, the text unchanged",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: MAX_SENTENCES: where 15 in place of 16",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: MAX_SENTENCES: range and where in the other order",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[max_sentences]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: TEXT_CHARS_F4 450 in place of 500",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: TEXT_CHARS 399 in place of 400",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: TEXT_CHARS_ACTION 600 in place of 650",
+   "caught_by": "test_a_sentence_is_capped_at_400_characters_500_in_frame_f4_and_650_for_an_action",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: SHARE_PERCENT ending in 25, the text unchanged",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[share_percent]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the row of duration_weeks with a value that is not its text",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[duration_weeks]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: EVENT_KINDS without tracking_change, the text unchanged",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[event_kinds]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: READ_SOURCES with server_logs, which is an audit source only",
+   "caught_by": "test_a_parameter_is_the_entry_the_family_writes_and_the_constant_the_code_reads[read_source]",
+   "caught": true
+  },
+  {
+   "change": "parameters.py: the note of the `n_min` row is emptied.",
+   "caught_by": "prose that no test of this task reads: a note guards no computation, and the block that prints it belongs to a later task.",
+   "caught": false
+  }
+ ],
+ "cuts": [
+  "Ten of the fourteen names of the round-trip test (plain, equals sign, pipe, pipe and equals sign, quote, tab, line feed alone, non-ASCII, Chinese, emoji). Evidence: the changes of Step 5 that write a value with too little escaping (none; only the quotes; the quotes and backslashes; the quotes, backslashes and line feeds; the quotes and line breaks but not the backslashes) or read it by the wrong rule (up to the next `|`; up to the first quote that a `|` follows), and the one that leaves out an empty value, are all still refused by the four names kept (backslash, line break, quotes with a `|` that look like the rest of a location, empty), and each of the four is the only name that refuses at least one change; the non-ASCII name is covered by the written-order test, which writes `ü` as it is and reads it back.",
+  "The test that `stat_class` refuses a kind or a statistic that does not exist (2 rows). Evidence: the refusals are made by the helpers that `make` and `parse` call too, and the changes of Step 5 that send an unknown kind to a family, or give a statistic that the family does not list the class `words`, are still refused, by the `unknown kind` and `no statistic` rows of the first refusal test.",
+  "The row without a required key (`needs`) in the first refusal test. Evidence: the 18 family rows refuse every missing required key of every family, by `make` and by `parse`, and the changes that accept a missing key, or check nothing in `make` or in `parse`, are still refused by them.",
+  "Two rows of the second refusal test: an unterminated string, and a location that ends after its key (`window|win`). Evidence: the row with a raw line break inside a string takes the same path as the unterminated string (the changes that let the error of the JSON reader through, or accept a raw line break, are still refused), and the row with a `|` at the very end takes the path of `window|win` (the changes that accept a key with no `=`, or never read a final `|`, are still refused).",
+  "The `contrast` example of the written-order test. Evidence: the `split` example that remains writes its keys in the reverse of the fixed order and expects the fixed order, and the 18 family rows make and read back a location of every family, `contrast` among them; the changes that write the keys in the order of the call, or alphabetically, are still refused.",
+  "Two of the three rows of the test of `family_of` (the own locations of a paragraph and of a row of the events file), replaced by one, `window_data.csv, row 2`, which starts with a family name as the second of them did. Evidence: the three changes that the three first rows refused (any head taken for a family; a location that starts with a family name taken for one; any text with a `|` taken for one) are still refused by the two rows that remain.",
+  "Two assertions of the first test that repeated the others: that `gate` is the last family, and a second count of the 145 statistics, summed over the families. Evidence: the order of the families is compared whole with the typed table, so the change that swaps `gate` and `contrast` (`gate` no longer last) is still refused, and the statistics of each family are compared with the table by the 18 family rows, so the change that drops one (`unread` of `gate`) is still refused."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "The red output quoted in Step 2 has one machine-specific line normalised: the path of the interpreter's importlib module is replaced by `/usr/lib/python3.12/importlib/__init__.py:90`; the unchanged output is kept in the work folder of the task, and the section says so.",
+  "Private helpers (`_family`, `_classes`, `_position`, `_written`, `_check`) and `import json` were added to `locations.py`; the four public functions keep the signatures of the skeleton, and `parameters.py` is the skeleton as it was.",
+  "Refusals beyond the skeleton's docstring, all `LocationError`: a key that the family does not hold, a statistic that the family does not list, a value that is no JSON string, text after a value, a key with no `=`, an unknown kind, and `stat_class` of `parameters` `value`. `make` and `parse` share them through `_check`.",
+  "The two source files come to an estimate of 700 lines (mostly data) against the task's estimate of 240, and the two test files to an estimate of 350 lines against the task's estimate of 320.",
+  "The chat was not renamed: a subagent has no session-title tool. The lead runs `/rename ✅ [done] <original title>` (or renames the chat at the end, as for T01 and T02)."
+ ],
+ "notes_for_later_tasks": [
+  "The messages of `LocationError` carry fragments that the tests match and later tests may match: `unknown kind`, `unknown key`, `takes no key`, `needs the key`, `no statistic`, `JSON string`, `out of order`, `repeated`, `after a value`, `no =` and `parameter`. Do not reword them.",
+  "`make(kind, **keys)` takes str values only (any other type is refused with `JSON string`). The keys may come in any order and are written in KEY_ORDER; non-ASCII is written as it is (`ensure_ascii=False`); a value may hold `|`, `=`, quotes, backslashes and line breaks.",
+  "`parse` raises `LocationError('unknown kind')` on the location of a parsed entry (a file's own, such as `window_data.csv, row 2`): call `family_of` first. It never raises and never validates: it gives the head when that is a family name and `None` otherwise.",
+  "`Location` is a frozen keyword-only dataclass and `Location.keys` a plain dict in KEY_ORDER order, so `==` compares the kind and the keys.",
+  "`stat_class(kind, stat, *, rate=False, whole=True)`: `whole=False` picks `val` for the (`cnt`, `val`) pairs (the numerators and denominators of a split, and the change of a denominator, when the series is not whole numbers); `rate=True` picks the rate class of the (`val`, `pct2`) and (`pct2`, `pp`) pairs. Each flag acts on its own pair only, so a caller may pass both. `parameters` `value` raises `LocationError`: read `Parameter.klass` of the row.",
+  "PARAMETERS has 20 entries: 14 single rows in the order of the contract's table (`max_sentences`, written with the statistic `list` and the class `words`, is the 12th), then the six registered lists (read_source, instrumentation_audit, share_percent, duration_weeks, within_days, event_kinds). Percentages are exact `Fraction`s: P_REFERENCE is `Fraction(5, 100)` with the text `5.0` and the class `pct1`; the three floors are `pct1` with the text `10.0`; `p_min_act` is `val` with the text `0.1`. `retention.lag_days`, `retention.ages` and the interval levels are not entries.",
+  "MAX_SENTENCES is a dict by section in the order premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 (51 in all); the caps are TEXT_CHARS 400, TEXT_CHARS_F4 500, TEXT_CHARS_ACTION 650 and MAX_CITES 16.",
+  "FAMILY_ORDER is the order in which the entries are emitted and numbered, `gate` last because it reads the fits of every other family; the statistics of a family come in the order in which they are written, and the test pins both orders.",
+  "The 161 distinct locations of the design's reference run (1,074 in all) are ASCII and were checked once, outside the plan, to read back through `parse` and write again through `make` unchanged.",
+  "The shared sandbox holds the unfinished files of other writers: run only your own tests there."
+ ],
+ "unverified": [
+  "The classes of eight statistics that the contract does not name (`parameters` `value`, `split` `base`, `current`, `numerator_base`, `numerator_current`, `denominator_base`, `denominator_current` and `denominator_change_pct`) are the plan's choice; the typed table of the test repeats them, so it pins them and cannot confirm them.",
+  "The class of each single parameter row (`cnt`, `val` or `pct1`) is the plan's choice: the contract gives the figures and not their classes.",
+  "The prose fields `used_by` and `note` of the parameters are quoted as data and pinned by no test (an emptied note of `n_min` is refused by none).",
+  "`parse` raises `RecursionError` and not `LocationError` for a location that nests arrays a hundred thousand deep (tried once, no test pins it); only code writes locations here, so nothing hostile reaches it.",
+  "Non-ASCII written as it is, and not as an escape, is the plan's choice (the contract leaves it open); only the written-order test pins it.",
+  "The typed tables of the two test files were compared once with the tables of the contract by a script that is not part of the plan; they agree except for the eight classes above. That run is not part of the replay.",
+  "The whole suite and the CI job were not run in the shared sandbox, which holds other tasks' unfinished files; the section alone was replayed on a private copy of the repository with task T00 applied (4 files, 5 commands, 0 output differences, 230 tests passed in that copy).",
+  "The 75 changes of Step 5 are hand-made and not exhaustive. Not tried, and refused by no test kept: a writer that leaves a tab or another control character unescaped, and a `stat_class` that swallows the refusal of a kind or a statistic that does not exist and gives a default.",
+  "None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: nothing builds an entry yet."
+ ]
+}

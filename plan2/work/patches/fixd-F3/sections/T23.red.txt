@@ -1,0 +1,117 @@
+..............................................................F..FFFFF.  [100%]
+==================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_verify_gates.py __________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_gates.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verify_gates.py:28: in <module>
+    from analyst_iv_diagnose.verify_gates import check_gates
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_gates'
+________________ ERROR collecting tests/test_verify_reasons.py _________________
+ImportError while importing test module '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_reasons.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_verify_reasons.py:24: in <module>
+    from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
+E   ModuleNotFoundError: No module named 'analyst_iv_diagnose.verify_reasons'
+=================================== FAILURES ===================================
+____ test_a_row_is_met_by_the_checks_that_exist[gates:6:D15-placement-fail] ____
+
+name = 'gates:6:D15-placement-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 placement'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 placement'; the problems are: []" = refusal({'action': 'investigate', 'age': 'none', 'cause_kind': 'none', 'check': 'rollback', ...}, ())
+E        +    where () = run({'action': 'investigate', 'age': 'none', 'cause_kind': 'none', 'check': 'rollback', ...})
+
+tests/test_rules.py:21: AssertionError
+______ test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail] ______
+
+name = 'gates:9:D15-shape-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 shape'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 shape'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[gates:10:D15-shape-fail] ______
+
+name = 'gates:10:D15-shape-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 shape'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 shape'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail] ______
+
+name = 'gates:11:D15-shape-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 shape'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 shape'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail] ______
+
+name = 'gates:12:D15-shape-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 shape'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 shape'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...})
+
+tests/test_rules.py:21: AssertionError
+_____ test_a_row_is_met_by_the_checks_that_exist[gates:13:D15-shape-fail] ______
+
+name = 'gates:13:D15-shape-fail'
+
+    @pytest.mark.parametrize("name", ROWS)
+    def test_a_row_is_met_by_the_checks_that_exist(name: str) -> None:
+        row = ROWS[name]
+    
+>       assert refusal(row, run(row)) is None
+E       assert "no problem begins with 'D15 shape'; the problems are: []" is None
+E        +  where "no problem begins with 'D15 shape'; the problems are: []" = refusal({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...}, ())
+E        +    where () = run({'action': 'none', 'age': 'none', 'cause_kind': 'acquisition', 'check': 'read_source acquisition_calendar', ...})
+
+tests/test_rules.py:21: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_verify_gates.py
+ERROR tests/test_verify_reasons.py
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:6:D15-placement-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:10:D15-shape-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]
+FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:13:D15-shape-fail]
+6 failed, 65 passed, 2 errors in 18.16s

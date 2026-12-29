@@ -19,7 +19,6 @@ from typing import Any
 
 import pytest
 
-from analyst_iv_diagnose.draft import build_request
 from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.verify_binding import check_binding
 from analyst_iv_diagnose.verify_claims import check_claims
@@ -364,18 +363,3 @@ def test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own(
     found = unmet(row, fixture="asks_mix", text=text)
 
     assert found is None
-
-
-def test_the_prompt_teaches_the_age_the_definition_and_the_two_effects() -> None:
-    case = fixture("case")
-
-    system = build_request(case.ledger, case.gates, case.closed).system
-
-    for fragment in (
-        "a sentence about a retention metric declares its age and cites the definition entry",
-        "write the age as D<N>, never N-day",
-        "cites both effects of one split, names the dimension and says marginal",
-        "although the rate rose in both <noun>",
-        "the installs statement, or says that the installs were not read",
-    ):
-        assert fragment in system

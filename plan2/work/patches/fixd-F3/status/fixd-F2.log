@@ -1,0 +1,17 @@
+2026-12-29T21:27:42Z F2 started: journal empty, sandbox read
+2026-12-29T21:32:21Z before-copies kept: work/patches/fixd-F2/{tests.orig,sections}
+2026-12-29T21:32:27Z before-copies kept: tests.orig, sections, status
+2026-12-29T21:36:42Z reproduced: MIN-05 (AST identical), GATE-08 (ratio gates: closed at condition 3). (g) applied in sandbox: LedgerRecipe.headline + ratio headline=retention + rules_harness header replace (metric too) + test_harness guard test; rules/harness/completeness 730+ pass; mutant (no headline) caught by the new test only
+2026-12-29T21:38:06Z (a) (f) applied in sandbox: case_computed/two_weeks/event_gate in recipes.py (case stays a 3-line fixture per file); schemas.py deleted, two calls and two test-name suffixes dropped; 5 test files pass
+2026-12-29T21:40:53Z (b) new tests/test_reader_cap.py (5 rows) replaces the 5 twin tests; (c) test_gate_seeds.py merged (6 tests), test_gate_seeds_retention.py deleted; ruff clean
+2026-12-29T21:41:18Z (d) (e) applied in sandbox: prompt test of T36 deleted, T29 prompt test cut to the ACT_MARKERS loop (renamed test_the_prompt_lists_every_marker_that_code_checks), hex row of test_figures dropped
+2026-12-29T21:44:28Z whole suite after (a)-(g): 4199 passed (4200 -1 prompt test T36 -1 hex row +1 harness guard test; twin tests 5->5 rows, seeds 6->6), ruff clean; next: evidence (coverage per test, mutants), then sections
+2026-12-29T21:45:17Z coverage runs (before: tests.orig copy, after: sandbox) started in background; do not touch sandbox src/tests until they finish (work/fixd-F2/cov_{before,after}.out)
+2026-12-29T21:46:53Z sections T02 T05 patched (block, count, row, limits bullet)
+2026-12-29T21:48:39Z sections T16 T17 patched (schemas.py gone, test names, limits line; T17 Depends on T10, T14); final.json notes: T16 creates, T17 depends_on drops T16
+2026-12-29T21:52:29Z sections T19 (block, counts, row), T26, T31 (templates edited, re-expanded; red unchanged: collection errors at the import lines) done
+2026-12-29T22:01:50Z coverage: 45 files, lines 6681 of 6693 and branches 2165 of 2178 covered before and after, every file's executed lines and branches equal; cap mutants: 15 (5 readers x cap+1, cap-1, all) each refused by its own row of test_reader_cap and by its own old test
+2026-12-29T22:15:11Z mutants: order rule (6 variants) equal for the old twin tests and the merged test; marker mutants caught by the loop test; fallback-left-out mutant refused by 3 decimal rows, the hex row passes under it; prose mutants next (whole suite)
+2026-12-29T22:23:38Z sections T29 (hand), T35 (hand, red recorded again), T33 (template, red recorded again, test_reader_cap added) done
+2026-12-29T22:30:35Z sections T36 (template edited, red recorded again, four tests quoted whole) done; T36 mutations.json: 43 uncaught, 4 added
+2026-12-29T22:40:09Z F2 records and sections done: mutations/result.json of T19 T26 T29 T31 T33 T35 T36 consistent; close-not-verified template; checks: check_sections 0 problems, stale_terms 0, check_deps 39 (no new), assemble exit 0, suite 4199 passed, ruff clean; scratch copies deleted

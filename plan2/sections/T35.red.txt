@@ -1,5 +1,5 @@
-FFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFF.FFF.FFF.F....FF.......FF... [ 78%]
-.....F.F....F.......                                                     [100%]
+FFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFFFF.FFF.FFF.F....FF..........FF [ 75%]
+........F.F....F.......                                                  [100%]
 =================================== FAILURES ===================================
 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_states_retention.py:102: AssertionError: assert ['closed at c...t test (9.1)'] == ['closed at c...t test (9.1)']
 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_gate_states_retention.py:102: AssertionError: assert ['closed at c...t test (9.1)'] == ['closed at c...t test (9.1)']
@@ -116,4 +116,4 @@ FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:15:D16-order-pass]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:17:D16-order-fail]
 FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:14:D16-campaigns-pass]
-57 failed, 35 passed, 129 deselected in 66.90s
+57 failed, 38 passed, 129 deselected in 66.26s

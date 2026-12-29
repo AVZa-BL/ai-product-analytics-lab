@@ -327,7 +327,8 @@ def _unverified_items(ctx) -> list[str]:
         f"{_num(ctx, 'word_classes', f['word_classes'], 'rows of the table of contract 8.4')} {_g('word classes')} refuse a "
         "sentence that a person would keep is unmeasured, and a paraphrase that uses no listed word passes.",
         f"**The product-action {_g('gate')} protects less than it looks.** A product action that passes is still a test to "
-        "run, never a finding about cause.",
+        "run, never a finding about cause. Free text remains: an investigation's observation, a free-text action's "
+        "first clause.",
         f"**Built and run on Linux with Python {_num(ctx, 'python_run', ctx.measured['python'], 'python of the measurement')}"
         " only.** The CI job has never run on GitHub.",
     ]

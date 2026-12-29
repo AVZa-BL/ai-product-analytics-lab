@@ -1,0 +1,48 @@
+{
+ "group": "F11",
+ "title": "Readers: a non-segment extra column, an empty player id, segment spelling that differs from the breakdown",
+ "tasks": [
+  "T31",
+  "T33",
+  "T34",
+  "T35"
+ ],
+ "findings": [
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-01",
+   "severity": "major",
+   "area": "T34/readers/retention.py: read_retention (every non-fixed column is a segment); T36 data checks",
+   "claim": "A retention export with one extra column that is not a segment (a percent, a rate), or with total rows labelled blank/All/(total) instead of `all`, is read as a segment column. The user then sees a misleading refusal, or a run that proceeds and withholds EVERY breakdown result. Five variants verified: (a) extra retention_pct column with 1-decimal values: 'its segment columns hold 62 distinct values ... group the small ones'; (b) rounded to whole percent: '56 cell(s) cannot be read; first: row 2 has two or more segment columns that are not all (platform, retention_pct)'; (c) total rows only plus a percent column: reader accepts, data checks FAIL ('182 missing or duplicate rows; first: 2026-11-16 D1 all has no row', 'the rows of retention_pct do not add to the all row at D1') and all breakdown results are withheld; (d)/(e) total rows labelled blank or 'All': same 'D1 all has no row' / 'parts sum to total' failure. No message says 'this column is no segment'. The plan records only that real exports were never tried (lines 114881, 115973, 116003) and that wide form is not built (114936); it does not record that an extra column is read as a segment.",
+   "evidence": "Set B (case two-week table) edited through run_diagnosis, scripts $C/t5/exports.py, exports2.py; reader-level: GUARDDIR=$C/copy $PY $C/t9/guard_try.py prints for 'total-rows-only-plus-pct': 'read ok, segments (platform, retention_pct)' and for 'total-rows-blank': 'read ok, segments (platform,)'. Prototype guard (one function _refuse_a_column_with_no_total in readers/retention.py, raises when exactly one segment column holds `all` in no row; two such columns stay with the existing 'two or more segment columns' refusal) run with GUARDDIR=$C/t9/guard: all three variants refused with 'column retention_pct is not one of the fixed columns and holds `all` in no row ... remove it if it is a percent, a rate or a note'; tests/test_retention_reader.py + test_retention_words.py: 83 passed (first attempt refused before the two-dimension check and broke row a-row-split-by-two-dimensions; the one-lacking-column rule fixes that). Not run on the guard: test_retention_pipeline and later suites.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t9/guard_try.py",
+   "proposed_fix": "In read_retention (before _refuse_too_many_values) refuse when exactly one segment column holds `all` in no row, with the message above; add 3 rows to tests/test_retention_reader.py's refusal table (a percent column on every row, total rows only plus a percent column, total rows labelled blank). Record in T34 'not verified' that a non-segment extra column is otherwise a segment.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-04",
+   "severity": "minor",
+   "area": "T31/readers/players.py (items: 'refused in four ways')",
+   "claim": "The lens premise does not match the final tree: the FOURTH refusal (a player with two first_seen dates) IS guarded by its own row, test_players.py row a-player-with-two-first_seen-dates; mutants 'branch removed' and 'last first_seen wins' are both caught, and so is the duplicate-on-a-date branch. The only T31 change no test refuses is the equivalent clause size(A)=retained+churned (recorded in T31 'not verified', lines 116198-116206; Q14 116563-116569 records the added refusal). The real unguarded point is an EMPTY player_id, which read_players accepts as a player named '': one empty-id row replacing a real row is accepted silently and the tie-out passes with new = 602 instead of 601 (a wrong figure); one extra empty-id row fails the tie-out ('players file counts 5202 and the breakdown 5201') and every lifecycle entry is withheld; five empty-id rows on one day are refused as '(empty) is listed twice on the same date', which is misleading. Also, when a whole block of players carries a wrong first_seen the message calls the earlier row right ('2026-12-05 is not 2026-04-27, the first_seen of P000978 in an earlier row').",
+   "evidence": "Mutation specs $C/spec_players.json via $C/mutate.py: P1 CAUGHT, P2 CAUGHT, P3 CAUGHT, P4 (player id stripped) SURVIVED. Attack scripts $C/t1/players_attack.py, players_attack2.py (day-pair pipeline on the case players file). Guard prototype in $C/t9/guard (read_players: if not player.strip(): note(line,'player_id',player,'is empty; a row names a player'); continue) plus row id='an-empty-player_id' in test_players.py: patched tree 14 passed; the same new row on the unpatched source: 'DID NOT RAISE', 1 failed, 13 passed.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t1/players_attack2.py",
+   "proposed_fix": "Refuse an empty (or blank) player_id in read_players (3 lines) and add one refusal row. Correct the lens/record wording: T31 'not verified' should say the empty id, not the two-first_seen branch, is unguarded.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-05",
+   "severity": "minor",
+   "area": "T34/T35 retention join to the breakdown (segment value spelling)",
+   "claim": "Segment values or the column name in the retention file that differ from the breakdown only in case (ios/android, header 'Platform') are accepted with no data check. The report prints 'ios' rows beside 'iOS'; the installs evidence of iOS is silently not joined: the gate says 'the scope is not a segment column of the retention table' and 'new players were not read', the iOS installs fit no longer reads 'fits (iOS installs -49.40% ...)', and the blocker new_players_not_read appears. No wrong figure, but a user cannot tell that a spelling is the cause. Not recorded.",
+   "evidence": "$PY $C/t5/e12.py (lower-casing ',iOS' and ',Android' in retention.csv of set B) writes $C/t5/out_ios.md; compare with out_base.md (ev5/ev2 gate lines and the blockers list).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t5/e12.py",
+   "proposed_fix": "After reading the retention table, refuse (or list as a data-check failure) a segment value or column that equals a breakdown value or dimension case-insensitively but not exactly, naming both spellings. One test row. Not prototyped.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

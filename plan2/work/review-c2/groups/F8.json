@@ -1,0 +1,22 @@
+{
+ "group": "F8",
+ "title": "Re-split T30 and T32 so the lifecycle words are introduced where they are tested",
+ "tasks": [
+  "T30",
+  "T32"
+ ],
+ "findings": [
+  {
+   "lens": "cross-task",
+   "id": "XT-01",
+   "severity": "minor",
+   "area": "T30 and T32, src/analyst_iv_diagnose/verify_claims.py (PL 75637 and 85598)",
+   "claim": "T32 says it makes verify_claims refuse the 15 retention words and `churn` without the late-arriving-data check, in a sentence that cites a lifecycle entry. Its quoted verify_claims.py (1,238 lines) is byte-identical to T30's quote. The behaviour was added by T30's quote, and T30's text never mentions it. T32's Index 'Changes' entry and Files list therefore name a change that T32 does not make. T30's quote carries about 40 lines of unexplained behaviour: the `retention_lifecycle` WordClass filled in, the `lifecycle` and `churn` faults, and `_lifecycle`. At T30 no test refuses that code. T32's Step 2 red-run text says 'no word of the list is refused yet', which is not true on the tree it ran on. Those tests fail only because no lifecycle entry exists, as the same paragraph says. T32's recorded changes (words: one form not refused, churn refused with the check cited, and others) mutate code the plan attributes to T30.",
+   "evidence": "diff of the T30 and T32 quotes (C/diffs/src__analyst_iv_diagnose__verify_claims.py.T30-T32.diff) has 0 changed lines. `grep -n retention_lifecycle` on the plan: 39281 and 41966 (`_empty(\"D19\")`, T20 and T21 quotes), then 75979 (the WordClass with its forms, T30's quote), 76293 (`\"lifecycle\": _pattern(WORD_CLASSES[\"retention_lifecycle\"].forms)`), 80769+ (T32's forms file). The diff T21 to T30 shows `-    \"retention_lifecycle\": _empty(\"D19\")` and `+    \"retention_lifecycle\": WordClass(` with the 15 words (hazard ... locked). `grep -n -i lifecycle` on T30's prose (C/prose/T30.txt) returns nothing. The relay note (work/relay.md line 441) says T32 was meant to introduce the class. T32 red run (PL ~80847-80859): 'no retention word is refused yet ... FAILED test_each_form[retention_lifecycle:hazard]'. T32's mutations.json has 9 'words:' entries, none in T30.",
+   "reproducer": "",
+   "proposed_fix": "Either move the `retention_lifecycle` forms, the `lifecycle` and `churn` faults and `_lifecycle` out of T30's quote, so the T21 to T30 diff shows no lifecycle lines and T32's quote introduces them. Or keep T30's text and delete T32's verify_claims quote, its Index and Files entry and its 'refuse the 15 retention words' sentence, and say in T30's prose that the lifecycle words are registered there and tested in T32. In both cases reword the T32 red-run sentence to say why the 15 forms fail.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

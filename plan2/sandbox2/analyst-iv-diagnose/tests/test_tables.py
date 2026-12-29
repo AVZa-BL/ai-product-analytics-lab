@@ -12,14 +12,14 @@ from fractions import Fraction
 import pytest
 
 from analyst_iv_diagnose.computed_table import Computed, facts, number_fact, withheld_ids
-from analyst_iv_diagnose.decompose import additive_splits, analyse, movement
+from analyst_iv_diagnose.decompose import additive_splits, movement
 from analyst_iv_diagnose.gates import Blocker, compute_gates
 from analyst_iv_diagnose.header import read_header
 from analyst_iv_diagnose.ledger import Ledger
 from analyst_iv_diagnose.locations import make, parse
 from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.periods import build_windows, parse_period
-from analyst_iv_diagnose.quality import WITHHOLDS, Check, run_checks
+from analyst_iv_diagnose.quality import WITHHOLDS, Check
 from analyst_iv_diagnose.readers.breakdown import read_breakdown
 from analyst_iv_diagnose.readers.table import read_table
 from analyst_iv_diagnose.tables import (
@@ -34,6 +34,7 @@ from analyst_iv_diagnose.tables import (
     split_tables,
 )
 from tests.case_data import file_set
+from tests.recipes import case_computed, two_weeks
 
 M = "Daily active players"
 MARGINAL = "marginal: the other dimensions are free to shift"
@@ -62,16 +63,7 @@ def windows(header):
 
 @pytest.fixture(scope="module")
 def case(header, windows):
-    path = file_set("A")["breakdown"]
-    data = read_breakdown(read_table(path.name, path.read_bytes()), header)
-    analysis = analyse(data, windows, header)
-    return Computed(
-        header=header,
-        windows=windows,
-        checks=run_checks(header, windows, data),
-        movements=(analysis.movement,),
-        additive=analysis.additive,
-    )
+    return case_computed(header, windows)
 
 
 def ledger_of(computed):
@@ -102,15 +94,6 @@ def failing(case, **reasons):
     """The case with the checks named in `reasons` failed, each with its reason."""
     checks = (failed(c.name, reasons[c.name]) if c.name in reasons else c for c in case.checks)
     return replace(case, checks=tuple(checks))
-
-
-def two_weeks(columns, base, current):
-    """A breakdown of the case's two weeks, one period each: a cell is its dimension values joined
-    by commas."""
-    lines = [f"period,{columns},value"]
-    for period, cells in (("2026-W47", base), ("2026-W48", current)):
-        lines += [f"{period},{cell},{value}" for cell, value in cells.items()]
-    return "\n".join(lines) + "\n"
 
 
 def computed_of(text, header, windows, checks=()):

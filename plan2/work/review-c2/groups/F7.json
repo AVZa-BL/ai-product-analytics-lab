@@ -1,0 +1,70 @@
+{
+ "group": "F7",
+ "title": "verify_claims retention words: `distinguishable` stem, its negations, range phrases on a retention series, `looks` outside the registered phrase",
+ "tasks": [
+  "T30",
+  "T36"
+ ],
+ "findings": [
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-06",
+   "severity": "major",
+   "area": "verify_claims._DISTINGUISHABLE and _distinguishable (verify_claims.py:713-715, 1057-1075); design contract line 219 ('no \"distinguishable\" wording is allowed' with provisional cells); CONTRACT.md amendments item 22 (f)",
+   "claim": "The D19 guards (provisional or not_yet_observable cell refuses it; 'distinguishable' must agree with the sign of the printed interval) are bound to the exact phrase '(not) distinguishable from sampling noise'. _distinguishable() returns [] when neither that phrase nor 'binomial noise only' is present. The design says no 'distinguishable' wording; the one word 'distinguishable' with another complement ('from zero', 'at the 95% level', 'from the base window') passes on a provisional cell and against an interval that spans zero. Item 22 (g) records synonyms ('chance', 'excludes zero', 'isn't distinguishable') as passes by design, but 'distinguishable from zero' is the same word, not a synonym.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_distinguishable_word.py -> 'refused: | lag1 control: phrase', 'PASS | lag1 provisional: distinguishable from zero', 'PASS | lag1 provisional: distinguishable at the 95% level', 'PASS | lag1 provisional: distinguishable from the base window'; 'refused: | case, interval spans zero, control: phrase' (interval -1.54 to +4.56), 'PASS | case, interval spans zero: distinguishable from zero', 'PASS | ... distinguishable at the 97.5% level'; 'REPRODUCED'. Counts: exp3.py 'lag1 provisional' 44 tried, 38 pass (also the recorded synonyms); retention_battery 'spanning zero but called distinguishable' 25 tried, 13 pass.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_distinguishable_word.py",
+   "proposed_fix": "Search for the stem 'distinguish' (distinguishable, indistinguishable, distinguished, distinguishes) in every sentence that cites a retention interval or cell and apply the cell-state and sign rules to any use; allow it only inside the two registered phrases. Add Fail rows 'distinguishable from zero' on lag1 and on a spanning-zero interval.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-01",
+   "severity": "major",
+   "area": "verify_claims.py _DISTINGUISHABLE / _distinguishable (D19); plan README line 114588, amendment 24(g), Q6",
+   "claim": "The plan says the negations `isn't distinguishable` and its kin are 'not read' and 'pass by design'. They ARE read, as the positive phrase, because the regex `(?:not[\\s-]+)?distinguishable from sampling noise` matches the tail of `isn't / never / hardly / not quite / no longer distinguishable ...` and only a leading literal `not` marks a denial. Result: a false negation is accepted whenever the interval excludes 0 (the sentence says the opposite of the interval it prints), and the true negation is refused whenever the interval holds 0, with advice that points the wrong way (`it needs an interval that leaves out 0`).",
+   "evidence": "cd .../recorded-gaps-verifier-rules; . ./env.sh; $PY t06_isnt.py. Interval -3.92..-0.24 (excludes 0): ACCEPT `isn't distinguishable`, `isn’t`, `is hardly`, `is not quite`, `is no longer`, `is never distinguishable from sampling noise` (only `barely` is refused, by D6). Interval -1.54..+4.56 (holds 0), true negation: `is not distinguishable` ACCEPT but `isn't distinguishable` -> 'D19 distinguishable from sampling noise: it needs an interval that leaves out 0 (E323 reads -0.015362, E324 0.0456..'. Code: verify_claims.py:713-715 (_DISTINGUISHABLE), :1087 `_against(said.group().startswith(\"not\"), ...)`. Plan: line 114588 'another negation (`isn't distinguishable`) is not read'; 116258/24(g) 'still pass, by design'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t06_isnt.py",
+   "proposed_fix": "In verify_claims._distinguishable, before reading the phrase, expand `n't` to ` not` in the normalised text and refuse (D19, 'negate only as `not distinguishable from sampling noise`') a match whose three preceding tokens hold a negator (not, n't, never, hardly, barely, scarcely, no longer, neither, without) unless the match itself starts with `not`. Add two Fail rows to tests/data/rules/retention_words.json (`isn't` with the excluding interval; `never distinguishable` with it) and one Pass row for the contracted negation after the expansion. Correct the README/24(g)/Q6 wording: these are read, not ignored.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-02",
+   "severity": "major",
+   "area": "verify_claims._series (lines 828-838), D8 range phrases on a retention table; no row, test or plan record",
+   "claim": "No D8 range phrase (`larger than all N earlier changes`, `within the range of the N earlier changes`, `cannot be judged: history too short`) can be written about a retention series. `_series` looks the declared series up with keys metric, win, seg only; the retention `range` entries carry `age=\"1\"`, so the lookup finds nothing and every such phrase is refused with 'needs an entry of the `range` family of the declared series cited' although that entry is cited. The repair loop cannot cure it. After adding `age` (mutant), the median clause still cannot be written the way the rest of the sentence writes pp: `0.47 pp` is refused, only the raw entry text `0.004727` passes.",
+   "evidence": "fixture retention6w (headline retention; range W1 n=4, p_min 0.2000, median 0.004727, position beyond_all). `. ./env.sh; $PY t11_orig_raw.py`: 'refuse ORIGINAL, raw median 0.004727 | D8 range phrase form: larger than all 4 earlier changes needs an entry of the `range` famil..'; same for `within the range of the 4 earlier changes` and `cannot be judged: history too short` (cites range.current, range.n, range.median, range.p_min, looks.m, retention.definition). Mutant mut/age (`keys[\"age\"]=str(sentence.age)` in _series): series found; median `0.47 pp` -> 'writes a median clause whose N is not n or whose M is not the median'; `0.004727` -> accept. gates.py:590-606 reads the same entries with `keys.get(\"age\") == age`, so only the claims check is age-blind. `grep` of tests: no row or test writes a range phrase on a retention series.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t11_orig_raw.py",
+   "proposed_fix": "In `_series` add `keys['age'] = str(sentence.age)` when the sentence declares an age; make the median clause compare the printed scale of the entry (accept `-?N(.N)? pp` for a pp-class median, or state in the contract that the median of a retention range is written as the entry prints it). Add one Pass row on `retention6w` to tests/data/rules/retention_words.json (range sentence with the median clause) and one Fail row (wrong N). If the owner wants no range phrases on retention, refuse them by name and say so in the README instead of the misleading message.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-07",
+   "severity": "minor",
+   "area": "verify_claims D8/D19 `K of M looks exceeded`: slots read only in the registered phrase",
+   "claim": "K and M are read against looks.k (3) and looks.m (7) only inside the exact phrase `K of M looks exceeded`. The same two numbers in any other wording need only exist among the cited entries (D2): '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', 'all 7 looks exceeded', '3 of 7 looks that did not exceed', '3 of 7 looks that stayed inside' all pass. Closed lists are by design, but amendment 24 (i) says 'K must equal the looks.k entry and M the looks.m entry' without saying that this holds for one phrase only.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py: '3 of 7 looks exceeded' ACCEPTED (true); '7 of 3 looks exceeded' refused (claims:D8 range phrase form: writes K 7, but the k entry reads 3); ACCEPTED: '7 of 7 looks excluded zero', '7 of 3 looks excluded zero', '3 of 7 looks that did not exceed', '3 of 7 looks that stayed inside', 'all 7 looks exceeded', '3 of 7 looks exceed'. Attack log R3: 12 of 14 accepted.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_06_looks_slots_only_in_the_registered_phrase.py",
+   "proposed_fix": "Read any `<n> of <m> looks` and `all <m> looks` against k and m regardless of the verb, or disclose that only the registered verb phrase is slot-read.",
+   "needs_owner": true
+  },
+  {
+   "lens": "loopholes-gates",
+   "id": "GATE-07",
+   "severity": "minor",
+   "area": "verify_claims D8 looks phrase `K of M looks exceeded`; D19 interval wording",
+   "claim": "Only the registered form `K of M looks exceeded` is read against the `looks` entries. Other quantifiers on the same words pass with false content: 'all 7 looks exceeded', 'all looks exceeded' and '3 of 7 looks did not exceed' are accepted with k=3 and m=7. They sit inside the 'distinguishable from sampling noise' parenthesis. The D6 quantifier list refuses 'most' but not 'all'.",
+   "evidence": "$PY ../repro_looks_all.py: `[ok] true: 3 of 7 -> ACCEPT`; `[ok] false: 7 of 7 -> refuse: D8 range phrase form: '7 of 7 looks exceeded' writes K 7, but the `k` entry reads 3`; `[FALSE ACCEPT] false: all 7 -> ACCEPT`, `false: all looks -> ACCEPT`, `false: 3 of 7 did not exceed -> ACCEPT`.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/gates/repro_looks_all.py",
+   "proposed_fix": "Refuse the word `looks` outside the registered phrase, or parse `all N`, `every` and `did not exceed` against k and m. One parametrized row of the existing retention_words rules is enough.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

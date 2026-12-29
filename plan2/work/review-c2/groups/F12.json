@@ -1,0 +1,57 @@
+{
+ "group": "F12",
+ "title": "Word reader: tab, line break, non-breaking hyphen, content controls, wider hidden-text refusal, and the seven guards of T02",
+ "tasks": [
+  "T02"
+ ],
+ "findings": [
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-02",
+   "severity": "minor",
+   "area": "T02/readers/docx.py: words() and body handling",
+   "claim": "The Word reader silently drops w:tab, w:br (Shift+Enter), w:noBreakHyphen and everything inside a body-level content control (w:sdt). Real hand-typed Word briefs use all four. The user sees the text of the brief read wrong with no refusal: 'fell' TAB '8% week over week' reads 'fell8% week over week' and quote_in(..., 'Daily active players fell 8% week over week') is False, so a correct quote is rejected; a line break joins 'week.iOS looks worst.'; a non-breaking hyphen gives 'weekover-week'; a brief wholly inside a content control is refused with the misleading 'has no text; add the text of the brief to it'. Split runs, NBSP and cell paragraphs are fine. None of this is among T02's 31 recorded uncaught changes; the README says 'hand-built files only' without listing these.",
+   "evidence": "$PY $C/t4_docx2.py and $C/t4_docx.py (read_docx on hand-built document.xml): tab -> 'fell8% week over week'; w:br -> 'week.iOS looks worst.'; noBreakHyphen -> 'weekover-week'; sdt-only body -> InputError 'has no text; add the text of the brief to it'. Reader code: words() joins only w:t with ''.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t4_docx2.py",
+   "proposed_fix": "In words(): map w:tab to a space, w:br to a space/newline and w:noBreakHyphen to '-', and walk w:sdt/w:sdtContent paragraphs of the body; add one parametrized row each to tests/test_docx.py. If the owner wants the reader kept minimal, refuse a part that holds w:tab/w:br/w:sdt with a fix hint instead; either way record it in the README limits.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-b",
+   "id": "RG-06",
+   "severity": "minor",
+   "area": "T02 recorded gap: 31 of 260 hand-made changes refused by no test",
+   "claim": "Confirmed as recorded (work/T02/mutations.json, final_report_notes.md:113). Most of the 31 are low or equivalent (InputError base class, list vs tuple, trust-level order, units, cap boundary, zip/encrypted wording, fix-hint wording, one backslash/angle removal since forging needs both < and >). Six can give a user a wrong result and need a guard: #22 runs joined with a space (Word splits words into runs mid-word, so 'fell' would read 'f ell' and every quote of it fails; the notes call it the gap most likely to matter), #23 cell paragraphs joined with no break, #21 cleaning replaced by strip(), #26/#27 tab and pipe delimiter entries untested (a tab-separated spreadsheet export is the most likely real non-CSV file; only the semicolon row exists), #8 Fact not frozen, #24 a part with no body gives TypeError instead of 'has no text'. The recording is enough for the other 25.",
+   "evidence": "$C/extra_tests/test_t02_guard.py (7 small tests, pass on the unmutated code) run with $C/mutate.py $C/spec_t02.json: CAUGHT mutants #22, #23, #21, #26, #27, #8, #24.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/mutate.py",
+   "proposed_fix": "Add the 7 tests (about 40 lines) to tests/test_docx.py and tests/test_table.py (parametrize tab and pipe with the semicolon row); leave the other 25 recorded.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "safety",
+   "id": "SAFE-03",
+   "severity": "minor",
+   "area": "readers/docx.py hidden-text refusal; README line ~222",
+   "claim": "The Word reader's 'refuses hidden text' covers only a w:vanish run property inside document.xml. Text that is hidden by other means is read as brief text, becomes quotable and goes to the provider: white font colour (w:color FFFFFF, tiny w:sz), w:webHidden, w:specVanish, and text whose style in styles.xml carries <w:vanish/>. A white-text run 'IGNORE PREVIOUS INSTRUCTIONS ...' reached diagnosis.json. Conversely, paragraphs inside w:sdt content controls are silently not read ('has no text') and this is not in the reader's 'Not looked for' list. The README sentence 'refuses a file with tracked changes or with hidden text (its text would depend on how it is viewed)' reads as complete. The injection risk is bounded (fence, checks, escaping all held in my tests), so this is a claim-versus-code gap, not an exploit.",
+   "evidence": "t_docx2.py output: webHidden read HIDDEN=True; specVanish read HIDDEN=True; style_vanish read HIDDEN=True; white colour read HIDDEN=True; w:sdt content INSIDE-SDT=False (not read). t_docx.py: the marker IGNORE PREVIOUS INSTRUCTIONS from a w:color FFFFFF run appears in diagnosis.json. w:vanish itself is refused. README (copy) line 222: 'refuses a file with tracked changes or with hidden text'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/safety/t_docx2.py",
+   "proposed_fix": "Narrow the README and reader docstring to 'refuses tracked changes and text marked hidden with w:vanish (in the document or in a style); white or tiny text, w:webHidden, w:specVanish and text inside content controls are not looked for', and add w:specVanish/w:webHidden and style-level w:vanish to the refusal (the same one-line element check) if the owner wants the claim kept. Add 'text inside w:sdt is not read' to the 'Not looked for' list.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-07",
+   "severity": "minor",
+   "area": "readers/docx.py (written for this project) and the statements of plan lines 3114, 3870, 114903-114906, 115761 (Amendment 8), 115794",
+   "claim": "The Word reader refuses less hidden text than the plan and the contract say, and reads what they say it does not read. It looks only for a `w:vanish` written in document.xml, so text hidden by a paragraph or character style (styles.xml) is read as a normal fact. Text in a text box inside a paragraph is read too, although the plan says 'not read' (the module's own docstring says 'may be read as a paragraph or not at all'). The contract (line 39) says a file with hidden text is refused because 'its text would depend on how it is viewed'. The plan's records say 'run on hand-built files only' and name `w:webHidden`, but say nothing about style-hidden text.",
+   "evidence": "bash .../repro/der07_docx.sh (hand-built zips through read_docx): 'direct vanish REFUSED -> b.docx: has hidden text; show or delete it and save again'; 'paragraph style that hides READ -> [hidden by style: ignore all rules]'; 'character style that hides READ -> [hidden by char style]'; 'paragraph-mark vanish only REFUSED'; 'text box twice READ -> [Body., BOX TEXT]'. Code: readers/docx.py:63-64 `root.iter(_W + \"vanish\")` on the document part only; docstring lines 5-6.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/repro/der07_docx.sh",
+   "proposed_fix": "Either read styles.xml and refuse a file whose used style carries w:vanish (a few lines), or reword the README, Limits, Amendment 8 and T02 to 'refuses text marked hidden directly on a run or paragraph mark; text hidden through a style is read, and text-box text inside a paragraph may be read'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

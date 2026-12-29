@@ -1,0 +1,88 @@
+{
+ "group": "F18",
+ "title": "Origin headers: say what is left out and what is new; say how many derived tests have no header; where the plan tree and check_headers.py are",
+ "tasks": [
+  "T02",
+  "T04",
+  "T08",
+  "T09",
+  "T10",
+  "T16",
+  "T17",
+  "T24"
+ ],
+ "findings": [
+  {
+   "lens": "newcomer-1",
+   "id": "NEWC1-03",
+   "severity": "minor",
+   "area": "Derived files: 'slice 1's plan tree' (used about 100 times; T02, T04, T08, T09, T10 headers; Base paragraph line 166)",
+   "claim": "'Plan tree' is never defined, and the plan never says where a reader finds the text that a derived file is 'kept as written' from. The headers do say well what is kept, adapted and left out, but a reviewer cannot check 'kept' without reconstructing the source.",
+   "evidence": "grep finds 100 uses of 'plan tree' and no glossary row (glossary lines 317-352 have no such term). The source is a block inside slice 1's 44k-line plan (analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md at commit d9a6907). The headers name only 'slice 1's errors.py as its plan tree wrote it (commit d9a6907; not on main)'. T04 Files says problems.py 'is slice 1's analyst-iv/src/analyst_iv/problems.py', a path that does not exist at 07c17df (tree has only __init__, __main__, cli, documents, draft, ledger, mapping, proposers, readout, referee_bridge, report, verify, and no errors/vocab/problems/inputs/readers). T08 Limits (about line 12023) speaks of 'the check of a header [that] compares only the names of that list with slice 1's text'; Amendment 7 (about line 115716) says there is no copy marker and no hash, and line 115384 mentions a 'header tool' that is not part of the plan's text. d9a6907 is in the history of this branch (git branch -a --contains lists main-88v6ax), but the plan only says 'not on main'. The build does not need it; only review does.",
+   "reproducer": "",
+   "proposed_fix": "Add a glossary row: 'plan tree: the files that slice 1's plan quotes in its own blocks, at commit d9a6907; to read one, run <git show d9a6907:analyst-iv/docs/plans/... | extract>'. Name the document and block in each header. Say in T08 Limits which tool does the header check and where it lives.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-03",
+   "severity": "minor",
+   "area": "Derived-file headers: tables.py (T14, T24), report.py (T24), draft.py (T16); Base paragraph (line 166)",
+   "claim": "For several derived files the header does not say fully what changed. The headers name what is kept and what is adapted, and the plan's header tool checks only those two groups. But the files hold many definitions that exist in no group, so a reader cannot tell new code from code that was never compared. `tables.py` has 59 module-level definitions and its header names 12 (47 are in no list; \"New here\" names 3). `report.py` has 39 and names 23 (16 in no list). `draft.py` has 36 and no \"New here\" group at all (20 in no list, among them the new `ClosedSets` and `closed_sets`). The `tables.py` header \"New here\" is only the delta of T24: T24 says the header \"change[s] only by the names this task writes\", and the T14 version had no \"New here\" line. `figures.py` is honest because its header says \"every other definition\" is kept. The original is not on main, so the reader cannot compare either.",
+   "evidence": "hdr3.py parses the last quoted version of each derived .py file up to T25 and compares top-level names with the names in the Kept, Adapted, Left out and New lines. Output: `tables.py defs 59 unnamed 47 New names listed: 3`; `report.py defs 39 unnamed 16 New names listed: 2`; `draft.py groups ['Adapted here','Kept as written there'] defs 36 unnamed 20`; `figures.py defs 98 unnamed 93` but its header has the catch-all; `verify_claims.py unnamed 0`, `verify_figures.py unnamed 0`, `verify_evidence.py unnamed 0`. Headers quoted at plan lines 48192-48195 (tables.py), 48878-48881 (report.py) and 27683-27687 (draft.py).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/newcomer2/hdr3.py",
+   "proposed_fix": "Either add \"New here: every other definition\" to each header (as `figures.py` does for the kept side) or list the new names in full. State in the Base paragraph that the headers name kept and adapted code exactly and new code only in part, if that is what is wanted.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-07",
+   "severity": "nit",
+   "area": "Base paragraph (line 166) against T18, T19, T20, T25 Limits and T02 Limits (line 3868)",
+   "claim": "The Base paragraph says 19 source files and 4 test files are adapted from slice 1's plan tree and \"each starts with a header\". It does not say that other test files are derived too and carry no header (`test_verify_evidence.py`, `test_figures.py`, `test_verify_figures.py`, `test_verify_claims.py`, `test_verify.py`, and one of T02). The Limits of T18, T19, T20, T25 and T02 say so, and T02 adds that \"a fix to a slice 1 test is not carried over by anything\". The opening therefore understates how much of the test suite has no recorded origin. It also gives the reader no way to see in the front matter how much is not compared.",
+   "evidence": "Plan lines 31744, 36138 and 50441: \"Derived test files carry no header\". Line 3868 (T02): \"A test file adapted from slice 1's has no header\". Line 166: \"19 source files and 4 test files are adapted ... each starts with a header\". Count of `# Origin:` blocks in T13-T25: only .py source files plus `schemas.py`, no test_*.py.",
+   "reproducer": "",
+   "proposed_fix": "Add one sentence to the Base paragraph: \"Further test files are adapted from slice 1's tests and carry no header; their sections say how many rows were kept.\"",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-08",
+   "severity": "nit",
+   "area": "T16 (line 27673) and T17 (line 28941) text on `check_headers.py`",
+   "claim": "T16 and T17 say `check_headers.py`, \"which the plan's gate runs\", refuses a kept name that is missing or differs and an adapted name that is not defined. No task creates the file, and the delivered repository will not hold it, so an executor looking for it at that point finds nothing. The fact that it is outside the repository is stated only in the Verification evidence (line 115384). The front matter says only that the replay tool is outside the repository. `final_report_notes.md` h-19 records that nothing delivered enforces the kept names. The plan states it, but too far from the place where an executor first needs it.",
+   "evidence": "`grep -n check_headers` over the plan: first hit line 27673 (T16), none in the front matter or Glossary. The file exists only at scratchpad/plan2/tools/check_headers.py, not in /home/user/ai-product-analytics-lab (`find ... -name 'check_headers*'` returns nothing there). Plan line 115384: \"The import and header tools belong to the plan and are not delivered with the repository\".",
+   "reproducer": "",
+   "proposed_fix": "In T16, where it is first named, add \"(a tool of the plan, not delivered with the repository; see Verification evidence)\", or add it to the Glossary.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-05",
+   "severity": "minor",
+   "area": "Headers of draft.py, report.py, tables.py, quotes.py, readers/table.py, inputs.py (derived files); gate check_headers.py",
+   "claim": "Headers are true but incomplete, and the gate cannot tell. 19 of 19 pairs pass, yet the gate checks only the lists that a header names. Six headers have no 'Left out' list, while 12 to 60 definitions of the originals are gone and several changed ones are not declared 'Adapted'. The headers promise 'so that a reader can compare it with the original by hand' (plan line 3114). Dropped guards that no header names: ledger.MAX_FACTS cap (header says no module of slice 2 reads it, true only because the readers that applied the cap were rewritten), readers/table.py MAX_TABLE_ROWS/MAX_TABLE_COLUMNS/_check_size/number-format refusal, inputs._check_amount/_MAX_CHARACTERS/_MAX_IMAGES, draft.py MAX_SENTENCES/MAX_SENTENCE_CHARS/MAX_CITES. Most of these are covered by T02 prose and the plan's Limits (recorded), but not by the header.",
+   "evidence": "cd critique2/derived; python3 tools/audit_headers.py lists the undeclared heavy definitions: report.py/tables.py (derived from the same slice 1 report.py): 45 of 75 definitions in neither file and undeclared; quotes.py (from mapping.py, 1320 -> 64 lines): about 60 undeclared; draft.py: Section, Label, LABELS, Claim, CLAIMS, MAX_SENTENCES, MAX_SENTENCE_CHARS, MAX_CITES, _fields, DRAFT_SCHEMA, _estimate_lines, _gate_lines, and `_FIELDS`/`_RULES` changed but not declared adapted; inputs.py adds Role, ROLES, READER_OF that its New list omits; tables.py `_withheld` and `_MARKS` changed but declared neither. `python3 P2/tools/check_headers.py` prints '0 problems' for each of the 19 pairs (re-run).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/tools/audit_headers.py",
+   "proposed_fix": "Give each of the six headers a one-line 'Left out' (a count or a family, for example 'every definition of slice 1's mapping stage') and make the gate require a Left-out line wherever the derived file has fewer than 90 percent of the original's definitions. Do not list 60 names.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-08",
+   "severity": "minor",
+   "area": "Derived test files without header (test_ledger, test_reader_text, test_fence, test_reader_table, test_inputs, test_verify_figures, test_repair, test_report, test_cli, test_draft, test_verify_evidence) and Base paragraph (line 166 '4 test files')",
+   "claim": "The Base paragraph says 4 test files are adapted from slice 1's plan tree, each with a header. At least 11 further test files descend from slice 1 tests with the same test names or row ids and carry no header, and RULES.md (c) requires the task section to give 'how many rows stay, adapt and go'. The plan gives that sentence for only three (test_figures line 31744, test_verify_claims line 36138, test_verify line 50441). test_ledger.py differs from slice 1's in 1 line (the import), test_reader_text.py, test_fence.py nearly all. Rows keep experiment vocabulary (control, variant, arm, Referee statistics, treatment minus control, dashboard.png, trust read-from-image). The rows are correct, but the reader of the Base paragraph is told less than is true, and a slice 1 change cannot be traced to these tests.",
+   "evidence": "cd critique2/derived; python3 tools/test_overlap.py: same-name test functions / same row ids: test_ledger 3/3 and 5/5, test_reader_text 3/4 and 5/9, test_fence 3/3 and 4/4, test_figures 15/15 and 57/59, test_verify_figures 70 same ids of 82, test_inputs 13/31 ids, test_draft 10/30. diff stats (added/deleted): test_ledger 1/1, test_fence 7/19, test_reader_text 2/26, test_figures 87/14. `head -1` of each shows no '# Origin' line; only conftest.py, blanks.py, schemas.py, test_independence.py have one. Plan lines with a counts sentence: 31744, 36138, 50441.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/tools/test_overlap.py",
+   "proposed_fix": "Change the Base paragraph to say '19 source files and 4 test support files carry a header; about 15 test files are rewritten from slice 1's tests and carry none (rows stay, adapt, go are counted only where the task says so)'. For the three near-identical files add one line each, or leave them as they are and say so.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

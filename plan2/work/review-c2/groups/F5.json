@@ -1,0 +1,46 @@
+{
+ "group": "F5",
+ "title": "Figure scan: `down` and `up` after a figure, dotted dates, and a D2 message that names the cause",
+ "tasks": [
+  "T19",
+  "T20"
+ ],
+ "findings": [
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-04",
+   "severity": "major",
+   "area": "verify_figures.py _AFTER (line 150) / _word_for (214-223) against verify_claims.py _READ_BY_CHECK_2 (155, 1165): `<figure> down`",
+   "claim": "`down` and `up` after a figure are read by neither check. verify_claims defers up/down/above/below to check 2 (`if word in _READ_BY_CHECK_2: return None`), and check 2 reads `down`/`up` only BEFORE a figure (only below/above are also read after it). So a rise written 'Android is 2.08% down.' passes, although `down` is in both direction lists and 'down 2.08%', '2.08% below', '2.08% lower', '2.08% fall' are all refused.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_02_figure_down_after_the_figure.py (Android +2.08%, E83): refused 'Android is down 2.08%.' (figures:D2 direction), ACCEPTED 'Android is 2.08% down.', 'Android came out 2.08% down.', 'Android: 2.08% down.', 'Android, 2.08% down on the week.'; refused 'Android is 2.08% below.' and 'Android is 2.08% lower.'. A fall cited with '12.07% up' is refused by the sign, so only a rise is exposed. Not in the plan's limits (T19 limit text only discusses `below 5%`).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_02_figure_down_after_the_figure.py",
+   "proposed_fix": "Add `down` and `up` to the after-the-figure pattern `_AFTER` in verify_figures.py (as below/above are), or stop deferring in verify_claims when the word follows the figure. Add one row each to figures.json.",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-08",
+   "severity": "minor",
+   "area": "figures.py line 182 (`a version: 0.1.0`) and the period-token scan of verify_figures",
+   "claim": "A dotted chain d.m.yyyy or dd.mm.yy is skipped by the figure scan as a version number and is not a period token (those are ISO). So a date outside the window written that way is neither refused as a figure nor checked as a period: 'fell 7.99% in the week that began on 01.01.2025' passes with the window cited, as does 30.11.2026 (outside W1). ISO and slash forms of the same dates are refused.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_07_dotted_dates.py (cites change_pct, window.dates W1): ACCEPTED 'in the week that began on 23.11.2026.', '30.11.2026.', '01.01.2025.', 'between 01.01.2025 and 07.01.2025', 'on 1.1.2025', 'on 01.01.25'; refused '2025-01-01' (D2 period token) and '2025/01/01' (D2 figure). figures.py:182 `r\"|[0-9]{1,2}(?:\\.[0-9]{1,2}){2,}\"  # a version: 0.1.0`. Not in the plan's limits (it lists ISO dates as the period form).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_07_dotted_dates.py",
+   "proposed_fix": "Read a dotted chain whose first two groups are a valid day and month and whose last is a 2- or 4-digit year as a date and compare it with the cited dates; keep other chains as versions.",
+   "needs_owner": false
+  },
+  {
+   "lens": "loopholes-figures",
+   "id": "VER1-12",
+   "severity": "minor",
+   "area": "verify_figures D2 direction list and Markdown: false rejects of true sentences",
+   "claim": "True sentences are refused: D2's direction list (fell, dropped, lost, down, below / rose, gained, up, above) is narrower than D6's, so 'declined/decreased/shrank 7.99%', 'saw a 7.99% decline', 'a drop of 7.99%', '7.99% lower' are refused, and Markdown around a figure is read as part of the figure: `**7.99%**`, a code span, <b>, a footnote '[1]', a '1.' list marker, `$7.99\\%$`, '(7.99%)'. The message tells the model to 'quote it with its sign', which is wrong for a Markdown cause. The decline/decrease class is the recorded item (10) in work/final_report_notes.md; the Markdown class and the misleading message are not. Cost: a sentence that cannot be mended in max_repairs rounds is dropped from the report.",
+   "confidence": "verified by running",
+   "evidence": "repro/repro_VER1_09_false_rejects.py (true sentences, cite E64): refused 'declined 7.99%', 'decreased 7.99%', 'saw a 7.99% decline', 'a drop of 7.99%', 'are 7.99% lower', 'shrank 7.99%', 'fell **7.99%**', 'fell `7.99%`', 'fell <b>7.99%</b>', 'fell 7.99%[1]', '1. Daily active players fell 7.99%.', 'changed by (7.99%)', '↓ 7.99%' with 'figures:D2 figure: 7.99% is not -7.99 (E64) ... E64 is negative: quote it with its sign'. Attack log E3: 17 false rejects of 53; A2: 86 of 105 fall words refused. The draft prompt (draft.py) gives no instruction about Markdown or the verb list.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier1/repro/repro_VER1_09_false_rejects.py",
+   "proposed_fix": "Strip Markdown emphasis, code spans and footnote markers before the figure scan (or tell the model in the draft prompt to write plain text), and tell it the exact verb list in the D2 message; align D2's list with D6's.",
+   "needs_owner": false
+  }
+ ]
+}

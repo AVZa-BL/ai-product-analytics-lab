@@ -1,0 +1,8 @@
+acf34a197b978b10b5aa6cc381b78bf4  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/__init__.py
+f0870a9a77909ff58fff83947226b9c0  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py
+cc4aebce88b4b7234610f30856ef3654  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py
+0535ae995fd9ff17df606656b2ff52c1  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/docx.py
+482c733fced9c6c75452fab375277235  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py
+72be2e3eaee455b153d5c6a0c4f63b5a  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py
+0b1434457908f9a39c732601b5d73d32  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py
+4954b3a8f11824e764dd08bdd24029f2  ../../sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/text.py

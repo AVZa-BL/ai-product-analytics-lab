@@ -1,0 +1,492 @@
+{
+ "id": "T23",
+ "title": "Checks 5 and 6: gates, premise agreement, reasons and actions",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T23.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_verify_gates.py",
+  "analyst-iv-diagnose/tests/test_verify_reasons.py",
+  "analyst-iv-diagnose/tests/data/rules/gates.json"
+ ],
+ "collected_tests": 116,
+ "examples_passing": 70,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "verify_gates: D7 reads a check that could not run as a failed one",
+   "caught_by": "test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[a-check-that-could-not-run-closes-nothing]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 keeps an instrumentation hypothesis open after any failed check",
+   "caught_by": "test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-is-closed-by-another-failure]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 closes every hypothesis, instrumentation included",
+   "caught_by": "test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-stays-open-after-a-changed-definition]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 keeps instrumentation open when the changed definition is one of several failures",
+   "caught_by": "test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[an-instrumentation-hypothesis-is-closed-when-another-check-failed-too]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 refuses only the typed product action",
+   "caught_by": "test_verify_gates.py::test_no_product_action_stands_after_a_failed_check_and_it_is_one_problem[free-text]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 asks for a failed check's citation when none failed for that action",
+   "caught_by": "test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[a-rerun-that-no-failed-check-asks-for-is-for-the-rule-of-the-allowed-actions]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 accepts the citation of any failed check for a mending action",
+   "caught_by": "test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-fix-cites-a-failed-check-that-is-run-again-not-fixed]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 never asks the mending action to cite the failed check",
+   "caught_by": "test_verify_gates.py::test_the_action_after_a_failed_check_cites_the_check_that_failed[the-rerun-names-no-check]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 lets the edge of the range explain",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[edge]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 drops the n >= n_min part",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 drops the position part",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[within]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 boundary: n equal to n_min refused",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[n-min-is-the-shortest-history-that-can-be-judged]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 boundary: n one below n_min accepted",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 does not gate a coincides sentence",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[a-coincidence-within]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 does not gate a hypothesis",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 boundary: a product action at p_min_act refused",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[p-min-act-itself]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 accepts a product action whose p_min no entry says",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[a-p-min-that-no-entry-says]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 reads p_min_act for a hypothesis instead of a product action",
+   "caught_by": "test_verify_gates.py::test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[only-a-product-action-needs-the-smallest-p-to-be-low]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 boundary: p_min at 5% asks for data",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-smallest-p-of-5-percent-asks-for-nothing]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 treats an unread p_min as above 5%",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-p-min-that-no-entry-says-is-not-above-5-percent]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 provide_data drops the short history",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-history-below-n-min]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 provide_data accepts any cited check",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-passed]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 provide_data ignores a cited check that could not run",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-could-not-run]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D8 provide_data reads no check as unable to run",
+   "caught_by": "test_verify_gates.py::test_provide_data_needs_a_short_history_a_smallest_p_above_5_percent_or_a_cited_unread_check[a-cited-check-that-could-not-run]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D18 lets a premise sentence stand on a brief that was not read",
+   "caught_by": "test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[a-brief-that-was-not-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D18 lets any section cite a premise entry",
+   "caught_by": "test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[a-premise-entry-outside-the-premise-section]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D18 does not read the size and direction against the headline",
+   "caught_by": "test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[the-size-of-the-headline-in-a-sentence-of-another-metric]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D18 does not read the other metric's entries against the other metric",
+   "caught_by": "test_verify_gates.py::test_a_premise_sentence_reads_the_entries_of_its_own_metric_and_only_a_read_brief[the-other-metric-in-a-sentence-of-the-headline]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement refuses the split_by investigation's check",
+   "caught_by": "test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-split-by-investigation]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement refuses a hypothesis's check",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement lets any check stand in an investigate description",
+   "caught_by": "test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-product-test-in-an-investigation]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement lets predicts stand anywhere",
+   "caught_by": "test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-prediction-in-a-description]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement refuses a cause kind in an action",
+   "caught_by": "test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-an-action]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: placement lets cause_kind stand anywhere",
+   "caught_by": "test_verify_reasons.py::test_a_typed_field_stands_only_in_its_place[a-cause-kind-in-a-description]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 a hypothesis needs no check",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-check]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 lets a product test stand as a reason's check",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-reason]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 names an investigation's product test as one in reasons",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 a hypothesis needs no cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-hypothesis-has-a-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 predicts read against the wrong side of the table",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-declares-no-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 any predicts for any cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-prediction-that-the-cause-kind-does-not-allow]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 any investigation for any cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-source-of-another-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 splits every cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-holiday-is-not-split]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 break location for every cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-instrumentation-hypothesis-has-no-break-location]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 any source for any cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-source-of-another-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 audits any source",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-audit-of-a-source-that-is-not-audited]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 lets an acquisition declare an event",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-acquisition-with-an-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 an SDK in the text admits nothing",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 a tracking change admits nothing",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 an instrumentation hypothesis with no event is admitted",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[instrumentation-with-no-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 a cause kind that declares an event may declare none",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-release-without-an-event]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 an event of another cause kind",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-of-another-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: log reads the event's text from the first field",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[an-event-with-an-sdk-admits-an-instrumentation-hypothesis]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read an investigation as a reason",
+   "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-product-test-is-no-investigation]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 takes an action that the gates do not allow",
+   "caught_by": "test_verify_reasons.py::test_only_the_actions_that_the_gates_allow_are_taken[no-monitor-beyond-all]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 lets a plain action carry an expectation",
+   "caught_by": "test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[provide-data-with-an-expectation]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 lets a plain action carry a cause kind",
+   "caught_by": "test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[provide_data-with-a-cause]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 monitor takes a cause kind",
+   "caught_by": "test_verify_reasons.py::test_an_action_that_mends_or_asks_takes_no_cause_kind_and_no_expectation[monitor-with-a-cause]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 a split_by investigation may be a hypothesis",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-that-is-a-hypothesis-with-no-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 a split_by investigation may carry a cause kind",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 a split_by investigation may carry a prediction",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-prediction]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 an investigation that is no split_by may be a description",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-that-is-a-description]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 reads a changed definition that did not fail",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-is-a-description]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 any investigation after a changed definition",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[no-split-by-after-a-changed-definition]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 no read_source after a changed definition",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-read-source-is-still-read]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D16 reads no investigation",
+   "caught_by": "test_verify_reasons.py::test_an_investigation_is_typed_as_a_split_by_or_as_a_hypothesis[a-split-by-with-a-cause-kind]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: the problem names the first sentence whatever sentence has it",
+   "caught_by": "test_verify_gates.py::test_a_problem_names_the_sentence_that_has_it_and_the_sentences_without_one_give_none",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: D7 refuses every sentence after a failed check",
+   "caught_by": "test_verify_gates.py::test_no_hypothesis_stands_after_a_failed_check_but_an_instrumentation_one_after_a_change[a-description-is-not-refused]",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: a cited paragraph of the brief is read as a computed entry",
+   "caught_by": "test_verify_gates.py::test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check",
+   "caught": true
+  },
+  {
+   "change": "verify_gates: a cited id that no entry holds is read",
+   "caught_by": "test_verify_gates.py::test_a_cite_that_is_no_computed_entry_is_left_to_the_evidence_check",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: the problem names the first sentence whatever sentence has it",
+   "caught_by": "test_verify_reasons.py::test_a_problem_names_the_sentence_that_has_it",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: the conditions of an event give a problem before any event has a gate",
+   "caught_by": "test_verify_reasons.py::test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the text shape in every hypothesis, the investigations of the recommendations too",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:7:D16-pass]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 takes any text that holds `hypothesis for` for the frame",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:9:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a comma as a second clause",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a semicolon as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-semicolon]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a colon as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-colon]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not read a full stop inside the text as the end of a sentence",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-sentence]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the comma of a thousands figure as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-thousands-comma-is-no-clause]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads the decimal point of a figure or a version as a second clause",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-version-and-a-decimal-are-no-end-of-a-sentence]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not ask for the full stop at the end",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 takes a blank phrase for a phrase",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-blank-object]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 does not ask for a subject and an object",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:12:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 allows the frame again after the object",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-second-frame]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads a second clause in the object only",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[a-clause-in-the-subject]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: D15 reads a second clause in the subject only",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[gates:11:D15-shape-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_reasons: the problem of a text that is out of shape does not start with `D15 shape`",
+   "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[no-full-stop]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "A separate test that a rerun is not read against a check that has not failed: it was vacuous (the case it built passed whatever the rule did) and is now one row of test_the_action_after_a_failed_check_cites_the_check_that_failed, which a mutation of the mending rule refuses.",
+  "The rule that provide_data and monitor cite a range or a check, with its constants and tests: the contract's own D2-lists row (figures.json, provide_data citing only parameters.share_percent) passes, so the rule contradicted the contract; test_rules.py refused it and it was taken out.",
+  "The window and segment condition of the headline read in verify_gates._headline: an equivalent change (every range entry of a ledger is of one metric), refused by no test; removed from the code, and all 172 tests of the three files pass without it.",
+  "No test was cut as redundant: each of the 16 tests is the first test to refuse at least one of the 86 mutations of the final run."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "The conditions of an event (its gate, the order rule before a product action, the event frames, the free-text words of an action, cause_event relations) are not read by either check: they need Gates.events and the step-5 tasks; conditions_on_kept_set(report, gates) exists with the contract signature and returns () at this step.",
+  "D18 is implemented as: premise sentence needs gates.premise_state == read; premise entries are cited only in the premise section; size_/direction_ entries belong to the headline metric and other_metric_ entries to a non-headline metric. The agree and disagree words stay in check 4 (T21).",
+  "D16 allowed-when reads membership in gates.actions (computed by allowed_actions) and puts the ACTION_RULES prose in the message, instead of a second set of per-action predicates; the parser/closed sets already restrict action in production.",
+  "D16 does not require provide_data or monitor to cite a range or a check: the contract's own D2-lists row cites only parameters.share_percent for a provide_data sentence.",
+  "D8 reads the headline range from gates.range (position, n, p_min), not from range entries; the headline metric for D18 is the metric of the first range entry of the ledger.",
+  "check_reasons takes closed for the contract signature but does not read it (the parser already restricts action to closed.actions).",
+  "gates.json holds 13 rows (7 Pass, 6 Fail): 7 of the contract's own sentences that the case can type (6 Pass, 1 Fail) and 6 rows of the text shape of D15 that the review of T18 to T25 asked for (the contract's first reason typed with the prediction and the cites that the case holds, and five Fail rows that begin `D15 shape`). Rows that need installs, event, retention entries (116, 117, 121, 125, 128-136, 139-168 of the export) or gates recomputed from an edited ledger are not typable by the case; they are hand-built cases in the two test files or wait for later tasks. examples_passing counts the 70 rows of the six data files (57 before this task + 13); test_rules.py collects 71 tests with its keys test.",
+  "The oracle for this task was not available; both checks are implemented from the contract text, which wins where the two differ."
+ ],
+ "notes_for_later_tasks": [
+  "The parent renames the chat '✅ [done] <original title>' (a subagent has no session-title tool); no git was run in the sandbox.",
+  "Harness gap (T18): fixture() for a ledger recipe (short, tiny, within, lean, ...) keeps the BASE fixture's gates and closed sets, so a row whose rule reads gates from an edited ledger (D8 within Fail, D16 lean) cannot fail; the harness should recompute compute_gates(ledger, header=base.header, events=..., has_brief=True) for such recipes. I could not edit rules_harness.py (not mine); D8 here reads gates.range so those rows need that fix to become rows.",
+  "T29/T30 add to verify_reasons.py: the order rule, the event conditions, the free-text action words and the frames, and the body of conditions_on_kept_set(report, gates); T28 fills Gates.events. T25 calls conditions_on_kept_set on the kept set and expects tuple[Problem, ...].",
+  "Rows still to be added when their entries exist: export rows 116, 117, 121, 125, 128-136, 139-168 (installs, event, retention, lean/within recipes).",
+  "tests/test_verify_reasons.py imports gates_of, refused, sentence, METRIC, OWN_IOS and check_entry from tests/test_verify_gates.py; later tests that need a hand-set Gates can reuse gates_of(failed=, unread=, position=, n=, p_min=, premise=).",
+  "The three files run in the plan's Step 4 (own two + test_rules.py) collect 172 tests; with tests/test_harness.py 188 pass. Mutation evidence: 71 of 71 refused on the final code.",
+  "D15 text shape (review finding R1-03): verify_reasons reads the text of every sentence of the section `reasons`: `<subject> is one hypothesis for <object>.` with the frame ' is one hypothesis for ' once, a full stop at the end, a subject and an object that are not blank, and in neither a semicolon, a colon, or a comma or a full stop that no digit follows (so `-12.07%`, `iOS 3.4` and `21,310` stand, and an aside between commas does not). The problem starts `D15 shape`. A later task that writes a hypothesis sentence of the section reasons (T29's rows in tests/data/rules/reasons.json, a replay file, a draft of a fake model, an end-to-end test, a report test that runs check 6) must write that shape; the contract's D15 Pass rows all have it. A hypothesis of the recommendations (D16 `investigate`) is not read for shape.",
+  "tests/test_verify_reasons.py: `said(cites, text=SHAPED, **fields)` types the sentence with the shaped text `SHAPED` unless a test passes another one; a test of check 6 that builds a reasons sentence by hand should keep that default (the text `x` gives `D15 shape`).",
+  "The contract's two Fail rows whose reasons text has no D15 shape ('The new tutorial of iOS 3.4 may contribute to the iOS fall.', D14 causal, and 'The sole release in the window, iOS 3.4, is one hypothesis for the iOS fall of -12.07%.', D13 singling-out word, an aside between commas) also give a `D15 shape` line when they become rows; a Fail row is met by any problem line that begins with its phrase, so they stay rows of D14 and D13, but a Pass row of any rule that is a reason must be shaped. The replays tests/replays/clean.json and blockers.json hold no sentence of the section reasons.",
+  "T29 adds the shape of `run_check` sentences (D16); the frame of an `investigate` sentence ('Read the <source> for <segment>: <observation>') is read by no check yet and could be added with them."
+ ],
+ "unverified": [
+  "No real model call: every sentence is typed by hand; nothing was tried on a draft written by a model.",
+  "Rows 116, 117, 121, 125, 128-136 and 139-168 of the contract's example sentences are not run (they need entries or gates recomputation that no task provides yet).",
+  "Behaviour against a real change log (T27/T28): events are read as 'ev | date | kind | [scope |] name: text' from the description entries the tests put in the ledger; the form the change-log task writes is not confirmed here.",
+  "The reading of D18 (read brief, premise section only, own metric) and of D16 (allowed actions from gates.actions) is a reading of the contract text, not compared with the lost oracle.",
+  "The conditions of an event, the order rule and the free-text action words are not read at this step.",
+  "The text shape of a reason (D15) was not tried on a hypothesis written by a model. A second clause that a bare conjunction joins and no mark opens ('... -12.07% and it is the best one.') has the shape and is left to the word lists and the figure check; an aside between commas in the subject or the object is refused, which no Pass row of the contract needs.",
+  "The text of an investigation in the recommendations ('Read the <source> for <segment>: <observation>', D16) has a frame that no check reads; the shape check reads the section `reasons` only.",
+  "The saved failing run of Step 2 was made in a copy of the project as it stands when T23 runs (the files of T24 and T25 left out), because verify.py of T25 imports both checks and would turn every row of the rules into a collection error.",
+  "The 86 mutations are hand-made and not exhaustive."
+ ]
+}

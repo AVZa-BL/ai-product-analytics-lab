@@ -1,0 +1,106 @@
+######## breakdown keeps cap + 1
+== new: breakdown keeps cap + 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[breakdown]
+1 failed, 4 passed in 15.23s
+== old: breakdown keeps cap + 1
+FAILED tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept
+1 failed, 142 passed in 17.24s
+######## changelog keeps cap + 1
+== new: changelog keeps cap + 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[changelog]
+1 failed, 4 passed in 16.32s
+== old: changelog keeps cap + 1
+FAILED tests/test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 17.21s
+######## players keeps cap + 1
+== new: players keeps cap + 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]
+1 failed, 4 passed in 14.17s
+== old: players keeps cap + 1
+FAILED tests/test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.69s
+######## retention keeps cap + 1
+== new: retention keeps cap + 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[retention]
+1 failed, 4 passed in 15.97s
+== old: retention keeps cap + 1
+FAILED tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.85s
+######## table keeps cap + 1
+== new: table keeps cap + 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[table]
+1 failed, 4 passed in 15.54s
+== old: table keeps cap + 1
+FAILED tests/test_reader_table.py::test_a_file_with_many_bad_rows_lists_twenty_of_them
+1 failed, 142 passed in 16.86s
+######## breakdown keeps cap - 1
+== new: breakdown keeps cap - 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[breakdown]
+1 failed, 4 passed in 15.42s
+== old: breakdown keeps cap - 1
+FAILED tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept
+1 failed, 142 passed in 16.60s
+######## changelog keeps cap - 1
+== new: changelog keeps cap - 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[changelog]
+1 failed, 4 passed in 15.65s
+== old: changelog keeps cap - 1
+FAILED tests/test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.85s
+######## players keeps cap - 1
+== new: players keeps cap - 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]
+1 failed, 4 passed in 15.06s
+== old: players keeps cap - 1
+FAILED tests/test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 15.78s
+######## retention keeps cap - 1
+== new: retention keeps cap - 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[retention]
+1 failed, 4 passed in 15.55s
+== old: retention keeps cap - 1
+FAILED tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 17.07s
+######## table keeps cap - 1
+== new: table keeps cap - 1
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[table]
+1 failed, 4 passed in 14.71s
+== old: table keeps cap - 1
+FAILED tests/test_reader_table.py::test_a_file_with_many_bad_rows_lists_twenty_of_them
+1 failed, 142 passed in 16.94s
+######## breakdown keeps all
+== new: breakdown keeps all
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[breakdown]
+1 failed, 4 passed in 15.53s
+== old: breakdown keeps all
+FAILED tests/test_breakdown.py::test_only_the_first_twenty_problems_are_kept
+1 failed, 142 passed in 16.80s
+######## changelog keeps all
+== new: changelog keeps all
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[changelog]
+1 failed, 4 passed in 15.79s
+== old: changelog keeps all
+FAILED tests/test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.76s
+######## players keeps all
+== new: players keeps all
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]
+1 failed, 4 passed in 15.09s
+== old: players keeps all
+FAILED tests/test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.57s
+######## retention keeps all
+== new: retention keeps all
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[retention]
+1 failed, 4 passed in 15.84s
+== old: retention keeps all
+FAILED tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept
+1 failed, 142 passed in 16.82s
+######## table keeps all
+== new: table keeps all
+FAILED tests/test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[table]
+1 failed, 4 passed in 15.57s
+== old: table keeps all
+FAILED tests/test_reader_table.py::test_a_file_with_many_bad_rows_lists_twenty_of_them
+1 failed, 142 passed in 15.95s
+RESTORED

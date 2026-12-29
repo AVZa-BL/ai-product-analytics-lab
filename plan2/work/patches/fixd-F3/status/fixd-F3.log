@@ -1,0 +1,2 @@
+2026-12-29T22:42:03Z started F3: read findings, code and tests
+2026-12-29T22:43:46Z reproduced: GATE-01 GATE-02 GATE-04 GATE-05 RG-03 all five reproduce on the sandbox (copies of the critic scripts in work/fixd-F3/repro)

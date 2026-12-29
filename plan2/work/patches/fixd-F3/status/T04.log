@@ -1,0 +1,12 @@
+2026-12-03T12:49:58Z T04 started (no prior journal); read decisions, final.json T04 entry, contract 2.x/4.1, stubs periods/header, conventions, T02 section as the form model
+2026-12-03T13:07:13Z T04 resumed after context loss: journal had only the start line; re-read stubs, contract 2.3/2.4, slice-1 Fact/Question/InputError/clean_text, the case header; no code or tests existed yet; writing tests
+2026-12-03T13:13:21Z tests written (tests/test_periods.py, tests/test_header.py: modules do not exist yet); running red
+2026-12-03T13:14:31Z red run saved to sections/T04.red.txt (2 collection errors: no module analyst_iv_diagnose.periods, none named header); writing periods.py and header.py next
+2026-12-03T13:15:04Z code written: src/analyst_iv_diagnose/periods.py and header.py (first draft, not yet run)
+2026-12-03T13:15:43Z green: 199 passed in the two files; ruff check and format clean on the four files; next the mutation campaign
+2026-12-03T13:30:37Z T04 resumed again after context loss: mutation run 1 done (159 changes, 2 not caught); applying cuts decided from it and adding mutations for the tests that had no sole catcher
+2026-12-03T13:46:01Z mutations: 193 hand-made changes, 192 caught, 1 equivalent (a number may be empty); every one of the 32 tests is the only test to refuse at least one change and every one of the 184 rows refuses at least one; work/T04/mutations.json written
+2026-12-03T13:47:00Z red run saved again for the final tests (modules absent in a private copy; 2 collection errors)
+2026-12-03T13:59:58Z mutations re-run on the final tests (the escape-only edit of the test files): the same 193 changes, the same 192 caught and 1 equivalent, no change differs in the rows that refuse it; every test and every row still has its catch; work/T04/mutations.json rewritten from the re-run
+2026-12-03T14:05:21Z section expanded: sections/T04.md (embed.py ran the tests: 184 passed, ruff clean); check_sections.py 4 file blocks, 0 problems
+2026-12-03T14:07:04Z result written: status/T04.result.json (184 tests, 0 examples, red confirmed, green, ruff clean, section checked clean); returning it

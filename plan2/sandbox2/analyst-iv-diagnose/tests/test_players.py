@@ -123,13 +123,3 @@ def test_columns_may_come_in_any_order_and_a_player_is_in_the_set_of_each_active
 )
 def test_what_a_players_file_cannot_say_is_refused_with_the_phrase_that_names_it(text, message):
     assert str(refusal(text)) == message
-
-
-def test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept():
-    error = refusal(HEAD + "p1,2026-13-01,2026-11-01\n" * 25)
-    assert str(error) == (
-        f"{NAME}: 25 cell(s) cannot be read; first: {NAME}: row 2, column date: 2026-13-01"
-        f" {BAD_DATE}"
-    )
-    assert len(error.problems) == 20
-    assert error.problems[-1] == f"{NAME}: row 21, column date: 2026-13-01 {BAD_DATE}"

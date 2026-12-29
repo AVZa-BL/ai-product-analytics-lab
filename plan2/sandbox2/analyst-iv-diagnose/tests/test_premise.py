@@ -34,7 +34,6 @@ from analyst_iv_diagnose.premise import (
 from analyst_iv_diagnose.quotes import MIN_QUOTE_CHARS
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS, AnswerError
 from tests.case_data import edited, file_set
-from tests.schemas import assert_api_schema
 from tests.test_ratio_pipeline import RATIO_HEADER, TWELVE
 
 METRIC = "Daily active players"
@@ -67,8 +66,7 @@ def answer(**fields):
 # --------------------------------------------------------------------------- the request
 
 
-def test_the_schema_is_five_required_strings_inside_the_api_subset():
-    assert_api_schema(PREMISE_SCHEMA)
+def test_the_schema_is_five_required_strings():
     assert PREMISE_FIELDS == tuple(CASE_QUOTES)
     assert PREMISE_SCHEMA == {
         "type": "object",

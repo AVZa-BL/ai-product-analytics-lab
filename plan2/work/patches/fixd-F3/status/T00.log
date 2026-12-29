@@ -1,0 +1,11 @@
+2026-12-03T10:52:01Z T00 started (no prior journal)
+2026-12-03T10:56:47Z project files written (pyproject, .gitignore, package, readers, tests/__init__)
+2026-12-03T10:57:05Z environment created: uv venv + uv pip install exit 0; import analyst_iv_diagnose, analyst_iv ok
+2026-12-03T10:57:17Z ci.yml patched in sandbox (skeleton diff); tests/conftest.py copied
+2026-12-03T10:59:54Z tests written (test_independence.py 28 tests, conftest copy), green on first run, ruff clean
+2026-12-03T11:01:38Z ci.yml: actionlint 1.7.12 exit 0 on baseline and patched, YAML parses, 12 simulated events run (work/T00/simulate_changes.out)
+2026-12-03T11:08:05Z mutation run on this machine: all changes caught (see mutations_run_here.json)
+2026-12-03T11:17:17Z mutation campaign done: 57 hand-made changes, all refused on this machine and in an empty environment (work/T00/mutations.json); test file final (28 tests)
+2026-12-03T11:20:24Z cut the row monkeypatch-by-dotted-name (no change depends on it); 27 tests; 57 changes refused again here and in an empty environment; mutations.json rewritten
+2026-12-03T11:28:15Z section T00.md expanded and checked (8 blocks, 0 problems); one-section replay in a fresh copy of the base: 6 files, 1 copy, 1 patch, 6 commands, 0 differences, git status clean, 27 passed; tree equals the sandbox
+2026-12-03T11:29:48Z result written: green, ruff clean, 27 tests, 57 changes all refused, section checked

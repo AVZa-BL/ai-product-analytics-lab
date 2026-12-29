@@ -533,5 +533,15 @@
   "change": "verify_figures.py: a text is read in its first reading only (a blank character as nothing)",
   "caught_by": "tests/test_verify_figures.py::test_D2_a_number_must_equal_a_cited_entry_at_the_stated_rounding[a-blank-character-written-as-a-reference]",
   "caught": true
+ },
+ {
+  "change": "unescaped: the fallback for a decimal reference of more than 4,300 digits is left out",
+  "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the three rows of a decimal reference of 5,000 digits or more)",
+  "caught": true
+ },
+ {
+  "change": "unescaped: a decimal reference of more than seven digits is kept as written and not read as U+FFFD",
+  "caught_by": "test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the rows of 5,000 and of 4,301 digits)",
+  "caught": true
  }
 ]

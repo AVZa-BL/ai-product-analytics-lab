@@ -262,13 +262,3 @@ def test_several_bad_cells_are_counted_and_the_first_is_named():
     error = refusal(text)
     assert str(error) == f"{NAME}: 3 cell(s) cannot be read; first: {problems[0]}"
     assert error.problems == tuple(problems)
-
-
-def test_only_the_first_twenty_problems_are_kept():
-    text = "period,value\n" + "2026-11-23,x\n" * 25
-    error = refusal(text)
-    first = f"{NAME}: row 2, column value: x {NOT_A_NUMBER}"
-    assert str(error) == f"{NAME}: 25 cell(s) cannot be read; first: {first}"
-    assert error.problems == tuple(
-        f"{NAME}: row {line}, column value: x {NOT_A_NUMBER}" for line in range(2, 22)
-    )

@@ -1,0 +1,8 @@
+T31 started: context read (contract 2.7, 4.8, design 11/12, CONTRACT 14, relay, case oracle lifecycle_check)
+T31: tests written (test_players.py, test_lifecycle.py)
+T31: red run saved (sections/T31.red.txt); code written; green 50 passed; ruff clean
+T31: mutations run (51 changes), mutations.json written
+T31: section template written
+T31: section expanded and checked clean
+T31: section re-expanded with 52 mutations; clean
+T31: result.json written (done)

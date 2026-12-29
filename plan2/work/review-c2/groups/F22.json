@@ -1,0 +1,102 @@
+{
+ "group": "F22",
+ "title": "Citations and refinement entries that point at the wrong place",
+ "tasks": [
+  "T03",
+  "T07",
+  "T11",
+  "T12",
+  "T15",
+  "T23",
+  "T25",
+  "T28",
+  "T33",
+  "T34"
+ ],
+ "findings": [
+  {
+   "lens": "citations",
+   "id": "CIT-03",
+   "severity": "minor",
+   "area": "Refinements 'The parameters family' (L115706) versus committed contract 5 and 3.4",
+   "claim": "The entry says 'The contract does not say which rows of section 5 become entries, in which order, or how many'. Committed contract 5 does say it: 'Every parameter is printed in the `parameters` entries', and its table has 16 rows, including `retention.lag_days`, `retention.ages` and the interval levels. The plan builds 20 entries (14 single-value rows plus 6 lists) and leaves out those three names. The deviation is recorded, but it is stated as a gap in the contract when it contradicts a sentence of contract 5. Amendment 20 and the code comment at L4370 repeat the exclusion with no pointer to that sentence.",
+   "evidence": "python3 .../citations/where_is.py -> 'CIT-03 \"Every parameter is printed in the `parameters` entries\": committed contract section(s) [\\'5.\\']'. python3 .../citations/counts_committed.py -> '5 rows 16'. Plan L115706 quoted above. Plan L4370: '# lists. retention.lag_days, retention.ages and the interval levels are not entries.'. The 20 names of PARAMETERS at plan L4311 onward are n_min ... change_log_max (14) + read_source, instrumentation_audit, share_percent, duration_weeks, within_days, event_kinds.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "Reword the entry: 'Committed: contract 5: every parameter is printed in the parameters entries. The plan: three names of its table (retention.lag_days, retention.ages, the interval levels) are read by the header or printed by the retention entries, so they are not parameters entries.' Add the contract 5 sentence as the committed quotation.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-04",
+   "severity": "minor",
+   "area": "T15 (L25074, L25089) citing contract 9.1, 9.2 and 8.4 for the pause words",
+   "claim": "The text says the eight pause words of a campaign are 'typed again in the words and the order of contract 9.1, 9.2 and 8.4'. The eight words (pause, paused, stop, stopped, halt, halted, suspend, suspended) stand only in committed contract 8.6, in the D16 'campaigns' row. 8.4 holds the instrumentation words but no pause word, and 9.1 and 9.2 list none. The section and order a reader or reviewer should compare against are not the ones cited.",
+   "evidence": "python3 .../citations/where_is.py -> 'CIT-04 the eight pause words (\"halted\"): committed contract section(s) [\\'8.6\\']' and same for 'suspended'. Plan L25089: 'the eight pause words of a campaign and the twelve instrumentation words, each typed again in the words and the order of contract 9.1, 9.2 and 8.4'. Committed contract L466 (D16, campaigns). The 12 instrumentation forms do match 8.4 (SDK 2, tracking change 2, logging 1, bug 2, bots 2, telemetry 1, definition change 2).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "Cite 'contract 9.1, 9.2 (the states and the product tests), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words)'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-05",
+   "severity": "minor",
+   "area": "T28 (L67369) attributing wording to committed contract 10",
+   "claim": "The plan says 'contract 10 says a kept sentence of kind `acts`, which every recommendation is'. Committed contract 10 says only 'beside each free-text `product_action` its notice'. The 'kind acts' wording is the uncommitted working contract's (CONTRACT.md, the text before amendment 14). Amendment 14 cites contract 8.5 for the same point. So a reader who opens contract 10 finds the opposite emphasis, and the justification given for the plan's choice is not in the document it names.",
+   "evidence": "python3 .../citations/where_is.py -> 'CIT-05 notice beside \"free-text `product_action`\": committed contract section(s) [\\'10.\\'] (1 ...)' and 'CIT-05 \"kind `acts`\" with the notice: committed contract section(s) [] (0 ...)'. Plan L67369: 'contract 10 says a kept sentence of kind `acts`, which every recommendation is, so a run that keeps a `monitor` would otherwise stop'. Plan L115730 (Amendment 14): 'Committed: contract 8.5: \"the blockers and the notice beside\"'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "Say 'contract 10 asks for the notice beside each free-text `product_action`; the working contract wrote it for every sentence of kind `acts` (Amendment 14)'. Do not attribute the 'kind acts' text to contract 10.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-10",
+   "severity": "nit",
+   "area": "Citations of committed design sections that do not hold what is cited: T33 (L87695), T34 (L89598, L89613), T23 (L44452), T03 (L3879)",
+   "claim": "Three citations name a design section that does not hold the cited content. (a) T33 and T34 give 'design 11:' before the figures D1 retention 37.50% to 35.41%, -2.08 pp, interval [-3.92, -0.24] and iOS installs -49.40%. Design 11 states none of them; 37.50 and 3.92 occur nowhere in the design, and -49.40% stands in design 8 and 12 step 7. They stand in contract 1 and 8. (b) T23 says rule D17 is 'not read here (design 8)', but design 8's table lists D17 under verify_gates ('D7, D8, D17, D18'). The deviation is recorded in Refinements ('Where rule D17 is checked'), but the in-task citation supports the opposite. (c) T03 cites 'design 4' for the registered lists and the caps; design 4 is Inputs and says nothing on caps or parameters (they are contract 5, 7.2, 7.4).",
+   "evidence": "python3 .../citations/where_is.py -> 'CIT-10 figure 37.50: committed design section(s) [] (0 ...)', 'CIT-10 figure 3.92: ... []', 'CIT-10 figure 49.40: committed design section(s) [\\'8.\\', \\'12.\\']', 'CIT-10 D17 in verify_gates: committed design section(s) [\\'8.\\']'. Plan L87695 and L89598: '(design 11: D1 retention of installs falls from 37.50% to 35.41% ...'. Plan L44452: 'is not read here (design 8)'. Plan L3879: '(contract 5, 7.2 and 7.4, design 4'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "(a) cite 'contract 1 and 8.2' for the figures and 'design 11' only for 'literals'. (b) write 'not read here (the plan moves it out of design 8's verify_gates, see Refinements)'. (c) drop 'design 4'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-11",
+   "severity": "nit",
+   "area": "Amendment 2 (L115754) versus design 3 and the plan's own origin headers",
+   "claim": "Amendment 2 says '8 modules are slice 2's own, derived from slice 1's plan tree and quoted whole with an origin header'. Design 3 says 'Seven of the eight derive from files of slice 1's plan tree'. In the plan, `readers/docx.py` (one of design 3's eight) has no origin header, and the origin headers that exist belong to 19 source files (T02's `table.py` and `inputs.py` are among them but are not among design 3's eight). The amendment is listed as saying 'again what the design already says', but it says something different.",
+   "evidence": "python3 .../citations/undelivered.py -> 'design 3 owned modules with an origin header in the plan: [errors.py, vocab.py, ledger.py, text.py, problems.py, fence.py, repair.py] without: [docx.py]' and 'Amendment 2 text: - **Amendment 2.** 8 modules are slice 2's own, derived from slice 1's plan tree and quoted whole with an origin header'. The count of 19 source and 4 test files with an origin header matches L166 and L115384.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/undelivered.py",
+   "proposed_fix": "Write 'Eight modules are slice 2's own (design 3); seven of them are derived from slice 1's plan tree and quoted whole with an origin header, and `readers/docx.py` is new'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-1",
+   "id": "NEWC1-09",
+   "severity": "minor",
+   "area": "T12 Limits (line 20555) vs 'Refinements ... and Amendments'; T07 and T11 Limits",
+   "claim": "Departures from the committed contract that are stated only in a task's Limits do not appear in the amendments list, which is where the plan says build-versus-contract differences go. An owner who reads only the Amendments will miss them.",
+   "evidence": "T12 Limits: 'the whole of a ratio dimension has one more statistic, `cuts` ... which contract 3.4 lists for an additive dimension only'. The contract's split row (contract line 132) lists `cuts` among the additive 'per dimension' statistics, and not among the ratio per-dimension ones. T12 also adds a reversal flag and blocker for the crossed cells of a ratio, and sets the printed effects line 'in a form of this task's own'. T07 Limits (section references dropped from the printed clearing input) and T11 Limits (`rows_complete` finds two things contract 6 does not list; the reversal is 'yes' at 2 or more compared segments) are the same kind. A search of lines 115622-116294 finds no Amendment for `cuts`, `rows_complete` or the reversal rule; 'Defaults taken' covers `(other)` and `(crossed)` names only.",
+   "reproducer": "",
+   "proposed_fix": "Add an Amendment (or rows in 'Defaults taken') for these four, each with 'Committed / The plan / Built by', so they are listed in one place. Or state in the Amendments intro that Limits hold further defaults.",
+   "needs_owner": true,
+   "confidence": "read only"
+  },
+  {
+   "lens": "newcomer-2",
+   "id": "NEW2-01",
+   "severity": "minor",
+   "area": "T25 Limits (plan line 52390); Q17 (line 116614); front matter cut-line paragraph (line 29)",
+   "claim": "The T25 Limit says `diagnosis.json` still lists D1 to D19 as verified at the cut line \"as the contract's section 9.3 prescribes\". In the contract the plan links (revision 8), section 9.3 is \"Actions\", and neither the design nor the contract says anywhere that `diagnosis.json` must list every rule as verified. The phrase is in `CONTRACT.md` (the task writers' interface file, which the plan never names or links). Q17 presents the same choice as an open owner decision in which the plan builds the non-recommended option. So the Limit makes the overstatement look contract-mandated, while Q17 says it is the planner's build choice. A newcomer who looks up 9.3 finds a different rule.",
+   "evidence": "Plan line 52390: \"`diagnosis.json` still lists D1 to D19 as verified, as the contract's section 9.3 prescribes\". base2 contract rev 8: `sed -n '/^### 9.3/,/^### 9.4/p'` prints `### 9.3 Actions` with the table of the seven actions. `grep -n -i 'D1 to D19\\|verification'` over the design and contract in base2 finds only contract line 366 (section 8: the ids D1 to D19 \"stay inside the checks\"), nothing about a verified list. `grep -n 'CONTRACT.md'` over the plan gives 0 hits. The phrase \"as 9.3 prescribes\" is at scratchpad/plan2/contract/CONTRACT.md line 1217. Q17 (line 116614 on): \"Until it is decided the plan builds an option other than the recommended one: List D1 to D19 from the start (as built).\"",
+   "reproducer": "",
+   "proposed_fix": "In the T25 Limit, drop the claim that 9.3 prescribes it. Say instead that the plan lists D1 to D19 from the first version of the report and that Q17 asks whether it should. Or cite the document that really says it, and link that document, if the owner is to rely on it.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

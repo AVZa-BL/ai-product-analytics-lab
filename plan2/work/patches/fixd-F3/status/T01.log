@@ -1,0 +1,17 @@
+2026-12-03T11:33:43Z T01 started (no prior journal)
+2026-12-03T11:39:16Z reading done (design, contract 1, oracle-reuse, crosscheck, conventions); designing tests/case_data.py API; lint baseline reproduced: 155 findings as committed, 732 lines and 58 after ruff format and safe fix (ruff 0.17.6)
+2026-12-03T11:51:50Z tests written: tests/test_case_files.py (5 test functions, 7 collected: md5 of the seven seed-44 files, other seed, 4 file sets, day pair header, edited); design settled (case_data API: case_files, file_set, edited, DAY_PAIR_FLAGS; scripts E402-free, gen_retention.write)
+2026-12-03T11:51:50Z red run saved: sections/T01.red.txt (collection error, ModuleNotFoundError: tests.case_data; stdlib importlib frame lines left out; raw in work/T01/red.raw.txt)
+2026-12-03T11:55:57Z scripts hand-fixed in scratch (work/T01/scratch/final_case): ruff check clean, ruff format stable, seven md5 sums match the case under python 3.12.13, byte-identical to the originals' output, case_numbers stdout cmp identical
+2026-12-03T11:56:28Z code written: tests/case/{sim,make_files,gen_retention,case_numbers}.py copied from scratch final_case; tests/case_data.py written (case_files, file_set, edited, DAY_PAIR_FLAGS, FILE_SETS)
+2026-12-03T12:00:27Z green: tests/test_case_files.py 8 passed (about 41 s on a busy machine); ruff check and ruff format --check clean on tests/case, tests/case_data.py, tests/test_case_files.py; independence scan (27 tests) passes in a private copy with my files
+2026-12-03T12:02:08Z mutation campaign started (56 changes, 2 workers, work/T01/run_mutations.py, spec.py); sandbox files of T01 must not change until it ends
+2026-12-03T12:04:19Z two assertions cut from the tests (names of the other seed's folder; is_file of each set path), 8 collected still green; mutation campaign restarted on the final files (56 changes, results in work/T01/mut_results_final.json)
+2026-12-03T12:19:27Z the final campaign (56 changes, results in work/T01/mut_results_final.json): 54 refused, M55 (no removal at exit) and M56 (case_numbers constant) refused by no test; a sixth test added for the removal at exit (child process, no generation)
+2026-12-03T12:21:27Z mutations: work/T01/mutations.json written (56 changes, 55 refused, 1 refused by no test: M56 case_numbers constant); M55 refused by the new removal test
+2026-12-03T12:23:06Z red run saved again against the final test file (the import line is line 16 after the sixth test and its imports were added)
+2026-12-03T12:27:57Z section expanded: sections/T01.md (check_sections 0 problems, replay lint 0 problems, mini-replay of the section on a scratch repo: every block ran, 36 passed in the whole-suite line, tree equal to the sandbox for this task's files); the four old scripts removed from the sandbox after embed and check
+2026-12-03T12:28:50Z full campaign run again on the final files with all nine tests (results in work/T01/mut_results_final2.json); sandbox files of T01 must not change until it ends
+2026-12-03T12:29:20Z note: the 'tests written' line above said 7 collected; the count at that time was 8, and the final count is 9 collected (6 test functions) after the removal-at-exit test was added
+2026-12-03T12:43:53Z full campaign on the final nine-test files: 55 of 56 refused (M56 only is not), identical to the first list; mutations.json rewritten from work/T01/mut_results_final2.json
+2026-12-03T12:46:57Z result written: status/T01.result.json (9 collected, 55 of 56 changes refused, section checked); final answer next

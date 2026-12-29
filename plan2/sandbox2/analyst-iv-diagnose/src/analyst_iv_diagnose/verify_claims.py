@@ -11,7 +11,7 @@
 # _can_be_read, _why, _left_out, _hides, _cites_effect, _causal, ship_wording, _ship, _says,
 # _verdict, _NO_SENTENCE, wording_faults (they read Referee's verdict and the gates of an A/B
 # test, or the words that mix alphabets).
-# New here: WordClass, WORD_CLASSES, _LEMMAS, _LEMMA_OF, _empty, _UNUSUAL, _AFTER, _AFTER_KINDS,
+# New here: WordClass, WORD_CLASSES, _LEMMAS, _LEMMA_OF, _UNUSUAL, _AFTER, _AFTER_KINDS,
 # _OWN_KINDS, _LOOSE, _FIT, _AGREE, _SIGN, _AT_A_FIGURE, _CHANGES, _PREMISE_STATS,
 # _FAULTS, _SEARCH, _COMPOUNDS, _RERUN, _HOLDING, _EFFECTS, _DATE, _BEFORE_FIGURE, _FROM, _TO,
 # _Line, _stat, _effect_cited, _own_text, _words, _said, _registered, _series, _declared,
@@ -164,13 +164,9 @@ class WordClass:
     forms: tuple[str, ...]  # the word forms, as data; filled from the contract's lists
 
 
-def _empty(*rules: str) -> WordClass:
-    return WordClass(rules=rules, forms=())
-
-
-# The 17 classes, in the order of the contract. A class with no forms yet is filled where its
-# rule is written. The Causal row and the closed world are tables of lemmas, here one line for each,
-# every form written out; the others are written as the contract lists them.
+# The 17 classes, in the order of the contract. The Causal row and the closed world are tables of
+# lemmas, here one line for each, every form written out; the others are written as the contract
+# lists them.
 # fmt: off
 # The two forms of the retention class that stand in kind `hypothesis` only (D19).
 _HYPOTHESIS_ONLY: Final = ("cohort quality", "the release hit everyone")

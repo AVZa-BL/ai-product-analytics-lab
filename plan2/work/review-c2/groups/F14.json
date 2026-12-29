@@ -1,0 +1,35 @@
+{
+ "group": "F14",
+ "title": "The 500-character cap: one statement, the one the code builds",
+ "tasks": [
+  "T03",
+  "T16",
+  "T17"
+ ],
+ "findings": [
+  {
+   "lens": "coverage-contract",
+   "id": "coverage-contract/COV-01",
+   "severity": "minor",
+   "area": "contract 7.1 (line 319) / verify_evidence._cap / tests/test_verify_evidence.py CAPS",
+   "claim": "The contract gives the 500-character cap only to a coincides sentence with the frame F4. The sandbox gives 500 to every coincides sentence, and its cap test pins that. A coincides sentence without F4 can therefore run to 500 characters where the contract allows 400. The code comment says the frame that earns the 500 is judged by the check of coincides, but no check does that.",
+   "evidence": "Contract line 319: 'at most 400 characters (500 for a `coincides` sentence with the frame F4, 650 for a product action ...)'; CONTRACT.md 524 and 604 say the same. Code, src/analyst_iv_diagnose/verify_evidence.py:108-120: `elif sentence.kind == \"coincides\": cap = TEXT_CHARS_F4`, with no test of the frame. Test, tests/test_verify_evidence.py:171: `pytest.param({\"kind\": \"coincides\"}, 500, id=\"a-coincides-sentence\")`, run with text \"x\"*500. The plan states it two ways: the test table near plan line 3904 says 'with the frame F4' and the T-section near line 30299 says '500 for a `coincides` sentence'. Probe: `cd .../critique2/coverage/copy; PYTHONPATH=$PWD/src:$PWD PYTHONDONTWRITEBYTECODE=1 $PY ../s/cap500.py`. The sentence is 'iOS 3.4 is dated 2026-11-19 and is dated 2026-11-19 ... and precedes the onset of iOS by 4 days.' (frames F1 repeated, then F3, no F4), run through every verify_* module with the D6-time row's cites. Output: `16 428 []`, `18 476 []`, `20 524 ['D1 text over the cap: the text is 524 characters; at most 500 are allowed here ...']`, and with kind=describes `describes 476 ['D1 text over the cap: the text is 476 characters; at most 400 are allowed here ...']`. Reaching more than 400 characters without F4 needs repeated frames or a very long event name or apposition, so the practical effect is small. A mutant that sets TEXT_CHARS_F4 to 501 was killed, but no test fails if the 500 is restricted to F4, because the test pins the wider behaviour.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/coverage/s/cap500.py",
+   "proposed_fix": "Decide which text is right. Either make `_cap` give 500 only when the sentence holds the F4 frame (the 'is one of N listed events' clause) and change the CAPS test to a non-F4 coincides row at 400 plus an F4 row at 500, or amend contract 7.1 and CONTRACT.md 524 and 604 to '500 for a coincides sentence' and fix the comment in `_cap`.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "citations",
+   "id": "CIT-06",
+   "severity": "minor",
+   "area": "Code comment (L4583) and model-facing prompt text (L27559, L28198) against committed contract 7.1",
+   "claim": "Contract 7.1 gives the 500-character cap to 'a `coincides` sentence with the frame F4', the frame that lists events ('is one of N listed events'). The plan's `parameters.py` comment says 'in the frame that names a lag', and the prompt sent to the model says '500 for a coincides sentence that names a lag'. F3 and F6 are the lag frames (F3 'precedes the onset ... by N days'), not F4. The plan applies 500 to every coincides sentence and records that at L116048, so no check differs, but the wording the model reads is wrong about which sentence earns the longer cap.",
+   "evidence": "python3 .../citations/where_is.py -> 'CIT-06 \"500 for a `coincides` sentence with the frame F4\": committed contract section(s) [\\'7.1\\']' and 'CIT-06 frame F3 names the lag: ... [\\'8.3\\']'. Plan L4583: 'TEXT_CHARS_F4: Final[int] = 500  # a `coincides` sentence in the frame that names a lag'. Plan L27559 and L28198: 'a coincides sentence that names a lag'. Plan L116048 records only 'The 500 cap is applied to every coincides sentence'.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/citations/where_is.py",
+   "proposed_fix": "Change the comment and the prompt sentence to 'a coincides sentence that lists events (the frame F4)', and update the draft tests and recorded outputs that pin that text.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

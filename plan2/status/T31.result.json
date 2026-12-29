@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_players.py",
   "analyst-iv-diagnose/tests/test_lifecycle.py"
  ],
- "collected_tests": 50,
+ "collected_tests": 49,
  "examples_passing": 94,
  "red_confirmed": true,
  "green": true,
@@ -74,12 +74,12 @@
   },
   {
    "change": "players: 19 problems are kept",
-   "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]",
    "caught": true
   },
   {
    "change": "players: 21 problems are kept",
-   "caught_by": "test_players.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+   "caught_by": "test_reader_cap.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept[players]",
    "caught": true
   },
   {
@@ -278,7 +278,9 @@
    "caught": true
   }
  ],
- "cuts": [],
+ "cuts": [
+  "tests/test_players.py: `test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept` moved into tests/test_reader_cap.py (T33); the changes 'players: 19 problems are kept' and '21 problems are kept' (and all) are still refused, by its players row"
+ ],
  "contract_changes": [
   {
    "name": "readers.players.read_players: a second refusal",
@@ -311,6 +313,7 @@
   "A day of a window with no row in the file counts as a day with no players; whether a window is covered by the file is not asked here.",
   "Nothing calls read_players, transitions or lifecycle_offered from the pipeline yet, so the lifecycle entries, the tie-out, the blockers identities_failed and lifecycle_basis and the sentences about the flows are not shown to work from a run.",
   "The figures 0.86, 1.00 and -37.72 were checked as rounded values of exact fractions in the test; the printed texts of the entries (ratio2 and pct2) do not exist yet and were not compared.",
-  "One hand-made change is refused by no test (dropping the clause size(A) = retained + churned from the identities): it cannot fail for any file, retained and churned split the earlier set; the line stays because the contract asserts both identities."
+  "One hand-made change is refused by no test (dropping the clause size(A) = retained + churned from the identities): it cannot fail for any file, retained and churned split the earlier set; the line stays because the contract asserts both identities.",
+  "the cap of twenty problems of read_players is tried by tests/test_reader_cap.py of T33 and by no test of this task"
  ]
 }

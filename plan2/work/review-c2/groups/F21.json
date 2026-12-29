@@ -1,0 +1,93 @@
+{
+ "group": "F21",
+ "title": "Correct the premises of seven owner questions",
+ "tasks": [
+  "T35"
+ ],
+ "findings": [
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-03",
+   "severity": "major",
+   "area": "verify_claims._lifecycle (lines 1024-1030); plan Q5, amendments 11(e)/22(h)/24(p)",
+   "claim": "The recorded narrow reading leaves the D19 word refusals inert in the commonest sentence type: 13 of the 15 contract-listed words pass in a retention-only sentence, `churned` needs no late_arriving_data check there, and the plan's own Q5 example is not a passing sentence (it is refused for D2 'no figure'), so the owner is shown no concrete pass. The plan builds the option other than its own recommendation (Q5: recommended 'apply the words to every sentence that cites retention or lifecycle entries').",
+   "evidence": "`. ./env.sh; $PY t06_life2.py` (sentence 'D1 retention of installs fell by 2.08 pp in the current week, and the <word> reading holds.', cites movement.change_pp + retention.definition): '13 of 15 accepted in a retention-only sentence: hazard, survival, churn faster, lifetime, left the game, players left, quit, abandoned, individual players, individual users, final, settled, locked'; only `lost for good` and `gone for good` are refused, by D6 quantifier `good`. `$PY t06_life.py`: 'Survival at D1 fell in the current week.' -> 'D2 no figure'; 'Survival at D1 fell by 2.08 pp in the current week.' ACCEPT; 'Players churned after D1: ...' ACCEPT with no check cited; 'Individual players returned less' ACCEPT. Code: verify_claims.py:1028 `if not any(family_of(entry.location) == \"lifecycle\" ...): return []`.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t06_life2.py",
+   "proposed_fix": "Fix Q5's example to a sentence that passes today ('Survival at D1 fell by 2.08 pp in the current week.') and add: 'the cohort table has no player identity, so `individual players` is a false statement, not only a causal one'. Owner decides; if the wide reading is chosen the change is the trigger at verify_claims.py:1028 (also fire on a cited `retention` family entry) with one Fail row per word class (parametrized) and the existing 487-form test extended.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-04",
+   "severity": "minor",
+   "area": "plan Q18, amendment 24(j), T35 limits (plan lines 103927, 115815, 116258, 116321, 116629-116647)",
+   "claim": "The recorded defect does not exist: the gate line does not print 0.0312 for p_min = 1/32. `gates.py` builds `view.p_min` as `Fraction(<text of the range.p_min ledger entry>)` (line 606), so `float(...):.4f` re-prints the entry's own four-decimal text and cannot differ from it; verify_gates `_shown` reads the same view. Q18 (an open owner question, recommended option 'print half up in every place') and seven plan mentions rest on a false premise, and the recommended change would alter nothing.",
+   "evidence": "`$PY t09_n31.py 33` (33 weeks of the case, n=31, p_min=1/32): diagnosis.md line 90 'Daily active players | all | current against base | -7.99 | 31 | 0.0313 | ...' and gate lines 153/164/175 'FAIL; within, n 31, p_min 0.0313 (needs beyond_all, n of at least 4, p_min of at most 0.1)'. gates.py:590-606 `texts[(win,stat)] = entry.text ... p_min=Fraction(texts[(\"W1\",\"p_min\")])`; no other construction of RangeView (grep). Threshold comparisons use the printed value but no n puts a 4-decimal value across 0.05 or 0.1 (1/20 and 1/10 are exact).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t09_n31.py",
+   "proposed_fix": "Delete Q18 and its five other mentions (CLAUDE.md: a decision that is not one). If a guard is wanted, one assertion in an existing gate test: at a ledger whose range.p_min text is 0.0313 the gate line holds '0.0313'.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-05",
+   "severity": "minor",
+   "area": "plan Q1, README text (lines 115073, 116291), amendment 22(j); contract line 30",
+   "claim": "The plan says the contract's 165th example 'was not identified' and that it is 'the one that its tables do not print as a cell', and Q1 option 2 asks the owner to name it. There is nothing to name: the hidden D8-on-`within` Pass is already inside the 164. The 165 is arithmetic: the contract counts 169 cells - 4 repeats - 1 report text + 1 hidden = 165, but the tables hold 170 text cells (168 sentence cells + the 2 D17 report texts), 5 textual repeats (D15 Pass 1 = D8 Pass 1, same sentence, fields and cites) and 2 report texts: 170 - 5 - 2 + 1 = 164. The reason is in the ground notes and CONTRACT.md section 14 item 9, not in the plan.",
+   "evidence": "ground/reconcile.md section 6 and 8.1: 'Both numbers come out if the contract counted D15 P1 as its own cell ... and the D17 pair as one report text'; ground/examples.check.out: 'repeat_of set (skipped) 5; run sentences (repeat_of null) 164 (incl. 1 not printed)'. Contract lines 453 (D8 Pass 1) and 461 (D15 Pass 1) both print 'Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.' with identical typed fields and cites. Plan rule data hold the sentence once as a Pass (gates.json row 7, id D15-shape). `grep -n 'D15 P1\\|D15 Pass 1' <plan>` finds nothing.",
+   "reproducer": "",
+   "proposed_fix": "Replace the Q1 text and the README line by the arithmetic above, close Q1 as 'count 164, correct the contract line 30 and design sentence', and drop option 2.",
+   "needs_owner": false,
+   "confidence": "read only"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-06",
+   "severity": "minor",
+   "area": "plan Q12 (lines ~116533-116546), verify_reasons._product (line 474), verify_binding.KIND_RULES (line 70; copies at plan lines 43914, 74796, 107712)",
+   "claim": "Q12 states that a run accepts a `product_action` under another kind. It does not: D16 refuses it ('free-text action is kind acts'), and a Fail row already guards that direction. Only the opposite mismatch (kind `acts` with a plain action such as `provide_data` or `rerun_when_complete`) is accepted, with a mislabelled tag and no notice and no wider word allowance. `KIND_RULES` is a dead constant: nothing reads it.",
+   "evidence": "`$PY t01_acts.py`: the D16-free Pass row with kind describes/hypothesis/coincides/accounts -> 'D16 free-text action is kind acts' (+ D5/D13 lines); kind acts -> no problem. rows figures:7 and gates:2 (provide_data under acts) and gates:1 (rerun_when_complete under acts) pass; `investigate` under acts refused (D15/D16). `grep -rn KIND_RULES src tests`: only the definition at verify_binding.py:70.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t01_acts.py",
+   "proposed_fix": "Correct Q12: half of the tie exists. If the owner wants the other half: in verify_reasons._action add ('D16','kind acts is the free-text product_action only') for kind acts with another action, one Fail row in tests/data/rules/reasons.json, and change test_an_acts_sentence_of_another_action_needs_no_notice. In either case delete KIND_RULES.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-09",
+   "severity": "minor",
+   "area": "plan Q11, amendment 24(p); tables._split_block (dim == _CROSSED), computed_table line 181, readers/breakdown.RESERVED",
+   "claim": "Q11 says a column named `(crossed)` or `(total)` 'relabels a block'. It does more, silently: a column `(total)` loses its own split block altogether (a 'no segments: numerator effect (x100 = pp): n/a; denominator effect ...' line appears in its place) and a column `(crossed)` has its split rows merged into the crossed-cell table, losing the base, current, contribution, share, rank and residual columns and the residual line. No error, exit 0, status ok. (A real value `(other)` among more than 10 values loses its row, as Q11 says; with fewer values it prints correctly.)",
+   "evidence": "`$PY t07_crossed.py; $PY t07_run.py` (case file set A, column `country` renamed): variants/country/out/diagnosis.md 'Where' has three tables (platform, country with all columns, crossed cells); variants/crossed: platform table, then ONE 'cell' table with rows '(crossed)=US', '(crossed)=ROW', 'platform=iOS;(crossed)=US' ... (change, own change %, share of change % only); variants/total: platform table, 'no segments: numerator effect (x100 = pp): n/a; denominator effect (x100 = pp): n/a', then only the crossed cells; the country split is absent. Ledger has no duplicate locations in either case.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t07_crossed.py",
+   "proposed_fix": "Refuse the three names as column names (and `(other)`/`(total)`/`(crossed)` as values) in readers/breakdown.py with one parametrized refusal row (Q11 option 2, which the plan recommends but does not build); reword Q11 to 'drops or merges a block'.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-12",
+   "severity": "nit",
+   "area": "plan Q9 and Q10 (limits); readers/retention.py _MAX_SEGMENT_VALUES, inputs._LIMITS, csv field limit",
+   "claim": "Q9's reason for the single 60-value cap ('60 values in 20 columns still took 21.5 s') does not reproduce, and the cap is not what bounds the time: a 19.5 MB retention table with 60 values over 7,900 cohort days is accepted and takes 21.9 s and 621 MB; the real bound is the 20,000,000-byte file limit. Q10 does not state how long an echoed cell can be: the CSV field limit (131,072 characters) caps it, so the worst message is about 21 echoes = 2.75 MB, produced in 2.3 s.",
+   "evidence": "`$PY t08_run2.py 1 60 7900 1`: 'rss=621MB C=1 V=60 days=7900 ages=1 rc=0 21.9s file=19,553,938B status: ok'. 20 columns x 3 values, 28 days, 7 ages: 1.8 s; 60 columns x 1: 0.6 s; 5,000 values: refused in 2.9 s (2.6 MB). A 20.3 MB file: refused at once by the size limit. `$PY t08_echo.py`: a 900,000-character cell -> 'field larger than field limit (131072)', stderr 147 B; `t08_echo2.py`: 20 cells of 131,000 chars -> stderr 2,752,568 B, 2.3 s. Measured while other critics used the machine.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/t08_run2.py",
+   "proposed_fix": "Recording is enough: state in Q9 that the time bound is the 20 MB file limit (about 22 s, 0.6 GB at 60 values and 7,900 cohort days) and in Q10 that an echo is at most 131,072 characters per cell and 21 cells.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "newcomer-3",
+   "id": "NEWCOMER3-04",
+   "severity": "minor",
+   "area": "Q25 and the Defaults table row on `(9.1)` versus T38 Step 6",
+   "claim": "Q25 says '`(9.1)` is the design's section of the cause table' and describes the option as 'No committed text cites a design section'. T38 Step 6 correctly says it is a section number of the contract. In the contract, `### 9.1 Cause table` is the section. In the design, section 9 is 'Components', so an owner who looks up design 9.1 to decide Q25 finds nothing. Q25 option 2 also says the texts would differ 'by those five characters', but the removed text ` (9.1)` is six characters including the space.",
+   "evidence": "plan line 116752: '`(9.1)` is the design's section of the cause table'; line 115334 (T38): '`(9.1)` is a section number of the contract (the cause table)'. `grep -n '^### 9.1' analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md` gives line 506 '### 9.1 Cause table'; `grep -n '^## 9' ...-design.md` gives '## 9. Components'. A scan of the last quote of every file block finds (9.1) only in `gates.py` (2), `test_gate_states.py` (2) and `test_gate_states_retention.py` (2), the six lines that T38 lists, so the six-line claim holds.",
+   "reproducer": "",
+   "proposed_fix": "In Q25 and the Defaults row, replace 'the design's section' by 'the contract's section 9.1' and say 'six characters'. The Q25 title can name both documents ('Once the design and the contract are deleted').",
+   "needs_owner": false,
+   "confidence": "read only"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "group": "F17",
+ "title": "Carry slice 1's later guards into the derived test files",
+ "tasks": [
+  "T08",
+  "T18",
+  "T19",
+  "T20",
+  "T24",
+  "T25"
+ ],
+ "findings": [
+  {
+   "lens": "derived-files",
+   "id": "DER-02",
+   "severity": "major",
+   "area": "Derived test files and the origin commit d9a6907 (headers of tests/conftest.py, blanks.py, schemas.py, test_independence.py; T-section line 31744 '443 rows'; derived test_figures/test_verify*/test_report)",
+   "claim": "The derived tests come from d9a6907, but slice 1's plan on the very branch the plan is committed on (0f35ba6) added tests after d9a6907. They came from slice 1's own mutation runs (commits e2646f1 and 3436a01: 'add the 30 tests from the mutation run', 'the test of gap #32'). Five derived test files are missing rows (test_figures 443 -> 479 collected, test_report +88 lines, test_verify +16, test_verify_evidence +12, test_verify_claims +7). The src of the 19 derived modules is identical in both commits, so figures.py is kept whole but loses the guards that slice 1 later wrote for it. A mutant that slice 1's newer test kills passes the whole slice 2 suite. The plan never says d9a6907 is not slice 1's last state; RULES.md row 2 records only 'not checked against git'.",
+   "evidence": "diff -rq s1tree_d9a69071 s1tree_0f35ba63 lists README.md and test_counts, test_figures, test_gates, test_report, test_verify, test_verify_claims, test_verify_evidence (src identical). Mutation: in figures.py widen `(0xFFA0, 0xFFA0)` to `(0xFFA0, 0xFFA1)` (U+FFA1 draws a letter, so it is not a blank). Slice 1 tree d9a6907: '443 passed'. Slice 1 tree 0f35ba6: 'FAILED tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FFA1] / 1 failed, 478 passed'. Slice 2 full suite on the mutated plan tree (mut/analyst-iv-diagnose, python 3.12 venv): '4210 passed in 261.55s'. The row that kills it is the slice 1 row 'next-to-U+XXXX', whose comment says a range one code point too far hides a drawing character from the scanner and writes it as \\uXXXX in the report. Plan lines 31744 ('of the 443 rows') and 166 name only d9a6907. `grep -n -i 'FFA0\\|survivor\\|next-to-U' plan` finds no mention of this survivor.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/repro/der06_stale_test_origin.sh",
+   "proposed_fix": "Either re-derive the five test files from slice 1's plan at 0f35ba6 and re-record the counts in T-section line 31744 and the headers, or state in the Base paragraph that the tests come from d9a6907 and that slice 1's later +36 test_figures rows, +88 test_report lines and the rest are not carried. In both cases add the row 'next-to-U+XXXX' (or an equivalent boundary row on is_blank) to the slice 2 test_figures. Ask whether the blank scanner of tables.py/fence.py should have its range ends pinned here.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

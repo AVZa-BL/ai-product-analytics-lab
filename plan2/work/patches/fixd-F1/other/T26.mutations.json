@@ -1,0 +1,352 @@
+[
+ {
+  "change": "two scopes intersect only when they hold different values of one dimension (inverted)",
+  "caught_by": "test_changelog.py::test_two_scopes_intersect_unless_they_hold_different_values_of_one_dimension[all-platform=iOS-True]",
+  "caught": true
+ },
+ {
+  "change": "a scope is written with a comma between its pairs",
+  "caught_by": "test_changelog.py::test_a_scope_reads_back_as_the_log_wrote_it[scope2-platform=iOS;country=US]",
+  "caught": true
+ },
+ {
+  "change": "a log with no text column is read",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[no-text]",
+  "caught": true
+ },
+ {
+  "change": "a column that is not read is accepted",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-column-that-is-not-read]",
+  "caught": true
+ },
+ {
+  "change": "the cap refuses 30 events instead of 31",
+  "caught_by": "test_changelog.py::test_thirty_events_are_read_and_a_thirty_first_is_refused",
+  "caught": true
+ },
+ {
+  "change": "rows are numbered from 1",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "change": "an end on the start day is refused",
+  "caught_by": "test_changelog.py::test_a_rollout_share_is_kept_as_written_and_an_end_is_kept_when_given",
+  "caught": true
+ },
+ {
+  "change": "end_given always true",
+  "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "change": "an end that is given is dropped",
+  "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "change": "any kind is accepted",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "change": "a dimension may be repeated in a scope",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[two-values-of-one-dimension]",
+  "caught": true
+ },
+ {
+  "change": "a scope pair with no value is accepted",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-value]",
+  "caught": true
+ },
+ {
+  "change": "a scope pair with no dimension is accepted",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[scope-with-no-dimension]",
+  "caught": true
+ },
+ {
+  "change": "the name keeps the blanks before its colon",
+  "caught_by": "test_changelog.py::test_the_optional_columns_may_be_missing_and_the_columns_may_come_in_any_order",
+  "caught": true
+ },
+ {
+  "change": "a refusal keeps 19 problems",
+  "caught_by": "test_changelog.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept",
+  "caught": true
+ },
+ {
+  "change": "one problem is worded as several",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[unknown-kind]",
+  "caught": true
+ },
+ {
+  "change": "ids follow the row number",
+  "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "change": "an empty rollout share is kept as an empty text",
+  "caught_by": "test_changelog.py::test_the_case_log_is_read_in_file_order",
+  "caught": true
+ },
+ {
+  "change": "a day pair has relations",
+  "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-day-pair-has-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "the first split is read instead of the finest",
+  "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "change": "the gross floor is inclusive",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-55-share3-yes]",
+  "caught": true
+ },
+ {
+  "change": "the share floor is exclusive for moved",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+  "caught": true
+ },
+ {
+  "change": "a scope that moved against the net change is moved",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+  "caught": true
+ },
+ {
+  "change": "a share at exactly the floor is withheld",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-90--10-share0-yes]",
+  "caught": true
+ },
+ {
+  "change": "no share is withheld under the floor",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "a net change of 0 is not cannot_say",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[0-0-None-cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "the gross movement is the scope's alone",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "the base share is read from the changes",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "the cells outside the scope are read as inside",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "an event whose scope matches no cell (names no column, or a value no row holds) is related",
+  "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-dimension-that-is-not-a-column]",
+  "caught": true
+ },
+ {
+  "change": "a scope of two dimensions is read on a series of its own",
+  "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "change": "the candidate window runs on after the onset",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "the lag from the start has the other sign",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "the lag from the end is read from the start",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "an event that starts on the last day is not in the window",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "an event that ends on the first day is not in the window",
+  "caught_by": "test_events.py::test_the_edges_of_the_candidate_window_and_of_the_overlap_window",
+  "caught": true
+ },
+ {
+  "change": "the overlap window stops at the onset",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "the overlap window starts at the onset",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "an event overlaps itself",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "every overlap is in scope",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "the installs lag has the other sign",
+  "caught_by": "test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs1-series_onsets1-3]",
+  "caught": true
+ },
+ {
+  "change": "the installs are read on the total",
+  "caught_by": "test_events.py::test_the_installs_lag_is_the_onset_less_the_installs_onset_when_both_are_dates[installs0-series_onsets0-0]",
+  "caught": true
+ },
+ {
+  "change": "every event with a relation counts as moved",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "a series with no onset date has candidates",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "the candidates are the events of the overlap window",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "the events on the onset day are all of the window",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "the chance count needs more events than observed",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "the chance count runs over the current window only",
+  "caught_by": "test_events.py::test_the_candidates_of_the_case_are_two_of_six_listed_and_one_that_moved",
+  "caught": true
+ },
+ {
+  "change": "the log ends at its latest start",
+  "caught_by": "test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+  "caught": true
+ },
+ {
+  "change": "the log begins at its earliest end",
+  "caught_by": "test_events.py::test_the_log_spans_from_the_earliest_start_to_the_latest_end",
+  "caught": true
+ },
+ {
+  "change": "the caveat words differ from the standing blocker's",
+  "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+  "caught": true
+ },
+ {
+  "change": "level 1 needs only one of the two",
+  "caught_by": "test_events.py::test_the_relations_of_the_six_events_of_the_case",
+  "caught": true
+ },
+ {
+  "change": "a series with no onset entry reads as not located",
+  "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "change": "the total read for a scope of two dimensions is not flagged",
+  "caught_by": "test_events.py::test_events_that_overlap_are_counted_in_scope_when_their_scopes_intersect",
+  "caught": true
+ },
+ {
+  "change": "the caveat counts one event too many",
+  "caught_by": "test_events.py::test_the_coverage_of_the_case_and_its_caveat",
+  "caught": true
+ },
+ {
+  "change": "a table with no dimension has relations",
+  "caught_by": "test_events.py::test_a_table_with_no_dimension_has_no_relation",
+  "caught": true
+ },
+ {
+  "change": "the last kind of the closed list is not read",
+  "caught_by": "test_changelog.py::test_every_event_kind_of_the_closed_list_is_read",
+  "caught": true
+ },
+ {
+  "change": "a share that cannot be judged (a net change under the gross floor) is still given",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-45-54-None-cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "a share that cannot be judged is withheld only when it has the sign of the net change (a negative one is still given)",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[54--45-None-cannot_say]",
+  "caught": true
+ },
+ {
+  "change": "every scope that did not move has no share, not only one that cannot be judged",
+  "caught_by": "test_events.py::test_the_floors_of_the_share_of_a_scope[-110-10-share2-no]",
+  "caught": true
+ },
+ {
+  "change": "a scope is dropped only when one of its values is in no cell, not when no one cell holds all of them",
+  "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[two-values-that-no-cell-holds-together]",
+  "caught": true
+ },
+ {
+  "change": "a scope value is matched without its case (`ios` reads as `iOS`)",
+  "caught_by": "test_events.py::test_an_event_that_the_table_cannot_check_has_no_relation[a-scope-value-in-another-case]",
+  "caught": true
+ },
+ {
+  "change": "an event's name ends at the first colon followed by a space, and not at the first colon",
+  "caught_by": "test_changelog.py::test_the_name_of_an_event_ends_at_its_first_colon_though_no_space_follows[Maintenance 02:00-04:00 UTC: DB migration-Maintenance 02]",
+  "caught": true
+ },
+ {
+  "change": "a cell's runs of white space and its line breaks are kept",
+  "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+  "caught": true
+ },
+ {
+  "change": "the scope is read without its runs of white space made one space",
+  "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-separator-a-tab-and-runs-of-spaces]",
+  "caught": true
+ },
+ {
+  "change": "the event keeps the text of the cell as written and only its name is read from the text with one space for each run",
+  "caught_by": "test_changelog.py::test_a_scope_and_a_text_are_read_with_each_run_of_white_space_as_one_space[a-line-break]",
+  "caught": true
+ },
+ {
+  "change": "a cell is refused for ` | ` only when it holds one (not when it begins with `| ` or ends with ` |`)",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-at-the-end-of-the-scope]",
+  "caught": true
+ },
+ {
+  "change": "a scope that holds ` | ` is read",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-scope]",
+  "caught": true
+ },
+ {
+  "change": "a text that holds ` | ` is read",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-in-the-text]",
+  "caught": true
+ },
+ {
+  "change": "the text is tested for ` | ` before its line breaks are made spaces",
+  "caught_by": "test_changelog.py::test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it[a-bar-after-a-line-break]",
+  "caught": true
+ }
+]

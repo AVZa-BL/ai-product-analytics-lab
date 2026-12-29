@@ -393,7 +393,7 @@ def test_a_kept_free_text_action_carries_its_notice_and_a_text_without_it_is_not
     investigation = {
         **typed,
         "section": "recommendations",
-        "text": "Read the acquisition calendar for the iOS players.",
+        "text": "Read the acquisition calendar for iOS: the iOS players are the ones that moved.",
         "cites": [f'split|{platform}|stat="own_change_pct"'],
         "kind": "hypothesis",
         "event": "none",

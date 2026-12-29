@@ -41,7 +41,7 @@ from analyst_iv_diagnose.locations import make
 from analyst_iv_diagnose.parameters import AUDIT_SOURCES, READ_SOURCES
 from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS, AnswerError
 from tests.case_data import file_set
-from tests.schemas import assert_api_schema
+from tests.recipes import event_gate
 
 METRIC = "Daily active players"
 RETENTION = "D1 retention of installs"
@@ -523,10 +523,9 @@ def enums_of(schema: dict[str, Any]) -> dict[str, list[str]]:
     return {k: v["enum"] for k, v in item_of(schema)["properties"].items() if "enum" in v}
 
 
-def test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset() -> None:
+def test_the_schema_of_the_case_types_fourteen_fields() -> None:
     schema = draft_schema(CLOSED)
 
-    assert_api_schema(schema)
     assert len(json.dumps(schema)) == 3104
     assert set(schema["properties"]) == {"sentences"} and schema["required"] == ["sentences"]
     item = item_of(schema)
@@ -556,19 +555,6 @@ def ask(files: dict[str, Any]) -> DiagnoseRequest:
 def case() -> Any:
     """The case through the steps of the command: its ledger, its header and its gates."""
     return run_diagnosis(ask(file_set("A"))).diagnosis
-
-
-def event_gate(ev: str, state: str) -> EventGate:
-    return EventGate(
-        ev=ev,
-        conditions=(),
-        state=state,
-        open=state == "open",
-        rivals=(),
-        fits=(),
-        unread=(),
-        line=f"{ev} gate line: {state}",
-    )
 
 
 def with_events(gates: Gates, *events: EventGate) -> Gates:

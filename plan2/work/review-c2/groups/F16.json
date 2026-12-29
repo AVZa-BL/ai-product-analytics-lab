@@ -1,0 +1,46 @@
+{
+ "group": "F16",
+ "title": "Independence guard: refuse a tenth slice 1 name in src and tests; widen the lab-name scan; say what the guard reads",
+ "tasks": [
+  "T00",
+  "T37"
+ ],
+ "findings": [
+  {
+   "lens": "coverage-design",
+   "id": "COV-01",
+   "severity": "major",
+   "area": "design 3 (L37, L56) and the testing table (L162); plan T00, T37, 'Refinements of the design spec', 'What is not verified'",
+   "claim": "The design promises two committed scripts: one that lists every analyst_iv import of src/ and tests/ and refuses any name outside the nine (L37), and check_headers.py, run in the gate, which checks that each name an origin header lists as kept is a definition with the origin's text (L56, L162). The plan delivers neither. A tenth name imported from slice 1 passes the delivered suite, so the independence rule (9 names) is guarded by nothing committed. The plan states the gap in 'What the gate and the suite do not enforce' and in the T37 README, but its 'Refinements of the design spec' lists the origin check under 'Places that no longer differ' and has no entry for the dropped scripts. The owner box does not ask about it. The build notes (final_report_notes h-19) say test_independence.py guards 'submodules of slice 1', and it does not: it checks only Referee, numpy, scipy and yaml, the lab name, assignments to slice 1 and the load of proposers. An import from the slice-1 submodule analyst_iv.ledger is accepted.",
+   "evidence": "Ran /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/coverage/repro_tenth_import.sh: appended `from analyst_iv.ledger import Ledger as _Tenth` to errors.py in a copy; 'imports fine'; `pytest tests/test_independence.py` -> '27 passed'. Design L37 'a script lists every analyst_iv import ... and refuses any name outside these 9'; L56 'a script run in the gate (check_headers.py)'; L162 'Origin headers. A script (not a test of the package, run in the gate)'. Plan L115808 'the checks of imported names and of origin headers are tools of the plan and are not delivered'; plan L115716 lists the origin check under 'Places that no longer differ'; README L114891 'Nothing in the test suite fails if the code imports a tenth name from slice 1'. tests/test_independence.py lines 32-45: NOT_INSTALLED and IMPORTED = ('proposers',) are the only name lists.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/coverage/repro_tenth_import.sh",
+   "proposed_fix": "Add one parametrized test to tests/test_independence.py that parses src/ and tests/ with ast, collects every name imported from analyst_iv (including `from analyst_iv import proposers` and `import analyst_iv.x`) and asserts the set is within the nine names (about 20 lines, with one 'a tenth name' row that must be refused). Either deliver check_headers.py or add an entry to 'Refinements of the design spec' and to the owner box saying that the origin-header script is dropped and that 'kept as written' in 19 source and 4 test headers is unchecked after the build. Correct the sentence in the build notes about submodules.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-03",
+   "severity": "minor",
+   "area": "T00 tests/test_independence.py (plan lines 624-628, 716-845) and the T00 'Missed without it' column",
+   "claim": "The independence guard is weaker than the plan's wording. It reads only the *.py files of src and tests, pyproject.toml, README and examples, with case-sensitive substrings and the `ast` import forms. Hidden imports (importlib, __import__, string-built names), a lazy `import anthropic` in src (anthropic is not in NOT_INSTALLED, only in the runtime load test), the lab's name in tests/data or tests/replays (23 JSON files) or in other letter cases, and a tenth slice 1 name all pass. The T00 table says a brief or a table that names the lab would otherwise reach CI, which suggests the guard catches it.",
+   "evidence": "In a copy of the plan tree (copy/analyst-iv-diagnose) I added src/analyst_iv_diagnose/_hidden.py (importlib.import_module('ya'+'ml'), __import__('nu'+'mpy'), importlib of 'refer'+'ee', a lazy `import anthropic`, the strings 'Analytics Lab', 'AnalyticsLab', 'Analytics-Lab'), tests/data/_hostile.json with analytics_lab and analytics-lab, and tests/test_hostile.py with `from analyst_iv.documents import Document` and `from analyst_iv.referee_bridge import run_referee`. bash .../repro/der02_independence.sh prints the three files and '27 passed in 2.55s' (the same count as the clean tree). Only own-file dynamic imports exist in the plan tree (tests/case_data.py:78-79 importlib on make_files/gen_retention; tests/rules_harness.py:211-212 find_spec of analyst_iv_diagnose.verify_*), and no file of the plan tree names the lab (grep empty).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/repro/der02_independence.sh",
+   "proposed_fix": "Name the guard's real reach in the T00 table and README ('static imports and text of .py, pyproject and README files; not dynamic imports, not data files'). If cheap, scan every text file under tests/ for the lab's name case-insensitively and add anthropic to the static NOT_INSTALLED check of src (not of tests).",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "derived-files",
+   "id": "DER-04",
+   "severity": "minor",
+   "area": "T37 check 1 (plan line 114620, run record line 115030) against design section 3 and README 'Imported names'",
+   "claim": "The design promises 'a script lists every analyst_iv import of src/ and tests/ and refuses any name outside these 9'. What ships is a one-off `python -I -c` that reads `src` only, sees only `from analyst_iv... import`, and is not run by the suite or CI. A test file that imports a tenth name, or a module imported with `import analyst_iv.x`, passes it. The plan records 'nothing in the suite fails if the code imports a tenth name' but not that the one-off check leaves out tests/. Nine names themselves are correct: my scratch tool (src plus tests, not shipped) found '15 imports, 0 problems' against main's slice 1, and all nine exist with the signatures that are relied on.",
+   "evidence": "sed -n 114620p plan: `pathlib.Path('src').rglob('*.py')`, `isinstance(n,ast.ImportFrom)`. bash .../repro/der03_check1.sh (copy with tests/test_hostile.py importing analyst_iv.documents and analyst_iv.referee_bridge) prints '9 names imported in src, 9 listed in README.md' and 'exit=0'; with the same import in a src file it prints '10 names imported in src, 9 listed in README.md / analyst_iv.documents:Document / exit=1'. If a name is removed or renamed in slice 1, every test module that imports repair/draft/verify/premise/report/cli fails at collection with ImportError (argued from code at cli.py:29, diagnose.py:22, draft.py:29, premise.py:22, repair.py:19, report.py:27, verify.py:25; not mutated).",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/derived/repro/der03_check1.sh",
+   "proposed_fix": "Either extend the one-liner to `Path('src')` and `Path('tests')` and to ast.Import, or say in the design/README that the check covers src only. Do not keep both the design sentence and the one-off.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

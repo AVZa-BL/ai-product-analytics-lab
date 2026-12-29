@@ -1,0 +1,21 @@
+{
+ "group": "F15",
+ "title": "Pin that a ratio headline gets no relation or candidates entries",
+ "tasks": [
+  "T27"
+ ],
+ "findings": [
+  {
+   "lens": "known-gaps-a",
+   "id": "GAPS-07",
+   "severity": "minor",
+   "area": "diagnose._with_log line 384 (`kind != \"additive\"`); plan line 116154",
+   "claim": "The plan records that no test refuses removal of the clause, which is true, but gives a wrong reason ('needs about 20 weeks of a rate') and omits the effect. A daily ratio table of the case's own 14 weeks (n=12, beyond_all) with the case change log reaches the clause. With the clause removed the whole suite still passes (4,210 tests), and the ledger gains 10 `candidates` entries on a rate headline (relations stay empty), contradicting contract line 24 (a ratio headline has no `relation` or `candidates` entry). No log-based sentence passes unchecked with the clause present (F3/F4 need relation entries that a rate headline never has; D13 asks for the relation cite only when computed, by contract).",
+   "evidence": "`$PY mkrate.py; $PY rate_run.py` on rate_case (daily Signup conversion, 14 weeks, case changelog): original ledger has no `candidates`/`relation` family; mutant mut/m1 (drops `kind != \"additive\" or`) adds E174-E183 candidates (n_in_L=2, n_window_scope=0, n_days_checked=14), gate states unchanged ('closed: relations are computed for additive headlines'). Full suite on the mutant: 4,210 passed in 240 s (mut/m1_full.log). tests/test_ratio_pipeline.py uses weekly rows only; no test joins a daily ratio series with a log.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps-verifier-rules/rate_run.py",
+   "proposed_fix": "One test in tests/test_ratio_pipeline.py (or test_log_pipeline.py): daily numerator/denominator rows for the case's 14 weeks plus the case change log; assert no ledger entry of family relation or candidates and every gate.state == 'closed: relations are computed for additive headlines'. Replace the '20 weeks' reason in the plan.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

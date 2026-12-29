@@ -10,7 +10,7 @@
   "analyst-iv-diagnose/tests/test_hypotheses.py",
   "analyst-iv-diagnose/tests/test_gate_actions.py"
  ],
- "collected_tests": 57,
+ "collected_tests": 56,
  "examples_passing": 0,
  "red_confirmed": true,
  "green": true,
@@ -496,13 +496,13 @@
  ],
  "deviations_from_task": [
   "The task text reads the allowed actions of the case as provide_data, investigate and none. none is a value of the predicts field of a hypothesis, not one of the seven actions of contract 9.3, so allowed_actions gives (provide_data, investigate) on the case, which test_gate_actions types.",
-  "offered_events and statement are built in this task beside allowed_actions, because the actions read the open events and the statement prints them; fits_of_event, rivals, distinguishing and CONDITION_TEXTS are left to T28 as the task says.",
+  "offered_events and statement are built in this task beside allowed_actions, because the actions read the open events and the statement prints them; fits_of_event, rivals and distinguishing are left to T28 as the task says.",
   "fit reads only what the ledger holds: a segment's share of the change and of the base. The relation of an event, the retention contrast, the installs change and the players' new change are written by no task yet, so those predictions are cannot_say with the phrase of what was not read (contract 9.2), and fits is never returned.",
   "investigate is also allowed when the headline cannot be judged, because contract 9.3 allows split_by below n_min; a failed players_tie_out closes investigate (it withholds the lifecycle entries and the contract's words are 'no check that withholds failed').",
   "The clause 'n below n_min' of provide_data has no line of its own: the smallest p of fewer than 4 earlier changes is 1/(n+1), which is 1/4 or more, and so above p_reference; allowed_actions reads p_min only when the range has an entry (a range that a failed check withheld, or no daily series, allows nothing of its own), which keeps the existing tests of the report, the command and the ratio pipeline true."
  ],
  "notes_for_later_tasks": [
-  "T28 (events and their gates): add the Event import to hypotheses.py and delete _Event; add fits_of_event, rivals, distinguishing, CONDITION_TEXTS, the gate facts and the gate lines; give fit its event path from the relation entries (today an event on any headline is cannot_say with the phrase of its prediction, or 'the scope's share was not read' on a ratio, funnel or retention headline); an event on a day pair or whose relation entries are missing must give 'the scope's share was not read' for every prediction but none, which today's code gives only for a headline that is not additive.",
+  "T28 (events and their gates): add the Event import to hypotheses.py and delete _Event; add fits_of_event, rivals, distinguishing, the gate facts and the gate lines; give fit its event path from the relation entries (today an event on any headline is cannot_say with the phrase of its prediction, or 'the scope's share was not read' on a ratio, funnel or retention headline); an event on a day pair or whose relation entries are missing must give 'the scope's share was not read' for every prediction but none, which today's code gives only for a headline that is not additive.",
   "Gates.actions equals allowed_actions(gates) whenever compute_gates makes the gates, but compute_gates builds them with no event gate: the task that fills Gates.events must build the EventGates first and compute the actions after (replace(gates, events=..., actions=allowed_actions(...)), as with_events does in tests/test_gate_actions.py), or run_check and product_action stay off.",
   "T27 types the events parameter of compute_gates (still tuple[object, ...]).",
   "T32 reads the lifecycle's new_change_pct and T35 the retention contrast, the installs and rate_term_pp: they replace the _NOT_READ stopgap of fit prediction by prediction and extend the rows event-rate and segment-new-players of the not-read test in tests/test_hypotheses.py, which type today's cannot_say phrases.",

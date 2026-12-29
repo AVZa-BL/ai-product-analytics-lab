@@ -358,16 +358,6 @@ def test_what_a_log_cannot_say_is_refused_with_the_phrase_that_names_it(text, me
     assert str(refusal(text)) == message
 
 
-def test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept():
-    rows = "".join(f"2026-11-02,,rollout,all,,Name {n}\n" for n in range(25))
-    error = refusal(HEAD + rows)
-    first = f"{NAME}: row 2, column kind: rollout is not one of the event kinds {KINDS}"
-    assert str(error) == f"{NAME}: 25 cell(s) cannot be read; first: {first}"
-    assert len(error.problems) == 20
-    assert error.problems[0] == first
-    assert error.problems[-1].startswith(f"{NAME}: row 21, column kind:")
-
-
 def test_thirty_events_are_read_and_a_thirty_first_is_refused():
     rows = "".join(f"2026-11-02,,release,all,,Name {n}\n" for n in range(1, 31))
     events = read(HEAD + rows)

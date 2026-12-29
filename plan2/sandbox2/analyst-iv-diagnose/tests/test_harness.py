@@ -110,6 +110,15 @@ def test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error() ->
         )
 
 
+def test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under() -> None:
+    made = fixture("ratio")
+
+    assert made.header.headline == "retention"
+    assert {gate.state for gate in made.gates.events} == {
+        "closed: relations are computed for additive headlines"
+    }
+
+
 @pytest.mark.parametrize(
     ("recipe", "location", "text"),
     [

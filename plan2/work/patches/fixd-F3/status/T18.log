@@ -1,0 +1,11 @@
+2026-12-27T12:44:58Z T18 started fresh (no result, no journal): reading context
+2026-12-27T12:52:11Z T18 context read; design settled; writing tests
+2026-12-27T12:56:31Z T18 harness+recipes+evidence.json written; tests next
+2026-12-27T13:00:20Z T18 tests written (test_rules, test_harness, test_verify_evidence, recipes, rules_harness, evidence.json); running red
+2026-12-27T13:01:25Z T18 red run saved (T18.red.txt: collection error, verify_evidence missing; 18 other tests of harness already pass)
+2026-12-27T13:02:37Z T18 code written (verify_evidence.py 152 lines, header 0 problems, imports ok); running green
+2026-12-27T13:04:07Z T18 green: 66 passed (test_rules, test_harness, test_verify_evidence); starting mutations
+2026-12-27T13:19:07Z T18 mutations done: 63 tried, 60 refused, 3 not (see work/T18/mutations.json)
+2026-12-27T13:32:21Z T18 mutations rerun on final tests: 66 tried, 64 refused, 2 not; tests cut to 59 rows; writing section
+2026-12-27T13:36:55Z T18 section expanded (check_sections 0 problems); final checks next
+2026-12-27T13:38:10Z T18 done: result written (59 tests, 66 changes, 64 refused)

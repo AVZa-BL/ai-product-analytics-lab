@@ -287,7 +287,7 @@
     "options": [
       {
         "label": "Refuse both mismatches",
-        "effect": "One rule in `verify_binding.py` and its rows; the test above needs another way to build its case."
+        "effect": "One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case."
       },
       {
         "label": "Leave the kind and the action independent (as built)",

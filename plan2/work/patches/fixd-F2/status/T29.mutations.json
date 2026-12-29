@@ -1,0 +1,392 @@
+[
+ {
+  "change": "the marker pattern has no word boundaries",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]",
+  "caught": true
+ },
+ {
+  "change": "the marker pattern is case sensitive",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-at-the-start-of-a-sentence]",
+  "caught": true
+ },
+ {
+  "change": "a marker is dropped from ACT_MARKERS",
+  "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:to win back]",
+  "caught": true
+ },
+ {
+  "change": "the first marker is dropped from ACT_MARKERS",
+  "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[free_text_marker:that]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 ignores the segment of the investigation",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:10:D16-order-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 accepts any check",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:9:D16-order-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 accepts any read of a source",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:12:D16-order-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 accepts any cause kind",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:13:D16-order-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 accepts a sentence that is not an investigate action",
+  "caught_by": "test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action",
+  "caught": true
+ },
+ {
+  "change": "condition 7 asks for the rivals that do not fit too",
+  "caught_by": "test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]",
+  "caught": true
+ },
+ {
+  "change": "condition 7 is never asked",
+  "caught_by": "test_reasons_step5.py::test_a_reason_that_reads_the_source_is_no_investigation_before_the_action",
+  "caught": true
+ },
+ {
+  "change": "condition 5 does not ask for the caveat cite",
+  "caught_by": "test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-caveat]",
+  "caught": true
+ },
+ {
+  "change": "condition 5 does not ask for the overlap counts in the words",
+  "caught_by": "test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[counts-that-the-cited-entries-do-not-print]",
+  "caught": true
+ },
+ {
+  "change": "condition 5 does not ask for the log may be incomplete",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:17:D16-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 6 asks for the first phrase of gate.unread only",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:18:D16-fail]",
+  "caught": true
+ },
+ {
+  "change": "condition 6 asks for the last phrase of gate.unread only",
+  "caught_by": "test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[the-first-unread-phrase-left-out]",
+  "caught": true
+ },
+ {
+  "change": "the installs statement is never asked for",
+  "caught_by": "test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-unstated]",
+  "caught": true
+ },
+ {
+  "change": "the installs statement is asked for when a rival does not fit",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+  "caught": true
+ },
+ {
+  "change": "a gate entry needs only its state cited",
+  "caught_by": "test_reasons_step5.py::test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence[no-gate-unread]",
+  "caught": true
+ },
+ {
+  "change": "a gate entry needs only its unread cited",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:7:D16-fail]",
+  "caught": true
+ },
+ {
+  "change": "the cause kind of the event is not compared",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-cause-of-another-kind]",
+  "caught": true
+ },
+ {
+  "change": "a closed event is judged as an open one",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:19:D16-closed-fail]",
+  "caught": true
+ },
+ {
+  "change": "the closed condition is printed with its prefix",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:20:D16-campaigns-fail]",
+  "caught": true
+ },
+ {
+  "change": "an event-less product action is not refused",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[no-event]",
+  "caught": true
+ },
+ {
+  "change": "a run_check is not required to be a hypothesis",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-run-check-is-a-hypothesis]",
+  "caught": true
+ },
+ {
+  "change": "ramp and experiment are written like a rollback",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+  "caught": true
+ },
+ {
+  "change": "the shape does not end at the first statement",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+  "caught": true
+ },
+ {
+  "change": "the days of a rollback are not ended",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-ends-where-its-statements-begin]",
+  "caught": true
+ },
+ {
+  "change": "the expect figures are not compared",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]",
+  "caught": true
+ },
+ {
+  "change": "the weeks of the expect are not compared",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-duration-unlike-the-text]",
+  "caught": true
+ },
+ {
+  "change": "the days of the expect are not compared",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-window-the-support-line-lacks]",
+  "caught": true
+ },
+ {
+  "change": "the event name of a run_check is not matched",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[another-event-than-the-declared-one]",
+  "caught": true
+ },
+ {
+  "change": "a free text action may hold a typed test",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[check]",
+  "caught": true
+ },
+ {
+  "change": "a free text action need not be kind acts",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:23:D16-free-fail]",
+  "caught": true
+ },
+ {
+  "change": "the first clause may omit the event",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-leaves-the-event-out]",
+  "caught": true
+ },
+ {
+  "change": "the first clause may name the event twice",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[the-first-clause-names-it-twice]",
+  "caught": true
+ },
+ {
+  "change": "the F3 frame is not allowed in a free text action",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]",
+  "caught": true
+ },
+ {
+  "change": "the overlap clause is not allowed in a free text action",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]",
+  "caught": true
+ },
+ {
+  "change": "the installs clause is not allowed in a free text action",
+  "caught_by": "test_reasons_step5.py::test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[fits-stated-in-free-text]",
+  "caught": true
+ },
+ {
+  "change": "a clause that is no frame is allowed",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+  "caught": true
+ },
+ {
+  "change": "the could not be checked statement is not allowed",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-is-a-word-not-a-part-of-one]",
+  "caught": true
+ },
+ {
+  "change": "the entries of the brief are read as locations",
+  "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[claims_a:1:D3-pass]",
+  "caught": true
+ },
+ {
+  "change": "the markers are looked for in the first clause only",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-marker-in-a-later-clause]",
+  "caught": true
+ },
+ {
+  "change": "the relation is asked of a hypothesis only",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]",
+  "caught": true
+ },
+ {
+  "change": "the relation of the event is not asked for",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[no-entry-of-the-relation]",
+  "caught": true
+ },
+ {
+  "change": "the relation is asked for of an event whose relation is not in the ledger",
+  "caught_by": "test_verify_reasons.py::test_a_reason_is_typed_as_the_cause_table_says[a-tracking-change-is-an-instrumentation-event]",
+  "caught": true
+ },
+ {
+  "change": "an event frame needs no beyond_all",
+  "caught_by": "test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f3-at-within]",
+  "caught": true
+ },
+ {
+  "change": "the F4 frame does not need beyond_all",
+  "caught_by": "test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f4-at-within]",
+  "caught": true
+ },
+ {
+  "change": "the F3 frame does not need beyond_all",
+  "caught_by": "test_reasons_step5.py::test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all[f3-at-within]",
+  "caught": true
+ },
+ {
+  "change": "the kept set is not checked again",
+  "caught_by": "test_reasons_step5.py::test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it",
+  "caught": true
+ },
+ {
+  "change": "a rollback needs the days of one week",
+  "caught_by": "test_reasons_step5.py::test_the_data_needs_line_is_written_from_the_typed_check[rollback-4]",
+  "caught": true
+ },
+ {
+  "change": "a pause is read as a holdout",
+  "caught_by": "test_reasons_step5.py::test_the_data_needs_line_is_written_from_the_typed_check[pause-4]",
+  "caught": true
+ },
+ {
+  "change": "the support line is not written",
+  "caught_by": "test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines",
+  "caught": true
+ },
+ {
+  "change": "the data-needs line is not written",
+  "caught_by": "test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines",
+  "caught": true
+ },
+ {
+  "change": "the lines of an event are written for a closed event too",
+  "caught_by": "test_reasons_step5.py::test_a_run_check_of_a_closed_event_prints_neither_support_nor_data_needs",
+  "caught": true
+ },
+ {
+  "change": "the gate line of the event is not written",
+  "caught_by": "test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines",
+  "caught": true
+ },
+ {
+  "change": "a fall is read from the wrong sign",
+  "caught_by": "test_reasons_step5.py::test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines",
+  "caught": true
+ },
+ {
+  "change": "the prompt leaves out the order of an investigation",
+  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt leaves out the markers",
+  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "a product check is read against the checks of the cause table and not against the event kinds that each offers",
+  "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+  "caught": true
+ },
+ {
+  "change": "the product check is not read against the cause table at all",
+  "caught_by": "test_reasons_step5.py::test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists[pause-of-a-experiment_ramp]",
+  "caught": true
+ },
+ {
+  "change": "expect.metric is not compared with the sentence's metric",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-no-metric]",
+  "caught": true
+ },
+ {
+  "change": "expect.segment is not compared with the sentence's segment",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[an-expectation-of-another-segment]",
+  "caught": true
+ },
+ {
+  "change": "expect.relation is not read",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-relation]",
+  "caught": true
+ },
+ {
+  "change": "a check that holds a share out is expected to bring the metric back inside its range",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-ramp-is-written-as-a-holdout-is]",
+  "caught": true
+ },
+ {
+  "change": "a rollback or a pause expects no relation",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+  "caught": true
+ },
+ {
+  "change": "the days of a check that reads none are not required to be none",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-holdout-reads-no-days]",
+  "caught": true
+ },
+ {
+  "change": "the share of a check that reads none is not required to be none",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-share]",
+  "caught": true
+ },
+ {
+  "change": "the weeks of a check that reads none are not required to be none",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-no-weeks]",
+  "caught": true
+ },
+ {
+  "change": "the scope slot is any text, as it was",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-story-in-the-scope-slot]",
+  "caught": true
+ },
+ {
+  "change": "the scope slot is any one word between `new` and `players`",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-scope-of-another-segment]",
+  "caught": true
+ },
+ {
+  "change": "a typed test may go on after its last slot with no `;`",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[the-shape-ends-where-its-statements-begin]",
+  "caught": true
+ },
+ {
+  "change": "the clauses after the first `;` of a typed test are not read",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-clause-that-is-no-statement]",
+  "caught": true
+ },
+ {
+  "change": "a clause that opens with a frame is not accepted (the installs statement and the counts)",
+  "caught_by": "test_reasons_step5.py::test_a_typed_run_check_is_written_in_the_shape_of_its_check[a-rollback-reads-the-move-within-days]",
+  "caught": true
+ },
+ {
+  "change": "the clauses after the first of a free-text action are not read",
+  "caught_by": "test_reasons_step5.py::test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it[a-clause-that-is-no-frame]",
+  "caught": true
+ },
+ {
+  "change": "the white space around a reasons sentence is read as part of it",
+  "caught_by": "test_verify_reasons.py::test_a_reasons_sentence_is_a_subject_the_frame_an_object_and_a_full_stop[white-space-around-the-sentence-is-no-text]",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not say what the scope of a typed test is",
+  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ },
+ {
+  "change": "the prompt does not say which relation an expect holds",
+  "caught_by": "test_reasons_step5.py::test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks",
+  "caught": true
+ }
+]

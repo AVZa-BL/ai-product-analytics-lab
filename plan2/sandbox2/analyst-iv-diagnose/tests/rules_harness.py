@@ -145,14 +145,18 @@ def fixture(name: str) -> Fixture:
         return _run(recipes.DATA[name]())
     recipe = recipes.LEDGER[name]
     base = fixture(recipe.base)
+    header = base.header
+    if recipe.headline == "retention":  # a header of a retention headline names its metric
+        assert header.retention is not None
+        header = dataclasses.replace(header, headline="retention", metric=header.retention.metric)
     ledger = recipes.apply(base.ledger, recipe, windows=base.windows)
-    # The gates read the ledger, so a recipe that moves what they read moves them, and the `gate`
-    # entries say what the new gates say.
-    gates = compute_gates(ledger, header=base.header, events=base.events, has_brief=True)
+    # The gates read the ledger and the header, so a recipe that moves what they read moves them,
+    # and the `gate` entries say what the new gates say.
+    gates = compute_gates(ledger, header=header, events=base.events, has_brief=True)
     say = tuple(recipes.Put(location=fact.location, text=fact.text) for fact in gate_facts(gates))
     ledger = recipes.apply(ledger, recipes.LedgerRecipe(put=say), windows=base.windows)
-    closed = draft.closed_sets(ledger, base.header, gates, has_brief=True)
-    return dataclasses.replace(base, ledger=ledger, closed=closed, gates=gates)
+    closed = draft.closed_sets(ledger, header, gates, has_brief=True)
+    return dataclasses.replace(base, ledger=ledger, closed=closed, gates=gates, header=header)
 
 
 def id_of(ledger: Ledger, location: str) -> str:
@@ -172,8 +176,9 @@ def typed(row: Mapping[str, Any]) -> draft.DraftReport:
     """The draft of a row: the other sentence, the earlier ones, then the row's own, last.
 
     `others` are the cites of one more describing sentence, and `prior` the earlier `investigate`
-    sentences as `[action, cause_kind, check, segment]` (a fifth word, `dropped`, leaves one
-    out); both are context for a rule and are written with no other field in use."""
+    sentences as `[action, cause_kind, check, segment]` (a fifth word, `dropped`, leaves one out,
+    and any other fifth word is its text, which is `Read the <source> for <segment>: x` else);
+    both are context for a rule and are written with no other field in use."""
     fx = fixture(row["fixture"])
 
     def ids(locations: Sequence[str]) -> list[str]:
@@ -183,12 +188,16 @@ def typed(row: Mapping[str, Any]) -> draft.DraftReport:
     context = []
     if row["others"]:
         context.append(_written(section="what_moved", kind="describes", cites=ids(row["others"])))
-    for action, cause_kind, check, segment, *dropped in row["prior"]:
-        if not dropped:
+    for action, cause_kind, check, segment, *more in row["prior"]:
+        if more != ["dropped"]:
+            source = check.partition(" ")[2].replace("_", " ")
+            values = [pair.partition("=")[2] for pair in segment.split(";") if "=" in pair]
+            label = " ".join(values) or "the total"
             context.append(
                 _written(
                     section="recommendations",
                     kind="hypothesis",
+                    text=more[0] if more else f"Read the {source} for {label}: x",
                     cites=cites,
                     action=action,
                     cause_kind=cause_kind,

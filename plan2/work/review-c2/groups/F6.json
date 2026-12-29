@@ -1,0 +1,59 @@
+{
+ "group": "F6",
+ "title": "verify_claims engine: blank pairs, the holding form's slots, the event-own-words exemption, missing look-alike letters",
+ "tasks": [
+  "T20",
+  "T21",
+  "T30"
+ ],
+ "findings": [
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-02",
+   "severity": "major",
+   "area": "figures.readings (figures.py:315), verify_claims._readings (verify_claims.py:752); contract line 424 'reads each sentence as a person reads it (hidden characters)'",
+   "claim": "Two blank characters in one listed phrase, one inside a word and one as the gap between the words, evade both readings. readings() offers only 'every blank removed' and 'every blank a space'; 'd<ZWSP>ue<ZWSP>to' reads as 'dueto' and as 'd ue to', neither is 'due to'. Every multi-word causal phrase (due to, led to, is behind, responsible for, result in, thanks to, because of when 'cause' is split too) can be hidden this way. A single blank is caught (the engine sweep found 0 escapes in about 25,000 single-blank tries). The report prints the characters as \\u200b, so a reader sees noise, but the causal sentence is kept in the report.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_blank_pair.py -> 'refused: | control due to', 'refused: | one blank, gap', 'refused: | one blank, inside', then 'PASS | pair due to | iOS fell 12.07%; it was d\\u200bue\\u200bto fewer new players.', 'PASS | pair led to', 'PASS | pair is behind', 'PASS | pair responsible for', 'PASS | pair result in', 'REPRODUCED'. (exp1.py also: Hangul filler U+3164 as the gap passes; 'ca<ZWSP>us<ZWSP>ed' is refused because every reading finds 'caused'.)",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_blank_pair.py",
+   "proposed_fix": "Refuse (check 1 or 4) any sentence that holds a blank character outside the places the figure scanner already reads (the report prints it as \\uXXXX anyway), or build the phrase pattern so that a blank character is an optional character between any two letters and also a separator ([blank]* between letters, [\\s blank]+ between words). Add a battery row with a blank pair in a phrase.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-03",
+   "severity": "major",
+   "area": "verify_claims._HOLDING and _registered (verify_claims.py:722-724, 803); contract line 431 (Counterfactual row)",
+   "claim": "The registered counterfactual form 'holding <factor> at its two-period average, <metric> would have risen by <figure>' removes the WHOLE matched span, including both free slots, before every word class is scanned (D14 causal, D12 closed world, D6 time, forecast, lifecycle, confidence). The contract makes only the counterfactual words an exception ('Refused, except ...'). With any rate or mix effect cited, 'Holding the marginal platform mix because of the release at its two-period average, D1 retention of installs would have risen by 0.91 pp.' passes. The slots accept [^,;:.]+? and [^,;:]+? with no length limit.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_holding_slots.py -> 'PASS | factor: because of', 'PASS | factor: due to', 'PASS | factor: that X caused', 'PASS | factor: is behind', 'PASS | factor: the reason', 'PASS | metric: because of', 'PASS | metric: after the release', 'PASS | metric: when', 'PASS | factor: will', 'PASS | factor: players who quit'; control outside the form 'refused: | same words outside the form: due to'; 'REPRODUCED'. battery counts: 'ret D10: counterfactual with a free factor slot' 17 tried, 9 pass; 'free metric slot' 10 tried, 4 pass.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_holding_slots.py",
+   "proposed_fix": "Remove from the text only the counterfactual words of the form ('holding', 'would have risen|fallen|changed') and scan the slots with every other class; or restrict the slots to the closed set of names (a dimension phrase 'the marginal <dimension> mix' and the cited metric's name) instead of free text. Add one Fail row per class with a listed word in a slot.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-04",
+   "severity": "major",
+   "area": "verify_claims._own_text and _words (verify_claims.py:773-784); contract line 424 ('Event nouns: the kind words ... and the words of the declared event's own text')",
+   "claim": "The event-own-words exemption is applied to every word class, not to event nouns, and to every cited event, not the declared one. A change-log description that writes 'caused', 'due to', 'boost' or 'after' disarms D14 (and D6 time words) for that exact form anywhere in a sentence that cites the event. In a free-text action (kind acts) and in a hypothesis subject the sentence is otherwise free, so 'Hold back the iOS 3.4 tutorial ..., as the update caused the iOS fall' passes when the log's description says 'a bug that caused sessions to fail'. Real change logs routinely say 'fix crash caused by ...', 'boost weekend'.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_event_text.py -> fixture case: 'refused: | case: acts: as the update caused the iOS fall', 'refused: | case: acts: the fall is due to the update', 'refused: | case: hypothesis subject ...'; fixture evtext (only the ev5 description changed to '... that caused sessions to fail, due to a bug, after the app boost'): 'PASS | evtext: acts: as the update caused the iOS fall', 'PASS | evtext: acts: the fall is due to the update', 'PASS | evtext: hypothesis subject ...'; 'REPRODUCED'. exp2.py also: 'boost' in acts passes only on evtext.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_event_text.py",
+   "proposed_fix": "Apply the exemption to the closed_world class only (as the contract's 'Event nouns' says) and to the declared event only; keep causal, confidence, time, forecast and every other class refusing the event's words. Add a Fail row: an event description holding 'caused by' and an acts sentence writing 'caused'.",
+   "needs_owner": true,
+   "confidence": "verified by running"
+  },
+  {
+   "lens": "loopholes-words",
+   "id": "VERB2-09",
+   "severity": "minor",
+   "area": "_LOOK_ALIKES and _CAPITAL_LOOK_ALIKES (verify_claims.py:475-510); comment at line 499-503 / plan line 109425",
+   "claim": "The comment says the capitals X, J and Z need no table because 'no listed word has a j, an x or a z'. That is false: explain/explains/explained/explaining/explained by, expected, exceed*, extrapolate, next week contain x; major, majority contain j. Look-alikes for x (Cyrillic U+0445, Greek chi), j (Cyrillic U+0458), g (U+0261), q (U+051B), dotless i, small capitals (U+1D00 block, U+029F) are in no table, so one letter hides a listed word: 'e<U+0445>plain' passes while 'U+0435xplain' (in the table) is refused. The module docstring lists 'an alphabet whose look-alike letters are in no table' as not read, but Cyrillic and Greek are in tables and the gap inside them (x, j, g, q) is justified by the wrong claim.",
+   "evidence": "W=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2; S=/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose; cd $W && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$W/copy/src:$W/copy:$W $S/.venv/bin/python repro_homoglyph.py -> 'refused: | control Latin', 'refused: | Cyrillic е (in table)', 'PASS | Cyrillic х U+0445 in explain', 'PASS | Greek chi in explain', 'PASS | Cyrillic х in expected', 'PASS | Cyrillic ј U+0458 in major', 'PASS | g U+0261 in good', 'PASS | q U+051B in quit', 'PASS | small capital L U+029F in clearly', 'REPRODUCED'. engine_sweep.py over the 455 refused forms: 9249 of 9534 homoglyph mutations not in the tables were not found.",
+   "reproducer": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/verifier2/repro_homoglyph.py",
+   "proposed_fix": "Add x (U+0445, U+03C7), j (U+0458), g (U+0261), q (U+051B), r, n, z, t, b look-alikes and the small capitals to the tables (or fold with a confusables table such as Unicode's confusables.txt), delete the 'no listed word has a j, an x or a z' sentence, and add a forms-test row per letter of the Latin alphabet.",
+   "needs_owner": false,
+   "confidence": "verified by running"
+  }
+ ]
+}

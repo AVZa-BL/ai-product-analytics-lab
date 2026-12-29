@@ -1,0 +1,7 @@
+2026-12-03T21:25:47Z started T10 (fresh)
+2026-12-03T22:15:28Z tests written (test_diagnose.py, test_cli.py)
+2026-12-03T22:15:54Z red run saved (2 collection errors: no diagnose, no cli)
+2026-12-03T22:22:33Z code written and green (39 passed, ruff clean): diagnose.py cli.py __main__.py
+2026-12-03T22:30:05Z tests tightened (41 rows), pristine copies of the 3 sources saved in work/T10/pristine; mutation harness next
+2026-12-03T22:47:48Z mutations: 115 changes, 112 refused, 3 not (reasons given); two redundant rows cut, one assertion added (work/T10/mutations.json); 39 tests; section next
+2026-12-03T22:58:27Z section expanded (sections/T10.md: 5 file blocks, 0 problems; a second expansion is byte-identical)

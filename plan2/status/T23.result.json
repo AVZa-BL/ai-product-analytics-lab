@@ -469,7 +469,6 @@
  "notes_for_later_tasks": [
   "The parent renames the chat '✅ [done] <original title>' (a subagent has no session-title tool); no git was run in the sandbox.",
   "Harness gap (T18): fixture() for a ledger recipe (short, tiny, within, lean, ...) keeps the BASE fixture's gates and closed sets, so a row whose rule reads gates from an edited ledger (D8 within Fail, D16 lean) cannot fail; the harness should recompute compute_gates(ledger, header=base.header, events=..., has_brief=True) for such recipes. I could not edit rules_harness.py (not mine); D8 here reads gates.range so those rows need that fix to become rows.",
-  "verify_binding.KIND_RULES (T22) is defined and read by nothing.",
   "T29/T30 add to verify_reasons.py: the order rule, the event conditions, the free-text action words and the frames, and the body of conditions_on_kept_set(report, gates); T28 fills Gates.events. T25 calls conditions_on_kept_set on the kept set and expects tuple[Problem, ...].",
   "Rows still to be added when their entries exist: export rows 116, 117, 121, 125, 128-136, 139-168 (installs, event, retention, lean/within recipes).",
   "tests/test_verify_reasons.py imports gates_of, refused, sentence, METRIC, OWN_IOS and check_entry from tests/test_verify_gates.py; later tests that need a hand-set Gates can reuse gates_of(failed=, unread=, position=, n=, p_min=, premise=).",
