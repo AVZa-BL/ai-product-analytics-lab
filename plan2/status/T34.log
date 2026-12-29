@@ -1,0 +1,15 @@
+2026-12-29T03:47:43Z start: read notes (notes_of), RULES; no files written yet
+2026-12-29T04:09:32Z T34 tests written: tests/test_retention_pipeline.py + tests/data/rules/retention_figures.json (9 rows); no source yet
+2026-12-29T04:11:20Z T34 red run saved: sections/T34.red.txt (36 failed, 4 passed, right reason: no retention in the pipeline)
+2026-12-29T04:12:59Z T34 quality.py done (checks read the table; reaches helper); 8 of 9 check tests green
+2026-12-29T04:14:36Z T34 computed_table.py done (typed fields, NOT_YET removed with its test in test_computed_table.py, three writers)
+2026-12-29T04:18:15Z T34 diagnose.py written (retention reads, ranges, installs timing, premise)
+2026-12-29T04:20:28Z T34 gates.py done (age filter, per-age dimension blockers, three retention blockers)
+2026-12-29T04:24:30Z T34 code written (tables.py, report.py, cli.py); 31 of 31 pipeline tests green
+2026-12-29T04:27:41Z T34 rules: contrast rows (cells 67,68) need the contrast frame and the definition rule, not in the verifier before the retention-words task; moved out; 106 rows
+[T34] 2026-12-29T04:34:46Z earlier tests repaired (test_report_sections, test_verify_claims, test_claims_b); whole suite 3960 passed; ruff check clean
+2026-12-29T05:05:42Z T34 added 6 test rows for changes the first mutation run left unrefused (age of partial_window, older sum pair, headline contrasts, equal rows and unobserved cells in the rate, withheld range, lag, retention reversal); red re-recorded against the T33-done sources from the layer-27 backup: 39 failed, 5 passed
+2026-12-29T05:24:55Z T34 whole suite 3968 passed after the final edits (an age not yet observable is not compared unless it is the headline age; 39 pipeline tests); starting the final mutation run
+2026-12-29T05:49:31Z T34 a declared age that the file holds no row of is refused (InputError); whole suite 3969 passed; final mutation run 42 changes
+2026-12-29T05:54:32Z T34 section expanded, check_sections 0 problems, 40 rows in the pipeline file, 42 changes (37 refused)
+2026-12-29T05:55:30Z T34 result written

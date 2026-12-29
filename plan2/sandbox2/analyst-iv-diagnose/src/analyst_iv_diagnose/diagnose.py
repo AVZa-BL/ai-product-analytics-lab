@@ -15,11 +15,19 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from pathlib import Path
 from typing import Final
 
 from analyst_iv.proposers import Proposer
 
+from analyst_iv_diagnose.cohorts import (
+    cell_state,
+    event_contrast,
+    installs,
+    retention_cells,
+    retention_range,
+)
 from analyst_iv_diagnose.computed_table import (
     Computed,
     change_texts,
@@ -28,7 +36,13 @@ from analyst_iv_diagnose.computed_table import (
     total_ranges,
     withheld_ids,
 )
-from analyst_iv_diagnose.decompose import analyse
+from analyst_iv_diagnose.decompose import (
+    Movement,
+    RatioSplit,
+    analyse,
+    movement,
+    ratio_splits,
+)
 from analyst_iv_diagnose.draft import closed_sets
 from analyst_iv_diagnose.errors import InputError
 from analyst_iv_diagnose.events import candidates, coverage, relations
@@ -42,10 +56,19 @@ from analyst_iv_diagnose.periods import Windows, build_windows
 from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise, run_premise
 from analyst_iv_diagnose.problems import Question, QuestionKind
 from analyst_iv_diagnose.quality import Check, run_checks, window_shape_questions
-from analyst_iv_diagnose.rank import Direction, Kind, OnsetResult, find_onset, series_range
-from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
+from analyst_iv_diagnose.rank import (
+    Direction,
+    Kind,
+    OnsetResult,
+    SeriesRange,
+    find_onset,
+    rank_changes,
+    series_range,
+)
+from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown, Row, read_breakdown
 from analyst_iv_diagnose.readers.changelog import Event, read_changelog
 from analyst_iv_diagnose.readers.players import read_players
+from analyst_iv_diagnose.readers.retention import RetentionTable, read_retention
 from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
 from analyst_iv_diagnose.tables import blocker_line, free_text_notice
@@ -53,6 +76,12 @@ from analyst_iv_diagnose.verify import run_draft
 
 LEDGER_CHARACTERS: Final[int] = 400_000  # the most that the rendered ledger may hold
 
+_NEEDS_RETENTION: Final = Question(
+    kind="missing",
+    path="header.retention.metric",
+    text="the header has no retention keys; give retention.metric and what a retained install is"
+    " (retention.kind, return_event, anchor_event, denominator and window_model)",
+)
 _NEEDS_AGGREGATION: Final = Question(
     kind="missing",
     path="header.aggregation",
@@ -133,44 +162,79 @@ def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> P
         return replace(stopped, questions=window_shape_questions(header))
     stopped = replace(stopped, windows=windows)
     _refuse_roles(header, request)
-    breakdown = read_breakdown(inputs.tables["breakdown"], header)
-    stopped = replace(stopped, breakdown=breakdown)
-    if breakdown.kind == "additive" and header.aggregation is None:
-        return replace(stopped, questions=(_NEEDS_AGGREGATION,))
+    table = None
+    if "retention" in inputs.tables:
+        if header.retention is None:
+            return replace(stopped, questions=(_NEEDS_RETENTION,))
+        table = read_retention(inputs.tables["retention"], header)
+        held = {cell.age for cell in table.cells}
+        if absent := [f"D{age}" for age in header.retention.ages if age not in held]:
+            raise InputError(
+                f"retention.ages declares {', '.join(absent)}, of which the retention file holds"
+                " no row; list the ages that it holds"
+            )
+    breakdown = None
+    if header.headline == "breakdown":
+        breakdown = read_breakdown(inputs.tables["breakdown"], header)
+        stopped = replace(stopped, breakdown=breakdown)
+        if breakdown.kind == "additive" and header.aggregation is None:
+            return replace(stopped, questions=(_NEEDS_AGGREGATION,))
     events = read_changelog(inputs.tables["changelog"]) if "changelog" in inputs.tables else None
     players = read_players(inputs.tables["players"]) if "players" in inputs.tables else None
     checks = run_checks(
         header,
         windows,
         breakdown,
+        retention=table,
         changelog=events,
         players=None if players is None else players[0],
     )
     stopped = replace(stopped, checks=checks)
-    try:
-        analysis = analyse(breakdown, windows, header)
-    except ValueError as error:  # the table cannot give what the header asks of it
-        for start, kind, path in _ASKED:
-            if str(error).startswith(start):
-                return replace(
-                    stopped, questions=(Question(kind=kind, path=path, text=str(error)),)
-                )
-        raise InputError(str(error)) from error
-    computed = Computed(
-        header=header,
-        windows=windows,
-        checks=checks,
-        movements=(analysis.movement,),
-        additive=analysis.additive,
-        ratio=analysis.ratio,
-        total_effects=analysis.effects,
-        funnel=analysis.funnel,
-        daily=analysis.daily,
-        denominators=analysis.denominators,
-        lifecycle=None if players is None else transitions(*players, windows),
-    )
+    computed: Computed | None = None
+    if breakdown is not None:
+        try:
+            analysis = analyse(breakdown, windows, header)
+        except ValueError as error:  # the table cannot give what the header asks of it
+            for start, kind, path in _ASKED:
+                if str(error).startswith(start):
+                    return replace(
+                        stopped, questions=(Question(kind=kind, path=path, text=str(error)),)
+                    )
+            raise InputError(str(error)) from error
+        computed = Computed(
+            header=header,
+            windows=windows,
+            checks=checks,
+            movements=(analysis.movement,),
+            additive=analysis.additive,
+            ratio=analysis.ratio,
+            total_effects=analysis.effects,
+            funnel=analysis.funnel,
+            daily=analysis.daily,
+            denominators=analysis.denominators,
+            lifecycle=None if players is None else transitions(*players, windows),
+        )
+    if table is not None:
+        movements, splits, refusal = _retention_reads(table, header, windows)
+        if computed is None:
+            if refusal is not None:
+                question = Question(kind="data", path="retention", text=refusal)
+                return replace(stopped, questions=(question,))
+            computed = Computed(
+                header=header, windows=windows, checks=checks, movements=movements, ratio=splits
+            )
+        else:
+            computed = replace(
+                computed,
+                movements=(*computed.movements, *movements),
+                ratio=(*computed.ratio, *splits),
+            )
+        computed = _with_retention(computed, table, events or ())
     if events:
         computed = _with_log(computed, events)
+    if table is not None:
+        computed = _with_retention_ranges(computed, table)
+    assert computed is not None  # a header either has a breakdown or reads the retention table
     if premise is not None:
         computed = replace(computed, premise=_read_premise(premise, computed))
     ledger = parsed.extended(facts(computed))
@@ -319,7 +383,12 @@ def _with_log(computed: Computed, events: tuple[Event, ...]) -> Computed:
     onsets: dict[str, OnsetResult] = {"all": head.onset} if head.onset is not None else {}
     for found in ranges:
         onsets[found.seg] = find_onset(computed.daily[found.seg], computed.windows, direction=way)
-    related = relations(events, computed.windows, computed.additive, onsets)
+    timing = {
+        "all" if found.dim is None else f"{found.dim}={found.seg}": found.installs_onset
+        for found in computed.installs
+        if found.installs_onset is not None
+    }
+    related = relations(events, computed.windows, computed.additive, onsets, installs=timing)
     return replace(
         computed,
         relations=related,
@@ -327,10 +396,142 @@ def _with_log(computed: Computed, events: tuple[Event, ...]) -> Computed:
     )
 
 
+def _retention_breakdown(
+    table: RetentionTable, header: Header, windows: Windows, age: int, column: str | None
+) -> Breakdown:
+    """The cells of one age that can be counted as a ratio table: the retained over the cohort
+    size of each cohort day, for the total and, given a segment column, for its values. A cell
+    that is blank or not yet observable is left out, as is the second of two equal rows; for
+    7-day cohorts only those that are one of the three windows count."""
+    spans = {(w.first, w.last) for w in (windows.before, windows.base, windows.current)}
+    rows: list[Row] = []
+    seen: set[tuple[object, ...]] = set()
+    for cell in table.cells:
+        if cell.age != age or cell.retained is None:
+            continue
+        if cell.dim is not None and cell.dim != column:
+            continue
+        if table.cohort_grain == "week" and (cell.cohort_start, cell.cohort_end) not in spans:
+            continue
+        if cell_state(cell, header, header.as_of) not in ("observable", "provisional"):
+            continue
+        if (key := (cell.cohort_start, cell.dim, cell.seg)) in seen:
+            continue
+        seen.add(key)
+        rows.append(
+            Row(
+                period=cell.cohort_start,
+                dims=() if column is None else (TOTAL if cell.dim is None else cell.seg,),
+                value=Fraction(cell.retained, cell.cohort_size) if cell.cohort_size else None,
+                numerator=Fraction(cell.retained),
+                denominator=Fraction(cell.cohort_size),
+                step=None,
+                line=cell.line,
+            )
+        )
+    dimensions = () if column is None else (column,)
+    return Breakdown(kind="ratio", grain="day", dimensions=dimensions, rows=tuple(rows))
+
+
+def _retention_reads(
+    table: RetentionTable, header: Header, windows: Windows
+) -> tuple[tuple[Movement, ...], tuple[RatioSplit, ...], str | None]:
+    """The movement of the retention at each declared age and its splits by each segment column.
+
+    An age whose cells are not yet observable is listed in the cells and not compared, whatever
+    cohorts of it are there, unless it is the age of a retention headline, whose check withholds
+    what it moves. An age whose rate cannot be taken (no cohort of a window can be counted) is
+    left out; the third part is why the first age, the headline's, was left out, else None."""
+    spec = header.retention
+    assert spec is not None  # a retention table is read only with the header's retention keys
+    early = {
+        cell.age
+        for cell in retention_cells(table, header, windows)
+        if cell.dim is None and cell.state == "not_yet_observable"
+    }
+    movements: list[Movement] = []
+    splits: list[RatioSplit] = []
+    refusal = None
+    for age in spec.ages:
+        if age in early and not (header.headline == "retention" and age == spec.ages[0]):
+            continue
+        try:
+            total = _retention_breakdown(table, header, windows, age, None)
+            moved = movement(total, windows, metric=spec.metric, aggregation=None)
+        except ValueError as error:
+            if age == spec.ages[0]:
+                refusal = f"the retention at D{age} cannot be taken: {error}"
+            continue
+        movements.append(replace(moved, kind="retention", age=age))
+        for column in table.segment_columns:
+            part = _retention_breakdown(table, header, windows, age, column)
+            splits += [replace(split, age=age) for split in ratio_splits(part, windows)]
+    return tuple(movements), tuple(splits), refusal
+
+
+def _with_retention(
+    computed: Computed, table: RetentionTable, events: tuple[Event, ...]
+) -> Computed:
+    """The run with the cells of the retention table: the cells of the current window against the
+    base, those of the base against the window before it when the table reaches that far, the
+    installs of each row (looked at in the direction of the headline's change) and, for an
+    additive headline, the retention of each event over whole weeks each side of it."""
+    header, windows = computed.header, computed.windows
+    spec = header.retention
+    assert spec is not None
+    cells = retention_cells(table, header, windows)
+    if any(cell.cohort_start <= windows.before.last for cell in table.cells):
+        older = replace(windows, current=windows.base, base=windows.before)
+        cells += tuple(replace(cell, win="W0") for cell in retention_cells(table, header, older))
+    head = computed.movements[0]
+    change = head.change if head.change is not None else head.change_pp
+    way: Direction = "fall" if change is not None and change < 0 else "rise"
+    contrasts = ()
+    if head.kind == "additive":
+        found = (event_contrast(table, header, event, spec.ages[0]) for event in events)
+        contrasts = tuple(contrast for contrast in found if contrast is not None)
+    return replace(
+        computed,
+        retention=cells,
+        retention_ages=tuple(sorted({cell.age for cell in table.cells})),
+        installs=installs(table, header, windows, way),
+        contrasts=contrasts,
+    )
+
+
+def _with_retention_ranges(computed: Computed, table: RetentionTable) -> Computed:
+    """The range of the retention total at each age that has a movement. An age with too few
+    whole weeks of cohorts has the range of its change alone, which cannot be judged."""
+    found = []
+    for moved in computed.movements:
+        if moved.age is None:
+            continue
+        try:
+            found.append(retention_range(table, computed.header, computed.windows, moved.age))
+        except ValueError:
+            assert moved.change_pp is not None
+            rank = rank_changes(moved.change_pp, ())
+            found.append(
+                SeriesRange(
+                    metric=moved.metric, win="W1", seg="all", age=moved.age, rank=rank, onset=None
+                )
+            )
+    return replace(computed, ranges=(*computed.ranges, *found))
+
+
 def _read_premise(quotes: PremiseQuotes, computed: Computed) -> Premise:
     """The quotes read against the headline's change, the segments that the ledger holds and the
     events of the log. The retention change is passed when the run computes it."""
     change_pct, change = change_texts(computed.movements[0])
+    spec = computed.header.retention
+    moved = next(
+        (
+            m
+            for m in computed.movements
+            if spec is not None and m.age == spec.ages[0] and m.change_pp is not None
+        ),
+        None,
+    )
     return read_premise(
         quotes,
         metric=computed.header.metric,
@@ -338,8 +539,8 @@ def _read_premise(quotes: PremiseQuotes, computed: Computed) -> Premise:
         change=change,
         segments=segment_names(computed),
         events=tuple((event.id, event.name) for event in computed.events),
-        retention_metric=None,
-        retention_change_pp=None,
+        retention_metric=None if spec is None else spec.metric,
+        retention_change_pp=None if moved is None else float(moved.change_pp),
     )
 
 

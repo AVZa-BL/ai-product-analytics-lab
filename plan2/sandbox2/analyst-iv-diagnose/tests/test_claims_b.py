@@ -421,7 +421,7 @@ DIFFER = "The brief's 8% differs from the computed -7.99%."
         (
             AGREE,
             (PARAGRAPH, premise("other_metric_agrees"), CHANGE),
-            {},
+            {"other_metric_agrees": "not_computable: no retention table was read"},
             "D18 agree or disagree words",
         ),
         (AGREE, (PARAGRAPH, CHANGE), {}, "D18 agree or disagree words"),
@@ -455,8 +455,9 @@ def test_an_agree_or_disagree_word_needs_the_state_of_a_cited_agreement_in_a_pre
     text: str, cites: tuple[str, ...], fields: dict[str, Any], start: str | None
 ) -> None:
     ledger = held(DEFINITION)
-    if "size_agrees" in fields:
-        ledger = put(ledger, premise("size_agrees"), fields.pop("size_agrees"))
+    for stat in ("size_agrees", "other_metric_agrees"):
+        if stat in fields:
+            ledger = put(ledger, premise(stat), fields.pop(stat))
 
     found = said(text, cites, ledger=ledger, **{"section": "premise", "segment": "all"} | fields)
 

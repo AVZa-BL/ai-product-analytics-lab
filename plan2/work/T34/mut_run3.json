@@ -1,0 +1,42 @@
+[
+ {
+  "id": "g2",
+  "file": "gates.py",
+  "change": "retention_no_history is given for any range that is not beyond all, a withheld one too",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "g7",
+  "file": "gates.py",
+  "change": "retention_no_history is given for a range that can be judged and not for one that cannot",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "g8",
+  "file": "gates.py",
+  "change": "cells_not_observable counts every cell of the table, observable or not",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-has-every-cell]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "q9",
+  "file": "quality.py",
+  "change": "the partial_window of an additive headline reads the retention table",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_partial_window_of_an_additive_headline_does_not_read_the_table",
+  "caught_by_mine": true
+ },
+ {
+  "id": "cl1",
+  "file": "cli.py",
+  "change": "the command has no --retention flag",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown",
+  "caught_by_mine": true
+ }
+]

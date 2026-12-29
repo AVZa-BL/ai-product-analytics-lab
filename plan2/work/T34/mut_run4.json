@@ -1,0 +1,10 @@
+[
+ {
+  "id": "cl1",
+  "file": "cli.py",
+  "change": "the command has no --retention flag",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown",
+  "caught_by_mine": true
+ }
+]

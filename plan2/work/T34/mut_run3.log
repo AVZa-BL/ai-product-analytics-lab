@@ -1,0 +1,13 @@
+g2 caught tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mut.py", line 235, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T34/mut.py", line 216, in main
+    assert original.count(old) == 1, (ident, original.count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('g7', 0)
+g7 caught tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]
+g8 caught tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-has-every-cell]
+q9 caught tests/test_retention_pipeline.py::test_the_partial_window_of_an_additive_headline_does_not_read_the_table
+cl1 caught tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown

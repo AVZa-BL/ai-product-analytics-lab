@@ -348,6 +348,7 @@ def compute_gates(
         *_check_blockers(checks),
         *range_blockers,
         *_dimension_blockers(ledger),
+        *_retention_blockers(ledger),
         *_log_blockers(ledger, header, events),
         *_lifecycle_blockers(ledger, header, checks),
         *_new_players_blocker(event_gates),
@@ -494,15 +495,18 @@ def _dimension_blockers(ledger: Ledger) -> list[Blocker]:
     """What the current window's split by each dimension says of its shares, its rows and its
     reversal. A dimension whose entries hold no text (a failed check withheld them) says nothing,
     and nor do the crossed cells of an additive table, which have no entry for the whole."""
-    splits: dict[str, dict[tuple[str, str], Entry]] = {}
+    splits: dict[tuple[str, str | None], dict[tuple[str, str], Entry]] = {}
     for entry in ledger:
         if family_of(entry.location) != "split":
             continue
         keys = parse(entry.location).keys
         if keys["win"] == "W1":
-            splits.setdefault(keys["dim"], {})[(keys["seg"], keys["stat"])] = entry
+            splits.setdefault((keys["dim"], keys.get("age")), {})[(keys["seg"], keys["stat"])] = (
+                entry
+            )
     found = []
-    for dim, entries in splits.items():
+    for (name, age), entries in splits.items():
+        dim = name if age is None else f"{name} at D{age}"  # a retention split is told by its age
         fill = {"dimension": dim}
         reversal = entries.get(("all", "reversal"))
         if reversal is not None and reversal.text == "yes":
@@ -534,15 +538,53 @@ def _dimension_blockers(ledger: Ledger) -> list[Blocker]:
     return found
 
 
+def _retention_blockers(ledger: Ledger) -> list[Blocker]:
+    """What the retention entries say of their table: a range that cannot be judged (once, whatever
+    the ages), the cells that are not yet observable or provisional (counted), and each dimension
+    whose rows do not add to the all row. An entry that a failed check withheld says nothing, except
+    the flag of the sum, which no check withholds."""
+    unjudged = False
+    unobserved = 0
+    unsummed: list[str] = []
+    for entry in ledger:
+        family = family_of(entry.location)
+        if family not in ("range", "retention"):
+            continue
+        keys = parse(entry.location).keys
+        if family == "range":
+            unjudged |= (
+                "age" in keys
+                and keys["win"] == "W1"
+                and keys["stat"] == "position"
+                and entry.text == "cannot_be_judged"  # a withheld entry has no text
+            )
+        elif keys["stat"] == "cell_state":
+            unobserved += entry.text in ("not_yet_observable", "provisional")
+        elif keys["stat"] == "segment_sum" and entry.text == "no":
+            unsummed.append(keys["dim"])
+    found = []
+    if unjudged:
+        found.append(_blocker("retention_no_history", fill={"n_min + 2": str(N_MIN + 2)}))
+    if unobserved:
+        found.append(_blocker("cells_not_observable", fill={"n": str(unobserved)}))
+    found += [
+        _blocker("segment_sum_failed", dim, {"dimension": dim}) for dim in dict.fromkeys(unsummed)
+    ]
+    return found
+
+
 def _range(ledger: Ledger, header: Header, *, has_log: bool) -> tuple[RangeView, list[Blocker]]:
     """The headline's range as its entries say it, and the blockers that it gives. An entry that
     a failed check withheld says nothing: a ledger with no readable range of the total, which is
-    also a run with no daily series, cannot judge it and has no blocker of its own."""
+    also a run with no daily series, cannot judge it and has no blocker of its own. The range of
+    a retention headline is the one at its first age; the other ranges of a run have an age too."""
+    spec = header.retention
+    age = str(spec.ages[0]) if header.headline == "retention" and spec is not None else None
     texts: dict[tuple[str, str], str] = {}
     for entry in ledger:
         if family_of(entry.location) == "range" and not entry.withheld:
             keys = parse(entry.location).keys
-            if keys["metric"] == header.metric and keys["seg"] == "all":
+            if keys["metric"] == header.metric and keys["seg"] == "all" and keys.get("age") == age:
                 texts[(keys["win"], keys["stat"])] = entry.text
     if ("W1", "position") not in texts:
         unread: Position = "cannot_be_judged"

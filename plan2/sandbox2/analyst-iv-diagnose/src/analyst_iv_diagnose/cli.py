@@ -64,6 +64,9 @@ _ROLE_FLAGS: Final[Mapping[Role, str]] = {
     "header": "key: value lines in a Markdown or text file: what the metric is and which windows",
     "breakdown": "CSV, long form, one row per period and segment; needed unless the header says"
     " headline: retention",
+    "retention": "CSV, long form: cohort_start, cohort_end, age, age_unit, cohort_size, retained"
+    " and the segment columns; read for the retention cells, the installs timing and the event"
+    " contrasts, and needed when the header says headline: retention",
     "brief": "Word, Markdown or text: what the person who asked believes about the move, read for"
     " the premise only (it maps no other input)",
     "changelog": "CSV: one row for each event that may have moved the metric (start, end, kind,"

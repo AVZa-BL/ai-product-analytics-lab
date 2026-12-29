@@ -394,7 +394,9 @@ def test_the_counterfactual_form_is_registered_only_with_an_effect_cited(
     text: str, stat: str | None, is_refused: bool
 ) -> None:
     fact = effect(stat or "rate_effect_pp")
-    held = fixture("case").ledger.extended([fact])
+    held = fixture("case").ledger
+    if all(entry.location != fact.location for entry in held):  # the case holds two of the four
+        held = held.extended([fact])
     cites = (OWN_IOS, fact.location) if stat else (OWN_IOS,)
 
     assert refused(said(text, cites, ledger=held), "D6 counterfactual") is is_refused

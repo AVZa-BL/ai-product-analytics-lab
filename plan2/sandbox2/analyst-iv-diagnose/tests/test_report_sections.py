@@ -52,6 +52,8 @@ BASELINE = [
     "## What moved",
     "## Outside the usual range?",
     "## Where",
+    "## Retention",
+    "## Installs",
     "## What coincides",
     "## Not shown",
     "## Provenance",
@@ -210,12 +212,13 @@ def test_every_section_of_the_draft_prints_its_sentences_and_the_entries_they_ci
 
     markdown = printed(case, *kept)
 
+    coincides = BASELINE.index("## What coincides") + 1
     assert headings(markdown) == [
-        *BASELINE[:9],
+        *BASELINE[:coincides],
         "## Reasons",
         "## Conclusions",
         "## Recommendations",
-        *BASELINE[9:],
+        *BASELINE[coincides:],
     ]
     assert section(markdown, "Premise") == [
         *section(plain, "Premise"),
@@ -635,7 +638,7 @@ def test_the_json_holds_the_kept_sentences_as_written_and_the_dropped_by_rule_an
         *("dimensions", "read_sources", "audit_sources", "actions"),
     ]
     assert (closed["metrics"], closed["events"], closed["actions"]) == (
-        [METRIC],
+        [METRIC, "D1 retention of installs"],
         ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
         ["provide_data", "investigate", "run_check", "product_action"],
     )

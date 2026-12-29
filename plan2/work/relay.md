@@ -479,3 +479,29 @@ Contract changes:
 - {"name": "installs of a segment with no base installs", "was": "unstated: every segment value got a result", "now": "a segment whose base-window installs are 0 is left out of the result", "why": "a change from nothing is a division by zero, not a change"}
 - {"name": "absent cells", "was": "unstated", "now": "a cell the table lacks is read as a blank one in the unit of the other rows of that age: missing when due, not yet observable otherwise", "why": "the contract's missing state covers a blank or absent cell"}
 - {"name": "newcombe ends", "was": "clamped to [-1, 1]", "now": "no clamp: the ends stay in [-1, 1] by themselves; wilson still sets the ends of 0 of n and n of n to exactly 0.0 and 1.0 and clamps to [0, 1]", "why": "the clamp was dead code; the exact ends are needed because rounding leaves 1e-17 and 0.9999999999999999 for some sizes"}
+
+## From T34
+(Retention in the pipeline: families, the headline mode and the installs timing; 47 tests; contract changes: 0)
+
+For later tasks:
+- T36 must add the F5 contrast frame and the D19 definition-cited rule and then the two contrast example rows (export cells 67 and 68); the count of examples that T35 and later expect shifts by 2.
+- A retention headline always carries the relations_not_computed gate (relations, the gate and product actions need an additive headline); this is expected and is asserted by the headline test.
+- A retention headline on two weeks also gets history_short, five_percent_unreachable and retention_no_history from the one missing history; none is merged.
+- prepare now raises InputError for a declared retention age that the file has no row of; a later task that adds a default for retention.ages must keep a default that the file holds.
+- tests/test_parameters.py and tests/test_reasons_step5.py (earlier tasks) are not ruff-format clean; ruff check is clean. Left alone.
+- The parent renames the chat: a subagent has no session-title tool, so run /rename with the new title '✅ [done] <original title>' (never stack the prefix if it is already there).
+
+Where it differs from its task entry:
+- tests/data/rules/retention_figures.json holds 7 rows, not 9: the two D13-contrast rows (export cells 67 and 68) were not written because the verifier has no F5 contrast frame and no D19 definition-cited rule until T36; examples passing are 99 + 7 = 106, not 108.
+- The why of the two D2 rows was shortened to the verifier's message prefix ('D2 figure: -3.92 is not', 'D2 figure: 1 is not') because the rule harness compares a prefix.
+- tests/test_computed_table.py: the NOT_YET import and test_a_family_that_a_later_step_writes_is_refused_by_name were deleted; the file is quoted whole in Step 3.
+- Three other earlier tests were repaired and are quoted whole in Step 3: tests/test_report_sections.py (BASELINE gains the Retention and Installs headings; the all-sections test indexes What coincides; the JSON closed-set test expects the metrics [METRIC, 'D1 retention of installs']), tests/test_verify_claims.py (the counterfactual test adds the effect fact only if the case ledger lacks it) and tests/test_claims_b.py (the agreement test puts a state for size_agrees and other_metric_agrees; the row a-state-that-is-not-yes-or-no sets other_metric_agrees to 'not_computable: no retention table was read').
+- The sum flag (segment_sum) is exempt from withholding by a failed check (_NEVER_HELD = ('retention', 'segment_sum')), as the check that holds it would otherwise hide its own cause.
+- Segments of a retention split are in alphabetical order (T33's order: Android before iOS).
+- A contrast is written only for an additive headline; a retention headline writes none.
+- Addition not in the task: an age that is not yet observable is not compared (no movement, no splits) unless it is the first declared age of a retention headline, whose partial_window withholds what it moves. Found by a mutation: a DAU run with a declared age 7 printed a D7 movement from the single cohort that had reached it.
+- Addition not in the task: a header that declares an age that the retention file has no row of is refused with an InputError that names the age (diagnose.prepare); without it parts_sum_to_total fails on the absent rows and withholds the movement for a reason that the user cannot find. This includes the default ages 1, 7 and 30 on a file that holds fewer.
+- cells_not_observable counts ledger entries (a row in a window), so one late cohort day on the case is 3, not 1.
+- The needs text of the retention question is unchanged.
+- Frames rows for the installs statement, the F4 slot swap and rows 52, 54, 55, 58 and 59 are deferred to T36; the battery stays at 6 of 9 rows.
+- collected_tests is 47: 40 rows of tests/test_retention_pipeline.py plus the 7 rows of retention_figures.json that tests/test_rules.py collects.

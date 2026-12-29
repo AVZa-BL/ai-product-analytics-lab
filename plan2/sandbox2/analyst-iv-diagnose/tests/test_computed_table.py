@@ -14,7 +14,6 @@ from fractions import Fraction
 import pytest
 
 from analyst_iv_diagnose.computed_table import (
-    NOT_YET,
     Computed,
     facts,
     label_of,
@@ -723,12 +722,3 @@ def test_the_gross_floor_withholds_every_share_of_the_dimension_and_nothing_else
     assert by_segment(ledger, "platform", "shares_withheld")["all"].text == "yes"
     got = by_segment(ledger, "platform", "contribution_pp")
     assert {seg: got[seg].text for seg in contributions} == contributions
-
-
-@pytest.mark.parametrize("field", sorted(NOT_YET))
-def test_a_family_that_a_later_step_writes_is_refused_by_name(header, windows, field):
-    computed = Computed(header=header, windows=windows, checks=(), **{field: (object(),)})
-
-    assert NOT_YET[field] in FAMILY_ORDER  # the family it names is one of the grammar
-    with pytest.raises(ValueError, match=f"{field}.*{NOT_YET[field]}"):
-        facts(computed)

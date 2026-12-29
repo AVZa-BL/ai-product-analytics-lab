@@ -14,6 +14,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from typing import Final, Literal
 
+from analyst_iv_diagnose.cohorts import ContrastResult, InstallsResult, RetentionCell
 from analyst_iv_diagnose.decompose import (
     AdditiveRow,
     AdditiveSplit,
@@ -38,7 +39,7 @@ from analyst_iv_diagnose.locations import (
 from analyst_iv_diagnose.parameters import PARAMETERS, SHARE_FLOOR, TOP_SEGMENTS, EntryClass
 from analyst_iv_diagnose.periods import DateRange, Windows
 from analyst_iv_diagnose.premise import Premise
-from analyst_iv_diagnose.quality import WITHHOLDS, Check
+from analyst_iv_diagnose.quality import WITHHOLDS, Check, reaches
 from analyst_iv_diagnose.rank import Kind, SeriesRange, count_looks, series_range
 from analyst_iv_diagnose.readers.changelog import Event
 from analyst_iv_diagnose.vocab import Unit
@@ -70,19 +71,11 @@ class Computed:
     candidates: tuple[Candidates, ...] = ()
     coverage: Coverage | None = None
     lifecycle: tuple[Transition, Transition] | None = None  # the current window's, then the base's
-    retention: tuple[object, ...] = ()
-    installs: tuple[object, ...] = ()
-    contrasts: tuple[object, ...] = ()
+    retention: tuple[RetentionCell, ...] = ()  # the cells of the current window, then the older's
+    installs: tuple[InstallsResult, ...] = ()
+    contrasts: tuple[ContrastResult, ...] = ()
+    retention_ages: tuple[int, ...] = ()  # every age the retention file holds, declared or not
 
-
-# A field of Computed that a later step turns into entries, and the family of those entries. A
-# result given in one of them is refused: leaving it out of the ledger without a word would move
-# the ids of every later entry when that step comes.
-NOT_YET: Final[Mapping[str, str]] = {
-    "retention": "retention",
-    "installs": "installs",
-    "contrasts": "contrast",
-}
 
 # For each numeric class: the decimals written, the factor from the result to the number written
 # (a percent is the fraction times 100), the `Fact.unit` and the unit in words of the label.
@@ -110,6 +103,9 @@ _BLANK: Final[str] = ""
 _SHARES: Final[frozenset[tuple[str, str]]] = frozenset(
     {("split", "share_of_change"), ("relation", "scope_share"), ("lifecycle", "new_change_pct")}
 )
+# The flag that says a table does not add up is the finding of the check that withholds the rest of
+# its entries, so no check withholds it.
+_NEVER_HELD: Final[tuple[str, str]] = ("retention", "segment_sum")
 # The statements of the premise that restate a figure or the sign of the movement: a check that
 # withholds the movement withholds them too, or they would print what it withholds.
 _RESTATES: Final[frozenset[str]] = frozenset(
@@ -221,10 +217,15 @@ def top_cut[T](rows: Sequence[T], top: int) -> tuple[tuple[T, ...], int]:
 
 def segment_names(computed: Computed) -> tuple[str, ...]:
     """The segments that the ledger holds entries of, as a split writes them (`platform=iOS`): the
-    largest rows of each dimension's split, with no crossed cell and no `(other)`."""
+    largest rows of each dimension's split, with no crossed cell and no `(other)`. The splits of
+    the retention at an age that is not the headline's are not named: they hold the same names."""
+    head = computed.movements[0].age if computed.movements else None
     return tuple(
         row.seg
-        for splits in (computed.additive, computed.ratio)
+        for splits in (
+            computed.additive,
+            [split for split in computed.ratio if split.age == head],
+        )
         for split in splits
         if split.dim != _CROSSED
         for row in top_cut(split.rows, TOP_SEGMENTS)[0]
@@ -233,11 +234,6 @@ def segment_names(computed: Computed) -> tuple[str, ...]:
 
 def facts(computed: Computed) -> tuple[Fact, ...]:
     """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
-    for name, family in NOT_YET.items():
-        if getattr(computed, name):
-            raise ValueError(
-                f"{name} holds results of the {family} family, written by a later step"
-            )
     written: list[Fact] = []
     for family in FAMILY_ORDER:
         if family in _WRITERS:
@@ -255,7 +251,9 @@ def withheld_ids(ledger: Ledger, computed: Computed) -> tuple[str, ...]:
         keys = parse(entry.location).keys
         under_floor = not entry.text and (family, keys["stat"]) in _SHARES
         held_as = "movement" if family == "premise" and keys["stat"] in _RESTATES else family
-        held = any(_held_back(check, held_as, keys.get("win")) for check in computed.checks)
+        held = (family, keys["stat"]) != _NEVER_HELD and any(
+            _held_back(check, held_as, keys.get("win")) for check in computed.checks
+        )
         if under_floor or held:
             ids.append(entry.id)
     return tuple(ids)
@@ -264,10 +262,7 @@ def withheld_ids(ledger: Ledger, computed: Computed) -> tuple[str, ...]:
 def _held_back(check: Check, family: str, win: str | None) -> bool:
     """Whether this check withholds an entry of this family and window: only a failed check has
     families to withhold, and an entry with no window (the contrast) is withheld whole."""
-    scope = WITHHOLDS[check.name].windows
-    return family in check.withholds and (
-        scope == "every" or (scope == "W1" and win in ("W1", None))
-    )
+    return family in check.withholds and reaches(WITHHOLDS[check.name].windows, win)
 
 
 def _entries(
@@ -378,6 +373,13 @@ def change_texts(movement: Movement) -> tuple[str, str]:
     return texts.get("change_pct", ""), texts.get("change", texts.get("change_pp", ""))
 
 
+def _ratio_keys(computed: Computed, age: int | None) -> dict[str, str]:
+    """The keys of a ratio split: the headline's metric, or the retention's at its age."""
+    if age is None or computed.header.retention is None:
+        return {"metric": computed.header.metric, "win": "W1"}
+    return {"metric": computed.header.retention.metric, "win": "W1", "age": str(age)}
+
+
 def _splits(computed: Computed) -> list[Fact]:
     keys = {"metric": computed.header.metric, "win": "W1"}
     written = []
@@ -385,7 +387,7 @@ def _splits(computed: Computed) -> list[Fact]:
         written += _split(keys | {"dim": split.dim}, split)
     whole = _whole(computed.ratio)
     for ratio in computed.ratio:
-        written += _ratio_split(keys | {"dim": ratio.dim}, ratio, whole)
+        written += _ratio_split(_ratio_keys(computed, ratio.age) | {"dim": ratio.dim}, ratio, whole)
     if computed.total_effects is not None:
         effects = {
             "numerator_effect_pp": computed.total_effects.numerator_effect_pp,
@@ -529,20 +531,20 @@ def _ratio_other(split: RatioSplit, rest: Sequence[RatioRow]) -> RatioRow:
 
 
 def ratio_cells(
-    computed: Computed, dim: str, shown: Mapping[str, object]
+    computed: Computed, dim: str, shown: Mapping[str, object], age: int | None = None
 ) -> dict[str, dict[str, str]]:
-    """The text that the entries of each row of the ratio split of a dimension hold, for the rows
-    that are not among the `shown` segments (the ledger folds them into `(other)`); a statistic
-    that is undefined is left out."""
+    """The text that the entries of each row of the ratio split of a dimension (at an age, for the
+    retention) hold, for the rows that are not among the `shown` segments (the ledger folds them
+    into `(other)`); a statistic that is undefined is left out."""
     whole = _whole(computed.ratio)  # the class of the counts is the table's, decided once
-    keys = {"metric": computed.header.metric, "win": "W1", "dim": dim}
+    keys = _ratio_keys(computed, age) | {"dim": dim}
     return {
         row.seg: {
             parse(fact.location).keys["stat"]: fact.text
             for fact in _entries("split", keys | {"seg": row.seg}, _ratio_values(row), whole=whole)
         }
         for split in computed.ratio
-        if split.dim == dim
+        if split.dim == dim and split.age == age
         for row in split.rows
         if row.seg not in shown
     }
@@ -589,6 +591,8 @@ def _ranges(computed: Computed) -> list[Fact]:
     written = []
     for ranged in (*total_ranges(computed), *computed.ranges):
         keys = {"metric": ranged.metric, "win": ranged.win, "seg": ranged.seg}
+        if ranged.age is not None:
+            keys["age"] = str(ranged.age)
         rank, onset = ranged.rank, ranged.onset
         values = {
             "current": rank.current,
@@ -607,10 +611,25 @@ def _ranges(computed: Computed) -> list[Fact]:
 
 
 def _looks(computed: Computed) -> list[Fact]:
-    """The looks of the run so far: its series, each a look that is exceeded when it is beyond all
-    its earlier changes. A run with no series has none."""
-    series = (*total_ranges(computed), *computed.ranges)
-    looks = count_looks(tuple(s.rank.position == "beyond_all" for s in series), (), ())
+    """The looks of the run: its series (each exceeded when beyond all its earlier changes; a
+    retention range that cannot be judged is none), its retention intervals of the current window
+    that compare observable cells, and its event contrasts (each exceeded when its interval
+    leaves out 0). A run with no look has none."""
+    series = [
+        s
+        for s in (*total_ranges(computed), *computed.ranges)
+        if not (s.age is not None and s.rank.position == "cannot_be_judged")
+    ]
+    intervals = [
+        cell.newcombe
+        for cell in computed.retention
+        if cell.win == "W1" and cell.state == "observable" and cell.newcombe is not None
+    ]
+    looks = count_looks(
+        tuple(s.rank.position == "beyond_all" for s in series),
+        tuple(i.low > 0 or i.high < 0 for i in intervals),
+        tuple(c.low > 0 or c.high < 0 for c in computed.contrasts),
+    )
     values = {
         "m": looks.m,
         "k": looks.k,
@@ -740,6 +759,98 @@ def _lifecycle(computed: Computed) -> list[Fact]:
     return written
 
 
+def _definition(computed: Computed) -> str:
+    """The header's retention keys as one text: what a retained install is."""
+    spec = computed.header.retention
+    assert spec is not None  # a retention cell exists only when the header begins the set
+    return (
+        f"kind {spec.kind}; return_event {spec.return_event}; anchor_event {spec.anchor_event};"
+        f" denominator {spec.denominator}; window_model {spec.window_model};"
+        f" lag_days {spec.lag_days}"
+    )
+
+
+def _retention(computed: Computed) -> list[Fact]:
+    """The cells of each age, row and window: the state and the sizes always, the counts and the
+    intervals when the cells of both windows are there to be counted."""
+    spec = computed.header.retention
+    written: list[Fact] = []
+    for cell in computed.retention:
+        assert spec is not None
+        keys = {
+            "metric": spec.metric,
+            "win": cell.win,
+            "age": str(cell.age),
+            "seg": "all" if cell.dim is None else f"{cell.dim}={cell.seg}",
+        }
+        if cell.dim is not None:
+            keys["dim"] = cell.dim
+        values: dict[str, object] = {
+            "cell_state": cell.state,
+            "cohort_size_base": cell.cohort_size_base,
+            "cohort_size_current": cell.cohort_size_current,
+            "definition": _definition(computed),
+            "segment_sum": None
+            if cell.segment_sum is None
+            else "yes"
+            if cell.segment_sum
+            else "no",
+        }
+        if cell.wilson_base and cell.wilson_current and cell.newcombe:
+            values |= {
+                "retained_base": cell.retained_base,
+                "retained_current": cell.retained_current,
+                "wilson_low_base": cell.wilson_base.low,
+                "wilson_high_base": cell.wilson_base.high,
+                "wilson_low_current": cell.wilson_current.low,
+                "wilson_high_current": cell.wilson_current.high,
+                "newcombe_low": cell.newcombe.low,
+                "newcombe_high": cell.newcombe.high,
+                "interval_level": cell.newcombe.level,
+            }
+        written += _entries("retention", keys, values)
+    return written
+
+
+def _installs(computed: Computed) -> list[Fact]:
+    """The cohort sizes of each row and the days that the installs of the current window lie
+    below (a fall) or above (a rise) those of the same weekday of the base window."""
+    written: list[Fact] = []
+    for found in computed.installs:
+        keys = {"win": found.win, "seg": "all" if found.dim is None else f"{found.dim}={found.seg}"}
+        if found.dim is not None:
+            keys["dim"] = found.dim
+        side = "above" if found.rise else "below"
+        values: dict[str, object] = {
+            "base": found.base,
+            "current": found.current,
+            "change_pct": found.change_pct,
+            f"first_day_{side}_base": found.first_day_below_base,
+            f"days_{side}_base": found.days_below_base,
+            "installs_onset": None if found.installs_onset is None else found.installs_onset.onset,
+        }
+        written += _entries("installs", keys, values)
+    return written
+
+
+def _contrasts(computed: Computed) -> list[Fact]:
+    """Each event's retention before and from its start, over whole weeks each side."""
+    written: list[Fact] = []
+    for found in computed.contrasts:
+        keys = {"ev": found.ev, "age": str(found.age), "seg": found.seg}
+        values = {
+            "rate_before": found.rate_before,
+            "rate_from": found.rate_from,
+            "change_pp": found.change_pp,
+            "low": found.low,
+            "high": found.high,
+            "interval_level": found.level / 100,
+            "days_each_side": found.days_each_side,
+        }
+        written += _entries("contrast", keys, values)
+    return written
+
+
 _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
     "parameters": _parameters,
     "window": _windows,
@@ -755,4 +866,7 @@ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
     "candidates": _candidates,
     "coverage": _coverage,
     "lifecycle": _lifecycle,
+    "retention": _retention,
+    "installs": _installs,
+    "contrast": _contrasts,
 }

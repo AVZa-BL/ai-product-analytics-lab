@@ -2,7 +2,8 @@
 # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
 # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
 # New here: events_table, fit_line, support_line, data_needs_line, window_before, gate_line,
-# named_cause_row, free_text_notice, lifecycle_table.
+# named_cause_row, free_text_notice, lifecycle_table, retention_tables, installs_table,
+# contrast_table.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
@@ -46,7 +47,7 @@ from analyst_iv_diagnose.parameters import (
 )
 from analyst_iv_diagnose.periods import DateRange, PeriodError
 from analyst_iv_diagnose.premise import NO_EVENT, NOT_STATED
-from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
+from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS, reaches
 from analyst_iv_diagnose.quotes import quote_in
 
 MARGINAL: Final[str] = "marginal: the other dimensions are free to shift"
@@ -235,7 +236,7 @@ def _held_by(found: Mapping[str, Entry], family: str, win: str | None) -> str:
         rule = WITHHOLDS[name]
         if entry is None or not entry.text.startswith("failed:") or family not in rule.families:
             continue
-        if rule.windows == "every" or (rule.windows == "W1" and win == "W1"):
+        if reaches(rule.windows, win):
             names.append(SHORT_NAMES[name])
     return ", ".join(names)
 
@@ -395,46 +396,86 @@ def parameters_table(ledger: Ledger) -> list[str]:
 # ----------------------------------------------------------------------------- movement, splits
 
 
+def _label(metric: str, age: str | None) -> str:
+    """A metric as a table names it: a retention's with its age."""
+    return escape_prose(metric if age is None else f"{metric}, D{age}")
+
+
+def _by_kind(blocks: Sequence[list[str]]) -> list[str]:
+    """The tables that have rows, a blank line between them."""
+    lines: list[str] = []
+    for block in blocks:
+        if block:
+            lines += ["", *block] if lines else block
+    return lines
+
+
 def movement_table(ledger: Ledger) -> list[str]:
     """The `movement` entries: one row for each metric and window, in the columns of a rate (the
-    change in percentage points) when the ledger holds a change in points, else of an additive
-    headline."""
+    change in percentage points) for a metric that holds a change in points, else of an additive
+    headline; a run with both kinds has a table of each."""
     found = _index(ledger)
-    rate = any(keys["stat"] == "change_pp" for _, keys in _entries_of(ledger, "movement"))
-    heads = _RATE_HEADS if rate else _MOVEMENT_HEADS
-    rows = []
-    for metric, win in dict.fromkeys(
-        (keys["metric"], keys["win"]) for _, keys in _entries_of(ledger, "movement")
-    ):
-        held = _held_by(found, "movement", win)
-        cells = [
-            _show(found.get(make("movement", metric=metric, win=win, seg="all", stat=stat)), held)
-            for stat in heads
-        ]
-        rows.append([escape_prose(metric), _WINDOW_WORDS[win], *cells])
-    return _table(["metric", "window", *heads.values()], rows)
+    rates = {
+        (keys["metric"], keys.get("age")) for _, keys in _entries_of(ledger, "movement")
+        if keys["stat"] == "change_pp"
+    }  # fmt: skip
+    groups = dict.fromkeys(
+        (keys["metric"], keys["win"], keys.get("age"))
+        for _, keys in _entries_of(ledger, "movement")
+    )
+    blocks = []
+    for rate, heads in ((False, _MOVEMENT_HEADS), (True, _RATE_HEADS)):
+        rows = []
+        for metric, win, age in groups:
+            if ((metric, age) in rates) != rate:
+                continue
+            held = _held_by(found, "movement", win)
+            where = {"age": age} if age is not None else {}
+            cells = [
+                _show(
+                    found.get(
+                        make("movement", metric=metric, win=win, seg="all", stat=stat, **where)
+                    ),
+                    held,
+                )
+                for stat in heads
+            ]
+            rows.append([_label(metric, age), _WINDOW_WORDS[win], *cells])
+        blocks.append(_table(["metric", "window", *heads.values()], rows) if rows else [])
+    return _by_kind(blocks)
 
 
 def range_table(ledger: Ledger) -> list[str]:
     """The `range` entries: a row for each series and window, in the columns of a rate (the change
-    in percentage points) when the ledger holds a change in points, else of an additive headline,
-    and how to read them. Empty when the run has no range."""
+    in percentage points) for a metric that holds a change in points, else of an additive
+    headline, and how to read them. Empty when the run has no range."""
     found = _index(ledger)
-    rate = any(keys["stat"] == "change_pp" for _, keys in _entries_of(ledger, "movement"))
-    heads = _RANGE_RATE_HEADS if rate else _RANGE_HEADS
-    rows = []
-    for metric, seg, win in dict.fromkeys(
-        (keys["metric"], keys["seg"], keys["win"]) for _, keys in _entries_of(ledger, "range")
-    ):
-        held = _held_by(found, "range", win)
-        cells = [
-            _show(found.get(make("range", metric=metric, win=win, seg=seg, stat=stat)), held)
-            for stat in heads
-        ]
-        rows.append([escape_prose(metric), escape_prose(seg), _WINDOW_WORDS[win], *cells])
-    if not rows:
-        return []
-    return [*_table(["metric", "series", "window", *heads.values()], rows), "", RANGE_NOTE]
+    rates = {
+        keys["metric"] for _, keys in _entries_of(ledger, "movement") if keys["stat"] == "change_pp"
+    }
+    groups = dict.fromkeys(
+        (keys["metric"], keys["seg"], keys["win"], keys.get("age"))
+        for _, keys in _entries_of(ledger, "range")
+    )
+    blocks = []
+    for rate, heads in ((False, _RANGE_HEADS), (True, _RANGE_RATE_HEADS)):
+        rows = []
+        for metric, seg, win, age in groups:
+            if (metric in rates) != rate:
+                continue
+            held = _held_by(found, "range", win)
+            where = {"age": age} if age is not None else {}
+            cells = [
+                _show(
+                    found.get(make("range", metric=metric, win=win, seg=seg, stat=stat, **where)),
+                    held,
+                )
+                for stat in heads
+            ]
+            rows.append([_label(metric, age), escape_prose(seg), _WINDOW_WORDS[win], *cells])
+        blocks.append(_table(["metric", "series", "window", *heads.values()], rows) if rows else [])
+    lines = _by_kind(blocks)
+    return [*lines, "", RANGE_NOTE] if lines else []
 
 
 def onset_lines(ledger: Ledger) -> list[str]:
@@ -443,7 +484,7 @@ def onset_lines(ledger: Ledger) -> list[str]:
     onset is no test. Empty when no figure of an onset is there to print; a withheld one is not."""
     series: dict[str, dict[str, Entry]] = {}
     for entry, keys in _entries_of(ledger, "range"):
-        if keys["win"] == "W1" and not entry.withheld:
+        if keys["win"] == "W1" and not entry.withheld and "age" not in keys:
             series.setdefault(keys["seg"], {})[keys["stat"]] = entry
     lines = []
     for seg, cells in series.items():
@@ -464,20 +505,23 @@ def split_tables(ledger: Ledger, computed: Computed | None) -> list[str]:
     A split with more values than the top is printed with each row beyond the top from `computed`
     in place of the row the ledger folds them into."""
     found = _index(ledger)
-    splits: dict[str, dict[str, dict[str, Entry]]] = {}
+    splits: dict[tuple[str, str | None, str], dict[str, dict[str, Entry]]] = {}
     for entry, keys in _entries_of(ledger, "split"):
-        splits.setdefault(keys["dim"], {}).setdefault(keys["seg"], {})[keys["stat"]] = entry
+        where = (keys["metric"], keys.get("age"), keys["dim"])
+        splits.setdefault(where, {}).setdefault(keys["seg"], {})[keys["stat"]] = entry
     held = _held_by(found, "split", "W1")
     typed = {split.dim: split for split in computed.additive} if computed else {}
     metric = computed.header.metric if computed else ""
     lines: list[str] = []
-    for dim, segs in splits.items():
+    for (name, age, dim), segs in splits.items():
         if lines:
             lines.append("")
+        if age is not None:  # a retention's split is told by its metric and its age
+            lines.append(_label(name, age))
         if dim == _TOTAL:
             lines.append(f"no segments: {_effects(segs['all'], _OVERALL, held)}")
         elif "rate_effect_pp" in segs.get("all", {}):  # a ratio's split: its whole is its effects
-            lines += _ratio_block(dim, segs, computed, held)
+            lines += _ratio_block(dim, segs, computed, held, None if age is None else int(age))
         else:
             lines += _split_block(dim, segs, typed.get(dim), held, metric)
     return lines
@@ -497,6 +541,7 @@ def _ratio_block(
     segs: Mapping[str, Mapping[str, Entry]],
     computed: Computed | None,
     held: str,
+    age: int | None = None,
 ) -> list[str]:
     """A ratio split: a row for each segment in rank order, the rows beyond the top in place of the
     row the ledger folds them into, then the effects of the whole and the number of values beyond
@@ -507,7 +552,7 @@ def _ratio_block(
     if crossed:
         lines.append(f"crossed cells (effects only): {_effects(whole, _EFFECTS, held)}")
     else:
-        beyond = ratio_cells(computed, dim, segs) if computed else {}
+        beyond = ratio_cells(computed, dim, segs, age) if computed else {}
         shown = {
             seg: [_show(cells.get(stat), held) for stat in _RATIO_STATS]
             for seg, cells in segs.items()
@@ -577,7 +622,7 @@ def _split_block(
 def _typed_cells(
     metric: str, split: AdditiveSplit, row: AdditiveRow, held: str, floor: str
 ) -> dict[str, str]:
-    """The cells of a row that has no entry: its figures written by the writer of the entries, a
+    """The cells of a row that has no entry: its figures written as the entries write them, a
     share under its floor withheld, and every cell withheld when a failed check holds the split."""
     cells = {}
     for stat in _SPLIT_STATS:
@@ -626,6 +671,150 @@ def lifecycle_table(ledger: Ledger) -> list[str]:
         if stat in present
     ]
     return _table(["statistic", *_WINDOW_WORDS.values()], rows) if rows else []
+
+
+_RETENTION_STATS: Final[tuple[str, ...]] = (
+    "cell_state",
+    "cohort_size_base",
+    "cohort_size_current",
+    "retained_base",
+    "retained_current",
+)
+_RETENTION_HEADS: Final[tuple[str, ...]] = (
+    "segment",
+    "cells",
+    "installs base",
+    "installs current",
+    "retained base",
+    "retained current",
+    "base % (Wilson)",
+    "current % (Wilson)",
+    "change (x100 = pp)",
+    "level %",
+    "segments add to all",
+)
+
+
+def _interval(low: Entry | None, high: Entry | None, held: str) -> str:
+    """`<low> to <high>` from two entries; `n/a` when the ledger holds either no entry, and
+    `withheld` and why when an entry has no text."""
+    if low is None or high is None:
+        return "n/a"
+    return _withheld(held) if low.withheld or high.withheld else f"{low.text} to {high.text}"
+
+
+def retention_tables(ledger: Ledger, computed: Computed | None) -> list[str]:
+    """The `retention` entries: a table for each age and window, a row for the `all` row and each
+    segment value, with the intervals of each window and of the change; then what a retained
+    install is, and the ages that the file holds and the header does not declare."""
+    found = _index(ledger)
+    cells: dict[tuple[str, str, str], dict[str, dict[str, Entry]]] = {}
+    for entry, keys in _entries_of(ledger, "retention"):
+        where = (keys["metric"], keys["age"], keys["win"])
+        cells.setdefault(where, {}).setdefault(keys["seg"], {})[keys["stat"]] = entry
+    if not cells:
+        return []
+    lines: list[str] = []
+    definition = ""
+    for (metric, age, win), segs in cells.items():
+        held = _held_by(found, "retention", win)
+        rows = []
+        for seg, stats in segs.items():
+            definition = definition or _show(stats.get("definition"), held)
+            counts = [_show(stats.get(stat), held) for stat in _RETENTION_STATS]
+            wilson = [
+                _interval(stats.get(f"wilson_low_{side}"), stats.get(f"wilson_high_{side}"), held)
+                for side in ("base", "current")
+            ]
+            change = _interval(stats.get("newcombe_low"), stats.get("newcombe_high"), held)
+            rest = [_show(stats.get(stat), held) for stat in ("interval_level", "segment_sum")]
+            rows.append([escape_prose(seg), *counts, *wilson, change, *rest])
+        lines += [f"{_label(metric, age)}, {_WINDOW_WORDS[win]}", ""]
+        lines += [*_table(list(_RETENTION_HEADS), rows), ""]
+    lines.append(f"definition: {escape_prose(definition)}")
+    declared = {int(age) for _, age, _ in cells}
+    extra = sorted(set(computed.retention_ages) - declared) if computed else []
+    if extra:
+        names = ", ".join(f"D{age}" for age in extra)
+        verb = "is" if len(extra) == 1 else "are"
+        lines.append(
+            f"{names} {verb} in the file and not declared in the header: listed, not compared"
+        )
+    return lines
+
+
+_INSTALLS_NULL_RATES: Final[tuple[str, ...]] = (
+    "In series of daily installs with no change at all (about 520 a day; 20,000 draws of an"
+    " install process, seed 7):",
+    "- a first day below the base week (above for a rise) exists in 94% and is the first day of"
+    " the window in 48%",
+    "- all 7 days are below in 4.4% and 6 or more in 14%",
+    "- an installs onset exists in 19%",
+    "A date alone is no finding: a sentence about it states the change and the days with it.",
+)
+
+
+def installs_table(ledger: Ledger) -> list[str]:
+    """The `installs` entries: a row for the `all` row and each segment value, with the days of the
+    current window below the base week (above it for a rise) and the onset when the daily sizes
+    were read, and the shares of series with no change that have such days. Without the daily
+    sizes (7-day cohorts) the sizes only; without any entry, that they were not read."""
+    found = _index(ledger)
+    segs: dict[str, dict[str, Entry]] = {}
+    for entry, keys in _entries_of(ledger, "installs"):
+        segs.setdefault(keys["seg"], {})[keys["stat"]] = entry
+    if not segs:
+        return ["the installs of the scope were not read"]
+    held = _held_by(found, "installs", "W1")
+    side = "above" if any("first_day_above_base" in stats for stats in segs.values()) else "below"
+    daily = any(f"first_day_{side}_base" in stats for stats in segs.values())
+    stats = ["base", "current", "change_pct"]
+    heads = ["segment", "installs base", "installs current", "change %"]
+    if daily:
+        stats += [f"first_day_{side}_base", f"days_{side}_base", "installs_onset"]
+        heads += [f"first day {side} base", f"days {side} base", "installs onset"]
+    rows = [
+        [escape_prose(seg), *(_show(cells.get(stat), held) for stat in stats)]
+        for seg, cells in segs.items()
+    ]
+    table = _table(heads, rows)
+    if not daily:
+        return [*table, "", "the daily installs of the scope were not read"]
+    return [*table, "", *_INSTALLS_NULL_RATES]
+
+
+_CONTRAST_STATS: Final[Mapping[str, str]] = {
+    "rate_before": "before %",
+    "rate_from": "from %",
+    "change_pp": "change (x100 = pp)",
+}
+
+
+def contrast_table(ledger: Ledger) -> list[str]:
+    """The `contrast` entries: a row for each event, the retention before and from its start over
+    whole weeks each side, with the interval of the change. Empty when the run has none."""
+    found = _index(ledger)
+    events: dict[tuple[str, str, str], dict[str, Entry]] = {}
+    for entry, keys in _entries_of(ledger, "contrast"):
+        events.setdefault((keys["ev"], keys["seg"], keys["age"]), {})[keys["stat"]] = entry
+    if not events:
+        return []
+    held = _held_by(found, "contrast", None)
+    rows = [
+        [
+            escape_prose(ev),
+            escape_prose(seg),
+            f"D{age}",
+            *(_show(cells.get(stat), held) for stat in _CONTRAST_STATS),
+            _interval(cells.get("low"), cells.get("high"), held),
+            _show(cells.get("interval_level"), held),
+            _show(cells.get("days_each_side"), held),
+        ]
+        for (ev, seg, age), cells in events.items()
+    ]
+    heads = ["event", "scope", "age", *_CONTRAST_STATS.values()]
+    heads += ["interval (x100 = pp)", "level %", "days each side"]
+    return _table(heads, rows)
 
 
 def looks_line(ledger: Ledger) -> list[str]:

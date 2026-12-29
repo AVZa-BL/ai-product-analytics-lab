@@ -1,0 +1,122 @@
+[
+ {
+  "id": "q2",
+  "file": "quality.py",
+  "change": "partial_window reads age 1 and not the headline's first declared age",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "q6",
+  "file": "quality.py",
+  "change": "parts_sum_to_total reads the current and base windows only, never the older pair",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+  "caught_by_mine": true
+ },
+ {
+  "id": "d3",
+  "file": "diagnose.py",
+  "change": "a retention headline gets event contrasts too",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation",
+  "caught_by_mine": true
+ },
+ {
+  "id": "d4",
+  "file": "diagnose.py",
+  "change": "the retention split counts an equal row twice",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[a-row-given-twice]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "d5",
+  "file": "diagnose.py",
+  "change": "the retention split counts cells that are not observable",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "d6",
+  "file": "diagnose.py",
+  "change": "the retention split of 7-day cohorts counts cohorts that are none of the three windows",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ },
+ {
+  "id": "d8",
+  "file": "diagnose.py",
+  "change": "the premise reads the change of the last declared age and not the first",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ },
+ {
+  "id": "d9",
+  "file": "diagnose.py",
+  "change": "the retention split takes a blank cell as a row",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ },
+ {
+  "id": "g2",
+  "file": "gates.py",
+  "change": "a withheld range that cannot be judged still gives retention_no_history",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ },
+ {
+  "id": "g3",
+  "file": "gates.py",
+  "change": "cells_not_observable leaves out the provisional cells",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "g4",
+  "file": "gates.py",
+  "change": "the headline's range is read from the range of any age",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ },
+ {
+  "id": "g5",
+  "file": "gates.py",
+  "change": "the splits of the ages of one dimension are merged for the blockers",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]",
+  "caught_by_mine": true
+ },
+ {
+  "id": "t1",
+  "file": "tables.py",
+  "change": "the onset lines take the series of a retention too",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught_by_mine": true
+ },
+ {
+  "id": "t3",
+  "file": "tables.py",
+  "change": "a retention split is printed with no line of its metric and age",
+  "caught": true,
+  "caught_by": "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+  "caught_by_mine": true
+ },
+ {
+  "id": "t4",
+  "file": "tables.py",
+  "change": "an interval with one withheld end is printed with its figure",
+  "caught": false,
+  "caught_by": "none of the wider tests",
+  "caught_by_mine": false
+ }
+]

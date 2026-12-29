@@ -1,0 +1,15 @@
+q2 caught tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]
+q6 caught tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total
+d3 caught tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation
+d4 caught tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[a-row-given-twice]
+d5 caught tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]
+d6 NOT CAUGHT by mine; wider: none of the wider tests 
+d8 NOT CAUGHT by mine; wider: none of the wider tests 
+d9 NOT CAUGHT by mine; wider: none of the wider tests 
+g2 NOT CAUGHT by mine; wider: none of the wider tests 
+g3 caught tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]
+g4 NOT CAUGHT by mine; wider: none of the wider tests 
+g5 caught tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]
+t1 caught tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log
+t3 caught tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log
+t4 NOT CAUGHT by mine; wider: none of the wider tests 

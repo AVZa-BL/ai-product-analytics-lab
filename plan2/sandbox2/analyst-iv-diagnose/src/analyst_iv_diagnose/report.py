@@ -39,12 +39,14 @@ from analyst_iv_diagnose.repair import Attempt, AttemptLog
 from analyst_iv_diagnose.tables import (
     checks_table,
     code_span,
+    contrast_table,
     data_needs_line,
     events_table,
     fit_line,
     free_text_notice,
     funnel_table,
     gate_line,
+    installs_table,
     lifecycle_table,
     looks_line,
     mapping_block,
@@ -55,6 +57,7 @@ from analyst_iv_diagnose.tables import (
     onset_lines,
     parameters_table,
     range_table,
+    retention_tables,
     split_tables,
     support_line,
     window_before,
@@ -156,6 +159,11 @@ def render_markdown(diagnosis: Diagnosis) -> str:
         ),
         ("Funnel", funnel_table(ledger)),
         ("Lifecycle", lifecycle_table(ledger)),
+        (
+            "Retention",
+            _blocks(retention_tables(ledger, diagnosis.computed), contrast_table(ledger)),
+        ),
+        ("Installs", installs_table(ledger) if _holds(ledger, "retention") else []),
         (
             "What coincides",
             _blocks(
