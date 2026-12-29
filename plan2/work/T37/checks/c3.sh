@@ -1,0 +1,1 @@
+n=0; for p in '^| .`analyst-iv-diagnose/`.(analyst-iv-diagnose/) |' '^Start with the lab.*(analyst-iv-diagnose/README.md)' '^- .*`analyst-iv-diagnose/` builds on `analyst-iv/` only'; do grep -q -- "$p" ../README.md || { echo "../README.md lacks: $p"; n=$((n+1)); }; done; echo "$((3-n)) of 3 places name analyst-iv-diagnose in ../README.md"; test "$n" -eq 0

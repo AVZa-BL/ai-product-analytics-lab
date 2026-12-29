@@ -1,0 +1,122 @@
+[
+ {
+  "change": "README.md: drop `text_block` from the list of names imported from analyst_iv.proposers",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: add a name the code does not import (`Usage`) to the list of analyst_iv.proposers",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: write the module of the eight names as analyst_iv.documents",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: delete the line `analyst_iv: __version__`",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: misspell `ReplayProposer` as `ReplayProposers` in the list",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: list `__version__` under analyst_iv.proposers instead of analyst_iv",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "src/report.py: import a tenth name from slice 1 (`from analyst_iv.ledger import Ledger`)",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "src/repair.py: stop importing `text_block` from analyst_iv.proposers",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "src/cli.py: a star import from analyst_iv.proposers",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "src/cli.py: import a name of a submodule of slice 1 as a name (`from analyst_iv import proposers`)",
+  "caught_by": "check 1 (imported names)",
+  "caught": true
+ },
+ {
+  "change": "README.md: delete, one at a time, each of the 15 bullets of the Named and never computed list (15 runs)",
+  "caught_by": "check 2 (methods named), all 15",
+  "caught": true
+ },
+ {
+  "change": "README.md: rename the heading `Named and never computed` to `Methods left out`",
+  "caught_by": "check 2 (methods named)",
+  "caught": true
+ },
+ {
+  "change": "README.md: move the bullet `Kaplan-Meier` out of Named and never computed into Limits",
+  "caught_by": "check 2 (methods named)",
+  "caught": true
+ },
+ {
+  "change": "README.md: write `Kaplan-Meier` as `Kaplan Meier`",
+  "caught_by": "check 2 (methods named)",
+  "caught": true
+ },
+ {
+  "change": "README.md: write `Holm and Benjamini-Hochberg` in lower case",
+  "caught_by": "not caught on purpose: check 2 compares without regard to case, so a method written in lower case still counts as named",
+  "caught": false
+ },
+ {
+  "change": "../README.md: delete the table row of analyst-iv-diagnose",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: take the README link of analyst-iv-diagnose out of the sentence that lists the READMEs",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: delete the clause on analyst-iv-diagnose from the bullet on how the projects depend on each other",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: misspell the folder in the table row (`analyst-iv-diagnosis/`)",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: write the README link as analyst-iv-diagnose/readme.md",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: say that analyst-iv-diagnose builds on `referee/` instead of `analyst-iv/`",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "../README.md: drop the trailing slash of the link target in the table row",
+  "caught_by": "check 3 (root README places)",
+  "caught": true
+ },
+ {
+  "change": "README.md: change the status from `The live run has not happened` to `The live run has happened`",
+  "caught_by": "not caught: no check reads the status prose; a test that matched it would only repeat the README",
+  "caught": false
+ },
+ {
+  "change": "README.md: change the count of tests in the status line (4,136 to 400)",
+  "caught_by": "not caught: no check reads the number of tests; a test that matched it would only repeat the README",
+  "caught": false
+ }
+]

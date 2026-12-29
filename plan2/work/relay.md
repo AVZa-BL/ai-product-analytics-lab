@@ -565,3 +565,21 @@ Contract changes:
 - {"name": "'K of M looks exceeded' (D8 versus D19)", "was": "refused unless an entry of the range family of the declared series is cited (verify_claims _faults)", "now": "allowed when looks k and looks m are cited and no range entry is; with looks m alone it is still refused", "why": "the D19 Pass sentence '3 of 7 looks exceeded' cites looks.k and looks.m and no range entry; the change is in verify_claims.py (kind 'looks' skipped when counted), verify_gates.py stays unchanged"}
 - {"name": "definition entry of a retention sentence (D19)", "was": "every sentence that declares an age (earlier rule of the draft)", "now": "only a sentence whose metric has a retention 'definition' entry in the ledger (metrics the ledger defines)", "why": "the rule broke 7 cases of test_verify_binding and 16 of test_table_72 whose metrics are not retention metrics; narrowed to the retention metrics of the ledger"}
 - {"name": "rules harness: ledger recipes", "was": "kept the gates and the gate entries of the base fixture", "now": "computes the gates again from the ledger of the recipe and writes their gate entries again (compute_gates, gate_facts; Fixture holds the events of the run)", "why": "cells 131, 169, 175 and 181 of the contract's examples could not run; T35's cuts of them are reversed in contrast.json (6 rows added)"}
+
+## From T37
+(README, the root README row and three shell checks; 0 tests; contract changes: 0)
+
+For later tasks:
+- The README states 4,136 tests, 209 rows (74 Pass and 135 Fail), 9 battery rows, 487 forms with 9 marker variants, 164 example sentences, 17 word classes, 21 header keys, exit codes 0 to 5, at most 30 events, a 20 MB cap and at most 6 propose() calls: if a later task changes any of them (for example by adding a test), the README's text must be changed with it; nothing reads those numbers.
+- check 1 reads the two lines of the README that begin 'analyst_iv: ' and 'analyst_iv.proposers: ' (a module, a colon, the names); no other line of the README may begin with a module of analyst_iv and a colon. check 2 reads the section under '## Named and never computed' up to the next '## ' heading. check 3 reads ../README.md for the table row, the link in the 'Start with the lab' sentence and the first bullet clause.
+- tests/test_independence.py scans the README for the lab's package name; the README holds neither analytics_lab nor analytics-lab (the full suite passes with it).
+- The next task (T38) is the manual live run: nothing in the README or the tests has run against a model, and the README's Status paragraph and 'What is not verified' must change only if that run is made and reported.
+- The sandbox root README.md is changed (3 places); the patch applies to the baseline copy with git apply --check. Any later task that edits the root README must patch the version this task leaves.
+- The README demo (mktemp -d, make_files.py, analyst-iv-diagnose diagnose --no-model) was run once as written and exits 0; it writes into a temporary folder of the reader's own.
+
+Where it differs from its task entry:
+- Step 1 holds the table and one paragraph only; the three commands are typed once, in Step 2 (as expect-fail) and once in Step 4 (as RUN), because the replay runs every bash block.
+- The README counts 164 example sentences, not the contract's 165 (the one that its tables do not print as a cell was not identified); the README and the section Limits say so.
+- The three checks are not committed and the task has no test file; the commit adds the two README files only.
+- The fifteen deletions of a method bullet are one entry of mutations.json (15 runs, all refused by check 2), so the list has 24 entries for 38 runs.
+- The root README's first bullet gets a clause that says the project builds on analyst-iv/ only and is installed from its folder first; the nine names are said to be listed in the project's README.

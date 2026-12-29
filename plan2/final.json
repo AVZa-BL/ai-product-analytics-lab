@@ -1913,7 +1913,7 @@
     "contract 8.4 (the 17 word classes)"
    ],
    "assertions": [
-    "Example sentences of the 165 (contract 8) that the harness passes after this task: 165 (it adds none); battery rows of contract 8.7 after it: 9 of 9",
+    "Example sentences of the contract's examples that the harness passes after this task: 164 (it adds none; the contract's own count is 165, one example is not identified); battery rows of contract 8.7 after it: 9 of 9",
     "No assertion on the case; the aim is to measure what offline replays cannot: how often the word classes drop a sentence a person would keep (the false-reject rate) and whether the model's drafts parse against the closed sets"
    ],
    "behaviours_guarded": [
