@@ -1,0 +1,203 @@
+[mr-pass] want pass got pass
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.
+[mr-word-purely] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is purely a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+      - D10 refused phrase ('purely') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-word-entirely] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is entirely a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+      - D10 refused phrase ('entirely') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-word-solely] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is solely a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+      - D10 refused phrase ('solely') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-word-merely] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is merely a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+      - D10 refused phrase ('merely') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-word-only] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is only a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-just] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is just a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-exclusively] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is exclusively a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-wholly] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is wholly a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-completely] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is completely a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-simply] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is simply a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-mainly] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is mainly a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-word-mostly] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is mostly a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+      - D6 quantifier ('mostly') is refused: write the figure of the cited entry, not a share or a size in words
+[mr-word-all] want fail got pass   <<<<<< FALSE PASS
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is all a mix effect of -2.99 pp, with a rate effect of +0.91 pp.
+[mr-no-mix] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs has no mix effect of -2.99 pp and a rate effect of +0.91 pp.
+      - D10 refused phrase ('no mix effect') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-no-mix-plural] want fail got pass   <<<<<< FALSE PASS
+    By platform, there are no mix effects: the marginal change of -2.08 pp in D1 retention of installs is a rate effect of +0.91 pp.
+[mr-no-rate] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs has no rate effect, only a mix effect of -2.99 pp.
+      - D10 refused phrase ('no rate effect') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-pure-mix-only] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is a pure mix effect of -2.99 pp and a rate effect of +0.91 pp.
+      - D10 refused phrase ('pure mix') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+[mr-behaviour] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp, so player behaviour did not change.
+      - D6 equivalence wording ('did not change') is refused: write the figure and the check, not that nothing differs
+[mr-whole-mix] want fail got fail
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp; the rest is a rate effect of +0.91 pp, which is all of the player behaviour.
+      - D6 quantifier ('all of') is refused: write the figure of the cited entry, not a share or a size in words
+[mr-noeff-no-mix] want fail got pass   <<<<<< FALSE PASS
+    There is no mix effect in the change of -2.08 pp in D1 retention of installs.
+[mr-noeff-purely] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is purely a mix effect.
+[mr-noeff-entirely] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is entirely a rate effect.
+[mr-noeff-mixonly] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is a mix effect.
+[mr-noeff-both] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is a mix effect and a rate effect.
+[mr-noeff-no-platform-marginal] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is a mix effect, not in what players do.
+[mr-no-dim] want fail got fail
+    The marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.
+      - D10 dimension: the sentence names no dimension; write platform
+[mr-no-marginal] want fail got fail
+    By platform, the change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.
+      - D10 marginal: the effects of a split are marginal, so the sentence says so
+[mr-wrongdim] want fail got fail
+    By country, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.
+      - D10 dimension: the sentence names no dimension; write platform
+[mr-dim-in-plural] want pass got pass
+    By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp.
+[mr-only-mix-cited] want fail got fail
+    By platform, the marginal mix effect in D1 retention of installs is -2.99 pp.
+      - D10 both effects: a sentence that quotes a rate or a mix effect cites both effects of one split (mix_effect_pp and rate_effect_pp); it cites E124
+[mr-rate-only-cited] want fail got fail
+    By platform, the marginal rate effect in D1 retention of installs is +0.91 pp.
+      - D10 both effects: a sentence that quotes a rate or a mix effect cites both effects of one split (mix_effect_pp and rate_effect_pp); it cites E123
+[sh-pass] want pass got pass
+    The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.
+[sh-falling-ios] want fail got fail
+    The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.
+      - D10 shifted toward a falling share: E138 reads 45.6 against E137 at 61.7, and `shifted toward` needs a share that rose
+[sh-falling-ios-towards] want fail got pass   <<<<<< FALSE PASS
+    The installs towards iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-toward] want fail got pass   <<<<<< FALSE PASS
+    The installs toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-shifting_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs shifting toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-shifts_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs shifts toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-shift_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs shift toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-moved_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs moved toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-moved_towards] want fail got pass   <<<<<< FALSE PASS
+    The installs moved towards iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-swung_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs swung toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-tilted_toward] want fail got pass   <<<<<< FALSE PASS
+    The installs tilted toward iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-falling-ios-shifted_to] want fail got pass   <<<<<< FALSE PASS
+    The installs shifted to iOS: its share of installs fell from 61.7% to 45.6%.
+[sh-audience-falling] want fail got pass   <<<<<< FALSE PASS
+    The audience of iOS shrank: its share of installs fell from 61.7% to 45.6%, a shift toward iOS.
+[sh-audience-no-shares] want fail got fail
+    The audience of Android grew.
+      - D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it
+      - D10 shares: `audience`, `mix shift` and `shifted toward` cite the share_base and share_current of platform=Android
+      - D6 direction: 'grew' needs the change entry of platform=Android cited, or a figure right after it, or from A to B
+[sh-mixshift-no-shares] want fail got fail
+    The mix shift reached Android.
+      - D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it
+      - D5 declared segment not carried: no cited entry is of platform=Android; cite an entry of that segment
+      - D10 shares: `audience`, `mix shift` and `shifted toward` cite the share_base and share_current of platform=Android
+[sh-mixshift-shift-in-mix] want fail got pass   <<<<<< FALSE PASS
+    The platform mix changed toward Android, whose share of installs rose from 38.3% to 54.4%.
+[sh-audience-with-effect] want fail got fail
+    The audience shifted toward Android and this is the mix effect of -2.99 pp.
+      - D10 both effects: a sentence that quotes a rate or a mix effect cites both effects of one split (mix_effect_pp and rate_effect_pp); it cites E124
+      - D10 dimension: the sentence names no dimension; write platform
+      - D10 marginal: the effects of a split are marginal, so the sentence says so
+[sh-mixshift-wrong-direction-word] want fail got fail
+    The audience shifted toward Android: its share of installs fell from 38.3% to 54.4%.
+      - D6 direction: 'fell' disagrees with the order of from 38.3% to 54.4%
+[sh-share-other-seg] want fail got fail
+    The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.
+      - D2 figure: 38.3% is not 61.7 (E137), 45.6 (E138), 0 (E299) at the stated rounding; it is a figure of E150, which the sentence does not cite; cite that entry, or change th
+      - D2 figure: 54.4% is not 61.7 (E137), 45.6 (E138), 0 (E299) at the stated rounding; it is a figure of E151, which the sentence does not cite; cite that entry, or change th
+      - D2 no figure: the sentence writes no figure or date that a cited entry holds; quote at least one of the cited entries as it writes it
+      - D5 seg of a cited entry is not the declared one: E137 is of platform=iOS; the sentence declares platform=Android
+[rev-pass] want pass got pass
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+[rev-all_platforms] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in all platforms.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+[rev-every_platform] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in every platform.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+      - D6 quantifier ('every') is refused: write the figure of the cited entry, not a share or a size in words
+[rev-each_platform] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in each platform.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+      - D6 quantifier ('each') is refused: write the figure of the cited entry, not a share or a size in words
+[rev-iOS_and_Android] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in iOS and Android.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+      - D5 text names a segment that is not the declared one: Android; the sentence declares all
+      - D5 text names a segment that is not the declared one: iOS; the sentence declares all
+[rev-the_two_platforms] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in the two platforms.
+      - D2 spelled quantity: 'two platforms' is a quantity written in words, which code cannot check; write it in digits, as a cited entry writes it
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+[rev-either_platform] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in either platform.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+[rev-both_of_the_platforms] want fail got pass   <<<<<< FALSE PASS
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both of the platforms.
+[rev-on_both_platforms] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in on both platforms.
+      - D5 seg of a cited entry is not the declared one: E136 is of platform=iOS; the sentence declares all
+      - D5 seg of a cited entry is not the declared one: E149 is of platform=Android; the sentence declares all
+      - D6 quantifier ('both') is refused: write the figure of the cited entry, not a share or a size in words
+[rev-both_platform] want fail got pass   <<<<<< FALSE PASS
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platform.
+[rev-fell-in-both] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate fell in both platforms.
+      - D10 reversal form: the rate fell in both, but E136 reads 0.008101; E149 reads 0.000953
+[rev-no-terms] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D10 reversal form: the form cites the rate term of every segment (E136, E149 not cited)
+[rev-one-term] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D10 reversal form: the form cites the rate term of every segment (E149 not cited)
+[rev-no-reversal] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D10 reversal form: the form cites the reversal entry
+[rev-no-change] want fail got fail
+    By platform, a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D10 reversal form: the form cites the overall change (movement change_pp)
+[rev-no-marginal] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a mix effect of -2.99 pp and a rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D10 marginal: the effects of a split are marginal, so the sentence says so
+[rev-no-dim] want fail got fail
+    D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both installs groups.
+      - D10 dimension: the sentence names no dimension; write platform
+[rev-wrong-overall-verb] want fail got fail
+    By platform, D1 retention of installs rose 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D2 direction: 'rose' reads 2.08 pp as a rise, but E67 holds -0.020846, which is a fall; write the word that agrees with the sign (fell for a negative figure, rose for a p
+[rev-no-def] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.
+      - D19 the definition entry is not cited: a sentence about D1 retention cites the definition entry of that age
+[rev-pure-word] want fail got fail
+    By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms; the fall is purely mix.
+      - D10 refused phrase ('purely') is refused in a sentence about a rate or a mix effect: write the figure of each effect, not that one of them is absent or alone
+TOTAL [71, 29]

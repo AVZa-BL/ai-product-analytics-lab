@@ -1,0 +1,119 @@
+{
+  "lens": "rules",
+  "findings": [
+    {
+      "id": "R3-01",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+      "claim": "D19 never compares the age a sentence writes with the age it declares and cites. A sentence may write another age (D7 for a D1 change) or no D<n> at all. The contract says the sentence 'writes the age as D<n>', and the docstring of _retention says 'writes one age as D<n>'. The two-ages message even says 'the one it declares', but only the number of distinct ages is counted.",
+      "evidence": "Probes p01.py and p17.py in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/, run with: cd <project> && PYTEST_ADDOPTS='-p no:cacheprovider' .venv/bin/python ../../work/review-T37/rules/p17.py. Declared metric D1 retention of installs, age 1, cites movement.change_pp[D1] and retention.definition[D1]. ACCEPTED (no problem lines): 'D7 retention of installs fell 2.08 pp between the two windows.' (fixture case, and also fixture multi with ages 1 and 7); 'D30 retention of installs fell 2.08 pp ...'; 'Retention of installs fell 2.08 pp ...' (no age); 'The retention of installs fell ...'; 'Next-day retention ...'; 'One-day retention ...'; 'Retention of installs on day one fell ...'; 'd1 retention ...'; 'W1 retention ...'; fullwidth 'Ｄ７ retention ...'. On fixture multi with age 7 declared and the age-7 definition and cohort_size cited: 'D1 retention of installs was observed for the cohort sizes of 4,411.' is ACCEPTED too. For contrast, 'D1 retention fell more than D7 retention.' is refused (two ages) and '1-day retention ...' is refused (N-day). verify_figures does not read D<n> tokens, so nothing else catches it.",
+      "fix": "In _retention, after the definition test, require set(_AGE.findall(sentence.text)) == {str(sentence.age)} and refuse otherwise with 'the age written is D<k>; the sentence declares D<age>' or 'writes no age'. Add one Fail row to retention_words.json (D7 written, D1 declared) and one with the age missing; the row with the age omitted also covers 'Next-day', 'd1' and 'W1'."
+    },
+    {
+      "id": "R3-02",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+      "claim": "D19w 'distinguishable from sampling noise' is accepted when the cited cells are provisional. Design contract section 4.6 (line 219): 'with provisional cells it is printed as provisional and no distinguishable wording is allowed'. No code or test reads cell_state. The interval entries are still in the ledger for provisional cells (cohorts.py line 66), so the sentence is writable.",
+      "evidence": "Probe p16.py (same run command; own fixture lag1 = file set B with retention.lag_days: 1, registered in probe.py, nothing written to the project). Ledger of lag1: retention cell_state E287 (seg all, age 1) = provisional, E300 and E314 provisional; looks k=2, m=4. Sentence 'The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 2 of 4 looks exceeded).' with cites movement.change_pp, definition, newcombe_low/high, interval_level, looks m and k: want fail, got pass. The same sentence on case (cell_state observable) passes, as it should. CONTRACT.md sections 8 and 9.4 and items 19 to 22 do not restate this rule, so it has no row either.",
+      "fix": "In _distinguishable, refuse when a cited interval entry (or the cell_state entry of the same seg and age) says provisional or not_yet_observable: either require the retention cell_state entry to be cited and read 'observable', or read it from the ledger by the declared seg and age. One Fail row on a lag1-like recipe."
+    },
+    {
+      "id": "R3-03",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1018",
+      "claim": "D19w reads the phrase and the entries it needs, never the meaning. 'distinguishable' and 'not distinguishable' are accepted whichever way the cited interval falls (it excludes 0 or includes it), and an iOS sentence may quote the total's interval as its own. A reader is told the opposite of the interval beside it, with code-checked figures. The contract text is silent on the match, so this is a rule gap for the owner rather than a contract breach.",
+      "evidence": "Probe p14.py (run as above), fixture case. Interval -3.92 to -0.24 pp at 95% (excludes 0; newcombe_low -0.039204, newcombe_high -0.002390): 'The change of -2.08 pp in D1 retention of installs is NOT distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).' want fail, got pass. iOS interval -1.54 to +4.56 at 97.5% (includes 0): 'The change of +1.51 pp in iOS D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded).' got pass (the 'not distinguishable' version also passes). The iOS sentence with the total's interval, 'Newcombe interval -3.92 to -0.24 pp at the 95% level', citing retention newcombe_* of seg all, got pass. Synonyms with no binomial or looks needs also pass with the interval cited: 'is distinguishable from chance', 'lies beyond sampling error', 'is statistically distinguishable', 'The Newcombe interval of -3.92 to -0.24 pp ... excludes zero'.",
+      "fix": "Decide the rule and put it in the contract. Cheap form: in _distinguishable compare the sign test of the cited newcombe_low and newcombe_high (both same sign = distinguishable, else not) with the wording, and refuse interval entries whose seg is not the declared one. Add the synonyms of the closed list (chance, sampling error, excludes zero, statistically distinguishable) to the registered phrases, or note them as a known gap."
+    },
+    {
+      "id": "R3-04",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1227",
+      "claim": "The D10 rules (the mix_and_rate word list, both effects, dimension, marginal, shares) fire only when an effect or split entry is cited (_effect_cited in verify_claims, effects in verify_binding._mix_rate), never on what the text says. A sentence that says 'purely a mix effect' or 'no mix effect' and cites only movement and the definition is accepted, so the claim is made with no entry behind it and none of D10 applies.",
+      "evidence": "Probe p10.py (output in p10.out), fixture case, cites only movement.change_pp[D1] and retention.definition[D1], declared D1, age 1: all ACCEPTED: 'There is no mix effect in the change of -2.08 pp in D1 retention of installs.'; 'The change of -2.08 pp in D1 retention of installs is purely a mix effect.'; '... is entirely a rate effect.'; '... is a mix effect.'; '... is a mix effect and a rate effect.'; '... is a mix effect, not in what players do.' With both effects cited the same wordings are refused (D10 refused phrase 'purely', 'no mix effect', and so on). Data row D10-no-effect (retention_words.json row 45) pins a Pass for 'not in what players do' with no effect cited, which is the reason for the keying, but it does not need the keying for 'mix effect' or 'rate effect'.",
+      "fix": "Trigger _mix_rate (both effects, dimension, marginal) and the mix_and_rate refusal also when the plain text holds 'mix effect' or 'rate effect' (singular and plural) or the other registered compounds, and keep the citation-only trigger for the words that are legitimate elsewhere ('not in what players do'). One Fail row: the change is purely a mix effect, citing only movement."
+    },
+    {
+      "id": "R3-05",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:733",
+      "claim": "The F5 contrast guard 'cites the definition entry' is dodged by declaring metric none (or another metric). _retention returns early unless sentence.metric is a metric the ledger defines, and contrast entries carry no metric key, so D5 cannot tie them to one. The sentence then quotes retention rates and cites no definition.",
+      "evidence": "Probe p12.py (run as above), fixture retention6w, the Pass sentence of contrast.json row 21 'iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.' with all cites except retention.definition[D1]. Declared metric D1 retention of installs: refused, 'D19 the definition entry is not cited'. Declared metric none: got pass (label f5-nodef-metric-none). Declared metric 'Daily active players': got pass (f5-nodef-metric-Daily). Citing the definition with those metrics fails (D5 metric differs: E305 is of D1 retention of installs), so a writer who drops the definition and the metric together gets through.",
+      "fix": "In _retention, also treat a sentence as a retention sentence when it cites any contrast entry or when the F5 frame matches, whatever the declared metric and age; or let D5 refuse metric none beside a cited contrast entry. One Fail row: the Pass of row 21 with metric none and no definition."
+    },
+    {
+      "id": "R3-06",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:908",
+      "claim": "The installs statement is read for its shape only (the INSTALLS regex at line 129), not slot by slot. The design contract D13-installs says it 'reads them in those slots' (days_below_base, window.length_days, change_pct). In the F4 clause of an event sentence a wrong day count passes, because D2 only needs some cited entry of the frame to hold the number (listed events 6, L 14, and so on). T36 22(a) read the clause 'against the ledger' for which clause, not for its figures.",
+      "evidence": "Probe p13.py (run as above), fixture case, the default F4 sentence of retention_words.json row 11 with the clause changed. ACCEPTED: '... on 6 of the 7 days, first on 2026-11-23' (true value 7 of 7); '... 2 of the 14 days'; '... 7 of the 14 days'; '... 11 of the 7 days'; '... 7 of the 6 days'; '... 1 of the 1 days'. Refused as wanted: another percent (D2 figure 12.07%), rose/above on a fell (D2 direction, D13 installs clause), Android (D5 segment), the date one day off (D2 period token). The same slot changes in a standalone where sentence are refused only because no cited entry holds 6, 0 or 14 (D2 figure); p19.py shows that dropping window.length_days from the where sentence's cites still passes ('7 of the 7' is held by days_below_base). The slot swap in the frame figures of F4 is refused ('D13 frame slot: the days with at least that many writes 14, but E281 reads 11').",
+      "fix": "In _filter, parse the clause with named groups (series, pct, d, w, date) and _slot them against installs.change_pct, days_below_base or days_above_base, window.length_days and first_day_*_base, as the frame figures already are; for a where sentence run the same reading. One Fail row per slot is not needed: one parametrized row over d and w."
+    },
+    {
+      "id": "R3-07",
+      "severity": "major",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:1006",
+      "claim": "The D19 retention and lifecycle words (hazard, survival, lifetime, quit, abandoned, players left, individual players, final, settled, ...) are refused only in a sentence that cites a lifecycle entry (_lifecycle returns early otherwise). The design D19 row says the scope is 'Sentences about the retention or the players' metric'. A sentence about D1 retention that cites only retention entries may say them. CONTRACT.md item 22(h) records the limit in one clause, so this is a known decision; it is not in the lead's list and it is wider than the clause suggests.",
+      "evidence": "Probe p17.py (run as above), fixture case, cites movement.change_pp[D1] and retention.definition[D1], declared D1, age 1. ACCEPTED: 'The hazard of D1 retention of installs fell 2.08 pp between the two windows.'; 'Survival of installs, D1 retention of installs, fell ...'; '... so lifetime fell.'; '... as more installs quit.'; '... more players left.'; '... more installs abandoned the game.'; '... the figure is final.'; '... and has settled.'; '... for individual players.' Refused only by other rules: 'left the game' and 'churn' with 'because' (D14), 'lost for good' (D6 quantifier 'good'), 'churn faster' (D2 spelled quantity), none by D19. On daypair, 'Players churn faster in the window of 2026-11-22 and 2026-11-29.' citing window.dates only is accepted (p18.py). With the lifecycle entry cited, data rows refuse them.",
+      "fix": "Run the 'lifecycle' word class when the sentence cites a lifecycle or retention entry or declares a retention or lifecycle metric (the set the design row names), and keep the churn clause keyed on a cited lifecycle entry. Or write into the contract that the words are free in retention sentences, so the table and the code agree."
+    },
+    {
+      "id": "R3-08",
+      "severity": "minor",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py:126",
+      "claim": "_SHIFTED is r'\\bshifted toward\\b', so 'shifted towards' (the usual British form) escapes the rule that asks for both shares and refuses a falling share.",
+      "evidence": "Probe p11.py (run as above), fixture case. 'The audience shifted toward iOS: its share of installs fell from 61.7% to 45.6%.' refused (D10 shifted toward a falling share). 'The audience shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED, and 'Installs shifted towards iOS: its share of installs fell from 61.7% to 45.6%.' ACCEPTED (iOS share 61.7 to 45.6 is a fall).",
+      "fix": "r'\\bshifted towards?\\b' in _SHIFTED (and in the registered word list of verify_claims if it holds the same phrase); add 'towards' as a variant of data row 5."
+    },
+    {
+      "id": "R3-09",
+      "severity": "minor",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:758",
+      "claim": "The D10 closed list refuses the contract's 11 forms but not their near forms, even with both effects, the dimension and marginal cited. The lead's own probe list names 'only'; the contract has only 'only in the mix'. 'No mix effects' (plural) also passes.",
+      "evidence": "Probe p10.py, p10.out, fixture case, full EFF cites. ACCEPTED: 'By platform, the marginal change of -2.08 pp in D1 retention of installs is only a mix effect of -2.99 pp, with a rate effect of +0.91 pp.' and the same with just, exclusively, wholly, completely, simply, mainly, 'all a mix effect'; 'By platform, there are no mix effects: the marginal change of -2.08 pp in D1 retention of installs is a rate effect of +0.91 pp.' Refused: purely, entirely, solely, merely, mostly, 'pure mix', 'no mix effect', 'no rate effect', 'a pure mix effect'. Whitespace tricks (no-break space, double space, newline, zero-width space inside the word) are refused or normalised (p22.py).",
+      "fix": "Add the plural of the two 'no ... effect' forms and, if the owner wants the near forms, only, just, exclusively and wholly to the class (a closed list by design 14.11(e); the each-form test would take the new forms). Otherwise list them as a known gap."
+    },
+    {
+      "id": "R3-10",
+      "severity": "minor",
+      "task": "T36",
+      "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py:855",
+      "claim": "The slots of 'K of M looks exceeded' are not compared with looks.k and looks.m. D2 only sees that both numbers are held by some cited entry, so a swapped phrase passes.",
+      "evidence": "Probe p14.py, fixture case (looks k=3, m=7, both cited). 'The change of -2.08 pp in D1 retention of installs: 7 of 3 looks exceeded.' ACCEPTED (want fail). Inside the distinguishable sentence, '... 7 of 3 looks exceeded).' ACCEPTED. '4 of 7 looks exceeded' is refused (D2 figure 4). With looks m alone or k alone the phrase is refused (D8 range phrase form), as the contract wants.",
+      "fix": "Where the phrase is read, compare the first number with looks.k and the second with looks.m, as the frame slots are compared. A single Fail row (7 of 3)."
+    }
+  ],
+  "checked_ok": [
+    "About 280 own sentences were run through verify.verify (probe scripts p01, p10 to p22 in /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/, run with cd <project> && PYTEST_ADDOPTS='-p no:cacheprovider' .venv/bin/python ../../work/review-T37/rules/pNN.py). No false fail on a plainly fine sentence turned up: every plain sentence I wrote to be fine passed, except those whose cites I had left out or whose extra clauses D13 or D2 rightly refuse.",
+    "D19 age forms: '1-day', '1 day', 'Day 1', 'Day-1', 'D 1' and 'D-1' are refused (N-day or D2 figure 1); 'D1 ... D7' is refused (two ages) with or without a no-break space; no definition cite is refused; age declared none is refused (D5 age differs); '(D1)' and 'D1 retention fell ...' pass.",
+    "D10 with both effects, dimension and marginal cited: purely, entirely, solely, merely, mostly, 'pure mix', 'no mix effect', 'no rate effect' are refused, with the no-break space, double space, newline and zero-width space variants too; missing dimension, wrong dimension ('By region'), missing 'marginal', one effect only are refused; 'By platforms' and capitals pass.",
+    "D10 audience and 'mix shift' without both shares are refused; 'shifted toward' with a falling share is refused.",
+    "D10 reversal form: dropped rate terms, one rate term, missing reversal entry, missing overall change, wrong direction word ('fell in both'), 'in each', 'every', 'either', 'the two platforms', 'both the platforms', capitalised, 'even though', 'while', 'despite', 'though', 'although the rates rose', 'increased', 'improved' are all refused (some by D6 'both' or direction, some by D10 reversal form). 'Although the rate rose in all platforms' is refused only by D6 direction.",
+    "D13 F5 contrast on retention6w with full cites: the date one day off (both ways), the wrong series (Android), '7 day', '1 days', the wrong age D7, swapped rates, extra wording, a wrong interval end, another event's name, and the case fixture with no contrast entries are all refused; the Pass sentence and the ev4 Android sentence pass.",
+    "D13 F4 frame slots: swapped '14 of the 11' refuses on both slots; D13 installs clause: 'rose/above' on a fell ledger, a different percent, another series, a date one day off or from the other window are refused (R3-06 lists the day-count gap).",
+    "D19w refusals: missing 'binomial noise only', missing interval cites, missing looks k or m, no looks entries, no interval entries, 'indistinguishable' (D8 noise word) and 'not distinguishable' without binomial are all refused; contrast cited beside the phrase is refused (data row 37).",
+    "D8 against D19: '3 of 7 looks exceeded' with looks m alone or k alone is refused; with no cites it is refused; '3 of 4' (m of the series) and '4 of 7' are refused.",
+    "Hypothesis-only words: 'cohort quality', 'cohort-quality', 'Cohort Quality' and 'the release hit everyone' pass in kind hypothesis on fixture ratio (row 40, 41) and are refused in kind describes and in other sections (D19 retention word ... kind hypothesis only); 'The release hit everyone: ...' in where is refused (D19 and D12).",
+    "D18 premise on retention (contrast.json row 0): 'is wrong', 'is incorrect', 'differs', 'overstates', 'understates', 'is off' are refused against other_metric_agrees = yes; 'is right', 'is correct', 'matches' pass; agreement word with no premise entry is refused; the same sentence also citing a split, an event, or an age-7 entry on a D7 declaration is refused; 'agrees with the brief' in a where sentence is refused (D15 and D18).",
+    "D5 metric mix of installs, DAU and retention in one sentence is refused (row 1); the Pass row 0 passes.",
+    "Word lists: mix_and_rate has 11 forms and retention_lifecycle 15 plus the 2 hypothesis-only forms, as the contract lists them (read in verify_claims.py, 487 forms in the each-form test)."
+  ],
+  "not_checked": [
+    "A rate_term_pp of exactly 0 against 'although the rate rose in both': by code (verify_binding _reversal, value < 0 if verb == 'rose' else value > 0) a zero term passes. I built no fixture with a zero term, so this is a code reading, not a finding.",
+    "The 'none' installs clause (ledger with no installs entry) was not re-probed; data rows 12, 14 and 39 cover statement and daily.",
+    "Contract rules that no row can state but that I read only in code: D19 words 'install' and 'cohort' and D10 words 'behaviour' and 'within <segment>' (known, not re-reported).",
+    "Real model-written sentences, a real retention export, and seeds other than the harness defaults: none seen. All probes are hand-written on the fixtures case, retention6w, ratio, daypair, and my own multi (ages 1 and 7) and lag1 (lag_days 1) recipes, which live only in probe.py under the work folder.",
+    "Segment-level D19w with the segment's Bonferroni level was probed only on iOS of fixture case (97.5%); other segments and other ages were not.",
+    "Retention sentences in other sections than where, coincides, premise and reasons (conclusions, what_moved, recommendations) were not probed for the age and definition rules.",
+    "Mutation runs and the test suite: not run, by the constraints of the task; no claim is made on what the 46 rows of retention_words.json or the each-form test would catch beyond reading their ids and texts."
+  ]
+}

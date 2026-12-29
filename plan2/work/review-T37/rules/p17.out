@@ -1,0 +1,113 @@
+[wrongage-D7-case] want fail got pass   <<<<<< FALSE PASS
+    D7 retention of installs fell 2.08 pp between the two windows.
+[wrongage-D30-case] want fail got pass   <<<<<< FALSE PASS
+    D30 retention of installs fell 2.08 pp between the two windows.
+[wrongage-D1-case] want pass got pass
+    D1 retention of installs fell 2.08 pp between the two windows.
+[noage-case] want fail got pass   <<<<<< FALSE PASS
+    Retention of installs fell 2.08 pp between the two windows.
+[noage-the-metric-case] want fail got pass   <<<<<< FALSE PASS
+    The retention of installs fell 2.08 pp between the two windows.
+[age-in-word-case] want fail got pass   <<<<<< FALSE PASS
+    Next-day retention of installs fell 2.08 pp between the two windows.
+[wrongage-D7-multi] want fail got pass   <<<<<< FALSE PASS
+    D7 retention of installs fell 2.08 pp between the two windows.
+[wrongage-D30-multi] want fail got pass   <<<<<< FALSE PASS
+    D30 retention of installs fell 2.08 pp between the two windows.
+[wrongage-D1-multi] want pass got pass
+    D1 retention of installs fell 2.08 pp between the two windows.
+[noage-multi] want fail got pass   <<<<<< FALSE PASS
+    Retention of installs fell 2.08 pp between the two windows.
+[noage-the-metric-multi] want fail got pass   <<<<<< FALSE PASS
+    The retention of installs fell 2.08 pp between the two windows.
+[age-in-word-multi] want fail got pass   <<<<<< FALSE PASS
+    Next-day retention of installs fell 2.08 pp between the two windows.
+[multi-age7-def-only-D1-text] want fail got fail
+    D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41%.
+      - D2 period token: 2026-11-23 is not a date or time of any cited entry; it is a figure of E2, which the sentence does not cite; cite that entry, or change the date
+      - D2 period token: 2026-11-29 is not a date or time of any cited entry; it is a figure of E2, which the sentence does not cite; cite that entry, or change the date
+[multi-age7-writes-D1] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs was observed for the cohort sizes of 4,411.
+[multi-age7-writes-D7] want pass got pass
+    D7 retention of installs was not yet observable for the cohort of 4,411 installs.
+[multi-age7-writes-no-age] want fail got pass   <<<<<< FALSE PASS
+    Retention of installs was not yet observable for the cohort of 4,411 installs.
+[two-ages-cited] want fail got fail
+    D1 retention of installs fell 2.08 pp, as D7 retention was not yet observable.
+      - D5 age differs: E331 is of age 7; the sentence declares 1
+      - D19 two ages: the sentence writes D1, D7; it writes one age, the one it declares
+[retword-hazard] want fail got pass   <<<<<< FALSE PASS
+    The hazard of D1 retention of installs fell 2.08 pp between the two windows.
+[retword-survival] want fail got pass   <<<<<< FALSE PASS
+    Survival of installs, D1 retention of installs, fell 2.08 pp between the two windows.
+[retword-lifetime] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows, so lifetime fell.
+[retword-quit] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows as more installs quit.
+[retword-left the game] want fail got fail
+    D1 retention of installs fell 2.08 pp between the two windows because more installs left the game.
+      - D14 causal wording ('because') is refused in every section and kind, a hypothesis too: write what differed, not what caused it
+[retword-players left] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows; more players left.
+[retword-abandoned] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows; more installs abandoned the game.
+[retword-lost for good] want fail got fail
+    D1 retention of installs fell 2.08 pp between the two windows; the lost installs are lost for good.
+      - D6 quantifier ('good') is refused: write the figure of the cited entry, not a share or a size in words
+[retword-final] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows; the figure is final.
+[retword-settled] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows and has settled.
+[retword-individual] want fail got pass   <<<<<< FALSE PASS
+    D1 retention of installs fell 2.08 pp between the two windows for individual players.
+[retword-churn] want fail got fail
+    D1 retention of installs fell 2.08 pp between the two windows because of churn.
+      - D14 causal wording ('because') is refused in every section and kind, a hypothesis too: write what differed, not what caused it
+[retword-churn faster] want fail got fail
+    D1 retention of installs fell 2.08 pp between the two windows as installs churn faster.
+      - D2 spelled quantity: 'two windows as installs' is a quantity written in words, which code cannot check; write it in digits, as a cited entry writes it
+[hyp-cohortq] want pass got fail   <<<<<< FALSE FAIL
+    A change in cohort quality is one hypothesis for the change of -2.08 pp in D1 retention of installs.
+      - D5 prediction not read: rate_moves_with_movement reads E236, E237; the sentence cites none of them
+      - D15 cause kind release_content declares an event
+[hyp-hitev] want pass got fail   <<<<<< FALSE FAIL
+    That the release hit everyone is one hypothesis for the change of -2.08 pp in D1 retention of installs.
+      - D5 prediction not read: rate_moves_with_movement reads E236, E237; the sentence cites none of them
+      - D15 cause kind release_content declares an event
+[desc-cohortq] want fail got fail
+    A change in cohort quality is behind the change of -2.08 pp in D1 retention of installs.
+      - D14 causal wording ('is behind') is refused in every section and kind, a hypothesis too: write what differed, not what caused it
+      - D19 retention word ('cohort quality') stands in kind `hypothesis` only: elsewhere write what the cited entries show
+[desc-cohortq2] want fail got fail
+    Cohort quality fell: D1 retention of installs fell 2.08 pp.
+      - D19 retention word ('cohort quality') stands in kind `hypothesis` only: elsewhere write what the cited entries show
+[desc-hitev] want fail got fail
+    The release hit everyone: D1 retention of installs fell 2.08 pp.
+      - D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened
+      - D19 retention word ('the release hit everyone') stands in kind `hypothesis` only: elsewhere write what the cited entries show
+[desc-hitev-case] want fail got fail
+    The Release Hit Everyone and D1 retention of installs fell 2.08 pp.
+      - D12 cause word without an event ('release') is refused: write the event that a cited entry holds, not what happened
+      - D19 retention word ('the release hit everyone') stands in kind `hypothesis` only: elsewhere write what the cited entries show
+[hyp-cohortq-hyphen] want pass got fail   <<<<<< FALSE FAIL
+    A change in cohort-quality is one hypothesis for the change of -2.08 pp in D1 retention of installs.
+      - D5 prediction not read: rate_moves_with_movement reads E236, E237; the sentence cites none of them
+      - D15 cause kind release_content declares an event
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/../../work/review-T37/rules/p17.py", line 51, in <module>
+    S("hyp-cohortq-acts", "fail", "Cohort quality fell.", CH, "case", section="recommendations", kind="describes", metric=D1, windows="W1", segment="all", age="1")
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/../../work/review-T37/rules/p17.py", line 5, in S
+    ok, out = show(label, want, text, cites, fx, **f)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/probe.py", line 69, in show
+    out = run(text, cites, fixture_name, **fields)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/rules/probe.py", line 61, in run
+    report = typed(row)
+             ^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/rules_harness.py", line 203, in typed
+    return draft.parse_report(json.dumps({"sentences": [*context, own]}), closed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py", line 469, in parse_report
+    raise AnswerError(violations)
+analyst_iv_diagnose.repair.AnswerError: S1: a recommendation needs an action: one of provide_data, rerun_when_complete, fix_tracking, monitor, investigate, run_check, product_action

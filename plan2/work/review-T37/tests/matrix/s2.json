@@ -1,0 +1,895 @@
+[
+ {
+  "id": "T33-44",
+  "change": "_segments: values in another order",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "FAILED tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "FAILED tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "FAILED tests/test_cohorts.py::test_with_six_weeks_the_installs_have_an_onset_too",
+   "FAILED tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week"
+  ],
+  "tail": "5 failed, 93 passed in 57.50s",
+  "secs": 59
+ },
+ {
+  "id": "T33-45",
+  "change": "_View: the last of two equal rows rules, not the first",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence"
+  ],
+  "tail": "1 failed, 97 passed in 53.49s",
+  "secs": 55
+ },
+ {
+  "id": "T33-46",
+  "change": "_View: the cohort size of the last age row, not the first",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort"
+  ],
+  "tail": "1 failed, 97 passed in 51.44s",
+  "secs": 53
+ },
+ {
+  "id": "T33-47",
+  "change": "_View: an absent cell is read in days whatever the age unit",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows"
+  ],
+  "tail": "1 failed, 97 passed in 55.39s",
+  "secs": 56
+ },
+ {
+  "id": "T33-48",
+  "change": "_View.window: the strongest cell sets the state",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 13,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[no-tile-observable-at-the-age]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-provisional-cell-in-a-tile]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-provisional-cell-on-the-later-side]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-blank-cell-before]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-cohort-absent-before]"
+  ],
+  "tail": "13 failed, 85 passed in 49.47s",
+  "secs": 50
+ },
+ {
+  "id": "T33-49",
+  "change": "_View.cohorts: seven-day cohorts read as days",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_seven_day_cohorts_make_one_cell_per_window_and_a_week_of_age_is_7_days",
+   "FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows",
+   "FAILED tests/test_cohorts.py::test_seven_day_cohorts_give_the_change_and_no_timing"
+  ],
+  "tail": "3 failed, 95 passed in 63.04s (0:01:03)",
+  "secs": 64
+ },
+ {
+  "id": "T33-50",
+  "change": "_STRENGTH: not yet observable ranks below missing",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window"
+  ],
+  "tail": "1 failed, 97 passed in 63.07s (0:01:03)",
+  "secs": 64
+ },
+ {
+  "id": "T33-51",
+  "change": "segment_sum: the sizes are not added",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]"
+  ],
+  "tail": "1 failed, 97 passed in 57.26s",
+  "secs": 58
+ },
+ {
+  "id": "T33-52",
+  "change": "segment_sum: a blank counts as 0",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]"
+  ],
+  "tail": "1 failed, 97 passed in 53.67s",
+  "secs": 55
+ },
+ {
+  "id": "T33-53",
+  "change": "_definition: the default ages without a key lose 30",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults"
+  ],
+  "tail": "1 failed, 97 passed in 52.20s",
+  "secs": 54
+ },
+ {
+  "id": "T33-54",
+  "change": "_definition: the default lag is a day",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults"
+  ],
+  "tail": "1 failed, 97 passed in 42.08s",
+  "secs": 43
+ },
+ {
+  "id": "T33-55",
+  "change": "reader: a cohort ending the day before it starts is a cohort of 0 days",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-that-ends-before-it-starts]"
+  ],
+  "tail": "1 failed, 97 passed in 38.86s",
+  "secs": 40
+ },
+ {
+  "id": "T33-56",
+  "change": "reader: a cohort of 3 days is allowed",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-of-three-days]"
+  ],
+  "tail": "1 failed, 97 passed in 52.60s",
+  "secs": 56
+ },
+ {
+  "id": "T33-57",
+  "change": "reader: day and 7-day cohorts swapped",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 37,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "FAILED tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "FAILED tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_seven_day_cohorts_make_one_cell_per_window_and_a_week_of_age_is_7_days",
+   "FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows",
+   "FAILED tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "FAILED tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "FAILED tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "FAILED tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-before-and-only-one-from]",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[exactly-one-week-before]",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[exactly-one-week-from]",
+   "FAILED tests/test_cohorts.py::test_the_rates_and_interval_of_a_contrast_over_two_weeks_each_side",
+   "FAILED tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[a-segment]",
+   "FAILED tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[all]",
+   "FAILED tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "FAILED tests/test_cohorts.py::test_with_six_weeks_the_installs_have_an_onset_too",
+   "FAILED tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "FAILED tests/test_cohorts.py::test_seven_day_cohorts_give_the_change_and_no_timing",
+   "FAILED tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort",
+   "FAILED tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week",
+   "FAILED tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[six-weeks]",
+   "FAILED tests/test_retention_reader.py::test_a_table_of_seven_day_cohorts_is_a_week_grain_and_may_have_no_segment_column",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-seven-day-cohort-among-day-cohorts]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-day-cohort-among-seven-day-cohorts]"
+  ],
+  "tail": "37 failed, 61 passed in 68.38s (0:01:08)",
+  "secs": 70
+ },
+ {
+  "id": "T33-58",
+  "change": "reader: mixed cohort grains are not refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-seven-day-cohort-among-day-cohorts]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-day-cohort-among-seven-day-cohorts]"
+  ],
+  "tail": "2 failed, 96 passed in 64.49s (0:01:04)",
+  "secs": 67
+ },
+ {
+  "id": "T33-59",
+  "change": "reader: a blank retained is refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 29,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "FAILED tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "FAILED tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-one-high]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-absent]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "FAILED tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "FAILED tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[no-tile-observable-at-the-age]",
+   "FAILED tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast[two-weeks-no-event]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-blank-cell-before]",
+   "FAILED tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "FAILED tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "FAILED tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort",
+   "FAILED tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week",
+   "FAILED tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-blank-retained-is-a-missing-cell-not-zero]"
+  ],
+  "tail": "29 failed, 69 passed in 73.89s (0:01:13)",
+  "secs": 76
+ },
+ {
+  "id": "T33-60",
+  "change": "reader: a count may be negative",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-negative-retained]"
+  ],
+  "tail": "1 failed, 97 passed in 74.01s (0:01:14)",
+  "secs": 76
+ },
+ {
+  "id": "T33-61",
+  "change": "reader: a count may have any number of digits",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-count-of-sixteen-digits]"
+  ],
+  "tail": "1 failed, 97 passed in 72.32s (0:01:12)",
+  "secs": 74
+ },
+ {
+  "id": "T33-62",
+  "change": "reader: a month is an age unit",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[an-age_unit-that-is-not-day-or-week]"
+  ],
+  "tail": "1 failed, 97 passed in 63.73s (0:01:03)",
+  "secs": 65
+ },
+ {
+  "id": "T33-63",
+  "change": "reader: retained equal to cohort_size is refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-tile-of-nobody]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[no-installs-before]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[two-cells-of-one-row-are-two]"
+  ],
+  "tail": "5 failed, 93 passed in 91.85s (0:01:31)",
+  "secs": 94
+ },
+ {
+  "id": "T33-64",
+  "change": "reader: two segment columns that are not all are allowed",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]"
+  ],
+  "tail": "1 failed, 97 passed in 71.39s (0:01:11)",
+  "secs": 74
+ },
+ {
+  "id": "T33-65",
+  "change": "reader: every problem is kept, not the first 20",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_several_unreadable_cells_are_counted_and_the_first_twenty_are_kept"
+  ],
+  "tail": "1 failed, 97 passed in 92.62s (0:01:32)",
+  "secs": 98
+ },
+ {
+  "id": "T33-66",
+  "change": "reader: one problem is worded with the count",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 13,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-row-split-by-two-dimensions]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort_start-that-is-not-iso]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-that-ends-before-it-starts]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-cohort-of-three-days]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-seven-day-cohort-among-day-cohorts]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-day-cohort-among-seven-day-cohorts]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[an-age-with-a-decimal]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[an-age_unit-that-is-not-day-or-week]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-count-of-sixteen-digits]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-blank-cohort_size]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-in-retained]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-negative-retained]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[retained-above-its-cohort_size]"
+  ],
+  "tail": "13 failed, 85 passed in 58.80s",
+  "secs": 61
+ },
+ {
+  "id": "T33-67",
+  "change": "reader: a blank retained is read as 0",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 8,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-blank-cell-before]",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-blank-retained-is-a-missing-cell-not-zero]"
+  ],
+  "tail": "8 failed, 90 passed in 68.77s (0:01:08)",
+  "secs": 74
+ },
+ {
+  "id": "T33-68",
+  "change": "reader: line numbers one low",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[six-weeks]",
+   "FAILED tests/test_retention_reader.py::test_columns_come_in_any_order_and_a_row_splits_by_one_dimension"
+  ],
+  "tail": "3 failed, 95 passed in 65.19s (0:01:05)",
+  "secs": 67
+ },
+ {
+  "id": "T33-69",
+  "change": "cell_state: a blank cell is missing before its last day is looked at",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 7,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-early]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows"
+  ],
+  "tail": "7 failed, 91 passed in 58.20s",
+  "secs": 61
+ },
+ {
+  "id": "T33-70",
+  "change": "cell_state: the lag counted one day long",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 18,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-due]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-met]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[24h]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[a-week-age-is-7-days]",
+   "FAILED tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "FAILED tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "FAILED tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "FAILED tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]",
+   "FAILED tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[exactly-one-week-from]",
+   "FAILED tests/test_cohorts.py::test_the_rates_and_interval_of_a_contrast_over_two_weeks_each_side",
+   "FAILED tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[a-segment]",
+   "FAILED tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[all]"
+  ],
+  "tail": "18 failed, 80 passed in 63.63s (0:01:03)",
+  "secs": 70
+ },
+ {
+  "id": "T33-71",
+  "change": "cell_state: the lag counted one day short",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 7,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-short]",
+   "FAILED tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-provisional-cell-in-a-tile]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-provisional-cell-on-the-later-side]"
+  ],
+  "tail": "7 failed, 91 passed in 69.82s (0:01:09)",
+  "secs": 72
+ },
+ {
+  "id": "T33-72",
+  "change": "_View.window: a cell the file lacks is a zero",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "FAILED tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]",
+   "FAILED tests/test_cohorts.py::test_the_contrast_needs_every_cell_of_both_sides_observable_and_someone_in_each[a-cohort-absent-before]"
+  ],
+  "tail": "4 failed, 94 passed in 81.02s (0:01:21)",
+  "secs": 82
+ },
+ {
+  "id": "T33-73",
+  "change": "wilson: a cohort of no one is not refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_wilson_of_a_cohort_of_nobody_is_refused - ..."
+  ],
+  "tail": "1 failed, 97 passed in 36.67s",
+  "secs": 38
+ },
+ {
+  "id": "T33-74",
+  "change": "reader: a missing column is not refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-export-with-sizes-has-no-retained-count]",
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-only-export-names-the-first-missing-column]"
+  ],
+  "tail": "2 failed, 96 passed in 52.57s",
+  "secs": 54
+ },
+ {
+  "id": "T33-75",
+  "change": "reader: the missing columns are named in another order",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-only-export-names-the-first-missing-column]"
+  ],
+  "tail": "1 failed, 97 passed in 35.99s",
+  "secs": 37
+ },
+ {
+  "id": "T33-76",
+  "change": "reader: a row given twice is refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-duplicate-row-is-kept-twice]"
+  ],
+  "tail": "2 failed, 96 passed in 21.08s",
+  "secs": 22
+ },
+ {
+  "id": "T33-77",
+  "change": "reader: a cohort size that changes between ages is refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-cohort-size-that-changes-between-ages]"
+  ],
+  "tail": "5 failed, 93 passed in 23.22s",
+  "secs": 24
+ },
+ {
+  "id": "T33-78",
+  "change": "reader: an age the header does not declare is refused",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 30,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "FAILED tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "FAILED tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-one-high]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-absent]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-size-one-high]",
+   "FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "FAILED tests/test_cohorts.py::test_a_row_given_twice_counts_once_by_its_first_occurrence",
+   "FAILED tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "FAILED tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "FAILED tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]",
+   "FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[no-tile-observable-at-the-age]",
+   "FAILED tests/test_cohorts.py::test_an_event_without_a_whole_week_on_each_side_has_no_contrast[two-weeks-no-event]",
+   "FAILED tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "FAILED tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "FAILED tests/test_cohorts.py::test_the_cohort_size_is_read_from_the_first_row_of_the_cohort",
+   "FAILED tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week",
+   "FAILED tests/test_cohorts.py::test_a_segment_with_no_installs_in_the_base_week_has_no_change_to_report",
+   "FAILED tests/test_retention_reader.py::test_the_case_tables_are_read_row_for_row[two-weeks]",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-blank-retained-is-a-missing-cell-not-zero]",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[a-cohort-size-that-changes-between-ages]",
+   "FAILED tests/test_retention_reader.py::test_holes_and_duplicates_are_kept_for_the_checks_and_never_refused[an-age-the-header-does-not-declare]"
+  ],
+  "tail": "30 failed, 68 passed in 29.81s",
+  "secs": 31
+ },
+ {
+  "id": "T33-79",
+  "change": "event_contrast: a segment value the table lacks reads as the total",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_scope_that_is_not_all_or_one_segment_of_the_table_has_no_contrast[a-value-that-is-not-in-the-table]"
+  ],
+  "tail": "1 failed, 97 passed in 43.59s",
+  "secs": 45
+ },
+ {
+  "id": "T34-q1",
+  "change": "partial_window of a retention headline: a cell not yet observable is not_checkable and a provisional one failed (the two swapped)",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-day-not-yet-complete]",
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[within-the-lag]",
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-cell-not-yet-observable-outweighs-a-provisional-one]",
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]"
+  ],
+  "tail": "4 failed, 246 passed in 86.32s (0:01:26)",
+  "secs": 88
+ },
+ {
+  "id": "T34-q2",
+  "change": "partial_window reads age 1 and not the headline's first declared age",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]"
+  ],
+  "tail": "1 failed, 249 passed in 95.19s (0:01:35)",
+  "secs": 96
+ },
+ {
+  "id": "T34-q3",
+  "change": "rows_complete does not report a repeated retention row",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete"
+  ],
+  "tail": "1 failed, 249 passed in 111.66s (0:01:51)",
+  "secs": 113
+ },
+ {
+  "id": "T34-q4",
+  "change": "rows_complete reads the ages 1, 7 and 30 whatever the header declares",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 11,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "FAILED tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:7:D16-free-fail]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:20:D16-closed-fail]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:22:D13-contrast-pass]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:28:D15-pass]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:41:D19-hypothesis-pass]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:42:D19-hypothesis-pass]"
+  ],
+  "tail": "11 failed, 239 passed in 79.28s (0:01:19)",
+  "secs": 80
+ },
+ {
+  "id": "T34-q5",
+  "change": "rows_complete does not compare the cohort sizes of the ages of one cohort",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete"
+  ],
+  "tail": "1 failed, 249 passed in 71.09s (0:01:11)",
+  "secs": 74
+ },
+ {
+  "id": "T34-q6",
+  "change": "parts_sum_to_total reads the current and base windows only, never the older pair",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total"
+  ],
+  "tail": "1 failed, 249 passed in 38.40s",
+  "secs": 39
+ },
+ {
+  "id": "T34-q7",
+  "change": "an entry with no window (the contrast) is not withheld by a check that withholds W1",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry"
+  ],
+  "tail": "1 failed, 249 passed in 36.36s",
+  "secs": 37
+ },
+ {
+  "id": "T34-c1",
+  "change": "the segment_sum flag of a retention is withheld like the other retention entries",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-platform-that-does-not-add-up]"
+  ],
+  "tail": "1 failed, 249 passed in 37.30s",
+  "secs": 38
+ },
+ {
+  "id": "T34-c2",
+  "change": "a retention range that cannot be judged counts as a series look",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]"
+  ],
+  "tail": "3 failed, 247 passed in 42.46s",
+  "secs": 43
+ },
+ {
+  "id": "T34-c3",
+  "change": "the intervals of the older window count as looks",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]"
+  ],
+  "tail": "1 failed, 249 passed in 51.56s",
+  "secs": 52
+ },
+ {
+  "id": "T34-c4",
+  "change": "a contrast is exceeded only when its interval lies below 0",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]"
+  ],
+  "tail": "1 failed, 249 passed in 51.24s",
+  "secs": 52
+ },
+ {
+  "id": "T34-c5",
+  "change": "the installs of a rise are written with the days below the base week",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_a_rise_names_the_days_above_the_base_week_in_place_of_those_below_it"
+  ],
+  "tail": "1 failed, 249 passed in 36.90s",
+  "secs": 38
+ },
+ {
+  "id": "T34-c6",
+  "change": "a range written with no age key",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 246 passed in 36.12s",
+  "secs": 36
+ },
+ {
+  "id": "T34-c7",
+  "change": "the segment names include the splits of every age",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_brief_is_read_against_the_retention_change_and_names_one_segment"
+  ],
+  "tail": "1 failed, 249 passed in 34.54s",
+  "secs": 35
+ }
+]

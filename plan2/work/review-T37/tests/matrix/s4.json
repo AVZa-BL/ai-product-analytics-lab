@@ -1,0 +1,790 @@
+[
+ {
+  "id": "T36-0",
+  "change": "D10: one of the two effects is enough (both effects of a split no longer needed)",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:31:D10-effects-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 107.63s (0:01:47)",
+  "secs": 110
+ },
+ {
+  "id": "T36-1",
+  "change": "D10: the dimension need not be named",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-dimension-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 102.82s (0:01:42)",
+  "secs": 105
+ },
+ {
+  "id": "T36-2",
+  "change": "D10: `marginal` need not be written",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-marginal-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 90.23s (0:01:30)",
+  "secs": 94
+ },
+ {
+  "id": "T36-3",
+  "change": "D10: `audience` no longer asks for the shares",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Android grew.]",
+   "FAILED tests/test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The mix shift reached Android.]"
+  ],
+  "tail": "2 failed, 731 passed in 101.75s (0:01:41)",
+  "secs": 104
+ },
+ {
+  "id": "T36-4",
+  "change": "D10: `mix shift` no longer asks for the shares",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The mix shift reached Android.]"
+  ],
+  "tail": "1 failed, 732 passed in 96.13s (0:01:36)",
+  "secs": 98
+ },
+ {
+  "id": "T36-5",
+  "change": "D10: `shifted toward` no longer asks for the shares",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifted toward Android.]"
+  ],
+  "tail": "1 failed, 732 passed in 91.61s (0:01:31)",
+  "secs": 93
+ },
+ {
+  "id": "T36-6",
+  "change": "D10: `shifted toward` allowed for a share that stayed the same (<= made <)",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]"
+  ],
+  "tail": "1 failed, 732 passed in 77.42s (0:01:17)",
+  "secs": 80
+ },
+ {
+  "id": "T36-7",
+  "change": "D10: `shifted toward` allowed for a falling share (the sign test removed)",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:6:D10-fail]"
+  ],
+  "tail": "2 failed, 731 passed in 109.41s (0:01:49)",
+  "secs": 112
+ },
+ {
+  "id": "T36-8",
+  "change": "D10 reversal form: the rate terms of the segments are no longer exempt from seg",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "2 failed, 731 passed in 142.47s (0:02:22)",
+  "secs": 145
+ },
+ {
+  "id": "T36-9",
+  "change": "D10 reversal form: the direction word is read against the opposite sign",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:34:D10-reversal-direction-fail]",
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "3 failed, 730 passed in 131.08s (0:02:11)",
+  "secs": 132
+ },
+ {
+  "id": "T36-10",
+  "change": "D10 reversal form: stands whatever the reversal entry reads",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the reversal entry reads no]"
+  ],
+  "tail": "1 failed, 732 passed in 137.11s (0:02:17)",
+  "secs": 140
+ },
+ {
+  "id": "T36-11",
+  "change": "D10 reversal form: a segment's rate term need not be cited",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:33:D10-reversal-terms-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 153.84s (0:02:33)",
+  "secs": 157
+ },
+ {
+  "id": "T36-12",
+  "change": "D19: the definition entry need not be cited",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:5:D10-fail]"
+  ],
+  "tail": "2 failed, 731 passed in 134.17s (0:02:14)",
+  "secs": 137
+ },
+ {
+  "id": "T36-13",
+  "change": "D19: two ages allowed",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 111.38s (0:01:51)",
+  "secs": 120
+ },
+ {
+  "id": "T36-14",
+  "change": "D19: the age may be written N-day",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:21:D19-binding-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 110.17s (0:01:50)",
+  "secs": 112
+ },
+ {
+  "id": "T36-15",
+  "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py",
+   "tests/test_verify_claims.py",
+   "tests/test_verify_binding.py",
+   "tests/test_event_frames.py"
+  ],
+  "nfailed": 6,
+  "failed": [
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]"
+  ],
+  "tail": "6 failed, 1072 passed in 150.06s (0:02:30)",
+  "secs": 152
+ },
+ {
+  "id": "T36-16",
+  "change": "F5: the retention from the event is not read against rate_from",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate from the event]"
+  ],
+  "tail": "1 failed, 732 passed in 83.12s (0:01:23)",
+  "secs": 85
+ },
+ {
+  "id": "T36-17",
+  "change": "F5: the retention before it is not read against rate_before",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate before it]"
+  ],
+  "tail": "1 failed, 732 passed in 54.97s",
+  "secs": 56
+ },
+ {
+  "id": "T36-18",
+  "change": "F5: the days of a side are not read against days_each_side",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the days a side]"
+  ],
+  "tail": "1 failed, 732 passed in 48.82s",
+  "secs": 50
+ },
+ {
+  "id": "T36-19",
+  "change": "F5: `day` and `days` are not told apart",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[day after a figure above 1]"
+  ],
+  "tail": "1 failed, 732 passed in 73.96s (0:01:13)",
+  "secs": 75
+ },
+ {
+  "id": "T36-20",
+  "change": "F5: the date is not read against the event",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the date of the event]"
+  ],
+  "tail": "1 failed, 732 passed in 63.76s (0:01:03)",
+  "secs": 65
+ },
+ {
+  "id": "T36-21",
+  "change": "F5: the series is not read against the contrast",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the series]"
+  ],
+  "tail": "1 failed, 732 passed in 67.11s (0:01:07)",
+  "secs": 68
+ },
+ {
+  "id": "T36-22",
+  "change": "F5: the age is not read against the contrast entry",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the age]"
+  ],
+  "tail": "1 failed, 732 passed in 91.99s (0:01:31)",
+  "secs": 94
+ },
+ {
+  "id": "T36-23",
+  "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 9,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-none]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-statement]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-statement]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:15:D13-fail]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:40:D13-clause-fail]"
+  ],
+  "tail": "9 failed, 724 passed in 78.10s (0:01:18)",
+  "secs": 79
+ },
+ {
+  "id": "T36-24",
+  "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]"
+  ],
+  "tail": "1 failed, 732 passed in 64.52s (0:01:04)",
+  "secs": 65
+ },
+ {
+  "id": "T36-25",
+  "change": "installs clause: a ledger with no installs entry allows the daily clause",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]"
+  ],
+  "tail": "3 failed, 730 passed in 58.39s",
+  "secs": 59
+ },
+ {
+  "id": "T36-26",
+  "change": "installs clause: the installs of every segment count, not those of the frames' series",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]"
+  ],
+  "tail": "2 failed, 731 passed in 35.56s",
+  "secs": 36
+ },
+ {
+  "id": "T36-27",
+  "change": "words: the mix and rate class is not read",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 12,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D10-mixrate-fail]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no rate effect]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:pure rate change]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:pure mix]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:pure]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:purely]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:entirely]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:solely]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:merely]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:only in the mix]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:not in what players do]"
+  ],
+  "tail": "12 failed, 721 passed in 30.75s",
+  "secs": 31
+ },
+ {
+  "id": "T36-28",
+  "change": "words: the mix and rate class is read after the compounds are removed",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no rate effect]"
+  ],
+  "tail": "2 failed, 731 passed in 35.79s",
+  "secs": 36
+ },
+ {
+  "id": "T36-29",
+  "change": "words: the mix and rate class is read in every sentence, not only one that cites an effect",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:46:D10-no-effect-pass]"
+  ],
+  "tail": "1 failed, 732 passed in 29.94s",
+  "secs": 30
+ },
+ {
+  "id": "T36-30",
+  "change": "words: the reversal form is not a registered phrase (`both` is a quantifier in it)",
+  "tests": [
+   "tests/test_retention_replay.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "1 failed, 1 passed in 25.00s",
+  "secs": 25
+ },
+ {
+  "id": "T36-31",
+  "change": "words: `binomial noise only` is not a registered phrase (`noise` is refused in it)",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "2 failed, 731 passed in 44.93s",
+  "secs": 46
+ },
+ {
+  "id": "T36-32",
+  "change": "words: `distinguishable from sampling noise` is not a registered phrase",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "2 failed, 731 passed in 42.19s",
+  "secs": 43
+ },
+ {
+  "id": "T36-33",
+  "change": "D19 `distinguishable`: `binomial noise only` need not stand in the sentence",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-binomial-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 30.60s",
+  "secs": 31
+ },
+ {
+  "id": "T36-34",
+  "change": "D19 `distinguishable`: the interval entries need not be cited",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-interval-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 34.07s",
+  "secs": 35
+ },
+ {
+  "id": "T36-35",
+  "change": "D19 `distinguishable`: the looks entries need not be cited",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-looks-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 29.35s",
+  "secs": 30
+ },
+ {
+  "id": "T36-36",
+  "change": "D19 `distinguishable`: allowed beside a contrast",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:38:D19w-contrast-fail]"
+  ],
+  "tail": "1 failed, 732 passed in 27.89s",
+  "secs": 28
+ },
+ {
+  "id": "T36-37",
+  "change": "D19: `cohort quality` and `the release hit everyone` refused in every kind",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:41:D19-hypothesis-pass]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:42:D19-hypothesis-pass]"
+  ],
+  "tail": "2 failed, 731 passed in 26.59s",
+  "secs": 27
+ },
+ {
+  "id": "T36-38",
+  "change": "D19: `cohort quality` and `the release hit everyone` allowed in every kind",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:cohort quality]",
+   "FAILED tests/test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:the release hit everyone]"
+  ],
+  "tail": "2 failed, 731 passed in 29.94s",
+  "secs": 31
+ },
+ {
+  "id": "T36-39",
+  "change": "D8: `K of M looks exceeded` still needs a range entry",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D19-lifecycle-pass]",
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "2 failed, 731 passed in 27.77s",
+  "secs": 28
+ },
+ {
+  "id": "T36-40",
+  "change": "D8: `K of M looks exceeded` stands with the looks m alone",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py",
+   "tests/test_verify_claims.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+   "FAILED tests/test_verify_claims.py::test_a_looks_phrase_needs_an_entry_of_the_series_of_its_own_segment"
+  ],
+  "tail": "2 failed, 907 passed in 29.84s",
+  "secs": 31
+ },
+ {
+  "id": "T36-41",
+  "change": "harness: a ledger recipe keeps the gates of the base fixture",
+  "tests": [
+   "tests/test_harness.py",
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:24:D8-fail]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:25:D16-order-pass]"
+  ],
+  "tail": "3 failed, 746 passed in 31.92s",
+  "secs": 32
+ },
+ {
+  "id": "T36-42",
+  "change": "harness: the gate entries of the ledger are not written again after a recipe",
+  "tests": [
+   "tests/test_harness.py",
+   "tests/test_retention_words.py",
+   "tests/test_rules.py",
+   "tests/test_each_form.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error"
+  ],
+  "tail": "1 failed, 748 passed in 29.86s",
+  "secs": 30
+ },
+ {
+  "id": "T36-43",
+  "change": "prompt: the reversal form is not taught as written",
+  "tests": [
+   "tests/test_retention_words.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_prompt_teaches_the_age_the_definition_and_the_two_effects"
+  ],
+  "tail": "1 failed, 23 passed in 18.79s",
+  "secs": 19
+ }
+]

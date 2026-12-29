@@ -1,0 +1,67 @@
+[
+ {
+  "id": "T36-23",
+  "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 7,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-none]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-statement]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-none]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-statement]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]"
+  ],
+  "tail": "7 failed, 225 passed in 23.52s",
+  "secs": 24
+ },
+ {
+  "id": "T36-24",
+  "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]"
+  ],
+  "tail": "1 failed, 231 passed in 24.70s",
+  "secs": 25
+ },
+ {
+  "id": "T36-25",
+  "change": "installs clause: a ledger with no installs entry allows the daily clause",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+   "FAILED tests/test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]",
+   "FAILED tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[frames:1:D13-pass]"
+  ],
+  "tail": "3 failed, 229 passed in 22.63s",
+  "secs": 23
+ },
+ {
+  "id": "T36-26",
+  "change": "installs clause: the installs of every segment count, not those of the frames' series",
+  "tests": [
+   "tests/test_retention_words.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+   "FAILED tests/test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[daily]"
+  ],
+  "tail": "2 failed, 230 passed in 23.06s",
+  "secs": 23
+ }
+]

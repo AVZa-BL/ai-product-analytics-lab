@@ -1,0 +1,85 @@
+[dist-pass] want pass got pass
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+[dist-notdist-interval-excludes-zero] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+[dist-no-binomial] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+      - D19 distinguishable from sampling noise: it needs `binomial noise only` in the sentence
+[dist-no-interval-cite] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+      - D2 figure: -3.92 is not -0.020846 (E67), 0 (E299), 7 (E196), 3 (E197) at the stated rounding; it is a figure of E296, which the sentence does not cite; cite that entry, o
+      - D2 figure: -0.24 pp is not -0.020846 (E67), 0 (E299), 7 (E196), 3 (E197) at the stated rounding; it is a figure of E297, which the sentence does not cite; cite that entry
+      - D2 figure: 95% is not -0.020846 (E67), 0 (E299), 7 (E196), 3 (E197) at the stated rounding; it is a figure of E298, which the sentence does not cite; cite that entry, or 
+      - D19 distinguishable from sampling noise: it needs the interval entries cited (interval_level, newcombe_high, newcombe_low not cited)
+[dist-no-k] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+      - D2 figure: 3 is not -0.020846 (E67), 0 (E299), -0.039204 (E296), -0.002390 (E297) and 2 more at the stated rounding; it is a figure of E2, which the sentence does not cit
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+      - D19 distinguishable from sampling noise: it needs the looks entries k and m cited
+[dist-no-m] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+      - D2 figure: 7 is not -0.020846 (E67), 0 (E299), -0.039204 (E296), -0.002390 (E297) and 2 more at the stated rounding; it is a figure of E30, which the sentence does not ci
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+      - D19 distinguishable from sampling noise: it needs the looks entries k and m cited
+[dist-no-looks-no-phrase] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level).
+      - D19 distinguishable from sampling noise: it needs the looks entries k and m cited
+[dist-k-m-swapped] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 7 of 3 looks exceeded).
+[dist-k-m-wrong] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 4 of 7 looks exceeded).
+      - D2 figure: 4 is not -0.020846 (E67), 0 (E299), -0.039204 (E296), -0.002390 (E297) and 3 more at the stated rounding; it is a figure of E21, which the sentence does not ci
+[dist-chance] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is distinguishable from chance (Newcombe interval -3.92 to -0.24 pp at the 95% level).
+[dist-beyond-sampling-error] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs lies beyond sampling error (Newcombe interval -3.92 to -0.24 pp at the 95% level).
+[dist-statistically] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs is statistically distinguishable (Newcombe interval -3.92 to -0.24 pp at the 95% level).
+[dist-excludes-zero] want fail got pass   <<<<<< FALSE PASS
+    The Newcombe interval of -3.92 to -0.24 pp for D1 retention of installs excludes zero at the 95% level.
+[dist-indist] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is indistinguishable from sampling noise (binomial noise only).
+      - D8 noise word ('noise') is refused: write the figure and where it stands among the earlier changes, not what kind of result it is
+[dist-notdist-no-binomial] want fail got fail
+    The change of -2.08 pp in D1 retention of installs is not distinguishable from sampling noise.
+      - D19 distinguishable from sampling noise: it needs `binomial noise only` in the sentence
+[seg-dist-iOS-interval-includes-0] want fail got pass   <<<<<< FALSE PASS
+    The change of +1.51 pp in iOS D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded).
+[seg-notdist-iOS-ok] want pass got pass
+    The change of +1.51 pp in iOS D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded).
+[seg-dist-iOS-total-interval] want fail got pass   <<<<<< FALSE PASS
+    The change of +1.51 pp in iOS D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).
+[looks-pass] want pass got pass
+    The change of -2.08 pp in D1 retention of installs is not clear: 3 of 7 looks exceeded.
+[looks-m-only] want fail got fail
+    The change of -2.08 pp in D1 retention of installs came after 3 of 7 looks exceeded.
+      - D2 figure: 3 is not -0.020846 (E67), 0 (E299), 7 (E196) at the stated rounding; it is a figure of E2, which the sentence does not cite; cite that entry, or change the num
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+      - D6 time word ('after') needs an ISO date in the sentence: write the date the cited entry holds
+[looks-k-only] want fail got fail
+    The change of -2.08 pp in D1 retention of installs: 3 of 7 looks exceeded.
+      - D2 figure: 7 is not -0.020846 (E67), 0 (E299), 3 (E197) at the stated rounding; it is a figure of E30, which the sentence does not cite; cite that entry, or change the nu
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+[looks-swapped] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs: 7 of 3 looks exceeded.
+[looks-m-series] want fail got fail
+    The change of -2.08 pp in D1 retention of installs: 3 of 4 looks exceeded.
+      - D8 range phrase form: '3 of 4 looks exceeded' needs an entry of the `range` family of the declared series cited
+[looks-4of7] want fail got fail
+    The change of -2.08 pp in D1 retention of installs: 4 of 7 looks exceeded.
+      - D2 figure: 4 is not -0.020846 (E67), 0 (E299), 7 (E196), 3 (E197) at the stated rounding; it is a figure of E21, which the sentence does not cite; cite that entry, or cha
+[looks-no-cites] want fail got fail
+    The change of -2.08 pp in D1 retention of installs: 3 of 7 looks exceeded.
+      - D2 figure: 3 is not -0.020846 (E67), 0 (E299) at the stated rounding; it is a figure of E2, which the sentence does not cite; cite that entry, or change the number
+      - D2 figure: 7 is not -0.020846 (E67), 0 (E299) at the stated rounding; it is a figure of E30, which the sentence does not cite; cite that entry, or change the number
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+[looks-with-range-and-m] want pass? got fail   <<<<<< FALSE FAIL
+    The change of -2.08 pp in D1 retention of installs: 3 of 7 looks exceeded.
+      - D2 figure: 3 is not -0.020846 (E67), 0 (E299), 7 (E196), 0 (E191) at the stated rounding; it is a figure of E2, which the sentence does not cite; cite that entry, or chan
+      - D5 family not allowed: E191 is a range entry, which where does not cite; it cites split, funnel, retention, installs, lifecycle, movement, window, looks, check
+      - D8 range phrase form: '3 of 7 looks exceeded' needs an entry of the `range` family of the declared series cited
+[looks-paraphrase] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs exceeded the interval on 3 of 7 looks.
+[looks-the] want fail got pass   <<<<<< FALSE PASS
+    The change of -2.08 pp in D1 retention of installs: 3 of the 7 looks exceeded.
+[28, 12]

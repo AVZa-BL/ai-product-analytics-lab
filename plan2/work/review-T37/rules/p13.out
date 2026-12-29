@@ -1,0 +1,51 @@
+[f4-pass] want pass got pass
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-days-6of7] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-days-2of14] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-days-7of14] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-days-11of7] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-days-7of6] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[inst-pct-11-pct] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D2 figure: 12.07% is not 4 (E255), 6 (E283), 14 (E25), 2 (E278) and 7 more at the stated rounding; quote the figure as the evidence writes it
+[inst-rose-above] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D2 direction: 'rose' reads 49.40% as a rise, but E340 holds -49.40, which is a fall; write the word that agrees with the sign (fell for a negative figure, rose for a posi
+[inst-fell-above] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D13 installs clause: the filter's third clause is the installs statement (`<series> installs fell <x>% and were below the same weekday of the base week on <d> of the <w> 
+[inst-android] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D5 text names a segment that is not the declared one: Android; the sentence declares platform=iOS
+[inst-date-off] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D2 period token: 2026-11-24 is not 2026-11-19 (E217), 2026-09-17 (E286), 2026-11-26 (E286), 2026-11-23 (E341); it is a figure of E336, which the sentence does not cite; c
+[inst-date-W0] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D2 period token: 2026-11-16 is not 2026-11-19 (E217), 2026-09-17 (E286), 2026-11-26 (E286), 2026-11-23 (E341); it is a figure of E2, which the sentence does not cite; cit
+[inst-1of1] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+[where-pass] want pass got pass
+    iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.
+[where-6of7] want fail got fail
+    iOS installs fell 49.40% and were below the same weekday of the base week on 6 of the 7 days, first on 2026-11-23.
+      - D2 figure: 6 is not -49.40 (E340), 7 (E342), 7 (E43) at the stated rounding; it is a figure of E32, which the sentence does not cite; cite that entry, or change the numbe
+[where-7of7swap-14] want fail got fail
+    iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 14 days, first on 2026-11-23.
+      - D2 figure: 14 is not -49.40 (E340), 7 (E342), 7 (E43) at the stated rounding; it is a figure of E25, which the sentence does not cite; cite that entry, or change the numb
+[where-0of7] want fail got fail
+    iOS installs fell 49.40% and were below the same weekday of the base week on 0 of the 7 days, first on 2026-11-23.
+      - D2 figure: 0 is not -49.40 (E340), 7 (E342), 7 (E43) at the stated rounding; it is a figure of E17, which the sentence does not cite; cite that entry, or change the numbe
+[where-rose-above-where] want fail got fail
+    iOS installs rose 49.40% and were above the same weekday of the base week on 7 of the 7 days, first on 2026-11-23.
+      - D2 direction: 'rose' reads 49.40% as a rise, but E340 holds -49.40, which is a fall; write the word that agrees with the sign (fell for a negative figure, rose for a posi
+[f4-days-12-of-14] want fail got fail
+    iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at leas
+      - D13 frame slot: the days with at least that many writes 14, but E281 reads 11
+      - D13 frame slot: the days checked writes 11, but E282 reads 14
+[19, 6]

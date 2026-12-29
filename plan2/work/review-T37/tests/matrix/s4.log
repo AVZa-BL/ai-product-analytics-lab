@@ -1,0 +1,44 @@
+T36-0 FAILS 1 1 failed, 732 passed in 107.63s (0:01:47)
+T36-1 FAILS 1 1 failed, 732 passed in 102.82s (0:01:42)
+T36-2 FAILS 1 1 failed, 732 passed in 90.23s (0:01:30)
+T36-3 FAILS 2 2 failed, 731 passed in 101.75s (0:01:41)
+T36-4 FAILS 1 1 failed, 732 passed in 96.13s (0:01:36)
+T36-5 FAILS 1 1 failed, 732 passed in 91.61s (0:01:31)
+T36-6 FAILS 1 1 failed, 732 passed in 77.42s (0:01:17)
+T36-7 FAILS 2 2 failed, 731 passed in 109.41s (0:01:49)
+T36-8 FAILS 2 2 failed, 731 passed in 142.47s (0:02:22)
+T36-9 FAILS 3 3 failed, 730 passed in 131.08s (0:02:11)
+T36-10 FAILS 1 1 failed, 732 passed in 137.11s (0:02:17)
+T36-11 FAILS 1 1 failed, 732 passed in 153.84s (0:02:33)
+T36-12 FAILS 2 2 failed, 731 passed in 134.17s (0:02:14)
+T36-13 FAILS 1 1 failed, 732 passed in 111.38s (0:01:51)
+T36-14 FAILS 1 1 failed, 732 passed in 110.17s (0:01:50)
+T36-15 FAILS 6 6 failed, 1072 passed in 150.06s (0:02:30)
+T36-16 FAILS 1 1 failed, 732 passed in 83.12s (0:01:23)
+T36-17 FAILS 1 1 failed, 732 passed in 54.97s
+T36-18 FAILS 1 1 failed, 732 passed in 48.82s
+T36-19 FAILS 1 1 failed, 732 passed in 73.96s (0:01:13)
+T36-20 FAILS 1 1 failed, 732 passed in 63.76s (0:01:03)
+T36-21 FAILS 1 1 failed, 732 passed in 67.11s (0:01:07)
+T36-22 FAILS 1 1 failed, 732 passed in 91.99s (0:01:31)
+T36-23 FAILS 9 9 failed, 724 passed in 78.10s (0:01:18)
+T36-24 FAILS 1 1 failed, 732 passed in 64.52s (0:01:04)
+T36-25 FAILS 3 3 failed, 730 passed in 58.39s
+T36-26 FAILS 2 2 failed, 731 passed in 35.56s
+T36-27 FAILS 12 12 failed, 721 passed in 30.75s
+T36-28 FAILS 2 2 failed, 731 passed in 35.79s
+T36-29 FAILS 1 1 failed, 732 passed in 29.94s
+T36-30 FAILS 1 1 failed, 1 passed in 25.00s
+T36-31 FAILS 2 2 failed, 731 passed in 44.93s
+T36-32 FAILS 2 2 failed, 731 passed in 42.19s
+T36-33 FAILS 1 1 failed, 732 passed in 30.60s
+T36-34 FAILS 1 1 failed, 732 passed in 34.07s
+T36-35 FAILS 1 1 failed, 732 passed in 29.35s
+T36-36 FAILS 1 1 failed, 732 passed in 27.89s
+T36-37 FAILS 2 2 failed, 731 passed in 26.59s
+T36-38 FAILS 2 2 failed, 731 passed in 29.94s
+T36-39 FAILS 2 2 failed, 731 passed in 27.77s
+T36-40 FAILS 2 2 failed, 907 passed in 29.84s
+T36-41 FAILS 3 3 failed, 746 passed in 31.92s
+T36-42 FAILS 1 1 failed, 748 passed in 29.86s
+T36-43 FAILS 1 1 failed, 23 passed in 18.79s

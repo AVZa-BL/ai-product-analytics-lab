@@ -1,0 +1,131 @@
+[
+ {
+  "id": "T33-8",
+  "change": "wilson: one-sided z for the level",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 34.17s",
+  "secs": 35
+ },
+ {
+  "id": "T33-9",
+  "change": "wilson: centre shift z^2/n instead of z^2/2n",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 31.35s",
+  "secs": 32
+ },
+ {
+  "id": "T33-10",
+  "change": "wilson: half-width without the z^2/4n^2 term",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 34.61s",
+  "secs": 40
+ },
+ {
+  "id": "T33-11",
+  "change": "newcombe: base's lower distance in the lower bound",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 31.86s",
+  "secs": 33
+ },
+ {
+  "id": "T33-12",
+  "change": "segment_level: m_seg + 1 comparisons",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "3 failed, 37 passed in 32.28s",
+  "secs": 38
+ },
+ {
+  "id": "T33-36",
+  "change": "event_contrast: the interval with before as current",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger"
+  ],
+  "tail": "2 failed, 38 passed in 34.43s",
+  "secs": 35
+ },
+ {
+  "id": "T33-35",
+  "change": "event_contrast: the change taken backwards",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger"
+  ],
+  "tail": "2 failed, 38 passed in 31.75s",
+  "secs": 35
+ },
+ {
+  "id": "T33-6",
+  "change": "wilson: no exact 0 for x = 0",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 30.06s",
+  "secs": 30
+ },
+ {
+  "id": "T33-7",
+  "change": "wilson: no exact 1 for x = n",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 28.26s",
+  "secs": 31
+ }
+]

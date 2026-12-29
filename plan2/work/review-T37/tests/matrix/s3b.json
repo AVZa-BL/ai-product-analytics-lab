@@ -1,0 +1,797 @@
+[
+ {
+  "id": "T34-d1",
+  "change": "the installs are looked at in the direction opposite to the headline's change",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 6,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "FAILED tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "tail": "6 failed, 34 passed in 34.40s",
+  "secs": 35
+ },
+ {
+  "id": "T34-d2",
+  "change": "the cells of the older window are never made",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag"
+  ],
+  "tail": "1 failed, 39 passed in 32.51s",
+  "secs": 33
+ },
+ {
+  "id": "T34-d3",
+  "change": "a retention headline gets event contrasts too",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation"
+  ],
+  "tail": "1 failed, 39 passed in 38.66s",
+  "secs": 39
+ },
+ {
+  "id": "T34-d4",
+  "change": "the retention split counts an equal row twice",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[a-row-given-twice]"
+  ],
+  "tail": "1 failed, 39 passed in 37.38s",
+  "secs": 41
+ },
+ {
+  "id": "T34-d5",
+  "change": "the retention split counts cells that are not observable",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]"
+  ],
+  "tail": "1 failed, 39 passed in 44.65s",
+  "secs": 46
+ },
+ {
+  "id": "T34-d6",
+  "change": "the retention split of 7-day cohorts counts cohorts that are none of the three windows",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 40.70s",
+  "secs": 42
+ },
+ {
+  "id": "T34-d7",
+  "change": "a retention range with fewer than two tiles raises instead of being unjudged",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+   "FAILED tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[the-headline-age-of-a-retention-run]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]"
+  ],
+  "tail": "3 failed, 37 passed in 33.71s",
+  "secs": 37
+ },
+ {
+  "id": "T34-d8",
+  "change": "the premise reads the change of the last declared age and not the first",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 36.47s",
+  "secs": 37
+ },
+ {
+  "id": "T34-d9",
+  "change": "the retention split takes a blank cell as a row",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 34.18s",
+  "secs": 35
+ },
+ {
+  "id": "T34-g1",
+  "change": "retention_no_history names n_min and not n_min + 2 weeks",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]"
+  ],
+  "tail": "1 failed, 39 passed in 38.24s",
+  "secs": 39
+ },
+ {
+  "id": "T34-g2",
+  "change": "retention_no_history is given for any range that is not beyond all, a withheld one too",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]"
+  ],
+  "tail": "1 failed, 39 passed in 31.58s",
+  "secs": 32
+ },
+ {
+  "id": "T34-g3",
+  "change": "cells_not_observable leaves out the provisional cells",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]"
+  ],
+  "tail": "1 failed, 39 passed in 32.18s",
+  "secs": 33
+ },
+ {
+  "id": "T34-g4",
+  "change": "the headline's range is read from the range of any age",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 29.69s",
+  "secs": 30
+ },
+ {
+  "id": "T34-g5",
+  "change": "the splits of the ages of one dimension are merged for the blockers",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]"
+  ],
+  "tail": "1 failed, 39 passed in 35.22s",
+  "secs": 36
+ },
+ {
+  "id": "T34-g6",
+  "change": "segment_sum_failed names the dimensions whose rows do add up",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-adds-up]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-platform-that-does-not-add-up]"
+  ],
+  "tail": "2 failed, 38 passed in 40.71s",
+  "secs": 42
+ },
+ {
+  "id": "T34-t1",
+  "change": "the onset lines take the series of a retention too",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "1 failed, 39 passed in 47.56s",
+  "secs": 49
+ },
+ {
+  "id": "T34-t2",
+  "change": "the movement table puts a rate and a count in one table",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 39.28s",
+  "secs": 40
+ },
+ {
+  "id": "T34-t3",
+  "change": "a retention split is printed with no line of its metric and age",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "1 failed, 39 passed in 45.78s",
+  "secs": 46
+ },
+ {
+  "id": "T34-t4",
+  "change": "an interval with one withheld end is printed with its figure",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 54.44s",
+  "secs": 56
+ },
+ {
+  "id": "T34-r1",
+  "change": "the installs section is written for a run with no retention table",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 0,
+  "failed": [],
+  "tail": "40 passed in 42.91s",
+  "secs": 46
+ },
+ {
+  "id": "T34-g7",
+  "change": "retention_no_history is given for a range that can be judged and not for one that cannot",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[six-weeks-have-history]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]"
+  ],
+  "tail": "3 failed, 37 passed in 50.49s",
+  "secs": 52
+ },
+ {
+  "id": "T34-g8",
+  "change": "cells_not_observable counts every cell of the table, observable or not",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-has-every-cell]"
+  ],
+  "tail": "1 failed, 39 passed in 52.26s",
+  "secs": 60
+ },
+ {
+  "id": "T34-q9",
+  "change": "the partial_window of an additive headline reads the retention table",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_partial_window_of_an_additive_headline_does_not_read_the_table",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-range-that-a-failed-check-withheld-says-nothing]",
+   "FAILED tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohort-is-not-yet-observable]",
+   "FAILED tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry"
+  ],
+  "tail": "4 failed, 36 passed in 33.78s",
+  "secs": 34
+ },
+ {
+  "id": "T34-cl1",
+  "change": "the command has no --retention flag",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "tail": "1 failed, 39 passed in 48.22s",
+  "secs": 49
+ },
+ {
+  "id": "T34-e1",
+  "change": "an age whose cells are not yet observable is compared from the cohorts that are there",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[in-a-dau-run]"
+  ],
+  "tail": "1 failed, 39 passed in 48.42s",
+  "secs": 49
+ },
+ {
+  "id": "T34-e2",
+  "change": "the headline age of a retention run is left out when its cells are not yet observable",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+   "FAILED tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[the-headline-age-of-a-retention-run]"
+  ],
+  "tail": "2 failed, 38 passed in 52.38s",
+  "secs": 57
+ },
+ {
+  "id": "T34-x1",
+  "change": "a declared age that the file holds no row of is read as a table with unreached cells",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_an_age_that_the_header_declares_and_the_file_has_no_row_of_is_refused"
+  ],
+  "tail": "1 failed, 39 passed in 43.29s",
+  "secs": 44
+ },
+ {
+  "id": "T35-0",
+  "change": "the interval decides before the point estimate: an opposite sign with an interval that contains zero is not does_not_fit",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]",
+   "FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention"
+  ],
+  "tail": "3 failed, 54 passed in 112.95s (0:01:52)",
+  "secs": 114
+ },
+ {
+  "id": "T35-1",
+  "change": "an interval whose low end is exactly 0 excludes zero",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-at-zero]"
+  ],
+  "tail": "1 failed, 56 passed in 80.34s (0:01:20)",
+  "secs": 81
+ },
+ {
+  "id": "T35-2",
+  "change": "an interval whose high end is exactly 0 excludes zero",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-at-zero]"
+  ],
+  "tail": "1 failed, 56 passed in 95.76s (0:01:35)",
+  "secs": 96
+ },
+ {
+  "id": "T35-3",
+  "change": "a provisional cell is read like an observable one",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]"
+  ],
+  "tail": "1 failed, 56 passed in 86.06s (0:01:26)",
+  "secs": 87
+ },
+ {
+  "id": "T35-4",
+  "change": "the same-sign state is given to the opposite sign",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 11,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]",
+   "FAILED tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "FAILED tests/test_gate_states_retention.py::test_each_event_of_the_six_week_table_reads_its_own_contrast",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-excluding-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-just-under-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-just-over-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-and-a-down-contrast]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-excluding-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits",
+   "FAILED tests/test_gate_states_retention.py::test_a_fall_of_retention_that_is_a_day_not_yet_over_is_no_finding"
+  ],
+  "tail": "11 failed, 46 passed in 92.04s (0:01:32)",
+  "secs": 93
+ },
+ {
+  "id": "T35-5",
+  "change": "a change in points is printed without its sign",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "FAILED tests/test_gate_states_retention.py::test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+   "FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention"
+  ],
+  "tail": "3 failed, 54 passed in 94.70s (0:01:34)",
+  "secs": 96
+ },
+ {
+  "id": "T35-6",
+  "change": "the last cohort day of the contrast is one day late",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 8,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-excluding-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-just-under-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-just-over-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-and-a-down-contrast]",
+   "FAILED tests/test_gate_states_retention.py::test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval"
+  ],
+  "tail": "8 failed, 49 passed in 85.33s (0:01:25)",
+  "secs": 86
+ },
+ {
+  "id": "T35-7",
+  "change": "a scope the table has no column of is told as too few comparable days",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-dimension-the-table-lacks]",
+   "FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-crossed-scope]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-segment-the-table-lacks]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]"
+  ],
+  "tail": "4 failed, 53 passed in 68.96s (0:01:08)",
+  "secs": 75
+ },
+ {
+  "id": "T35-8",
+  "change": "a run with no retention table is told as too few comparable days",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[no-retention-table]"
+  ],
+  "tail": "1 failed, 56 passed in 71.23s (0:01:11)",
+  "secs": 72
+ },
+ {
+  "id": "T35-9",
+  "change": "the share floor of the rate term is exclusive",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-by-the-floor]"
+  ],
+  "tail": "2 failed, 55 passed in 75.60s (0:01:15)",
+  "secs": 76
+ },
+ {
+  "id": "T35-10",
+  "change": "the sign of the rate term against the net change is turned round",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-by-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_the_rate_terms_of_the_retention_headline_of_the_case"
+  ],
+  "tail": "3 failed, 54 passed in 72.44s (0:01:12)",
+  "secs": 73
+ },
+ {
+  "id": "T35-11",
+  "change": "the move floor of the installs is exclusive",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-by-the-floor]"
+  ],
+  "tail": "1 failed, 56 passed in 67.22s (0:01:07)",
+  "secs": 69
+ },
+ {
+  "id": "T35-12",
+  "change": "the lifecycle is read before the installs of the whole",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[the-total]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]"
+  ],
+  "tail": "5 failed, 52 passed in 68.82s (0:01:08)",
+  "secs": 70
+ },
+ {
+  "id": "T35-13",
+  "change": "a rise of the installs is worded as days below the base week",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-rise]"
+  ],
+  "tail": "1 failed, 56 passed in 68.14s (0:01:08)",
+  "secs": 69
+ },
+ {
+  "id": "T35-14",
+  "change": "the final text gives the gate line's wording of the installs",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-fall]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-rise]"
+  ],
+  "tail": "3 failed, 54 passed in 71.87s (0:01:11)",
+  "secs": 72
+ },
+ {
+  "id": "T35-15",
+  "change": "a retention headline is read from the rate change and a count headline from the rate term",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 14,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-excluding-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[down-containing-zero]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]",
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-segment-the-table-lacks]",
+   "FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-just-under-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-by-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[up-just-under-the-floor]",
+   "FAILED tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[no-rate-term]",
+   "FAILED tests/test_gate_states_retention.py::test_the_rate_terms_of_the_retention_headline_of_the_case",
+   "FAILED tests/test_gate_states_retention.py::test_a_cohort_step_and_a_period_step_leave_the_same_entries_and_the_same_fits",
+   "FAILED tests/test_gate_states_retention.py::test_a_fall_of_retention_that_is_a_day_not_yet_over_is_no_finding"
+  ],
+  "tail": "14 failed, 43 passed in 67.74s (0:01:07)",
+  "secs": 68
+ },
+ {
+  "id": "T35-16",
+  "change": "the cell of a segment is read as settled whatever its state",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]"
+  ],
+  "tail": "1 failed, 56 passed in 62.16s (0:01:02)",
+  "secs": 63
+ },
+ {
+  "id": "T35-17",
+  "change": "an event reads the contrast of any event",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_each_event_of_the_six_week_table_reads_its_own_contrast"
+  ],
+  "tail": "1 failed, 56 passed in 64.38s (0:01:04)",
+  "secs": 67
+ },
+ {
+  "id": "T35-18",
+  "change": "the split of a segment is read at any age",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention",
+   "FAILED tests/test_gate_states_retention.py::test_the_rate_terms_of_the_retention_headline_of_the_case"
+  ],
+  "tail": "2 failed, 55 passed in 66.54s (0:01:06)",
+  "secs": 68
+ },
+ {
+  "id": "T35-19",
+  "change": "a rival read as under the move floor raises the new-players blocker",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]"
+  ],
+  "tail": "2 failed, 55 passed in 66.84s (0:01:06)",
+  "secs": 67
+ },
+ {
+  "id": "T35-20",
+  "change": "a retention headline gets a contrast blocker for each event",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-retention-headline]"
+  ],
+  "tail": "1 failed, 56 passed in 62.49s (0:01:02)",
+  "secs": 63
+ },
+ {
+  "id": "T35-21",
+  "change": "an event that has its contrast gets the contrast blocker",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]"
+  ],
+  "tail": "1 failed, 56 passed in 57.23s",
+  "secs": 58
+ },
+ {
+  "id": "T35-22",
+  "change": "an event whose scope the table has no column of gets the contrast blocker",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]"
+  ],
+  "tail": "1 failed, 56 passed in 60.69s (0:01:00)",
+  "secs": 61
+ },
+ {
+  "id": "T35-23",
+  "change": "the blocker names a wrong number of days",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_blocker_of_an_event_without_a_contrast_says_what_would_clear_it"
+  ],
+  "tail": "1 failed, 56 passed in 59.90s",
+  "secs": 60
+ },
+ {
+  "id": "T35-24",
+  "change": "a campaign whose own new-players fit fits is offered a product test",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]"
+  ],
+  "tail": "2 failed, 55 passed in 57.65s",
+  "secs": 58
+ },
+ {
+  "id": "T35-25",
+  "change": "the range of a retention headline is read at the last declared age",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]",
+   "FAILED tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-2-first]"
+  ],
+  "tail": "2 failed, 55 passed in 63.64s (0:01:03)",
+  "secs": 64
+ },
+ {
+  "id": "T35-26",
+  "change": "the range is read from the entries of any age",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]",
+   "FAILED tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-2-first]"
+  ],
+  "tail": "2 failed, 55 passed in 58.39s",
+  "secs": 59
+ },
+ {
+  "id": "T35-27",
+  "change": "the premise reads the change of the last declared age",
+  "tests": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_premise_reads_the_change_of_the_first_declared_age[the-first-is-computed-and-the-last-is-not-yet-observable]",
+   "FAILED tests/test_gate_states_retention.py::test_the_premise_reads_the_change_of_the_first_declared_age[the-first-is-not-yet-observable]"
+  ],
+  "tail": "2 failed, 55 passed in 56.39s",
+  "secs": 57
+ }
+]

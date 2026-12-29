@@ -1,0 +1,50 @@
+T33-44 FAILS 5 5 failed, 93 passed in 57.50s
+T33-45 FAILS 1 1 failed, 97 passed in 53.49s
+T33-46 FAILS 1 1 failed, 97 passed in 51.44s
+T33-47 FAILS 1 1 failed, 97 passed in 55.39s
+T33-48 FAILS 13 13 failed, 85 passed in 49.47s
+T33-49 FAILS 3 3 failed, 95 passed in 63.04s (0:01:03)
+T33-50 FAILS 1 1 failed, 97 passed in 63.07s (0:01:03)
+T33-51 FAILS 1 1 failed, 97 passed in 57.26s
+T33-52 FAILS 1 1 failed, 97 passed in 53.67s
+T33-53 FAILS 1 1 failed, 97 passed in 52.20s
+T33-54 FAILS 1 1 failed, 97 passed in 42.08s
+T33-55 FAILS 1 1 failed, 97 passed in 38.86s
+T33-56 FAILS 1 1 failed, 97 passed in 52.60s
+T33-57 FAILS 37 37 failed, 61 passed in 68.38s (0:01:08)
+T33-58 FAILS 2 2 failed, 96 passed in 64.49s (0:01:04)
+T33-59 FAILS 29 29 failed, 69 passed in 73.89s (0:01:13)
+T33-60 FAILS 1 1 failed, 97 passed in 74.01s (0:01:14)
+T33-61 FAILS 1 1 failed, 97 passed in 72.32s (0:01:12)
+T33-62 FAILS 1 1 failed, 97 passed in 63.73s (0:01:03)
+T33-63 FAILS 5 5 failed, 93 passed in 91.85s (0:01:31)
+T33-64 FAILS 1 1 failed, 97 passed in 71.39s (0:01:11)
+T33-65 FAILS 1 1 failed, 97 passed in 92.62s (0:01:32)
+T33-66 FAILS 13 13 failed, 85 passed in 58.80s
+T33-67 FAILS 8 8 failed, 90 passed in 68.77s (0:01:08)
+T33-68 FAILS 3 3 failed, 95 passed in 65.19s (0:01:05)
+T33-69 FAILS 7 7 failed, 91 passed in 58.20s
+T33-70 FAILS 18 18 failed, 80 passed in 63.63s (0:01:03)
+T33-71 FAILS 7 7 failed, 91 passed in 69.82s (0:01:09)
+T33-72 FAILS 4 4 failed, 94 passed in 81.02s (0:01:21)
+T33-73 FAILS 1 1 failed, 97 passed in 36.67s
+T33-74 FAILS 2 2 failed, 96 passed in 52.57s
+T33-75 FAILS 1 1 failed, 97 passed in 35.99s
+T33-76 FAILS 2 2 failed, 96 passed in 21.08s
+T33-77 FAILS 5 5 failed, 93 passed in 23.22s
+T33-78 FAILS 30 30 failed, 68 passed in 29.81s
+T33-79 FAILS 1 1 failed, 97 passed in 43.59s
+T34-q1 FAILS 4 4 failed, 246 passed in 86.32s (0:01:26)
+T34-q2 FAILS 1 1 failed, 249 passed in 95.19s (0:01:35)
+T34-q3 FAILS 1 1 failed, 249 passed in 111.66s (0:01:51)
+T34-q4 FAILS 11 11 failed, 239 passed in 79.28s (0:01:19)
+T34-q5 FAILS 1 1 failed, 249 passed in 71.09s (0:01:11)
+T34-q6 FAILS 1 1 failed, 249 passed in 38.40s
+T34-q7 FAILS 1 1 failed, 249 passed in 36.36s
+T34-c1 FAILS 1 1 failed, 249 passed in 37.30s
+T34-c2 FAILS 3 3 failed, 247 passed in 42.46s
+T34-c3 FAILS 1 1 failed, 249 passed in 51.56s
+T34-c4 FAILS 1 1 failed, 249 passed in 51.24s
+T34-c5 FAILS 1 1 failed, 249 passed in 36.90s
+T34-c6 FAILS 4 4 failed, 246 passed in 36.12s
+T34-c7 FAILS 1 1 failed, 249 passed in 34.54s

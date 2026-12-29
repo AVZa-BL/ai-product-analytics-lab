@@ -1,0 +1,71 @@
+{
+ "lens": "pipeline",
+ "findings": [
+  {
+   "id": "R3-01",
+   "severity": "major",
+   "task": "T34",
+   "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py",
+   "claim": "A retention table whose first cohort lies inside the window before the base (not at its first day) makes parts_sum_to_total fail with a wrong reason and withholds every movement, retention, installs and contrast figure, including the DAU headline. A table that starts at the base window, or at or before the first day of the before window, is fine, so the behaviour is discontinuous.",
+   "evidence": "Probe /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/p06_midbefore.py (set C, retention6w.csv cut to cohorts >= a start date; run through cli.main --no-model). Start 2026-11-09 and 2026-11-16: exit 0, parts sum to total passed, What moved prints -7.99. Start 2026-11-12 and 2026-11-15: exit 0, Data checks row '| parts sum to total | failed | the rows of platform do not add to the all row at D1 | a (total) row in the breakdown |', 'missing or duplicate rows' passed, What moved prints 'withheld (check failed: parts sum to total)' for Daily active players and D1 retention, every retention cell 'withheld (check failed: parts sum to total)', Not shown has check_failed and segment_sum_failed 'Clears with: a corrected export'. Cause in code: diagnose._with_retention (diagnose.py:483) and quality._segment_sums (quality.py:469) build the W0 pair when any cohort_start <= windows.before.last, and cohorts._View.segment_sum (cohorts.py:397-410) walks every day of the before window and returns False when total is None or any part is None, i.e. when the row is absent. The same table starting inside the base window (p17_midbase.py, start 2026-11-18) is correctly refused by rows_complete ('6 missing or duplicate rows; first: 2026-11-16 D1 all has no row'), so rows_complete does not look at the before window and parts_sum_to_total reports an absence as an inequality. The 'checkable with' text 'a (total) row in the breakdown' is also wrong for a retention table. Real exports rarely start on a window boundary; the case files (starts 2026-11-16 and 2026-10-19) never exercise it.",
+   "fix": "Build the W0 pair only when the table holds every cohort day of the before window, or make segment_sum for the older pair skip absent cohorts and mark the W0 cells missing; keep an absent row out of the sum check (rows_complete or a note already names absences). Give the retention case of parts_sum_to_total its own 'checkable with' text. Add one pipeline test with the table cut to start inside the before window: DAU movement not withheld, W0 cells absent or marked, no parts_sum failure."
+  },
+  {
+   "id": "R3-02",
+   "severity": "minor",
+   "task": "T34",
+   "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+   "claim": "The retention and installs families write every segment value, not the top_segments (10) plus (other) that contract 3.5 gives dimension splits, so a retention table with a segment column of about 40 values stops the run (exit 5, no analysis). The Question names no input and no fix: 'collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md, brief.md'. The README Limits (T37) says nothing about it.",
+   "evidence": "Probe /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/review-T37/pipeline/p19_big.py: synthetic retention table, 42 daily cohorts, N segment values plus all, header retention.ages 1. 10 and 25 segments: exit 0. 40 segments: exit 5, 'the ledger renders to 438,436 characters and the limit is 400,000'; 80 segments 784,351; 20 segments with ages 1,2,3 471,952; 60 segments with ages 1..4 1,526,415 ('collapse the largest parts: analyst-iv-diagnose (1,518,764 characters), header.md (1,243 characters), brief.md (451 characters)'). With the limit lifted, 40 segments give retention 1,146 entries (308,250 characters, 41 distinct seg) and installs 246 entries (41 seg), against split 201 entries for 20 seg keys. diagnose._too_large (diagnose.py:563-577) groups sizes by entry.file, and every computed family has file 'analyst-iv-diagnose', so the retention table is never named. Time stays small (6.3 s for 150 segments x 6 ages).",
+   "fix": "Either cap the retention and installs rows in the ledger at top_segments with an (other) row, as splits do (the printed table keeps every row), or have _too_large name the family and the cause ('the retention table holds 41 segment values and 1 age; list fewer'). Add the retention segment limit to README Limits."
+  },
+  {
+   "id": "R3-03",
+   "severity": "minor",
+   "task": "T37",
+   "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+   "claim": "The README offline demo says it 'prints everything that code prints, with no model' but its command passes only --header, --breakdown and --changelog. make_files.py writes retention.csv, players.csv and brief.md into the same folder and the header carries retention.* and players.* keys, so the demo report has no Retention, Installs or Lifecycle section, none of the T35 blockers or contrast, and says 'not used: retention.* (no retention table was read)' and 'not used: players.*'.",
+   "evidence": "I ran the README demo literally: python tests/case/make_files.py \"$case\" (writes breakdown.csv brief.md changelog.csv header.md players.csv retention.csv) then analyst-iv-diagnose diagnose --header --breakdown --changelog --no-model --out: exit 0, 202 lines, headings Inputs, Mapping, Data checks, Parameters, What moved, Outside the usual range?, Where, What coincides, Not shown, Provenance; Mapping lines 36 and 37 are the two 'not used' lines; What moved shows -7.99 as the README says. Adding --retention and --players (probes on set B) gives the Retention, Installs and Lifecycle sections.",
+   "fix": "Add --retention \"$case/retention.csv\" --players \"$case/players.csv\" (and --brief is not needed offline) to the demo command, or reword 'everything that code prints' to the parts the command reads."
+  },
+  {
+   "id": "R3-04",
+   "severity": "nit",
+   "task": "T34",
+   "claim": "A retention headline whose current or base window has no cohort that has reached the age (as_of too early) stops with a Question that says only 'the denominator of <window> is 0, so no rate is defined'; it does not say the cohorts have not reached the age by as_of, nor that an earlier age or a later as_of is the fix.",
+   "evidence": "Earlier probe of this session (set B header with headline: retention, retention.ages 7, as_of moved earlier so no D7 cell of the current window is observable): exit 5, both files written, Questions section 'data, `retention`: the retention at D7 cannot be taken: the denominator of 2026-11-23..2026-11-29 is 0, so no rate is defined'. The partial case (some D7 cells observable) is handled well: partial_window fails, W1 movement withheld, exit 0.",
+   "fix": "Name the cause in this Question when every cell of the window is not_yet_observable: 'no cohort of <window> has reached D7 by as_of <date>; use an earlier age or a later as_of'."
+  },
+  {
+   "id": "R3-05",
+   "severity": "nit",
+   "task": "T37",
+   "file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md",
+   "claim": "T38 (final.json, T38 writer_notes) tells the owner to write the live-run result as 'a new section under What is verified and what is not', but the README has no such heading: the section is '## What is not verified' (README.md:173), next to '## What the tests guard' (153). A later task or the owner will look for a heading that does not exist.",
+   "evidence": "grep -n '^## ' README.md: 18 How it works, 32 Install and run, 68 The inputs, 104 What the report holds, 131 How the tests stand in for the model, 153 What the tests guard, 173 What is not verified, 218 Limits, 249 Imported names, 266 Named and never computed, 289 Decisions. The other T38 assumptions hold: all flags of its command exist (diagnose --help lists --header --brief --breakdown --retention --changelog --players --model --out), and the two ' (9.1)' gate texts are gates.py:265-266 with pins at tests/test_gate_states.py:63-64 and tests/test_gate_states_retention.py:47-48 only.",
+   "fix": "Change T38's wording to 'under What is not verified' (or rename the README section); optional: say in T38 that docs/plans is not in the analyst-iv-diagnose tree of this build (only docs/design), so its git rm line must name the folder that holds the plan."
+  }
+ ],
+ "checked_ok": [
+  "Gate states on file sets A, B, C (3 CLI runs, --no-model, exit 0, stdout empty) equal CONTRACT 7.3 for all six events: ev5 open on A and B, 'closed at condition 6: rate_moves_with_movement does_not_fit' on C with line 6 as the contract; ev3 closed at condition 4 on A and campaign-closed on B and C; order 1 to 6 as gates._state.",
+  "Blockers: new_players_not_read only on A; contrast_not_comparable on B for ev1..ev6 and on C for ev1, ev2, ev3, ev6; retention_no_history on B only; cells_not_observable counts 3 for one late D7 cohort day (4 runs).",
+  "Independent recomputation from the CSV only (p09_oracle.py, Wilson and Newcombe with NormalDist, no package code): 156 comparisons on sets B and C (cell counts, Wilson, Newcombe, level 0.95 and 1-0.05/m_seg, movement base/current/change_pp, installs base/current/change_pct/first day below/days below/onset, contrast ev4 and ev5, range n/median/min/max): no defect; mix -0.0299 and rate +0.00905 summing to -0.0208 checked by hand; looks '3 of 7' (B) and '5 of 10' (C) re-derived.",
+  "Contrasts around an event recomputed again for edge starts (p12_events.py and CSV): Android 2026-11-23 (26.46 to 26.67, +0.2056 pp, -2.2754 to +2.6883) and iOS 2026-11-22 (44.17 to 45.06) equal the printed rows; the event at 2026-11-25 and the one on 2026-11-29 correctly have no contrast on C (the 7 days from start are not observable at D1 by as_of).",
+  "Change log variants on sets B and C (2 runs, 8 events: inside the window, first day, last day of the base, last day of the window, a campaign with an end, country scope, two-dimension scope, an incident on a scope with no data): exit 0, one gate line each, onset, lag and share columns consistent, contrast rows only for events whose scope is a table column with 7+7 observable days.",
+  "Day pair (--current 2026-11-29 --base 2026-11-22) with a retention table on B and C (2 runs): exit 0; gates 'closed: no onset on a day pair'; retention cells and installs table print; installs onset n/a for a 1-day window.",
+  "Retention headline at one age, at ages 1,7 (B), at default ages on files that hold fewer (exit 2 naming D30 or D7, D30), ages 1,7 on C (exit 2); --breakdown with a retention headline exit 2; retention headline without --retention exit 2; --no-model with --replay exit 2; empty replay exit 4; headline retention with no retention.metric exit 5; retention keys with no file exit 0 with 'not used' (12 runs).",
+  "Segment with zero installs (exit 0, n/a rates, level 98.3 for m_seg 3); 7-day cohort tables from my own aggregation (DAU and retention headline, exit 0, not_yet_observable shown); partial D7 headline withholds only the W1 movement, exit 0.",
+  "Replays: shipped retention.json draft 0 on B and draft 1 on C run offline (exit 0, stdout empty, status ok, notice, final gate line and retention/installs tables printed); a holdout run_check on B prints support line, data-needs line and the final ev5 gate line after the sentence; 5 forged-owed-line variants (gate.state words, newline plus '## Not shown', 'gate is open', 'a fall in retention') were refused by the checks; a dropped sentence with html, pipe, backtick, link and newline-heading prints only id and rule under Not supported, exit 1 (9 runs).",
+  "Single test files run: test_retention_replay 2 passed, test_retention_pipeline 40, test_gate_states_retention 54, test_end_to_end 9 (clean.json and blockers.json replays), test_cli 30.",
+  "README against code: the 13 flags and the exit table equal diagnose --help; the 1+8 imported names equal the imports in src; the offline demo exits 0 and prints the -7.99% the README states; the root README row and its 'nine names' sentence agree; T38's command flags all exist; T38's (9.1) pins are exactly gates.py:265-266 and the two test files.",
+  "tables.fit_line's headline_kind='additive' for a sentence with no event is harmless: hypotheses.fit reads headline_kind only when event is not None (hypotheses.py:303)."
+ ],
+ "not_checked": [
+  "The whole suite and the README counts (4,136 tests, 209 rows, 164 sentences, 487 forms): the suite may not be run here and a collect-only was not run.",
+  "Any real retention export, any real model answer or the T38 live run itself; only seeds 44, 1, 2 on the two-week table and none on the six-week one; the retention replay is hand-written.",
+  "Whether docs/plans exists in the real repository (T38's git rm line); recorded assumptions Q1 and Q3 of T38 are not in the files I could read.",
+  "premise.py's reading of retention and the retention tables' rendering in tables.py line by line; test_gate_seeds_retention.py was neither read nor run.",
+  "Retention tables with week cohorts and a change log (only my own aggregation of the case table was run, and only for DAU and retention headlines without events), and tables above 150 segments x 6 ages.",
+  "Why the checks refuse the forged sentences (their codes and messages) beyond the exit status and the repair count: that belongs to the verifier lenses."
+ ]
+}

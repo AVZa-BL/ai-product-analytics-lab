@@ -1,0 +1,46 @@
+[
+ {
+  "id": "T36-15",
+  "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+  "tests": [
+   "tests/test_verify_binding.py"
+  ],
+  "nfailed": 6,
+  "failed": [
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_low\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"newcombe_high\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[rate_moves_with_movement-split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|age=\"1\"|stat=\"rate_change_pp",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"]",
+   "FAILED tests/test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[new_players_move_with_movement-lifecycle|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|stat=\"new_change_pct\"]"
+  ],
+  "tail": "6 failed, 53 passed in 34.41s",
+  "secs": 35
+ },
+ {
+  "id": "T36-30",
+  "change": "words: the reversal form is not a registered phrase (`both` is a quantifier in it)",
+  "tests": [
+   "tests/test_retention_replay.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes"
+  ],
+  "tail": "1 failed, 1 passed in 70.74s (0:01:10)",
+  "secs": 73
+ },
+ {
+  "id": "T36-41",
+  "change": "harness: a ledger recipe keeps the gates of the base fixture",
+  "tests": [
+   "tests/test_harness.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error"
+  ],
+  "tail": "1 failed, 15 passed in 65.38s (0:01:05)",
+  "secs": 67
+ }
+]

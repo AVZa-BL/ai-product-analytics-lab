@@ -1,0 +1,55 @@
+T34-d1 FAILS 6 6 failed, 34 passed in 34.40s
+T34-d2 FAILS 1 1 failed, 39 passed in 32.51s
+T34-d3 FAILS 1 1 failed, 39 passed in 38.66s
+T34-d4 FAILS 1 1 failed, 39 passed in 37.38s
+T34-d5 FAILS 1 1 failed, 39 passed in 44.65s
+T34-d6 SURVIVES 0 40 passed in 40.70s
+T34-d7 FAILS 3 3 failed, 37 passed in 33.71s
+T34-d8 SURVIVES 0 40 passed in 36.47s
+T34-d9 SURVIVES 0 40 passed in 34.18s
+T34-g1 FAILS 1 1 failed, 39 passed in 38.24s
+T34-g2 FAILS 1 1 failed, 39 passed in 31.58s
+T34-g3 FAILS 1 1 failed, 39 passed in 32.18s
+T34-g4 SURVIVES 0 40 passed in 29.69s
+T34-g5 FAILS 1 1 failed, 39 passed in 35.22s
+T34-g6 FAILS 2 2 failed, 38 passed in 40.71s
+T34-t1 FAILS 1 1 failed, 39 passed in 47.56s
+T34-t2 SURVIVES 0 40 passed in 39.28s
+T34-t3 FAILS 1 1 failed, 39 passed in 45.78s
+T34-t4 SURVIVES 0 40 passed in 54.44s
+T34-r1 SURVIVES 0 40 passed in 42.91s
+T34-g7 FAILS 3 3 failed, 37 passed in 50.49s
+T34-g8 FAILS 1 1 failed, 39 passed in 52.26s
+T34-q9 FAILS 4 4 failed, 36 passed in 33.78s
+T34-cl1 FAILS 1 1 failed, 39 passed in 48.22s
+T34-e1 FAILS 1 1 failed, 39 passed in 48.42s
+T34-e2 FAILS 2 2 failed, 38 passed in 52.38s
+T34-x1 FAILS 1 1 failed, 39 passed in 43.29s
+T35-0 FAILS 3 3 failed, 54 passed in 112.95s (0:01:52)
+T35-1 FAILS 1 1 failed, 56 passed in 80.34s (0:01:20)
+T35-2 FAILS 1 1 failed, 56 passed in 95.76s (0:01:35)
+T35-3 FAILS 1 1 failed, 56 passed in 86.06s (0:01:26)
+T35-4 FAILS 11 11 failed, 46 passed in 92.04s (0:01:32)
+T35-5 FAILS 3 3 failed, 54 passed in 94.70s (0:01:34)
+T35-6 FAILS 8 8 failed, 49 passed in 85.33s (0:01:25)
+T35-7 FAILS 4 4 failed, 53 passed in 68.96s (0:01:08)
+T35-8 FAILS 1 1 failed, 56 passed in 71.23s (0:01:11)
+T35-9 FAILS 2 2 failed, 55 passed in 75.60s (0:01:15)
+T35-10 FAILS 3 3 failed, 54 passed in 72.44s (0:01:12)
+T35-11 FAILS 1 1 failed, 56 passed in 67.22s (0:01:07)
+T35-12 FAILS 5 5 failed, 52 passed in 68.82s (0:01:08)
+T35-13 FAILS 1 1 failed, 56 passed in 68.14s (0:01:08)
+T35-14 FAILS 3 3 failed, 54 passed in 71.87s (0:01:11)
+T35-15 FAILS 14 14 failed, 43 passed in 67.74s (0:01:07)
+T35-16 FAILS 1 1 failed, 56 passed in 62.16s (0:01:02)
+T35-17 FAILS 1 1 failed, 56 passed in 64.38s (0:01:04)
+T35-18 FAILS 2 2 failed, 55 passed in 66.54s (0:01:06)
+T35-19 FAILS 2 2 failed, 55 passed in 66.84s (0:01:06)
+T35-20 FAILS 1 1 failed, 56 passed in 62.49s (0:01:02)
+T35-21 FAILS 1 1 failed, 56 passed in 57.23s
+T35-22 FAILS 1 1 failed, 56 passed in 60.69s (0:01:00)
+T35-23 FAILS 1 1 failed, 56 passed in 59.90s
+T35-24 FAILS 2 2 failed, 55 passed in 57.65s
+T35-25 FAILS 2 2 failed, 55 passed in 63.64s (0:01:03)
+T35-26 FAILS 2 2 failed, 55 passed in 58.39s
+T35-27 FAILS 2 2 failed, 55 passed in 56.39s

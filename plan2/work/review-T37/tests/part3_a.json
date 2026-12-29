@@ -1,0 +1,44 @@
+[
+ {
+  "id": "T33-47",
+  "change": "_View: an absent cell is read in days whatever the age unit",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows"
+  ],
+  "tail": "1 failed, 97 passed in 33.64s",
+  "secs": 34
+ },
+ {
+  "id": "T33-54",
+  "change": "_definition: the default lag is a day",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults"
+  ],
+  "tail": "1 failed, 97 passed in 56.68s",
+  "secs": 57
+ },
+ {
+  "id": "T33-75",
+  "change": "reader: the missing columns are named in another order",
+  "tests": [
+   "tests/test_cohorts.py",
+   "tests/test_retention_reader.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_reader.py::test_what_a_retention_export_cannot_say_is_refused_with_the_phrase_that_names_it[a-percent-only-export-names-the-first-missing-column]"
+  ],
+  "tail": "1 failed, 97 passed in 60.91s (0:01:00)",
+  "secs": 62
+ }
+]

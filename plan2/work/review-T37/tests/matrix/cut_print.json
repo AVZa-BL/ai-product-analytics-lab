@@ -1,0 +1,123 @@
+[
+ {
+  "id": "T33-8",
+  "change": "wilson: one-sided z for the level",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 26.51s",
+  "secs": 27
+ },
+ {
+  "id": "T33-9",
+  "change": "wilson: centre shift z^2/n instead of z^2/2n",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 27.76s",
+  "secs": 28
+ },
+ {
+  "id": "T33-10",
+  "change": "wilson: half-width without the z^2/4n^2 term",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 27.62s",
+  "secs": 28
+ },
+ {
+  "id": "T33-11",
+  "change": "newcombe: base's lower distance in the lower bound",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 4,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "4 failed, 36 passed in 29.28s",
+  "secs": 30
+ },
+ {
+  "id": "T33-12",
+  "change": "segment_level: m_seg + 1 comparisons",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "2 failed, 38 passed in 27.88s",
+  "secs": 28
+ },
+ {
+  "id": "T34-d1",
+  "change": "the installs are looked at in the direction opposite to the headline's change",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "FAILED tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "FAILED tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "tail": "5 failed, 35 passed in 26.67s",
+  "secs": 27
+ },
+ {
+  "id": "T34-t1",
+  "change": "the onset lines take the series of a retention too",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "1 failed, 39 passed in 26.87s",
+  "secs": 27
+ },
+ {
+  "id": "T34-t3",
+  "change": "a retention split is printed with no line of its metric and age",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "tail": "1 failed, 39 passed in 25.85s",
+  "secs": 27
+ }
+]

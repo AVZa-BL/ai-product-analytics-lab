@@ -63,6 +63,7 @@ def normalise(text: str) -> str:
     text = text.replace(str(ROOT) + "/" + PROJECT + "/", "").replace(str(ROOT) + "/", "")
     text = re.sub(r"/tmp/claude-0/\S*?/scratchpad/", "", text)
     text = re.sub(r"\bin \d+(\.\d+)?s\b", "in 0.XXs", text)          # pytest summary
+    text = re.sub(r"(in 0\.XXs) \(\d+:\d\d:\d\d\)", r"\1", text)   # pytest adds (H:MM:SS) from 60 s on
     text = re.sub(r"\((\d+(\.\d+)?)s\)", "(0.XXs)", text)
     return text
 

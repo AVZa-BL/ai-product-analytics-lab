@@ -1,0 +1,36 @@
+== total 5688.714285714285 5234.428571428572 -454.2857142857143 -7.99%
+all                W1 beyond_all n=12 c=-7.99 median=+0.49 min=-1.95 max=+2.36 | W0 within median=+0.86 | onset (datetime.date(2026, 11, 25), 5)
+platform=iOS       W1 beyond_all n=12 c=-12.07 median=+0.58 min=-1.67 max=+3.19 | W0 within median=+1.00 | onset (datetime.date(2026, 11, 23), 7)
+platform=Android   W1 within     n=12 c=+2.08 median=+0.30 min=-3.47 max=+4.31 | W0 within median=+0.23 | onset (None, 0)
+country=US         W1 beyond_all n=12 c=-9.79 median=+0.23 min=-2.40 max=+4.28 | W0 within median=+0.50 | onset (datetime.date(2026, 11, 23), 7)
+country=ROW        W1 beyond_all n=12 c=-6.11 median=+0.42 min=-1.50 max=+4.04 | W0 within median=+0.44 | onset (datetime.date(2026, 11, 25), 5)
+== crossed additive cells
+platform=iOS;country=US      base    2503.6 cur    2214.6 chg   -289.0 own -11.54% contribution -5.08 pp share 63.6% (withheld=False) base share 44.0% cur share 42.3%
+platform=iOS;country=ROW     base    1544.6 cur    1345.1 chg   -199.4 own -12.91% contribution -3.51 pp share 43.9% (withheld=False) base share 27.2% cur share 25.7%
+platform=Android;country=US  base     395.4 cur     400.6 chg     +5.1 own +1.30% contribution +0.09 pp share -1.1% (withheld=True) base share 7.0% cur share 7.7%
+platform=Android;country=ROW base    1245.1 cur    1274.1 chg    +29.0 own +2.33% contribution +0.51 pp share -6.4% (withheld=True) base share 21.9% cur share 24.3%
+== relations (headline fell; series onset in the direction of the fall)
+ev1 Android 3.1: new character skins   scope platform=Android  series platform=Android onset None (run 0)
+ev2 iOS 3.2: performance fixes         scope platform=iOS      series platform=iOS     onset 2026-11-23 (run 7) lag_start 46 lag_end 46 in_window False overlaps ['ev4', 'ev5', 'ev6'] in scope ['ev5', 'ev6']
+ev3 Halloween event                    scope all               series all              onset 2026-11-25 (run 5) lag_start 34 lag_end 23 in_window False overlaps ['ev4', 'ev5', 'ev6'] in scope ['ev4', 'ev5', 'ev6']
+ev4 Android 3.5: seasonal event and st scope platform=Android  series platform=Android onset None (run 0)
+ev5 iOS 3.4: new tutorial and SDK upda scope platform=iOS      series platform=iOS     onset 2026-11-23 (run 7) lag_start 4 lag_end 4 in_window True overlaps ['ev4', 'ev6'] in scope ['ev6']
+ev6 US Thanksgiving                    scope all               series all              onset 2026-11-25 (run 5) lag_start -1 lag_end -1 in_window False overlaps ['ev4', 'ev5'] in scope ['ev4', 'ev5']
+candidates[all] onset 2026-11-25: n_in_L 2 ['ev4', 'ev5']; n_on_onset_day 0; at least 2 on 11 of 14 days; histogram {1: 3, 2: 7, 3: 4}
+candidates[platform=iOS] onset 2026-11-23: n_in_L 2 ['ev4', 'ev5']; n_on_onset_day 0; at least 2 on 11 of 14 days; histogram {1: 3, 2: 7, 3: 4}
+== retention 2-week: installs timing (direction fall)
+all first 2026-11-23 days_below 7 change -31.48% (6438 -> 4411) onset not_computable
+iOS first 2026-11-23 days_below 7 change -49.40% (3974 -> 2011) onset not_computable
+Android first 2026-11-24 days_below 3 change -2.60% (2464 -> 2400) onset not_computable
+== retention 6-week: installs timing
+all first 2026-11-23 days_below 7 change -31.48% onset 2026-11-23
+iOS first 2026-11-23 days_below 7 change -49.40% onset 2026-11-23
+Android first 2026-11-24 days_below 3 change -2.60% onset 2026-11-29
+== contrast, 6-week table (fixture retention6w)
+ev4 Android w=1 before 2026-11-10..2026-11-16 from 2026-11-17..2026-11-23 rate_before 28.10% rate_from 26.38% change -1.72 pp [-4.23, +0.80]
+ev5 iOS w=1 before 2026-11-12..2026-11-18 from 2026-11-19..2026-11-25 rate_before 42.65% rate_from 45.57% change +2.92 pp [+0.60, +5.23]
+ev6 all too few comparable cohort days
+== contrast, 2-week table (case)
+ev4 Android too few comparable cohort days
+ev5 iOS too few comparable cohort days
+ev6 all too few comparable cohort days

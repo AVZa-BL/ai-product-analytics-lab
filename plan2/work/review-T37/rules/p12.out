@@ -1,0 +1,89 @@
+[f5-pass] want pass got pass
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+[f5-no-def] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D19 the definition entry is not cited: a sentence about D1 retention cites the definition entry of that age
+[f5-nodef-metric-none] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+[f5-def-metric-none] want pass got fail   <<<<<< FALSE FAIL
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D5 metric differs: E305 is of D1 retention of installs; the sentence declares none
+[f5-nodef-metric-Daily] want fail got pass   <<<<<< FALSE PASS
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+[f5-def-metric-Daily] want pass got fail   <<<<<< FALSE FAIL
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D5 metric differs: E305 is of D1 retention of installs; the sentence declares Daily active players
+[f5-age-none] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D5 age differs: E401 is of age 1; the sentence declares none
+      - D5 age differs: E400 is of age 1; the sentence declares none
+      - D5 age differs: E406 is of age 1; the sentence declares none
+[f5-age-none-def] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D5 age differs: E401 is of age 1; the sentence declares none
+      - D5 age differs: E400 is of age 1; the sentence declares none
+      - D5 age differs: E406 is of age 1; the sentence declares none
+      - D5 age differs: E305 is of age 1; the sentence declares none
+[f5-date-1off] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-20 against 42.65% in the 7 days before.
+      - D2 period token: 2026-11-20 is not 2026-11-19 (E219), 2026-09-17 (E292), 2026-11-26 (E292); quote it as the evidence writes it
+      - D13 frame slot: the date is 2026-11-20, but ev5 is dated 2026-11-19
+[f5-date-1off-b] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-18 against 42.65% in the 7 days before.
+      - D2 period token: 2026-11-18 is not 2026-11-19 (E219), 2026-09-17 (E292), 2026-11-26 (E292); quote it as the evidence writes it
+      - D13 frame slot: the date is 2026-11-18, but ev5 is dated 2026-11-19
+[f5-series-android] want fail got fail
+    iOS 3.4 has Android installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D5 text names a segment that is not the declared one: Android; the sentence declares platform=iOS
+      - D13 frame slot: the series is Android, but the contrast of ev5 at D1 is of iOS
+[f5-days-1] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 day before.
+      - D13 frame day: the days before the event writes 7 day; `day` stands after the figure 1 and `days` after every other, so write 7 days
+[f5-days-swap] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 1 days before.
+      - D2 figure: 1 is not 6 (E292), 45.57 (E401), 42.65 (E400), 7 (E406) and 1 more at the stated rounding; it is a figure of E18, which the sentence does not cite; cite that e
+      - D13 frame slot: the days a side writes 1, but E406 reads 7
+      - D13 frame day: the days before the event writes 1 days; `day` stands after the figure 1 and `days` after every other, so write 1 day
+[f5-age-D7] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D7 from 2026-11-19 against 42.65% in the 7 days before.
+      - D13 frame slot: the retention from the event has no entry in the ledger to be read against
+      - D13 frame slot: the retention before it has no entry in the ledger to be read against
+      - D13 frame slot: the days a side has no entry in the ledger to be read against
+[f5-rate-swapped] want fail got fail
+    iOS 3.4 has iOS installs retaining 42.65% at D1 from 2026-11-19 against 45.57% in the 7 days before.
+      - D13 frame slot: the retention from the event writes 42.65, but E401 reads 45.57
+      - D13 frame slot: the retention before it writes 45.57, but E400 reads 42.65
+[f5-no-days-cite] want pass got fail   <<<<<< FALSE FAIL
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D2 figure: 7 is not 6 (E292), 45.57 (E401), 42.65 (E400), 0 (E305) at the stated rounding; it is a figure of E30, which the sentence does not cite; cite that entry, or ch
+[f5-extra-wording] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before, a gain of 2.92 pp.
+      - D13 frame: no frame of D13 stands at `a gain of 2.92 pp`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma or a s
+[f5-change-ok] want pass got fail   <<<<<< FALSE FAIL
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before; the change is +2.92 pp.
+      - D13 frame: no frame of D13 stands at `the change is +2.92 pp`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a comma o
+[f5-interval] want pass got fail   <<<<<< FALSE FAIL
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before; the change is +2.92 pp, 95% interval +0.60 to +5.23 pp.
+      - D13 frame: no frame of D13 stands at `the change is +2.92 pp, 95% in`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a
+[f5-interval-wrongend] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before; the change is +2.92 pp, 95% interval +0.60 to +5.33 pp.
+      - D2 figure: +5.33 pp is not 6 (E292), 45.57 (E401), 42.65 (E400), 7 (E406) and 5 more at the stated rounding; quote the figure as the evidence writes it
+      - D13 frame: no frame of D13 stands at `the change is +2.92 pp, 95% in`; after the name come frames (is dated, has scope, precedes the onset of, is one of) joined by and, a
+[f5-android-ev5] want fail got fail
+    Android 3.5 has Android installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D2 figure: 3.5 is not 6 (E292), 45.57 (E401), 42.65 (E400), 7 (E406) and 1 more at the stated rounding; quote the figure as the evidence writes it
+      - D5 text names an event that is not the declared one: ev4; the sentence declares ev5
+      - D5 text names a segment that is not the declared one: Android; the sentence declares platform=iOS
+      - D13 frame: the sentence begins with `Android 3.5 has Android instal`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede
+[f5-noevent-name] want fail got fail
+    The contrast of the iOS installs is 45.57% against 42.65%.
+      - D13 frame: the sentence begins with `The contrast of the iOS instal`; a sentence about ev5 begins with its name, iOS 3.4, which `The release` may precede
+[f5-ev4-pass] want pass got pass
+    Android 3.5 has Android installs retaining 26.38% at D1 from 2026-11-17 against 28.10% in the 7 days before.
+[f5-case-nocontrast] want fail got fail
+    iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before.
+      - D2 figure: 45.57% is not 6 (E286), 0 (E299) at the stated rounding; quote the figure as the evidence writes it
+      - D2 figure: 42.65% is not 6 (E286), 0 (E299) at the stated rounding; quote the figure as the evidence writes it
+      - D2 figure: 7 is not 6 (E286), 0 (E299) at the stated rounding; it is a figure of E30, which the sentence does not cite; cite that entry, or change the number
+      - D13 frame slot: the retention from the event has no entry in the ledger to be read against
+[24, 7]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "T34-c8",
+  "change": "the level of a contrast written as 95 and not 0.95",
+  "tests": [
+   "tests/test_retention_pipeline.py",
+   "tests/test_rules.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "FAILED tests/test_retention_pipeline.py::test_the_retention_installs_and_contrast_tables_print_the_entries_of_the_ledger"
+  ],
+  "tail": "2 failed, 248 passed in 127.86s (0:02:07)",
+  "secs": 129
+ }
+]

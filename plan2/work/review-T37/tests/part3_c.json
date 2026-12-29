@@ -1,0 +1,46 @@
+[
+ {
+  "id": "T35-12",
+  "change": "the lifecycle is read before the installs of the whole",
+  "tests": [
+   "tests/test_gate_states_retention.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[the-total]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]",
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]"
+  ],
+  "tail": "5 failed, 49 passed in 66.95s (0:01:06)",
+  "secs": 69
+ },
+ {
+  "id": "T35-22",
+  "change": "an event whose scope the table has no column of gets the contrast blocker",
+  "tests": [
+   "tests/test_gate_states_retention.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]"
+  ],
+  "tail": "1 failed, 53 passed in 94.61s (0:01:34)",
+  "secs": 97
+ },
+ {
+  "id": "T35-24",
+  "change": "a campaign whose own new-players fit fits is offered a product test",
+  "tests": [
+   "tests/test_gate_states_retention.py"
+  ],
+  "nfailed": 2,
+  "failed": [
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "FAILED tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]"
+  ],
+  "tail": "2 failed, 52 passed in 46.53s",
+  "secs": 48
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "T34-t2",
+  "change": "the movement table puts a rate and a count in one table",
+  "tests": [
+   "tests/test_tables.py"
+  ],
+  "nfailed": 5,
+  "failed": [
+   "FAILED tests/test_tables.py::test_the_movement_table_prints_the_entries_of_the_case",
+   "FAILED tests/test_tables.py::test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-the-current-window-leaves-the-base-pair-alone]",
+   "FAILED tests/test_tables.py::test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-check-of-every-window-pair]",
+   "FAILED tests/test_tables.py::test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[two-checks-are-both-named]",
+   "FAILED tests/test_tables.py::test_a_withheld_cell_names_the_failed_checks_that_hold_back_its_window[a-failed-check-of-another-family-is-not-named]"
+  ],
+  "tail": "5 failed, 47 passed in 32.47s",
+  "secs": 33
+ },
+ {
+  "id": "T34-r1",
+  "change": "the installs section is written for a run with no retention table",
+  "tests": [
+   "tests/test_report.py"
+  ],
+  "nfailed": 3,
+  "failed": [
+   "FAILED tests/test_report.py::test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+   "FAILED tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+   "FAILED tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]"
+  ],
+  "tail": "3 failed, 61 passed in 56.66s",
+  "secs": 58
+ },
+ {
+  "id": "T34-c7",
+  "change": "the segment names include the splits of every age",
+  "tests": [
+   "tests/test_retention_pipeline.py"
+  ],
+  "nfailed": 1,
+  "failed": [
+   "FAILED tests/test_retention_pipeline.py::test_the_brief_is_read_against_the_retention_change_and_names_one_segment"
+  ],
+  "tail": "1 failed, 39 passed in 93.80s (0:01:33)",
+  "secs": 95
+ }
+]
