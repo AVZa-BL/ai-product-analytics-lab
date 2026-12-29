@@ -1,0 +1,9 @@
+89587: **Limits.**
+89588: - No real retention export has been seen: the reader, the six fixed columns and the cell rules are read from the contract's description and tried on the case's two tables (84 and 126 rows) and on small tables typed in the tests.
+89589: - The Wilson and Newcombe literals were worked out with high-precision decimals; they were not compared with a published table or with another statistics package, which this project does not use.
+89590: - On a table of 7-day cohorts the contrast reads w cohorts a side, so an event gives one only on the first day of a cohort; the cells, the installs and the contrast of a week table are tried here on typed tables, and no week table is read through the pipeline.
+89591: - The state of a window is the weakest of its cells' states and a cell the table lacks counts as blank; whether the table holds all the cells it should (a cohort size that changes, a duplicate, an undeclared age, a hole) is not asked here, only kept for the next task.
+89592: - Nothing yet calls `read_retention`, `retention_cells`, `older_cells`, `retention_range`, `event_contrast` or `installs` from the pipeline, so the entries they feed, the looks they count, the blockers and the sentences about retention are not shown to work from a run.
+89593: - The limit of 60 segment values was measured on one machine: the smallest table that the ledger can hold (one age, two whole windows of cohorts) fits 66 values on 7-day cohorts and 72 on day cohorts. A table that holds the current window only and more than 60 values (up to about 150 fit the ledger) ran before and is refused now; the columns are not limited apart from their values, and a file of many columns that only say `all` was not timed.
+89594: - The changes of Step 5 are hand-made and not exhaustive.
+89595: 

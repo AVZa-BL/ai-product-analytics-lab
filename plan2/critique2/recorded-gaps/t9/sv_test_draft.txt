@@ -1,0 +1,4 @@
+test_draft: mutants 10, killed 10, survived 0; tests failing somewhere 36; failing-only-with-company 35
+  candidate: tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[event]
+  its mutants: ['src/analyst_iv_diagnose/draft.py:407:cmp#2253']  killers per mutant: [14]
+  with it deselected, mutant 407:cmp#2253: CAUGHT (13 failed, 39 passed, 1 deselected in 20.64s)

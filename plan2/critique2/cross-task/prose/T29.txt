@@ -1,0 +1,97 @@
+67373: ## Task T29 — Reasons, free-text actions and the order rule
+67374: 
+67375: **Why.** The sixth check judges a reason and the actions that the gates allow, and a `run_check` or a `product_action` still passes it with nothing more asked: an event whose gate is closed, a sentence that does not cite the gate, one that leaves out what the gate line says the draft must hold, a test of an event kind that its check cannot test, a test written in no fixed shape, a free-text action that says what its event is for. This task makes the check ask for all of it (contract 8.6 D16 and 9.4). The gate of the event must be open, and a closed one is refused with the condition that failed. The sentence cites the gate entries of the event and holds conditions 5 and 6 in its words: both overlap counts and L, that the log may be incomplete, each phrase of `gate.unread`, and the installs statement when a rival fits. A typed test is a check that the cause table offers for the kind of its event, is written in the shape of its check, with the new players of its segment as its scope and nothing after its first `;` but frames and statements, and its `expect` repeats the figures it writes, holds the sentence's own metric and segment and the relation of its check, and is `none` in every field that no line reads. A free-text action is typed with no test and names its event once in a first clause that holds none of the 32 relative and purpose markers, and every other clause is a frame or a statement. Condition 7, the order rule, reads the whole report: for every rival whose prediction is not `does_not_fit` an `investigate` sentence of its cause kind, for the event's segment, that reads one of its sources must stand in it, so the check is run again on the kept set after each drop and an action whose investigation was dropped goes with it. The report prints the support line and the data-needs line of a typed test before the gate line of its event (contract 9.6), and the two frames that place an event before the onset are judged by the range gate as a hypothesis is (contract 8.5). The risk is high because this check is the only guard in front of the one kind of sentence that a person may act on: an order rule that holds on one seed of the data, a marker that matches inside a word or misses a capital, a figure in the words that differs from the typed one, or an investigation that a dropped sentence still discharges would each let an unsupported action into the report. So the tests pin each condition at its edge, the word match, every one of the 32 markers, the order rule on three seeds of the data, the cascade of a dropped investigation and the lines that the report prints.
+67376: 
+67377: **Files.**
+67378: - Create: `analyst-iv-diagnose/tests/test_gate_seeds.py`, `analyst-iv-diagnose/tests/test_reasons_step5.py`, `analyst-iv-diagnose/tests/data/rules/reasons.json`, `analyst-iv-diagnose/tests/data/forms/act_markers.json`
+67379: - Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/report.py`, `analyst-iv-diagnose/tests/test_each_form.py`, `analyst-iv-diagnose/tests/test_verify.py`, `analyst-iv-diagnose/tests/test_verify_reasons.py`, `analyst-iv-diagnose/tests/test_end_to_end.py`
+67380: 
+67381: **Depends on.** T16, T23, T28
+67382: 
+67383: ### Step 1 — write the failing tests
+67384: 
+67385: `tests/test_reasons_step5.py` holds 12 tests of 77 rows (a row is one case of a parametrized test, and a test with no parameters is one row) and `tests/test_gate_seeds.py` one test of 3 rows. Each case changes one thing in a sentence that passes, or in the gates, and asserts the words that start the problem line, as a row of the rules does. `tests/data/rules/reasons.json` adds 23 rows to `tests/test_rules.py`: 7 are example sentences of the contract as they stand (three Pass and four Fail: the two Pass and three Fail of the rules for reasons, which this task completes with the relation of the event, the Pass of the order rule, and a free-text recommendation that is not kind `acts`) and 16 change one thing of the Pass of the order rule or of the free-text Pass. `tests/data/forms/act_markers.json` lists the 32 markers, each as the first clause of a free-text action, for `tests/test_each_form.py`, which now runs a form through the check of the reasons as well as the check of the words, and lets a frame hold the context that its forms share. Every test runs on the synthetic case's files or on a gate edited by hand; none needs a network, a key or a model.
+67386: 
+67387: | Test | Guards | Missed without it |
+67388: | --- | --- | --- |
+67389: | `test_a_holdout_waits_for_the_investigation_of_its_rival_on_every_seed` (3 rows) | On the change-log files with seeds 44, 1 and 2 a holdout of the iOS release is refused at condition 7 until an `investigate` sentence that reads a source of its rival stands in the report, and passes the rule with it. | An order rule that holds on the one seed it was written on. |
+67390: | `test_a_typed_run_check_is_written_in_the_shape_of_its_check` (24 rows) | A rollback written with its days; a ramp and an experiment written as a holdout; a shape, in either form, that ends where its statements begin; a window or a duration that `expect` does not repeat; another event name, another check or no share in the words; a story, and the new players of another segment, in the scope slot; a clause after the first `;` that is no frame or statement; an `expect` whose metric or segment is not the sentence's, whose relation is not that of its check (a holdout reads none, a rollback `inside_range`, and no line reads `outside_range`) or that holds a figure its check does not read (the days of a holdout, the share or the weeks of a rollback); a kind other than hypothesis; another cause kind; no event. | A typed test whose words and whose `expect` say two things, so that the support line prints another segment than the sentence's; a story in the scope or in a clause after the test; or one written in no fixed shape. |
+67391: | `test_a_product_check_tests_only_the_event_kinds_that_the_cause_table_lists` (15 rows) | Each of the five checks against a release, an experiment ramp and a campaign, the event put in the ledger as that kind: a release is tested by all five, an experiment ramp by all but a pause, a campaign by a pause alone, and the other ten pairs are refused with the check and the kind named. | A holdout, a rollback or a ramp of a campaign, or a pause of an experiment ramp, that the cause table does not offer and the report would print as a recommendation. |
+67392: | `test_a_free_text_action_has_no_typed_test_one_first_clause_and_only_frames_after_it` (10 rows) | `check`, `predicts` and `expect` set; a first clause that leaves the event out or names it twice; a clause that is no frame; a marker at the start of a sentence and one in a later clause; the word `issued`, which holds a marker and is not one; no entry of the event's relation cited. | A free-text action that carries a test, or whose clauses say what the event is for. |
+67393: | `test_conditions_5_and_6_are_held_by_the_cites_and_the_words_of_the_sentence` (7 rows) | Each cite that prints the counts, L and the caveat, and the gate's `unread` entry, taken away; overlap counts that the cited entries do not print; the first phrase of `gate.unread` left out. | A sentence that states conditions 5 and 6 without the entries that print them, or names only some of what was not checked. |
+67394: | `test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing` (4 rows) | A rival that fits needs `iOS installs ...` in a typed test and may state it in a free-text one; a rival that does not fit needs no statement and no investigation. | An installs statement asked for when no rival fits, or never. |
+67395: | `test_a_reason_that_reads_the_source_is_no_investigation_before_the_action` (1 row) | A hypothesis of `reasons` that reads the rival's source does not discharge condition 7. | A reason read as the investigation that an action rests on. |
+67396: | `test_a_dropped_investigation_takes_the_action_that_rests_on_it_with_it` (1 row) | With one figure off, the investigation is dropped and so is the holdout after it, each with its rule; with the figure right both are kept. | A kept set that still holds an action whose investigation was dropped. |
+67397: | `test_an_event_frame_that_places_the_event_before_the_onset_needs_a_move_beyond_all` (5 rows) | F3 at `within` and with too short a history, F4 at `within`; F3 beyond all and F1 at `within` are not refused. | An event frame that reaches the report when the headline did not move beyond its usual range. |
+67398: | `test_a_run_check_of_an_open_event_is_followed_by_support_data_needs_and_gate_lines` (1 row) | The support line, then the data-needs line, then a blank line and the gate line of the event, in that order. | A line missing, or in another place. |
+67399: | `test_a_run_check_of_a_closed_event_prints_neither_support_nor_data_needs` (1 row) | A closed event gets neither line. | A data-needs line for a test that was never offered. |
+67400: | `test_the_data_needs_line_is_written_from_the_typed_check` (7 rows) | The series of `7 * k_weeks` days for a rollback and a pause, at two values of `k_weeks`; the counts of the exposed and the held-out for a holdout, a ramp and an experiment. | A pause read as a holdout, or the days off by the number of weeks. |
+67401: | `test_the_prompt_tells_the_shapes_the_order_and_the_markers_that_code_checks` (1 row) | The two shapes of a typed test with its scope and the relation of its `expect`, the incomplete log, the investigation and every marker in the system prompt. | A rule that code checks and the model was never told. |
+67402: 
+67403: The contract's examples that need the installs or the retention contrast are not rows of `reasons.json`, because those tables are not read yet.
+67404: 
+67405: <!-- file: analyst-iv-diagnose/tests/test_gate_seeds.py -->
+67450: 
+67451: <!-- file: analyst-iv-diagnose/tests/test_reasons_step5.py -->
+67972: 
+67973: <!-- file: analyst-iv-diagnose/tests/data/rules/reasons.json -->
+68916: 
+68917: <!-- file: analyst-iv-diagnose/tests/data/forms/act_markers.json -->
+68991: 
+68992: <!-- file: analyst-iv-diagnose/tests/test_each_form.py -->
+69071: 
+69072: ### Step 2 — run them and watch them fail
+69073: 
+69078: 
+69199: 
+69200: This is the right failure: `tests/test_reasons_step5.py` cannot be collected because `ACT_MARKERS`, which it imports from the draft, does not exist yet, and every other failure is a row, a seed or a marker that no check refuses, since the sixth check asks nothing of a product action; the seven that pass are the five Pass rows, which nothing refuses yet, and two Fail rows that the rules for reasons already refuse.
+69201: 
+69202: ### Step 3 — write the implementation
+69203: 
+69204: `verify_reasons.check_reasons` sends every `run_check` and `product_action` through `_product`: with no event it is refused; for a closed event the failed condition read from `gate.state` is the fault; for an open one it asks for the gate entries, the cause kind, for a `run_check` that the cause table offers its check for the kind of the event, the shape of its form (`_run_check`, which reads the scope, the clauses after the first `;` through `_statements` and the fields of `expect`, or `_free_text`, which reads its later clauses through the same `_statements`), conditions 5 and 6 (`_holds`) and condition 7 (`_order`, which reads the whole report), and `_relation` asks any sentence that declares an event with a computed relation to cite it. Because condition 7 reads other sentences, `run_draft` need not carry a separate hook for the kept set: `verify` already runs on it after each drop, so the function that stood for it is removed with its import and its call. `draft.ACT_MARKERS` is the list of 32 words, from which the system prompt tells the shapes (the scope of a typed test and what its `expect` holds too), the order and the markers; `_shape` reads a reason without the white space around it; `verify_gates` judges the frames F3 and F4 of an event as it judges a hypothesis; `tables.data_needs_line` writes the line from the typed check and `report` prints it, and the support line, before the gate line of an open event's `run_check`.
+69205: 
+69206: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py -->
+69814: 
+69815: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py -->
+70271: 
+70272: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py -->
+70456: 
+70457: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py -->
+70569: 
+70570: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py -->
+71452: 
+71453: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/report.py -->
+72032: 
+72033: Three earlier test files change with the rules. `test_verify.py` and `test_verify_reasons.py` each lose the test of the removed hook (the first drove it with a fake; the real cascade is in the new tests), and the D15 cases of `test_verify_reasons.py` cite the relation of ev5, which a sentence of an event now has to, and gain a row for the white space around a reasons sentence. `test_end_to_end.py` keeps a free-text action through the whole run, so its draft now holds the investigation of the rival before it and the action carries the cites, the counts and the unread phrases that the gate asks for.
+72034: 
+72035: <!-- file: analyst-iv-diagnose/tests/test_verify.py -->
+72200: 
+72201: <!-- file: analyst-iv-diagnose/tests/test_verify_reasons.py -->
+72640: 
+72641: <!-- file: analyst-iv-diagnose/tests/test_end_to_end.py -->
+73079: 
+73080: ### Step 4 — run the tests and lint and watch them pass
+73081: 
+73088: 
+73097: 
+73102: 
+73103: The whole suite and the linter over everything built so far, which also run the scaffold's guard over the changed files (nothing here imports Referee, numpy, scipy or yaml), are the last command; its output is not quoted, since it changes with every task.
+73104: 
+73108: 
+73109: ### Step 5, evidence (a record, not a step)
+73110: 
+73111: The writers made **78 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. Every one was refused by at least one test.
+73112: The changes are to the words of a free-text action (a marker with no word boundary or no capital, one left out of the list, markers sought in the first clause alone), to the order rule (the segment, the source, the check, the cause kind, the action, a rival that does not fit, the rule itself), to conditions 5 and 6 (each cite, the counts, the first and the last unread phrase, the installs statement), to the shape of a typed test (its scope, its clauses and each field of its `expect`), to the event kinds that the cause table offers a check, to the white space around a reason, to the relation and the gate entries, to the frames of an event, to the cascade of a dropped investigation, to the lines printed beside a test and to the prompt (the scope, the relation and the words of the shapes). No test told four rules from a looser form (a source matched by its verb and its name, a phrase matched in any case, a relation asked of hypotheses alone, a frame that needs a declared event), so they are written the plain way.
+73113: 
+73114: ### Step 6 — commit
+73115: 
+73123: 
+73124: **Limits.**
+73125: - The installs statement, and every rival whose fit is not `cannot_say`, were tried only on a gate edited by hand: until the installs, the players and the retention contrast are read, the acquisition rival always cannot say, so no run reaches those branches, and the contract's examples that need them are not rows of the rules.
+73126: - Condition 7 matches an investigation by its cause kind, its segment and its source, not by the event it declares, so an investigation of one campaign cannot be told from that of another of the same kind; and any kept `investigate` sentence counts as earlier, because the recommendations are printed in the order of their actions.
+73127: - The markers are matched as whole words, case-insensitively, in every clause of a free-text action, where the contract names the first: the other clauses are frames and statements, which hold none, and a statement that something could not be checked is recognised by its words alone, so a marker in it would otherwise pass. A model can still say what an action is for in words that are not on the list, which is why a person reads every free-text action, and no real model was called, so how a model words one is unverified.
+73128: - The order rule was run on three seeds of the case's files with the change log and no retention table (file sets B and C were not run), and only the order was asserted, never a figure or a state.
+73129: - The data-needs line is written from the check alone, never from the data of the run, and its two forms are the contract's words.
+73130: - The scope of a typed test is `new <value> players`, the values of the segment of the sentence in order, and `new players` for `all`; only the segment of one pair, `platform=iOS`, was tried, since no fixture holds an open event of another scope, and a model that writes `iOS players` is refused with the shape to write. The clauses after the first `;` of a typed test are read as those of a free-text action are, by their first words or by the words `could not be checked`, so a story that follows a frame in the same clause passes both, and a last clause `the log may be incomplete.` that ends in a full stop is refused as no statement; T30 reads each clause whole and takes the full stop off. Which words a real model writes in its place was not tried.
+73131: - The changes of Step 5 are hand-made and not exhaustive.
+73132: 

@@ -1,0 +1,12 @@
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:930:if#1139 9 failed | 9 failed, 167 passed in 18.77s
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:930:boolop#2204 9 failed | 9 failed, 167 passed in 23.71s
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:930:cmp#3563 2 failed | 2 failed, 174 passed in 26.63s
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:930:cmp#3561 23 failed | 23 failed, 153 passed in 22.58s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:1153:if#489 0 failed | 176 passed in 22.85s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:789:cmp#5005 0 failed | 176 passed in 24.43s
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:777:cmp#3299 5 failed | 5 failed, 171 passed in 20.90s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:1196:boolop#4017 0 failed | 176 passed in 21.11s
+CAUGHT   src/analyst_iv_diagnose/verify_claims.py:927:cmp#3557 1 failed | 1 failed, 175 passed in 20.08s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:975:cmp#2264 0 failed | 176 passed in 17.36s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:1155:cmp#3953 0 failed | 176 passed in 18.94s
+SURVIVED src/analyst_iv_diagnose/verify_claims.py:1245:not#2631 0 failed | 176 passed in 18.13s

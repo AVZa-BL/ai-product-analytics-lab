@@ -1,0 +1,32 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T10
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T12
+@@ -28,5 +28,5 @@
+ from analyst_iv_diagnose.parameters import PARAMETERS
+ from analyst_iv_diagnose.periods import Windows, build_windows
+-from analyst_iv_diagnose.problems import Question
++from analyst_iv_diagnose.problems import Question, QuestionKind
+ from analyst_iv_diagnose.quality import Check, run_checks, window_shape_questions
+ from analyst_iv_diagnose.readers.breakdown import Breakdown, read_breakdown
+@@ -42,4 +42,12 @@
+     text="the header has no aggregation; give how a window's value is made from the table"
+     " (sum, mean or as_given)",
++)
++# The refusals of `analyse` that a table or a header answers with a question, not an error: how
++# the text of a refusal begins, and the kind and the path of the question it becomes.
++_ASKED: Final[tuple[tuple[str, QuestionKind, str], ...]] = (
++    ("the denominator of ", "data", "breakdown"),
++    ("the first step of ", "data", "breakdown"),
++    ("a funnel has at most ", "data", "header.funnel_steps"),
++    ("a funnel breakdown needs funnel_steps", "missing", "header.funnel_steps"),
+ )
+ 
+@@ -118,4 +126,9 @@
+         analysis = analyse(breakdown, windows, header)
+     except ValueError as error:  # the table cannot give what the header asks of it
++        for start, kind, path in _ASKED:
++            if str(error).startswith(start):
++                return replace(
++                    stopped, questions=(Question(kind=kind, path=path, text=str(error)),)
++                )
+         raise InputError(str(error)) from error
+     computed = Computed(

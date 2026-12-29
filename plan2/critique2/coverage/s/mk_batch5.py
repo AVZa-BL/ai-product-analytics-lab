@@ -1,0 +1,16 @@
+import json
+M=[]
+def add(name,file,old,new,what,count=1): M.append(dict(name=name,file=file,old=old,new=new,what=what,count=count,tests=None))
+add("Q1_partial_as_of","quality.py","    if header.as_of <= last:","    if header.as_of < last:","6 partial_window failed when as_of not after the last day")
+add("Q2_data_through","quality.py","    if parse_instant(header.data_through) < (last + timedelta(days=1), 0):","    if parse_instant(header.data_through) <= (last + timedelta(days=1), 0):","6 partial_window data_through boundary")
+add("Q3_def_change_meets","quality.py","if event.kind in _CHANGES and event.start <= last and event.end >= first:","if event.kind in _CHANGES and event.start < last and event.end >= first:","6 definition change interval meets the windows")
+add("Q4_def_change_meets_first","quality.py","if event.kind in _CHANGES and event.start <= last and event.end >= first:","if event.kind in _CHANGES and event.start <= last and event.end > first:","6 definition change interval meets (first day)")
+add("Q5_late_never_fails_action","quality.py",'"late_arriving_data": Withhold(windows="none", families=(), action="provide_data"),','"late_arriving_data": Withhold(windows="none", families=(), action="fix_tracking"),',"6 late_arriving_data action provide_data")
+add("Q6_withhold_players","quality.py",'"players_tie_out": Withhold(windows="every", families=("lifecycle",), action="fix_tracking"),','"players_tie_out": Withhold(windows="W1", families=("lifecycle",), action="fix_tracking"),',"6 players_tie_out withholds every window pair")
+add("Q7_withhold_partial","quality.py",'windows="W1", families=(*_ENTRY_FAMILIES, "lifecycle"), action="rerun_when_complete"','windows="every", families=(*_ENTRY_FAMILIES, "lifecycle"), action="rerun_when_complete"',"6 partial_window withholds W1 entries only")
+add("Q8_def_change_withholds","quality.py",'"definition_or_tracking_change": Withhold(windows="none", families=(), action="fix_tracking"),','"definition_or_tracking_change": Withhold(windows="W1", families=("movement",), action="fix_tracking"),',"6 definition_or_tracking_change withholds nothing")
+add("L1_offered_mean_week","lifecycle.py",'    ("week_over_week", "as_given"),\n','    ("week_over_week", "as_given"),\n    ("week_over_week", "mean"),\n',"4.8 a weekly mean has no lifecycle")
+add("D1_repeat_cite","verify_evidence.py","if count > 1]","if count > 2]","D1 each id once")
+add("D2_sentence_cap_section","draft.py","        if number > cap:","        if number >= cap:","7.1 sentences per section cap")
+add("D3_marker_win_back","draft.py",", to bring back, to get back, to win back\"",", to bring back, to get back\"","D16 free-text first-clause marker `to win back`")
+json.dump(M,open("batch5.json","w"),indent=1); print(len(M))

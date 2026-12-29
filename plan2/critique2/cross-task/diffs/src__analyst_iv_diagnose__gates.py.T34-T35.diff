@@ -1,0 +1,58 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T34
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T35
+@@ -21,5 +21,12 @@
+ from analyst_iv_diagnose.lifecycle import lifecycle_offered
+ from analyst_iv_diagnose.locations import family_of, make, parse
+-from analyst_iv_diagnose.parameters import L_DAYS, N_MIN, P_MIN_ACT, P_REFERENCE, TOP_SEGMENTS
++from analyst_iv_diagnose.parameters import (
++    CONTRAST_MIN_DAYS,
++    L_DAYS,
++    N_MIN,
++    P_MIN_ACT,
++    P_REFERENCE,
++    TOP_SEGMENTS,
++)
+ from analyst_iv_diagnose.quality import (
+     CHECK_NAMES,
+@@ -351,4 +358,5 @@
+         *_retention_blockers(ledger),
+         *_log_blockers(ledger, header, events),
++        *_contrast_blockers(ledger, header, events),
+         *_lifecycle_blockers(ledger, header, checks),
+         *_new_players_blocker(event_gates),
+@@ -882,12 +890,32 @@
+ 
+ def _new_players_blocker(gates: tuple[EventGate, ...]) -> list[Blocker]:
+-    """One blocker while the rival acquisition of any event cannot say whether new players moved
+-    with the movement."""
++    """One blocker while the rival acquisition of any event has no new players to read: installs
++    that moved by less than the move floor are read and are no blocker."""
+     unread = any(
+-        rival.ev == "acquisition" and rival.fit.state == "cannot_say"
++        rival.ev == "acquisition" and rival.fit.unread == hypotheses.NEW_PLAYERS_NOT_READ
+         for gate in gates
+         for rival in gate.rivals
+     )
+     return [_blocker("new_players_not_read")] if unread else []
++
++
++def _contrast_blockers(ledger: Ledger, header: Header, events: tuple[Event, ...]) -> list[Blocker]:
++    """One blocker for each logged event that has no contrast although a retention table was read
++    and holds rows of its scope: the table has fewer than `contrast_min_days` comparable cohort
++    days a side of its start. Only an additive headline has a contrast."""
++    if _headline_kind(ledger, header) != "additive":
++        return []
++    held = {
++        parse(entry.location).keys["ev"]
++        for entry in ledger
++        if family_of(entry.location) == "contrast"
++    }
++    fill = {"contrast_min_days": str(CONTRAST_MIN_DAYS)}
++    return [
++        _blocker("contrast_not_comparable", event.id, {"ev": event.id, **fill})
++        for event in events
++        if event.id not in held
++        and hypotheses.contrast_unread(ledger, event.scope.text()) == hypotheses.TOO_FEW_DAYS
++    ]
+ 
+ 

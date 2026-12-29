@@ -1,0 +1,32 @@
+{
+ "0": {
+  "desc": "lifecycle: the day pair is not offered",
+  "status": "SURVIVED",
+  "by": "1098 passed in 391.57s (0:06:31)",
+  "secs": 394
+ },
+ "1": {
+  "desc": "lifecycle: a mean on days is not offered",
+  "status": "caught",
+  "by": "................................................................................................................................................................",
+  "secs": 142
+ },
+ "2": {
+  "desc": "lifecycle: a weekly distinct headline is not offered",
+  "status": "SURVIVED",
+  "by": "1098 passed in 366.60s (0:06:06)",
+  "secs": 370
+ },
+ "3": {
+  "desc": "lifecycle: the mean of a week's daily values is offered",
+  "status": "caught",
+  "by": "tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle",
+  "secs": 185
+ },
+ "4": {
+  "desc": "lifecycle: a weekly distinct headline is offered on days",
+  "status": "SURVIVED",
+  "by": "1098 passed in 208.55s (0:03:28)",
+  "secs": 214
+ }
+}

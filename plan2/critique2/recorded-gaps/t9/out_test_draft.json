@@ -1,0 +1,138 @@
+{
+ "src/analyst_iv_diagnose/draft.py:498:cmp#666": {
+  "failed": [
+   "tests/test_draft.py::test_a_rule_says_twenty_lines_of_one_sentence_and_then_counts_the_rest[as-many-as-allowed]"
+  ],
+  "rc": 1,
+  "tail": "1 failed, 52 passed in 16.40s"
+ },
+ "src/analyst_iv_diagnose/draft.py:414:cmp#1166": {
+  "failed": [
+   "tests/test_draft.py::test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+   "tests/test_draft.py::test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+   "tests/test_draft.py::test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+   "tests/test_draft.py::test_a_violation_never_prints_a_name_that_a_file_wrote",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[what_moved]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[range]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[where]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[coincides]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[reasons]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[conclusions]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[recommendations]",
+   "tests/test_draft.py::test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks"
+  ],
+  "rc": 1,
+  "tail": "13 failed, 40 passed in 16.09s"
+ },
+ "src/analyst_iv_diagnose/draft.py:274:cmp#1511": {
+  "failed": [
+   "tests/test_draft.py::test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+   "tests/test_draft.py::test_a_run_without_a_brief_has_no_premise_and_one_without_retention_keys_no_age",
+   "tests/test_draft.py::test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+   "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "tests/test_draft.py::test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it"
+  ],
+  "rc": 1,
+  "tail": "5 failed, 48 passed in 15.51s"
+ },
+ "src/analyst_iv_diagnose/draft.py:270:if#512": {
+  "failed": [
+   "tests/test_draft.py::test_the_closed_sets_follow_the_ledger_the_header_and_the_gates",
+   "tests/test_draft.py::test_a_run_without_a_brief_has_no_premise_and_one_without_retention_keys_no_age",
+   "tests/test_draft.py::test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+   "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "tests/test_draft.py::test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it"
+  ],
+  "rc": 1,
+  "tail": "5 failed, 48 passed in 16.53s"
+ },
+ "src/analyst_iv_diagnose/draft.py:407:cmp#2253": {
+  "failed": [
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[windows]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[event]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[cause]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[predicts]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[premise-no-brief]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[no-location-by-age-without-a-retention-table]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[an-action-the-gates-do-not-allow]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[age-as-a-number]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[null-not-none]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[blank-text]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[text-number]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[cites-number]",
+   "tests/test_draft.py::test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+   "tests/test_draft.py::test_a_violation_never_prints_a_name_that_a_file_wrote"
+  ],
+  "rc": 1,
+  "tail": "14 failed, 39 passed in 16.19s"
+ },
+ "src/analyst_iv_diagnose/draft.py:332:if#1608": {
+  "failed": [
+   "tests/test_draft.py::test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+   "tests/test_draft.py::test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+   "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "tests/test_draft.py::test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it"
+  ],
+  "rc": 1,
+  "tail": "4 failed, 49 passed in 16.09s"
+ },
+ "src/analyst_iv_diagnose/draft.py:466:cmp#2741": {
+  "failed": [
+   "tests/test_draft.py::test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+   "tests/test_draft.py::test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[what_moved]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[range]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[where]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[coincides]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[reasons]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[conclusions]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[recommendations]",
+   "tests/test_draft.py::test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks"
+  ],
+  "rc": 1,
+  "tail": "11 failed, 42 passed in 15.89s"
+ },
+ "src/analyst_iv_diagnose/draft.py:390:cmp#1686": {
+  "failed": [
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[expect-relation]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[expect-days-as-a-number]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[expect-share]",
+   "tests/test_draft.py::test_a_malformed_answer_is_refused_with_the_violation_named[expect-weeks]",
+   "tests/test_draft.py::test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+   "tests/test_draft.py::test_a_violation_never_prints_a_name_that_a_file_wrote"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 47 passed in 15.08s"
+ },
+ "src/analyst_iv_diagnose/draft.py:328:if#536": {
+  "failed": [
+   "tests/test_draft.py::test_the_schema_of_the_case_types_fourteen_fields_inside_the_api_subset",
+   "tests/test_draft.py::test_the_request_is_the_fenced_ledger_then_what_the_gates_say_and_the_schema_of_the_run",
+   "tests/test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "tests/test_draft.py::test_no_text_that_a_file_wrote_stands_outside_a_fence_but_the_schema_may_name_it"
+  ],
+  "rc": 1,
+  "tail": "4 failed, 49 passed in 17.10s"
+ },
+ "src/analyst_iv_diagnose/draft.py:416:boolop#612": {
+  "failed": [
+   "tests/test_draft.py::test_a_valid_answer_is_read_as_written_and_the_parser_numbers_the_sentences",
+   "tests/test_draft.py::test_a_cite_that_repeats_is_read_once_and_a_list_that_is_too_long_is_cut",
+   "tests/test_draft.py::test_every_violation_is_listed_and_none_is_left_for_the_next_round",
+   "tests/test_draft.py::test_a_violation_never_prints_a_name_that_a_file_wrote",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[premise]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[what_moved]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[range]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[where]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[coincides]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[reasons]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[conclusions]",
+   "tests/test_draft.py::test_a_sentence_beyond_the_cap_of_its_section_is_a_problem_of_its_own[recommendations]",
+   "tests/test_draft.py::test_every_section_may_hold_its_cap_and_the_other_caps_are_not_this_checks"
+  ],
+  "rc": 1,
+  "tail": "13 failed, 40 passed in 17.68s"
+ }
+}

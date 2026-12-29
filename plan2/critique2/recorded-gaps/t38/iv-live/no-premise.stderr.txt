@@ -1,0 +1,5 @@
+mapping attempt 1: no problems
+draft attempt 1: 4 problem(s) to repair
+draft attempt 2: 2 problem(s) to repair
+draft attempt 3: 2 problem(s) to repair
+status: trimmed (1 sentence(s) not supported); wrote diagnosis.md, diagnosis.json to /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/recorded-gaps/t38/iv-live/out/no-premise

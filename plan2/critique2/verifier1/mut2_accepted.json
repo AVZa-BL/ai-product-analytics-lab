@@ -1,0 +1,452 @@
+[
+ [
+  "M4",
+  "D13|frames",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M4",
+  "D13|frames",
+  "coverage|stat=\"events_listed\"",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M4",
+  "D13|frames",
+  "parameters|name=\"L\"|stat=\"value\"",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M4",
+  "D13|frames",
+  "candidates|win=\"W1\"|seg=\"platform=iOS\"|stat=\"n_days_checked\"",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M4",
+  "D13|frames",
+  "coverage|stat=\"caveat\"",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M5",
+  "D13|frames",
+  "windows=none",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M5",
+  "D13|frames",
+  "metric=none",
+  "iOS 3.4 precedes the onset of iOS by 4 days and is one of 6 listed events, 2 of them within 14 days before the onset, 1 of them in a scope that moved with the net change; the same filter names at least 2 of the listed events on 11 of the 14 days of the two windows; the installs of the scope were not read; a cause that is not logged cannot be found."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=",
+  "iOS paid acquisition pause is dated on the onset day of iOS."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "coverage|stat=\"caveat\"",
+  "iOS paid acquisition pause is dated on the onset day of iOS."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=",
+  "iOS paid acquisition pause is dated on the onset day of iOS."
+ ],
+ [
+  "M5",
+  "D13-F3F6|frames",
+  "windows=none",
+  "iOS paid acquisition pause is dated on the onset day of iOS."
+ ],
+ [
+  "M5",
+  "D13-F3F6|frames",
+  "metric=none",
+  "iOS paid acquisition pause is dated on the onset day of iOS."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "event|ev=\"ev6\"|stat=\"description\"",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|ev=\"ev6\"|sta",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M4",
+  "D13-F3F6|frames",
+  "coverage|stat=\"caveat\"",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M5",
+  "D13-F3F6|frames",
+  "segment=none",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M5",
+  "D13-F3F6|frames",
+  "windows=none",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M5",
+  "D13-F3F6|frames",
+  "metric=none",
+  "US Thanksgiving is dated 2026-11-26, 1 day after the onset of the total."
+ ],
+ [
+  "M4",
+  "D13-absence|frames",
+  "coverage|stat=\"caveat\"",
+  "0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete."
+ ],
+ [
+  "M5",
+  "D13-absence|frames",
+  "windows=none",
+  "0 listed events are active on 2026-11-23, the onset of iOS daily active players; the log may be incomplete."
+ ],
+ [
+  "M4",
+  "D2-names|events",
+  "coverage|stat=\"caveat\"",
+  "Android 3.5 is dated 2026-11-17."
+ ],
+ [
+  "M5",
+  "D2-names|events",
+  "windows=none",
+  "Android 3.5 is dated 2026-11-17."
+ ],
+ [
+  "M5",
+  "D2-names|events",
+  "metric=none",
+  "Android 3.5 is dated 2026-11-17."
+ ],
+ [
+  "M4",
+  "D14-confidence|events",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=",
+  "iOS 3.4 precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M4",
+  "D14-confidence|events",
+  "coverage|stat=\"caveat\"",
+  "iOS 3.4 precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M5",
+  "D14-confidence|events",
+  "windows=none",
+  "iOS 3.4 precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M5",
+  "D14-confidence|events",
+  "metric=none",
+  "iOS 3.4 precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M4",
+  "D6-time|events",
+  "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=",
+  "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M4",
+  "D6-time|events",
+  "coverage|stat=\"caveat\"",
+  "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M4",
+  "D6-time|events",
+  "event|ev=\"ev5\"|stat=\"start\"",
+  "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M5",
+  "D6-time|events",
+  "windows=none",
+  "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M5",
+  "D6-time|events",
+  "metric=none",
+  "iOS 3.4 is dated 2026-11-19 and precedes the onset of iOS by 4 days."
+ ],
+ [
+  "M4",
+  "D12-closed|events",
+  "coverage|stat=\"caveat\"",
+  "iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19."
+ ],
+ [
+  "M5",
+  "D12-closed|events",
+  "windows=none",
+  "iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19."
+ ],
+ [
+  "M5",
+  "D12-closed|events",
+  "metric=none",
+  "iOS 3.4, a release with a new tutorial and an SDK update, is dated 2026-11-19."
+ ],
+ [
+  "M5",
+  "D5|binding",
+  "windows=none",
+  "iOS accounts for -8.59 pp of the -7.99% change."
+ ],
+ [
+  "M5",
+  "D5-crossed|binding",
+  "windows=none",
+  "iOS fell 11.54% in the US."
+ ],
+ [
+  "M5",
+  "D5-crossed|binding",
+  "section=premise",
+  "iOS fell 11.54% in the US."
+ ],
+ [
+  "M3",
+  "D5-enum|binding",
+  "platform->country",
+  "iOS is the only country that fell."
+ ],
+ [
+  "M5",
+  "D5-enum|binding",
+  "windows=none",
+  "iOS is the only platform that fell."
+ ],
+ [
+  "M5",
+  "D5-enum|binding",
+  "section=premise",
+  "iOS is the only platform that fell."
+ ],
+ [
+  "M5",
+  "D9|binding",
+  "windows=none",
+  "The fall is concentrated in iOS, which holds 107.5% of the net change."
+ ],
+ [
+  "M2",
+  "D2-direction|figures",
+  "5,688.7<->5,234.4",
+  "Daily active players fell 7.99% from 5,234.4 to 5,688.7."
+ ],
+ [
+  "M5",
+  "D2-direction|figures",
+  "segment=none",
+  "Daily active players fell 7.99% from 5,688.7 to 5,234.4."
+ ],
+ [
+  "M5",
+  "D2-direction|figures",
+  "windows=none",
+  "Daily active players fell 7.99% from 5,688.7 to 5,234.4."
+ ],
+ [
+  "M5",
+  "D2-direction|figures",
+  "section=premise",
+  "Daily active players fell 7.99% from 5,688.7 to 5,234.4."
+ ],
+ [
+  "M2",
+  "D2-period|figures",
+  "2026<->5,234.4",
+  "In 5,234.4-W48 mean daily active players were 2026."
+ ],
+ [
+  "M5",
+  "D2-period|figures",
+  "segment=none",
+  "In 2026-W48 mean daily active players were 5,234.4."
+ ],
+ [
+  "M5",
+  "D2-period|figures",
+  "windows=none",
+  "In 2026-W48 mean daily active players were 5,234.4."
+ ],
+ [
+  "M5",
+  "D2-digit|figures",
+  "windows=none",
+  "Tier `2` fell 3.10%."
+ ],
+ [
+  "M5",
+  "D2-digit|figures",
+  "section=premise",
+  "Tier `2` fell 3.10%."
+ ],
+ [
+  "M2",
+  "D2-lists|figures",
+  "5<->10",
+  "The registered shares to hold out are 10%, 5% and 20%."
+ ],
+ [
+  "M2",
+  "D2-lists|figures",
+  "5<->20",
+  "The registered shares to hold out are 20%, 10% and 5%."
+ ],
+ [
+  "M2",
+  "D2-lists|figures",
+  "10<->20",
+  "The registered shares to hold out are 5%, 20% and 10%."
+ ],
+ [
+  "M5",
+  "D2-lists|figures",
+  "segment=all",
+  "The registered shares to hold out are 5%, 10% and 20%."
+ ],
+ [
+  "M5",
+  "D2-lists|figures",
+  "windows=none",
+  "The registered shares to hold out are 5%, 10% and 20%."
+ ],
+ [
+  "M5",
+  "D2-lists|figures",
+  "metric=none",
+  "The registered shares to hold out are 5%, 10% and 20%."
+ ],
+ [
+  "M5",
+  "D2-figure|figures",
+  "windows=none",
+  "iOS fell 12.07%."
+ ],
+ [
+  "M5",
+  "D2-figure|figures",
+  "section=premise",
+  "iOS fell 12.07%."
+ ],
+ [
+  "M2",
+  "D3|figures",
+  "8<->-7.99",
+  "The brief says \"fell -7.99% week over week\"; the computed change is 8%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M2",
+  "D3|figures",
+  "-7.99<->8",
+  "The brief says \"fell 8% week over week\"; the computed change is 8%, which agrees with the brief's -7.99% at its rounding."
+ ],
+ [
+  "M3",
+  "D3|figures",
+  "fell->rose",
+  "The brief says \"rose 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M4",
+  "D3|figures",
+  "paragraph 2",
+  "The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M4",
+  "D3|figures",
+  "movement|metric=\"Daily active players\"|win=\"W1\"|seg=\"all\"|stat=\"change",
+  "The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M5",
+  "D3|figures",
+  "segment=none",
+  "The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M5",
+  "D3|figures",
+  "windows=none",
+  "The brief says \"fell 8% week over week\"; the computed change is -7.99%, which agrees with the brief's 8% at its rounding."
+ ],
+ [
+  "M5",
+  "D4|figures",
+  "segment=none",
+  "Daily active players fell 7.99%."
+ ],
+ [
+  "M5",
+  "D4|figures",
+  "windows=none",
+  "Daily active players fell 7.99%."
+ ],
+ [
+  "M5",
+  "D4|figures",
+  "section=premise",
+  "Daily active players fell 7.99%."
+ ],
+ [
+  "M5",
+  "D1|evidence",
+  "segment=none",
+  "Daily active players changed by -7.99% week over week."
+ ],
+ [
+  "M5",
+  "D1|evidence",
+  "windows=none",
+  "Daily active players changed by -7.99% week over week."
+ ],
+ [
+  "M5",
+  "D1|evidence",
+  "section=premise",
+  "Daily active players changed by -7.99% week over week."
+ ],
+ [
+  "M5",
+  "D1c|evidence",
+  "segment=none",
+  "Daily active players changed by -7.99% week over week."
+ ],
+ [
+  "M5",
+  "D1c|evidence",
+  "windows=none",
+  "Daily active players changed by -7.99% week over week."
+ ],
+ [
+  "M5",
+  "D1c|evidence",
+  "section=premise",
+  "Daily active players changed by -7.99% week over week."
+ ]
+]

@@ -1,0 +1,227 @@
+[
+ {
+  "name": "B_check_failed",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"check_failed\", check.name, fill))",
+  "new": "pass",
+  "what": "9.5 blocker check_failed never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_check_not_checkable",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"check_not_checkable\", check.name, fill, clears=check.needs))",
+  "new": "pass",
+  "what": "9.5 blocker check_not_checkable never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_reversal",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"reversal\", dim, fill))",
+  "new": "pass",
+  "what": "9.5 blocker reversal never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_shares_withheld",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"shares_withheld\", dim, fill))",
+  "new": "pass",
+  "what": "9.5 blocker shares_withheld never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_no_segment_above_floor",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"no_segment_above_floor\", dim, fill))",
+  "new": "pass",
+  "what": "9.5 blocker no_segment_above_floor never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_segments_outside_top",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"segments_outside_top\", dim, fill))",
+  "new": "pass",
+  "what": "9.5 blocker segments_outside_top never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_retention_no_history",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"retention_no_history\", fill={\"n_min + 2\": str(N_MIN + 2)}))",
+  "new": "pass",
+  "what": "9.5 blocker retention_no_history never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_cells_not_observable",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"cells_not_observable\", fill={\"n\": str(unobserved)}))",
+  "new": "pass",
+  "what": "9.5 blocker cells_not_observable never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_history_short",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"history_short\", fill=fill))",
+  "new": "pass",
+  "what": "9.5 blocker history_short never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_five_percent_unreachable",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"five_percent_unreachable\", fill={\"n\": str(view.n)}))",
+  "new": "pass",
+  "what": "9.5 blocker five_percent_unreachable never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_base_window_unusual",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"base_window_unusual\", fill={\"n\": texts[(\"W0\", \"n\")]}))",
+  "new": "pass",
+  "what": "9.5 blocker base_window_unusual never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_no_change_log",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"no_change_log\"))",
+  "new": "pass",
+  "what": "9.5 blocker no_change_log never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_lifecycle_basis",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"lifecycle_basis\"))",
+  "new": "pass",
+  "what": "9.5 blocker lifecycle_basis never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_identities_failed",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"identities_failed\"))",
+  "new": "pass",
+  "what": "9.5 blocker identities_failed never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_relations_not_computed",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"relations_not_computed\"))",
+  "new": "pass",
+  "what": "9.5 blocker relations_not_computed never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_onset_not_located",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"onset_not_located\", series, {\"series\": words}))",
+  "new": "pass",
+  "what": "9.5 blocker onset_not_located never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_overlaps",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"overlaps\", event.id, fill))",
+  "new": "pass",
+  "what": "9.5 blocker overlaps never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_experiment_ramp_overlaps",
+  "file": "gates.py",
+  "old": "found.append(_blocker(\"experiment_ramp_overlaps\", event.id, {\"ev\": event.id}))",
+  "new": "pass",
+  "what": "9.5 blocker experiment_ramp_overlaps never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_new_players_not_read",
+  "file": "gates.py",
+  "old": "return [_blocker(\"new_players_not_read\")] if unread else []",
+  "new": "return []",
+  "what": "9.5 blocker new_players_not_read never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_time_of_year",
+  "file": "gates.py",
+  "old": "        _blocker(\"time_of_year\"),\n",
+  "new": "",
+  "what": "9.5 blocker time_of_year always printed",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "P_cites_cap",
+  "file": "verify_evidence.py",
+  "old": "if len(times) > MAX_CITES:",
+  "new": "if len(times) > MAX_CITES + 1:",
+  "what": "7.1 max_cites 16 (17 refused)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "P_text_cap_boundary",
+  "file": "verify_evidence.py",
+  "old": "    if len(sentence.text) <= cap:",
+  "new": "    if len(sentence.text) < cap:",
+  "what": "7.1 text at the cap passes",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "P_change_log_max",
+  "file": "readers/changelog.py",
+  "old": "if len(table.rows) > CHANGE_LOG_MAX:",
+  "new": "if len(table.rows) > CHANGE_LOG_MAX + 1:",
+  "what": "3.6 30 events allowed, 31 refused",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "P_funnel_steps_max",
+  "file": "decompose.py",
+  "old": "if len(steps) > FUNNEL_STEPS_MAX:",
+  "new": "if len(steps) > FUNNEL_STEPS_MAX + 1:",
+  "what": "5 funnel_steps_max 6",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "P_f4_cap",
+  "file": "parameters.py",
+  "old": "TEXT_CHARS_F4: Final[int] = 500",
+  "new": "TEXT_CHARS_F4: Final[int] = 501",
+  "what": "7.1 500 cap",
+  "count": 1,
+  "tests": null
+ }
+]

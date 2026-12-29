@@ -1,0 +1,110 @@
+[
+ {
+  "name": "Q1_partial_as_of",
+  "file": "quality.py",
+  "old": "    if header.as_of <= last:",
+  "new": "    if header.as_of < last:",
+  "what": "6 partial_window failed when as_of not after the last day",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q2_data_through",
+  "file": "quality.py",
+  "old": "    if parse_instant(header.data_through) < (last + timedelta(days=1), 0):",
+  "new": "    if parse_instant(header.data_through) <= (last + timedelta(days=1), 0):",
+  "what": "6 partial_window data_through boundary",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q3_def_change_meets",
+  "file": "quality.py",
+  "old": "if event.kind in _CHANGES and event.start <= last and event.end >= first:",
+  "new": "if event.kind in _CHANGES and event.start < last and event.end >= first:",
+  "what": "6 definition change interval meets the windows",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q4_def_change_meets_first",
+  "file": "quality.py",
+  "old": "if event.kind in _CHANGES and event.start <= last and event.end >= first:",
+  "new": "if event.kind in _CHANGES and event.start <= last and event.end > first:",
+  "what": "6 definition change interval meets (first day)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q5_late_never_fails_action",
+  "file": "quality.py",
+  "old": "\"late_arriving_data\": Withhold(windows=\"none\", families=(), action=\"provide_data\"),",
+  "new": "\"late_arriving_data\": Withhold(windows=\"none\", families=(), action=\"fix_tracking\"),",
+  "what": "6 late_arriving_data action provide_data",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q6_withhold_players",
+  "file": "quality.py",
+  "old": "\"players_tie_out\": Withhold(windows=\"every\", families=(\"lifecycle\",), action=\"fix_tracking\"),",
+  "new": "\"players_tie_out\": Withhold(windows=\"W1\", families=(\"lifecycle\",), action=\"fix_tracking\"),",
+  "what": "6 players_tie_out withholds every window pair",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q7_withhold_partial",
+  "file": "quality.py",
+  "old": "windows=\"W1\", families=(*_ENTRY_FAMILIES, \"lifecycle\"), action=\"rerun_when_complete\"",
+  "new": "windows=\"every\", families=(*_ENTRY_FAMILIES, \"lifecycle\"), action=\"rerun_when_complete\"",
+  "what": "6 partial_window withholds W1 entries only",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "Q8_def_change_withholds",
+  "file": "quality.py",
+  "old": "\"definition_or_tracking_change\": Withhold(windows=\"none\", families=(), action=\"fix_tracking\"),",
+  "new": "\"definition_or_tracking_change\": Withhold(windows=\"W1\", families=(\"movement\",), action=\"fix_tracking\"),",
+  "what": "6 definition_or_tracking_change withholds nothing",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "L1_offered_mean_week",
+  "file": "lifecycle.py",
+  "old": "    (\"week_over_week\", \"as_given\"),\n",
+  "new": "    (\"week_over_week\", \"as_given\"),\n    (\"week_over_week\", \"mean\"),\n",
+  "what": "4.8 a weekly mean has no lifecycle",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "D1_repeat_cite",
+  "file": "verify_evidence.py",
+  "old": "if count > 1]",
+  "new": "if count > 2]",
+  "what": "D1 each id once",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "D2_sentence_cap_section",
+  "file": "draft.py",
+  "old": "        if number > cap:",
+  "new": "        if number >= cap:",
+  "what": "7.1 sentences per section cap",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "D3_marker_win_back",
+  "file": "draft.py",
+  "old": ", to bring back, to get back, to win back\"",
+  "new": ", to bring back, to get back\"",
+  "what": "D16 free-text first-clause marker `to win back`",
+  "count": 1,
+  "tests": null
+ }
+]

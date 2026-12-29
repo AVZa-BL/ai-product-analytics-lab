@@ -1,0 +1,37 @@
+--- analyst-iv-diagnose/tests/recipes.py@T18
++++ analyst-iv-diagnose/tests/recipes.py@T36
+@@ -1,3 +1,3 @@
+-"""The fixtures of the rules' rows: the case and its fifteen variants.
++"""The fixtures of the rules' rows: the case and its sixteen variants.
+ 
+ A data recipe changes the files of the case before a run reads them. A ledger recipe puts entries
+@@ -6,6 +6,6 @@
+ entry at its location, in place, or adds one after the last entry; a `remove` that matches no
+ entry is an error, because a fixture that did not take effect would let a row pass for the wrong
+-reason. The `gate` entries are edited like any other: a recipe that changes what a gate reads
+-says so with a `put`.
++reason. The harness computes the gates again from the ledger that a recipe gives and writes their
++`gate` entries again, so a recipe that changes what a gate reads needs no `put` for them.
+ """
+ 
+@@ -130,4 +130,14 @@
+ 
+ 
++def _lag_one() -> Data:
++    """A retention lag of one day: every cell of the case is complete but within the lag of the last
++    complete day, so it is provisional and no look compares two of them."""
++
++    def header(text: str) -> str:
++        return text.replace("retention.lag_days: 0", "retention.lag_days: 1")
++
++    return Data(files=edited(file_set("B"), "header", header, _folder()))
++
++
+ DATA: Final[Mapping[str, Callable[[], Data]]] = {
+     "partial_failed": _partial_failed,
+@@ -137,4 +147,5 @@
+     "retention6w": _retention6w,
+     "campaign_logged": _campaign_logged,
++    "lag1": _lag_one,
+ }
+ 

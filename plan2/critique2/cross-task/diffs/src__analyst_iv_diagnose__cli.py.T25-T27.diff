@@ -1,0 +1,10 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py@T25
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py@T27
+@@ -67,4 +67,7 @@
+     "brief": "Word, Markdown or text: what the person who asked believes about the move, read for"
+     " the premise only (it maps no other input)",
++    "changelog": "CSV: one row for each event that may have moved the metric (start, end, kind,"
++    " scope, rollout_share, text); read for the events table, the relations and the blockers"
++    " of the log",
+ }
+ 

@@ -1,0 +1,136 @@
+{
+ "src/analyst_iv_diagnose/cohorts.py:234:if#477": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[a-tile-of-nobody]"
+  ],
+  "rc": 1,
+  "tail": "4 failed, 81 passed in 18.95s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:448:cmp#2310": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-holds-the-window-before]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-total-row-of-the-window-before-is-absent]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-segment-row-of-the-window-before-is-absent]"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 79 passed in 15.88s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:334:cmp#2590": {
+  "failed": [
+   "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week"
+  ],
+  "rc": 1,
+  "tail": "2 failed, 83 passed in 18.79s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:238:const#956": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by"
+  ],
+  "rc": 1,
+  "tail": "1 failed, 84 passed in 16.51s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:128:const#3360": {
+  "failed": [
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[eight-of-ten]",
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[a-case-size]",
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[a-segment-level-of-97.5-percent]",
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[none-retained-has-a-low-of-exactly-0]",
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[all-retained-has-a-high-of-exactly-1]",
+   "tests/test_cohorts.py::test_wilson_matches_the_reference_values[13-of-13-where-the-sum-is-a-hair-under-1]",
+   "tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[a-rise-of-0.2]",
+   "tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[everyone-against-no-one-ends-at-1]",
+   "tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[no-one-against-everyone-ends-at-minus-1]",
+   "tests/test_cohorts.py::test_newcombe_is_the_hybrid_score_interval_of_current_minus_base[nothing-retained-in-either]",
+   "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals"
+  ],
+  "rc": 1,
+  "tail": "11 failed, 74 passed in 22.32s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:451:cmp#2747": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-holds-the-window-before]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-total-row-of-the-window-before-is-absent]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-segment-row-of-the-window-before-is-absent]"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 79 passed in 18.17s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:342:const#2947": {
+  "failed": [
+   "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week"
+  ],
+  "rc": 1,
+  "tail": "3 failed, 82 passed in 18.07s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:451:cmp#2746": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "tests/test_cohorts.py::test_an_age_that_is_not_yet_observable_is_listed_and_not_compared",
+   "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-one-high]",
+   "tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-blank-is-not-compared-sizes-decide]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-that-is-there-and-does-not-add-up-still-fails]",
+   "tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]",
+   "tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults"
+  ],
+  "rc": 1,
+  "tail": "7 failed, 78 passed in 17.57s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:316:if#552": {
+  "failed": [
+   "tests/test_cohorts.py::test_installs_say_how_much_and_when_the_cohort_sizes_fell",
+   "tests/test_cohorts.py::test_with_six_weeks_the_installs_have_an_onset_too",
+   "tests/test_cohorts.py::test_for_a_rise_the_days_counted_are_those_above_the_base_week",
+   "tests/test_cohorts.py::test_seven_day_cohorts_give_the_change_and_no_timing",
+   "tests/test_cohorts.py::test_a_day_the_table_lacks_is_not_counted_below_the_base_week"
+  ],
+  "rc": 1,
+  "tail": "5 failed, 80 passed in 20.29s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:109:cmp#3108": {
+  "failed": [
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[ends-on-the-last-day]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-and-due]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-met]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[lag-short]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[blank-in-lag]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[24h]",
+   "tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[a-week-age-late]",
+   "tests/test_cohorts.py::test_the_case_gives_a_cell_for_the_total_and_each_segment_with_its_intervals",
+   "tests/test_cohorts.py::test_the_segment_level_counts_the_declared_ages_as_well_as_the_segment_values",
+   "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-cell]",
+   "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]",
+   "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-provisional-cell-compares]",
+   "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-lag]",
+   "tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[a-blank-in-the-lag-of-the-base-week]",
+   "tests/test_cohorts.py::test_a_missing_cell_outranks_one_that_is_not_yet_observable_in_the_state_of_a_window",
+   "tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-base-week]",
+   "tests/test_cohorts.py::test_a_window_of_nobody_has_no_interval[the-current-week]",
+   "tests/test_cohorts.py::test_a_header_without_retention_keys_reads_the_defaults",
+   "tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows",
+   "tests/test_cohorts.py::test_the_range_ranks_the_current_week_among_the_earlier_ones_on_the_six_week_table",
+   "tests/test_cohorts.py::test_the_two_week_table_has_no_earlier_change_to_judge_by",
+   "tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable",
+   "tests/test_cohorts.py::test_the_contrast_of_an_event_is_the_rate_before_against_the_rate_from_it",
+   "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-each-side]",
+   "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[two-weeks-before-and-only-one-from]",
+   "tests/test_cohorts.py::test_the_weeks_each_side_are_the_most_that_both_sides_hold[exactly-one-week-from]",
+   "tests/test_cohorts.py::test_the_rates_and_interval_of_a_contrast_over_two_weeks_each_side",
+   "tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[a-segment]",
+   "tests/test_cohorts.py::test_the_scope_of_the_event_picks_the_row_that_is_contrasted[all]"
+  ],
+  "rc": 1,
+  "tail": "29 failed, 56 passed in 19.16s"
+ }
+}

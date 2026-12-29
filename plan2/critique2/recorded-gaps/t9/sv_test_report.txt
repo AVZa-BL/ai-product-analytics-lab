@@ -1,0 +1,4 @@
+test_report: mutants 10, killed 8, survived 2; tests failing somewhere 58; failing-only-with-company 56
+  candidate: tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[naming]
+  its mutants: ['src/analyst_iv_diagnose/report.py:540:cmp#2523']  killers per mutant: [9]
+  with it deselected, mutant 540:cmp#2523: CAUGHT (8 failed, 55 passed, 1 deselected in 20.33s)

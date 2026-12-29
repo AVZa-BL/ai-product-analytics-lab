@@ -1,0 +1,15 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T24
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T27
+@@ -40,4 +40,5 @@
+     checks_table,
+     code_span,
++    events_table,
+     fit_line,
+     funnel_table,
+@@ -143,5 +144,5 @@
+         ),
+         ("Funnel", funnel_table(ledger)),
+-        ("What coincides", _sentences(diagnosis, "coincides")),
++        ("What coincides", _blocks(events_table(ledger), _sentences(diagnosis, "coincides"))),
+         ("Reasons", _sentences(diagnosis, "reasons")),
+         ("Conclusions", _sentences(diagnosis, "conclusions")),

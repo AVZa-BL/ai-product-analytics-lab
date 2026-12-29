@@ -1,0 +1,8 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T12
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T14
+@@ -142,4 +142,5 @@
+         funnel=analysis.funnel,
+         daily=analysis.daily,
++        denominators=analysis.denominators,
+     )
+     ledger = parsed.extended(facts(computed))

@@ -1,0 +1,117 @@
+{
+ "src/analyst_iv_diagnose/verify_claims.py:930:if#1139": {
+  "failed": [
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[smallest-n]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier iOS changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_a_phrase_of_the_base_window_reads_the_entries_of_that_window",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[12-0.0769-None]",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[9-0.1000-None]",
+   "tests/test_verify_claims.py::test_unusually_is_allowed_where_unusual_is_and_neither_without_the_larger_than_phrase"
+  ],
+  "rc": 1,
+  "tail": "9 failed, 167 passed in 18.77s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:930:boolop#2204": {
+  "failed": [
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier iOS changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_a_phrase_of_the_base_window_reads_the_entries_of_that_window",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[12-0.0769-None]",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[9-0.1000-None]",
+   "tests/test_verify_claims.py::test_unusually_is_allowed_where_unusual_is_and_neither_without_the_larger_than_phrase"
+  ],
+  "rc": 1,
+  "tail": "9 failed, 167 passed in 23.71s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:930:cmp#3563": {
+  "failed": [
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[smallest-n]",
+   "tests/test_verify_claims.py::test_a_phrase_of_the_base_window_reads_the_entries_of_that_window"
+  ],
+  "rc": 1,
+  "tail": "2 failed, 174 passed in 26.63s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:930:cmp#3561": {
+  "failed": [
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[n-of-the-phrase-is-not-the-n-entry]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[n-of-the-median-clause-is-not-the-n-entry]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[no-median-clause]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-the-entry]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-not-cited]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[p-min-not-cited]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[looks-not-cited]",
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[no-range-entry-cited]",
+   "tests/test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[the-phrase-whole]",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[n-is-not-the-n-entry]",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[p-min-not-cited]",
+   "tests/test_verify_claims.py::test_within_the_range_needs_the_n_of_the_entry_and_the_smallest_p[smallest-n]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier iOS changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier changes-platform=iOS-False]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier Android changes-platform=iOS-True]",
+   "tests/test_verify_claims.py::test_the_segment_of_the_sentence_names_the_series_and_may_stand_before_changes[earlier iOS changes-all-True]",
+   "tests/test_verify_claims.py::test_a_phrase_of_the_base_window_reads_the_entries_of_that_window",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[12-0.0769-None]",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[9-0.1000-None]",
+   "tests/test_verify_claims.py::test_unusual_needs_a_smallest_p_that_is_at_most_the_one_to_act_on[8-0.1111-D8 unusual at n=8]",
+   "tests/test_verify_claims.py::test_unusually_is_allowed_where_unusual_is_and_neither_without_the_larger_than_phrase"
+  ],
+  "rc": 1,
+  "tail": "23 failed, 153 passed in 22.58s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:1153:if#489": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 22.85s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:789:cmp#5005": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 24.43s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:777:cmp#3299": {
+  "failed": [
+   "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The brief asks \"is it really real\".-cites1-True]",
+   "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The brief says \"real\".-cites2-True]",
+   "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[where-The brief asks \"is it real\" of iOS.-cites4-True]",
+   "tests/test_verify_claims.py::test_a_quotation_is_exempt_only_when_it_is_verbatim_long_and_cited_in_a_premise_sentence[premise-The brief says \"the real effect of it\".-cites5-True]",
+   "tests/test_verify_claims.py::test_a_listed_word_that_the_text_of_a_cited_event_writes_is_allowed_and_no_other"
+  ],
+  "rc": 1,
+  "tail": "5 failed, 171 passed in 20.90s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:1196:boolop#4017": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 21.11s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:927:cmp#3557": {
+  "failed": [
+   "tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-not-cited]"
+  ],
+  "rc": 1,
+  "tail": "1 failed, 175 passed in 20.08s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:975:cmp#2264": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 17.36s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:1155:cmp#3953": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 18.94s"
+ },
+ "src/analyst_iv_diagnose/verify_claims.py:1245:not#2631": {
+  "failed": [],
+  "rc": 0,
+  "tail": "176 passed in 18.13s"
+ }
+}

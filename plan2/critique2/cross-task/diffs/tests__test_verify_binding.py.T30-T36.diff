@@ -1,0 +1,8 @@
+--- analyst-iv-diagnose/tests/test_verify_binding.py@T30
++++ analyst-iv-diagnose/tests/test_verify_binding.py@T36
+@@ -172,5 +172,4 @@
+             "segment": IOS,
+             "event": "ev5",
+-            "age": 1,
+         },
+         None,

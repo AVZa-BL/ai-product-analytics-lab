@@ -1,0 +1,333 @@
+{
+ "T31": {
+  "tests": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py"
+  ],
+  "mutations": [
+   {
+    "desc": "players: another column is not refused",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/readers/players.py",
+      "        if name not in _COLUMNS:\n            raise",
+      "        if False:\n            raise"
+     ]
+    ]
+   },
+   {
+    "desc": "players: a player twice on one date is not refused",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/readers/players.py",
+      "        elif player in ids:",
+      "        elif False:"
+     ]
+    ]
+   },
+   {
+    "desc": "players: a single problem is told with the count",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/readers/players.py",
+      "message = first if found == 1 else",
+      "message = first if found == 0 else"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: the day pair is not offered",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "    (\"day_vs_week_earlier\", \"sum\"),\n",
+      ""
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: any headline kind is offered",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "return headline == \"additive\" and (basis, aggregation) in _OFFERED",
+      "return (basis, aggregation) in _OFFERED"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: W1 starts from the window before the base",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "_flows(\"W1\", base, current,",
+      "_flows(\"W1\", before, current,"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: churned players are those only in the later window",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "churned = len(earlier - later)",
+      "churned = len(later - earlier)"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: the quick ratio is 0 without churn",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "Fraction(new + resurrected, churned) if churned else None",
+      "Fraction(new + resurrected, churned or 1)"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: the identities hold when either does",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "resurrected\n        and len(earlier)",
+      "resurrected\n        or len(earlier)"
+     ]
+    ]
+   },
+   {
+    "desc": "lifecycle: a day with no players is an error",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/lifecycle.py",
+      "players.get(day, frozenset())",
+      "players[day]"
+     ]
+    ]
+   }
+  ],
+  "applicable": 52
+ },
+ "T24": {
+  "tests": [
+   "tests/test_report_sections.py",
+   "tests/test_report.py",
+   "tests/test_tables.py"
+  ],
+  "mutations": [
+   {
+    "desc": "report.py: a cut entry has no `...` after it",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/report.py",
+      "text = text[:ENTRY_TEXT_CHARS] + _CUT",
+      "text = text[:ENTRY_TEXT_CHARS]"
+     ]
+    ]
+   },
+   {
+    "desc": "report.py: the segment and the event of a sentence are not escaped",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/report.py",
+      "*(escape_prose(tag) for tag in (sentence.segment, sentence.event) if tag),",
+      "*(tag for tag in (sentence.segment, sentence.event) if tag),"
+     ]
+    ]
+   },
+   {
+    "desc": "report.py: the sentences of What moved are those of the section range",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/report.py",
+      "                _sentences(diagnosis, \"what_moved\"),",
+      "                _sentences(diagnosis, \"range\"),"
+     ]
+    ]
+   },
+   {
+    "desc": "report.py: diagnosis.json lists no dropped sentence",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/report.py",
+      "\"dropped\": _dropped_json(diagnosis),",
+      "\"dropped\": [],"
+     ]
+    ]
+   },
+   {
+    "desc": "report.py: the rivals of an event are written as the rival objects, not as their keys",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/report.py",
+      "\"rivals\": [asdict(rival) for rival in event.rivals],",
+      "\"rivals\": list(event.rivals),"
+     ]
+    ]
+   },
+   {
+    "desc": "tables.py: the ages come after the split_by dimensions in the closed sets",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "        (\"ages\", closed.ages),\n        (\"split_by\", closed.dimensions),\n",
+      "        (\"split_by\", closed.dimensions),\n        (\"ages\", closed.ages),\n"
+     ]
+    ]
+   },
+   {
+    "desc": "tables.py: a hypothesis about an event with no prediction looks for a fit of `none` in the gate",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "if sentence.event is not None and predicts != \"none\":",
+      "if sentence.event is not None:"
+     ]
+    ]
+   },
+   {
+    "desc": "tables.py: a holdout is expected lower for a fall and higher for a rise",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "{'higher' if fall else 'lower'}",
+      "{'lower' if fall else 'higher'}"
+     ]
+    ]
+   },
+   {
+    "desc": "tables.py: the place of a problem is not escaped",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "f\"  - [{problem.code}] {escape_prose(problem.where)}\" for problem in item.problems",
+      "f\"  - [{problem.code}] {problem.where}\" for problem in item.problems"
+     ]
+    ]
+   },
+   {
+    "desc": "tables.py: the closed sets are asked for from a run that has none",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "return lines + ([] if closed is None else _closed_sets(closed))",
+      "return lines + _closed_sets(closed)"
+     ]
+    ]
+   }
+  ],
+  "applicable": 59
+ },
+ "T27": {
+  "tests": [
+   "tests/test_log_pipeline.py",
+   "tests/test_rules.py",
+   "tests/test_rank.py",
+   "tests/test_report_sections.py",
+   "tests/test_verify_claims.py"
+  ],
+  "mutations": [
+   {
+    "desc": "a change of any earlier date meets the windows",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/quality.py",
+      "event.kind in _CHANGES and event.start <= last and event.end >= first",
+      "event.kind in _CHANGES and event.start <= last"
+     ]
+    ]
+   },
+   {
+    "desc": "an empty log reads as no log",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/quality.py",
+      "    if changelog is None:\n        return _check(\"definition_or_tracking_change\"",
+      "    if not changelog:\n        return _check(\"definition_or_tracking_change\""
+     ]
+    ]
+   },
+   {
+    "desc": "the onset-not-located blocker of a series is written once for each of its events",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/gates.py",
+      "if onsets.get(series) == \"not_located\" and series not in seen:",
+      "if onsets.get(series) == \"not_located\":"
+     ]
+    ]
+   },
+   {
+    "desc": "the coverage blocker ends on the first date of the log",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/gates.py",
+      "\"D2\": f\"{covered.last_date}\",",
+      "\"D2\": f\"{covered.first_date}\","
+     ]
+    ]
+   },
+   {
+    "desc": "the range of the total is written again for an event of all",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/diagnose.py",
+      "        if seg == \"all\" or seg not in computed.daily:\n            continue\n",
+      "        if seg not in computed.daily:\n            continue\n"
+     ]
+    ]
+   },
+   {
+    "desc": "an end that the log does not give is written",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/computed_table.py",
+      "\"end\": f\"{event.end}\" if event.end_given else None,",
+      "\"end\": f\"{event.end}\","
+     ]
+    ]
+   },
+   {
+    "desc": "an event is at level 1 when either holds",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "return \"1\" if (in_window.text, moved.text) == (\"yes\", \"yes\") else \"0\"",
+      "return \"1\" if \"yes\" in (in_window.text, moved.text) else \"0\""
+     ]
+    ]
+   },
+   {
+    "desc": "a run with no log has a table of the heads alone",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/tables.py",
+      "if caveat is None:\n        return []",
+      "if False:\n        return []"
+     ]
+    ]
+   },
+   {
+    "desc": "the end of an event is written from its start",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/computed_table.py",
+      "\"end\": f\"{event.end}\" if event.end_given else None,",
+      "\"end\": f\"{event.start}\" if event.end_given else None,"
+     ]
+    ]
+   },
+   {
+    "desc": "the check words a missing log differently",
+    "edits": [
+     [
+      "src/analyst_iv_diagnose/quality.py",
+      "return _check(\"definition_or_tracking_change\", \"not_checkable\", \"no change log was given\")",
+      "return _check(\"definition_or_tracking_change\", \"not_checkable\", \"no log\")"
+     ]
+    ]
+   }
+  ],
+  "applicable": 58
+ }
+}

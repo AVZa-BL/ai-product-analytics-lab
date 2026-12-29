@@ -1,0 +1,19 @@
+--- analyst-iv-diagnose/tests/test_claims_b.py@T30
++++ analyst-iv-diagnose/tests/test_claims_b.py@T34
+@@ -422,5 +422,5 @@
+             AGREE,
+             (PARAGRAPH, premise("other_metric_agrees"), CHANGE),
+-            {},
++            {"other_metric_agrees": "not_computable: no retention table was read"},
+             "D18 agree or disagree words",
+         ),
+@@ -456,6 +456,7 @@
+ ) -> None:
+     ledger = held(DEFINITION)
+-    if "size_agrees" in fields:
+-        ledger = put(ledger, premise("size_agrees"), fields.pop("size_agrees"))
++    for stat in ("size_agrees", "other_metric_agrees"):
++        if stat in fields:
++            ledger = put(ledger, premise(stat), fields.pop(stat))
+ 
+     found = said(text, cites, ledger=ledger, **{"section": "premise", "segment": "all"} | fields)

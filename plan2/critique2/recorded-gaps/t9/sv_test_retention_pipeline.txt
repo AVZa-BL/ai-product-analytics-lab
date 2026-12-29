@@ -1,0 +1,4 @@
+test_retention_pipeline: mutants 10, killed 9, survived 1; tests failing somewhere 42; failing-only-with-company 42
+  candidate: tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[six-weeks-have-history]
+  its mutants: ['src/analyst_iv_diagnose/cohorts.py:234:if#477']  killers per mutant: [7]
+  with it deselected, mutant 234:if#477: CAUGHT (6 failed, 46 passed, 1 deselected in 38.34s)

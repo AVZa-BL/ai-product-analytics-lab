@@ -1,0 +1,130 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T12
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T14
+@@ -9,9 +9,9 @@
+ from collections import Counter
+ from collections.abc import Callable, Mapping, Sequence
+-from dataclasses import dataclass, field
++from dataclasses import dataclass, field, replace
+ from datetime import date
+ from decimal import ROUND_HALF_UP, Decimal
+ from fractions import Fraction
+-from typing import Final
++from typing import Final, Literal
+ 
+ from analyst_iv_diagnose.decompose import (
+@@ -37,4 +37,5 @@
+ from analyst_iv_diagnose.periods import DateRange, Windows
+ from analyst_iv_diagnose.quality import WITHHOLDS, Check
++from analyst_iv_diagnose.rank import Kind, SeriesRange, count_looks, series_range
+ from analyst_iv_diagnose.vocab import Unit
+ 
+@@ -55,6 +56,9 @@
+     funnel: tuple[FunnelStep, ...] = ()
+     daily: Mapping[str, Mapping[date, Fraction]] = field(default_factory=dict)  # "all", "dim=value"
++    # What each day of `daily` is over when the headline is a rate (same keys and days): the range
++    # of a rate weighs each day by it. Empty for an additive headline.
++    denominators: Mapping[str, Mapping[date, Fraction]] = field(default_factory=dict)
+     # The range entry sets beyond the total's pair: the log's scopes, the retention totals.
+-    ranges: tuple[object, ...] = ()
++    ranges: tuple[SeriesRange, ...] = ()
+     premise: object | None = None
+     events: tuple[object, ...] = ()
+@@ -72,5 +76,4 @@
+ # the ids of every later entry when that step comes.
+ NOT_YET: Final[Mapping[str, str]] = {
+-    "ranges": "range",
+     "premise": "premise",
+     "events": "event",
+@@ -168,4 +171,42 @@
+ 
+ 
++def total_ranges(computed: Computed) -> tuple[SeriesRange, ...]:
++    """The range of the total for the current and the base window, from its daily series.
++
++    Nothing when the run has no daily series of the total (a table of weeks has none), and no range
++    for a window whose change cannot be taken (a day of it missing, an additive older window of 0,
++    or a day of a rate with no denominator). The total has an onset only when its change is beyond
++    all the earlier changes, and not on a day pair. A rate weighs each of its days by what it is
++    over, so that the change of its range is the movement's.
++    """
++    daily = computed.daily.get("all")
++    if not daily:
++        return ()
++    movement = computed.movements[0]
++    kind: Kind = "additive" if movement.kind == "additive" else "rate"
++    denominators = computed.denominators["all"] if kind == "rate" else None
++    day_grain = computed.windows.basis == "week_over_week"
++    wins: tuple[Literal["W1", "W0"], ...] = ("W1", "W0")
++    found = []
++    for win in wins:
++        try:
++            ranged = series_range(
++                movement.metric,
++                win,
++                "all",
++                kind,
++                daily,
++                computed.windows,
++                denominators=denominators,
++                with_onset=day_grain,
++            )
++        except ValueError:  # a day missing, an additive older window of 0, a rate day with none
++            continue
++        found.append(
++            ranged if ranged.rank.position == "beyond_all" else replace(ranged, onset=None)
++        )
++    return tuple(found)
++
++
+ def top_cut[T](rows: Sequence[T], top: int) -> tuple[tuple[T, ...], int]:
+     """The largest `top` rows and how many fall into `(other)`; rows are ranked already."""
+@@ -514,4 +555,43 @@
+ 
+ 
++def _ranges(computed: Computed) -> list[Fact]:
++    """The range of the total, then of each series given with the run: its statistics and, for a
++    series with an onset, the onset. A series of a rate is written in points."""
++    rates = {m.metric: m.kind != "additive" for m in computed.movements}
++    written = []
++    for ranged in (*total_ranges(computed), *computed.ranges):
++        keys = {"metric": ranged.metric, "win": ranged.win, "seg": ranged.seg}
++        rank, onset = ranged.rank, ranged.onset
++        values = {
++            "current": rank.current,
++            "n": rank.n,
++            "p_min": rank.p_min,
++            "five_percent_n": rank.five_percent_n,
++            "median": rank.median,
++            "min": rank.low,
++            "max": rank.high,
++            "position": rank.position,
++            "onset": None if onset is None else onset.onset,
++            "onset_days": None if onset is None else onset.onset_days,
++        }
++        written += _entries("range", keys, values, rate=rates[ranged.metric])
++    return written
++
++
++def _looks(computed: Computed) -> list[Fact]:
++    """The looks of the run so far: its series, each a look that is exceeded when it is beyond all
++    its earlier changes. A run with no series has none."""
++    series = (*total_ranges(computed), *computed.ranges)
++    looks = count_looks(tuple(s.rank.position == "beyond_all" for s in series), (), ())
++    values = {
++        "m": looks.m,
++        "k": looks.k,
++        "m_series": looks.m_series,
++        "m_intervals": looks.m_intervals,
++        "m_contrasts": looks.m_contrasts,
++    }
++    return _entries("looks", {}, values) if looks.m else []
++
++
+ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
+     "parameters": _parameters,
+@@ -521,3 +601,5 @@
+     "split": _splits,
+     "funnel": _funnel,
++    "range": _ranges,
++    "looks": _looks,
+ }

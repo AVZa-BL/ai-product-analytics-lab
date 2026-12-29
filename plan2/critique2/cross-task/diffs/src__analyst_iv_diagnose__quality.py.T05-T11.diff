@@ -1,0 +1,173 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py@T05
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py@T11
+@@ -7,4 +7,5 @@
+ from datetime import date, timedelta
+ from fractions import Fraction
++from itertools import pairwise
+ from typing import Final, Literal
+ 
+@@ -18,5 +19,5 @@
+ )
+ from analyst_iv_diagnose.problems import Question
+-from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown
++from analyst_iv_diagnose.readers.breakdown import TOTAL, Breakdown, Row
+ 
+ CheckName = Literal[
+@@ -133,5 +134,5 @@
+         _check("window_shape", "passed"),
+         _partial_window(header, windows),
+-        _rows_complete(breakdown),
++        _rows_complete(breakdown, header.funnel_steps),
+         _parts_sum_to_total(breakdown),
+         _check(
+@@ -219,8 +220,8 @@
+ 
+ 
+-def _rows_complete(data: Breakdown | None) -> Check:
++def _rows_complete(data: Breakdown | None, steps: tuple[str, ...]) -> Check:
+     if data is None:
+         return _check("rows_complete", "not_checkable", "no breakdown was given")
+-    holes, first = _holes(data)
++    holes, first = _holes(data, steps if data.kind == "funnel" else ())
+     if not holes:
+         return _check("rows_complete", "passed")
+@@ -229,46 +230,63 @@
+ 
+ 
+-def _holes(data: Breakdown) -> tuple[int, str]:
+-    """How many rows are missing or repeated, and the first of them in words: a period with no
+-    row between the first and the last, a row that repeats an earlier one, a cell that a period
+-    lacks although another has it. The reader kept every row as found; nothing is repaired."""
++def _holes(data: Breakdown, steps: tuple[str, ...]) -> tuple[int, str]:
++    """How many rows are missing, repeated or untrue, and the first of them in words: a period
++    with no row between the first and the last, a row that repeats an earlier one, a cell (a
++    funnel step too) that a period lacks although another has it, a numerator over no denominator,
++    a funnel step with more users than the step before. The reader kept every row as found;
++    nothing is repaired."""
+     periods = data.periods()
+-    step = timedelta(days=1 if data.grain == "day" else _WEEK)
++    stride = timedelta(days=1 if data.grain == "day" else _WEEK)
+     days = {_first_day(period) for period in periods}
+     first, last = min(days), max(days)
+-    gaps = (last - first) // step + 1 - len(days)
++    gaps = (last - first) // stride + 1 - len(days)
+     gap = ""
+     if gaps:
+         day = first
+         while day in days:
+-            day += step
++            day += stride
+         between = f"between the first period {periods[0]} and the last {periods[-1]}"
+         gap = f"no rows for {_label(day, data.grain)}, {between}"
+ 
+-    seen: dict[tuple[date | str, tuple[str, ...]], int] = {}
++    seen: dict[tuple[date | str, tuple[str, ...], str | None], Row] = {}
+     repeats, repeat = 0, ""
+     for row in data.rows:
+-        key = (row.period, row.dims)
++        key = (row.period, row.dims, row.step)
+         if key not in seen:
+-            seen[key] = row.line
++            seen[key] = row
+             continue
+         repeats += 1
+-        named = f"{row.period} {_cell(data, row.dims)}"
+-        repeat = repeat or f"{named} is repeated at row {row.line} (first at row {seen[key]})"
+-
+-    present: dict[tuple[str, ...], set[date | str]] = {}
+-    for period, dims in seen:
+-        present.setdefault(dims, set()).add(period)
++        named = f"{row.period} {_cell(data, row.dims, row.step)}"
++        repeat = repeat or f"{named} is repeated at row {row.line} (first at row {seen[key].line})"
++
++    present: dict[tuple[tuple[str, ...], str | None], set[date | str]] = {}
++    for period, dims, step in seen:
++        present.setdefault((dims, step), set()).add(period)
++    for dims in {dims for dims, _ in present}:  # a step that no period has is a cell too
++        for step in steps:
++            present.setdefault((dims, step), set())
+     absent = sum(len(periods) - len(where) for where in present.values())
+     lacking = next(
+         (
+-            f"{period} has no row for {_cell(data, dims)}"
++            f"{period} has no row for {_cell(data, dims, step)}"
+             for period in periods
+-            for dims, where in present.items()
++            for (dims, step), where in present.items()
+             if period not in where
+         ),
+         "",
+     )
+-    return gaps + repeats + absent, gap or repeat or lacking
++
++    untrue = [
++        f"{period} {_cell(data, dims)} has a numerator and no denominator at row {row.line}"
++        for (period, dims, _), row in seen.items()
++        if row.numerator and not row.denominator
++    ]
++    for period, dims in dict.fromkeys((period, dims) for period, dims, _ in seen):
++        for earlier, later in pairwise(steps):
++            before, after = seen.get((period, dims, earlier)), seen.get((period, dims, later))
++            if before and after and after.value > before.value:
++                named = f"{period} {_cell(data, dims)}"
++                untrue.append(f"{named}: {later} has more users than {earlier}")
++    return gaps + repeats + absent + len(untrue), gap or repeat or lacking or next(iter(untrue), "")
+ 
+ 
+@@ -285,13 +303,28 @@
+ 
+ 
+-def _cell(data: Breakdown, dims: tuple[str, ...]) -> str:
+-    """A cell as the change log writes a scope: `platform=iOS;country=US`, or `(total)`."""
++def _cell(data: Breakdown, dims: tuple[str, ...], step: str | None = None) -> str:
++    """A cell as the change log writes a scope: `platform=iOS;country=US`, or `(total)`; a funnel
++    cell adds its step."""
+     if all(value == TOTAL for value in dims):
+-        return TOTAL
+-    return ";".join(f"{name}={value}" for name, value in zip(data.dimensions, dims, strict=True))
++        name = TOTAL
++    else:
++        name = ";".join(
++            f"{dimension}={value}" for dimension, value in zip(data.dimensions, dims, strict=True)
++        )
++    return name if step is None else f"{name}, step {step}"
++
++
++def _counts(row: Row) -> dict[str, Fraction]:
++    """What a row counts, by name: a ratio row its numerator and its denominator, a funnel row the
++    users at its step, an additive row its value."""
++    if row.numerator is not None and row.denominator is not None:
++        return {"numerator": row.numerator, "denominator": row.denominator}
++    assert row.value is not None  # an additive or a funnel row has its cell
++    return {row.step or "value": row.value}
+ 
+ 
+ def _parts_sum_to_total(data: Breakdown | None) -> Check:
+-    """Each period that has a (total) row: the cells of the period add up to it, exactly."""
++    """Each period that has a (total) row: the cells of the period add up to it, exactly; a ratio
++    adds up its numerators and its denominators, a funnel each step."""
+     if data is None:
+         return _check("parts_sum_to_total", "not_checkable", "no breakdown was given")
+@@ -299,13 +332,14 @@
+         return _check("parts_sum_to_total", "not_checkable", "the breakdown has no (total) row")
+     total_dims = (TOTAL,) * len(data.dimensions)
+-    parts: dict[date | str, Fraction] = {}
+-    totals: dict[date | str, Fraction] = {}
++    parts: dict[tuple[date | str, str], Fraction] = {}
++    totals: dict[tuple[date | str, str], Fraction] = {}
+     for row in data.rows:
+-        assert row.value is not None  # an additive row has its cell
+-        if row.dims == total_dims:
+-            totals.setdefault(row.period, row.value)  # a repeated total row is rows_complete's
+-        else:
+-            parts[row.period] = parts.get(row.period, Fraction(0)) + row.value
+-    differing = [period for period in sorted(totals) if totals[period] != parts.get(period, 0)]
++        for name, held in _counts(row).items():
++            key = (row.period, name)
++            if row.dims == total_dims:
++                totals.setdefault(key, held)  # a repeated total row is rows_complete's
++            else:
++                parts[key] = parts.get(key, Fraction(0)) + held
++    differing = sorted({key[0] for key, held in totals.items() if held != parts.get(key, 0)})
+     if not differing:
+         return _check("parts_sum_to_total", "passed")

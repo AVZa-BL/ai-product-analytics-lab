@@ -1,0 +1,14 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T09
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T12
+@@ -37,4 +37,5 @@
+     checks_table,
+     code_span,
++    funnel_table,
+     mapping_block,
+     movement_table,
+@@ -108,4 +109,5 @@
+         ("What moved", movement_table(ledger) if _holds(ledger, "movement") else []),
+         ("Where", split_tables(ledger, diagnosis.computed)),
++        ("Funnel", funnel_table(ledger)),
+         ("Not shown", [] if diagnosis.gates is None else not_shown(diagnosis.gates)),
+         ("Provenance", _provenance(diagnosis)),

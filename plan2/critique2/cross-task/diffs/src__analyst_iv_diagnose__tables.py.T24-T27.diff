@@ -1,0 +1,105 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T24
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T27
+@@ -2,5 +2,5 @@
+ # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
+ # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
+-# New here: fit_line, support_line, window_before.
++# New here: events_table, fit_line, support_line, window_before.
+ """What code prints: the tables, lines and fixed texts of the report. Pure.
+ 
+@@ -595,4 +595,95 @@
+ 
+ 
++# ----------------------------------------------------------------------------- the change log
++
++_EVENT_HEADS: Final[tuple[str, ...]] = (
++    "event",
++    "date",
++    "kind",
++    "scope",
++    "name",
++    "onset",
++    "lag from start (days)",
++    "lag from end (days)",
++    "in window",
++    "scope moved",
++    "scope share %",
++    "overlaps",
++    "evidence level",
++    "chance count",
++)
++_RELATION_CELLS: Final[tuple[str, ...]] = (
++    "onset",
++    "lag_start",
++    "lag_end",
++    "in_window",
++    "scope_moved",
++    "scope_share",
++    "overlaps",
++)
++
++
++def events_table(ledger: Ledger) -> list[str]:
++    """The log, a row for each event in the log's order, with what its relation says of it, the
++    evidence level (1 when the onset is in the window and the scope moved, else 0) and the chance
++    count beside it; then the caveat of the log. An event the ledger holds no relation of reads
++    `scope not checkable`. Empty when the run has no log."""
++    found = _index(ledger)
++    relations: dict[str, dict[str, Entry]] = {}
++    series: dict[str, str] = {}
++    for entry, keys in _entries_of(ledger, "relation"):
++        relations.setdefault(keys["ev"], {})[keys["stat"]] = entry
++        series[keys["ev"]] = keys["seg"]
++    chances: dict[str, dict[str, Entry]] = {}
++    for entry, keys in _entries_of(ledger, "candidates"):
++        chances.setdefault(keys["seg"], {})[keys["stat"]] = entry
++    held = _held_by(found, "relation", "W1")
++    rows = []
++    for entry, keys in _entries_of(ledger, "event"):
++        if keys["stat"] != "description":
++            continue
++        # the id, the days, the kind and the scope hold no ` | `, and the name takes the rest
++        ev, days, kind, scope, name = [*entry.text.split(" | ", 4), "", "", "", "", ""][:5]
++        read = relations.get(ev, {})
++        cells = [_show(read.get(stat), held) for stat in _RELATION_CELLS]
++        rows.append(
++            [
++                *(escape_prose(text) for text in (ev, days, kind, scope, name)),
++                *cells,
++                _evidence_level(read, held),
++                _chance_count(found, chances.get(series[ev]), held) if read else "n/a",
++            ]
++        )
++    caveat = found.get(make("coverage", stat="caveat"))
++    if caveat is None:
++        return []
++    return [*_table(_EVENT_HEADS, rows), "", escape_prose(caveat.text)]
++
++
++def _evidence_level(read: Mapping[str, Entry], held: str) -> str:
++    if not read:
++        return "scope not checkable"
++    in_window, moved = read["in_window"], read["scope_moved"]
++    if in_window.withheld or moved.withheld:
++        return _withheld(held)
++    return "1" if (in_window.text, moved.text) == ("yes", "yes") else "0"
++
++
++def _chance_count(found: Mapping[str, Entry], counts: Mapping[str, Entry] | None, held: str) -> str:
++    """How often a window of L days up to a day holds as many events as the onset's has."""
++    if not counts:
++        return "no onset date"
++    if any(entry.withheld for entry in counts.values()):
++        return _withheld(held)
++    wanted, checked, at_least = (
++        counts[stat].text for stat in ("n_in_L", "n_days_checked", "n_days_at_least")
++    )
++    days = found[make("parameters", name="L", stat="value")].text
++    return (
++        f"{at_least} of {checked} days had {wanted} or more listed events"
++        f" in the {days} days up to them"
++    )
++
++
+ # ----------------------------------------------------------------------------- Not shown
+ 

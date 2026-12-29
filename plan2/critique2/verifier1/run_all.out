@@ -1,0 +1,27 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-_a_yg2ev
+rows 126 case rows compared 42 differences 0
+a8_ids_logged 21
+a1_direction 361
+a2_riseentry 102
+a3_swap 43
+a4_binding 40
+a5_premise 17
+a6_trust 10
+b1_formats 74
+b2_words 92
+b3_struct 53
+a4_retention 49
+a4b_retention 61
+a4c_retention 45
+a4d_retention 38
+a4e_retention 29
+a4f_reversal 37
+a5_hidden 34
+a6_split 58
+a7_cites 42
+a7b_dates 12
+a9_seg 17
+a10_kinds 36
+a11_mut 406
+a12_pp 52
+TOTAL 1729

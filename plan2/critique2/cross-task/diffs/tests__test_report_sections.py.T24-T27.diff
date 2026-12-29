@@ -1,0 +1,48 @@
+--- analyst-iv-diagnose/tests/test_report_sections.py@T24
++++ analyst-iv-diagnose/tests/test_report_sections.py@T27
+@@ -47,4 +47,5 @@
+     "## Outside the usual range?",
+     "## Where",
++    "## What coincides",
+     "## Not shown",
+     "## Provenance",
+@@ -155,8 +156,8 @@
+         pytest.param("range", "Outside the usual range?", None, id="range"),
+         pytest.param("where", "Where", None, id="where"),
+-        pytest.param("coincides", "What coincides", "Where", id="coincides"),
+-        pytest.param("reasons", "Reasons", "Where", id="reasons"),
+-        pytest.param("conclusions", "Conclusions", "Where", id="conclusions"),
+-        pytest.param("recommendations", "Recommendations", "Where", id="recommendations"),
++        pytest.param("coincides", "What coincides", None, id="coincides"),
++        pytest.param("reasons", "Reasons", "What coincides", id="reasons"),
++        pytest.param("conclusions", "Conclusions", "What coincides", id="conclusions"),
++        pytest.param("recommendations", "Recommendations", "What coincides", id="recommendations"),
+     ],
+ )
+@@ -207,10 +208,9 @@
+         *BASELINE[:4],
+         "## Premise",
+-        *BASELINE[4:7],
+-        "## What coincides",
++        *BASELINE[4:8],
+         "## Reasons",
+         "## Conclusions",
+         "## Recommendations",
+-        *BASELINE[7:],
++        *BASELINE[8:],
+     ]
+     assert section(markdown, "Premise") == [
+@@ -242,4 +242,6 @@
+     ]
+     assert section(markdown, "What coincides") == [
++        *section(plain, "What coincides"),
++        "",
+         "- S5 (coincides, platform=iOS, ev1): ev1 is dated 2026-11-23.",
+         f"  - {at['dates']} [computed] current against base, dates: base 2026-11-16..2026-11-22 "
+@@ -624,5 +626,5 @@
+     assert (closed["metrics"], closed["events"], closed["actions"]) == (
+         [METRIC],
+-        [],
++        ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
+         ["provide_data", "investigate"],
+     )

@@ -1,0 +1,281 @@
+[
+ {
+  "name": "R1_n_min_boundary",
+  "file": "rank.py",
+  "old": "    if n < n_min:\n        position",
+  "new": "    if n <= n_min:\n        position",
+  "what": "4.2 position cannot_be_judged when n < n_min (n=4 judged)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R2_median_without_current",
+  "file": "rank.py",
+  "old": "ordered = sorted((current, *earlier))",
+  "new": "ordered = sorted(earlier)",
+  "what": "4.2 median includes the current change",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R3_beyond_strict",
+  "file": "rank.py",
+  "old": "abs(current - median) > abs(change - median) for change in earlier",
+  "new": "abs(current - median) >= abs(change - median) for change in earlier",
+  "what": "4.2 beyond_all strict",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R4_within_closed",
+  "file": "rank.py",
+  "old": "elif min(earlier) <= current <= max(earlier):",
+  "new": "elif min(earlier) < current < max(earlier):",
+  "what": "4.2 within is closed [min,max]",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R5_five_percent_n",
+  "file": "rank.py",
+  "old": "return ceil(m / level) - 1",
+  "new": "return ceil(m / level)",
+  "what": "4.2 five_percent_n 19",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R6_p_min",
+  "file": "rank.py",
+  "old": "p_min=Fraction(1, n + 1),",
+  "new": "p_min=Fraction(1, n),",
+  "what": "4.2 p_min = 1/(n+1)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R7_not_located_off",
+  "file": "rank.py",
+  "old": "if candidate == pair.first:",
+  "new": "if False:",
+  "what": "4.3 not_located when first day qualifies",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R8_onset_strict",
+  "file": "rank.py",
+  "old": "beyond = daily[day] < min(baseline)",
+  "new": "beyond = daily[day] <= min(baseline)",
+  "what": "4.3 strictly below",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R9_onset_days",
+  "file": "rank.py",
+  "old": "days = (pair.last - candidate).days + 1",
+  "new": "days = (pair.last - candidate).days",
+  "what": "4.3 onset_days counts from d to last, both ends",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R10_baseline_own_past",
+  "file": "rank.py",
+  "old": "back = (day - candidate).days // 7 + 1",
+  "new": "back = 1",
+  "what": "4.3 baseline anchored at candidate day d not each day's own past",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R11_onset_rise_strict",
+  "file": "rank.py",
+  "old": "beyond = daily[day] > max(baseline)",
+  "new": "beyond = daily[day] >= max(baseline)",
+  "what": "4.3 rise strictly above",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "R12_needs_42",
+  "file": "rank.py",
+  "old": "needed = DateRange(first=pair.first - timedelta(weeks=k_weeks), last=pair.last)",
+  "new": "needed = DateRange(first=pair.first - timedelta(weeks=k_weeks - 1), last=pair.last)",
+  "what": "4.3 needs 42 days",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G1_p_min_act_incl",
+  "file": "gates.py",
+  "old": "and view.p_min <= P_MIN_ACT",
+  "new": "and view.p_min < P_MIN_ACT",
+  "what": "9.4 cond 2: p_min <= p_min_act (n=9 passes)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G2_n_min_cond",
+  "file": "gates.py",
+  "old": "and view.n >= N_MIN",
+  "new": "and view.n > N_MIN",
+  "what": "9.4 cond 2 n >= n_min",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G3_provide_data_p",
+  "file": "gates.py",
+  "old": "if view.p_min > P_REFERENCE:",
+  "new": "if view.p_min >= P_REFERENCE:",
+  "what": "9.3 provide_data when p_min above 0.05",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G4_vg_p_min_act",
+  "file": "verify_gates.py",
+  "old": "view.p_min is None or view.p_min > P_MIN_ACT",
+  "new": "view.p_min is None or view.p_min >= P_MIN_ACT",
+  "what": "D8 product action p_min <= p_min_act",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G5_vg_far",
+  "file": "verify_gates.py",
+  "old": "far = view.p_min is not None and view.p_min > P_REFERENCE",
+  "new": "far = view.p_min is not None and view.p_min >= P_REFERENCE",
+  "what": "D8 provide_data p_min above 0.05",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G6_vg_n_min",
+  "file": "verify_gates.py",
+  "old": "view.position != \"beyond_all\" or view.n < N_MIN",
+  "new": "view.position != \"beyond_all\" or view.n <= N_MIN",
+  "what": "D8 n >= n_min",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "G7_vg_provide_n",
+  "file": "verify_gates.py",
+  "old": "if not (view.n < N_MIN or far or checks & unread):",
+  "new": "if not (view.n <= N_MIN or far or checks & unread):",
+  "what": "D8 provide_data n below n_min",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E1_gross_floor",
+  "file": "events.py",
+  "old": "if delta == 0 or abs(delta) < GROSS_FLOOR * gross:",
+  "new": "if delta == 0 or abs(delta) <= GROSS_FLOOR * gross:",
+  "what": "4.9 cannot_say when abs(delta) < gross_floor*...",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E2_scope_moved_floor",
+  "file": "events.py",
+  "old": "moved = \"yes\" if delta_in / delta >= SHARE_FLOOR else \"no\"",
+  "new": "moved = \"yes\" if delta_in / delta > SHARE_FLOOR else \"no\"",
+  "what": "4.9 scope_moved yes when share >= share_floor",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E3_scope_withheld",
+  "file": "events.py",
+  "old": "or abs(delta_in) < SHARE_FLOOR * abs(delta)",
+  "new": "or abs(delta_in) <= SHARE_FLOOR * abs(delta)",
+  "what": "4.4 share withheld when abs(delta_i) < floor*abs(delta)",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E4_in_window_L",
+  "file": "events.py",
+  "old": "\"yes\" if _meets(event, day - _L, day) else \"no\"",
+  "new": "\"yes\" if _meets(event, day - _L + timedelta(days=1), day) else \"no\"",
+  "what": "4.9 candidate window [onset-L, onset] inclusive",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E5_overlap_window",
+  "file": "events.py",
+  "old": "around = [e for e in events if e.id != event.id and _meets(e, day - _L, day + _L)]",
+  "new": "around = [e for e in events if e.id != event.id and _meets(e, day - _L, day + _L - timedelta(days=1))]",
+  "what": "4.9 overlap window [onset-L, onset+L]",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E6_days_at_least",
+  "file": "events.py",
+  "old": "sum(_meets(event, d - _L, d) for event in events) >= len(listed)",
+  "new": "sum(_meets(event, d - _L, d) for event in events) > len(listed)",
+  "what": "4.9 n_days_at_least counts at least n_in_L",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E7_on_onset_day",
+  "file": "events.py",
+  "old": "n_on_onset_day=sum(_meets(event, day, day) for event in events)",
+  "new": "n_on_onset_day=sum(_meets(event, day - timedelta(days=1), day) for event in events)",
+  "what": "4.9 n_on_onset_day",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E8_window_scope",
+  "file": "events.py",
+  "old": "moved = {relation.ev for relation in found if relation.scope_moved == \"yes\"}",
+  "new": "moved = {relation.ev for relation in found if relation.scope_moved != \"cannot_say\"}",
+  "what": "4.9 n_window_scope counts scopes that moved with the net change",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E9_installs_lag_sign",
+  "file": "events.py",
+  "old": "(day - installs_onset).days if isinstance(installs_onset, date) else None",
+  "new": "(installs_onset - day).days if isinstance(installs_onset, date) else None",
+  "what": "4.9 installs_lag = onset minus installs_onset",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E10_lag_end_sign",
+  "file": "events.py",
+  "old": "(day - event.end).days,",
+  "new": "(event.end - day).days,",
+  "what": "4.9 lag_end = onset - end",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E11_overlaps_in_scope",
+  "file": "events.py",
+  "old": "sum(e.scope.intersects(event.scope) for e in around),",
+  "new": "sum(not e.scope.intersects(event.scope) for e in around),",
+  "what": "2.6 / 4.9 overlaps_in_scope",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "E12_evidence_level",
+  "file": "events.py",
+  "old": "return 1 if relation.in_window == \"yes\" and relation.scope_moved == \"yes\" else 0",
+  "new": "return 1 if relation.in_window == \"yes\" or relation.scope_moved == \"yes\" else 0",
+  "what": "4.9 evidence level 1 needs both",
+  "count": 1,
+  "tests": null
+ }
+]

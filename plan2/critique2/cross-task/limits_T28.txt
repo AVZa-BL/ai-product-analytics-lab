@@ -1,0 +1,9 @@
+67364: **Limits.**
+67365: - A rival whose own fit is `fits`, and a campaign whose new-players fit is `fits`, were tried only on a fit made by hand: until the installs, the players and the retention table are read, every prediction that needs them is `cannot_say`, so no run reaches those branches. The fits that read retention, installs or lifecycle (file sets B and C) were not run.
+67366: - Conditions 5 and 7 are printed as what the draft must hold and are not checked against a kept draft here; the wording of line 7 for more than one rival (clauses joined by `;`, the investigate sentence named for the gated event's scope even when the rival is another event) was not compared with another reading.
+67367: - The readings that the contract does not word (the failing form of condition 2, `not read (<state>)` for a condition that has no entries, the form of line 6 that lists only the failing fits, and the state of an event whose scope matches no cell of the breakdown) are this plan's own wording.
+67368: - `new_players_not_read` was pinned on the case with its log and on a run with none; a ratio headline or a day pair was not checked for it.
+67369: - The notice is required of the final text, and printed, for the free-text action `product_action` only; contract 10 says a kept sentence of kind `acts`, which every recommendation is, so a run that keeps a `monitor` would otherwise stop.
+67370: - No real model was called: the end-to-end tests use a replay of one answer, so how a model words a free-text action and whether it passes the word lists is unverified.
+67371: - The changes of Step 5 are hand-made and not exhaustive.
+67372: 

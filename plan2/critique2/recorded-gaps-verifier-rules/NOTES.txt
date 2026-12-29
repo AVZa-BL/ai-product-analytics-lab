@@ -1,0 +1,10 @@
+(scratch of the recorded-gaps verifier/rules lens; the real report goes in StructuredOutput)
+dir used: critique2/recorded-gaps-verifier-rules (recorded-gaps is shared by another agent; do not use)
+1. acts<->product_action: product_action under kind != acts is REFUSED (D16 'free-text action is kind acts'; row reasons.json D16-free; verified t01_acts.py).
+   kind acts + provide_data/rerun_when_complete ACCEPTED (t01_acts.py). Q12 text wrongly says product_action under another kind is accepted.
+   KIND_RULES dead (read by nothing).
+2. _with_log kind != additive: mutant (remove clause) passes whole suite 4210 passed (mut/m1_full.log); behaviour: daily ratio breakdown + log + beyond_all
+   -> 10 candidates entries appear (contract: none). rate_case/ + rate_run.py. Retention headline path protected by order (ranges after _with_log).
+3. D8 premise cause_event: relay.md line 315 only; plan silent (T29 not-verified). premise sentences at within/tiny/partial_failed: P1 accepted, P2-P6 refused (t03_premise.py). named_cause_row prints same fits at any range position (ledger recipe).
+4. D10/D19 words: 'behaviour', 'within S', 'install|cohort' unimplemented; accepted: 'D1 retention of players ...' ; 'behaviour within iOS worsened: rose from 44.34% to 45.85%' (t04_words.py).
+   Other segment columns (country, device_type, region): verdicts same as platform (t04_meta.py) except D10 dimension naming: `\b{dim}s?\b` refuses 'By countries,' and 'By device type,' (t04_dimnames.py): false reject, repairable.

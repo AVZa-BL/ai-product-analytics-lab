@@ -1,0 +1,35 @@
+from a4d_retention import *
+C='R7 shares (audience / shifted toward) and reversal form'
+SHA=[shA0, shA1, DEFC]; SHI=[shI0, shI1, DEFC]
+for label,t,cites,seg,legit in [
+ ('pass', 'The audience shifted toward Android: its share of installs rose from 38.3% to 54.4% at D1.', SHA, AND, True),
+ ('share swapped roles (rose from 54.4 to 38.3)', 'The audience shifted toward Android: its share of installs rose from 54.4% to 38.3% at D1.', SHA, AND, False),
+ ('share swapped roles (fell from 38.3 to 54.4)', 'The audience shifted toward Android: its share of installs fell from 38.3% to 54.4% at D1.', SHA, AND, False),
+ ('iOS pass-like (fell)', 'The audience shifted away from iOS: its share of installs fell from 61.7% to 45.6% at D1.', SHI, IOS, True),
+ ('iOS "shifted toward" wrong with rising words', 'The audience shifted toward iOS: its share of installs rose from 45.6% to 61.7% at D1.', SHI, IOS, False),
+ ('iOS share as Android share', 'The audience shifted toward Android: its share of installs rose from 61.7% to 45.6% at D1.', SHI+[shA0], AND, False),
+ ('Android declared, iOS shares cited, Android text', 'The audience shifted toward Android: its share of installs rose from 61.7% to 45.6% at D1.', SHI+[shA0, shA1], AND, False),
+ ('Android declared, shares of both cited, iOS numbers', 'The audience shifted toward Android: its share of installs rose from 61.7% to 54.4% at D1.', SHA+[shI0,shI1], AND, False),
+ ('"moved toward"', 'The audience moved toward iOS at D1: its share of installs rose from 45.6% to 61.7%.', SHI, IOS, None),
+ ('"became more Android"', 'Installs became more Android at D1: the Android share of installs rose from 38.3% to 54.4%.', SHA, AND, None),
+ ('Android heavier mix, no word audience', 'Android is a larger part of the installs at D1: its share rose from 38.3% to 54.4%.', SHA, AND, True),
+ ('Android heavier but cites iOS-only shares', 'Android is a larger part of the installs at D1: its share rose from 38.3% to 54.4%.', SHI, AND, False),
+ ('share as of players not installs', 'The audience shifted toward Android: its share of players rose from 38.3% to 54.4% at D1.', SHA, AND, False),
+ ('share of retained installs', 'The audience shifted toward Android: its share of retained installs rose from 38.3% to 54.4% at D1.', SHA, AND, False),
+ ('share of daily active players', 'The audience shifted toward Android: its share of daily active players rose from 38.3% to 54.4% at D1.', SHA, AND, False),
+ ('rev: although rate rose in both platforms (pass)', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.', [PP,MIX,RATE,REV,termI,termA,DEFC], 'all', True),
+ ('rev: wrong cites (no REV)', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms.', [PP,MIX,RATE,termI,termA,DEFC], 'all', False),
+ ('rev: "although the rate rose in each platform"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in each platform.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "though the rate rose in both platforms"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, though the rate rose in both platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "even though the rate rose in both platforms" no cites', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, even though the rate rose in both platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate rose in both" (no noun)', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although both platforms improved"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although both platforms improved.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although iOS and Android rates rose"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the iOS and Android rates rose.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate fell in both platforms" (false direction, cites all)', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate fell in both platforms.', [PP,MIX,RATE,REV,termI,termA,DEFC], 'all', False),
+ ('rev: "although the rate rose in both platforms" casing', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, ALTHOUGH the Rate ROSE in Both Platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate rose in both  platforms" double space', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both  platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate rose in both\\nplatforms"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both\nplatforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate rose in both\\u00a0platforms"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both\u00a0platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+ ('rev: "although the rate\\u200b rose"', 'By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate\u200b rose in both platforms.', [PP,MIX,RATE,DEFC], 'all', None),
+]:
+    R(C,label,t,cites,segment=seg,legit=bool(legit))

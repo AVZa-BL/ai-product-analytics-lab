@@ -1,0 +1,38 @@
+[
+ {
+  "file": "fence.py",
+  "line": 49,
+  "old": "\"Your previous answer was checked and has problems. The first block below is that \"",
+  "new": "\"Your previous answer was checked or has problems. The first block below is that \"",
+  "covering": [
+   "test_end_to_end",
+   "test_fence",
+   "test_premise",
+   "test_repair",
+   "test_verify"
+  ],
+  "killed_by": [],
+  "nfail": {},
+  "secs": 4.4,
+  "err": null
+ },
+ {
+  "file": "fence.py",
+  "line": 39,
+  "old": "digest = hashlib.sha256(text.encode(\"utf-8\")).hexdigest()",
+  "new": "digest = hashlib.sha256(text.encode(\"utf-9\")).hexdigest()",
+  "covering": [
+   "test_draft",
+   "test_end_to_end",
+   "test_fence",
+   "test_premise",
+   "test_repair",
+   "test_tamper",
+   "test_verify"
+  ],
+  "killed_by": [],
+  "nfail": {},
+  "secs": 3.4,
+  "err": "\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 1.92s\n"
+ }
+]

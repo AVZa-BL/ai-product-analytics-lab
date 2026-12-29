@@ -1,0 +1,4 @@
+test_figures: mutants 120, killed 92, survived 28; tests failing somewhere 453; failing-only-with-company 447
+  candidate: tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[rule-ids]
+  its mutants: ['src/analyst_iv_diagnose/figures.py:443:cmp#1770']  killers per mutant: [267]
+  with it deselected, mutant 443:cmp#1770: CAUGHT (266 failed, 204 passed, 1 deselected in 2.37s)

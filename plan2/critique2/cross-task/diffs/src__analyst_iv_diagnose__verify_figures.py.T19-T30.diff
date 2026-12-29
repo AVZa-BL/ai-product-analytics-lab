@@ -1,0 +1,58 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py@T19
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py@T30
+@@ -7,5 +7,5 @@
+ # New here: _DIRECTION, _WORDS, _BEFORE, _AFTER, _BY, _TO, _DAY, _PERIODS, _QUOTED,
+ # _CHECKED_SECTIONS, _NO_FIGURE_EXEMPT, _NO_FIGURE, _signed, _word_for, _event,
+-# _without_event_name, _names, _without_quotations, _periods.
++# _without_event_name, _names, _without_quotations, _periods, _FRAME_FIGURES, _in_the_frames.
+ """D2 (every figure, date and period token of a sentence is a cited entry's), D3 (parsed entries
+ stand only in the premise) and D4 (a figure carries the hedge of the figure it quotes).
+@@ -27,5 +27,7 @@
+ below, above; after `by` and a hedge too) is compared by magnitude, and the word must agree with
+ the sign of the entry that holds it; `below` and `above` read the figure before them as well. A
+-signed figure is compared as written. `A to B pp`: the unit written once after the second figure
++signed figure is compared as written. Two phrases of the frames of an event sentence are read
++as the entry holds the figure: `names at least 2` as `names 2` and `1 day after the onset of` as
++`-1 day after the onset of`. `A to B pp`: the unit written once after the second figure
+ is the unit of both, and two different units are refused. A percent that stands before a word of a
+ level (95% level, a 5% significance level) may be the registered alpha or the confidence level,
+@@ -94,4 +96,5 @@
+ from analyst_iv_diagnose.problems import Problem
+ from analyst_iv_diagnose.quotes import MIN_QUOTE_CHARS, quote_in
++from analyst_iv_diagnose.readers.changelog import event_name
+ from analyst_iv_diagnose.vocab import Unit
+ 
+@@ -169,4 +172,19 @@
+ 
+ 
++# Two registered frames of an event sentence write a figure that no entry writes as the frame does:
++# F4 says `names at least 2` where the entry holds a plain 2, and F6 says `1 day after the onset of`
++# where the entry holds -1. The frame's words are read as the entry holds the figure.
++_FRAME_FIGURES = (
++    (re.compile(r"(?<=\bfilter names )at least\s+", re.IGNORECASE), ""),
++    (re.compile(r"(?<![\w.-])([0-9]+)(?= days? after the onset of\b)", re.IGNORECASE), r"-\1"),
++)
++
++
++def _in_the_frames(text: str) -> str:
++    for pattern, reading in _FRAME_FIGURES:
++        text = pattern.sub(reading, text)
++    return text
++
++
+ def _same_hedge(one: str | None, other: str | None) -> bool:
+     return one == other or (one in _ABOUT and other in _ABOUT)
+@@ -239,5 +257,5 @@
+         return None
+     fields = entry.text.split(" | ")
+-    return (fields[0], fields[-1].partition(": ")[0]) if len(fields) > 1 else None
++    return (fields[0], event_name(fields[-1])) if len(fields) > 1 else None
+ 
+ 
+@@ -507,5 +525,5 @@
+         if (names := _names(entries)) is not None:
+             text = names.sub(" ", text)
+-        text, tokens = _periods(text)
++        text, tokens = _periods(_in_the_frames(text))
+         found: list[Refusal] = []
+         if parsed and sentence.section != "premise":

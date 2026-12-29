@@ -1,0 +1,130 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T14
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T15
+@@ -8,13 +8,14 @@
+ 
+ import re
+-from collections.abc import Mapping
+-from dataclasses import dataclass
++from collections.abc import Iterable, Mapping
++from dataclasses import dataclass, replace
+ from fractions import Fraction
+ from typing import Final, Literal, cast
+ 
+ from analyst_iv_diagnose.header import Header
++from analyst_iv_diagnose.hypotheses import Fit, Rival
+ from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
+ from analyst_iv_diagnose.locations import family_of, make, parse
+-from analyst_iv_diagnose.parameters import N_MIN, TOP_SEGMENTS
++from analyst_iv_diagnose.parameters import N_MIN, P_REFERENCE, TOP_SEGMENTS
+ from analyst_iv_diagnose.quality import (
+     CHECK_NAMES,
+@@ -45,4 +46,27 @@
+     "product_action",
+ )
++# When each action is allowed.
++ACTION_RULES: Final[Mapping[Action, str]] = {
++    "provide_data": (
++        "`n` below `n_min`, `p_min` above `p_reference`, or a not_checkable check that an input "
++        "would clear"
++    ),
++    "rerun_when_complete": "`partial_window` failed",
++    "fix_tracking": (
++        "`rows_complete`, `parts_sum_to_total` or `players_tie_out` failed, or "
++        "`definition_or_tracking_change` failed"
++    ),
++    "monitor": "the headline is `within` and no check failed",
++    "investigate": (
++        "no check that withholds failed; the headline is `beyond_all`; after "
++        "`definition_or_tracking_change` failed, only `instrumentation_audit` and `read_source`; "
++        "below `n_min`, only `split_by`"
++    ),
++    "run_check": "the seven conditions for the declared event",
++    "product_action": (
++        "the seven conditions for the declared event; the cause kind of the event has a product "
++        "test"
++    ),
++}
+ BlockerCode = Literal[
+     "check_failed",
+@@ -245,6 +269,6 @@
+     state: str  # the words of `gate.state`
+     open: bool  # conditions 1 to 4 and 6 hold and the cause kind has a product test
+-    rivals: tuple[object, ...]
+-    fits: tuple[object, ...]
++    rivals: tuple[Rival, ...]
++    fits: tuple[Fit, ...]
+     unread: tuple[str, ...]  # the not_checkable checks by short name, then the unread phrases
+     line: str  # the gate line as printed before the draft
+@@ -282,8 +306,5 @@
+         _blocker("time_of_year"),
+     ]
+-    allowed = {check.action for check in checks}
+-    if any(check.state == "not_checkable" for check in checks):
+-        allowed.add("provide_data")
+-    return Gates(
++    gates = Gates(
+         checks=checks,
+         range=view,
+@@ -291,7 +312,8 @@
+         blockers=tuple(sorted(found, key=lambda blocker: BLOCKER_CODES.index(blocker.code))),
+         premise_state=_premise_state(ledger, has_brief),
+-        actions=tuple(action for action in ACTIONS if action in allowed),
++        actions=(),  # read from the rest of the gates, below
+         events=(),
+     )
++    return replace(gates, actions=allowed_actions(gates))
+ 
+ 
+@@ -299,4 +321,52 @@
+     """Three `gate` entries per event (state, rival, unread), appended with Ledger.extended."""
+     return ()  # no event has a gate yet
++
++
++def allowed_actions(gates: Gates) -> tuple[Action, ...]:
++    """The actions the ranges, the checks and the event gates allow, in ACTIONS order."""
++    allowed: set[Action] = {check.action for check in gates.checks if check.action}
++    if any(check.state == "not_checkable" for check in gates.checks):
++        allowed.add("provide_data")
++    view = gates.range
++    if view.p_min is not None:  # a range that no entry says (a withheld one) allows nothing more
++        if view.p_min > P_REFERENCE:  # n below n_min gives a p_min of 1/4 or more: also here
++            allowed.add("provide_data")
++        held_back = any(check.withholds for check in gates.checks)
++        if view.position in ("beyond_all", "cannot_be_judged") and not held_back:
++            allowed.add("investigate")  # below n_min only a split of the series is typed
++        failed = any(check.state == "failed" for check in gates.checks)
++        if view.position == "within" and not failed:
++            allowed.add("monitor")
++    if offered_events(gates):
++        allowed |= {"run_check", "product_action"}
++    return tuple(action for action in ACTIONS if action in allowed)
++
++
++def offered_events(gates: Gates) -> tuple[str, ...]:
++    """The ids of the events whose `gate.state` is open."""
++    return tuple(event.ev for event in gates.events if event.open)
++
++
++def statement(gates: Gates) -> list[str]:
++    """The gate statement of the prompt and of the report, from the one object."""
++    view = gates.range
++    if view.p_min is None:
++        usual = "not read"
++    else:
++        usual = (
++            f"{view.position}, n {view.n}, p_min {view.p_min:.4f}; base window {view.base_position}"
++        )
++    return [
++        *(f"{SHORT_NAMES[check.name]}: {check.state}" for check in gates.checks),
++        f"usual range: {usual}",
++        f"blockers: {_listed(dict.fromkeys(b.code for b in blockers_printed(gates)))}",
++        f"actions allowed: {_listed(gates.actions)}",
++        f"events offered: {_listed(offered_events(gates))}",
++        *(event.line for event in gates.events),
++    ]
++
++
++def _listed(words: Iterable[str]) -> str:
++    return ", ".join(words) or "none"
+ 
+ 

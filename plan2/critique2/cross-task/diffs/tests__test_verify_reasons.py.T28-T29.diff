@@ -1,0 +1,39 @@
+--- analyst-iv-diagnose/tests/test_verify_reasons.py@T28
++++ analyst-iv-diagnose/tests/test_verify_reasons.py@T29
+@@ -23,5 +23,5 @@
+ from analyst_iv_diagnose.ledger import Ledger
+ from analyst_iv_diagnose.locations import make
+-from analyst_iv_diagnose.verify_reasons import check_reasons, conditions_on_kept_set
++from analyst_iv_diagnose.verify_reasons import check_reasons
+ from tests.recipes import LedgerRecipe, Put, apply
+ from tests.rules_harness import fixture
+@@ -30,4 +30,6 @@
+ IOS = "platform=iOS"
+ RANGE_POSITION = make("range", metric=METRIC, win="W1", seg="all", stat="position")
++# The entry of the relation of ev5 that a sentence of that event cites (D13).
++IN_WINDOW = make("relation", metric=METRIC, win="W1", seg=IOS, ev="ev5", stat="in_window")
+ 
+ # The log that the case does not hold: a release that mentions an SDK, another that does not, a
+@@ -182,5 +184,5 @@
+     fields: dict[str, Any], phrase: str | None
+ ) -> None:
+-    found = said([OWN_IOS], **fields)
++    found = said([OWN_IOS, IN_WINDOW], **fields)
+ 
+     assert refused(found, phrase) if phrase else found == []
+@@ -201,4 +203,5 @@
+             id="a-thousands-comma-is-no-clause",
+         ),
++        pytest.param(f" {SHAPED} \n", None, id="white-space-around-the-sentence-is-no-text"),
+         pytest.param(SHAPED.removesuffix("."), "D15 shape", id="no-full-stop"),
+         pytest.param(SHAPED.replace("%.", "%; it is the best one."), "D15 shape", id="a-semicolon"),
+@@ -432,9 +435,2 @@
+     assert {problem.where for problem in found} == {"S2"}
+     assert {problem.code for problem in found} == {"D15", "D16"}
+-
+-
+-def test_the_conditions_of_an_event_read_the_kept_set_once_an_event_has_a_gate() -> None:
+-    ledger = held()
+-    report = DraftReport(sentences=(sentence("x", [OWN_IOS], ledger, **SPLIT),))
+-
+-    assert conditions_on_kept_set(report, gates_of()) == ()  # no event has a gate yet

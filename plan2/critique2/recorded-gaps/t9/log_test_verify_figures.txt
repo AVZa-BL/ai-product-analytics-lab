@@ -1,0 +1,12 @@
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:538:cmp#1032 1 failed | 1 failed, 185 passed in 31.66s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:440:if#503 5 failed | 5 failed, 181 passed in 32.77s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:190:cmp#658 110 failed | 110 failed, 76 passed in 40.47s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:220:boolop#355 138 failed | 138 failed, 48 passed in 38.16s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:544:not#1658 14 failed | 14 failed, 172 passed in 41.49s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:350:if#467 59 failed | 59 failed, 127 passed in 39.09s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:416:not#893 141 failed | 141 failed, 45 passed in 37.80s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:498:cmp#3153 112 failed | 112 failed, 74 passed in 38.08s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:471:cmp#2135 157 failed | 157 failed, 29 passed in 32.78s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:469:if#948 115 failed | 115 failed, 71 passed in 32.73s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:340:boolop#842 2 failed | 2 failed, 184 passed in 31.50s
+CAUGHT   src/analyst_iv_diagnose/verify_figures.py:414:cmp#2039 16 failed | 16 failed, 170 passed in 32.68s

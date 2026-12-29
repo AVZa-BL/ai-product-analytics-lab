@@ -1,0 +1,55 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T28
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T29
+@@ -2,6 +2,6 @@
+ # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
+ # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
+-# New here: events_table, fit_line, support_line, window_before, gate_line, named_cause_row,
+-# free_text_notice.
++# New here: events_table, fit_line, support_line, data_needs_line, window_before, gate_line,
++# named_cause_row, free_text_notice.
+ """What code prints: the tables, lines and fixed texts of the report. Pure.
+ 
+@@ -37,5 +37,11 @@
+ from analyst_iv_diagnose.ledger import Entry, Ledger
+ from analyst_iv_diagnose.locations import family_of, make, parse, stat_class
+-from analyst_iv_diagnose.parameters import DURATION_WEEKS, PARAMETERS, SHARE_PERCENT, WITHIN_DAYS
++from analyst_iv_diagnose.parameters import (
++    DURATION_WEEKS,
++    K_WEEKS,
++    PARAMETERS,
++    SHARE_PERCENT,
++    WITHIN_DAYS,
++)
+ from analyst_iv_diagnose.periods import DateRange, PeriodError
+ from analyst_iv_diagnose.premise import NO_EVENT, NOT_STATED
+@@ -770,4 +776,19 @@
+ 
+ 
++def data_needs_line(check: str, *, k_weeks: int = K_WEEKS) -> str:
++    """What a typed `run_check` needs to be read, written from its check alone, as a list item
++    like the support line: a rollback or a pause needs the scope's series for `7 * k_weeks` days
++    before the action and the days after it; any other check needs the exposed and the held-out
++    counts of the scope and the metric, per day."""
++    if check in ("rollback", "pause"):
++        return (
++            f"  - data needs: a series of the scope for {7 * k_weeks} days before the action "
++            "and the days after it"
++        )
++    return (
++        "  - data needs: the exposed and the held-out counts of the scope, and the metric, per day"
++    )
++
++
+ def not_supported(dropped: tuple[Dropped, ...]) -> list[str]:
+     """The sentences that failed a check after the repairs, each by its number, its section and the
+@@ -848,9 +869,5 @@
+     if quote is None or resolved is None or quote.text == NOT_STATED:
+         return []
+-    names = {}
+-    for entry, keys in _entries_of(ledger, "event"):
+-        if keys["stat"] == "description":
+-            ev, *_, text = entry.text.split(" | ", 4)
+-            names[ev] = text.partition(":")[0].strip()
++    names = {gate.ev: gate.name for gate in gates.events}  # as the reader named them
+     row = f'- named cause: "{escape_prose(quote.text)}"; resolved event: '
+     if resolved.text == NO_EVENT:

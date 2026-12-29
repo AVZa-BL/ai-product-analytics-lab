@@ -1,0 +1,16 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T27
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T28
+@@ -47,5 +47,5 @@
+ from analyst_iv_diagnose.repair import Attempt, AttemptLog
+ from analyst_iv_diagnose.report import Diagnosis, Status, missing_blockers, render_markdown
+-from analyst_iv_diagnose.tables import blocker_line
++from analyst_iv_diagnose.tables import blocker_line, free_text_notice
+ from analyst_iv_diagnose.verify import run_draft
+ 
+@@ -231,4 +231,6 @@
+     if prepared.gates is not None:
+         must_hold = tuple(blocker_line(blocker) for blocker in blockers_printed(prepared.gates))
++        if kept is not None and any(s.action == "product_action" for s in kept.sentences):
++            must_hold += (free_text_notice(),)  # the notice stands beside a free-text action
+         lost = missing_blockers(render_markdown(diagnosis), must_hold)
+         if lost:

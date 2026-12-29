@@ -1,0 +1,46 @@
+[
+ {
+  "name": "P1 second first_seen not refused",
+  "file": "src/analyst_iv_diagnose/readers/players.py",
+  "old": "        if known != seen:\n",
+  "new": "        if False:\n",
+  "tests": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py",
+   "tests/test_lifecycle_pipeline.py"
+  ]
+ },
+ {
+  "name": "P2 second first_seen: last wins (first_seen[player]=seen)",
+  "file": "src/analyst_iv_diagnose/readers/players.py",
+  "old": "        if known != seen:\n            reason",
+  "new": "        first_seen[player] = seen\n        if known != seen and False:\n            reason",
+  "tests": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py",
+   "tests/test_lifecycle_pipeline.py"
+  ]
+ },
+ {
+  "name": "P3 duplicate-on-date branch removed",
+  "file": "src/analyst_iv_diagnose/readers/players.py",
+  "old": "        elif player in ids:",
+  "new": "        elif False:",
+  "tests": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py",
+   "tests/test_lifecycle_pipeline.py"
+  ]
+ },
+ {
+  "name": "P4 empty player_id refused would be not tested: (no mutation) skip",
+  "file": "src/analyst_iv_diagnose/readers/players.py",
+  "old": "        player = cells[id_at]\n",
+  "new": "        player = cells[id_at].strip()\n",
+  "tests": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py",
+   "tests/test_lifecycle_pipeline.py"
+  ]
+ }
+]

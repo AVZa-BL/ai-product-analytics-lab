@@ -1,0 +1,120 @@
+CAUGHT   src/analyst_iv_diagnose/figures.py:126:const#480 2 failed | 2 failed, 469 passed in 4.99s
+SURVIVED src/analyst_iv_diagnose/figures.py:258:const#2508 0 failed | 471 passed in 5.18s
+SURVIVED src/analyst_iv_diagnose/figures.py:586:const#2412 0 failed | 471 passed in 3.52s
+CAUGHT   src/analyst_iv_diagnose/figures.py:117:const#471 2 failed | 2 failed, 469 passed in 3.56s
+CAUGHT   src/analyst_iv_diagnose/figures.py:405:if#2200 20 failed | 20 failed, 451 passed in 2.61s
+CAUGHT   src/analyst_iv_diagnose/figures.py:128:const#482 1 failed | 1 failed, 470 passed in 2.94s
+CAUGHT   src/analyst_iv_diagnose/figures.py:405:not#2941 62 failed | 62 failed, 409 passed in 5.03s
+CAUGHT   src/analyst_iv_diagnose/figures.py:539:cmp#1311 35 failed | 35 failed, 436 passed in 4.97s
+CAUGHT   src/analyst_iv_diagnose/figures.py:282:cmp#1053 367 failed | 367 failed, 104 passed in 3.69s
+CAUGHT   src/analyst_iv_diagnose/figures.py:483:const#3212 1 failed | 1 failed, 470 passed in 5.60s
+CAUGHT   src/analyst_iv_diagnose/figures.py:466:cmp#1240 11 failed | 11 failed, 460 passed in 5.15s
+CAUGHT   src/analyst_iv_diagnose/figures.py:575:cmp#822 20 failed | 20 failed, 451 passed in 5.53s
+SURVIVED src/analyst_iv_diagnose/figures.py:255:const#2499 0 failed | 471 passed in 4.58s
+CAUGHT   src/analyst_iv_diagnose/figures.py:612:cmp#868 71 failed | 71 failed, 400 passed in 3.49s
+CAUGHT   src/analyst_iv_diagnose/figures.py:482:boolop#2307 2 failed | 2 failed, 469 passed in 2.91s
+CAUGHT   src/analyst_iv_diagnose/figures.py:411:boolop#726 100 failed | 100 failed, 371 passed in 3.60s
+CAUGHT   src/analyst_iv_diagnose/figures.py:585:const#2408 3 failed | 3 failed, 468 passed in 3.80s
+CAUGHT   src/analyst_iv_diagnose/figures.py:264:const#2525 1 failed | 1 failed, 470 passed in 3.82s
+SURVIVED src/analyst_iv_diagnose/figures.py:65:const#130 0 failed | 471 passed in 4.57s
+SURVIVED src/analyst_iv_diagnose/figures.py:259:const#2511 0 failed | 471 passed in 5.46s
+CAUGHT   src/analyst_iv_diagnose/figures.py:399:if#722 79 failed | 79 failed, 392 passed in 7.91s
+CAUGHT   src/analyst_iv_diagnose/figures.py:443:cmp#1770 267 failed | 267 failed, 204 passed in 7.49s
+CAUGHT   src/analyst_iv_diagnose/figures.py:447:cmp#1785 6 failed | 6 failed, 465 passed in 5.44s
+SURVIVED src/analyst_iv_diagnose/figures.py:294:cmp#1060 0 failed | 471 passed in 4.79s
+CAUGHT   src/analyst_iv_diagnose/figures.py:613:boolop#2828 16 failed | 16 failed, 455 passed in 3.21s
+SURVIVED src/analyst_iv_diagnose/figures.py:64:const#128 0 failed | 471 passed in 3.30s
+SURVIVED src/analyst_iv_diagnose/figures.py:271:const#2547 0 failed | 471 passed in 3.12s
+CAUGHT   src/analyst_iv_diagnose/figures.py:597:const#854 8 failed | 8 failed, 463 passed in 3.09s
+SURVIVED src/analyst_iv_diagnose/figures.py:257:const#2505 0 failed | 471 passed in 2.58s
+CAUGHT   src/analyst_iv_diagnose/figures.py:543:if#1315 9 failed | 9 failed, 462 passed in 2.88s
+CAUGHT   src/analyst_iv_diagnose/figures.py:467:cmp#1800 8 failed | 8 failed, 463 passed in 2.56s
+SURVIVED src/analyst_iv_diagnose/figures.py:263:const#2523 0 failed | 471 passed in 2.64s
+CAUGHT   src/analyst_iv_diagnose/figures.py:120:const#474 1 failed | 1 failed, 470 passed in 2.44s
+CAUGHT   src/analyst_iv_diagnose/figures.py:395:if#298 62 failed | 62 failed, 409 passed in 2.58s
+SURVIVED src/analyst_iv_diagnose/figures.py:264:const#2526 0 failed | 471 passed in 2.44s
+CAUGHT   src/analyst_iv_diagnose/figures.py:348:cmp#2584 6 failed | 6 failed, 465 passed in 2.22s
+SURVIVED src/analyst_iv_diagnose/figures.py:262:const#2519 0 failed | 471 passed in 2.51s
+SURVIVED src/analyst_iv_diagnose/figures.py:263:const#2522 0 failed | 471 passed in 2.17s
+CAUGHT   src/analyst_iv_diagnose/figures.py:282:cmp#1051 381 failed | 381 failed, 90 passed in 1.36s
+CAUGHT   src/analyst_iv_diagnose/figures.py:346:if#691 357 failed | 357 failed, 114 passed in 2.56s
+CAUGHT   src/analyst_iv_diagnose/figures.py:261:const#2517 2 failed | 2 failed, 469 passed in 2.54s
+SURVIVED src/analyst_iv_diagnose/figures.py:261:const#2516 0 failed | 471 passed in 2.41s
+CAUGHT   src/analyst_iv_diagnose/figures.py:476:cmp#1252 12 failed | 12 failed, 459 passed in 3.31s
+CAUGHT   src/analyst_iv_diagnose/figures.py:478:boolop#2726 14 failed | 14 failed, 457 passed in 4.74s
+CAUGHT   src/analyst_iv_diagnose/figures.py:392:if#1150 15 failed | 15 failed, 456 passed in 4.82s
+CAUGHT   src/analyst_iv_diagnose/figures.py:121:const#475 1 failed | 1 failed, 470 passed in 3.97s
+CAUGHT   src/analyst_iv_diagnose/figures.py:546:if#1317 9 failed | 9 failed, 462 passed in 5.48s
+CAUGHT   src/analyst_iv_diagnose/figures.py:447:if#750 22 failed | 22 failed, 449 passed in 5.18s
+CAUGHT   src/analyst_iv_diagnose/figures.py:395:cmp#1153 9 failed | 9 failed, 462 passed in 4.30s
+CAUGHT   src/analyst_iv_diagnose/figures.py:468:cmp#1242 12 failed | 12 failed, 459 passed in 5.05s
+CAUGHT   src/analyst_iv_diagnose/figures.py:583:not#830 4 failed | 4 failed, 467 passed in 2.42s
+CAUGHT   src/analyst_iv_diagnose/figures.py:383:if#297 112 failed | 112 failed, 359 passed in 2.33s
+CAUGHT   src/analyst_iv_diagnose/figures.py:423:boolop#1749 112 failed | 112 failed, 359 passed in 2.60s
+CAUGHT   src/analyst_iv_diagnose/figures.py:260:const#2513 2 failed | 2 failed, 469 passed in 2.49s
+CAUGHT   src/analyst_iv_diagnose/figures.py:576:cmp#2803 7 failed | 7 failed, 464 passed in 2.59s
+CAUGHT   src/analyst_iv_diagnose/figures.py:122:const#476 2 failed | 2 failed, 469 passed in 3.55s
+CAUGHT   src/analyst_iv_diagnose/figures.py:703:if#915 98 failed | 98 failed, 373 passed in 2.44s
+SURVIVED src/analyst_iv_diagnose/figures.py:552:const#3247 0 failed | 471 passed in 2.37s
+SURVIVED src/analyst_iv_diagnose/figures.py:255:const#2498 0 failed | 471 passed in 2.82s
+CAUGHT   src/analyst_iv_diagnose/figures.py:395:boolop#718 63 failed | 63 failed, 408 passed in 2.48s
+CAUGHT   src/analyst_iv_diagnose/figures.py:347:cmp#2116 4 failed | 4 failed, 467 passed in 2.44s
+CAUGHT   src/analyst_iv_diagnose/figures.py:397:if#299 105 failed | 105 failed, 366 passed in 3.04s
+CAUGHT   src/analyst_iv_diagnose/figures.py:550:if#1320 19 failed | 19 failed, 452 passed in 2.64s
+CAUGHT   src/analyst_iv_diagnose/figures.py:466:if#764 11 failed | 11 failed, 460 passed in 2.30s
+CAUGHT   src/analyst_iv_diagnose/figures.py:401:if#1164 78 failed | 78 failed, 393 passed in 2.58s
+CAUGHT   src/analyst_iv_diagnose/figures.py:595:const#852 6 failed | 6 failed, 465 passed in 2.39s
+CAUGHT   src/analyst_iv_diagnose/figures.py:267:const#2534 1 failed | 1 failed, 470 passed in 2.46s
+CAUGHT   src/analyst_iv_diagnose/figures.py:391:boolop#2180 264 failed | 264 failed, 207 passed in 1.07s
+CAUGHT   src/analyst_iv_diagnose/figures.py:111:const#465 5 failed | 5 failed, 466 passed in 3.08s
+CAUGHT   src/analyst_iv_diagnose/figures.py:258:const#2507 3 failed | 3 failed, 468 passed in 2.65s
+SURVIVED src/analyst_iv_diagnose/figures.py:257:const#2504 0 failed | 471 passed in 3.68s
+CAUGHT   src/analyst_iv_diagnose/figures.py:385:if#717 264 failed | 264 failed, 207 passed in 1.08s
+SURVIVED src/analyst_iv_diagnose/figures.py:557:const#3219 0 failed | 471 passed in 2.45s
+CAUGHT   src/analyst_iv_diagnose/figures.py:627:cmp#877 49 failed | 49 failed, 422 passed in 2.56s
+CAUGHT   src/analyst_iv_diagnose/figures.py:447:boolop#1220 1 failed | 1 failed, 470 passed in 3.30s
+CAUGHT   src/analyst_iv_diagnose/figures.py:256:const#2501 2 failed | 2 failed, 469 passed in 2.63s
+CAUGHT   src/analyst_iv_diagnose/figures.py:449:if#1222 17 failed | 17 failed, 454 passed in 4.13s
+CAUGHT   src/analyst_iv_diagnose/figures.py:549:if#811 26 failed | 26 failed, 445 passed in 2.48s
+SURVIVED src/analyst_iv_diagnose/figures.py:270:const#2544 0 failed | 471 passed in 2.58s
+CAUGHT   src/analyst_iv_diagnose/figures.py:631:cmp#1421 11 failed | 11 failed, 460 passed in 2.96s
+CAUGHT   src/analyst_iv_diagnose/figures.py:536:cmp#1306 35 failed | 35 failed, 436 passed in 3.21s
+CAUGHT   src/analyst_iv_diagnose/figures.py:127:const#481 1 failed | 1 failed, 470 passed in 2.41s
+CAUGHT   src/analyst_iv_diagnose/figures.py:541:boolop#1883 4 failed | 4 failed, 467 passed in 3.20s
+SURVIVED src/analyst_iv_diagnose/figures.py:266:const#2531 0 failed | 471 passed in 2.69s
+SURVIVED src/analyst_iv_diagnose/figures.py:269:const#2540 0 failed | 471 passed in 2.78s
+CAUGHT   src/analyst_iv_diagnose/figures.py:394:cmp#2632 12 failed | 12 failed, 459 passed in 3.25s
+CAUGHT   src/analyst_iv_diagnose/figures.py:271:const#2546 2 failed | 2 failed, 469 passed in 3.95s
+CAUGHT   src/analyst_iv_diagnose/figures.py:483:boolop#3128 13 failed | 13 failed, 458 passed in 2.88s
+CAUGHT   src/analyst_iv_diagnose/figures.py:631:if#880 38 failed | 38 failed, 433 passed in 4.13s
+CAUGHT   src/analyst_iv_diagnose/figures.py:408:boolop#2947 4 failed | 4 failed, 467 passed in 3.02s
+CAUGHT   src/analyst_iv_diagnose/figures.py:703:cmp#2030 97 failed | 97 failed, 374 passed in 3.35s
+CAUGHT   src/analyst_iv_diagnose/figures.py:259:const#2510 2 failed | 2 failed, 469 passed in 2.62s
+CAUGHT   src/analyst_iv_diagnose/figures.py:265:const#2528 2 failed | 2 failed, 469 passed in 2.22s
+CAUGHT   src/analyst_iv_diagnose/figures.py:114:const#468 2 failed | 2 failed, 469 passed in 2.48s
+CAUGHT   src/analyst_iv_diagnose/figures.py:124:const#478 1 failed | 1 failed, 470 passed in 2.42s
+CAUGHT   src/analyst_iv_diagnose/figures.py:485:cmp#2311 3 failed | 3 failed, 468 passed in 3.67s
+SURVIVED src/analyst_iv_diagnose/figures.py:269:const#2541 0 failed | 471 passed in 2.21s
+CAUGHT   src/analyst_iv_diagnose/figures.py:539:if#810 35 failed | 35 failed, 436 passed in 3.11s
+CAUGHT   src/analyst_iv_diagnose/figures.py:478:boolop#2724 15 failed | 15 failed, 456 passed in 3.10s
+SURVIVED src/analyst_iv_diagnose/figures.py:268:const#2538 0 failed | 471 passed in 3.81s
+CAUGHT   src/analyst_iv_diagnose/figures.py:635:cmp#1427 67 failed | 67 failed, 404 passed in 2.65s
+CAUGHT   src/analyst_iv_diagnose/figures.py:392:boolop#3094 264 failed | 264 failed, 207 passed in 1.45s
+CAUGHT   src/analyst_iv_diagnose/figures.py:405:boolop#2643 16 failed | 16 failed, 455 passed in 2.91s
+CAUGHT   src/analyst_iv_diagnose/figures.py:476:if#775 12 failed | 12 failed, 459 passed in 2.64s
+CAUGHT   src/analyst_iv_diagnose/figures.py:118:const#472 3 failed | 3 failed, 468 passed in 3.39s
+SURVIVED src/analyst_iv_diagnose/figures.py:294:const#1598 0 failed | 471 passed in 2.76s
+CAUGHT   src/analyst_iv_diagnose/figures.py:534:if#343 29 failed | 29 failed, 442 passed in 3.97s
+CAUGHT   src/analyst_iv_diagnose/figures.py:268:const#2537 2 failed | 2 failed, 469 passed in 3.34s
+CAUGHT   src/analyst_iv_diagnose/figures.py:575:if#349 20 failed | 20 failed, 451 passed in 5.02s
+CAUGHT   src/analyst_iv_diagnose/figures.py:282:cmp#1052 367 failed | 367 failed, 104 passed in 2.99s
+SURVIVED src/analyst_iv_diagnose/figures.py:266:const#2532 0 failed | 471 passed in 6.77s
+CAUGHT   src/analyst_iv_diagnose/figures.py:354:boolop#1648 3 failed | 3 failed, 468 passed in 6.44s
+SURVIVED src/analyst_iv_diagnose/figures.py:270:const#2543 0 failed | 471 passed in 6.15s
+CAUGHT   src/analyst_iv_diagnose/figures.py:403:if#1727 81 failed | 81 failed, 390 passed in 5.63s
+SURVIVED src/analyst_iv_diagnose/figures.py:267:const#2535 0 failed | 471 passed in 4.01s
+CAUGHT   src/analyst_iv_diagnose/figures.py:543:cmp#1886 9 failed | 9 failed, 462 passed in 3.80s
+CAUGHT   src/analyst_iv_diagnose/figures.py:282:boolop#645 39 failed | 39 failed, 432 passed in 3.56s
+CAUGHT   src/analyst_iv_diagnose/figures.py:116:const#470 3 failed | 3 failed, 468 passed in 2.26s
+CAUGHT   src/analyst_iv_diagnose/figures.py:349:cmp#1642 339 failed | 339 failed, 132 passed in 4.24s
+SURVIVED src/analyst_iv_diagnose/figures.py:262:const#2520 0 failed | 471 passed in 3.61s

@@ -1,0 +1,58 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T07
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T12
+@@ -95,4 +95,9 @@
+ )
+ 
++# The reading rule of a reversal, as the blocker states it and as the tables print it.
++REVERSAL_READING: Final[str] = (
++    "the overall rate moves against the rate of every segment: read the splits as marginal"
++)
++
+ # Each blocker code to (the text, with <placeholders> that code fills; the input that clears it).
+ TABLE_NOT_SHOWN: Final[Mapping[BlockerCode, tuple[str, str]]] = {
+@@ -120,6 +125,5 @@
+     ),
+     "reversal": (
+-        "<dimension>: the overall rate moves against the rate of every segment: "
+-        "read the splits as marginal",
++        f"<dimension>: {REVERSAL_READING}",
+         "none: a reading rule, the splits are marginal",
+     ),
+@@ -358,7 +362,7 @@
+ 
+ def _dimension_blockers(ledger: Ledger) -> list[Blocker]:
+-    """What the current window's split by each dimension says of its shares and its rows. A
+-    dimension whose entries hold no text (a failed check withheld them) says nothing, and nor do
+-    the crossed cells, which have no entry for the whole."""
++    """What the current window's split by each dimension says of its shares, its rows and its
++    reversal. A dimension whose entries hold no text (a failed check withheld them) says nothing,
++    and nor do the crossed cells of an additive table, which have no entry for the whole."""
+     splits: dict[str, dict[tuple[str, str], Entry]] = {}
+     for entry in ledger:
+@@ -370,11 +374,13 @@
+     found = []
+     for dim, entries in splits.items():
++        fill = {"dimension": dim}
++        reversal = entries.get(("all", "reversal"))
++        if reversal is not None and reversal.text == "yes":
++            found.append(_blocker("reversal", dim, fill))
+         whole = entries.get(("all", "shares_withheld"))
+-        if whole is None or not whole.text:
+-            continue
+-        fill = {"dimension": dim}
+-        if whole.text == "yes":
++        flag = whole.text if whole is not None else ""  # a ratio split has no shares
++        if flag == "yes":
+             found.append(_blocker("shares_withheld", dim, fill))
+-        else:
++        elif flag:
+             # the rest of the rows is no segment: it holds the rows that no segment of the top is
+             shares = [
+@@ -385,5 +391,6 @@
+             if not any(entry.text for entry in shares):
+                 found.append(_blocker("no_segment_above_floor", dim, fill))
+-        cuts = int(entries[("all", "cuts")].text)
++        beyond = entries.get(("all", "cuts"))  # none for the crossed cells; no text if withheld
++        cuts = int(beyond.text) if beyond is not None and beyond.text else 0
+         if cuts:
+             values = TOP_SEGMENTS + cuts

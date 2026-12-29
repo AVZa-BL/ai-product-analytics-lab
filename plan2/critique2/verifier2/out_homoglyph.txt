@@ -1,0 +1,11 @@
+refused: | control Latin | 'iOS fell 12.07%; fewer new players explain it.'
+refused: | Cyrillic е (in table) | 'iOS fell 12.07%; fewer new players еxplain it.'
+PASS     | Cyrillic х U+0445 in explain | 'iOS fell 12.07%; fewer new players eхplain it.'
+PASS     | Greek chi in explain | 'iOS fell 12.07%; fewer new players eχplain it.'
+PASS     | Cyrillic х in expected | 'iOS fell 12.07%; it is eхpected.'
+PASS     | Cyrillic ј U+0458 in major | 'iOS fell 12.07%; a maјor share.'
+PASS     | Cyrillic ј in majority | 'iOS fell 12.07%; the maјority of it.'
+PASS     | g U+0261 in good | 'iOS fell 12.07%; a ɡood sign.'
+PASS     | q U+051B in quit | 'iOS fell 12.07%; players ԛuit.'
+PASS     | small capital L U+029F in clearly | 'iOS fell 12.07%; cʟearly fewer new players.'
+REPRODUCED

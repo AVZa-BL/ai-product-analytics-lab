@@ -1,0 +1,98 @@
+[
+ {
+  "name": "#0 unmutated (guard must pass)",
+  "file": "src/analyst_iv_diagnose/readers/docx.py",
+  "old": "return \"\".join(t.text or \"\" for t in node.iter(f\"{_W}t\"))",
+  "new": "return \"\".join(t.text or \"\" for t in node.iter(f\"{_W}t\"))",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#22 runs joined with a space",
+  "file": "src/analyst_iv_diagnose/readers/docx.py",
+  "old": "return \"\".join(t.text or \"\" for t in node.iter(f\"{_W}t\"))",
+  "new": "return \" \".join(t.text or \"\" for t in node.iter(f\"{_W}t\"))",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#23 cell paragraphs joined without break",
+  "file": "src/analyst_iv_diagnose/readers/docx.py",
+  "old": "text = \"\\n\".join(words(p) for p in cell.iter(f\"{_W}p\"))",
+  "new": "text = \"\".join(words(p) for p in cell.iter(f\"{_W}p\"))",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#21 paragraph not cleaned",
+  "file": "src/analyst_iv_diagnose/readers/docx.py",
+  "old": "if text := clean_text(text):",
+  "new": "if text := text.strip():",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#26 tab no delimiter",
+  "file": "src/analyst_iv_diagnose/readers/table.py",
+  "old": "(\";\", \"semicolon\"), (\"\\t\", \"tab\"), (\"|\", \"pipe\")",
+  "new": "(\";\", \"semicolon\"), (\"|\", \"pipe\")",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#27 pipe no delimiter",
+  "file": "src/analyst_iv_diagnose/readers/table.py",
+  "old": "(\";\", \"semicolon\"), (\"\\t\", \"tab\"), (\"|\", \"pipe\")",
+  "new": "(\";\", \"semicolon\"), (\"\\t\", \"tab\")",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#8 fact not frozen",
+  "file": "src/analyst_iv_diagnose/ledger.py",
+  "old": "@dataclass(frozen=True, kw_only=True)\nclass Fact",
+  "new": "@dataclass(kw_only=True)\nclass Fact",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ },
+ {
+  "name": "#24 no body read as body",
+  "file": "src/analyst_iv_diagnose/readers/docx.py",
+  "old": "for child in body if body is not None else ():",
+  "new": "for child in body:",
+  "tests": [
+   "tests/test_t02_guard.py"
+  ],
+  "extra": [
+   "test_t02_guard.py"
+  ]
+ }
+]

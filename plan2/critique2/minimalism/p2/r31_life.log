@@ -1,0 +1,21 @@
+0 SURVIVED lifecycle: the day pair is not offered | 1098 passed in 391.57s (0:06:31)
+1 caught lifecycle: a mean on days is not offered | ..........................................................................................
+2 SURVIVED lifecycle: a weekly distinct headline is not offered | 1098 passed in 366.60s (0:06:06)
+3 caught lifecycle: the mean of a week's daily values is offered | tests/test_lifecycle_pipeline.py::test_a_week_over_week_mean_with_players_ties_out_and_off
+4 SURVIVED lifecycle: a weekly distinct headline is offered on days | 1098 passed in 208.55s (0:03:28)
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/harness.py", line 24, in <module>
+    p = subprocess.run([PY, '-B', '-m', 'pytest', '-x', '-q', '--tb=no', '-p', 'no:cacheprovider', *args],
+                       cwd=proj, capture_output=True, text=True, timeout=1500,
+                       env={**os.environ, 'PYTHONPATH': str(proj / 'src'), 'COLUMNS': '300'})
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2155, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/local/lib/python3.13/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

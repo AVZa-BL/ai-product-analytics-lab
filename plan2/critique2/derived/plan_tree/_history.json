@@ -1,0 +1,555 @@
+{
+"analyst-iv-diagnose/pyproject.toml": [
+"T00"
+],
+"analyst-iv-diagnose/.gitignore": [
+"T00"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/__init__.py": [
+"T00"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/__init__.py": [
+"T00"
+],
+"analyst-iv-diagnose/tests/__init__.py": [
+"T00"
+],
+"analyst-iv-diagnose/tests/conftest.py": [
+"T00"
+],
+"analyst-iv-diagnose/tests/test_independence.py": [
+"T00"
+],
+"analyst-iv-diagnose/tests/test_case_files.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/case/sim.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/case/make_files.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/case/gen_retention.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/case/case_numbers.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/case_data.py": [
+"T01"
+],
+"analyst-iv-diagnose/tests/test_ledger.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/test_reader_text.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/word.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/test_reader_docx.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/test_reader_table.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/test_inputs.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/errors.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/vocab.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/ledger.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/text.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/docx.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py": [
+"T02"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/inputs.py": [
+"T02"
+],
+"analyst-iv-diagnose/tests/test_locations.py": [
+"T03"
+],
+"analyst-iv-diagnose/tests/test_parameters.py": [
+"T03"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py": [
+"T03"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/locations.py": [
+"T03"
+],
+"analyst-iv-diagnose/tests/test_periods.py": [
+"T04"
+],
+"analyst-iv-diagnose/tests/test_header.py": [
+"T04"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/periods.py": [
+"T04"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/problems.py": [
+"T04"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/header.py": [
+"T04"
+],
+"analyst-iv-diagnose/tests/test_breakdown.py": [
+"T05"
+],
+"analyst-iv-diagnose/tests/test_quality.py": [
+"T05"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py": [
+"T05",
+"T11"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py": [
+"T05",
+"T11",
+"T27",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/tests/test_decompose.py": [
+"T06"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py": [
+"T06",
+"T11",
+"T14"
+],
+"analyst-iv-diagnose/tests/test_computed_table.py": [
+"T07",
+"T34"
+],
+"analyst-iv-diagnose/tests/test_gates.py": [
+"T07"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py": [
+"T07",
+"T12",
+"T14",
+"T17",
+"T27",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py": [
+"T07",
+"T12",
+"T14",
+"T15",
+"T27",
+"T28",
+"T32",
+"T34",
+"T35"
+],
+"analyst-iv-diagnose/tests/test_tables.py": [
+"T08",
+"T24"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py": [
+"T08",
+"T12",
+"T14",
+"T24",
+"T27",
+"T28",
+"T29",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/tests/test_report.py": [
+"T09",
+"T24"
+],
+"analyst-iv-diagnose/tests/test_fence.py": [
+"T09"
+],
+"analyst-iv-diagnose/tests/test_repair.py": [
+"T09"
+],
+"analyst-iv-diagnose/tests/blanks.py": [
+"T09"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/fence.py": [
+"T09"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/repair.py": [
+"T09"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/report.py": [
+"T09",
+"T12",
+"T14",
+"T24",
+"T27",
+"T28",
+"T29",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/tests/test_diagnose.py": [
+"T10"
+],
+"analyst-iv-diagnose/tests/test_cli.py": [
+"T10",
+"T24",
+"T25"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py": [
+"T10",
+"T12",
+"T14",
+"T17",
+"T25",
+"T27",
+"T28",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py": [
+"T10",
+"T25",
+"T27",
+"T32",
+"T34"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/__main__.py": [
+"T10"
+],
+"analyst-iv-diagnose/tests/test_decompose_ratio.py": [
+"T11"
+],
+"analyst-iv-diagnose/tests/test_funnel.py": [
+"T11"
+],
+"analyst-iv-diagnose/tests/test_ratio_pipeline.py": [
+"T12"
+],
+"analyst-iv-diagnose/tests/test_planted_ratio.py": [
+"T12"
+],
+"analyst-iv-diagnose/tests/test_onset.py": [
+"T13"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/rank.py": [
+"T13",
+"T14"
+],
+"analyst-iv-diagnose/tests/test_rank.py": [
+"T14",
+"T27"
+],
+"analyst-iv-diagnose/tests/test_hypotheses.py": [
+"T15"
+],
+"analyst-iv-diagnose/tests/test_gate_actions.py": [
+"T15"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py": [
+"T15",
+"T28",
+"T32",
+"T35"
+],
+"analyst-iv-diagnose/tests/test_draft.py": [
+"T16"
+],
+"analyst-iv-diagnose/tests/schemas.py": [
+"T16"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py": [
+"T16",
+"T29",
+"T36"
+],
+"analyst-iv-diagnose/tests/test_quotes.py": [
+"T17"
+],
+"analyst-iv-diagnose/tests/test_premise.py": [
+"T17"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/quotes.py": [
+"T17"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/premise.py": [
+"T17"
+],
+"analyst-iv-diagnose/tests/data/rules/evidence.json": [
+"T18"
+],
+"analyst-iv-diagnose/tests/rules_harness.py": [
+"T18",
+"T36"
+],
+"analyst-iv-diagnose/tests/recipes.py": [
+"T18",
+"T36"
+],
+"analyst-iv-diagnose/tests/test_rules.py": [
+"T18"
+],
+"analyst-iv-diagnose/tests/test_harness.py": [
+"T18",
+"T28",
+"T36"
+],
+"analyst-iv-diagnose/tests/test_verify_evidence.py": [
+"T18"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_evidence.py": [
+"T18"
+],
+"analyst-iv-diagnose/tests/data/rules/figures.json": [
+"T19"
+],
+"analyst-iv-diagnose/tests/test_figures.py": [
+"T19"
+],
+"analyst-iv-diagnose/tests/test_verify_figures.py": [
+"T19"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/figures.py": [
+"T19"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py": [
+"T19",
+"T30"
+],
+"analyst-iv-diagnose/tests/data/rules/claims_a.json": [
+"T20"
+],
+"analyst-iv-diagnose/tests/data/forms/claims_a.json": [
+"T20"
+],
+"analyst-iv-diagnose/tests/test_each_form.py": [
+"T20",
+"T29"
+],
+"analyst-iv-diagnose/tests/test_verify_claims.py": [
+"T20",
+"T21",
+"T27",
+"T34",
+"T36"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py": [
+"T20",
+"T21",
+"T30",
+"T32",
+"T36"
+],
+"analyst-iv-diagnose/tests/data/rules/claims_b.json": [
+"T21"
+],
+"analyst-iv-diagnose/tests/data/forms/claims_b.json": [
+"T21"
+],
+"analyst-iv-diagnose/tests/test_claims_b.py": [
+"T21",
+"T30",
+"T34"
+],
+"analyst-iv-diagnose/tests/data/rules/binding.json": [
+"T22"
+],
+"analyst-iv-diagnose/tests/test_table_72.py": [
+"T22",
+"T30",
+"T36"
+],
+"analyst-iv-diagnose/tests/test_verify_binding.py": [
+"T22",
+"T30",
+"T36"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py": [
+"T22",
+"T30",
+"T36"
+],
+"analyst-iv-diagnose/tests/data/rules/gates.json": [
+"T23"
+],
+"analyst-iv-diagnose/tests/test_verify_gates.py": [
+"T23"
+],
+"analyst-iv-diagnose/tests/test_verify_reasons.py": [
+"T23",
+"T28",
+"T29"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py": [
+"T23",
+"T29",
+"T30"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py": [
+"T23",
+"T29",
+"T30"
+],
+"analyst-iv-diagnose/tests/test_report_sections.py": [
+"T24",
+"T27",
+"T28",
+"T32",
+"T34",
+"T35"
+],
+"analyst-iv-diagnose/tests/test_verify.py": [
+"T25",
+"T29"
+],
+"analyst-iv-diagnose/tests/test_tamper.py": [
+"T25"
+],
+"analyst-iv-diagnose/tests/test_end_to_end.py": [
+"T25",
+"T28",
+"T29"
+],
+"analyst-iv-diagnose/tests/replays/clean.json": [
+"T25"
+],
+"analyst-iv-diagnose/tests/replays/blockers.json": [
+"T25"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py": [
+"T25",
+"T29"
+],
+"analyst-iv-diagnose/tests/test_changelog.py": [
+"T26"
+],
+"analyst-iv-diagnose/tests/test_events.py": [
+"T26"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/changelog.py": [
+"T26"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/events.py": [
+"T26"
+],
+"analyst-iv-diagnose/tests/test_log_pipeline.py": [
+"T27",
+"T28",
+"T36"
+],
+"analyst-iv-diagnose/tests/data/rules/events.json": [
+"T27"
+],
+"analyst-iv-diagnose/tests/test_gate_states.py": [
+"T28"
+],
+"analyst-iv-diagnose/tests/test_gate_seeds.py": [
+"T29"
+],
+"analyst-iv-diagnose/tests/test_reasons_step5.py": [
+"T29"
+],
+"analyst-iv-diagnose/tests/data/rules/reasons.json": [
+"T29",
+"T35"
+],
+"analyst-iv-diagnose/tests/data/forms/act_markers.json": [
+"T29"
+],
+"analyst-iv-diagnose/tests/test_event_frames.py": [
+"T30",
+"T36"
+],
+"analyst-iv-diagnose/tests/data/rules/frames.json": [
+"T30"
+],
+"analyst-iv-diagnose/tests/data/forms/frames.json": [
+"T30"
+],
+"analyst-iv-diagnose/tests/data/forms/act_marker_variants.json": [
+"T30"
+],
+"analyst-iv-diagnose/tests/test_players.py": [
+"T31"
+],
+"analyst-iv-diagnose/tests/test_lifecycle.py": [
+"T31"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/players.py": [
+"T31"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/lifecycle.py": [
+"T31"
+],
+"analyst-iv-diagnose/tests/test_lifecycle_pipeline.py": [
+"T32"
+],
+"analyst-iv-diagnose/tests/data/rules/lifecycle.json": [
+"T32"
+],
+"analyst-iv-diagnose/tests/data/forms/retention_refused.json": [
+"T32"
+],
+"analyst-iv-diagnose/tests/test_retention_reader.py": [
+"T33"
+],
+"analyst-iv-diagnose/tests/test_cohorts.py": [
+"T33"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/readers/retention.py": [
+"T33"
+],
+"analyst-iv-diagnose/src/analyst_iv_diagnose/cohorts.py": [
+"T33"
+],
+"analyst-iv-diagnose/tests/test_retention_pipeline.py": [
+"T34"
+],
+"analyst-iv-diagnose/tests/data/rules/retention_figures.json": [
+"T34"
+],
+"analyst-iv-diagnose/tests/test_gate_states_retention.py": [
+"T35"
+],
+"analyst-iv-diagnose/tests/test_gate_seeds_retention.py": [
+"T35"
+],
+"analyst-iv-diagnose/tests/data/rules/contrast.json": [
+"T35",
+"T36"
+],
+"analyst-iv-diagnose/tests/test_retention_words.py": [
+"T36"
+],
+"analyst-iv-diagnose/tests/test_retention_replay.py": [
+"T36"
+],
+"analyst-iv-diagnose/tests/test_completeness.py": [
+"T36"
+],
+"analyst-iv-diagnose/tests/data/rules/retention_words.json": [
+"T36"
+],
+"analyst-iv-diagnose/tests/data/forms/retention_words.json": [
+"T36"
+],
+"analyst-iv-diagnose/tests/replays/retention.json": [
+"T36"
+],
+"analyst-iv-diagnose/README.md": [
+"T37"
+]
+}

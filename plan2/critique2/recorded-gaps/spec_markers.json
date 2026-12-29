@@ -1,0 +1,24 @@
+[
+ {
+  "name": "M1 markers read in the first clause only (contract text)",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py",
+  "old": "    plains = _readings(sentence.text)\n",
+  "new": "    plains = _readings(first)\n",
+  "tests": [
+   "tests/test_reasons_step5.py",
+   "tests/test_rules.py",
+   "tests/test_verify_reasons.py"
+  ]
+ },
+ {
+  "name": "M2 marker scan skips the event name (proposed fix)",
+  "file": "src/analyst_iv_diagnose/verify_reasons.py",
+  "old": "    plains = _readings(sentence.text)\n",
+  "new": "    plains = _readings(sentence.text.replace(gate.name, ' '))\n",
+  "tests": [
+   "tests/test_reasons_step5.py",
+   "tests/test_rules.py",
+   "tests/test_verify_reasons.py"
+  ]
+ }
+]

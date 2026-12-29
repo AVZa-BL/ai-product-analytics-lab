@@ -1,0 +1,163 @@
+{
+ "src/analyst_iv_diagnose/cohorts.py:234:if#477": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[an-interval-around-zero]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[six-weeks-have-history]"
+  ],
+  "rc": 1,
+  "tail": "7 failed, 46 passed in 37.47s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:448:cmp#2310": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[in-a-dau-run]",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[headline]",
+   "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohort-is-not-yet-observable]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-adds-up]",
+   "tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry",
+   "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+   "tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "rc": 1,
+  "tail": "20 failed, 33 passed in 37.12s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:334:cmp#2590": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "rc": 1,
+  "tail": "3 failed, 50 passed in 42.58s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:238:const#956": {
+  "failed": [],
+  "rc": 0,
+  "tail": "53 passed in 39.67s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:128:const#3360": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count",
+   "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log"
+  ],
+  "rc": 1,
+  "tail": "5 failed, 48 passed in 46.31s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:451:cmp#2747": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[in-a-dau-run]",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[headline]",
+   "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohort-is-not-yet-observable]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-last-cohorts-are-within-the-lag]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-adds-up]",
+   "tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry",
+   "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+   "tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "rc": 1,
+  "tail": "20 failed, 33 passed in 50.29s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:342:const#2947": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "rc": 1,
+  "tail": "3 failed, 50 passed in 47.53s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:451:cmp#2746": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[in-a-dau-run]",
+   "tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[the-headline-age-of-a-retention-run]",
+   "tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete",
+   "tests/test_retention_pipeline.py::test_the_rows_of_a_segment_column_that_do_not_add_to_the_all_row_fail_parts_sum_to_total",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-platform-that-does-not-add-up]"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 47 passed in 48.03s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:316:if#552": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_installs_of_each_row_with_their_days_below_the_base_week",
+   "tests/test_retention_pipeline.py::test_a_rise_names_the_days_above_the_base_week_in_place_of_those_below_it",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_cells_of_the_older_window_the_onset_and_the_installs_lag",
+   "tests/test_retention_pipeline.py::test_installs_without_a_timing_or_without_any_say_that_they_were_not_read[week-cohorts-have-no-timing]",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 47 passed in 44.59s"
+ },
+ "src/analyst_iv_diagnose/cohorts.py:109:cmp#3108": {
+  "failed": [
+   "tests/test_retention_pipeline.py::test_the_case_gives_the_cells_of_each_row_at_the_declared_age_and_lists_no_other_age",
+   "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[a-row-given-twice]",
+   "tests/test_retention_pipeline.py::test_the_rate_counts_each_row_once_and_leaves_out_a_cell_that_cannot_be_observed_yet[the-cell-of-the-last-day-is-not-yet-observable]",
+   "tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[in-a-dau-run]",
+   "tests/test_retention_pipeline.py::test_an_age_that_is_not_yet_observable_is_not_compared_unless_it_is_the_headline_age[the-headline-age-of-a-retention-run]",
+   "tests/test_retention_pipeline.py::test_a_retention_that_cannot_be_read_gives_the_question_or_leaves_the_age_out[a-window-whose-only-reached-cohort-is-blank]",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_retention_range_and_the_looks_count_the_series_the_intervals_and_the_contrasts[six-weeks-have-four-earlier-changes]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[an-interval-around-zero]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-0.000000]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-low-that-prints-as-0.000001]",
+   "tests/test_retention_pipeline.py::test_an_interval_or_a_contrast_is_exceeded_when_the_figures_it_prints_leave_out_zero[a-high-that-prints-as-minus-0.000001]",
+   "tests/test_retention_pipeline.py::test_the_six_week_table_gives_the_contrast_of_the_two_events_with_a_week_a_side",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[in-a-dau-run]",
+   "tests/test_retention_pipeline.py::test_the_retention_movement_and_its_split_by_platform_are_the_same_in_either_headline[headline]",
+   "tests/test_retention_pipeline.py::test_a_retention_headline_reads_no_breakdown_and_closes_every_event_for_want_of_a_relation",
+   "tests/test_retention_pipeline.py::test_a_blank_an_absent_a_repeated_cell_or_a_changing_cohort_size_fails_rows_complete",
+   "tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[every-cell-observable]",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-day-not-yet-complete]",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[within-the-lag]",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[a-cell-not-yet-observable-outweighs-a-provisional-one]",
+   "tests/test_retention_pipeline.py::test_the_partial_window_of_a_retention_headline_is_the_observability_of_its_cells[the-first-declared-age-is-the-headline-age]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[two-weeks-have-no-history]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[the-case-has-every-cell]",
+   "tests/test_retention_pipeline.py::test_the_blockers_of_the_retention_table_name_what_is_wrong_and_what_clears_it[a-retention-split-is-told-by-its-age]",
+   "tests/test_retention_pipeline.py::test_a_failed_partial_window_names_itself_on_a_contrast_cell_as_on_any_other_entry",
+   "tests/test_retention_pipeline.py::test_the_brief_is_read_against_the_retention_change_and_names_one_segment",
+   "tests/test_retention_pipeline.py::test_the_retention_and_contrast_tables_print_the_entries_of_the_ledger",
+   "tests/test_retention_pipeline.py::test_the_report_has_a_retention_section_and_an_installs_section_between_where_and_the_log",
+   "tests/test_retention_pipeline.py::test_the_command_reads_the_retention_file_and_a_retention_headline_needs_no_breakdown"
+  ],
+  "rc": 1,
+  "tail": "32 failed, 21 passed in 39.38s"
+ }
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "name": "C1_cell_not_yet",
+  "file": "cohorts.py",
+  "old": "    if last_day > last_complete:",
+  "new": "    if last_day >= last_complete:",
+  "what": "4.6 not_yet_observable boundary",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C2_cell_provisional",
+  "file": "cohorts.py",
+  "old": "    if last_day + timedelta(days=lag_days) > last_complete:",
+  "new": "    if last_day + timedelta(days=lag_days) >= last_complete:",
+  "what": "4.6 provisional boundary",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C3_bonferroni",
+  "file": "cohorts.py",
+  "old": "_BONFERRONI: Final = 0.05",
+  "new": "_BONFERRONI: Final = 0.1",
+  "what": "4.6 Bonferroni 0.05/m",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C4_other_share_floor",
+  "file": "computed_table.py",
+  "old": "abs(change) >= SHARE_FLOOR * abs(net)",
+  "new": "abs(change) > SHARE_FLOOR * abs(net)",
+  "what": "4.4 share at exactly the floor for the (other) row",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C5_new_first_seen",
+  "file": "lifecycle.py",
+  "old": "if first_seen[player] >= first_day)",
+  "new": "if first_seen[player] > first_day)",
+  "what": "4.8 new = first_seen on or after the window's first day",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C6_resurrected",
+  "file": "lifecycle.py",
+  "old": "if first_seen[player] < first_day)",
+  "new": "if first_seen[player] <= first_day)",
+  "what": "4.8 resurrected = first_seen before the first day",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C7_ledger_limit",
+  "file": "diagnose.py",
+  "old": "    if size > LEDGER_CHARACTERS:",
+  "new": "    if size >= LEDGER_CHARACTERS:",
+  "what": "3.6 400,000 allowed, 400,001 refused",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C8_rate_text",
+  "file": "tables.py",
+  "old": "38.7% and 62.1%",
+  "new": "38.6% and 62.1%",
+  "what": "4.3 printed headline null rate",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "C9_rate_text2",
+  "file": "tables.py",
+  "old": "a series of a change-log scope, in the direction of its change: 26.3% and 37.7%",
+  "new": "a series of a change-log scope, in the direction of its change: 26.3% and 37.6%",
+  "what": "4.3 printed null rate",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "W1_culprit",
+  "file": "verify_claims.py",
+  "old": "\"blame\", \"blames\", \"blamed\", \"blaming\", \"culprit\",",
+  "new": "\"blame\", \"blames\", \"blamed\", \"blaming\",",
+  "what": "8.4 causal list: culprit",
+  "count": 1,
+  "tests": null
+ }
+]

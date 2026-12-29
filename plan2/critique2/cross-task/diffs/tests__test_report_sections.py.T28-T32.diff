@@ -1,0 +1,9 @@
+--- analyst-iv-diagnose/tests/test_report_sections.py@T28
++++ analyst-iv-diagnose/tests/test_report_sections.py@T32
+@@ -264,5 +264,5 @@
+     assert section(markdown, "Recommendations") == [
+         "- S8 (acts): Give the change log.",
+-        f"  - {at['unchecked']} [computed] (all), n not checkable (number): 4",
++        f"  - {at['unchecked']} [computed] (all), n not checkable (number): 3",
+     ]
+ 

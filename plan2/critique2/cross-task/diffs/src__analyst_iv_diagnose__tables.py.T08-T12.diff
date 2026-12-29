@@ -1,0 +1,178 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T08
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T12
+@@ -18,7 +18,7 @@
+ from typing import Final
+ 
+-from analyst_iv_diagnose.computed_table import Computed, number_fact
++from analyst_iv_diagnose.computed_table import Computed, number_fact, ratio_cells
+ from analyst_iv_diagnose.decompose import AdditiveRow, AdditiveSplit
+-from analyst_iv_diagnose.gates import Blocker, Gates, blockers_printed
++from analyst_iv_diagnose.gates import REVERSAL_READING, Blocker, Gates, blockers_printed
+ from analyst_iv_diagnose.header import HEADER_KEYS, Header
+ from analyst_iv_diagnose.ledger import Entry, Ledger
+@@ -30,4 +30,5 @@
+ MARGINAL: Final[str] = "marginal: the other dimensions are free to shift"
+ _CROSSED: Final[str] = "(crossed)"
++_TOTAL: Final[str] = "(total)"
+ _WINDOW_WORDS: Final[Mapping[str, str]] = {
+     "W1": "current against base",
+@@ -35,5 +36,16 @@
+ }
+ _DAY_PAIR: Final[str] = " (a day against the same weekday a week earlier)"
+-_MOVEMENT_STATS: Final[tuple[str, ...]] = ("base", "current", "change", "change_pct")
++# The columns of the movement table: an additive headline's, and a ratio's or a funnel's.
++_MOVEMENT_HEADS: Final[Mapping[str, str]] = {
++    "base": "base",
++    "current": "current",
++    "change": "change",
++    "change_pct": "change %",
++}
++_RATE_HEADS: Final[Mapping[str, str]] = {
++    "base": "base %",
++    "current": "current %",
++    "change_pp": "change (x100 = pp)",
++}
+ # The statistics of a segment of a split, in the order of the entries, and of a crossed cell.
+ _SPLIT_STATS: Final[Mapping[str, str]] = {
+@@ -50,4 +62,36 @@
+ _CROSSED_STATS: Final[tuple[str, ...]] = ("change", "own_change_pct", "share_of_change")
+ _WHOLE_STATS: Final[tuple[str, ...]] = ("residual", "cuts", "shares_withheld")
++# The same for a ratio's segment, then what a ratio split or its crossed cells say as a whole.
++_RATIO_STATS: Final[Mapping[str, str]] = {
++    "numerator_base": "numerator base",
++    "numerator_current": "numerator current",
++    "denominator_base": "denominator base",
++    "denominator_current": "denominator current",
++    "denominator_change": "denominator change",
++    "denominator_change_pct": "denominator change %",
++    "rate_base": "rate base %",
++    "rate_current": "rate current %",
++    "rate_change_pp": "rate change (x100 = pp)",
++    "rate_term_pp": "rate term (x100 = pp)",
++    "share_base": "share of base %",
++    "share_current": "share of current %",
++    "rank": "rank",
++}
++_EFFECTS: Final[Mapping[str, str]] = {
++    "rate_effect_pp": "rate effect (x100 = pp)",
++    "mix_effect_pp": "mix effect (x100 = pp)",
++    "reversal": "reversal",
++    "entry_exit": "entry and exit",
++}
++_BEYOND: Final[Mapping[str, str]] = {"cuts": "values beyond the top"}
++_OVERALL: Final[Mapping[str, str]] = {
++    "numerator_effect_pp": "numerator effect (x100 = pp)",
++    "denominator_effect_pp": "denominator effect (x100 = pp)",
++}
++_FUNNEL_HEADS: Final[Mapping[str, str]] = {
++    "rate_base": "rate base %",
++    "rate_current": "rate current %",
++    "contribution_pp": "contribution (x100 = pp)",
++}
+ 
+ # ----------------------------------------------------------------------------- escaping
+@@ -279,6 +323,10 @@
+ 
+ def movement_table(ledger: Ledger) -> list[str]:
+-    """The `movement` entries: one row for each metric and window."""
++    """The `movement` entries: one row for each metric and window, in the columns of a rate (the
++    change in percentage points) when the ledger holds a change in points, else of an additive
++    headline."""
+     found = _index(ledger)
++    rate = any(keys["stat"] == "change_pp" for _, keys in _entries_of(ledger, "movement"))
++    heads = _RATE_HEADS if rate else _MOVEMENT_HEADS
+     rows = []
+     for metric, win in dict.fromkeys(
+@@ -288,12 +336,14 @@
+         cells = [
+             _show(found.get(make("movement", metric=metric, win=win, seg="all", stat=stat)), held)
+-            for stat in _MOVEMENT_STATS
++            for stat in heads
+         ]
+         rows.append([escape_prose(metric), _WINDOW_WORDS[win], *cells])
+-    return _table(["metric", "window", "base", "current", "change", "change %"], rows)
++    return _table(["metric", "window", *heads.values()], rows)
+ 
+ 
+ def split_tables(ledger: Ledger, computed: Computed | None) -> list[str]:
+-    """Every row of each split, labelled marginal, the crossed cells last.
++    """Every row of each split, labelled marginal, the crossed cells last; for a ratio, the effects
++    beneath each split (a dimension's end with the number of values beyond the top) and the effects
++    of the numerator and the denominator at the end.
+     A split with more values than the top is printed with each row beyond the top from `computed`
+     in place of the row the ledger folds them into."""
+@@ -309,5 +359,54 @@
+         if lines:
+             lines.append("")
+-        lines += _split_block(dim, segs, typed.get(dim), held, metric)
++        if dim == _TOTAL:
++            lines.append(f"no segments: {_effects(segs['all'], _OVERALL, held)}")
++        elif "rate_effect_pp" in segs.get("all", {}):  # a ratio's split: its whole is its effects
++            lines += _ratio_block(dim, segs, computed, held)
++        else:
++            lines += _split_block(dim, segs, typed.get(dim), held, metric)
++    return lines
++
++
++def _effects(whole: Mapping[str, Entry], stats: Mapping[str, str], held: str) -> str:
++    """`<words>: <the text of the entry>; ...` for each statistic of a whole, `withheld` and why
++    in place of the text of an entry that has none. The names of segments, which a file gives,
++    are escaped."""
++    return "; ".join(
++        f"{words}: {escape_prose(_show(whole.get(stat), held))}" for stat, words in stats.items()
++    )
++
++
++def _ratio_block(
++    dim: str,
++    segs: Mapping[str, Mapping[str, Entry]],
++    computed: Computed | None,
++    held: str,
++) -> list[str]:
++    """A ratio split: a row for each segment in rank order, the rows beyond the top in place of the
++    row the ledger folds them into, then the effects of the whole and the number of values beyond
++    the top. The crossed cells have the effects only. The reading rule follows a reversal."""
++    whole = segs["all"]
++    crossed = dim == _CROSSED
++    lines = [MARGINAL, ""]
++    if crossed:
++        lines.append(f"crossed cells (effects only): {_effects(whole, _EFFECTS, held)}")
++    else:
++        beyond = ratio_cells(computed, dim, segs) if computed else {}
++        shown = {
++            seg: [_show(cells.get(stat), held) for stat in _RATIO_STATS]
++            for seg, cells in segs.items()
++            if seg != "all"
++        }
++        if beyond:
++            shown.pop(f"{dim}=(other)", None)
++        for seg, cells in beyond.items():
++            shown[seg] = [
++                _withheld(held) if held else cells.get(stat, "n/a") for stat in _RATIO_STATS
++            ]
++        rows = [[escape_prose(seg.removeprefix(f"{dim}=")), *cells] for seg, cells in shown.items()]
++        heads = [escape_prose(dim), *_RATIO_STATS.values()]
++        lines += [*_table(heads, rows), "", _effects(whole, {**_EFFECTS, **_BEYOND}, held)]
++    if whole["reversal"].text == "yes":
++        lines += ["", REVERSAL_READING]
+     return lines
+ 
+@@ -378,4 +477,18 @@
+ 
+ 
++def funnel_table(ledger: Ledger) -> list[str]:
++    """The `funnel` entries: a row for each step but the first. Empty when the run has no funnel."""
++    found = _index(ledger)
++    steps: dict[str, dict[str, Entry]] = {}
++    for entry, keys in _entries_of(ledger, "funnel"):
++        steps.setdefault(keys["step"], {})[keys["stat"]] = entry
++    held = _held_by(found, "funnel", "W1")
++    rows = [
++        [escape_prose(step), *(_show(cells.get(stat), held) for stat in _FUNNEL_HEADS)]
++        for step, cells in steps.items()
++    ]
++    return _table(["step", *_FUNNEL_HEADS.values()], rows) if rows else []
++
++
+ # ----------------------------------------------------------------------------- Not shown
+ 

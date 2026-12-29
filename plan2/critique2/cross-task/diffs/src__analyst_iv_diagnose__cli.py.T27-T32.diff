@@ -1,0 +1,9 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py@T27
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py@T32
+@@ -70,4 +70,6 @@
+     " scope, rollout_share, text); read for the events table, the relations and the blockers"
+     " of the log",
++    "players": "CSV: player_id,date,first_seen, one row for each player and active day; read for"
++    " the lifecycle of the players (new, retained, resurrected, churned) and the players tie-out",
+ }
+ 

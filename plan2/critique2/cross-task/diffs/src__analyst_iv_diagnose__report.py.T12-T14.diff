@@ -1,0 +1,34 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T12
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T14
+@@ -38,8 +38,11 @@
+     code_span,
+     funnel_table,
++    looks_line,
+     mapping_block,
+     movement_table,
+     not_shown,
++    onset_lines,
+     parameters_table,
++    range_table,
+     split_tables,
+ )
+@@ -108,4 +111,5 @@
+         ("Parameters", parameters_table(_parameter_ledger(diagnosis.parameters))),
+         ("What moved", movement_table(ledger) if _holds(ledger, "movement") else []),
++        ("Outside the usual range?", _usual_range(ledger)),
+         ("Where", split_tables(ledger, diagnosis.computed)),
+         ("Funnel", funnel_table(ledger)),
+@@ -123,4 +127,13 @@
+     """Whether the ledger holds an entry of the family: a run that stopped holds none computed."""
+     return any(family_of(entry.location) == family for entry in ledger)
++
++
++def _usual_range(ledger: Ledger) -> list[str]:
++    """The range table, the onsets and the looks, a blank line between those that have lines."""
++    lines: list[str] = []
++    for block in (range_table(ledger), onset_lines(ledger), looks_line(ledger)):
++        if block:
++            lines += ["", *block] if lines else block
++    return lines
+ 
+ 

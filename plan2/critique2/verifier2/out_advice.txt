@@ -1,0 +1,11 @@
+PASS     | recommendations/provide_data: control | 'Daily active players fell 7.99%.'
+PASS     | what_moved: control | 'Daily active players fell 7.99%.'
+PASS     | recommendations/provide_data: revert | 'Daily active players fell 7.99%; revert the last app change.'
+PASS     | what_moved: revert | 'Daily active players fell 7.99%; revert the last app change.'
+PASS     | recommendations/provide_data: we recommend | 'Daily active players fell 7.99%; we recommend reverting the last app change.'
+PASS     | what_moved: we recommend | 'Daily active players fell 7.99%; we recommend reverting the last app change.'
+PASS     | recommendations/provide_data: should be rolled back | 'Daily active players fell 7.99%; the last app change should be rolled back.'
+PASS     | what_moved: should be rolled back | 'Daily active players fell 7.99%; the last app change should be rolled back.'
+PASS     | recommendations/provide_data: hold off | 'Daily active players fell 7.99%; hold off on the next app change.'
+PASS     | what_moved: hold off | 'Daily active players fell 7.99%; hold off on the next app change.'
+REPRODUCED

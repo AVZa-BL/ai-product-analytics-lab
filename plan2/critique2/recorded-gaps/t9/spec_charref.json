@@ -1,0 +1,102 @@
+[
+ {
+  "name": "plain-path-no-unescape",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "        return html.unescape(text)\n    except",
+  "new": "        return text\n    except",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "no-fallback",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "        return html.unescape(_DECIMAL_REFERENCE.sub(_within_the_limit, text))",
+  "new": "        return text",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "limit-8",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "len(digits) > 7",
+  "new": "len(digits) > 8",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "limit-6",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "len(digits) > 7",
+  "new": "len(digits) > 6",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "no-lstrip",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "found[1].lstrip(\"0\")",
+  "new": "found[1]",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "semicolon-required",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "&#([0-9]+);?\"",
+  "new": "&#([0-9]+);\"",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "zero-kept-as-empty",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "digits or '0'",
+  "new": "digits",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "fffd-as-empty",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "return \"\\ufffd\" if len(digits) > 7",
+  "new": "return \"\" if len(digits) > 7",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "except-reraises",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "        return html.unescape(_DECIMAL_REFERENCE.sub(_within_the_limit, text))",
+  "new": "        return html.unescape(text)",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ },
+ {
+  "name": "regex-short",
+  "file": "src/analyst_iv_diagnose/figures.py",
+  "old": "&#([0-9]+);?\"",
+  "new": "&#([0-9]{1,4300});?\"",
+  "tests": [
+   "tests/test_figures.py"
+  ],
+  "filter": "character_reference"
+ }
+]

@@ -1,0 +1,232 @@
+--- analyst-iv-diagnose/tests/test_report.py@T09
++++ analyst-iv-diagnose/tests/test_report.py@T24
+@@ -22,4 +22,5 @@
+ from analyst_iv_diagnose.computed_table import Computed, facts, withheld_ids
+ from analyst_iv_diagnose.decompose import analyse
++from analyst_iv_diagnose.draft import Dropped, Sentence
+ from analyst_iv_diagnose.gates import (
+     Condition,
+@@ -30,4 +31,5 @@
+ )
+ from analyst_iv_diagnose.header import read_header
++from analyst_iv_diagnose.hypotheses import Fit, Rival
+ from analyst_iv_diagnose.ledger import InputRecord, Ledger
+ from analyst_iv_diagnose.parameters import PARAMETERS
+@@ -63,4 +65,24 @@
+ )
+ QUESTION = Question(kind="missing", path="header.as_of", text="the header has no as_of; give it")
++DROPPED = Dropped(
++    sentence=Sentence(
++        id="S1",
++        section="where",
++        text="a sentence",
++        cites=(),
++        kind="describes",
++        metric=None,
++        windows=None,
++        segment=None,
++        event=None,
++        age=None,
++        cause_kind=None,
++        predicts=None,
++        check=None,
++        expect=None,
++        action=None,
++    ),
++    problems=(Problem(code="D5", where="S1", message="a segment is not cited"),),
++)
+ NO_MODEL = "no model: the premise and the draft were not requested"
+ STOPPED = ["- status: needs_answers", "- run: stopped: answers are needed"]
+@@ -250,5 +272,5 @@
+         ),
+         pytest.param(
+-            {"no_model": False, "dropped": (object(), object())},
++            {"no_model": False, "dropped": (DROPPED, DROPPED)},
+             "trimmed (2 sentence(s) not supported)",
+             "with a model",
+@@ -490,4 +512,20 @@
+ # ----------------------------------------------------------------------------- JSON
+ 
++NOT_READ = Fit(
++    predicts="new_players_move_with_movement",
++    state="cannot_say",
++    unread="new players were not read",
++    reads=(),
++    scope="all",
++    detail="new players were not read",
++)
++OPPOSITE = Fit(
++    predicts="rate_moves_with_movement",
++    state="does_not_fit",
++    unread=None,
++    reads=("E71", "E73"),
++    scope="platform=iOS",
++    detail="the point estimate has the opposite sign",
++)
+ EVENT = EventGate(
+     ev="ev1",
+@@ -497,6 +535,14 @@
+     state="closed at condition 2: the base window is unusual",
+     open=False,
+-    rivals=("acquisition",),  # stand-ins for the typed rivals and fits of later tasks
+-    fits=("cannot_say",),
++    rivals=(
++        Rival(
++            ev="acquisition",
++            cause_kind="acquisition",
++            predicts="new_players_move_with_movement",
++            fit=NOT_READ,
++            sources=("acquisition_calendar", "marketing_calendar"),
++        ),
++    ),
++    fits=(OPPOSITE,),
+     unread=("players tie-out",),
+     line="ev1: 1 pass; 2 FAIL",
+@@ -518,4 +564,6 @@
+     "blocker": "code text clears where",
+     "event": "ev state open conditions rivals fits unread line",
++    "rival": "ev cause_kind predicts fit sources",
++    "fit": "predicts state unread reads scope detail",
+     "condition": "number state text",
+     "ledger": "id label text value unit file location trust withheld",
+@@ -547,4 +595,7 @@
+         (event, "event"),
+         (event["conditions"][0], "condition"),
++        (event["rivals"][0], "rival"),
++        (event["rivals"][0]["fit"], "fit"),
++        (event["fits"][0], "fit"),
+         (data["ledger"][0], "ledger"),
+         (data["verification"], "verification"),
+@@ -650,6 +701,30 @@
+                 {"number": 1, "state": "pass", "text": "the headline is beyond all earlier changes"}
+             ],
+-            "rivals": ["acquisition"],
+-            "fits": ["cannot_say"],
++            "rivals": [
++                {
++                    "ev": "acquisition",
++                    "cause_kind": "acquisition",
++                    "predicts": "new_players_move_with_movement",
++                    "fit": {
++                        "predicts": "new_players_move_with_movement",
++                        "state": "cannot_say",
++                        "unread": "new players were not read",
++                        "reads": [],
++                        "scope": "all",
++                        "detail": "new players were not read",
++                    },
++                    "sources": ["acquisition_calendar", "marketing_calendar"],
++                }
++            ],
++            "fits": [
++                {
++                    "predicts": "rate_moves_with_movement",
++                    "state": "does_not_fit",
++                    "unread": None,
++                    "reads": ["E71", "E73"],
++                    "scope": "platform=iOS",
++                    "detail": "the point estimate has the opposite sign",
++                }
++            ],
+             "unread": ["players tie-out"],
+             "line": "ev1: 1 pass; 2 FAIL",
+@@ -722,4 +797,9 @@
+     "emphasis": "*bold* ~~struck~~ __under__ _it_",
+     "backslash": "\\[click\\](http://evil.example) and a last one\\",
++    # a GitHub-flavoured renderer makes a link of each of the first three and math of the fourth
++    "bare-url": "see http://evil.example/x?a=1 now",
++    "www-host": "see www.evil.example now",
++    "email-address": "write a@b.example now",
++    "dollar-math": "cost $$x$$ and $y$",
+     # a renderer turns a reference into the character, here a digit, a sign and a tag
+     "character-references": "&#x39;&#x39;.5&#x25; &amp; &lt;b&gt;bold&lt;/b&gt; &#10;&#35; heading",
+@@ -735,4 +815,5 @@
+ )
+ INLINE = "`*~[]<>|&"
++AUTOLINK = re.compile(r"://|www\.|[@$]")
+ INVISIBLE = ("Cc", "Cf", "Zl", "Zp", "Cs")
+ 
+@@ -762,7 +843,14 @@
+ 
+ 
++def live_links(line):
++    """What a GitHub-flavoured renderer would make a link or math of: the `://` of a bare URL, a
++    `www.` host, an `@` and a `$`, where no backslash protects it and no code span holds it."""
++    return AUTOLINK.findall(re.sub(r"\\.|`[^`]*`", "", line))
++
++
+ def shape(markdown):
+-    """The structure of a report: for each line what it is and which inline marks are live."""
+-    return [(kind(line), live_marks(line)) for line in markdown.split("\n")]
++    """The structure of a report: for each line what it is, which inline marks are live and which
++    bare links and math a renderer would find."""
++    return [(kind(line), live_marks(line), live_links(line)) for line in markdown.split("\n")]
+ 
+ 
+@@ -796,5 +884,5 @@
+         plain = render_markdown(build(run, "plain text"))
+         hostile = render_markdown(build(run, text))
+-        assert shape(hostile) == shape(plain), build.__name__  # the same lines, the same live marks
++        assert shape(hostile) == shape(plain), build.__name__  # the same lines, marks and links
+         assert not any(unicodedata.category(c) in INVISIBLE for c in hostile if c != "\n")
+         assert not any(c in BLANK_LOOKING for c in hostile)
+@@ -866,4 +954,38 @@
+     assert "replayed from hand-written" in (out / "diagnosis.md").read_text(encoding="utf-8")
+     assert (out / "notes.txt").read_text(encoding="utf-8") == "mine"  # nothing else is touched
++
++
++@pytest.mark.parametrize("planted", ["before-the-run", "after-the-removal"])
++def test_a_link_at_the_name_of_a_temporary_file_is_never_written_through(
++    tmp_path, monkeypatch, run, planted
++):
++    out = tmp_path / "out"
++    out.mkdir()
++    victim = tmp_path / "victim.txt"
++    victim.write_text("mine", encoding="utf-8")
++    link = out / ".diagnosis.md.part"
++    if planted == "before-the-run":  # what a run that was killed, or someone else, left
++        link.symlink_to(victim)
++    else:  # planted once the stale name was looked at, just before the file is created
++        real = os.open
++
++        def open_after_planting(path, *args, **kwargs):
++            if Path(path) == link:
++                link.symlink_to(victim)
++            return real(path, *args, **kwargs)
++
++        monkeypatch.setattr(os, "open", open_after_planting)
++
++    if planted == "before-the-run":
++        assert write_outputs(run, out) == OUTPUT_NAMES
++        written = out / "diagnosis.md"
++        assert written.read_bytes() == render_markdown(run).encode("utf-8")
++        assert not written.is_symlink()
++    else:
++        with pytest.raises(FileExistsError):
++            write_outputs(run, out)
++
++    assert victim.read_text(encoding="utf-8") == "mine"  # what the link pointed to is not written
++    assert not [path for path in out.iterdir() if path.name.endswith(".part")]
+ 
+ 
+@@ -892,13 +1014,13 @@
+         new = broken_json(new)
+     elif fails == "second-write":  # the disk fills up after the first of the two files
+-        written, real = [], Path.write_text
+-
+-        def write_text(self, *args, **kwargs):
+-            written.append(self.name)
++        written, real = [], os.open
++
++        def open_part(path, *args, **kwargs):
++            written.append(Path(path).name)
+             if len(written) == 2:
+                 raise OSError(28, "No space left on device")
+-            return real(self, *args, **kwargs)
+-
+-        monkeypatch.setattr(Path, "write_text", write_text)
++            return real(path, *args, **kwargs)
++
++        monkeypatch.setattr(os, "open", open_part)
+     else:  # something stands where diagnosis.json goes, after diagnosis.md was put in place
+         renamed, replace_file = [], os.replace

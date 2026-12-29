@@ -1,0 +1,17 @@
+98748: **Limits.**
+98749: - No real retention export has been seen. The case's two tables are synthetic, and their figures, like the null rates of the installs table (copied from the contract, not drawn again), were not compared with another source.
+98750: - A table of 7-day cohorts is tried at the level of `cohorts.py` and not through the pipeline: the filter that keeps only the cohorts of the three windows in the retention split is refused by no test.
+98751: - An age that is not yet observable is listed in the cells and left out of the movement, its splits and its range, except the headline age of a retention headline, whose movement is made from the cohorts that can be read and withheld by its `partial_window`; no partial rate is printed in a run.
+98752: - A header that declares an age that the file has no row of is refused (the contract does not say so; without it the sum check fails on the absent rows), which includes the default ages 1, 7 and 30 on a file that holds D1 only. An age that the file holds and the header does not declare is listed in the Retention table and not compared.
+98753: - A retention headline on two weeks prints `history_short`, `five_percent_unreachable` and `retention_no_history` together, three blockers for the one fact that there is no earlier change to judge by; each is in the contract, and they are not merged.
+98754: - `cells_not_observable` counts entries (a row in a window), so one late cohort day on the case is 3 cells.
+98755: - The range and the premise of a retention headline are read at its first age; no test declares two ages for either.
+98756: - The sums of a segment column are checked on the current and base windows and on the base and the window before it, as far as the file holds that window: a row of it that the file lacks is no fault of the sum, and a row that is there and does not add up fails. Nothing earlier is checked, and the check of the rows of a table (`rows_complete`) reads only the current and base windows, so a hole in the window before the base is neither refused nor counted.
+98757: - A contrast is written for an additive headline only; a retention headline on six weeks was tried through `prepare`, not through a whole run.
+98758: - The two example sentences of the contract that cite a contrast, and the rule that the definition entry must be cited, are not in the rule rows: the verifier has no frame for the contrast sentence and no such rule yet.
+98759: - An interval or a contrast is counted as exceeded when the figure that its entry prints (six decimals, half up) is above or below zero; the contract's words say only that it excludes 0.
+98760: - A ledger over its limit names the retention table only when the retention family writes the most of it. The other families (installs, contrast, split) were never the largest on the tables tried, and no test has one of them largest.
+98761: - The cause of an unreached window is read from the total row, the base week first; a window with no cell at all in the file, or one whose cells are partly blank and due, keeps the denominator text.
+98762: - An event whose contrast cannot be taken (a day missing, an older window of 0) is left out of the contrast, and no test has such an event.
+98763: - The changes of Step 5 are hand-made and not exhaustive.
+98764: 

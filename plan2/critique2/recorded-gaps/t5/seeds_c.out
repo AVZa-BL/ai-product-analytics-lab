@@ -1,0 +1,20 @@
+breakdown rows 490 retention rows 84 player-days 111799 -> /tmp/case-8221a1xv
+seed 1 set C: ok 23s; lines 304
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rival ev4 (release_content): rate_moves_with_movement cannot_say (the retention contrast does not exclude zero), which does not discharge it;
+breakdown rows 490 retention rows 84 player-days 113757 -> /tmp/case-i7ig71ml
+seed 2 set C: ok 23s; lines 298
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rival ev4 (release_content): rate_moves_with_movement does_not_fit (Android cohorts 2026-11-17..2026-11-23: 27.21% against 26.81% in the 7 days before, +0.40 pp, 95% interval -2.03 to +2.82 pp);
+breakdown rows 490 retention rows 84 player-days 114544 -> /tmp/case-lj4qnv01
+seed 3 set C: ok 23s; lines 298
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rival ev4 (release_content): rate_moves_with_movement does_not_fit (Android cohorts 2026-11-17..2026-11-23: 28.71% against 26.12% in the 7 days before, +2.59 pp, 95% interval +0.09 to +5.08 pp);
+breakdown rows 490 retention rows 84 player-days 115214 -> /tmp/case-5ocyfpkd
+seed 5 set C: ok 23s; lines 298
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rate_moves_with_movement cannot_say (the retention contrast has too few comparable cohort days)
+     rival ev4 (release_content): rate_moves_with_movement does_not_fit (Android cohorts 2026-11-17..2026-11-23: 26.64% against 25.43% in the 7 days before, +1.21 pp, 95% interval -1.27 to +3.67 pp);

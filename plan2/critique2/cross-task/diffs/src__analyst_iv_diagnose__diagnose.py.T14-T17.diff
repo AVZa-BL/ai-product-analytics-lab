@@ -1,0 +1,62 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T14
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py@T17
+@@ -19,5 +19,11 @@
+ from analyst_iv.proposers import Proposer
+ 
+-from analyst_iv_diagnose.computed_table import Computed, facts, withheld_ids
++from analyst_iv_diagnose.computed_table import (
++    Computed,
++    change_texts,
++    facts,
++    segment_names,
++    withheld_ids,
++)
+ from analyst_iv_diagnose.decompose import analyse
+ from analyst_iv_diagnose.errors import InputError
+@@ -28,4 +34,5 @@
+ from analyst_iv_diagnose.parameters import PARAMETERS
+ from analyst_iv_diagnose.periods import Windows, build_windows
++from analyst_iv_diagnose.premise import Premise, PremiseQuotes, read_premise
+ from analyst_iv_diagnose.problems import Question, QuestionKind
+ from analyst_iv_diagnose.quality import Check, run_checks, window_shape_questions
+@@ -88,9 +95,9 @@
+ 
+ 
+-def prepare(request: DiagnoseRequest, premise: object | None = None) -> Prepared:
++def prepare(request: DiagnoseRequest, premise: PremiseQuotes | None = None) -> Prepared:
+     """Read, compute and gate without a model.
+ 
+-    `premise`, the accepted premise quotes, is taken from the premise step on; until then it is
+-    accepted and not read.
++    `premise`, the accepted quotes of the brief, is read against the headline and its segments
++    into the premise entries of the ledger; without it the ledger holds none.
+     """
+     inputs = read_inputs(request.paths)
+@@ -144,4 +151,6 @@
+         denominators=analysis.denominators,
+     )
++    if premise is not None:
++        computed = replace(computed, premise=_read_premise(premise, computed))
+     ledger = parsed.extended(facts(computed))
+     ledger = ledger.withhold(withheld_ids(ledger, computed))
+@@ -208,4 +217,20 @@
+ 
+ 
++def _read_premise(quotes: PremiseQuotes, computed: Computed) -> Premise:
++    """The quotes read against the headline's change and the segments that the ledger holds. The
++    events and the retention change are passed when the run computes them."""
++    change_pct, change = change_texts(computed.movements[0])
++    return read_premise(
++        quotes,
++        metric=computed.header.metric,
++        change_pct=change_pct,
++        change=change,
++        segments=segment_names(computed),
++        events=(),
++        retention_metric=None,
++        retention_change_pp=None,
++    )
++
++
+ def _refuse_roles(header: Header, request: DiagnoseRequest) -> None:
+     """The files that were given against the files that the header's headline reads."""

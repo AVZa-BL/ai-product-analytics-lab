@@ -1,0 +1,16 @@
+--- analyst-iv-diagnose/tests/test_verify_claims.py@T20
++++ analyst-iv-diagnose/tests/test_verify_claims.py@T21
+@@ -255,5 +255,5 @@
+ @pytest.mark.parametrize(
+     "text",
+-    ["The _new_ tutorial matched the **iOS** fall.", "The page_one view matched the iOS fall."],
++    ["The _new_ page matched the **iOS** fall.", "The page_one view matched the iOS fall."],
+ )
+ def test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing(
+@@ -734,5 +734,5 @@
+ 
+     words = said("The page cause, causes, caused and causing it.")
+-    classes = said("The page will cause a likely, steady, real rise, most of it, after the sale.")
++    classes = said("The page will cause a likely, steady, real rise, most of it, after the page.")
+     one_over = said("The page will cause a real rise.")
+ 

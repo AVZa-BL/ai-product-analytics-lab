@@ -1,0 +1,4 @@
+test_rank: mutants 12, killed 11, survived 1; tests failing somewhere 42; failing-only-with-company 42
+  candidate: tests/test_rank.py::test_the_rank_of_a_change_among_the_earlier_ones[beyond-all-below]
+  its mutants: ['src/analyst_iv_diagnose/rank.py:87:if#228']  killers per mutant: [30]
+  with it deselected, mutant 87:if#228: CAUGHT (29 failed, 21 passed, 1 deselected in 22.52s)

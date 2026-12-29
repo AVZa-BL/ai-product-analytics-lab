@@ -1,0 +1,4 @@
+test_cohorts: mutants 10, killed 10, survived 0; tests failing somewhere 54; failing-only-with-company 53
+  candidate: tests/test_cohorts.py::test_the_state_of_a_cell_comes_from_its_last_day_the_lag_and_whether_it_is_there[24h]
+  its mutants: ['src/analyst_iv_diagnose/cohorts.py:109:cmp#3108']  killers per mutant: [29]
+  with it deselected, mutant 109:cmp#3108: CAUGHT (28 failed, 56 passed, 1 deselected in 18.41s)

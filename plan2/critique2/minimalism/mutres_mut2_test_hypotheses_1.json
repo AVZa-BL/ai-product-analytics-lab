@@ -1,0 +1,158 @@
+[
+ {
+  "file": "hypotheses.py",
+  "line": 294,
+  "old": "elif base is not None and percent > Fraction(base.text):",
+  "new": "elif base is not None or percent > Fraction(base.text):",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "nfail": {
+   "test_hypotheses": 3,
+   "test_report_sections": 1
+  },
+  "secs": 8.6,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 317,
+  "old": "if keys[\"win\"] == \"W1\" and keys[\"seg\"] == scope and \"age\" not in keys:",
+  "new": "if keys[\"win\"] != \"W1\" and keys[\"seg\"] == scope and \"age\" not in keys:",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "nfail": {
+   "test_hypotheses": 10,
+   "test_report_sections": 2
+  },
+  "secs": 10.3,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 264,
+  "old": "if event is not None and headline_kind != \"additive\":",
+  "new": "if event is None and headline_kind != \"additive\":",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses"
+  ],
+  "nfail": {
+   "test_hypotheses": 3
+  },
+  "secs": 7.8,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 314,
+  "old": "if family_of(entry.location) != \"split\" or entry.withheld:",
+  "new": "if family_of(entry.location) == \"split\" or entry.withheld:",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "nfail": {
+   "test_hypotheses": 10,
+   "test_report_sections": 19
+  },
+  "secs": 6.0,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 291,
+  "old": "if percent <= -SHARE_FLOOR * 100:  # the entries are in percent, the floor is a fraction",
+  "new": "if percent <= -SHARE_FLOOR * 101:  # the entries are in percent, the floor is a fraction",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses"
+  ],
+  "nfail": {
+   "test_hypotheses": 1
+  },
+  "secs": 15.0,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 287,
+  "old": "if share is None:  # under the share floor, so withheld, or no such segment",
+  "new": "if share is not None:  # under the share floor, so withheld, or no such segment",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "nfail": {
+   "test_hypotheses": 11,
+   "test_report_sections": 18
+  },
+  "secs": 7.6,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 242,
+  "old": "return _INSTRUMENTATION.search(event.text) is not None",
+  "new": "return _INSTRUMENTATION.search(event.text) is None",
+  "covering": [
+   "test_hypotheses",
+   "test_verify_reasons"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_verify_reasons"
+  ],
+  "nfail": {
+   "test_hypotheses": 6,
+   "test_verify_reasons": 2
+  },
+  "secs": 6.5,
+  "err": null
+ },
+ {
+  "file": "hypotheses.py",
+  "line": 289,
+  "old": "reads = tuple(entry.id for entry in (share, base) if entry is not None)",
+  "new": "reads = tuple(entry.id for entry in (share, base) if entry is None)",
+  "covering": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "killed_by": [
+   "test_hypotheses",
+   "test_report_sections"
+  ],
+  "nfail": {
+   "test_hypotheses": 7,
+   "test_report_sections": 2
+  },
+  "secs": 6.7,
+  "err": null
+ }
+]

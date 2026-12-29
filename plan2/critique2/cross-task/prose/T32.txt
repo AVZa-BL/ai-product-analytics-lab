@@ -1,0 +1,119 @@
+80016: ## Task T32 — Lifecycle in the pipeline: players tie-out and the day pair
+80017: 
+80018: **Why.** The players file can be read and its flows counted, but no run uses it: the tie-out of the file to the breakdown is never run, the ledger has no lifecycle entries, the command has no `--players` flag and no sentence about the flows is checked. This task puts the file into the pipeline, so that the case's day pair prints 601 new, 408 retained, 4,192 resurrected and 5,589 churned players against 5,997 active before, a players file that disagrees with the breakdown, or has no row for a day of a window that the breakdown counts, fails the run and withholds the flows, and the words that the contract forbids about players are refused.
+80019: 
+80020: **Files.**
+80021: - Create: `analyst-iv-diagnose/tests/test_lifecycle_pipeline.py`, `analyst-iv-diagnose/tests/data/rules/lifecycle.json`, `analyst-iv-diagnose/tests/data/forms/retention_refused.json`
+80022: - Modify: `analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/report.py`, `analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py`, `analyst-iv-diagnose/tests/test_report_sections.py`
+80023: 
+80024: **Depends on.** T27 (the pipeline reads an optional file, hands it to the checks and writes a family from it, which this task does for the players), T28 (the gates, in whose code table the blockers `identities_failed` and `lifecycle_basis` already stand), T29 and T30 (the rule rows and the each-form test that the new rows and forms join) and T31 (`read_players`, `transitions` and `lifecycle_offered`).
+80025: 
+80026: ### Step 1 — write the failing tests
+80027: 
+80028: `tests/test_lifecycle_pipeline.py` holds 15 tests of 42 rows (a row is one case of a parametrized test, and a test with no parameters is one row), `tests/data/rules/lifecycle.json` adds 5 rows to the rules that `tests/test_rules.py` runs, and `tests/data/forms/retention_refused.json` adds one frame and 15 forms to the each-form test, so no new test code is needed for them. The figures of the day pair are typed in the test as counts of sets of the players file, not as values that the code under test gives; the tie-out, the boundaries of the entries and the fit also have small worlds written in the test, each with its own answer. No model is called, and nothing needs the network or a key.
+80029: 
+80030: | Test | Guards | Missed without it |
+80031: | --- | --- | --- |
+80032: | `test_the_day_pair_gives_the_flows_of_both_transitions_and_the_older_has_no_previous` (1 row) | On the case's day pair, the 19 entries of the current transition (5,997 before and 5,201 after, a change of -796; new 601, retained 408, resurrected 4,192, churned 5,589; the figures of the transition before it, 965, 481, 4,551 and 5,536; the differences -364, -73, -359 and 53; the change of -37.72% in new players; the quick ratios 0.86 and 1.00; both identities holding) and the 9 of the base transition, which has nothing before it to be read against. | A flow counted in the wrong window or read against the wrong transition, a sign turned, a percentage over the wrong base, the older transition given figures of the current one. |
+80033: | `test_the_writer_puts_the_change_in_new_players_and_leaves_out_what_has_no_divisor` (3 rows) | Five new players against ten before them is -50.00; a change from no new players is an entry with no text that the ledger withholds, as it does a share under its floor (and no other lifecycle entry is withheld); no churn gives no quick ratio entry. | A division by zero, a change written as 0 or infinite, a quick ratio of 0, or a blank cell and a blank figure in the prompt where the word withheld belongs. |
+80034: | `test_the_tie_out_compares_the_periods_that_both_files_have` (13 rows) | The check on small worlds: a day that agrees; one that differs (the message names the day and both counts); two that differ with the rows in descending order (the count and the earliest day first); a cell that is not whole (written as 2.5); a day only the breakdown holds (outside the windows, not compared); no day in both files; a week (the players of its seven days counted once, not added; a different count named by its week; a week outside the windows of which the file lacks days not compared); no file, no breakdown, no total row and a rate (each not checkable, with its reason); a failed check withholds the family `lifecycle` and allows `fix_tracking`. | A tie-out that compares the wrong rows, adds a week's days up, reads a missing day as no one, passes when nothing was compared, or fails without saying where. |
+80035: | `test_the_tie_out_fails_on_a_day_of_the_windows_that_the_file_lacks` (6 rows) | The check on the three windows of a day pair and of a week pair: the file has no row for the day before the base, for the base day or for the current day (each fails, naming the day, and the failed check withholds the family `lifecycle` with the action `fix_tracking`); two days lack (the earlier is named, with the count of periods); two days of the current week lack (the earlier is named, with its week); a day that the breakdown counts as 0 players needs no row. | A file that stops early or skips a day of a window and reads `passed`, so that the flows are printed from the part of the file that is there (a current day with 0 active players, a base day with 0 retained); a window whose days are not read; the later of two days named; a day with no players failed for want of a row. |
+80036: | `test_a_day_that_does_not_tie_out_withholds_the_lifecycle_and_allows_fix_tracking` (1 row) | The day pair with one row of the players file left out on the current day: the check fails with `2026-11-29: the players file counts 5200 and the breakdown 5201`, every lifecycle entry is withheld, the action `fix_tracking` is allowed, the blocker `check_failed` is raised and neither `identities_failed` nor `lifecycle_basis` is. | A file that disagrees with the breakdown and still prints flows. |
+80037: | `test_a_failed_check_prints_the_flows_as_withheld` (1 row) | The Lifecycle section of that run prints each cell of a flow as `withheld (check failed: players tie-out)`. | A section that prints a blank or a number for a flow that was withheld. |
+80038: | `test_the_day_pair_ties_out_and_no_event_of_it_is_open` (1 row) | The case's day pair passes the tie-out; its blockers are the three checks that cannot be run, `five_percent_unreachable`, `relations_not_computed`, `log_coverage` and `time_of_year`, in that order; the events ev1 to ev5 read `closed: no onset on a day pair` and the holiday cause its own closed state; the ledger has no relation and no candidates. | A day pair that reads an onset it cannot have, a blocker that is missing or out of order, or a rival that is read where none was computed. |
+80039: | `test_a_week_over_week_mean_with_players_ties_out_and_offers_no_lifecycle` (1 row) | A header that compares weeks by the mean of daily values with a players file: the tie-out passes (a week is the union of its days), no lifecycle entry is written, the blocker `lifecycle_basis` says `lifecycle is not offered on this basis` and clears with `single-day windows or a weekly distinct headline`, and no Lifecycle heading is printed. | Flows offered for a mean of daily values, or a blocker that is not raised for a file that was read. |
+80040: | `test_a_players_file_that_does_not_tie_out_is_read_and_a_basis_without_lifecycle_says_so` (1 row) | On that header a players file with a row missing still fails its check and still earns `lifecycle_basis`, beside `check_failed`. | A blocker that depends on the tie-out having passed. |
+80041: | `test_a_player_first_seen_after_being_active_fails_an_identity_that_a_corrected_file_clears` (1 row) | A players file in which one player active on both days is first seen on the current day is counted as retained and as new; the entry `identities` reads `no`, the blocker `identities_failed` says `a lifecycle identity fails` and clears with `a corrected players file`, and the unedited day pair has no such blocker. | A flow that does not add up that nothing reports. |
+80042: | `test_the_fit_of_new_players_reads_their_change_against_the_movement` (8 rows) | The prediction `new_players_move_with_movement`: -37.72% against a headline that fell fits; 90 new players against 100, exactly the move floor, fits; 22,501 against 25,000, a fall of 9.996% that is printed as -10.00, cannot be said (under the move floor); +10.00% does not fit; -9.99% cannot be said; a change from no new players, no lifecycle in the ledger and a segment scope each say that new players were not read. The two counts are put into the ledger beside the printed percent. | A fit with its sign turned, a floor read as a percent or as a fraction, a floor decided on the rounded text, so that a fall under the floor fits, one that reads a segment from the whole, or one that guesses when nothing was read. |
+80043: | `test_a_headline_that_did_not_move_has_no_new_players_moving_with_it` (1 row) | A headline that did not move (0.00%) does not fit a fall of new players. | A product of two changes that counts 0 as the same direction. |
+80044: | `test_the_fit_of_new_players_names_the_entries_it_read` (1 row) | The fit reads exactly the entry of the change in new players, the two counts of new players that it is made from and the headline's change in percent, and its detail carries -37.72. | A fit whose conclusion cannot be traced to the entries behind it. |
+80045: | `test_the_command_reads_the_players_and_prints_the_lifecycle_after_where` (1 row) | `diagnose --players ... --current 2026-11-29 --base 2026-11-22` exits 0 with nothing on the screen; `diagnosis.md` has the section Lifecycle between Where and What coincides, equal to the table the ledger gives, with the two column heads, the row `new | 601 | 965` and `new change pct | -37.72 | n/a`, and no longer says that the players file was not used. | A flag that does not exist, a section in the wrong place or one that is not the ledger's, a Mapping line that says a file read was unused. |
+80046: | `test_a_word_of_the_lifecycle_is_refused_only_in_a_sentence_about_its_flows` (2 rows) | The word `final` in a sentence that cites only the window's dates is accepted, and the same sentence that cites a flow is refused with the rule D19. | A word list that refuses its words everywhere, or nowhere. |
+80047: | `lifecycle.json` (5 rows) | The contract's count sentence of 3 checks that could not be run (D2), two sentences about the flows that pass, a sentence that uses a retention word about the flows and one that says churn without the late-arriving data check (D19), each with the entries it cites. | An example of the contract that the program does not meet. |
+80048: | `retention_refused.json` (15 forms) | Each of `hazard`, `survival`, `churn faster`, `lifetime`, `left the game`, `players left`, `quit`, `lost for good`, `gone for good`, `abandoned`, `individual players`, `individual users`, `final`, `settled` and `locked` is refused in a sentence that cites a flow. | A word of the list that is dropped, or one that a pattern does not match. |
+80049: 
+80050: <!-- file: analyst-iv-diagnose/tests/test_lifecycle_pipeline.py -->
+80627: 
+80628: <!-- file: analyst-iv-diagnose/tests/data/rules/lifecycle.json -->
+80764: 
+80765: <!-- file: analyst-iv-diagnose/tests/data/forms/retention_refused.json -->
+80803: 
+80804: ### Step 2 — run them and watch them fail
+80805: 
+80810: 
+80811: The first test of the new file, the flows of the day pair, finds no lifecycle entry in the ledger:
+80812: 
+80817: 
+80818: the tie-out never passes or fails a day, since the check is still never run on a players file:
+80819: 
+80824: 
+80825: so that a file with no row for a day of a window is not failed either (the first of its six rows is quoted):
+80826: 
+80830: 
+80831: the command does not know `--players`:
+80832: 
+80836: 
+80837: the five rows of the contract's examples are not met:
+80838: 
+80846: 
+80847: no retention word is refused yet (the first of the 15 forms is quoted; the others fail alike):
+80848: 
+80852: 
+80853: and the summary:
+80854: 
+80858: 
+80859: This is the right failure: 39 of the 42 rows of the new file, the 5 rows of the rules file and the 15 forms fail because no lifecycle entry exists, the tie-out is not checkable on every file, the flag is unknown, the count of checks that cannot be run still reads four and no word of the list is refused, and none fails for a missing file or a name that does not import. The 3 rows that pass say what must stay as it is: a run with no players file is not checkable, a change from no new players is not read by the fit, and a segment is not read from the whole.
+80860: 
+80861: ### Step 3 — write the implementation
+80862: 
+80863: `quality.run_checks` takes the players that the reader gives and compares, for each period of the `(total)` row whose every day the file holds, the cell with the number of players active on any day of the period (a week is a union, not a sum), naming the first period that differs; a period that holds a day of the before, base or current window for which the file has no row fails when the breakdown counts players in it (the reason names the first such day, since the flows read that day as no one), and a period outside the windows that has such a day is not compared; a failed check withholds the family `lifecycle` with the action `fix_tracking`. A failed `partial_window` withholds the family `lifecycle` as well as the entry families, in the entries of the current window only, since the transition of the players ends on the window's last day; the contract's list of what that check withholds does not name the lifecycle. `diagnose.prepare` reads the file when the role is given, hands its sets to the checks and the transitions to `Computed`, and `computed_table` writes the family from them (only where `lifecycle_offered` says so, with the previous transition's figures, the difference and the change in new players in percent beside the current ones; a change from no new players is an entry with no text, which the ledger withholds). The gates add `lifecycle_basis` when a file was read on a basis that offers no lifecycle and `identities_failed` when a flow does not add up; `hypotheses.fit` reads the prediction `new_players_move_with_movement` from the change in new players and the headline's change, and decides the move floor on the two counts of new players that the percent is made from, not on the percent, which is rounded; `tables` and `report` print the section Lifecycle between Funnel and What coincides, and `tables` takes the name of each event for the row of the named cause from the gates (the name that the reader gave it) and not from the text of the description in the ledger; `cli` documents `--players`; and `verify_claims` refuses the 15 retention words, and `churn` without the late-arriving data check, in a sentence that cites a lifecycle entry.
+80864: 
+80865: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py -->
+81305: 
+81306: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py -->
+82067: 
+82068: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py -->
+82447: 
+82448: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py -->
+82695: 
+82696: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py -->
+83619: 
+83620: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py -->
+84110: 
+84111: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py -->
+85015: 
+85016: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/report.py -->
+85597: 
+85598: <!-- file: analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py -->
+86839: 
+86840: One earlier test changes with it. The report's baseline counts the checks that cannot be run on the case, and the case's files now include a players file that ties out, so the count in the Recommendations section goes from 4 to 3 (the tie-out passes).
+86841: 
+86842: <!-- file: analyst-iv-diagnose/tests/test_report_sections.py -->
+87628: 
+87629: ### Step 4 — run the tests and lint and watch them pass
+87630: 
+87636: 
+87650: 
+87656: 
+87661: 
+87662: The rules file adds 5 of the contract's example sentences (3 that pass and 2 that fail), which brings the count that the rule files hold to 99 of 165 and leaves the rows of the battery at the 6 of the 9 that it held. The whole suite and the linter over everything built so far, which also run the scaffold's guard over the new files (nothing here imports Referee, numpy, scipy or yaml), are the last command; its output is not quoted, since it changes with every task.
+87663: 
+87667: 
+87668: ### Step 5, evidence (a record, not a step)
+87669: 
+87670: The writers made **69 hand-made changes** to the code of this task, after it was written: each on its own, on a private copy, with the task's tests run against it and the change undone. Every one was refused by at least one test.
+87671: The changes are to the tie-out (the comparison turned round, a week read by its first day or added up, a missing day read as no one, a comparison of nothing passed, the first period unnamed or not the earliest, a rate, a missing total row or a row other than the total compared, a cell that is not whole shown as a fraction, the two counts swapped, each of the three windows not read, a day lacking outside the windows failed, the later of two lacking days named, a day with no players failed, a lacking day named in place of its period), to the pipeline (the file not handed to the checks or to the run), to the entries (a basis that offers no lifecycle written, the two transitions swapped or given each other's figures, the change turned round, the change in new players over the wrong base or with no guard against 0 or not withheld when it has no text, the previous quick ratio, the identity words, the order of a difference), to the two blockers (each dropped, said without a file, said only for a file that tied out), to the fit (the sign, the floor with `<=`, as a percent, on the printed percent or over the new players, a segment, a headline that did not move, the entries named, the transition read), and to the table, the section, the flag and the words (the columns, the name of the event of the named cause, the cell's reason, the order of the section, a form dropped, `churn` always or never refused, `churned` not a form, the scope of the words, the rule named).
+87672: 
+87673: One clause was cut: the fit skipped the movement entries of a retention age, and with that skip taken out no test of the whole suite failed, because the movements of an age are rates, and a rate has no change in percent (only an additive headline has one), so the fit never meets such an entry.
+87674: 
+87675: ### Step 6 — commit
+87676: 
+87684: 
+87685: **Limits.**
+87686: - A players file that has no row on a day of a window fails its check when the breakdown counts players in that period, and a day on which the breakdown counts 0 players needs no row; a week that the breakdown counts fails for a day without a row even if the days that the file has would give the same count, since a day that nobody played cannot be told from a day that was lost. The tie-out compares only the periods whose every day the file holds, so a file that has no row for days outside the windows is compared on fewer periods (or on none, which is not checkable) and is not refused for it.
+87687: - The week-over-week header was run with the case's players file taken from the other set of the case, whose days agree with the breakdown's; a header that compares weekly distinct players on 7-day windows, the one basis that offers a lifecycle on weeks, was not run through the pipeline by a test (the tie-out of its windows has a row on small worlds).
+87688: - A failed identity was reached only by a player who is first seen after being active; no other fault of a file was tried against that blocker.
+87689: - The fit of new players reads the whole only, since the players file has no segment, and reads the change in new players against the previous transition, not against any longer history.
+87690: - The retention words, `churn` and their advice are checked only in a sentence that cites a lifecycle entry; a sentence about retention or the contrast of cohorts that cites no flow is not read by them, and the advice to label a flow as inactive this period is text that no check enforces.
+87691: - The changes of Step 5 are hand-made and not exhaustive.
+87692: 

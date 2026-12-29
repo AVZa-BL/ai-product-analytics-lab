@@ -1,0 +1,114 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T27
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T28
+@@ -2,5 +2,6 @@
+ # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
+ # Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
+-# New here: events_table, fit_line, support_line, window_before.
++# New here: events_table, fit_line, support_line, window_before, gate_line, named_cause_row,
++# free_text_notice.
+ """What code prints: the tables, lines and fixed texts of the report. Pure.
+ 
+@@ -24,5 +25,13 @@
+ from analyst_iv_diagnose.draft import ClosedSets, Dropped, Sentence
+ from analyst_iv_diagnose.figures import is_blank
+-from analyst_iv_diagnose.gates import REVERSAL_READING, Blocker, Gates, blockers_printed
++from analyst_iv_diagnose.gates import (
++    REVERSAL_READING,
++    STATE_OPEN_TAIL,
++    Blocker,
++    EventGate,
++    Gates,
++    blockers_printed,
++    rival_name,
++)
+ from analyst_iv_diagnose.header import HEADER_KEYS, Header
+ from analyst_iv_diagnose.ledger import Entry, Ledger
+@@ -30,5 +39,7 @@
+ from analyst_iv_diagnose.parameters import DURATION_WEEKS, PARAMETERS, SHARE_PERCENT, WITHIN_DAYS
+ from analyst_iv_diagnose.periods import DateRange, PeriodError
++from analyst_iv_diagnose.premise import NO_EVENT, NOT_STATED
+ from analyst_iv_diagnose.quality import CHECK_NAMES, SHORT_NAMES, WITHHOLDS
++from analyst_iv_diagnose.quotes import quote_in
+ 
+ MARGINAL: Final[str] = "marginal: the other dimensions are free to shift"
+@@ -772,2 +783,80 @@
+         ]
+     return lines
++
++
++# ----------------------------------------------------------------------------- gates and premise
++
++_GATE_INDENT: Final[str] = "  "
++_GATE_CONTINUED: Final[str] = " " * 10  # under the first word after `  6 pass; `
++# The reading of condition 7 in the final text, where a recommendation has discharged the rival.
++_DISCHARGED: Final[str] = "discharged by a recommendation (`gate.rival`), not by a reading: "
++_NOTICE: Final[str] = (
++    "This recommendation is in the model's own words and is checked only by the gate, the cites, "
++    "the event frames and the word lists; a paraphrase of a causal recommendation can pass. "
++    "Read it before it is used."
++)
++
++
++def free_text_notice() -> str:
++    """The line that stands beside a free-text recommendation and that the final text must hold."""
++    return _NOTICE
++
++
++def gate_line(gates: Gates, ev: str, *, final: bool) -> list[str]:
++    """The gate of one event as the report prints it: the event, its state, then its seven
++    conditions, each with its reading; the continued lines of a reading are indented. The log's
++    words (the name, the scope and the words that quote them) are escaped one line at a time. In the
++    final text condition 7 is not an order that a sentence of the report must meet but what a
++    recommendation has been given to discharge: the rivals that are left and what is read of them.
++    A condition that reads nothing for want of entries says `not read` and the state's words."""
++    gate = next(held for held in gates.events if held.ev == ev)
++    head = (
++        f"{ev} {escape_prose(gate.name)} ({gate.kind}, scope {escape_prose(gate.scope)}): "
++        f"gate.state {gate.state}"
++    )
++    lines = [head + (STATE_OPEN_TAIL if gate.open else "")]
++    for condition in gate.conditions:
++        if final and condition.number == 7:
++            lines.append(f"{_GATE_INDENT}7 {_final_reading(gate)}")
++            continue
++        first, *rest = (escape_prose(piece) for piece in condition.text.split("\n"))
++        lines.append(
++            f"{_GATE_INDENT}{condition.number} {condition.state}" + (f"; {first}" if first else "")
++        )
++        lines += [_GATE_CONTINUED + piece for piece in rest]
++    return lines
++
++
++def _final_reading(gate: EventGate) -> str:
++    """Condition 7 of the final text: the rivals as `gate.rival` names them, with what is read."""
++    said = [
++        f"rival {rival_name(rival)} {'still ' * (rival.fit.state == 'fits')}"
++        + escape_prose(hypotheses.fit_reading(rival.fit))
++        for rival in gate.rivals
++    ]
++    return _DISCHARGED + ("; ".join(said) or f"rival {gate.rival}")
++
++
++def named_cause_row(ledger: Ledger, gates: Gates) -> list[str]:
++    """The cause the brief names, with the event it was resolved to and that event's fits; empty
++    when the brief names none. When the quote names more than one event none is resolved and the
++    row says which matched."""
++    found = _index(ledger)
++    quote, resolved = (
++        found.get(make("premise", stat=stat)) for stat in ("cause_text", "cause_event")
++    )
++    if quote is None or resolved is None or quote.text == NOT_STATED:
++        return []
++    names = {}
++    for entry, keys in _entries_of(ledger, "event"):
++        if keys["stat"] == "description":
++            ev, *_, text = entry.text.split(" | ", 4)
++            names[ev] = text.partition(":")[0].strip()
++    row = f'- named cause: "{escape_prose(quote.text)}"; resolved event: '
++    if resolved.text == NO_EVENT:
++        matches = [ev for ev, name in names.items() if quote_in(quote.text, name)]
++        return [row + NO_EVENT + (f" (matches: {', '.join(matches)})" if matches else "")]
++    gate = next(held for held in gates.events if held.ev == resolved.text)
++    fits = "; ".join(hypotheses.fit_words(read) for read in gate.fits)
++    name = escape_prose(names[resolved.text])
++    return [row + f"{resolved.text} ({name}); fits: {escape_prose(fits)}"]

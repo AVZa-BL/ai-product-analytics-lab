@@ -1,0 +1,29 @@
+[
+ {
+  "name": "B_log_coverage",
+  "file": "gates.py",
+  "old": "    found = [\n        _blocker(\n            \"log_coverage\",\n            fill={\n                \"N\": str(covered.events_listed),\n                \"D1\": f\"{covered.first_date}\",\n                \"D2\": f\"{covered.last_date}\",\n            },\n        )\n    ]\n",
+  "new": "    found = []\n",
+  "what": "9.5 blocker log_coverage never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_segment_sum_failed",
+  "file": "gates.py",
+  "old": "    found += [\n        _blocker(\"segment_sum_failed\", dim, {\"dimension\": dim}) for dim in dict.fromkeys(unsummed)\n    ]\n",
+  "new": "    found += []\n",
+  "what": "9.5 blocker segment_sum_failed never raised",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "B_contrast_not_comparable",
+  "file": "gates.py",
+  "old": "        if event.id not in held\n",
+  "new": "        if False and event.id not in held\n",
+  "what": "9.5 blocker contrast_not_comparable never raised",
+  "count": 1,
+  "tests": null
+ }
+]

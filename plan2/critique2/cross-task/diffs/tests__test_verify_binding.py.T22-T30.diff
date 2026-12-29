@@ -1,0 +1,13 @@
+--- analyst-iv-diagnose/tests/test_verify_binding.py@T22
++++ analyst-iv-diagnose/tests/test_verify_binding.py@T30
+@@ -264,7 +264,7 @@
+     ),
+     "the date of another event is no name": (
+-        "iOS 3.4 precedes 2026-11-26.",
+-        [EVENT5],
+-        {"section": "coincides", "kind": "coincides", "metric": None, "event": "ev5"},
++        "iOS fell 12.07% on 2026-11-26.",
++        [split(IOS, "own_change_pct")],
++        {"segment": IOS},
+         None,
+     ),

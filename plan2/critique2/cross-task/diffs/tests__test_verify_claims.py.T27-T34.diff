@@ -1,0 +1,11 @@
+--- analyst-iv-diagnose/tests/test_verify_claims.py@T27
++++ analyst-iv-diagnose/tests/test_verify_claims.py@T34
+@@ -395,5 +395,7 @@
+ ) -> None:
+     fact = effect(stat or "rate_effect_pp")
+-    held = fixture("case").ledger.extended([fact])
++    held = fixture("case").ledger
++    if all(entry.location != fact.location for entry in held):  # the case holds two of the four
++        held = held.extended([fact])
+     cites = (OWN_IOS, fact.location) if stat else (OWN_IOS,)
+ 

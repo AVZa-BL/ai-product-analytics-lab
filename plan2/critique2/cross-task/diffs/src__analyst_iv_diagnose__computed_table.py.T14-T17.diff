@@ -1,0 +1,117 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T14
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T17
+@@ -36,4 +36,5 @@
+ from analyst_iv_diagnose.parameters import PARAMETERS, SHARE_FLOOR, TOP_SEGMENTS, EntryClass
+ from analyst_iv_diagnose.periods import DateRange, Windows
++from analyst_iv_diagnose.premise import Premise
+ from analyst_iv_diagnose.quality import WITHHOLDS, Check
+ from analyst_iv_diagnose.rank import Kind, SeriesRange, count_looks, series_range
+@@ -61,5 +62,5 @@
+     # The range entry sets beyond the total's pair: the log's scopes, the retention totals.
+     ranges: tuple[SeriesRange, ...] = ()
+-    premise: object | None = None
++    premise: Premise | None = None
+     events: tuple[object, ...] = ()
+     relations: tuple[object, ...] = ()
+@@ -76,5 +77,4 @@
+ # the ids of every later entry when that step comes.
+ NOT_YET: Final[Mapping[str, str]] = {
+-    "premise": "premise",
+     "events": "event",
+     "relations": "relation",
+@@ -110,4 +110,9 @@
+ _BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor
+ _SHARES: Final[frozenset[tuple[str, str]]] = frozenset({("split", "share_of_change")})
++# The statements of the premise that restate a figure or the sign of the movement: a check that
++# withholds the movement withholds them too, or they would print what it withholds.
++_RESTATES: Final[frozenset[str]] = frozenset(
++    {"size_agrees", "direction_agrees", "other_metric_agrees"}
++)
+ 
+ 
+@@ -214,4 +219,16 @@
+ 
+ 
++def segment_names(computed: Computed) -> tuple[str, ...]:
++    """The segments that the ledger holds entries of, as a split writes them (`platform=iOS`): the
++    largest rows of each dimension's split, with no crossed cell and no `(other)`."""
++    return tuple(
++        row.seg
++        for splits in (computed.additive, computed.ratio)
++        for split in splits
++        if split.dim != _CROSSED
++        for row in top_cut(split.rows, TOP_SEGMENTS)[0]
++    )
++
++
+ def facts(computed: Computed) -> tuple[Fact, ...]:
+     """Every family but `gate`, in the family order; the ranges of the total and the looks too."""
+@@ -237,5 +254,6 @@
+         keys = parse(entry.location).keys
+         under_floor = not entry.text and (family, keys["stat"]) in _SHARES
+-        held = any(_held_back(check, family, keys.get("win")) for check in computed.checks)
++        held_as = "movement" if family == "premise" and keys["stat"] in _RESTATES else family
++        held = any(_held_back(check, held_as, keys.get("win")) for check in computed.checks)
+         if under_floor or held:
+             ids.append(entry.id)
+@@ -335,18 +353,27 @@
+ 
+ def _movements(computed: Computed) -> list[Fact]:
+-    written = []
+-    for movement in computed.movements:
+-        keys = {"metric": movement.metric, "win": "W1", "seg": "all"}
+-        if movement.age is not None:
+-            keys["age"] = str(movement.age)
+-        values = {
+-            "base": movement.base,
+-            "current": movement.current,
+-            "change": movement.change,
+-            "change_pct": movement.change_pct,
+-            "change_pp": movement.change_pp,
+-        }
+-        written += _entries("movement", keys, values, rate=movement.kind != "additive")
+-    return written
++    return [fact for movement in computed.movements for fact in _movement_entries(movement)]
++
++
++def _movement_entries(movement: Movement) -> list[Fact]:
++    keys = {"metric": movement.metric, "win": "W1", "seg": "all"}
++    if movement.age is not None:
++        keys["age"] = str(movement.age)
++    values = {
++        "base": movement.base,
++        "current": movement.current,
++        "change": movement.change,
++        "change_pct": movement.change_pct,
++        "change_pp": movement.change_pp,
++    }
++    return _entries("movement", keys, values, rate=movement.kind != "additive")
++
++
++def change_texts(movement: Movement) -> tuple[str, str]:
++    """The texts that the entries of a movement hold for its change in percent and its change, as
++    the ledger writes them. A movement with no change in percent (a rate, or an additive one over
++    a base of 0) has '' for it, and a rate's change is its change in points."""
++    texts = {parse(fact.location).keys["stat"]: fact.text for fact in _movement_entries(movement)}
++    return texts.get("change_pct", ""), texts.get("change", texts.get("change_pp", ""))
+ 
+ 
+@@ -594,4 +621,13 @@
+ 
+ 
++def _premise(computed: Computed) -> list[Fact]:
++    """What the brief says, read against the run: seven statements in the family's order. A run
++    with no premise has none."""
++    if computed.premise is None:
++        return []
++    values = {stat: getattr(computed.premise, stat) for stat in FAMILIES["premise"].stats}
++    return _entries("premise", {}, values)
++
++
+ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
+     "parameters": _parameters,
+@@ -603,3 +639,4 @@
+     "range": _ranges,
+     "looks": _looks,
++    "premise": _premise,
+ }

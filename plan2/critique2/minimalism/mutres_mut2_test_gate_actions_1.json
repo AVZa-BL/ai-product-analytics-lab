@@ -1,0 +1,205 @@
+[
+ {
+  "file": "gates.py",
+  "line": 512,
+  "old": "if view.position == \"beyond_all\" and not has_log:",
+  "new": "if view.position != \"beyond_all\" and not has_log:",
+  "covering": [
+   "test_claims_b",
+   "test_cli",
+   "test_diagnose",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_harness",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_rules",
+   "test_tamper"
+  ],
+  "killed_by": [
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_rank"
+  ],
+  "nfail": {
+   "test_end_to_end": 1,
+   "test_gate_actions": 1,
+   "test_rank": 10
+  },
+  "secs": 25.0,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 353,
+  "old": "if view.p_min is None:",
+  "new": "if view.p_min is not None:",
+  "covering": [
+   "test_draft",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_verify"
+  ],
+  "killed_by": [
+   "test_gate_actions"
+  ],
+  "nfail": {
+   "test_gate_actions": 2
+  },
+  "secs": 3.6,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 370,
+  "old": "return \", \".join(words) or \"none\"",
+  "new": "return \", \".join(words) and \"none\"",
+  "covering": [
+   "test_draft",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_verify"
+  ],
+  "killed_by": [
+   "test_gate_actions"
+  ],
+  "nfail": {
+   "test_gate_actions": 3
+  },
+  "secs": 6.2,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 494,
+  "old": "position=unread, n=0, p_min=None, base_position=unread, base_window_unusual=False",
+  "new": "position=unread, n=0, p_min=None, base_position=unread, base_window_unusual=True",
+  "covering": [
+   "test_diagnose",
+   "test_gate_actions",
+   "test_gates",
+   "test_harness",
+   "test_planted_ratio",
+   "test_premise",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_tables"
+  ],
+  "killed_by": [],
+  "nfail": {},
+  "secs": 25.7,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 508,
+  "old": "if view.n < int(texts[(\"W1\", \"five_percent_n\")]):",
+  "new": "if view.n <= int(texts[(\"W1\", \"five_percent_n\")]):",
+  "covering": [
+   "test_claims_b",
+   "test_cli",
+   "test_diagnose",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_harness",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_rules",
+   "test_tamper"
+  ],
+  "killed_by": [
+   "test_rank"
+  ],
+  "nfail": {
+   "test_rank": 1
+  },
+  "secs": 26.3,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 502,
+  "old": "base_window_unusual=base == \"beyond_all\",",
+  "new": "base_window_unusual=base != \"beyond_all\",",
+  "covering": [
+   "test_claims_b",
+   "test_cli",
+   "test_diagnose",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_harness",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_rules",
+   "test_tamper"
+  ],
+  "killed_by": [
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_rank",
+   "test_ratio_pipeline"
+  ],
+  "nfail": {
+   "test_end_to_end": 1,
+   "test_gate_actions": 1,
+   "test_rank": 11,
+   "test_ratio_pipeline": 1
+  },
+  "secs": 25.5,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 463,
+  "old": "if stat == \"share_of_change\" and seg != f\"{dim}=(other)\"",
+  "new": "if stat == \"share_of_change\" or seg != f\"{dim}=(other)\"",
+  "covering": [
+   "test_claims_b",
+   "test_cli",
+   "test_diagnose",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_gates",
+   "test_harness",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_rules",
+   "test_tables",
+   "test_tamper"
+  ],
+  "killed_by": [
+   "test_gates"
+  ],
+  "nfail": {
+   "test_gates": 1
+  },
+  "secs": 34.3,
+  "err": null
+ },
+ {
+  "file": "gates.py",
+  "line": 505,
+  "old": "if view.n < N_MIN:",
+  "new": "if view.n <= N_MIN:",
+  "covering": [
+   "test_claims_b",
+   "test_cli",
+   "test_diagnose",
+   "test_end_to_end",
+   "test_gate_actions",
+   "test_harness",
+   "test_rank",
+   "test_ratio_pipeline",
+   "test_rules",
+   "test_tamper"
+  ],
+  "killed_by": [
+   "test_rank"
+  ],
+  "nfail": {
+   "test_rank": 1
+  },
+  "secs": 21.4,
+  "err": null
+ }
+]

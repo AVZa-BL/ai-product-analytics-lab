@@ -1,0 +1,7 @@
+80009: **Limits.**
+80010: - The reader was run on the case's players file (116,229 rows, 3.5 MB) and on small files; a file near the door's limit of 20,000,000 bytes, about six times larger, was not timed, and the 20-second bound of the test is a guard against a quadratic reader, not a measure of speed.
+80011: - An empty `player_id` is read as a player with an empty name, and a `first_seen` that falls after a day on which the player is active is not refused: the reader judges dates and repeats, not the meaning of an id. The second shows as a failed identity; the first would only show as a mismatch against the table's daily totals, which the tie-out of the next task compares.
+80012: - A day of a window that the file holds no row for counts as a day with no players; whether a window is covered by the file is not asked here.
+80013: - Nothing yet calls `read_players`, `transitions` or `lifecycle_offered` from the pipeline, so the entries they feed, the tie-out against the breakdown, the blockers (`identities_failed`, `lifecycle_basis`) and the sentences about the flows are not shown to work from a run.
+80014: - The changes of Step 5 are hand-made and not exhaustive.
+80015: 

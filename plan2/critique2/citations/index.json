@@ -1,0 +1,855 @@
+[
+ {
+  "id": "T00",
+  "title": "Scaffold: package, CI job, independence guard",
+  "step": 1,
+  "layer": 0,
+  "deps": [],
+  "part": "first",
+  "creates": [
+   "pyproject.toml",
+   ".gitignore",
+   "src/analyst_iv_diagnose/__init__.py",
+   "src/analyst_iv_diagnose/readers/__init__.py",
+   "tests/__init__.py",
+   "tests/conftest.py",
+   "tests/test_independence.py"
+  ],
+  "changes": "`../.github/workflows/ci.yml`",
+  "tests": 27,
+  "risk": "low",
+  "line": 370
+ },
+ {
+  "id": "T01",
+  "title": "Case files moved into tests with an md5 guard",
+  "step": 1,
+  "layer": 1,
+  "deps": [
+   "T00"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_case_files.py",
+   "tests/case/sim.py",
+   "tests/case/make_files.py",
+   "tests/case/gen_retention.py",
+   "tests/case/case_numbers.py",
+   "tests/case_data.py"
+  ],
+  "changes": "deletes `docs/design/case/sim.py`, `docs/design/case/make_files.py`, `docs/design/case/gen_retention.py`, `docs/design/case/case_numbers.py`",
+  "tests": 9,
+  "risk": "medium",
+  "line": 371
+ },
+ {
+  "id": "T02",
+  "title": "The door: ledger, readers and inputs",
+  "step": 1,
+  "layer": 1,
+  "deps": [
+   "T00"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_ledger.py",
+   "tests/test_reader_text.py",
+   "tests/word.py",
+   "tests/test_reader_docx.py",
+   "tests/test_reader_table.py",
+   "tests/test_inputs.py",
+   "src/analyst_iv_diagnose/errors.py",
+   "src/analyst_iv_diagnose/vocab.py",
+   "src/analyst_iv_diagnose/ledger.py",
+   "src/analyst_iv_diagnose/readers/text.py",
+   "src/analyst_iv_diagnose/readers/docx.py",
+   "src/analyst_iv_diagnose/readers/table.py",
+   "src/analyst_iv_diagnose/inputs.py"
+  ],
+  "changes": "none",
+  "tests": 45,
+  "risk": "medium",
+  "line": 372
+ },
+ {
+  "id": "T03",
+  "title": "Parameters and the location grammar",
+  "step": 1,
+  "layer": 2,
+  "deps": [
+   "T00"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_locations.py",
+   "tests/test_parameters.py",
+   "src/analyst_iv_diagnose/parameters.py",
+   "src/analyst_iv_diagnose/locations.py"
+  ],
+  "changes": "none",
+  "tests": 203,
+  "risk": "medium",
+  "line": 373
+ },
+ {
+  "id": "T04",
+  "title": "Periods and the run header",
+  "step": 1,
+  "layer": 2,
+  "deps": [
+   "T00",
+   "T01",
+   "T02"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_periods.py",
+   "tests/test_header.py",
+   "src/analyst_iv_diagnose/periods.py",
+   "src/analyst_iv_diagnose/problems.py",
+   "src/analyst_iv_diagnose/header.py"
+  ],
+  "changes": "none",
+  "tests": 184,
+  "risk": "medium",
+  "line": 374
+ },
+ {
+  "id": "T05",
+  "title": "Breakdown reader and the four live data checks",
+  "step": 1,
+  "layer": 3,
+  "deps": [
+   "T01",
+   "T02",
+   "T04"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_breakdown.py",
+   "tests/test_quality.py",
+   "src/analyst_iv_diagnose/readers/breakdown.py",
+   "src/analyst_iv_diagnose/quality.py"
+  ],
+  "changes": "none",
+  "tests": 79,
+  "risk": "medium",
+  "line": 375
+ },
+ {
+  "id": "T06",
+  "title": "Additive contribution, shares and the crossed cells",
+  "step": 1,
+  "layer": 4,
+  "deps": [
+   "T03",
+   "T04",
+   "T05"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_decompose.py",
+   "src/analyst_iv_diagnose/decompose.py"
+  ],
+  "changes": "none",
+  "tests": 39,
+  "risk": "medium",
+  "line": 376
+ },
+ {
+  "id": "T07",
+  "title": "The case ledger and the data gate",
+  "step": 1,
+  "layer": 5,
+  "deps": [
+   "T03",
+   "T05",
+   "T06"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_computed_table.py",
+   "tests/test_gates.py",
+   "src/analyst_iv_diagnose/computed_table.py",
+   "src/analyst_iv_diagnose/gates.py"
+  ],
+  "changes": "none",
+  "tests": 101,
+  "risk": "high",
+  "line": 377
+ },
+ {
+  "id": "T08",
+  "title": "Tables printed by code",
+  "step": 1,
+  "layer": 6,
+  "deps": [
+   "T04",
+   "T07"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_tables.py",
+   "src/analyst_iv_diagnose/tables.py"
+  ],
+  "changes": "none",
+  "tests": 52,
+  "risk": "high",
+  "line": 378
+ },
+ {
+  "id": "T09",
+  "title": "Report: Markdown and JSON writer, with the fence and the repair loop it reads",
+  "step": 1,
+  "layer": 7,
+  "deps": [
+   "T07",
+   "T08"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_report.py",
+   "tests/test_fence.py",
+   "tests/test_repair.py",
+   "tests/blanks.py",
+   "src/analyst_iv_diagnose/fence.py",
+   "src/analyst_iv_diagnose/repair.py",
+   "src/analyst_iv_diagnose/report.py"
+  ],
+  "changes": "none",
+  "tests": 58,
+  "risk": "high",
+  "line": 379
+ },
+ {
+  "id": "T10",
+  "title": "The pipeline without the model and the first command",
+  "step": 1,
+  "layer": 8,
+  "deps": [
+   "T02",
+   "T04",
+   "T05",
+   "T06",
+   "T07",
+   "T09"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_diagnose.py",
+   "tests/test_cli.py",
+   "src/analyst_iv_diagnose/diagnose.py",
+   "src/analyst_iv_diagnose/cli.py",
+   "src/analyst_iv_diagnose/__main__.py"
+  ],
+  "changes": "none",
+  "tests": 39,
+  "risk": "medium",
+  "line": 380
+ },
+ {
+  "id": "T11",
+  "title": "Ratio effects, reversal and the funnel by exact Shapley",
+  "step": 2,
+  "layer": 8,
+  "deps": [
+   "T05",
+   "T06"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_decompose_ratio.py",
+   "tests/test_funnel.py"
+  ],
+  "changes": "`src/analyst_iv_diagnose/decompose.py`, `src/analyst_iv_diagnose/readers/breakdown.py`, `src/analyst_iv_diagnose/quality.py`",
+  "tests": 40,
+  "risk": "medium",
+  "line": 381
+ },
+ {
+  "id": "T12",
+  "title": "Ratio and funnel through the pipeline",
+  "step": 2,
+  "layer": 9,
+  "deps": [
+   "T07",
+   "T08",
+   "T10",
+   "T11"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_ratio_pipeline.py",
+   "tests/test_planted_ratio.py"
+  ],
+  "changes": "`src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/report.py`, `src/analyst_iv_diagnose/diagnose.py`",
+  "tests": 21,
+  "risk": "medium",
+  "line": 382
+ },
+ {
+  "id": "T13",
+  "title": "The onset rule",
+  "step": 3,
+  "layer": 9,
+  "deps": [
+   "T03",
+   "T04",
+   "T05"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_onset.py",
+   "src/analyst_iv_diagnose/rank.py"
+  ],
+  "changes": "none",
+  "tests": 28,
+  "risk": "high",
+  "line": 383
+ },
+ {
+  "id": "T14",
+  "title": "Rank, the usual range, looks and the range table",
+  "step": 3,
+  "layer": 10,
+  "deps": [
+   "T12",
+   "T13"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_rank.py"
+  ],
+  "changes": "`src/analyst_iv_diagnose/decompose.py`, `src/analyst_iv_diagnose/diagnose.py`, `src/analyst_iv_diagnose/rank.py`, `src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/report.py`",
+  "tests": 49,
+  "risk": "medium",
+  "line": 384
+ },
+ {
+  "id": "T15",
+  "title": "Typed hypotheses, allowed actions and range views",
+  "step": 4,
+  "layer": 11,
+  "deps": [
+   "T07",
+   "T14"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_hypotheses.py",
+   "tests/test_gate_actions.py",
+   "src/analyst_iv_diagnose/hypotheses.py"
+  ],
+  "changes": "`src/analyst_iv_diagnose/gates.py`",
+  "tests": 57,
+  "risk": "medium",
+  "line": 385
+ },
+ {
+  "id": "T16",
+  "title": "The typed sentence, closed sets and the draft schema",
+  "step": 4,
+  "layer": 12,
+  "deps": [
+   "T15"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_draft.py",
+   "tests/schemas.py",
+   "src/analyst_iv_diagnose/draft.py"
+  ],
+  "changes": "none",
+  "tests": 53,
+  "risk": "medium",
+  "line": 386
+ },
+ {
+  "id": "T17",
+  "title": "The premise task: quote check, schema and entries",
+  "step": 4,
+  "layer": 13,
+  "deps": [
+   "T10",
+   "T14",
+   "T16"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_quotes.py",
+   "tests/test_premise.py",
+   "src/analyst_iv_diagnose/quotes.py",
+   "src/analyst_iv_diagnose/premise.py"
+  ],
+  "changes": "`src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/diagnose.py`",
+  "tests": 66,
+  "risk": "medium",
+  "line": 387
+ },
+ {
+  "id": "T18",
+  "title": "Check 1 (evidence) and the rule-row harness",
+  "step": 4,
+  "layer": 14,
+  "deps": [
+   "T10",
+   "T16",
+   "T17"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/evidence.json",
+   "tests/rules_harness.py",
+   "tests/recipes.py",
+   "tests/test_rules.py",
+   "tests/test_harness.py",
+   "tests/test_verify_evidence.py",
+   "src/analyst_iv_diagnose/verify_evidence.py"
+  ],
+  "changes": "none",
+  "tests": 59,
+  "risk": "medium",
+  "line": 388
+ },
+ {
+  "id": "T19",
+  "title": "Check 2: figures and quotations (D2 to D4)",
+  "step": 4,
+  "layer": 15,
+  "deps": [
+   "T17",
+   "T18"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/figures.json",
+   "tests/test_figures.py",
+   "tests/test_verify_figures.py",
+   "src/analyst_iv_diagnose/figures.py",
+   "src/analyst_iv_diagnose/verify_figures.py"
+  ],
+  "changes": "none",
+  "tests": 657,
+  "risk": "high",
+  "line": 389
+ },
+ {
+  "id": "T20",
+  "title": "Check 4, part A: the claims engine and the first eleven word lists",
+  "step": 4,
+  "layer": 16,
+  "deps": [
+   "T14",
+   "T15",
+   "T19"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/claims_a.json",
+   "tests/data/forms/claims_a.json",
+   "tests/test_each_form.py",
+   "tests/test_verify_claims.py",
+   "src/analyst_iv_diagnose/verify_claims.py"
+  ],
+  "changes": "none",
+  "tests": 433,
+  "risk": "high",
+  "line": 390
+ },
+ {
+  "id": "T21",
+  "title": "Check 4, part B: verdict, fit, share, agree words and the lemma tables",
+  "step": 4,
+  "layer": 17,
+  "deps": [
+   "T20"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/claims_b.json",
+   "tests/data/forms/claims_b.json",
+   "tests/test_claims_b.py"
+  ],
+  "changes": "`tests/test_verify_claims.py`, `src/analyst_iv_diagnose/verify_claims.py`",
+  "tests": 155,
+  "risk": "high",
+  "line": 391
+ },
+ {
+  "id": "T22",
+  "title": "Check 3: binding, kinds and the table of 7.2",
+  "step": 4,
+  "layer": 17,
+  "deps": [
+   "T15",
+   "T16",
+   "T18",
+   "T19"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/binding.json",
+   "tests/test_table_72.py",
+   "tests/test_verify_binding.py",
+   "src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  "changes": "none",
+  "tests": 259,
+  "risk": "high",
+  "line": 392
+ },
+ {
+  "id": "T23",
+  "title": "Checks 5 and 6: gates, premise agreement, reasons and actions",
+  "step": 4,
+  "layer": 18,
+  "deps": [
+   "T15",
+   "T17",
+   "T18"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/data/rules/gates.json",
+   "tests/test_verify_gates.py",
+   "tests/test_verify_reasons.py",
+   "src/analyst_iv_diagnose/verify_gates.py",
+   "src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  "changes": "none",
+  "tests": 116,
+  "risk": "medium",
+  "line": 393
+ },
+ {
+  "id": "T24",
+  "title": "Report model sections",
+  "step": 4,
+  "layer": 18,
+  "deps": [
+   "T09",
+   "T10",
+   "T14",
+   "T16",
+   "T19"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_report_sections.py"
+  ],
+  "changes": "`tests/test_report.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `tests/test_cli.py`, `tests/test_tables.py`",
+  "tests": 112,
+  "risk": "medium",
+  "line": 394
+ },
+ {
+  "id": "T25",
+  "title": "The six checks composed, the model steps and the offline end to end (cut line) **The cut line is after this task.**",
+  "step": 4,
+  "layer": 19,
+  "deps": [
+   "T10",
+   "T17",
+   "T18",
+   "T19",
+   "T20",
+   "T21",
+   "T22",
+   "T23",
+   "T24"
+  ],
+  "part": "first",
+  "creates": [
+   "tests/test_verify.py",
+   "tests/test_tamper.py",
+   "tests/test_end_to_end.py",
+   "tests/replays/clean.json",
+   "tests/replays/blockers.json",
+   "src/analyst_iv_diagnose/verify.py"
+  ],
+  "changes": "`tests/test_cli.py`, `src/analyst_iv_diagnose/diagnose.py`, `src/analyst_iv_diagnose/cli.py`",
+  "tests": 46,
+  "risk": "high",
+  "line": 395
+ },
+ {
+  "id": "T26",
+  "title": "Change-log reader, relations, candidates, chance count and coverage",
+  "step": 5,
+  "layer": 20,
+  "deps": [
+   "T04",
+   "T05",
+   "T06",
+   "T14",
+   "T25"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_changelog.py",
+   "tests/test_events.py",
+   "src/analyst_iv_diagnose/readers/changelog.py",
+   "src/analyst_iv_diagnose/events.py"
+  ],
+  "changes": "none",
+  "tests": 85,
+  "risk": "high",
+  "line": 396
+ },
+ {
+  "id": "T27",
+  "title": "The log in the pipeline: events, relations, coverage and the log blockers",
+  "step": 5,
+  "layer": 21,
+  "deps": [
+   "T11",
+   "T15",
+   "T17",
+   "T24",
+   "T25",
+   "T26"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_log_pipeline.py",
+   "tests/data/rules/events.json"
+  ],
+  "changes": "`src/analyst_iv_diagnose/quality.py`, `src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/diagnose.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `src/analyst_iv_diagnose/cli.py`, `tests/test_report_sections.py`, `tests/test_rank.py`, `tests/test_verify_claims.py`",
+  "tests": 95,
+  "risk": "medium",
+  "line": 397
+ },
+ {
+  "id": "T28",
+  "title": "The rival, the gate and the six event gate states",
+  "step": 5,
+  "layer": 22,
+  "deps": [
+   "T15",
+   "T26",
+   "T27"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_gate_states.py"
+  ],
+  "changes": "`tests/test_end_to_end.py`, `src/analyst_iv_diagnose/hypotheses.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `src/analyst_iv_diagnose/diagnose.py`, `tests/test_report_sections.py`, `tests/test_log_pipeline.py`, `tests/test_verify_reasons.py`, `tests/test_harness.py`",
+  "tests": 89,
+  "risk": "high",
+  "line": 398
+ },
+ {
+  "id": "T29",
+  "title": "Reasons, free-text actions and the order rule",
+  "step": 5,
+  "layer": 23,
+  "deps": [
+   "T16",
+   "T23",
+   "T28"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_gate_seeds.py",
+   "tests/test_reasons_step5.py",
+   "tests/data/rules/reasons.json",
+   "tests/data/forms/act_markers.json"
+  ],
+  "changes": "`tests/test_each_form.py`, `src/analyst_iv_diagnose/draft.py`, `src/analyst_iv_diagnose/verify_reasons.py`, `src/analyst_iv_diagnose/verify_gates.py`, `src/analyst_iv_diagnose/verify.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `tests/test_verify.py`, `tests/test_verify_reasons.py`, `tests/test_end_to_end.py`",
+  "tests": 80,
+  "risk": "high",
+  "line": 399
+ },
+ {
+  "id": "T30",
+  "title": "Event frames (D13): slots, singling-out and the absence form",
+  "step": 5,
+  "layer": 24,
+  "deps": [
+   "T19",
+   "T21",
+   "T22",
+   "T28",
+   "T29"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_event_frames.py",
+   "tests/data/rules/frames.json",
+   "tests/data/forms/frames.json",
+   "tests/data/forms/act_marker_variants.json"
+  ],
+  "changes": "`src/analyst_iv_diagnose/verify_binding.py`, `src/analyst_iv_diagnose/verify_claims.py`, `src/analyst_iv_diagnose/verify_figures.py`, `src/analyst_iv_diagnose/verify_reasons.py`, `src/analyst_iv_diagnose/verify_gates.py`, `tests/test_claims_b.py`, `tests/test_verify_binding.py`, `tests/test_table_72.py`",
+  "tests": 155,
+  "risk": "high",
+  "line": 400
+ },
+ {
+  "id": "T31",
+  "title": "Players reader and lifecycle flows",
+  "step": 6,
+  "layer": 25,
+  "deps": [
+   "T02",
+   "T04",
+   "T05"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_players.py",
+   "tests/test_lifecycle.py",
+   "src/analyst_iv_diagnose/readers/players.py",
+   "src/analyst_iv_diagnose/lifecycle.py"
+  ],
+  "changes": "none",
+  "tests": 50,
+  "risk": "low",
+  "line": 401
+ },
+ {
+  "id": "T32",
+  "title": "Lifecycle in the pipeline: players tie-out and the day pair",
+  "step": 6,
+  "layer": 26,
+  "deps": [
+   "T27",
+   "T28",
+   "T29",
+   "T30",
+   "T31"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_lifecycle_pipeline.py",
+   "tests/data/rules/lifecycle.json",
+   "tests/data/forms/retention_refused.json"
+  ],
+  "changes": "`src/analyst_iv_diagnose/quality.py`, `src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/diagnose.py`, `src/analyst_iv_diagnose/cli.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/hypotheses.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `src/analyst_iv_diagnose/verify_claims.py`, `tests/test_report_sections.py`",
+  "tests": 42,
+  "risk": "medium",
+  "line": 402
+ },
+ {
+  "id": "T33",
+  "title": "Retention reader and cohorts: cell states, intervals, range, contrast and installs",
+  "step": 7,
+  "layer": 27,
+  "deps": [
+   "T04",
+   "T05",
+   "T14",
+   "T26"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_retention_reader.py",
+   "tests/test_cohorts.py",
+   "src/analyst_iv_diagnose/readers/retention.py",
+   "src/analyst_iv_diagnose/cohorts.py"
+  ],
+  "changes": "none",
+  "tests": 114,
+  "risk": "high",
+  "line": 403
+ },
+ {
+  "id": "T34",
+  "title": "Retention in the pipeline: families, the headline mode and the installs timing",
+  "step": 7,
+  "layer": 28,
+  "deps": [
+   "T26",
+   "T32",
+   "T33"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_retention_pipeline.py",
+   "tests/data/rules/retention_figures.json"
+  ],
+  "changes": "`src/analyst_iv_diagnose/quality.py`, `src/analyst_iv_diagnose/computed_table.py`, `src/analyst_iv_diagnose/gates.py`, `src/analyst_iv_diagnose/diagnose.py`, `src/analyst_iv_diagnose/tables.py`, `src/analyst_iv_diagnose/report.py`, `src/analyst_iv_diagnose/cli.py`, `tests/test_computed_table.py`, `tests/test_report_sections.py`, `tests/test_verify_claims.py`, `tests/test_claims_b.py`",
+  "tests": 60,
+  "risk": "high",
+  "line": 404
+ },
+ {
+  "id": "T35",
+  "title": "Contrast fits, the premise's retention reading and the gate states on file sets B and C",
+  "step": 7,
+  "layer": 29,
+  "deps": [
+   "T27",
+   "T29",
+   "T32",
+   "T34"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_gate_states_retention.py",
+   "tests/test_gate_seeds_retention.py",
+   "tests/data/rules/contrast.json"
+  ],
+  "changes": "`tests/data/rules/reasons.json`, `src/analyst_iv_diagnose/hypotheses.py`, `src/analyst_iv_diagnose/gates.py`, `tests/test_report_sections.py`",
+  "tests": 63,
+  "risk": "high",
+  "line": 405
+ },
+ {
+  "id": "T36",
+  "title": "Retention words and binding, the retention replay and the last cleanup",
+  "step": 7,
+  "layer": 30,
+  "deps": [
+   "T01",
+   "T29",
+   "T30",
+   "T32",
+   "T35"
+  ],
+  "part": "second",
+  "creates": [
+   "tests/test_retention_words.py",
+   "tests/test_retention_replay.py",
+   "tests/test_completeness.py",
+   "tests/data/rules/retention_words.json",
+   "tests/data/forms/retention_words.json",
+   "tests/replays/retention.json"
+  ],
+  "changes": "`tests/data/rules/contrast.json`, `src/analyst_iv_diagnose/verify_binding.py`, `src/analyst_iv_diagnose/verify_claims.py`, `src/analyst_iv_diagnose/draft.py`, `tests/rules_harness.py`, `tests/recipes.py`, `tests/test_event_frames.py`, `tests/test_verify_claims.py`, `tests/test_verify_binding.py`, `tests/test_table_72.py`, `tests/test_harness.py`, `tests/test_log_pipeline.py`; deletes `tests/case/case_numbers.py`",
+  "tests": 129,
+  "risk": "medium",
+  "line": 406
+ },
+ {
+  "id": "T37",
+  "title": "README, the root README row and three shell checks",
+  "step": 8,
+  "layer": 31,
+  "deps": [
+   "T36"
+  ],
+  "part": "second",
+  "creates": [
+   "README.md"
+  ],
+  "changes": "`../README.md`",
+  "tests": 0,
+  "risk": "low",
+  "line": 407
+ },
+ {
+  "id": "T38",
+  "title": "Live run (manual)",
+  "step": 8,
+  "layer": 32,
+  "deps": [
+   "T37"
+  ],
+  "part": "second",
+  "creates": [],
+  "changes": "by hand: see the task",
+  "tests": 0,
+  "risk": "high",
+  "line": 408
+ }
+]

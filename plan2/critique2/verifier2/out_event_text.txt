@@ -1,0 +1,9 @@
+PASS     | case: acts control | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+refused: | case: acts: as the update caused the iOS fall | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+refused: | case: acts: the fall is due to the update | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+refused: | case: hypothesis subject 'caused sessions to fail' | 'A change in the iOS 3.4 tutorial that caused sessions to fail is one hypothesis for the iOS fall of '
+PASS     | evtext: acts control | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+PASS     | evtext: acts: as the update caused the iOS fall | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+PASS     | evtext: acts: the fall is due to the update | 'Hold back the iOS 3.4 tutorial from 10% of new iOS players for 2 weeks and compare daily active play'
+PASS     | evtext: hypothesis subject 'caused sessions to fail' | 'A change in the iOS 3.4 tutorial that caused sessions to fail is one hypothesis for the iOS fall of '
+REPRODUCED

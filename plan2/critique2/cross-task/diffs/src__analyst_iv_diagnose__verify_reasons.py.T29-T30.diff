@@ -1,0 +1,200 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py@T29
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py@T30
+@@ -8,6 +8,7 @@
+ kind, never a product test) and a `predicts` that its cause kind allows; an acquisition declares no
+ event, any other cause kind declares an event of its own kind, and an instrumentation hypothesis
+-declares an event that admits one. D15 placement: `check` stands in a hypothesis and in the
+-`split_by` investigation, `predicts` in a hypothesis, `cause_kind` in a hypothesis and in an action.
++declares an event that admits one; a reason has no frame of the lag (it has no frame at all). D15
++placement: `check` stands in a hypothesis and in the `split_by` investigation, `predicts` in a
++hypothesis, `cause_kind` in a hypothesis and in an action.
+ D16: the action is among those the gates allow; a `split_by` investigation is kind `describes` with
+ `cause_kind` and `predicts` none, every other investigation is a hypothesis, and after
+@@ -29,6 +30,9 @@
+ the figures it writes, holds its own metric and segment and the relation of its check, and is
+ `none` in every field that no line reads; a free-text action is kind `acts`, has no typed test,
+-names its event once in its first clause, holds none of the markers of `ACT_MARKERS`, and every
+-other clause is a frame or a statement. A problem line starts with the words that name its fault,
++names its event once in its first clause, holds none of the markers of `ACT_MARKERS` (looked for as
++the words of check 4 are, in every reading of the text), and every other clause is one frame or one
++statement in its whole shape: F3, which cites `relation.lag_start` and is read as a sentence about
++the event is, the overlap counts, `the log may be incomplete`, the installs statement, or what
++could not be checked. A problem line starts with the words that name its fault,
+ which the rows of the rules assert.
+ """
+@@ -45,4 +49,5 @@
+     CAUSE_TABLE,
+     PRODUCT_CHECKS,
++    UNREAD_PHRASES,
+     CauseRow,
+     admits_instrumentation,
+@@ -53,4 +58,7 @@
+ from analyst_iv_diagnose.parameters import EVENT_KINDS, EventKind
+ from analyst_iv_diagnose.problems import Problem
++from analyst_iv_diagnose.quality import SHORT_NAMES
++from analyst_iv_diagnose.verify_binding import INSTALLS, LAG_WORDS, lag_frame, squeezed
++from analyst_iv_diagnose.verify_claims import _pattern, _readings
+ 
+ _PLAIN_ACTIONS: Final = ("provide_data", "rerun_when_complete", "fix_tracking", "monitor")
+@@ -58,8 +66,14 @@
+ _SHARED_TESTS: Final = ("holdout", "ramp", "experiment")  # the checks that hold a share out
+ _FIGURES: Final = ("within_days", "share_percent", "duration_weeks")  # the figures of an `expect`
+-_MARKERS: Final = tuple(
+-    (marker, re.compile(rf"(?<!\w){re.escape(marker)}(?!\w)", re.IGNORECASE))
+-    for marker in ACT_MARKERS
+-)
++_MARKERS: Final = tuple((marker, _pattern((marker,))) for marker in ACT_MARKERS)
++# The statements of an action, each a whole clause: the counts (the one template that the clause
++# is checked against and is told to be written as), the log and what could not be checked.
++_COUNTS: Final = "other listed events within {} days of the onset: {}, {} of them in its scope"
++_COUNTS_SHAPE: Final = re.compile(_COUNTS.replace("{}", "[0-9]+"))
++_INCOMPLETE: Final = "the log may be incomplete"
++_UNCHECKED: Final = "could not be checked"
++# What that statement names: a check by its short name, or a phrase that says what was not read.
++_NAMES: Final = tuple(sorted((*SHORT_NAMES.values(), *UNREAD_PHRASES), key=len, reverse=True))
++_GLUE: Final = re.compile(r"(?:[\s,]|\band\b)*")
+ _FRAME: Final = " is one hypothesis for "
+ # What opens a second clause: a semicolon, a colon, or a comma or full stop that no digit follows
+@@ -140,4 +154,7 @@
+     its cause kind."""
+     lines = _shape(sentence) if sentence.section == "reasons" else []
++    if sentence.section == "reasons" and LAG_WORDS.search(squeezed(sentence.text)):
++        said = "frame in a reason: a reason has no frame; `precedes the onset of` and `is dated on "
++        lines.append(("D15", said + "the onset day of` stand in a sentence about an event"))
+     verb, _, source = (sentence.check or "").partition(" ")
+     if sentence.check is None:
+@@ -261,18 +278,59 @@
+ 
+ 
+-def _statements(clauses: list[str], gate: EventGate, label: str) -> list[_Line]:
+-    """D16: every clause after the first part of an action is a frame or a statement."""
+-    segment = gate.scope.partition("=")[2]
+-    frames = (f"{gate.name} precedes the onset of ", "other listed events within ")
++def _unchecked(clause: str) -> bool:
++    """`<what>, <what> and <what> could not be checked`, then perhaps `, and <phrase>`: the clause
++    is names (of checks, or the phrases of what was not read), `could not be checked` once, and
++    commas and `and`, and nothing else."""
++    rest, named = clause, 0
++    for phrase in _NAMES:
++        rest, found = re.subn(rf"(?<!\w){re.escape(phrase)}(?!\w)", " ", rest)
++        named += found
++    return (
++        named > 0
++        and rest.count(_UNCHECKED) == 1
++        and _GLUE.fullmatch(rest.replace(_UNCHECKED, " ")) is not None
++    )
++
++
++def _statements(
++    clauses: list[str],
++    sentence: Sentence,
++    gate: EventGate,
++    ledger: Ledger,
++    cited: list[tuple[Location, str]],
++    label: str,
++) -> list[_Line]:
++    """D16: every clause after the first part of an action is one frame or one statement, in its
++    whole shape. F3 is read as a sentence about the event is (and the lag is cited); the others are
++    the counts of the other listed events, `the log may be incomplete`, the installs statement and
++    what could not be checked (`_holds` sees that every phrase of `gate.unread` is named)."""
++    installs = f"{gate.scope.partition('=')[2]} installs "
+     lines: list[_Line] = []
+     for clause in clauses:
+-        framed = clause.startswith((*frames, f"{segment} installs "))
+-        stated = clause == "the log may be incomplete" or "could not be checked" in clause
+-        if not (framed or stated):
++        text = squeezed(clause).removesuffix(".")
++        lag = lag_frame(sentence, ledger, gate.ev, text)
++        if lag is not None:
++            lines += lag
++            if _stands(cited, "relation", "lag_start", ev=gate.ev) is None:
++                said = f"{label}: the lag is not cited: cite relation.lag_start of {gate.ev}"
++                lines.append(("D16", said))
++        elif not (
++            _COUNTS_SHAPE.fullmatch(text)
++            or text == _INCOMPLETE
++            or (text.startswith(installs) and INSTALLS.fullmatch(text))
++            or _unchecked(text)
++        ):
+             lines.append(("D16", f"{label}: a clause that is no frame or statement: {clause!r}"))
+     return lines
+ 
+ 
+-def _run_check(sentence: Sentence, check: str, expect: Expect, gate: EventGate) -> list[_Line]:
++def _run_check(
++    sentence: Sentence,
++    check: str,
++    expect: Expect,
++    gate: EventGate,
++    ledger: Ledger,
++    cited: list[tuple[Location, str]],
++) -> list[_Line]:
+     """D16: a typed `run_check` is written `Run a <check> of <event name> for <share>% of <scope>
+     for <weeks> weeks` (a check that holds a share out; the scope is the new players of the
+@@ -311,10 +369,8 @@
+     ]
+     clauses = [clause.strip() for clause in text[found.end() :].split(";")[1:]]
+-    return [*lines, *_statements(clauses, gate, "typed test")]
+-
+-
+-def _holds(
+-    sentence: Sentence, gate: EventGate, cited: list[tuple[Location, str]]
+-) -> list[_Line]:
++    return [*lines, *_statements(clauses, sentence, gate, ledger, cited, "typed test")]
++
++
++def _holds(sentence: Sentence, gate: EventGate, cited: list[tuple[Location, str]]) -> list[_Line]:
+     """Conditions 5 and 6, which the sentence holds: the cites that print the overlap counts, L and
+     the caveat, the counts and `the log may be incomplete` in its words, the installs statement
+@@ -328,9 +384,9 @@
+         lines.append(("D16", said + "parameters.L and coverage.caveat"))
+     else:
+-        counts = f"other listed events within {days} days of the onset: {overlaps}, {in_scope}"
+-        if f"{counts} of them in its scope" not in sentence.text:
+-            lines.append(("D16", f"condition 5: state `{counts} of them in its scope`"))
+-    if "the log may be incomplete" not in sentence.text:
+-        lines.append(("D16", "condition 5: say that the log may be incomplete"))
++        counts = _COUNTS.format(days, overlaps, in_scope)
++        if counts not in sentence.text:
++            lines.append(("D16", f"condition 5: state `{counts}`"))
++    if _INCOMPLETE not in sentence.text:
++        lines.append(("D16", f"condition 5: say that {_INCOMPLETE}"))
+     segment = gate.scope.partition("=")[2]
+     if any(rival.fit.state == "fits" for rival in gate.rivals):
+@@ -368,5 +424,7 @@
+ 
+ 
+-def _free_text(sentence: Sentence, gate: EventGate) -> list[_Line]:
++def _free_text(
++    sentence: Sentence, gate: EventGate, ledger: Ledger, cited: list[tuple[Location, str]]
++) -> list[_Line]:
+     """D16, free text: no typed test; the first clause names the event once, no clause holds a
+     marker of what the action is for, and every other clause is a frame or a statement."""
+@@ -377,10 +435,11 @@
+     if first.count(gate.name) != 1:
+         lines.append(("D16", f"free text: the first clause names the event once, as {gate.name}"))
++    plains = _readings(sentence.text)
+     lines += [
+         ("D16", f"free text: relative or purpose marker `{marker}`")
+         for marker, pattern in _MARKERS
+-        if pattern.search(sentence.text)
++        if any(pattern.search(plain) for plain in plains)
+     ]
+-    return [*lines, *_statements(rest, gate, "free text")]
++    return [*lines, *_statements(rest, sentence, gate, ledger, cited, "free text")]
+ 
+ 
+@@ -410,5 +469,5 @@
+             if event.kind not in CAUSE_TABLE[kind].product_checks.get(check, ()):
+                 lines.append(("D16", f"the check {check} does not test a {event.kind}"))
+-            lines += _run_check(sentence, check, expect, gate)
++            lines += _run_check(sentence, check, expect, gate, ledger, cited)
+         else:
+             lines.append(("D16", "a run_check is a hypothesis with a product check and an expect"))
+@@ -416,5 +475,5 @@
+         lines.append(("D16", "free-text action is kind acts"))
+     else:
+-        lines += _free_text(sentence, gate)
++        lines += _free_text(sentence, gate, ledger, cited)
+     return [*lines, *_holds(sentence, gate, cited), *_order(gate, report)]
+ 

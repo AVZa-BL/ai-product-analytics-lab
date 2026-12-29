@@ -1,0 +1,187 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T07
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T12
+@@ -20,4 +20,5 @@
+     FunnelStep,
+     Movement,
++    RatioRow,
+     RatioSplit,
+     TotalEffects,
+@@ -71,7 +72,4 @@
+ # the ids of every later entry when that step comes.
+ NOT_YET: Final[Mapping[str, str]] = {
+-    "ratio": "split",
+-    "total_effects": "split",
+-    "funnel": "funnel",
+     "ranges": "range",
+     "premise": "premise",
+@@ -214,9 +212,14 @@
+ 
+ def _entries(
+-    kind: str, keys: Mapping[str, str], values: Mapping[str, object], *, rate: bool = False
++    kind: str,
++    keys: Mapping[str, str],
++    values: Mapping[str, object],
++    *,
++    rate: bool = False,
++    whole: bool = True,
+ ) -> list[Fact]:
+     """The entries of one location: the statistics of the family that `values` holds, in the order
+     of the family's list. A value of None is undefined and has no entry; `_BLANK` is an entry with
+-    no text."""
++    no text. `rate` and `whole` pick the class of a statistic that has two."""
+     written = []
+     for stat in FAMILIES[kind].stats:
+@@ -225,5 +228,5 @@
+             continue
+         location = make(kind, **keys, stat=stat)
+-        klass = stat_class(kind, stat, rate=rate)
++        klass = stat_class(kind, stat, rate=rate, whole=whole)
+         if value == _BLANK:
+             written.append(_fact(location, klass, ""))
+@@ -312,4 +315,13 @@
+     for split in computed.additive:
+         written += _split(keys | {"dim": split.dim}, split)
++    whole = _whole(computed.ratio)
++    for ratio in computed.ratio:
++        written += _ratio_split(keys | {"dim": ratio.dim}, ratio, whole)
++    if computed.total_effects is not None:
++        effects = {
++            "numerator_effect_pp": computed.total_effects.numerator_effect_pp,
++            "denominator_effect_pp": computed.total_effects.denominator_effect_pp,
++        }
++        written += _entries("split", keys | {"dim": "(total)", "seg": "all"}, effects)
+     return written
+ 
+@@ -379,4 +391,127 @@
+ 
+ 
++def _whole(splits: Sequence[RatioSplit]) -> bool:
++    """Whether every count of the table is a whole number: then the counts are written as whole
++    numbers, and else with one decimal, all of them alike."""
++    return all(
++        count.denominator == 1
++        for split in splits
++        for row in split.rows
++        for count in (
++            row.numerator_base,
++            row.numerator_current,
++            row.denominator_base,
++            row.denominator_current,
++        )
++    )
++
++
++def _ratio_split(keys: dict[str, str], split: RatioSplit, whole: bool) -> list[Fact]:
++    """One ratio split: the entries of the whole (a dimension's cuts, then the two effects, the
++    reversal flag and the segments of one window only, of every row), then each of the largest
++    segments by rank, then the rest as `(other)`. The crossed cells have the whole, with no cuts,
++    and nothing else."""
++    crossed = split.dim == _CROSSED
++    kept, cut = top_cut(split.rows, TOP_SEGMENTS)
++    effects = {
++        "cuts": None if crossed else cut,
++        "rate_effect_pp": split.rate_effect_pp,
++        "mix_effect_pp": split.mix_effect_pp,
++        "reversal": "yes" if split.reversal else "no",
++        "entry_exit": ", ".join(split.entry_exit) or "none",
++    }
++    written = _entries("split", keys | {"seg": "all"}, effects)
++    if not crossed:
++        for row in kept:
++            written += _entries("split", keys | {"seg": row.seg}, _ratio_values(row), whole=whole)
++        if cut:
++            other = _ratio_other(split, split.rows[len(kept) :])
++            values = _ratio_values(other) | {"rank": None}  # the rest has no rank entry
++            written += _entries("split", keys | {"seg": other.seg}, values, whole=whole)
++    return written
++
++
++def _ratio_other(split: RatioSplit, rest: Sequence[RatioRow]) -> RatioRow:
++    """The rows beyond the top taken as one row, with each figure as the split takes it: the counts
++    and the shares add up, a rate is that of the sums (a window with no denominator takes the
++    other window's rate), and the rate term is the sum of the terms."""
++
++    def total(name: str) -> Fraction:
++        return sum((getattr(row, name) for row in rest), start=Fraction(0))
++
++    a0, a1 = total("numerator_base"), total("numerator_current")
++    b0, b1 = total("denominator_base"), total("denominator_current")
++    r0 = a0 / b0 if b0 else a1 / b1
++    r1 = a1 / b1 if b1 else r0
++    return RatioRow(
++        seg=f"{split.dim}=(other)",
++        numerator_base=a0,
++        numerator_current=a1,
++        denominator_base=b0,
++        denominator_current=b1,
++        rate_base=r0,
++        rate_current=r1,
++        rate_change_pp=r1 - r0,
++        rate_term_pp=total("rate_term_pp"),
++        share_base=total("share_base"),
++        share_current=total("share_current"),
++        rank=0,
++    )
++
++
++def ratio_cells(
++    computed: Computed, dim: str, shown: Mapping[str, object]
++) -> dict[str, dict[str, str]]:
++    """The text that the entries of each row of the ratio split of a dimension hold, for the rows
++    that are not among the `shown` segments (the ledger folds them into `(other)`); a statistic
++    that is undefined is left out."""
++    whole = _whole(computed.ratio)  # the class of the counts is the table's, decided once
++    keys = {"metric": computed.header.metric, "win": "W1", "dim": dim}
++    return {
++        row.seg: {
++            parse(fact.location).keys["stat"]: fact.text
++            for fact in _entries("split", keys | {"seg": row.seg}, _ratio_values(row), whole=whole)
++        }
++        for split in computed.ratio
++        if split.dim == dim
++        for row in split.rows
++        if row.seg not in shown
++    }
++
++
++def _ratio_values(row: RatioRow) -> dict[str, object]:
++    change = row.denominator_current - row.denominator_base
++    return {
++        "numerator_base": row.numerator_base,
++        "numerator_current": row.numerator_current,
++        "denominator_base": row.denominator_base,
++        "denominator_current": row.denominator_current,
++        "denominator_change": change,
++        # a segment that had no denominator in the base window has no percent change of it
++        "denominator_change_pct": change / row.denominator_base if row.denominator_base else None,
++        "rate_base": row.rate_base,
++        "rate_current": row.rate_current,
++        "rate_change_pp": row.rate_change_pp,
++        "rate_term_pp": row.rate_term_pp,
++        "share_base": row.share_base,
++        "share_current": row.share_current,
++        "rank": row.rank,
++    }
++
++
++def _funnel(computed: Computed) -> list[Fact]:
++    """The rates of each step but the first and its contribution to the end-to-end change."""
++    keys = {"metric": computed.header.metric, "win": "W1"}
++    written = []
++    for step in computed.funnel:
++        values = {
++            "rate_base": step.rate_base,
++            "rate_current": step.rate_current,
++            "contribution_pp": step.contribution_pp,
++        }
++        written += _entries("funnel", keys | {"step": step.step}, values)
++    return written
++
++
+ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
+     "parameters": _parameters,
+@@ -385,3 +520,4 @@
+     "movement": _movements,
+     "split": _splits,
++    "funnel": _funnel,
+ }

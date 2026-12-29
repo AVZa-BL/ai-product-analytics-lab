@@ -1,0 +1,9 @@
+--- analyst-iv-diagnose/tests/test_tables.py@T08
++++ analyst-iv-diagnose/tests/test_tables.py@T24
+@@ -531,5 +531,5 @@
+ 
+ MARKS = "[a](http://x) <b>x</b> & `y` | *z* ~w~"
+-MARKS_SHOWN = r"\[a\](http://x) \<b\>x\</b\> \& \`y\` \| \*z\* \~w\~"
++MARKS_SHOWN = r"\[a\](http\://x) \<b\>x\</b\> \& \`y\` \| \*z\* \~w\~"
+ 
+ 

@@ -1,0 +1,10 @@
+PASS     | control | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | since fewer ads ran | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | after fewer ads ran | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | following fewer ads | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | afterwards fewer ads ran | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | subsequently | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+refused: | because (listed, refused) | 'iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first '
+PASS     | no date: afterward | 'iOS fell 12.07%; it began afterward.'
+refused: | no date: afterwards (listed, refused) | 'iOS fell 12.07%; it began afterwards.'
+REPRODUCED

@@ -1,0 +1,24 @@
+breakdown rows 490 retention rows 84 player-days 111799 -> /tmp/case-ti72w2q2
+seed 1 set C: ok 16s; lines 304
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 113757 -> /tmp/case-ax_h4l8n
+seed 2 set C: ok 22s; lines 298
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 114544 -> /tmp/case-fnw6ih4v
+seed 3 set C: ok 26s; lines 298
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 112249 -> /tmp/case-6rpudgl1
+seed 4 set C: ok 24s; lines 298
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 115214 -> /tmp/case-i5irt0h_
+seed 5 set C: ok 27s; lines 298
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 113145 -> /tmp/case-j2mz72t9
+seed 6 set C: ok 24s; lines 299
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state open; a product action only after condition 7 is met
+breakdown rows 490 retention rows 84 player-days 114842 -> /tmp/case-8ijpj6xg
+seed 7 set C: ok 24s; lines 304
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit
+breakdown rows 490 retention rows 84 player-days 113960 -> /tmp/case-0etwczqi
+seed 8 set C: ok 25s; lines 298
+     ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 6: rate_moves_with_movement does_not_fit

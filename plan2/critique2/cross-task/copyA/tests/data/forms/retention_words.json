@@ -1,0 +1,49 @@
+{
+ "frames": {
+  "mix_and_rate": {
+   "why": "D10 refused phrase",
+   "section": "where",
+   "kind": "describes",
+   "segment": "all",
+   "age": "1",
+   "cites": [
+    "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+    "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"mix_effect_pp\"",
+    "split|metric=\"D1 retention of installs\"|win=\"W1\"|dim=\"platform\"|seg=\"all\"|age=\"1\"|stat=\"rate_effect_pp\"",
+    "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+   ],
+   "metric": "D1 retention of installs",
+   "windows": "W1",
+   "context": "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp, and the word {form} stands in this sentence."
+  },
+  "retention_hypothesis_only": {
+   "why": "D19 retention word",
+   "section": "where",
+   "kind": "describes",
+   "segment": "all",
+   "age": "1",
+   "cites": [
+    "movement|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"change_pp\"",
+    "retention|metric=\"D1 retention of installs\"|win=\"W1\"|seg=\"all\"|age=\"1\"|stat=\"definition\""
+   ],
+   "metric": "D1 retention of installs",
+   "windows": "W1",
+   "context": "The change of -2.08 pp in D1 retention of installs is stated, and the words {form} stand in this sentence."
+  }
+ },
+ "forms": [
+  {"class": "mix_and_rate", "form": "no mix effect"},
+  {"class": "mix_and_rate", "form": "no rate effect"},
+  {"class": "mix_and_rate", "form": "pure rate change"},
+  {"class": "mix_and_rate", "form": "pure mix"},
+  {"class": "mix_and_rate", "form": "pure"},
+  {"class": "mix_and_rate", "form": "purely"},
+  {"class": "mix_and_rate", "form": "entirely"},
+  {"class": "mix_and_rate", "form": "solely"},
+  {"class": "mix_and_rate", "form": "merely"},
+  {"class": "mix_and_rate", "form": "only in the mix"},
+  {"class": "mix_and_rate", "form": "not in what players do"},
+  {"class": "retention_hypothesis_only", "form": "cohort quality"},
+  {"class": "retention_hypothesis_only", "form": "the release hit everyone"}
+ ]
+}

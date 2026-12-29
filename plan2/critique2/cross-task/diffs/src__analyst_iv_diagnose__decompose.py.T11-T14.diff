@@ -1,0 +1,72 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py@T11
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py@T14
+@@ -133,4 +133,7 @@
+     funnel: tuple[FunnelStep, ...]  # funnel headline only
+     daily: Mapping[str, Mapping[date, Fraction]]  # headline by day: "all" and each "dim=value"
++    # What each day of `daily` is over, for a rate: the day's denominator, or its users at the
++    # first step (funnel, "all" only); the same keys and days. {} for an additive headline.
++    denominators: Mapping[str, Mapping[date, Fraction]]
+ 
+ 
+@@ -293,4 +296,8 @@
+     if data.kind == "ratio":
+         (a0, b0), (a1, b1) = _ratio(data, windows.base), _ratio(data, windows.current)
++        rates, over = _daily_rates(
++            _daily_sums(data, attrgetter("numerator")),
++            _daily_sums(data, attrgetter("denominator")),
++        )
+         return Analysis(
+             movement=headline,
+@@ -299,8 +306,6 @@
+             effects=total_effects((a0, a1), (b0, b1)),
+             funnel=(),
+-            daily=_daily_rates(
+-                _daily_sums(data, attrgetter("numerator")),
+-                _daily_sums(data, attrgetter("denominator")),
+-            ),
++            daily=rates,
++            denominators=over,
+         )
+     assert header.aggregation is not None  # movement has refused a header without one
+@@ -312,4 +317,5 @@
+         funnel=(),
+         daily=_daily_sums(data, attrgetter("value")),
++        denominators={},
+     )
+ 
+@@ -323,5 +329,7 @@
+     current = prod((step.rate_current for step in steps), start=Fraction(1))
+     first, last = header.funnel_steps[0], header.funnel_steps[-1]
+-    rates = _daily_rates(_daily_sums(data, _users_at(last)), _daily_sums(data, _users_at(first)))
++    rates, users = _daily_rates(
++        _daily_sums(data, _users_at(last)), _daily_sums(data, _users_at(first))
++    )
+     return Analysis(
+         movement=Movement(
+@@ -340,4 +348,5 @@
+         funnel=steps,
+         daily={key: days for key, days in rates.items() if key == "all"},  # the others are summed
++        denominators={key: days for key, days in users.items() if key == "all"},
+     )
+ 
+@@ -616,12 +625,11 @@
+ def _daily_rates(
+     tops: dict[str, dict[date, Fraction]], bottoms: dict[str, dict[date, Fraction]]
+-) -> dict[str, dict[date, Fraction]]:
+-    """The rate of each series by day; a day with nothing counted below has no rate."""
+-    return {
+-        key: {
+-            day: tops.get(key, {}).get(day, Fraction(0)) / held
+-            for day, held in days.items()
+-            if held
+-        }
+-        for key, days in bottoms.items()
++) -> tuple[dict[str, dict[date, Fraction]], dict[str, dict[date, Fraction]]]:
++    """The rate of each series by day and what each is over; a day with nothing counted below has
++    neither."""
++    over = {key: {day: held for day, held in days.items() if held} for key, days in bottoms.items()}
++    rates = {
++        key: {day: tops.get(key, {}).get(day, Fraction(0)) / held for day, held in days.items()}
++        for key, days in over.items()
+     }
++    return rates, over

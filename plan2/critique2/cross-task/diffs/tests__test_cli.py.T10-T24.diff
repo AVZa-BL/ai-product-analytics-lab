@@ -1,0 +1,17 @@
+--- analyst-iv-diagnose/tests/test_cli.py@T10
++++ analyst-iv-diagnose/tests/test_cli.py@T24
+@@ -27,4 +27,5 @@
+ from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
+ from tests.case_data import edited, file_set
++from tests.test_report import DROPPED
+ 
+ BOTH_FILES = ["diagnosis.json", "diagnosis.md"]
+@@ -114,5 +115,7 @@
+     def one_dropped(*args: Any, **kwargs: Any) -> Any:
+         result = real(*args, **kwargs)
+-        return replace(result, status="trimmed", diagnosis=replace(result.diagnosis, dropped=(1,)))
++        return replace(
++            result, status="trimmed", diagnosis=replace(result.diagnosis, dropped=(DROPPED,))
++        )
+ 
+     patch.setattr(cli, "run_diagnosis", one_dropped)

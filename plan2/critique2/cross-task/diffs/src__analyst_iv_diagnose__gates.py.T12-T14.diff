@@ -1,0 +1,96 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T12
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py@T14
+@@ -11,10 +11,10 @@
+ from dataclasses import dataclass
+ from fractions import Fraction
+-from typing import Final, Literal
++from typing import Final, Literal, cast
+ 
+ from analyst_iv_diagnose.header import Header
+ from analyst_iv_diagnose.ledger import Entry, Fact, Ledger
+ from analyst_iv_diagnose.locations import family_of, make, parse
+-from analyst_iv_diagnose.parameters import TOP_SEGMENTS
++from analyst_iv_diagnose.parameters import N_MIN, TOP_SEGMENTS
+ from analyst_iv_diagnose.quality import (
+     CHECK_NAMES,
+@@ -25,4 +25,5 @@
+     CheckState,
+ )
++from analyst_iv_diagnose.rank import Position
+ 
+ Action = Literal[
+@@ -220,8 +221,8 @@
+     """What the gates read of the headline's `range` entries."""
+ 
+-    position: object
++    position: Position
+     n: int
+     p_min: Fraction | None
+-    base_position: object  # the base window's own rank
++    base_position: Position  # the base window's own rank
+     base_window_unusual: bool
+ 
+@@ -274,5 +275,11 @@
+     """Read every family but `gate` from the ledger; recomputed after any ledger edit."""
+     checks = _checks(ledger)
+-    found = [*_check_blockers(checks), *_dimension_blockers(ledger), _blocker("time_of_year")]
++    view, range_blockers = _range(ledger, header, has_log=bool(events))
++    found = [
++        *_check_blockers(checks),
++        *range_blockers,
++        *_dimension_blockers(ledger),
++        _blocker("time_of_year"),
++    ]
+     allowed = {check.action for check in checks}
+     if any(check.state == "not_checkable" for check in checks):
+@@ -280,8 +287,5 @@
+     return Gates(
+         checks=checks,
+-        # the range of the headline is read from its entries once those exist
+-        range=RangeView(
+-            position=None, n=0, p_min=None, base_position=None, base_window_unusual=False
+-        ),
++        range=view,
+         # the codes in their order, the instances of one code in the order they were found
+         blockers=tuple(sorted(found, key=lambda blocker: BLOCKER_CODES.index(blocker.code))),
+@@ -405,4 +409,40 @@
+ 
+ 
++def _range(ledger: Ledger, header: Header, *, has_log: bool) -> tuple[RangeView, list[Blocker]]:
++    """The headline's range as its entries say it, and the blockers that it gives. An entry that
++    a failed check withheld says nothing: a ledger with no readable range of the total, which is
++    also a run with no daily series, cannot judge it and has no blocker of its own."""
++    texts: dict[tuple[str, str], str] = {}
++    for entry in ledger:
++        if family_of(entry.location) == "range" and not entry.withheld:
++            keys = parse(entry.location).keys
++            if keys["metric"] == header.metric and keys["seg"] == "all":
++                texts[(keys["win"], keys["stat"])] = entry.text
++    if ("W1", "position") not in texts:
++        unread: Position = "cannot_be_judged"
++        return RangeView(
++            position=unread, n=0, p_min=None, base_position=unread, base_window_unusual=False
++        ), []
++    base = cast(Position, texts.get(("W0", "position"), "cannot_be_judged"))
++    view = RangeView(
++        position=cast(Position, texts[("W1", "position")]),
++        n=int(texts[("W1", "n")]),
++        p_min=Fraction(texts[("W1", "p_min")]),
++        base_position=base,
++        base_window_unusual=base == "beyond_all",
++    )
++    found = []
++    if view.n < N_MIN:
++        fill = {"n": str(view.n), "n_min": str(N_MIN)}
++        found.append(_blocker("history_short", fill=fill))
++    if view.n < int(texts[("W1", "five_percent_n")]):
++        found.append(_blocker("five_percent_unreachable", fill={"n": str(view.n)}))
++    if view.base_window_unusual:
++        found.append(_blocker("base_window_unusual", fill={"n": texts[("W0", "n")]}))
++    if view.position == "beyond_all" and not has_log:
++        found.append(_blocker("no_change_log"))
++    return view, found
++
++
+ def _premise_state(ledger: Ledger, has_brief: bool) -> Literal["none", "no brief", "read"]:
+     if not has_brief:

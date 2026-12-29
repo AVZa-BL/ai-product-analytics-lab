@@ -1,0 +1,55 @@
+--- analyst-iv-diagnose/tests/test_rank.py@T14
++++ analyst-iv-diagnose/tests/test_rank.py@T27
+@@ -31,4 +31,5 @@
+     series_range,
+ )
++from analyst_iv_diagnose.readers.changelog import Event, Scope
+ from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
+ from analyst_iv_diagnose.report import render_markdown
+@@ -490,4 +491,23 @@
+ 
+ 
++@pytest.mark.parametrize(
++    ("seg", "least", "greatest"),
++    [
++        pytest.param("country=US", "-2.40", "4.28", id="US"),
++        pytest.param("country=ROW", "-1.50", "4.04", id="ROW"),
++    ],
++)
++def test_the_earlier_changes_of_a_country_run_from_the_least_to_the_greatest(
++    case, seg, least, greatest
++):
++    """The twelve weekly changes of each country, as percents of the week before at two decimals:
++    counted from the case's weekly sums apart from the code, as CASE_SCOPES has the platforms'."""
++    computed = case.computed
++
++    rank = series_range(METRIC, "W1", seg, "additive", computed.daily[seg], computed.windows).rank
++
++    assert (f"{float(rank.low) * 100:.2f}", f"{float(rank.high) * 100:.2f}") == (least, greatest)
++
++
+ def test_a_change_on_the_edge_is_not_a_look_that_exceeded(case):
+     windows = case.computed.windows
+@@ -544,4 +564,15 @@
+ 
+ NO_LOG = "no change log was given and the headline is beyond all earlier changes"
++LOGGED = Event(
++    id="ev1",
++    start=date(2026, 11, 19),
++    end=date(2026, 11, 19),
++    end_given=False,
++    kind="release",
++    scope=Scope(pairs=()),
++    rollout_share=None,
++    text="App 3.4: a release",
++    name="App 3.4",
++)
+ 
+ 
+@@ -571,5 +602,5 @@
+         ),
+         pytest.param({("W1", "position"): "edge"}, (), [five(12)], id="a-change-on-the-edge"),
+-        pytest.param({}, (object(),), [five(12)], id="a-log-is-given"),
++        pytest.param({}, (LOGGED,), [five(12)], id="a-log-is-given"),
+     ],
+ )

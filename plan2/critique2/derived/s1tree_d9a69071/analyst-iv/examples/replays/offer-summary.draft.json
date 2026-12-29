@@ -1,0 +1,21 @@
+{
+  "format": "analyst-iv-replay/1",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "task": "draft",
+      "answer": {
+        "sentences": [
+          {"section": "observations", "text": "The table gives 24310 units and 1021 successes for control, and 24150 units and 1111 successes for treatment.", "cites": ["E7", "E8", "E10", "E11"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The sample ratio check against the 50/50 split of the brief gave a chi-square of 0.5283 with 1 degree of freedom and a p value of 0.467335.", "cites": ["E5", "E14", "E15", "E16"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The success rate was 4.2% in control and 4.6% in treatment.", "cites": ["E17", "E20"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The difference, treatment minus control, was 0.4 pp, its 95% interval runs from 0.04 pp to 0.77 pp, and its two-sided p value is 0.0315993.", "cites": ["E23", "E24", "E25", "E26"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "reasons", "text": "The gap may be chance: the interval of the difference starts at 0.04 pp, close to zero.", "cites": ["E24"], "from_image": false, "label": "hypothesis", "test": "Run the same comparison on the per-player export, or on a longer test, and see whether the interval still starts near zero.", "claim": "descriptive", "action": "none"},
+          {"section": "conclusions", "text": "Treatment shows the higher rate in this table, but a per-arm summary cannot show who was assigned, whether a player is in both arms or whether the outcome windows had closed, so it supports no verdict on the offer page.", "cites": ["E23"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "recommendations", "text": "Ask the data owner for the per-player export of this test, so that Referee can review it, before anyone acts on this difference.", "cites": ["E2"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "hold"},
+          {"section": "recommendations", "text": "Run the comparison again on the per-player export once it arrives.", "cites": ["E23"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "rerun"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "0": {
+  "desc": "players: a missing column is not refused",
+  "status": "SURVIVED",
+  "by": "4160 passed in 280.46s (0:04:40)",
+  "secs": 282
+ }
+}

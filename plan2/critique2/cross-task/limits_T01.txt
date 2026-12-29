@@ -1,0 +1,8 @@
+2072: **Limits.**
+2073: - `case_numbers.py` is moved and lint-fixed but pinned by no test: nothing runs or imports it until the task that compares the real modules with its report and deletes it. Its report on the case was compared once, byte for byte, with the report of the script as committed in the design folder; that comparison is not part of the replay.
+2074: - The sums come from Python 3.12 and 3.13 only. Another version could change the random stream or the text of a file, and the test would then fail, which is its purpose.
+2075: - The tests of this task write the case twice (seed 44 and seed 1), an estimate of tens of seconds in all, and every run of the whole suite pays the generation of seed 44 once per process. The folder of the day pair's header is written on every call of `file_set("day_pair")`; all folders are removed when the process ends.
+2076: - The four sets, the header of the day pair and `edited` are tested only here, and the later tasks are their first users.
+2077: - None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: nothing reads the files.
+2078: - Nothing here needs the network, a key or a model, and the scripts and the helper import the standard library only.
+2079: 

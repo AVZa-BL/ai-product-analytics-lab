@@ -1,0 +1,10 @@
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:234:if#477 7 failed | 7 failed, 46 passed in 37.47s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:448:cmp#2310 20 failed | 20 failed, 33 passed in 37.12s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:334:cmp#2590 3 failed | 3 failed, 50 passed in 42.58s
+SURVIVED src/analyst_iv_diagnose/cohorts.py:238:const#956 0 failed | 53 passed in 39.67s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:128:const#3360 5 failed | 5 failed, 48 passed in 46.31s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:451:cmp#2747 20 failed | 20 failed, 33 passed in 50.29s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:342:const#2947 3 failed | 3 failed, 50 passed in 47.53s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:451:cmp#2746 6 failed | 6 failed, 47 passed in 48.03s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:316:if#552 6 failed | 6 failed, 47 passed in 44.59s
+CAUGHT   src/analyst_iv_diagnose/cohorts.py:109:cmp#3108 32 failed | 32 failed, 21 passed in 39.38s

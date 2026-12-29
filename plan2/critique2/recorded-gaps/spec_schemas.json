@@ -1,0 +1,102 @@
+[
+ {
+  "name": "S1 checker returns no problems",
+  "file": "tests/schemas.py",
+  "old": "    return problems\n\n\ndef assert_api_schema",
+  "new": "    return []\n\n\ndef assert_api_schema",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S2 KEYWORDS gains minItems/pattern/anyOf",
+  "file": "tests/schemas.py",
+  "old": "KEYWORDS = (\"type\", \"properties\", \"required\", \"items\", \"enum\", \"additionalProperties\")",
+  "new": "KEYWORDS = (\"type\", \"properties\", \"required\", \"items\", \"enum\", \"additionalProperties\", \"minItems\", \"pattern\", \"anyOf\")",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S3 TYPES gains null",
+  "file": "tests/schemas.py",
+  "old": "TYPES = (\"object\", \"array\", \"string\", \"integer\", \"number\", \"boolean\")",
+  "new": "TYPES = (\"object\", \"array\", \"string\", \"integer\", \"number\", \"boolean\", \"null\")",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S4 enum strings not checked",
+  "file": "tests/schemas.py",
+  "old": "if enum is not None and not all(",
+  "new": "if False and not all(",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S5 additionalProperties not required",
+  "file": "tests/schemas.py",
+  "old": "if schema.get(\"additionalProperties\") is not False:",
+  "new": "if False:",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S6 every-property-required not checked",
+  "file": "tests/schemas.py",
+  "old": "if sorted(schema.get(\"required\", [])) != sorted(properties):",
+  "new": "if False:",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S7 forbidden names empty",
+  "file": "tests/schemas.py",
+  "old": "FORBIDDEN_NAMES = (\"reasoning\", \"thinking\", \"trace\")",
+  "new": "FORBIDDEN_NAMES = ()",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S8 arrays not descended",
+  "file": "tests/schemas.py",
+  "old": "elif kind == \"array\":",
+  "new": "elif False:",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S9 properties not descended",
+  "file": "tests/schemas.py",
+  "old": "problems += api_schema_problems(sub_schema, f\"{where}.{name}\")",
+  "new": "pass",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ },
+ {
+  "name": "S10 assert does nothing",
+  "file": "tests/schemas.py",
+  "old": "assert not problems,",
+  "new": "assert True or not problems,",
+  "tests": [
+   "tests/test_draft.py",
+   "tests/test_premise.py"
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+--- analyst-iv-diagnose/tests/test_report_sections.py@T34
++++ analyst-iv-diagnose/tests/test_report_sections.py@T35
+@@ -351,10 +351,4 @@
+             "cannot_say (the scope's share was not read); entries read: {crossed}",
+             id="a-crossed-cell-has-no-share-of-the-base",
+-        ),
+-        pytest.param(
+-            IOS,
+-            "new_players_move_with_movement",
+-            "cannot_say (new players were not read); entries read: none",
+-            id="a-prediction-that-needs-entries-that-are-not-written",
+         ),
+         pytest.param(

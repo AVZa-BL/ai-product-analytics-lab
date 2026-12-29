@@ -1,0 +1,91 @@
+--- analyst-iv-diagnose/tests/test_report_sections.py@T27
++++ analyst-iv-diagnose/tests/test_report_sections.py@T28
+@@ -25,5 +25,10 @@
+ from analyst_iv_diagnose.problems import Problem
+ from analyst_iv_diagnose.report import Diagnosis, missing_blockers, render_json, render_markdown
+-from analyst_iv_diagnose.tables import blocker_line, mapping_block, support_line
++from analyst_iv_diagnose.tables import (
++    blocker_line,
++    free_text_notice,
++    mapping_block,
++    support_line,
++)
+ from tests.rules_harness import fixture, id_of
+ from tests.test_report import (
+@@ -44,4 +49,5 @@
+     "## Data checks",
+     "## Parameters",
++    "## Premise",
+     "## What moved",
+     "## Outside the usual range?",
+@@ -152,5 +158,5 @@
+     ("name", "title", "after"),
+     [
+-        pytest.param("premise", "Premise", "Parameters", id="premise"),
++        pytest.param("premise", "Premise", None, id="premise"),
+         pytest.param("what_moved", "What moved", None, id="what-moved"),
+         pytest.param("range", "Outside the usual range?", None, id="range"),
+@@ -206,13 +212,13 @@
+ 
+     assert headings(markdown) == [
+-        *BASELINE[:4],
+-        "## Premise",
+-        *BASELINE[4:8],
++        *BASELINE[:9],
+         "## Reasons",
+         "## Conclusions",
+         "## Recommendations",
+-        *BASELINE[8:],
++        *BASELINE[9:],
+     ]
+     assert section(markdown, "Premise") == [
++        *section(plain, "Premise"),
++        "",
+         "- S1 (describes): The brief and the change agree.",
+         f"  - {at['agrees']} [computed] size agrees: yes: the brief's 8% and the computed -7.99% "
+@@ -296,15 +302,18 @@
+ 
+     assert [line for line in section(markdown, "Recommendations") if line] == [
+-        f"- S{n} (acts): Do {action}."
+-        for n, action in (
+-            (3, "provide_data"),
+-            (8, "rerun_when_complete"),
+-            (7, "fix_tracking"),
+-            (4, "monitor"),
+-            (2, "investigate"),
+-            (5, "investigate"),
+-            (6, "run_check"),
+-            (1, "product_action"),
+-        )
++        *(
++            f"- S{n} (acts): Do {action}."
++            for n, action in (
++                (3, "provide_data"),
++                (8, "rerun_when_complete"),
++                (7, "fix_tracking"),
++                (4, "monitor"),
++                (2, "investigate"),
++                (5, "investigate"),
++                (6, "run_check"),
++                (1, "product_action"),
++            )
++        ),
++        f"  {free_text_notice()}",  # the free-text action alone is followed by the notice
+     ]
+ 
+@@ -391,5 +400,7 @@
+     )
+ 
+-    reasons = section(printed(case, *kept, gates=replace(case.gates, events=(gate,))), "Reasons")
++    held = replace(case.gates, events=(gate, *case.gates.events[1:]))  # ev1 is the hand-made one
++
++    reasons = section(printed(case, *kept, gates=held), "Reasons")
+ 
+     assert reasons == [
+@@ -627,5 +638,5 @@
+         [METRIC],
+         ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
+-        ["provide_data", "investigate"],
++        ["provide_data", "investigate", "run_check", "product_action"],
+     )
+ 

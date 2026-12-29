@@ -1,0 +1,8 @@
+20878: **Limits.**
+20879: - Not built here: the rank entry, the base-window check, the looks and `series_range`, which call `find_onset` (the next task), the null rates printed beside every onset, and the relations, candidates and gate that read an onset (later tasks).
+20880: - Where the contract is silent this task took a default: a history in which any of the 42 days is missing gives `none` with 0 days checked, and not an error (the data check `rows_complete` is what reports a hole); a longer history is read only as far as the rule needs; and `find_onset` does not look at the basis, so that the contract's rule that a day pair has no onset (contract 4.3) is the caller's, and a pair of one-day windows given to it would be read as the eight days between the base day and the current day, which no test tries.
+20881: - The null rates of the rule on random series (contract 4.3: 20.0% and 23.8% for a fall fixed in advance, 26.3% and 37.7% for a series of a change-log scope, 38.7% and 62.1% for the headline) come from the simulation reported there (1,000,000 series each) and were not measured again; nothing here pins them, and the rule is tried only on the hand-built series and on the case's.
+20882: - Not tried: a `k_weeks` other than 3 and 4; a series with days of 0; a real export, of which the project has none.
+20883: - None of the contract's 165 example sentences and none of its 9 battery rows can pass yet: nothing here prints a figure.
+20884: - Nothing here needs the network, a key or a model. `rank.py` imports the parameters (T03) and the windows (T04), and nothing else of the package or of slice 1. The changes of Step 5 are hand-made and not exhaustive.
+20885: 

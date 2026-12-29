@@ -1,0 +1,9 @@
+--- analyst-iv-diagnose/tests/test_claims_b.py@T21
++++ analyst-iv-diagnose/tests/test_claims_b.py@T30
+@@ -103,5 +103,5 @@
+         "verdict": (("D14", "D15"), 42),
+         "direction": (("D6",), 21),
+-        "share_coincidence": (("D9", "D13"), 7),
++        "share_coincidence": (("D9", "D13"), 12),
+         "closed_world": (("D12",), 95),
+         "premise_agreement": (("D18",), 10),

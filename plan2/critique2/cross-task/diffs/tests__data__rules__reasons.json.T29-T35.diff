@@ -1,0 +1,33 @@
+--- analyst-iv-diagnose/tests/data/rules/reasons.json@T29
++++ analyst-iv-diagnose/tests/data/rules/reasons.json@T35
+@@ -501,15 +501,19 @@
+     "section": "recommendations",
+     "kind": "hypothesis",
+-    "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data, definition or tracking change and players tie-out could not be checked, and retention was not read.",
+-    "cites": [
+-      "event|ev=\"ev5\"|stat=\"description\"",
+-      "gate|ev=\"ev5\"|stat=\"state\"",
+-      "gate|ev=\"ev5\"|stat=\"unread\"",
+-      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
+-      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
+-      "parameters|name=\"L\"|stat=\"value\"",
+-      "coverage|stat=\"caveat\"",
+-      "parameters|name=\"share_percent\"|stat=\"list\"",
+-      "parameters|name=\"duration_weeks\"|stat=\"list\""
++    "text": "Run a holdout of iOS 3.4 for 10% of new iOS players for 2 weeks; iOS installs fell 49.40% and were below the same weekday of the base week on 7 of the 7 days, first on 2026-11-23; other listed events within 14 days of the onset: 3, 2 of them in its scope; the log may be incomplete; partial window, late-arriving data and definition or tracking change could not be checked, and the retention contrast has too few comparable cohort days.",
++    "cites": [
++      "event|ev=\"ev5\"|stat=\"description\"",
++      "gate|ev=\"ev5\"|stat=\"state\"",
++      "gate|ev=\"ev5\"|stat=\"unread\"",
++      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps\"",
++      "relation|metric=\"Daily active players\"|win=\"W1\"|seg=\"platform=iOS\"|ev=\"ev5\"|stat=\"overlaps_in_scope\"",
++      "parameters|name=\"L\"|stat=\"value\"",
++      "coverage|stat=\"caveat\"",
++      "parameters|name=\"share_percent\"|stat=\"list\"",
++      "parameters|name=\"duration_weeks\"|stat=\"list\"",
++      "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"change_pct\"",
++      "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"days_below_base\"",
++      "installs|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"first_day_below_base\"",
++      "window|win=\"W1\"|stat=\"length_days\""
+     ],
+     "metric": "Daily active players",

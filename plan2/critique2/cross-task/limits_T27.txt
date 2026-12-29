@@ -1,0 +1,9 @@
+60880: **Limits.**
+60881: - A rate headline that is beyond all earlier changes was not run with a log: the clause that keeps its relations and candidates out is written from contract 4.9 and no test refuses its removal, and a retention headline is not reached by a run yet, so its blocker was tried only from a header edited to say so.
+60882: - An event whose scope names two dimensions was not run through the pipeline: its series range is not written and it is read on the total, which only the functions of T26 were tried on; a log of 30 events and a ledger near the limit of 400,000 characters were not run either.
+60883: - `experiment_ramp_overlaps` reads "overlaps the onset" as the ramp being in the candidate window (the relation says `in_window`), so a ramp that meets the overlap window but not the candidate window gives no blocker; this reading was not compared with another.
+60884: - A relation's onset is searched in the direction of the headline's change and a series range's in the series' own direction (contract 4.3); a series that moved the other way was tried only on the case's Android series, which rose and has no fall.
+60885: - Each logged event enters the gates as one that is not read: no condition, rival or fit is read, nothing is offered, and no sentence of the contract that cites a gate can be run on the case yet.
+60886: - The order between the range entries of the series that events name and ranges given to the run for another reason (the installs) was not tried, since none exists yet.
+60887: - The changes of Step 5 are hand-made and not exhaustive.
+60888: 

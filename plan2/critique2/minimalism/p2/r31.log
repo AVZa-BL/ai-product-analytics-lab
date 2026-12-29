@@ -1,0 +1,6 @@
+0 SURVIVED players: a missing column is not refused | 4160 passed in 280.46s (0:04:40)
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/critique2/minimalism/p2/harness.py", line 35, in <module>
+    res[str(i)] = {'desc': m['desc'], 'status': st, 'by': (failed or errors or [txt.strip().splitlines()[-1]])[0][:160], 'secs': round(time.time() - t0)}
+                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range

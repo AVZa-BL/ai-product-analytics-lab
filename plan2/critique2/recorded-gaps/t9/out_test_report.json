@@ -1,0 +1,177 @@
+{
+ "src/analyst_iv_diagnose/report.py:287:boolop#992": {
+  "failed": [
+   "tests/test_report.py::test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+   "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[live]",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[replayed]",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-retention-table-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[both-were-read-and-so-was-the-premise]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-header-has-no-such-keys]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[a-brief-was-given-and-no-model-ran]",
+   "tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+   "tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-blocker]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-file-and-no-note]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-split]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-movement]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[no-model]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[live]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[replayed]",
+   "tests/test_report.py::test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[links-and-images]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[html]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backticks]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[table-bar]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[newline]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[lone-surrogate]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[emphasis]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backslash]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bare-url]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[character-references]",
+   "tests/test_report.py::test_the_final_text_of_the_case_holds_every_blocker_line_and_the_check_names_one_it_lacks",
+   "tests/test_report.py::test_results_are_not_replaced_without_force",
+   "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+   "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[after-the-removal]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[rendering-old-results-and-force]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-write-old-results-and-force]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-rename-new-folder]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-rename-old-results-and-force]"
+  ],
+  "rc": 1,
+  "tail": "44 failed, 20 passed in 19.66s"
+ },
+ "src/analyst_iv_diagnose/report.py:316:cmp#579": {
+  "failed": [
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-retention-table-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+   "tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]"
+  ],
+  "rc": 1,
+  "tail": "4 failed, 60 passed in 17.88s"
+ },
+ "src/analyst_iv_diagnose/report.py:254:boolop#3383": {
+  "failed": [],
+  "rc": 0,
+  "tail": "64 passed in 20.61s"
+ },
+ "src/analyst_iv_diagnose/report.py:549:const#1304": {
+  "failed": [],
+  "rc": 0,
+  "tail": "64 passed in 18.88s"
+ },
+ "src/analyst_iv_diagnose/report.py:540:cmp#2523": {
+  "failed": [
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[every-line-is-held]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[one-line-is-not]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[in-their-order]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[naming]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[a-line-that-goes-on]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[spaces-around-the-line]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[spaces-around-the-line-to-hold]",
+   "tests/test_report.py::test_a_line_is_held_only_when_a_line_of_the_text_is_that_line[a-separator-is-no-break]",
+   "tests/test_report.py::test_the_final_text_of_the_case_holds_every_blocker_line_and_the_check_names_one_it_lacks"
+  ],
+  "rc": 1,
+  "tail": "9 failed, 55 passed in 21.77s"
+ },
+ "src/analyst_iv_diagnose/report.py:319:cmp#1670": {
+  "failed": [
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-retention-table-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[both-were-read-and-so-was-the-premise]"
+  ],
+  "rc": 1,
+  "tail": "4 failed, 60 passed in 19.21s"
+ },
+ "src/analyst_iv_diagnose/report.py:263:if#217": {
+  "failed": [
+   "tests/test_report.py::test_the_tables_of_the_case_come_under_their_headings_in_the_order_of_the_report",
+   "tests/test_report.py::test_the_report_opens_with_the_metric_the_status_and_the_inputs_with_their_hashes",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[live]",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[replayed]",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[two-sentences-dropped]",
+   "tests/test_report.py::test_the_headline_says_the_status_and_the_kind_of_run[stopped]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-retention-table-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[both-were-read-and-so-was-the-premise]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-header-has-no-such-keys]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[a-brief-was-given-and-no-model-ran]",
+   "tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[the-header-is-not-complete]",
+   "tests/test_report.py::test_a_run_that_stopped_for_answers_prints_what_is_known_and_the_questions[a-window-is-not-a-week]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-blocker]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-file-and-no-note]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-split]",
+   "tests/test_report.py::test_a_section_is_written_only_when_it_has_something_to_put_in_it[no-movement]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[no-model]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[live]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[replayed]",
+   "tests/test_report.py::test_the_provenance_names_the_two_versions_and_where_the_answers_came_from[stopped]",
+   "tests/test_report.py::test_every_attempt_is_a_line_of_the_provenance_and_its_raw_answer_is_kept_in_the_json",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[block-markers]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[links-and-images]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[html]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backticks]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[table-bar]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[newline]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[control-zero-width-and-blank-looking]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[lone-surrogate]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[emphasis]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[backslash]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[bare-url]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[www-host]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[email-address]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[dollar-math]",
+   "tests/test_report.py::test_hostile_text_cannot_make_structure_or_make_a_file_unwritable[character-references]",
+   "tests/test_report.py::test_the_final_text_of_the_case_holds_every_blocker_line_and_the_check_names_one_it_lacks",
+   "tests/test_report.py::test_results_are_not_replaced_without_force",
+   "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[before-the-run]",
+   "tests/test_report.py::test_a_link_at_the_name_of_a_temporary_file_is_never_written_through[after-the-removal]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[rendering-new-folder]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[rendering-old-results-and-force]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-write-new-folder]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-write-old-results-and-force]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-rename-new-folder]",
+   "tests/test_report.py::test_a_report_that_cannot_be_made_or_written_leaves_no_temporary_file_behind[second-rename-old-results-and-force]"
+  ],
+  "rc": 1,
+  "tail": "48 failed, 16 passed in 21.01s"
+ },
+ "src/analyst_iv_diagnose/report.py:394:if#281": {
+  "failed": [
+   "tests/test_report.py::test_the_json_holds_what_the_report_says"
+  ],
+  "rc": 1,
+  "tail": "1 failed, 63 passed in 19.31s"
+ },
+ "src/analyst_iv_diagnose/report.py:523:const#1933": {
+  "failed": [
+   "tests/test_report.py::test_the_json_has_the_keys_of_the_contract_in_order"
+  ],
+  "rc": 1,
+  "tail": "1 failed, 63 passed in 23.32s"
+ },
+ "src/analyst_iv_diagnose/report.py:319:if#581": {
+  "failed": [
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-keys-of-the-case-name-files-that-were-not-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-retention-table-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-players-file-was-read]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[both-were-read-and-so-was-the-premise]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[the-header-has-no-such-keys]",
+   "tests/test_report.py::test_the_mapping_says_what_the_run_did_not_use_and_the_state_of_the_premise[a-brief-was-given-and-no-model-ran]"
+  ],
+  "rc": 1,
+  "tail": "6 failed, 58 passed in 18.17s"
+ }
+}

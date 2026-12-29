@@ -1,0 +1,10 @@
+test_verify_figures src/analyst_iv_diagnose/verify_figures.py
+test_report src/analyst_iv_diagnose/report.py
+test_report_sections src/analyst_iv_diagnose/report.py
+test_cohorts src/analyst_iv_diagnose/cohorts.py
+test_retention_pipeline src/analyst_iv_diagnose/cohorts.py
+test_gate_states src/analyst_iv_diagnose/gates.py
+test_draft src/analyst_iv_diagnose/draft.py
+test_rank src/analyst_iv_diagnose/rank.py
+test_verify_claims src/analyst_iv_diagnose/verify_claims.py
+test_figures src/analyst_iv_diagnose/figures.py

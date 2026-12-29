@@ -1,0 +1,357 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py@T32
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py@T35
+@@ -12,4 +12,5 @@
+ from dataclasses import dataclass
+ from datetime import date, timedelta
++from decimal import ROUND_HALF_UP, Decimal
+ from fractions import Fraction
+ from typing import Final, Literal
+@@ -63,11 +64,14 @@
+ NEW_PLAYERS_NOT_READ: Final = "new players were not read"
+ UNDER_MOVE_FLOOR: Final = "installs changed by less than the move floor"
++TOO_FEW_DAYS: Final = "the retention contrast has too few comparable cohort days"
++NOT_EXCLUDED: Final = "the retention contrast does not exclude zero"
++NOT_A_COLUMN: Final = "the scope is not a segment column of the retention table"
+ # The seven phrases a cannot_say fit may carry; `none` has no phrase.
+ UNREAD_PHRASES: Final[tuple[str, ...]] = (
+     SHARE_NOT_READ,
+     RETENTION_NOT_READ,
+-    "the retention contrast has too few comparable cohort days",
+-    "the retention contrast does not exclude zero",
+-    "the scope is not a segment column of the retention table",
++    TOO_FEW_DAYS,
++    NOT_EXCLUDED,
++    NOT_A_COLUMN,
+     NEW_PLAYERS_NOT_READ,
+     UNDER_MOVE_FLOOR,
+@@ -196,10 +200,4 @@
+ )
+ _PAUSE: Final = re.compile(r"\b(?:" + "|".join(PAUSE_WORDS) + r")\b", re.IGNORECASE)
+-# What a prediction reads as while the entries it needs are not written.
+-_NOT_READ: Final[Mapping[Predicts, str]] = {
+-    "segment_holds_movement": SHARE_NOT_READ,
+-    "rate_moves_with_movement": RETENTION_NOT_READ,
+-    "new_players_move_with_movement": NEW_PLAYERS_NOT_READ,
+-}
+ 
+ 
+@@ -266,13 +264,21 @@
+ 
+ 
++_DAYS_OF_INSTALLS: Final = re.compile(
++    r", (below|above) the base week on \d+ of \d+ days, first on "
++)
++
++
+ def fit_reading(read: Fit) -> str:
+     """The state of a fit and, in brackets, what the entries read or the phrase that names what
+-    was not read."""
+-    return read.state + (f" ({read.detail})" if read.detail else "")
++    was not read; the installs of the final text say when they first moved, not on how many days
++    (the gate line says both)."""
++    brief = _DAYS_OF_INSTALLS.sub(r", first \1 the base week on ", read.detail)
++    return read.state + (f" ({brief})" if brief else "")
+ 
+ 
+ def fit_words(read: Fit) -> str:
+-    """A fit as the gate line and the named-cause row say it: the prediction, then its reading."""
+-    return f"{read.predicts} {fit_reading(read)}"
++    """A fit as the gate line and the named-cause row say it: the prediction, then its reading in
++    full."""
++    return f"{read.predicts} {read.state}" + (f" ({read.detail})" if read.detail else "")
+ 
+ 
+@@ -287,7 +293,8 @@
+     """Read the entries a prediction names; one it cannot read is cannot_say with its phrase.
+ 
+-    `scope` is the segment as the split entries write it, `platform=iOS`. Only the shares are read
+-    so far, those of a segment and those of an event's relation: the retention contrast, the
+-    installs and the new players are not written, and what needs them is not read.
++    `scope` is the segment as the split entries write it, `platform=iOS`. The shares are those of a
++    segment and of an event's relation, the rate is the retention contrast of an event, the rate
++    change of a segment or, for a headline that is a rate, its rate term, and the new players are
++    the installs of the scope, else the lifecycle's.
+     """
+     if predicts == "none":
+@@ -309,5 +316,5 @@
+     if predicts == "new_players_move_with_movement":
+         return _read_new_players(ledger, scope)
+-    return _cannot_say(predicts, scope, _NOT_READ[predicts])
++    return _read_rate(ledger, scope, event)
+ 
+ 
+@@ -431,6 +438,6 @@
+ 
+ 
+-# The entries the fit of the new players reads, by the name it gives them: the percent that is
+-# printed, the two counts it is made from, and the headline's own percent.
++# The entries the fit of the new players reads from the lifecycle, by the name it gives them: the
++# percent that is printed, the two counts it is made from, and the headline's own percent.
+ _NEW_PLAYERS: Final = {
+     ("lifecycle", "new_change_pct"): "change",
+@@ -439,13 +446,56 @@
+     ("movement", "change_pct"): "moved",
+ }
++# The headline's change in the current window, in the order of what the movement says of it.
++_NET_CHANGE: Final = ("change_pct", "change", "change_pp")
++
++
++def _find(ledger: Ledger, family: str, **keys: str) -> Entry | None:
++    """The published entry of a family whose location holds these keys, the first in the ledger."""
++    for entry in ledger:
++        if family_of(entry.location) == family and _published(entry) is not None:
++            found = parse(entry.location).keys
++            if all(found.get(key) == value for key, value in keys.items()):
++                return entry
++    return None
++
++
++def _net_change(ledger: Ledger) -> Entry | None:
++    """The movement of the headline in the current window: its percent, else its change, else its
++    change in points, which a ratio or a retention headline has and an additive one has not."""
++    for stat in _NET_CHANGE:
++        found = _find(ledger, "movement", win="W1", seg="all", stat=stat)
++        if found is not None:
++            return found
++    return None
++
++
++def _label(scope: str) -> str:
++    """`iOS` for `platform=iOS`, and `all`."""
++    return scope.partition("=")[2] or scope
++
++
++def _signed(text: str) -> str:
++    return text if text.startswith("-") else f"+{text}"
+ 
+ 
+ def _read_new_players(ledger: Ledger, scope: str) -> Fit:
+-    """New players move with the movement when the new players of the current window changed, from
+-    the previous transition, by at least the move floor in the direction of the headline. The
+-    floor is decided on the two counts, which are exact, not on the percent printed from them,
+-    which is rounded: a fall of 9.996% is printed -10.00 and is under the floor. The players file
+-    has no segment, so only the whole is read."""
++    """New players move with the movement when the installs of the scope changed, from the base
++    window, by at least the move floor in the direction of the headline; without installs, for the
++    whole, when the new players of the current window changed, from the previous transition, by at
++    least the move floor in that direction. The lifecycle's floor is decided on its two counts,
++    which are exact, not on the percent printed from them, which is rounded: a fall of 9.996% is
++    printed -10.00 and is under the floor. The players file has no segment."""
+     predicts: Predicts = "new_players_move_with_movement"
++    installs = {
++        parse(entry.location).keys["stat"]: entry
++        for entry in ledger
++        if family_of(entry.location) == "installs"
++        and _published(entry) is not None
++        and parse(entry.location).keys["win"] == "W1"
++        and parse(entry.location).keys["seg"] == scope
++    }
++    net, change = _net_change(ledger), installs.get("change_pct")
++    if net is not None and change is not None:
++        return _read_installs(ledger, scope, installs, change, net)
+     found: dict[str, Entry | None] = dict.fromkeys(_NEW_PLAYERS.values())
+     for entry in ledger if scope == "all" else ():
+@@ -475,7 +525,193 @@
+ 
+ 
+-def _split_of(ledger: Ledger, scope: str) -> dict[str, Entry]:
+-    """The published entries of the headline's own split of one segment in the current window,
+-    by statistic: the split of the base window and the split of a retention age are other series."""
++def _read_installs(
++    ledger: Ledger, scope: str, installs: dict[str, Entry], change: Entry, net: Entry
++) -> Fit:
++    """The installs of the scope against the movement: the floor is on the percent that the
++    entry prints. The words say on how many days, and from which day, the installs were below (or
++    above) the base week when the entries give them."""
++    predicts: Predicts = "new_players_move_with_movement"
++    percent = Fraction(change.text)
++    reads = (net.id, change.id)
++    if abs(percent) < MOVE_FLOOR * 100:  # the entry is in percent, the floor is a fraction
++        return _cannot_say(predicts, scope, UNDER_MOVE_FLOOR, reads)
++    side = "below" if percent < 0 else "above"
++    head = f"{_label(scope)} installs {_signed(change.text)}%"
++    words = head
++    first, days = installs.get(f"first_day_{side}_base"), installs.get(f"days_{side}_base")
++    length = _find(ledger, "window", win="W1", stat="length_days")
++    if first is not None and first.text[:1].isdigit() and days is not None and length is not None:
++        reads += (first.id, days.id, length.id)
++        count = f"{days.text} of {length.text} days"
++        words = f"{head}, {side} the base week on {count}, first on {first.text}"
++    return Fit(
++        predicts=predicts,
++        state="fits" if percent * Fraction(net.text) > 0 else "does_not_fit",
++        unread=None,
++        reads=reads,
++        scope=scope,
++        detail=words,
++    )
++
++
++# ----------------------------------------------------------------------------- the rate
++
++
++def contrast_unread(ledger: Ledger, scope: str) -> str:
++    """Why a scope has no retention contrast: no retention table, a scope that the table has no
++    rows for, or (a table that has them) too few comparable cohort days."""
++    rows = {
++        parse(entry.location).keys["seg"]
++        for entry in ledger
++        if family_of(entry.location) == "retention"
++    }
++    if not rows:
++        return RETENTION_NOT_READ
++    return TOO_FEW_DAYS if scope in rows else NOT_A_COLUMN
++
++
++def _pp(text: str) -> str:
++    """A change in points, from the fraction of 1 the entry holds: 0.029156 is `+2.92`. Rounded
++    half up, as the entries are, and a zero has no sign."""
++    points = (Decimal(text) * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
++    return f"{points:+.2f}" if points else "0.00"
++
++
++def _level(text: str) -> str:
++    return f"{Decimal(text).normalize():f}"
++
++
++def _first_age(ledger: Ledger) -> str | None:
++    """The age of the first movement of a retention rate in the current window: the headline's, or
++    the first declared age that was compared."""
++    for entry in ledger:
++        if family_of(entry.location) == "movement":
++            keys = parse(entry.location).keys
++            if keys["win"] == "W1" and keys["seg"] == "all" and "age" in keys:
++                return keys["age"]
++    return None
++
++
++def _read_rate(ledger: Ledger, scope: str, event: str | None) -> Fit:
++    """`rate_moves_with_movement`: an event is read from its contrast; a segment, for a headline
++    that is a count, from its rate change and the interval of its cell; a segment, for a headline
++    that is a rate (its movement is in points), from its rate term."""
++    predicts: Predicts = "rate_moves_with_movement"
++    net = _net_change(ledger)
++    if net is None:
++        return _cannot_say(predicts, scope, contrast_unread(ledger, scope))
++    if event is not None:
++        return _read_contrast(ledger, scope, event, net)
++    stat = parse(net.location).keys["stat"]
++    if stat == "change_pp":
++        return _read_rate_term(ledger, scope, net)
++    return _read_segment_rate(ledger, scope, net)
++
++
++def _decide(
++    scope: str, net: Entry, change: Entry, low: Entry, high: Entry, detail: str, *, settled: bool
++) -> Fit:
++    """The point estimate decides: the opposite sign of the movement does not fit, whatever the
++    interval; the same sign with an interval that excludes zero, in a settled cell, is the same
++    sign and its size is not read; the rest cannot say."""
++    predicts: Predicts = "rate_moves_with_movement"
++    reads = tuple(entry.id for entry in (net, change, low, high))
++    sign = Fraction(change.text) * Fraction(net.text)
++    excludes = Fraction(low.text) > 0 or Fraction(high.text) < 0
++    if sign > 0 and excludes and settled:
++        state: FitState = "same sign, size not read"
++    elif sign < 0:
++        state = "does_not_fit"
++    else:
++        return _cannot_say(predicts, scope, NOT_EXCLUDED, reads)
++    return Fit(predicts=predicts, state=state, unread=None, reads=reads, scope=scope, detail=detail)
++
++
++def _read_contrast(ledger: Ledger, scope: str, event: str, net: Entry) -> Fit:
++    """The retention of the cohorts from the event's start against those of the days before, over
++    whole weeks, as the event's `contrast` entries say it."""
++    found = {
++        parse(entry.location).keys["stat"]: entry
++        for entry in ledger
++        if family_of(entry.location) == "contrast"
++        and _published(entry) is not None
++        and parse(entry.location).keys["ev"] == event
++    }
++    start = _find(ledger, "event", ev=event, stat="start")
++    needed = {
++        "rate_before",
++        "rate_from",
++        "change_pp",
++        "low",
++        "high",
++        "interval_level",
++        "days_each_side",
++    }
++    if start is None or not needed <= found.keys():
++        return _cannot_say("rate_moves_with_movement", scope, contrast_unread(ledger, scope))
++    days = int(found["days_each_side"].text)
++    last = date.fromisoformat(start.text) + timedelta(days=days - 1)
++    detail = (
++        f"{_label(scope)} cohorts {start.text}..{last}: {found['rate_from'].text}% against "
++        f"{found['rate_before'].text}% in the {days} days before, {_pp(found['change_pp'].text)} "
++        f"pp, {_level(found['interval_level'].text)}% interval {_pp(found['low'].text)} to "
++        f"{_pp(found['high'].text)} pp"
++    )
++    return _decide(
++        scope, net, found["change_pp"], found["low"], found["high"], detail, settled=True
++    )
++
++
++def _read_segment_rate(ledger: Ledger, scope: str, net: Entry) -> Fit:
++    """The rate change of a segment at the first age, from its split (the total's from the movement
++    of the age), and the Newcombe interval of its retention cell in the current window."""
++    predicts: Predicts = "rate_moves_with_movement"
++    age = _first_age(ledger)
++    if age is None:
++        return _cannot_say(predicts, scope, contrast_unread(ledger, scope))
++    cell = {"win": "W1", "seg": scope, "age": age}
++    if scope == "all":
++        change = _find(ledger, "movement", **cell, stat="change_pp")
++    else:
++        change = _split_of(ledger, scope, age).get("rate_change_pp")
++    state, low, high, level = (
++        _find(ledger, "retention", **cell, stat=stat)
++        for stat in ("cell_state", "newcombe_low", "newcombe_high", "interval_level")
++    )
++    if change is None or state is None or low is None or high is None or level is None:
++        return _cannot_say(predicts, scope, contrast_unread(ledger, scope))
++    detail = (
++        f"{_label(scope)} D{age} retention {_pp(change.text)} pp, {_level(level.text)}% interval "
++        f"{_pp(low.text)} to {_pp(high.text)} pp"
++    )
++    return _decide(scope, net, change, low, high, detail, settled=state.text == "observable")
++
++
++def _read_rate_term(ledger: Ledger, scope: str, net: Entry) -> Fit:
++    """The rate term of a segment against the net change in points: of the movement's sign and at
++    least the share floor of it is the same sign, of the opposite sign and as large does not fit."""
++    predicts: Predicts = "rate_moves_with_movement"
++    term = _split_of(ledger, scope, parse(net.location).keys.get("age")).get("rate_term_pp")
++    if term is None:
++        return _cannot_say(predicts, scope, SHARE_NOT_READ)
++    reads = (net.id, term.id)
++    size = Fraction(term.text)
++    if abs(size) < SHARE_FLOOR * abs(Fraction(net.text)):
++        return _cannot_say(predicts, scope, SHARE_NOT_READ, reads)
++    detail = f"{_label(scope)} rate term {_pp(term.text)} pp of the net change {_pp(net.text)} pp"
++    return Fit(
++        predicts=predicts,
++        state="same sign, size not read" if size * Fraction(net.text) > 0 else "does_not_fit",
++        unread=None,
++        reads=reads,
++        scope=scope,
++        detail=detail,
++    )
++
++
++def _split_of(ledger: Ledger, scope: str, age: str | None = None) -> dict[str, Entry]:
++    """The published entries of the split of one segment in the current window, by statistic: the
++    headline's own, or (with an age) that of a retention age; the split of the base window and the
++    splits of the other ages are other series."""
+     found: dict[str, Entry] = {}
+     for entry in ledger:
+@@ -483,5 +719,5 @@
+             continue
+         keys = parse(entry.location).keys
+-        if keys["win"] == "W1" and keys["seg"] == scope and "age" not in keys:
++        if keys["win"] == "W1" and keys["seg"] == scope and keys.get("age") == age:
+             found[keys["stat"]] = entry
+     return found

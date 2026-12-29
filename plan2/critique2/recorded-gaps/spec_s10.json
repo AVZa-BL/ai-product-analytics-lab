@@ -1,0 +1,1 @@
+[{"name": "S10 assert does nothing", "file": "tests/schemas.py", "old": "assert not problems,", "new": "assert True or not problems,", "tests": ["tests/test_schemas_guard.py"], "extra": ["test_schemas_guard.py"]}]

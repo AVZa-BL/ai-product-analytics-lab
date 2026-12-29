@@ -1,0 +1,105 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T12
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py@T14
+@@ -94,4 +94,44 @@
+     "contribution_pp": "contribution (x100 = pp)",
+ }
++# The columns of the range table: an additive headline's, and a rate's.
++_RANGE_HEADS: Final[Mapping[str, str]] = {
++    "current": "change %",
++    "n": "earlier changes",
++    "p_min": "smallest p",
++    "median": "median %",
++    "min": "min %",
++    "max": "max %",
++    "position": "position",
++}
++_RANGE_RATE_HEADS: Final[Mapping[str, str]] = {
++    "current": "change (x100 = pp)",
++    "n": "earlier changes",
++    "p_min": "smallest p",
++    "median": "median (x100 = pp)",
++    "min": "min (x100 = pp)",
++    "max": "max (x100 = pp)",
++    "position": "position",
++}
++RANGE_NOTE: Final[str] = (
++    "The median is that of all the changes, the current one included; min and max are those of"
++    " the earlier changes. The smallest p is 1 / (earlier changes + 1), the least that the check"
++    " can give for exchangeable changes: it is not a false-alarm rate."
++)
++# What is printed beside an onset: the shares of series with no change that have one, for a fall
++# fixed in advance, for a series of a change-log scope and for a change beyond all earlier
++# changes, each for independent daily values and for a level that walks; then what an onset is.
++_ONSET_RATES: Final[tuple[str, ...]] = (
++    "In series with no change at all (98 days of independent daily values with 3% noise, or of a"
++    " level that walks 1% a day under the same noise; 1,000,000 series each) an onset exists in"
++    " the shares below, the first of each pair for independent values and the second for the"
++    " walking level:",
++    "- a fall fixed in advance: 20.0% and 23.8%",
++    "- a series of a change-log scope, in the direction of its change: 26.3% and 37.7%",
++)
++_HEADLINE_RATE: Final[str] = (
++    "- a change beyond all 12 earlier changes: 38.7% and 62.1%, more with more earlier changes"
++    " (34% and 45% with 4, 41% and 72% with 25, 44% and 78% with 51); this run has {n}"
++)
++ONSET_SENTENCE: Final[str] = "An onset is a timing aid, never a test."
+ 
+ # ----------------------------------------------------------------------------- escaping
+@@ -340,4 +380,46 @@
+         rows.append([escape_prose(metric), _WINDOW_WORDS[win], *cells])
+     return _table(["metric", "window", *heads.values()], rows)
++
++
++def range_table(ledger: Ledger) -> list[str]:
++    """The `range` entries: a row for each series and window, in the columns of a rate (the change
++    in percentage points) when the ledger holds a change in points, else of an additive headline,
++    and how to read them. Empty when the run has no range."""
++    found = _index(ledger)
++    rate = any(keys["stat"] == "change_pp" for _, keys in _entries_of(ledger, "movement"))
++    heads = _RANGE_RATE_HEADS if rate else _RANGE_HEADS
++    rows = []
++    for metric, seg, win in dict.fromkeys(
++        (keys["metric"], keys["seg"], keys["win"]) for _, keys in _entries_of(ledger, "range")
++    ):
++        held = _held_by(found, "range", win)
++        cells = [
++            _show(found.get(make("range", metric=metric, win=win, seg=seg, stat=stat)), held)
++            for stat in heads
++        ]
++        rows.append([escape_prose(metric), escape_prose(seg), _WINDOW_WORDS[win], *cells])
++    if not rows:
++        return []
++    return [*_table(["metric", "series", "window", *heads.values()], rows), "", RANGE_NOTE]
++
++
++def onset_lines(ledger: Ledger) -> list[str]:
++    """A line for each series of the current window that has an onset, the shares of series with
++    no change that have one beside the run's number of earlier changes, and the sentence that an
++    onset is no test. Empty when no figure of an onset is there to print; a withheld one is not."""
++    series: dict[str, dict[str, Entry]] = {}
++    for entry, keys in _entries_of(ledger, "range"):
++        if keys["win"] == "W1" and not entry.withheld:
++            series.setdefault(keys["seg"], {})[keys["stat"]] = entry
++    lines = []
++    for seg, cells in series.items():
++        if "onset" in cells:
++            who = "the total" if seg == "all" else escape_prose(seg.partition("=")[2])
++            days = f"; onset days: {cells['onset_days'].text}" if "onset_days" in cells else ""
++            lines.append(f"- onset of {who}: {cells['onset'].text}{days}")
++    if not lines:
++        return []
++    headline = _HEADLINE_RATE.format(n=series["all"]["n"].text)
++    return [*lines, "", *_ONSET_RATES, headline, "", ONSET_SENTENCE]
+ 
+ 
+@@ -491,4 +573,10 @@
+ 
+ 
++def looks_line(ledger: Ledger) -> list[str]:
++    """`<k> of <m> looks exceeded` from the `looks` entries; empty when the run has none."""
++    counts = {keys["stat"]: entry.text for entry, keys in _entries_of(ledger, "looks")}
++    return [f"{counts['k']} of {counts['m']} looks exceeded"] if counts else []
++
++
+ # ----------------------------------------------------------------------------- Not shown
+ 

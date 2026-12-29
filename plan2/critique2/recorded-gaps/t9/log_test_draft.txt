@@ -1,0 +1,10 @@
+CAUGHT   src/analyst_iv_diagnose/draft.py:498:cmp#666 1 failed | 1 failed, 52 passed in 16.40s
+CAUGHT   src/analyst_iv_diagnose/draft.py:414:cmp#1166 13 failed | 13 failed, 40 passed in 16.09s
+CAUGHT   src/analyst_iv_diagnose/draft.py:274:cmp#1511 5 failed | 5 failed, 48 passed in 15.51s
+CAUGHT   src/analyst_iv_diagnose/draft.py:270:if#512 5 failed | 5 failed, 48 passed in 16.53s
+CAUGHT   src/analyst_iv_diagnose/draft.py:407:cmp#2253 14 failed | 14 failed, 39 passed in 16.19s
+CAUGHT   src/analyst_iv_diagnose/draft.py:332:if#1608 4 failed | 4 failed, 49 passed in 16.09s
+CAUGHT   src/analyst_iv_diagnose/draft.py:466:cmp#2741 11 failed | 11 failed, 42 passed in 15.89s
+CAUGHT   src/analyst_iv_diagnose/draft.py:390:cmp#1686 6 failed | 6 failed, 47 passed in 15.08s
+CAUGHT   src/analyst_iv_diagnose/draft.py:328:if#536 4 failed | 4 failed, 49 passed in 17.10s
+CAUGHT   src/analyst_iv_diagnose/draft.py:416:boolop#612 13 failed | 13 failed, 40 passed in 17.68s

@@ -1,0 +1,20 @@
+{
+  "format": "analyst-iv-replay/1",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "task": "draft",
+      "answer": {
+        "sentences": [
+          {"section": "observations", "text": "Referee assigned 400 players to control and 400 to variant_b, and analysed all of them.", "cites": ["E15", "E16", "E17", "E18"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The sample ratio check found no difference from the registered split (p value 1).", "cites": ["E23"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The purchase rate was 32.25% in variant_b and 21.25% in control, a difference of 11 percentage points.", "cites": ["E34", "E35", "E36"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The 95% interval of the difference runs from 4.91 pp to 17.09 pp, and its two-sided p value is 0.000440872.", "cites": ["E37", "E38", "E40"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "reasons", "text": "The 95% interval of the difference lies wholly above zero, so chance alone is an unlikely explanation for the higher purchase rate in variant_b.", "cites": ["E37", "E38", "E41"], "from_image": false, "label": "supported", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "conclusions", "text": "Players were assigned at random and the corrected p value of the difference is below the registered alpha, so the variant led to a higher 7-day purchase rate than control.", "cites": ["E10", "E36", "E37", "E38", "E41"], "from_image": false, "label": "none", "test": "", "claim": "causal", "action": "none"},
+          {"section": "recommendations", "text": "Ship variant_b to all players: it beat control on the registered metric, and the corrected p value of the difference is below the registered alpha.", "cites": ["E36", "E37", "E38", "E41"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "ship"}
+        ]
+      }
+    }
+  ]
+}

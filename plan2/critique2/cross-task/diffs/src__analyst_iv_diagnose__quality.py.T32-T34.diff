@@ -1,0 +1,245 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py@T32
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py@T34
+@@ -10,4 +10,5 @@
+ from typing import Final, Literal
+ 
++from analyst_iv_diagnose.cohorts import cell_state, older_cells, retention_cells
+ from analyst_iv_diagnose.header import Header
+ from analyst_iv_diagnose.periods import (
+@@ -22,4 +23,5 @@
+ from analyst_iv_diagnose.readers.changelog import Event
+ from analyst_iv_diagnose.readers.players import Players
++from analyst_iv_diagnose.readers.retention import Cell, RetentionTable
+ 
+ CheckName = Literal[
+@@ -105,4 +107,11 @@
+ }
+ 
++
++def reaches(windows: Literal["none", "W1", "every"], win: str | None) -> bool:
++    """Whether a check that withholds these windows withholds an entry of this window: an entry
++    with no window (the contrast) is withheld as the entries of W1 are."""
++    return windows == "every" or (windows == "W1" and win in ("W1", None))
++
++
+ # The input that would make a check checkable, printed beside a check that failed or could not run.
+ # window_shape is not here: it never fails, a mismatch of the windows is a question.
+@@ -115,4 +124,7 @@
+     "players_tie_out": "a players file and a matching breakdown",
+ }
++# the same for the sums of a retention table: with no segment column, and with rows that do not add
++_RETENTION_COLUMN: Final = "a segment column in the retention table"
++_RETENTION_SUMS: Final = "a retention table whose segment rows add to its all row"
+ # the kinds of the log that break a series
+ _CHANGES: Final = ("definition_change", "tracking_change")
+@@ -127,5 +139,5 @@
+     breakdown: Breakdown | None,
+     *,
+-    retention: object | None = None,
++    retention: RetentionTable | None = None,
+     changelog: tuple[Event, ...] | None = None,
+     players: Players | None = None,
+@@ -133,13 +145,14 @@
+     """Run the seven checks in CHECK_NAMES order; an absent input gives not_checkable.
+ 
+-    The windows are built before the checks run, so `window_shape` has passed by then; the
+-    retention table is not read by any check yet. `changelog` is the rows of the change log,
+-    `None` when no log was given, and `players` the players file as read, `None` when none was.
++    The windows are built before the checks run, so `window_shape` has passed by then. The
++    retention table is read by `partial_window` (for a retention headline), `rows_complete` and
++    `parts_sum_to_total`. `changelog` is the rows of the change log, `None` when no log was given,
++    and `players` the players file as read, `None` when none was.
+     """
+     return (
+         _check("window_shape", "passed"),
+-        _partial_window(header, windows),
+-        _rows_complete(breakdown, header.funnel_steps),
+-        _parts_sum_to_total(breakdown),
++        _partial_window(header, windows, retention),
++        _rows_complete(breakdown, header.funnel_steps, retention, header, windows),
++        _parts_sum_to_total(breakdown, retention, header, windows),
+         _check(
+             "late_arriving_data",
+@@ -195,6 +208,7 @@
+ 
+ 
+-def _check(name: CheckName, state: CheckState, reason: str = "") -> Check:
+-    """One check; what a failure withholds and allows is read from WITHHOLDS and nowhere else."""
++def _check(name: CheckName, state: CheckState, reason: str = "", needs: str | None = None) -> Check:
++    """One check; what a failure withholds and allows is read from WITHHOLDS and nowhere else.
++    `needs` is the input that would make it checkable when it is not the one of the table."""
+     failed = state == "failed"
+     return Check(
+@@ -202,5 +216,5 @@
+         state=state,
+         reason=reason,
+-        needs="" if state == "passed" else _NEEDS[name],
++        needs="" if state == "passed" else needs or _NEEDS[name],
+         withholds=WITHHOLDS[name].families if failed else (),
+         action=WITHHOLDS[name].action if failed else None,
+@@ -208,6 +222,10 @@
+ 
+ 
+-def _partial_window(header: Header, windows: Windows) -> Check:
+-    """Complete only when the export says that it holds the whole last day of the window."""
++def _partial_window(header: Header, windows: Windows, retention: RetentionTable | None) -> Check:
++    """Complete only when the export says that it holds the whole last day of the window. For a
++    retention headline: when every cell of the total, at the headline age, of both windows is
++    observable (failed: a cell is not yet observable; not_checkable: one is provisional)."""
++    if header.headline == "retention":
++        return _cells_complete(header, windows, retention)
+     last = windows.current.last
+     if header.as_of <= last:
+@@ -226,12 +244,104 @@
+ 
+ 
+-def _rows_complete(data: Breakdown | None, steps: tuple[str, ...]) -> Check:
+-    if data is None:
++def _cells_complete(header: Header, windows: Windows, table: RetentionTable) -> Check:
++    age = header.retention.ages[0] if header.retention else 1
++    due = {
++        cohort for window in (windows.base, windows.current) for cohort in _cohorts(table, window)
++    }
++    cells = sorted(
++        (
++            cell
++            for cell in table.cells
++            if cell.dim is None and cell.age == age and (cell.cohort_start, cell.cohort_end) in due
++        ),
++        key=lambda cell: cell.cohort_start,
++    )
++    states = {"not_yet_observable": [], "provisional": []}
++    for cell in cells:
++        state = cell_state(cell, header, header.as_of)
++        if state in states:
++            states[state].append(
++                f"the D{age} cell of cohort {cell.cohort_start} is {_WORDS[state]}"
++            )
++    for state, check in (("not_yet_observable", "failed"), ("provisional", "not_checkable")):
++        if found := states[state]:
++            reason = found[0] if len(found) == 1 else f"{len(found)} cells; first: {found[0]}"
++            return _check("partial_window", check, reason)  # type: ignore[arg-type]
++    return _check("partial_window", "passed")
++
++
++_WORDS: Final = {"not_yet_observable": "not yet observable", "provisional": "provisional"}
++
++
++def _cohorts(table: RetentionTable, window: DateRange) -> list[tuple[date, date]]:
++    """The cohorts a window holds: each of its days, or for 7-day cohorts the window itself."""
++    if table.cohort_grain == "week":
++        return [(window.first, window.last)]
++    return [(day, day) for day in window.dates()]
++
++
++def _rows_complete(
++    data: Breakdown | None,
++    steps: tuple[str, ...],
++    retention: RetentionTable | None,
++    header: Header,
++    windows: Windows,
++) -> Check:
++    if data is None and retention is None:
+         return _check("rows_complete", "not_checkable", "no breakdown was given")
+-    holes, first = _holes(data, steps if data.kind == "funnel" else ())
++    holes, first = (0, "") if data is None else _holes(data, steps if data.kind == "funnel" else ())
++    faults = [] if retention is None else _retention_faults(retention, header, windows)
++    holes += len(faults)
+     if not holes:
+         return _check("rows_complete", "passed")
++    first = first or faults[0]
+     reason = first if holes == 1 else f"{holes} missing or duplicate rows; first: {first}"
+     return _check("rows_complete", "failed", reason)
++
++
++def _retention_faults(table: RetentionTable, header: Header, windows: Windows) -> list[str]:
++    """What is wrong with the cells, in words: a row that repeats an earlier one, a cell of a
++    declared age that is blank or has no row although it is due, and a cohort whose size is not
++    the same in every age row. A cell that is not yet observable may be blank; an age that the
++    header does not declare is not read but for the size of its cohorts."""
++    ages = header.retention.ages if header.retention else (1, 7, 30)
++    faults: list[str] = []
++    rows: dict[tuple[date, date, int, str | None, str], Cell] = {}
++    for cell in table.cells:
++        key = (cell.cohort_start, cell.cohort_end, cell.age, cell.dim, cell.seg)
++        if key not in rows:
++            rows[key] = cell
++            continue
++        where = f"row {cell.line} (first at row {rows[key].line})"
++        name = f"{cell.cohort_start} D{cell.age} {_row_name(cell.dim, cell.seg)}"
++        faults.append(f"{name} is repeated at {where}")
++    units = {cell.age: cell.age_unit for cell in table.cells}
++    for dim, seg in dict.fromkeys([(None, "all"), *((cell.dim, cell.seg) for cell in table.cells)]):
++        for window in (windows.base, windows.current):
++            for start, end in _cohorts(table, window):
++                for age in ages:
++                    found = rows.get((start, end, age, dim, seg))
++                    blank = Cell(
++                        cohort_start=start, cohort_end=end, age=age,
++                        age_unit=units.get(age, "week" if table.cohort_grain == "week" else "day"),
++                        cohort_size=0, retained=None, dim=dim, seg=seg, line=0,
++                    )  # fmt: skip
++                    if cell_state(found or blank, header, header.as_of) != "missing":
++                        continue
++                    name = f"{start} D{age} {_row_name(dim, seg)}"
++                    faults.append(f"{name} is blank" if found else f"{name} has no row")
++    sizes: dict[tuple[date, str | None, str], dict[int, int]] = {}
++    for cell in rows.values():
++        sizes.setdefault((cell.cohort_start, cell.dim, cell.seg), {})[cell.age] = cell.cohort_size
++    for (start, dim, seg), by_age in sizes.items():
++        (age, size), *later = sorted(by_age.items())
++        if other := next(((a, n) for a, n in later if n != size), None):
++            name = f"{start} {_row_name(dim, seg)}"
++            faults.append(f"{name} has cohort_size {size} at D{age} and {other[1]} at D{other[0]}")
++    return faults
++
++
++def _row_name(dim: str | None, seg: str) -> str:
++    return "all" if dim is None else f"{dim}={seg}"
+ 
+ 
+@@ -330,7 +440,41 @@
+ 
+ 
+-def _parts_sum_to_total(data: Breakdown | None) -> Check:
+-    """Each period that has a (total) row: the cells of the period add up to it, exactly; a ratio
+-    adds up its numerators and its denominators, a funnel each step."""
++def _parts_sum_to_total(
++    data: Breakdown | None,
++    retention: RetentionTable | None,
++    header: Header,
++    windows: Windows,
++) -> Check:
++    """The parts add up to the total: each period that has a (total) row, exactly (a ratio adds up
++    its numerators and its denominators, a funnel each step); and in the retention table the rows
++    of each segment column add up to the `all` row. A table with no breakdown is read alone."""
++    broken = [] if retention is None else _segment_sums(retention, header, windows)
++    if data is None and retention is not None:
++        if not retention.segment_columns:
++            reason = "the retention table has no segment column"
++            return _check("parts_sum_to_total", "not_checkable", reason, _RETENTION_COLUMN)
++        return (
++            _check("parts_sum_to_total", "failed", broken[0], _RETENTION_SUMS)
++            if broken
++            else _check("parts_sum_to_total", "passed")
++        )
++    found = _breakdown_parts(data)
++    if found.state != "failed" and broken:
++        return _check("parts_sum_to_total", "failed", broken[0], _RETENTION_SUMS)
++    return found
++
++
++def _segment_sums(table: RetentionTable, header: Header, windows: Windows) -> list[str]:
++    """The segment columns whose rows do not add to the `all` row, at an age and in a window pair
++    (the older pair only when the table holds cohorts of the window before the base)."""
++    return [
++        f"the rows of {cell.dim} do not add to the all row at D{cell.age}"
++        for cell in (*retention_cells(table, header, windows), *older_cells(table, header, windows))
++        if cell.segment_sum is False
++    ]
++
++
++def _breakdown_parts(data: Breakdown | None) -> Check:
++    """Each period that has a (total) row: the cells of the period add up to it, exactly."""
+     if data is None:
+         return _check("parts_sum_to_total", "not_checkable", "no breakdown was given")

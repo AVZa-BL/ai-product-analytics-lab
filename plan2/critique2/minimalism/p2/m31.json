@@ -1,0 +1,314 @@
+[
+ {
+  "desc": "players: a missing column is not refused",
+  "file": "readers/players.py",
+  "old": "        if name not in columns:\n            raise InputError(f\"{file}: has no column named {name}\")",
+  "new": "        if False:\n            raise InputError(f\"{file}: has no column named {name}\")"
+ },
+ {
+  "desc": "players: the missing columns are named in the reverse order",
+  "file": "readers/players.py",
+  "old": "    for name in _COLUMNS:\n        if name not in columns:",
+  "new": "    for name in reversed(_COLUMNS):\n        if name not in columns:"
+ },
+ {
+  "desc": "players: another column is not refused",
+  "file": "readers/players.py",
+  "old": "        if name not in _COLUMNS:\n            raise",
+  "new": "        if False:\n            raise"
+ },
+ {
+  "desc": "players: the date and the first_seen columns are swapped",
+  "file": "readers/players.py",
+  "old": "id_at, date_at, seen_at = (columns.index(name) for name in _COLUMNS)",
+  "new": "id_at, seen_at, date_at = (columns.index(name) for name in _COLUMNS)"
+ },
+ {
+  "desc": "players: a date cell that is not ISO is not refused",
+  "file": "readers/players.py",
+  "old": "        if when is None:\n            note(line, \"date\", cells[date_at], _BAD_DATE)\n",
+  "new": "        if when is None:\n            pass\n"
+ },
+ {
+  "desc": "players: a first_seen cell that is not ISO is not refused",
+  "file": "readers/players.py",
+  "old": "        if seen is None:\n            note(line, \"first_seen\", cells[seen_at], _BAD_DATE)\n",
+  "new": "        if seen is None:\n            pass\n"
+ },
+ {
+  "desc": "players: an empty cell is shown as nothing",
+  "file": "readers/players.py",
+  "old": "{shown or '(empty)'}",
+  "new": "{shown}"
+ },
+ {
+  "desc": "players: a player twice on one date is not refused",
+  "file": "readers/players.py",
+  "old": "        elif player in ids:",
+  "new": "        elif False:"
+ },
+ {
+  "desc": "players: a player on a second date is read as listed twice",
+  "file": "readers/players.py",
+  "old": "        elif player in ids:",
+  "new": "        elif any(player in day_set for day_set in active.values() if day_set is not ids):"
+ },
+ {
+  "desc": "players: a second first_seen of a player is not refused",
+  "file": "readers/players.py",
+  "old": "        if known != seen:",
+  "new": "        if False:"
+ },
+ {
+  "desc": "players: rows are numbered from 1",
+  "file": "readers/players.py",
+  "old": "enumerate(table.rows, start=2)",
+  "new": "enumerate(table.rows, start=1)"
+ },
+ {
+  "desc": "players: 19 problems are kept",
+  "file": "readers/players.py",
+  "old": "_MAX_PROBLEMS = 20",
+  "new": "_MAX_PROBLEMS = 19"
+ },
+ {
+  "desc": "players: 21 problems are kept",
+  "file": "readers/players.py",
+  "old": "_MAX_PROBLEMS = 20",
+  "new": "_MAX_PROBLEMS = 21"
+ },
+ {
+  "desc": "players: a single problem is told with the count",
+  "file": "readers/players.py",
+  "old": "message = first if found == 1 else",
+  "new": "message = first if found == 0 else"
+ },
+ {
+  "desc": "players: a first_seen that fails after a bad date is not counted",
+  "file": "readers/players.py",
+  "old": "        if seen is None:\n            note(line, \"first_seen\"",
+  "new": "        if seen is None and when is not None:\n            note(line, \"first_seen\""
+ },
+ {
+  "desc": "players: a day is returned as a plain set",
+  "file": "readers/players.py",
+  "old": "{when: frozenset(ids) for when, ids in active.items()}",
+  "new": "{when: set(ids) for when, ids in active.items()}"
+ },
+ {
+  "desc": "players: the set of the day is copied sorted at every row (quadratic)",
+  "file": "readers/players.py",
+  "old": "        ids.add(player)\n    if found",
+  "new": "        ids.add(player)\n        sorted(ids)\n    if found"
+ },
+ {
+  "desc": "players: a first_seen is the date of the row",
+  "file": "readers/players.py",
+  "old": "known = first_seen.setdefault(player, seen)",
+  "new": "known = first_seen.setdefault(player, when)"
+ },
+ {
+  "desc": "lifecycle: the day pair is not offered",
+  "file": "lifecycle.py",
+  "old": "    (\"day_vs_week_earlier\", \"sum\"),\n",
+  "new": ""
+ },
+ {
+  "desc": "lifecycle: a mean on days is not offered",
+  "file": "lifecycle.py",
+  "old": "    (\"day_vs_week_earlier\", \"mean\"),\n",
+  "new": ""
+ },
+ {
+  "desc": "lifecycle: a weekly distinct headline is not offered",
+  "file": "lifecycle.py",
+  "old": "    (\"week_over_week\", \"as_given\"),\n",
+  "new": ""
+ },
+ {
+  "desc": "lifecycle: the mean of a week's daily values is offered",
+  "file": "lifecycle.py",
+  "old": "    (\"week_over_week\", \"as_given\"),\n",
+  "new": "    (\"week_over_week\", \"as_given\"),\n    (\"week_over_week\", \"mean\"),\n"
+ },
+ {
+  "desc": "lifecycle: a weekly distinct headline is offered on days",
+  "file": "lifecycle.py",
+  "old": "    (\"week_over_week\", \"as_given\"),\n",
+  "new": "    (\"week_over_week\", \"as_given\"),\n    (\"day_vs_week_earlier\", \"as_given\"),\n"
+ },
+ {
+  "desc": "lifecycle: any headline kind is offered",
+  "file": "lifecycle.py",
+  "old": "return headline == \"additive\" and (basis, aggregation) in _OFFERED",
+  "new": "return (basis, aggregation) in _OFFERED"
+ },
+ {
+  "desc": "lifecycle: a retention headline is offered",
+  "file": "lifecycle.py",
+  "old": "return headline == \"additive\" and",
+  "new": "return headline != \"funnel\" and"
+ },
+ {
+  "desc": "lifecycle: the transitions come back as W0 then W1",
+  "file": "lifecycle.py",
+  "old": "    return (\n        _flows(\"W1\", base, current, windows.current.first, first_seen),\n        _flows(\"W0\", before, base, windows.base.first, first_seen),\n    )",
+  "new": "    return (\n        _flows(\"W0\", before, base, windows.base.first, first_seen),\n        _flows(\"W1\", base, current, windows.current.first, first_seen),\n    )"
+ },
+ {
+  "desc": "lifecycle: W1 is read from the base window's first day",
+  "file": "lifecycle.py",
+  "old": "_flows(\"W1\", base, current, windows.current.first, first_seen)",
+  "new": "_flows(\"W1\", base, current, windows.base.first, first_seen)"
+ },
+ {
+  "desc": "lifecycle: W0 is read from the current window's first day",
+  "file": "lifecycle.py",
+  "old": "_flows(\"W0\", before, base, windows.base.first, first_seen)",
+  "new": "_flows(\"W0\", before, base, windows.current.first, first_seen)"
+ },
+ {
+  "desc": "lifecycle: W1 starts from the window before the base",
+  "file": "lifecycle.py",
+  "old": "_flows(\"W1\", base, current,",
+  "new": "_flows(\"W1\", before, current,"
+ },
+ {
+  "desc": "lifecycle: a new player is first seen after the day the window opens",
+  "file": "lifecycle.py",
+  "old": "first_seen[player] >= first_day)\n    retained",
+  "new": "first_seen[player] > first_day)\n    retained"
+ },
+ {
+  "desc": "lifecycle: a resurrected player may be first seen on the day the window opens",
+  "file": "lifecycle.py",
+  "old": "first_seen[player] < first_day)\n    churned",
+  "new": "first_seen[player] <= first_day)\n    churned"
+ },
+ {
+  "desc": "lifecycle: a resurrected player counts without the first_seen test",
+  "file": "lifecycle.py",
+  "old": "sum(1 for player in later - earlier if first_seen[player] < first_day)",
+  "new": "len(later - earlier)"
+ },
+ {
+  "desc": "lifecycle: retained players are those active in either window",
+  "file": "lifecycle.py",
+  "old": "retained = len(earlier & later)",
+  "new": "retained = len(earlier | later)"
+ },
+ {
+  "desc": "lifecycle: churned players are those only in the later window",
+  "file": "lifecycle.py",
+  "old": "churned = len(earlier - later)",
+  "new": "churned = len(later - earlier)"
+ },
+ {
+  "desc": "lifecycle: new players are counted among those not active before",
+  "file": "lifecycle.py",
+  "old": "new = sum(1 for player in later if first_seen[player] >= first_day)",
+  "new": "new = sum(1 for player in later - earlier if first_seen[player] >= first_day)"
+ },
+ {
+  "desc": "lifecycle: a window is its first day only",
+  "file": "lifecycle.py",
+  "old": "for day in window.dates())",
+  "new": "for day in window.dates()[:1])"
+ },
+ {
+  "desc": "lifecycle: a window is seven days from its first day",
+  "file": "lifecycle.py",
+  "old": "for day in window.dates())",
+  "new": "for day in DateRange(first=window.first, last=window.first + timedelta(days=6)).dates())"
+ },
+ {
+  "desc": "lifecycle: the players of a window are those of its last day",
+  "file": "lifecycle.py",
+  "old": "for day in window.dates())",
+  "new": "for day in window.dates()[-1:])"
+ },
+ {
+  "desc": "lifecycle: the quick ratio is a float",
+  "file": "lifecycle.py",
+  "old": "Fraction(new + resurrected, churned) if churned else None",
+  "new": "(new + resurrected) / churned if churned else None"
+ },
+ {
+  "desc": "lifecycle: the quick ratio is 0 without churn",
+  "file": "lifecycle.py",
+  "old": "Fraction(new + resurrected, churned) if churned else None",
+  "new": "Fraction(new + resurrected, churned or 1)"
+ },
+ {
+  "desc": "lifecycle: the quick ratio leaves out the resurrected",
+  "file": "lifecycle.py",
+  "old": "Fraction(new + resurrected, churned)",
+  "new": "Fraction(new, churned)"
+ },
+ {
+  "desc": "lifecycle: the quick ratio is none without any inflow",
+  "file": "lifecycle.py",
+  "old": "if churned else None",
+  "new": "if churned and new + resurrected else None"
+ },
+ {
+  "desc": "lifecycle: the first identity is not asserted",
+  "file": "lifecycle.py",
+  "old": "identities=len(later) == new + retained + resurrected\n        and len(earlier) == retained + churned,",
+  "new": "identities=len(earlier) == retained + churned,"
+ },
+ {
+  "desc": "lifecycle: the second identity is not asserted",
+  "file": "lifecycle.py",
+  "old": "identities=len(later) == new + retained + resurrected\n        and len(earlier) == retained + churned,",
+  "new": "identities=len(later) == new + retained + resurrected,"
+ },
+ {
+  "desc": "lifecycle: the identities hold when either does",
+  "file": "lifecycle.py",
+  "old": "resurrected\n        and len(earlier)",
+  "new": "resurrected\n        or len(earlier)"
+ },
+ {
+  "desc": "lifecycle: the identity compares the later set with the earlier one",
+  "file": "lifecycle.py",
+  "old": "identities=len(later) == new + retained + resurrected",
+  "new": "identities=len(earlier) == new + retained + resurrected"
+ },
+ {
+  "desc": "lifecycle: the sizes of the two sets are swapped",
+  "file": "lifecycle.py",
+  "old": "active_before=len(earlier),\n        active_after=len(later),",
+  "new": "active_before=len(later),\n        active_after=len(earlier),"
+ },
+ {
+  "desc": "lifecycle: the label of a transition is always W1",
+  "file": "lifecycle.py",
+  "old": "        win=win,",
+  "new": "        win=\"W1\","
+ },
+ {
+  "desc": "players: the conflicting first_seen names the row's own date",
+  "file": "readers/players.py",
+  "old": "is not {known.isoformat()}",
+  "new": "is not {seen.isoformat()}"
+ },
+ {
+  "desc": "lifecycle: a day with no players is an error",
+  "file": "lifecycle.py",
+  "old": "players.get(day, frozenset())",
+  "new": "players[day]"
+ },
+ {
+  "desc": "lifecycle: no aggregation is offered on days",
+  "file": "lifecycle.py",
+  "old": "    (\"day_vs_week_earlier\", \"sum\"),\n",
+  "new": "    (\"day_vs_week_earlier\", \"sum\"),\n    (\"day_vs_week_earlier\", None),\n"
+ },
+ {
+  "desc": "players: the columns are taken by position",
+  "file": "readers/players.py",
+  "old": "id_at, date_at, seen_at = (columns.index(name) for name in _COLUMNS)",
+  "new": "id_at, date_at, seen_at = 0, 1, 2"
+ }
+]

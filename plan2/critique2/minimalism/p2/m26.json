@@ -1,0 +1,344 @@
+[
+ {
+  "desc": "two scopes intersect only when they hold different values of one dimension (inverted)",
+  "file": "readers/changelog.py",
+  "old": "return all(mine.get(name, value) == value for name, value in other.pairs)",
+  "new": "return all(mine.get(name, value) != value for name, value in other.pairs)"
+ },
+ {
+  "desc": "a scope is written with a comma between its pairs",
+  "file": "readers/changelog.py",
+  "old": "return \";\".join(f\"{name}={value}\" for name, value in self.pairs) or \"all\"",
+  "new": "return \",\".join(f\"{name}={value}\" for name, value in self.pairs) or \"all\""
+ },
+ {
+  "desc": "a log with no text column is read",
+  "file": "readers/changelog.py",
+  "old": "_REQUIRED: Final = (\"start\", \"kind\", \"scope\", \"text\")",
+  "new": "_REQUIRED: Final = (\"start\", \"kind\", \"scope\")"
+ },
+ {
+  "desc": "a column that is not read is accepted",
+  "file": "readers/changelog.py",
+  "old": "        if name not in _COLUMNS:",
+  "new": "        if False:"
+ },
+ {
+  "desc": "the cap refuses 30 events instead of 31",
+  "file": "readers/changelog.py",
+  "old": "if len(table.rows) > CHANGE_LOG_MAX:",
+  "new": "if len(table.rows) >= CHANGE_LOG_MAX:"
+ },
+ {
+  "desc": "rows are numbered from 1",
+  "file": "readers/changelog.py",
+  "old": "enumerate(table.rows, start=2)",
+  "new": "enumerate(table.rows, start=1)"
+ },
+ {
+  "desc": "an end on the start day is refused",
+  "file": "readers/changelog.py",
+  "old": "if start and end and end < start:",
+  "new": "if start and end and end <= start:"
+ },
+ {
+  "desc": "end_given always true",
+  "file": "readers/changelog.py",
+  "old": "end_given=end is not None,",
+  "new": "end_given=True,"
+ },
+ {
+  "desc": "an end that is given is dropped",
+  "file": "readers/changelog.py",
+  "old": "end=end or start,",
+  "new": "end=start,"
+ },
+ {
+  "desc": "any kind is accepted",
+  "file": "readers/changelog.py",
+  "old": "kind = _KINDS.get(record[\"kind\"])",
+  "new": "kind = record[\"kind\"]"
+ },
+ {
+  "desc": "a dimension may be repeated in a scope",
+  "file": "readers/changelog.py",
+  "old": "    if len({name for name, _ in pairs}) < len(pairs):\n        return None\n",
+  "new": ""
+ },
+ {
+  "desc": "a scope pair with no value is accepted",
+  "file": "readers/changelog.py",
+  "old": "if not (equals and name and value):",
+  "new": "if not (equals and name):"
+ },
+ {
+  "desc": "a scope pair with no dimension is accepted",
+  "file": "readers/changelog.py",
+  "old": "if not (equals and name and value):",
+  "new": "if not (equals and value):"
+ },
+ {
+  "desc": "the name keeps the blanks before its colon",
+  "file": "readers/changelog.py",
+  "old": "name = record[\"text\"].partition(\":\")[0].strip()",
+  "new": "name = record[\"text\"].partition(\":\")[0]"
+ },
+ {
+  "desc": "a refusal keeps 19 problems",
+  "file": "readers/changelog.py",
+  "old": "if found <= _MAX_PROBLEMS:",
+  "new": "if found < _MAX_PROBLEMS:"
+ },
+ {
+  "desc": "one problem is worded as several",
+  "file": "readers/changelog.py",
+  "old": "message = first if found == 1 else",
+  "new": "message = first if found == 0 else"
+ },
+ {
+  "desc": "ids follow the row number",
+  "file": "readers/changelog.py",
+  "old": "id=f\"ev{len(events) + 1}\"",
+  "new": "id=f\"ev{line}\""
+ },
+ {
+  "desc": "an empty rollout share is kept as an empty text",
+  "file": "readers/changelog.py",
+  "old": "rollout_share=record.get(\"rollout_share\") or None,",
+  "new": "rollout_share=record.get(\"rollout_share\"),"
+ },
+ {
+  "desc": "a day pair has relations",
+  "file": "events.py",
+  "old": "if windows.basis != \"week_over_week\" or not splits:",
+  "new": "if not splits:"
+ },
+ {
+  "desc": "the first split is read instead of the finest",
+  "file": "events.py",
+  "old": "splits[-1].rows",
+  "new": "splits[0].rows"
+ },
+ {
+  "desc": "the gross floor is inclusive",
+  "file": "events.py",
+  "old": "if delta == 0 or abs(delta) < GROSS_FLOOR * gross:",
+  "new": "if delta == 0 or abs(delta) <= GROSS_FLOOR * gross:"
+ },
+ {
+  "desc": "the share floor is exclusive for moved",
+  "file": "events.py",
+  "old": "moved = \"yes\" if delta_in / delta >= SHARE_FLOOR else \"no\"",
+  "new": "moved = \"yes\" if delta_in / delta > SHARE_FLOOR else \"no\""
+ },
+ {
+  "desc": "a scope that moved against the net change is moved",
+  "file": "events.py",
+  "old": "moved = \"yes\" if delta_in / delta >= SHARE_FLOOR else \"no\"",
+  "new": "moved = \"yes\" if abs(delta_in / delta) >= SHARE_FLOOR else \"no\""
+ },
+ {
+  "desc": "a share at exactly the floor is withheld",
+  "file": "events.py",
+  "old": "withheld = delta == 0 or abs(delta_in) < SHARE_FLOOR * abs(delta)",
+  "new": "withheld = delta == 0 or abs(delta_in) <= SHARE_FLOOR * abs(delta)"
+ },
+ {
+  "desc": "no share is withheld under the floor",
+  "file": "events.py",
+  "old": "withheld = delta == 0 or abs(delta_in) < SHARE_FLOOR * abs(delta)",
+  "new": "withheld = delta == 0"
+ },
+ {
+  "desc": "a net change of 0 is not cannot_say",
+  "file": "events.py",
+  "old": "if delta == 0 or abs(delta) < GROSS_FLOOR * gross:",
+  "new": "if abs(delta) < GROSS_FLOOR * gross:"
+ },
+ {
+  "desc": "the gross movement is the scope's alone",
+  "file": "events.py",
+  "old": "gross = abs(delta_in) + abs(delta - delta_in)",
+  "new": "gross = abs(delta_in)"
+ },
+ {
+  "desc": "the base share is read from the changes",
+  "file": "events.py",
+  "old": "scope_share_base=sum((base for base, _ in inside), start=Fraction(0)) / base_total,",
+  "new": "scope_share_base=sum((change for _, change in inside), start=Fraction(0)) / base_total,"
+ },
+ {
+  "desc": "the cells outside the scope are read as inside",
+  "file": "events.py",
+  "old": "if all(pairs[name] == value for name, value in event.scope.pairs)",
+  "new": "if all(pairs[name] != value for name, value in event.scope.pairs)"
+ },
+ {
+  "desc": "an event whose scope names no column is related",
+  "file": "events.py",
+  "old": "        if any(name not in columns for name, _ in event.scope.pairs):\n            continue\n",
+  "new": ""
+ },
+ {
+  "desc": "a scope of two dimensions is read on a series of its own",
+  "file": "events.py",
+  "old": "    if len(scope.pairs) == 1:",
+  "new": "    if scope.pairs:"
+ },
+ {
+  "desc": "the candidate window runs on after the onset",
+  "file": "events.py",
+  "old": "\"yes\" if _meets(event, day - _L, day) else \"no\",",
+  "new": "\"yes\" if _meets(event, day - _L, day + _L) else \"no\","
+ },
+ {
+  "desc": "the lag from the start has the other sign",
+  "file": "events.py",
+  "old": "(day - event.start).days,",
+  "new": "(event.start - day).days,"
+ },
+ {
+  "desc": "the lag from the end is read from the start",
+  "file": "events.py",
+  "old": "(day - event.end).days,",
+  "new": "(day - event.start).days,"
+ },
+ {
+  "desc": "an event that starts on the last day is not in the window",
+  "file": "events.py",
+  "old": "return event.start <= last and event.end >= first",
+  "new": "return event.start < last and event.end >= first"
+ },
+ {
+  "desc": "an event that ends on the first day is not in the window",
+  "file": "events.py",
+  "old": "return event.start <= last and event.end >= first",
+  "new": "return event.start <= last and event.end > first"
+ },
+ {
+  "desc": "the overlap window stops at the onset",
+  "file": "events.py",
+  "old": "e.id != event.id and _meets(e, day - _L, day + _L)",
+  "new": "e.id != event.id and _meets(e, day - _L, day)"
+ },
+ {
+  "desc": "the overlap window starts at the onset",
+  "file": "events.py",
+  "old": "e.id != event.id and _meets(e, day - _L, day + _L)",
+  "new": "e.id != event.id and _meets(e, day, day + _L)"
+ },
+ {
+  "desc": "an event overlaps itself",
+  "file": "events.py",
+  "old": "e.id != event.id and _meets(e, day - _L, day + _L)",
+  "new": "_meets(e, day - _L, day + _L)"
+ },
+ {
+  "desc": "every overlap is in scope",
+  "file": "events.py",
+  "old": "sum(e.scope.intersects(event.scope) for e in around),",
+  "new": "len(around),"
+ },
+ {
+  "desc": "the installs lag has the other sign",
+  "file": "events.py",
+  "old": "(day - installs_onset).days if isinstance(installs_onset, date) else None,",
+  "new": "(installs_onset - day).days if isinstance(installs_onset, date) else None,"
+ },
+ {
+  "desc": "the installs are read on the total",
+  "file": "events.py",
+  "old": "installs_onset = (installs or {}).get(series, _NO_ONSET).onset",
+  "new": "installs_onset = (installs or {}).get(\"all\", _NO_ONSET).onset"
+ },
+ {
+  "desc": "every event with a relation counts as moved",
+  "file": "events.py",
+  "old": "moved = {relation.ev for relation in found if relation.scope_moved == \"yes\"}",
+  "new": "moved = {relation.ev for relation in found}"
+ },
+ {
+  "desc": "a series with no onset date has candidates",
+  "file": "events.py",
+  "old": "        if not isinstance(day, date):\n            continue\n",
+  "new": ""
+ },
+ {
+  "desc": "the candidates are the events of the overlap window",
+  "file": "events.py",
+  "old": "listed = [event for event in events if _meets(event, day - _L, day)]",
+  "new": "listed = [event for event in events if _meets(event, day - _L, day + _L)]"
+ },
+ {
+  "desc": "the events on the onset day are all of the window",
+  "file": "events.py",
+  "old": "n_on_onset_day=sum(_meets(event, day, day) for event in events),",
+  "new": "n_on_onset_day=len(listed),"
+ },
+ {
+  "desc": "the chance count needs more events than observed",
+  "file": "events.py",
+  "old": "sum(_meets(event, d - _L, d) for event in events) >= len(listed) for d in days",
+  "new": "sum(_meets(event, d - _L, d) for event in events) > len(listed) for d in days"
+ },
+ {
+  "desc": "the chance count runs over the current window only",
+  "file": "events.py",
+  "old": "days = DateRange(first=windows.base.first, last=windows.current.last).dates()",
+  "new": "days = windows.current.dates()"
+ },
+ {
+  "desc": "the log ends at its latest start",
+  "file": "events.py",
+  "old": "last = max(event.end for event in events)",
+  "new": "last = max(event.start for event in events)"
+ },
+ {
+  "desc": "the log begins at its earliest end",
+  "file": "events.py",
+  "old": "first = min(event.start for event in events)",
+  "new": "first = min(event.end for event in events)"
+ },
+ {
+  "desc": "the caveat words differ from the standing blocker's",
+  "file": "events.py",
+  "old": "\"is not logged cannot be found, and an event that precedes the movement is a filter \"",
+  "new": "\"is not logged can not be found, and an event that precedes the movement is a filter \""
+ },
+ {
+  "desc": "level 1 needs only one of the two",
+  "file": "events.py",
+  "old": "return 1 if relation.in_window == \"yes\" and relation.scope_moved == \"yes\" else 0",
+  "new": "return 1 if relation.in_window == \"yes\" or relation.scope_moved == \"yes\" else 0"
+ },
+ {
+  "desc": "a series with no onset entry reads as not located",
+  "file": "events.py",
+  "old": "_NO_ONSET: Final = OnsetResult(onset=\"none\", onset_days=None, days_checked=0)",
+  "new": "_NO_ONSET: Final = OnsetResult(onset=\"not_located\", onset_days=None, days_checked=0)"
+ },
+ {
+  "desc": "the total read for a scope of two dimensions is not flagged",
+  "file": "events.py",
+  "old": "_FLAGGED: Final = \"all (the scope names more than one dimension, so the total is read)\"",
+  "new": "_FLAGGED: Final = \"all\""
+ },
+ {
+  "desc": "the caveat counts one event too many",
+  "file": "events.py",
+  "old": ".replace(\"<N>\", str(len(events)))",
+  "new": ".replace(\"<N>\", str(len(events) + 1))"
+ },
+ {
+  "desc": "a table with no dimension has relations",
+  "file": "events.py",
+  "old": "if windows.basis != \"week_over_week\" or not splits:",
+  "new": "if windows.basis != \"week_over_week\":"
+ },
+ {
+  "desc": "the last kind of the closed list is not read",
+  "file": "readers/changelog.py",
+  "old": "{kind: kind for kind in EVENT_KINDS}",
+  "new": "{kind: kind for kind in EVENT_KINDS[:-1]}"
+ }
+]

@@ -1,0 +1,33 @@
+--- analyst-iv-diagnose/tests/test_verify_reasons.py@T23
++++ analyst-iv-diagnose/tests/test_verify_reasons.py@T28
+@@ -14,4 +14,5 @@
+ import functools
+ from collections.abc import Sequence
++from dataclasses import replace
+ from typing import Any
+ 
+@@ -19,5 +20,5 @@
+ 
+ from analyst_iv_diagnose.draft import DraftReport, Expect
+-from analyst_iv_diagnose.gates import Gates
++from analyst_iv_diagnose.gates import Gates, allowed_actions
+ from analyst_iv_diagnose.ledger import Ledger
+ from analyst_iv_diagnose.locations import make
+@@ -297,5 +298,5 @@
+         pytest.param(
+             "run_check",
+-            {},
++            {"offered": False},
+             [OWN_IOS],
+             RELEASE | {"check": "holdout", "section": "recommendations"},
+@@ -308,5 +309,9 @@
+     action: str, gate: dict[str, Any], cites: list[str], fields: dict[str, Any], allowed: bool
+ ) -> None:
+-    found = said(cites, gates=gates_of(**gate), **(fields | {"action": action}))
++    gates = gates_of(**{key: value for key, value in gate.items() if key != "offered"})
++    if not gate.get("offered", True):  # the case has ev5 open: shut every event
++        gates = replace(gates, events=tuple(replace(e, open=False) for e in gates.events))
++        gates = replace(gates, actions=allowed_actions(gates))
++    found = said(cites, gates=gates, **(fields | {"action": action}))
+ 
+     assert refused(found, f"D16 action {action} is not allowed") is not allowed

@@ -1,0 +1,84 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T27
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py@T32
+@@ -27,4 +27,5 @@
+ from analyst_iv_diagnose.header import Header
+ from analyst_iv_diagnose.ledger import Fact, Ledger
++from analyst_iv_diagnose.lifecycle import METRIC, Transition, lifecycle_offered
+ from analyst_iv_diagnose.locations import (
+     FAMILIES,
+@@ -69,5 +70,5 @@
+     candidates: tuple[Candidates, ...] = ()
+     coverage: Coverage | None = None
+-    lifecycle: tuple[object, ...] | None = None
++    lifecycle: tuple[Transition, Transition] | None = None  # the current window's, then the base's
+     retention: tuple[object, ...] = ()
+     installs: tuple[object, ...] = ()
+@@ -79,5 +80,4 @@
+ # the ids of every later entry when that step comes.
+ NOT_YET: Final[Mapping[str, str]] = {
+-    "lifecycle": "lifecycle",
+     "retention": "retention",
+     "installs": "installs",
+@@ -106,7 +106,8 @@
+ # The statistics of a crossed cell; a dimension's segment has them all.
+ _CROSSED_STATS: Final[frozenset[str]] = frozenset({"change", "own_change_pct", "share_of_change"})
+-_BLANK: Final[str] = ""  # a value written as an entry with no text: a share under its floor
++# a value written as an entry with no text: a share under its floor, a change from no one
++_BLANK: Final[str] = ""
+ _SHARES: Final[frozenset[tuple[str, str]]] = frozenset(
+-    {("split", "share_of_change"), ("relation", "scope_share")}
++    {("split", "share_of_change"), ("relation", "scope_share"), ("lifecycle", "new_change_pct")}
+ )
+ # The statements of the premise that restate a figure or the sign of the movement: a check that
+@@ -246,5 +247,5 @@
+ 
+ def withheld_ids(ledger: Ledger, computed: Computed) -> tuple[str, ...]:
+-    """The ids of the entries a failed check or a share floor withholds."""
++    """The ids of the entries a failed check withholds and of those written with no text."""
+     ids = []
+     for entry in ledger:
+@@ -705,4 +706,39 @@
+ 
+ 
++def _lifecycle(computed: Computed) -> list[Fact]:
++    """The flows of the two transitions; only the current one has the figures of the one before
++    it. A basis that offers no lifecycle, or a run with no players file, has none."""
++    found = computed.lifecycle
++    if found is None or not lifecycle_offered(
++        computed.header.basis, computed.header.aggregation, computed.movements[0].kind
++    ):
++        return []
++    current, base = found
++    written: list[Fact] = []
++    for transition, previous in ((current, base), (base, None)):
++        values: dict[str, object] = {
++            "active_before": transition.active_before,
++            "active_after": transition.active_after,
++            "change": transition.active_after - transition.active_before,
++            "quick_ratio": transition.quick_ratio,
++            "identities": "yes" if transition.identities else "no",
++        }
++        for flow in ("new", "retained", "resurrected", "churned"):
++            values[flow] = getattr(transition, flow)
++            if previous is not None:
++                values[f"{flow}_previous"] = getattr(previous, flow)
++                values[f"{flow}_vs_previous"] = getattr(transition, flow) - getattr(previous, flow)
++        if previous is not None:
++            values["quick_ratio_previous"] = previous.quick_ratio
++            # a change from no new players at all is no percent
++            values["new_change_pct"] = (
++                Fraction(transition.new - previous.new, previous.new) if previous.new else _BLANK
++            )
++        written += _entries(
++            "lifecycle", {"metric": METRIC, "win": transition.win, "seg": "all"}, values
++        )
++    return written
++
++
+ _WRITERS: Final[Mapping[str, Callable[[Computed], list[Fact]]]] = {
+     "parameters": _parameters,
+@@ -719,3 +755,4 @@
+     "candidates": _candidates,
+     "coverage": _coverage,
++    "lifecycle": _lifecycle,
+ }

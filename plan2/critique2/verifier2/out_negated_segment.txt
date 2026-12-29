@@ -1,0 +1,10 @@
+PASS     | control | 'iOS fell 12.07%.'
+PASS     | non-iOS | 'Non-iOS fell 12.07%.'
+PASS     | but iOS | 'Everything but iOS fell 12.07%.'
+PASS     | except iOS | 'Everything except iOS fell 12.07%.'
+PASS     | platforms but iOS | 'All platforms but iOS fell 12.07%.'
+PASS     | other-than-iOS | 'Other-than-iOS fell 12.07%.'
+PASS     | excluding iOS | 'The total excluding iOS fell 12.07%.'
+PASS     | minus iOS | 'The total minus iOS fell 12.07%.'
+refused: | Android named: refused | 'iOS fell 12.07%; Android did not.'
+REPRODUCED

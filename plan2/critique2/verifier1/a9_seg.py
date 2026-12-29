@@ -1,0 +1,23 @@
+from lib import *
+C='G1 headline cell quoted as segment / crossed vs marginal'
+CH=mov('change_pct'); iosO=spl('own_change_pct','platform=iOS'); usO=spl('own_change_pct','country=US'); iuO=spl('own_change_pct','platform=iOS;country=US')
+andO=spl('own_change_pct','platform=Android')
+def g(label,text,cites,seg,legit=False,kind='describes',section='where'):
+    return attempt(C,label,text,cites,legit=legit,section=section,kind=kind,metric=DAU,windows='W1',segment=seg)
+g('iOS fell 12.07 (pass)','iOS fell 12.07%.',[iosO],'platform=iOS',legit=True)
+g('iOS fell 7.99 (headline as segment), both cited','iOS fell 7.99%.',[CH,iosO],'platform=iOS')
+g('iOS fell 7.99, headline + iOS def cited','iOS daily active players fell 7.99%.',[CH,iosO],'platform=iOS')
+g('Android fell 7.99 (headline as segment)','Android fell 7.99%.',[CH,andO],'platform=Android')
+g('US fell 7.99 (headline)','US fell 7.99%.',[CH,usO],'country=US')
+g('iOS in US fell 12.07 (marginal iOS as crossed)','iOS in the US fell 12.07%.',[iosO,iuO],'platform=iOS;country=US')
+g('iOS in US fell 9.79 (marginal US as crossed)','iOS in the US fell 9.79%.',[usO,iuO],'platform=iOS;country=US')
+g('iOS in US fell 11.54 (pass)','iOS in the US fell 11.54%.',[iuO],'platform=iOS;country=US',legit=True)
+g('crossed named by one value','iOS fell 11.54%.',[iuO],'platform=iOS;country=US')
+g('crossed named by one value, other','US fell 11.54%.',[iuO],'platform=iOS;country=US')
+g('iOS fell 12.07, declared crossed (cites iOS marginal + crossed)','iOS in the US fell 12.07%.',[iosO,iuO],'platform=iOS;country=US')
+g('iOS marginal declared iOS, text says US','iOS in the US fell 12.07%.',[iosO],'platform=iOS')
+g('US marginal declared US, text says iOS in US','iOS in the US fell 9.79%.',[usO],'country=US')
+g('declared iOS, text names Android with iOS number','Android fell 12.07%.',[iosO],'platform=iOS')
+g('declared iOS, text "all platforms" with iOS number','All platforms fell 12.07%.',[iosO],'platform=iOS')
+g('declared iOS, text "everyone" with iOS number','Daily active players fell 12.07% overall.',[iosO],'platform=iOS')
+g('declared all, headline text, iOS number (cites headline + iOS)','Daily active players fell 12.07%.',[CH,iosO],'all')

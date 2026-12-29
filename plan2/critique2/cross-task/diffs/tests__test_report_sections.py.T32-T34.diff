@@ -1,0 +1,30 @@
+--- analyst-iv-diagnose/tests/test_report_sections.py@T32
++++ analyst-iv-diagnose/tests/test_report_sections.py@T34
+@@ -53,4 +53,6 @@
+     "## Outside the usual range?",
+     "## Where",
++    "## Retention",
++    "## Installs",
+     "## What coincides",
+     "## Not shown",
+@@ -211,10 +213,11 @@
+     markdown = printed(case, *kept)
+ 
++    coincides = BASELINE.index("## What coincides") + 1
+     assert headings(markdown) == [
+-        *BASELINE[:9],
++        *BASELINE[:coincides],
+         "## Reasons",
+         "## Conclusions",
+         "## Recommendations",
+-        *BASELINE[9:],
++        *BASELINE[coincides:],
+     ]
+     assert section(markdown, "Premise") == [
+@@ -636,5 +639,5 @@
+     ]
+     assert (closed["metrics"], closed["events"], closed["actions"]) == (
+-        [METRIC],
++        [METRIC, "D1 retention of installs"],
+         ["ev1", "ev2", "ev3", "ev4", "ev5", "ev6"],
+         ["provide_data", "investigate", "run_check", "product_action"],

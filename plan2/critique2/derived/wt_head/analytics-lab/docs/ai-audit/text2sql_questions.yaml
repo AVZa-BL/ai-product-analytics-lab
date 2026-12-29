@@ -1,0 +1,79 @@
+# Text-to-SQL evaluation cases — AI Learning Path module E1 (set), E2 (measurement).
+#
+# What this measures: can a model, given a plain-English question and some context about
+# the marts, write SQL whose RESULT matches a verified gold query? Scored by result
+# fingerprint (see analytics_lab.text2sql), not by SQL text.
+#
+# Fields per case
+#   id                 stable, unique (q01...)
+#   scenario           live_strategy | hybrid_subscription (which catalogue applies)
+#   difficulty         easy = one relation, one filter or aggregate
+#                      medium = a join, window, time bucket, or a grain change before aggregating
+#                      hard = cohorts, ratios across grains, maturity/eligibility rules
+#   question           phrased as a PM would ask it; never leaks relation or column names
+#   approved_relations the marts the gold SQL touches (schema-qualified names in gold_sql)
+#   gold_sql           ONE read-only SELECT/WITH you verified on dev.duckdb
+#   expect             result shape: columns (exact names, in order) and rows | min_rows + max_rows
+#   notes              the trap a model is likely to fall into; cite the catalogue section
+#
+# Context that part 2 feeds the model: setting A nothing, setting B the DDL of the approved
+# relations, setting C the DDL plus the governed metric catalogue (docs/metrics/*.md).
+#
+# Target: 10-20 cases, roughly 5 easy / 7 medium / 5 hard, across both scenarios.
+# The three cases below were verified on dev.duckdb on 2026-11-11; keep, edit or replace them.
+
+questions:
+  - id: q01
+    scenario: live_strategy
+    difficulty: easy
+    question: "What was our total net revenue in March 2026?"
+    approved_relations: [mart_live_strategy__daily_kpis]
+    gold_sql: |
+      select sum(net_revenue_usd) as net_revenue_usd
+      from main_live_strategy.mart_live_strategy__daily_kpis
+      where activity_date_utc >= date '2026-03-01' and activity_date_utc < date '2026-04-01'
+    expect: {columns: [net_revenue_usd], rows: 1}
+    notes: >-
+      Net, not gross (refunds are a separate column). Half-open date range on a UTC date.
+      Catalogue: docs/metrics/live_strategy.md, "Net revenue".
+
+  - id: q02
+    scenario: live_strategy
+    difficulty: medium
+    question: "Which acquisition channel had the highest average daily active users in Q1 2026?"
+    approved_relations: [mart_live_strategy__daily_kpis]
+    gold_sql: |
+      with daily as (
+        select activity_date_utc, acquisition_channel, sum(dau) as dau
+        from main_live_strategy.mart_live_strategy__daily_kpis
+        where activity_date_utc >= date '2026-01-01' and activity_date_utc < date '2026-04-01'
+        group by 1, 2
+      )
+      select acquisition_channel, avg(dau) as avg_daily_dau
+      from daily
+      group by 1
+      order by 2 desc
+      limit 1
+    expect: {columns: [acquisition_channel, avg_daily_dau], rows: 1}
+    notes: >-
+      The mart's grain is date x platform x country x channel: DAU must be summed to the
+      date x channel grain BEFORE averaging over days; avg(dau) over raw rows is wrong.
+      Catalogue: "DAU" grain.
+
+  - id: q03
+    scenario: live_strategy
+    difficulty: hard
+    question: "For players who installed in February 2026, what was D7 retention before and after the configuration update?"
+    approved_relations: [mart_live_strategy__retention_cohorts]
+    gold_sql: |
+      select period,
+             sum(retained_d7_players) * 1.0 / nullif(sum(eligible_d7_players), 0) as d7_retention
+      from main_live_strategy.mart_live_strategy__retention_cohorts
+      where install_date_utc >= date '2026-02-01' and install_date_utc < date '2026-03-01'
+      group by 1
+      order by 1
+    expect: {columns: [period, d7_retention], min_rows: 1, max_rows: 2}
+    notes: >-
+      Ratio of summed numerators and denominators, never avg(d7_retention); eligibility
+      excludes immature cohorts; only one period may exist for a given month.
+      Catalogue: "D7 retention" formula and eligibility.

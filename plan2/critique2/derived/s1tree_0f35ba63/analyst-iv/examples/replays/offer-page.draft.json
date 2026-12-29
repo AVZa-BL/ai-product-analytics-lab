@@ -1,0 +1,24 @@
+{
+  "format": "analyst-iv-replay/1",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "task": "draft",
+      "answer": {
+        "sentences": [
+          {"section": "observations", "text": "Referee counted 997 players assigned to control, 1046 to variant_b and 781 to variant_c.", "cites": ["E15", "E16", "E17"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "The sample ratio check against the registered allocation gave a chi-square of 42.2387 with 2 degrees of freedom and a p value of 6.72961e-10.", "cites": ["E24", "E25", "E26"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "Referee analysed 926 players in control, 969 in variant_b and 731 in variant_c, against the 2107 per arm that the registered design needs (RES-002).", "cites": ["E18", "E19", "E20", "E27"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "observations", "text": "198 players were first exposed after their first purchase (RES-012).", "cites": ["E52", "E56"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "reasons", "text": "Referee blocks the comparison on the sample ratio check (RES-001): variant_c has 781 players assigned where the registered allocation expects 941.33.", "cites": ["E17", "E23", "E45"], "from_image": false, "label": "supported", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "reasons", "text": "Assignment or tracking may not have followed the registered plan: the arms are unequal and some players were first exposed after their first purchase.", "cites": ["E26", "E56"], "from_image": false, "label": "hypothesis", "test": "Compare the assignment log with the registered bucketing rule for each arm and day, and list the players whose first exposure is after their first purchase.", "claim": "descriptive", "action": "none"},
+          {"section": "conclusions", "text": "Referee's verdict on the results is invalid, so the comparison of the arms cannot be relied on and no effect size is reported.", "cites": ["E45", "E46"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "conclusions", "text": "The design review recommends a revision: the registered design cannot reach its planned power with the players the plan can collect (DES-001).", "cites": ["E41"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "none"},
+          {"section": "recommendations", "text": "Hold this readout: do not act on the variants until the arms are the size the registered allocation promises.", "cites": ["E45"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "hold"},
+          {"section": "recommendations", "text": "Fix assignment and tracking first: check how players were put into arms and when their exposures were logged.", "cites": ["E45", "E52"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "fix_tracking"},
+          {"section": "recommendations", "text": "Rerun the test once the arms match the registered allocation and exposures are logged before purchases.", "cites": ["E45", "E52"], "from_image": false, "label": "none", "test": "", "claim": "descriptive", "action": "rerun"}
+        ]
+      }
+    }
+  ]
+}

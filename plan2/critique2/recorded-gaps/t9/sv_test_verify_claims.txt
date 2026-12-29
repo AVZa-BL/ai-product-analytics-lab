@@ -1,0 +1,4 @@
+test_verify_claims: mutants 12, killed 6, survived 6; tests failing somewhere 28; failing-only-with-company 27
+  candidate: tests/test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[p-min-not-cited]
+  its mutants: ['src/analyst_iv_diagnose/verify_claims.py:930:cmp#3561']  killers per mutant: [23]
+  with it deselected, mutant 930:cmp#3561: CAUGHT (22 failed, 153 passed, 1 deselected in 22.95s)

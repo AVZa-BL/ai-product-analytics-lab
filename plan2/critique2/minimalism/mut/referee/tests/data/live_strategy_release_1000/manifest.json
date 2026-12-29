@@ -1,0 +1,17 @@
+{
+  "exported_at_utc": "2026-06-30T00:00:00Z",
+  "files": {
+    "kpi_catalogue.yaml": {
+      "rows": 10,
+      "sha256": "33dbe5ccfd9bdb57b4a797cfe1393b15e727fc44f82dea274804ba0ee6832ae0"
+    },
+    "kpi_daily.csv": {
+      "rows": 10800,
+      "sha256": "021eab03e2fa9e1ea4e45f51d5a24ef522bc4f7838107945c3e1782704964391"
+    },
+    "release_calendar.csv": {
+      "rows": 5,
+      "sha256": "22633e5f1dc5b46293d91d87ebdef3236d2735577a8665d471bdb9e58d097766"
+    }
+  }
+}

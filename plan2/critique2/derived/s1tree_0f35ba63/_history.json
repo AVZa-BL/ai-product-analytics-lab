@@ -1,0 +1,255 @@
+{
+"analyst-iv/pyproject.toml": [
+"T00"
+],
+"analyst-iv/.gitignore": [
+"T00"
+],
+"analyst-iv/README.md": [
+"T00",
+"T24"
+],
+"analyst-iv/src/analyst_iv/__init__.py": [
+"T00"
+],
+"analyst-iv/src/analyst_iv/errors.py": [
+"T00"
+],
+"analyst-iv/src/analyst_iv/vocab.py": [
+"T00"
+],
+"analyst-iv/src/analyst_iv/readers/__init__.py": [
+"T00"
+],
+"analyst-iv/tests/__init__.py": [
+"T00"
+],
+"analyst-iv/tests/conftest.py": [
+"T00"
+],
+"analyst-iv/tests/test_independence.py": [
+"T00"
+],
+"analyst-iv/tests/blanks.py": [
+"T01"
+],
+"analyst-iv/tests/test_figures.py": [
+"T01"
+],
+"analyst-iv/src/analyst_iv/figures.py": [
+"T01"
+],
+"analyst-iv/tests/test_ledger.py": [
+"T02"
+],
+"analyst-iv/src/analyst_iv/ledger.py": [
+"T02"
+],
+"analyst-iv/tests/schemas.py": [
+"T03"
+],
+"analyst-iv/tests/test_fence.py": [
+"T03"
+],
+"analyst-iv/tests/test_proposers.py": [
+"T03"
+],
+"analyst-iv/src/analyst_iv/fence.py": [
+"T03"
+],
+"analyst-iv/src/analyst_iv/proposers.py": [
+"T03"
+],
+"analyst-iv/tests/clean_export.py": [
+"T04"
+],
+"analyst-iv/tests/referee_runs.py": [
+"T04"
+],
+"analyst-iv/tests/test_referee_bridge.py": [
+"T04"
+],
+"analyst-iv/tests/test_referee_counts.py": [
+"T04"
+],
+"analyst-iv/src/analyst_iv/referee_bridge.py": [
+"T04"
+],
+"analyst-iv/tests/test_repair.py": [
+"T05"
+],
+"analyst-iv/src/analyst_iv/problems.py": [
+"T05"
+],
+"analyst-iv/src/analyst_iv/repair.py": [
+"T05"
+],
+"analyst-iv/tests/test_reader_csv.py": [
+"T06"
+],
+"analyst-iv/tests/test_reader_text.py": [
+"T06"
+],
+"analyst-iv/src/analyst_iv/readers/text.py": [
+"T06"
+],
+"analyst-iv/src/analyst_iv/readers/csv.py": [
+"T06"
+],
+"analyst-iv/tests/docx_builder.py": [
+"T07"
+],
+"analyst-iv/tests/test_reader_docx.py": [
+"T07"
+],
+"analyst-iv/src/analyst_iv/readers/docx.py": [
+"T07"
+],
+"analyst-iv/tests/test_computed.py": [
+"T08"
+],
+"analyst-iv/src/analyst_iv/computed.py": [
+"T08"
+],
+"analyst-iv/tests/test_gates.py": [
+"T09"
+],
+"analyst-iv/src/analyst_iv/gates.py": [
+"T09"
+],
+"analyst-iv/tests/test_fields.py": [
+"T10"
+],
+"analyst-iv/src/analyst_iv/fields.py": [
+"T10"
+],
+"analyst-iv/tests/test_staging.py": [
+"T11"
+],
+"analyst-iv/src/analyst_iv/staging.py": [
+"T11"
+],
+"analyst-iv/tests/png_builder.py": [
+"T12"
+],
+"analyst-iv/tests/test_reader_image.py": [
+"T12"
+],
+"analyst-iv/src/analyst_iv/readers/image.py": [
+"T12"
+],
+"analyst-iv/tests/test_draft.py": [
+"T13"
+],
+"analyst-iv/tests/test_verify_evidence.py": [
+"T13"
+],
+"analyst-iv/src/analyst_iv/draft.py": [
+"T13"
+],
+"analyst-iv/src/analyst_iv/verify_evidence.py": [
+"T13"
+],
+"analyst-iv/tests/test_inputs.py": [
+"T14"
+],
+"analyst-iv/src/analyst_iv/inputs.py": [
+"T14"
+],
+"analyst-iv/tests/test_verify_figures.py": [
+"T15"
+],
+"analyst-iv/src/analyst_iv/verify_figures.py": [
+"T15"
+],
+"analyst-iv/tests/test_verify_claims.py": [
+"T16"
+],
+"analyst-iv/src/analyst_iv/verify_claims.py": [
+"T16"
+],
+"analyst-iv/tests/test_mapping.py": [
+"T17"
+],
+"analyst-iv/src/analyst_iv/mapping.py": [
+"T17"
+],
+"analyst-iv/examples/briefs/offer-page.md": [
+"T17"
+],
+"analyst-iv/examples/briefs/clean-offer.md": [
+"T17"
+],
+"analyst-iv/examples/replays/offer-page.map.json": [
+"T17"
+],
+"analyst-iv/examples/replays/clean-offer.map.json": [
+"T17"
+],
+"analyst-iv/tests/test_report.py": [
+"T18"
+],
+"analyst-iv/src/analyst_iv/report.py": [
+"T18"
+],
+"analyst-iv/tests/test_verify.py": [
+"T19"
+],
+"analyst-iv/src/analyst_iv/verify.py": [
+"T19"
+],
+"analyst-iv/examples/replays/offer-page.draft.json": [
+"T19"
+],
+"analyst-iv/examples/replays/clean-offer.draft.json": [
+"T19"
+],
+"analyst-iv/tests/test_counts.py": [
+"T20"
+],
+"analyst-iv/src/analyst_iv/counts.py": [
+"T20"
+],
+"analyst-iv/examples/briefs/offer-summary.md": [
+"T20"
+],
+"analyst-iv/examples/summaries/offer-summary.csv": [
+"T20"
+],
+"analyst-iv/examples/replays/offer-summary.map.json": [
+"T20"
+],
+"analyst-iv/tests/test_readout_counts.py": [
+"T21"
+],
+"analyst-iv/src/analyst_iv/readout_counts.py": [
+"T21"
+],
+"analyst-iv/examples/replays/offer-summary.draft.json": [
+"T21"
+],
+"analyst-iv/tests/test_readout.py": [
+"T22"
+],
+"analyst-iv/src/analyst_iv/readout.py": [
+"T22"
+],
+"analyst-iv/tests/golden/offer-page/readout.md": [
+"T22"
+],
+"analyst-iv/tests/golden/clean-offer/readout.md": [
+"T22"
+],
+"analyst-iv/tests/golden/needs-answers/readout.md": [
+"T22"
+],
+"analyst-iv/tests/test_cli.py": [
+"T23"
+],
+"analyst-iv/src/analyst_iv/cli.py": [
+"T23"
+],
+"analyst-iv/src/analyst_iv/__main__.py": [
+"T23"
+]
+}

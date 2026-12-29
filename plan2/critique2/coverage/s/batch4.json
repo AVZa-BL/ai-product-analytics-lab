@@ -1,0 +1,74 @@
+[
+ {
+  "name": "N1_notice",
+  "file": "tables.py",
+  "old": "a paraphrase of a causal recommendation can pass. ",
+  "new": "a paraphrase of a causal recommendation may pass. ",
+  "what": "10 free-text notice text",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N2_onset_sentence",
+  "file": "tables.py",
+  "old": "ONSET_SENTENCE: Final[str] = \"An onset is a timing aid, never a test.\"",
+  "new": "ONSET_SENTENCE: Final[str] = \"An onset is a timing aid, not a test.\"",
+  "what": "4.3 printed sentence",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N3_discharged",
+  "file": "tables.py",
+  "old": "discharged by a recommendation (`gate.rival`), not by a reading: ",
+  "new": "discharged by a recommendation (`gate.rival`), not by reading: ",
+  "what": "9.4 line 7 of the final report",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N4_state_relations",
+  "file": "gates.py",
+  "old": "STATE_RELATIONS: Final = \"closed: relations are computed for additive headlines\"",
+  "new": "STATE_RELATIONS: Final = \"closed: relations are computed for an additive headline\"",
+  "what": "3.4 gate.state of a ratio headline",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N5_state_daypair",
+  "file": "gates.py",
+  "old": "STATE_DAY_PAIR: Final = \"closed: no onset on a day pair\"",
+  "new": "STATE_DAY_PAIR: Final = \"closed: no onset on a day-pair\"",
+  "what": "4.3 gate.state of a day pair",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N6_no_campaign",
+  "file": "gates.py",
+  "old": "\"closed: the campaign has no product test (9.1)\"",
+  "new": "\"closed: the campaign has no product test (9.2)\"",
+  "what": "D16 campaigns gate.state",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N7_reversal_text",
+  "file": "gates.py",
+  "old": "read the splits as marginal\"",
+  "new": "read the splits as marginal.\"",
+  "what": "10 reversal line",
+  "count": 1,
+  "tests": null
+ },
+ {
+  "name": "N8_gate_state_form",
+  "file": "gates.py",
+  "old": "return f\"closed at condition {number}: {reason}\"",
+  "new": "return f\"closed at condition {number} of 7: {reason}\"",
+  "what": "9.4 gate.state form",
+  "count": 1,
+  "tests": null
+ }
+]

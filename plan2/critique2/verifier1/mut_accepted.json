@@ -1,0 +1,422 @@
+[
+ [
+  "M2",
+  "D10|retention_words",
+  "-2.08<->-2.99",
+  "By platform, the marginal change of -2.99 pp in D1 retention of installs is a mix effect of -2.08 pp and a rate effect of +0.91 pp."
+ ],
+ [
+  "M2",
+  "D10|retention_words",
+  "-2.08<->+0.91",
+  "By platform, the marginal change of +0.91 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of -2.08 pp."
+ ],
+ [
+  "M2",
+  "D10|retention_words",
+  "-2.99<->+0.91",
+  "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of +0.91 pp and a rate effect of -2.99 pp."
+ ],
+ [
+  "M5",
+  "D10|retention_words",
+  "segment=none",
+  "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp."
+ ],
+ [
+  "M5",
+  "D10|retention_words",
+  "windows=none",
+  "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp."
+ ],
+ [
+  "M5",
+  "D10|retention_words",
+  "section=premise",
+  "By platform, the marginal change of -2.08 pp in D1 retention of installs is a mix effect of -2.99 pp and a rate effect of +0.91 pp."
+ ],
+ [
+  "M5",
+  "D10|retention_words",
+  "windows=none",
+  "The audience shifted toward Android: its share of installs rose from 38.3% to 54.4% at D1."
+ ],
+ [
+  "M5",
+  "D10|retention_words",
+  "section=premise",
+  "The audience shifted toward Android: its share of installs rose from 38.3% to 54.4% at D1."
+ ],
+ [
+  "M2",
+  "D10-reversal|retention_words",
+  "-2.99<->+0.91",
+  "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of +0.91 pp and a marginal rate effect of -2.99 pp, although the rate rose in both platforms."
+ ],
+ [
+  "M3",
+  "D10-reversal|retention_words",
+  "platform->country",
+  "By country, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms."
+ ],
+ [
+  "M5",
+  "D10-reversal|retention_words",
+  "segment=none",
+  "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms."
+ ],
+ [
+  "M5",
+  "D10-reversal|retention_words",
+  "windows=none",
+  "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms."
+ ],
+ [
+  "M5",
+  "D10-reversal|retention_words",
+  "section=premise",
+  "By platform, D1 retention of installs fell 2.08 pp: a marginal mix effect of -2.99 pp and a marginal rate effect of +0.91 pp, although the rate rose in both platforms."
+ ],
+ [
+  "M1",
+  "D19-binding|retention_words",
+  "22",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-23."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "23<->29",
+  "D1 retention of installs of 2026-11-29 to 2026-11-23 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "23<->16",
+  "D1 retention of installs of 2026-11-16 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-23 to 2026-11-22."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "23<->22",
+  "D1 retention of installs of 2026-11-22 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-23."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "29<->16",
+  "D1 retention of installs of 2026-11-23 to 2026-11-16 was 35.41% against 37.50% for installs of 2026-11-29 to 2026-11-22."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "29<->22",
+  "D1 retention of installs of 2026-11-23 to 2026-11-22 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-29."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "35.41<->37.50",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 37.50% against 35.41% for installs of 2026-11-16 to 2026-11-22."
+ ],
+ [
+  "M2",
+  "D19-binding|retention_words",
+  "16<->22",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-22 to 2026-11-16."
+ ],
+ [
+  "M3",
+  "D19-binding|retention_words",
+  "against->from",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% from 37.50% for installs of 2026-11-16 to 2026-11-22."
+ ],
+ [
+  "M5",
+  "D19-binding|retention_words",
+  "segment=none",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22."
+ ],
+ [
+  "M5",
+  "D19-binding|retention_words",
+  "windows=none",
+  "D1 retention of installs of 2026-11-23 to 2026-11-29 was 35.41% against 37.50% for installs of 2026-11-16 to 2026-11-22."
+ ],
+ [
+  "M5",
+  "D6-counterfactual|retention_words",
+  "segment=none",
+  "Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp."
+ ],
+ [
+  "M5",
+  "D6-counterfactual|retention_words",
+  "windows=none",
+  "Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp."
+ ],
+ [
+  "M5",
+  "D6-counterfactual|retention_words",
+  "section=premise",
+  "Holding the marginal platform mix at its two-period average, D1 retention of installs would have risen by 0.91 pp."
+ ],
+ [
+  "M5",
+  "D14-verdict|retention_words",
+  "windows=none",
+  "iOS D1 retention of installs rose from 44.34% to 45.85%."
+ ],
+ [
+  "M5",
+  "D14-verdict|retention_words",
+  "section=premise",
+  "iOS D1 retention of installs rose from 44.34% to 45.85%."
+ ],
+ [
+  "M2",
+  "D19-lifecycle|retention_words",
+  "-2.08<->-3.92",
+  "The change of -3.92 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -2.08 to -0.24 pp at the 95% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M2",
+  "D19-lifecycle|retention_words",
+  "-2.08<->-0.24",
+  "The change of -0.24 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -2.08 pp at the 95% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M2",
+  "D19-lifecycle|retention_words",
+  "-3.92<->-0.24",
+  "The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -0.24 to -3.92 pp at the 95% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M5",
+  "D19-lifecycle|retention_words",
+  "segment=none",
+  "The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M5",
+  "D19-lifecycle|retention_words",
+  "windows=none",
+  "The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M4",
+  "D15|retention_words",
+  "coverage|stat=\"caveat\"",
+  "A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D15|retention_words",
+  "segment=all",
+  "A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D15|retention_words",
+  "windows=none",
+  "A change in the iOS 3.4 tutorial is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M4",
+  "D19-hypothesis|retention_words",
+  "coverage|stat=\"caveat\"",
+  "A change in cohort quality is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D19-hypothesis|retention_words",
+  "segment=all",
+  "A change in cohort quality is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D19-hypothesis|retention_words",
+  "windows=none",
+  "A change in cohort quality is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M4",
+  "D19-hypothesis|retention_words",
+  "coverage|stat=\"caveat\"",
+  "That the release hit everyone is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D19-hypothesis|retention_words",
+  "segment=all",
+  "That the release hit everyone is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M5",
+  "D19-hypothesis|retention_words",
+  "windows=none",
+  "That the release hit everyone is one hypothesis for the change of -2.08 pp in D1 retention of installs."
+ ],
+ [
+  "M3",
+  "C14|retention_words",
+  "against->from",
+  "The D1 retention of installs speaks from the brief's mechanism, with a change of -2.08 pp."
+ ],
+ [
+  "M5",
+  "C14|retention_words",
+  "segment=none",
+  "The D1 retention of installs speaks against the brief's mechanism, with a change of -2.08 pp."
+ ],
+ [
+  "M5",
+  "C14|retention_words",
+  "windows=none",
+  "The D1 retention of installs speaks against the brief's mechanism, with a change of -2.08 pp."
+ ],
+ [
+  "M5",
+  "C14|retention_words",
+  "section=premise",
+  "The D1 retention of installs speaks against the brief's mechanism, with a change of -2.08 pp."
+ ],
+ [
+  "M2",
+  "D19w-cell|retention_words",
+  "-2.08<->-3.92",
+  "The change of -3.92 pp in D1 retention of installs has a Newcombe interval of -2.08 to -0.24 pp at the 95% level (binomial noise only)."
+ ],
+ [
+  "M2",
+  "D19w-cell|retention_words",
+  "-2.08<->-0.24",
+  "The change of -0.24 pp in D1 retention of installs has a Newcombe interval of -3.92 to -2.08 pp at the 95% level (binomial noise only)."
+ ],
+ [
+  "M2",
+  "D19w-cell|retention_words",
+  "-3.92<->-0.24",
+  "The change of -2.08 pp in D1 retention of installs has a Newcombe interval of -0.24 to -3.92 pp at the 95% level (binomial noise only)."
+ ],
+ [
+  "M5",
+  "D19w-cell|retention_words",
+  "segment=none",
+  "The change of -2.08 pp in D1 retention of installs has a Newcombe interval of -3.92 to -0.24 pp at the 95% level (binomial noise only)."
+ ],
+ [
+  "M5",
+  "D19w-cell|retention_words",
+  "windows=none",
+  "The change of -2.08 pp in D1 retention of installs has a Newcombe interval of -3.92 to -0.24 pp at the 95% level (binomial noise only)."
+ ],
+ [
+  "M2",
+  "D19w-segment|retention_words",
+  "+1.51<->-1.54",
+  "The change of -1.54 pp in iOS D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval +1.51 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M2",
+  "D19w-segment|retention_words",
+  "+1.51<->+4.56",
+  "The change of +4.56 pp in iOS D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +1.51 pp at the 97.5% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M2",
+  "D19w-segment|retention_words",
+  "-1.54<->+4.56",
+  "The change of +1.51 pp in iOS D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval +4.56 to -1.54 pp at the 97.5% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M3",
+  "D19w-segment|retention_words",
+  "distinguishable->not distinguishable",
+  "The change of +1.51 pp in iOS D1 retention of installs is not not distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M5",
+  "D19w-segment|retention_words",
+  "windows=none",
+  "The change of +1.51 pp in iOS D1 retention of installs is not distinguishable from sampling noise (binomial noise only; Newcombe interval -1.54 to +4.56 pp at the 97.5% level; 3 of 7 looks exceeded)."
+ ],
+ [
+  "M2",
+  "D2-interval|retention_figures",
+  "-2.08<->-3.92",
+  "The Newcombe interval of the -3.92 pp change in D1 retention of installs is -2.08 to -0.24 pp at the 95% level."
+ ],
+ [
+  "M2",
+  "D2-interval|retention_figures",
+  "-2.08<->-0.24",
+  "The Newcombe interval of the -0.24 pp change in D1 retention of installs is -3.92 to -2.08 pp at the 95% level."
+ ],
+ [
+  "M2",
+  "D2-interval|retention_figures",
+  "-3.92<->-0.24",
+  "The Newcombe interval of the -2.08 pp change in D1 retention of installs is -0.24 to -3.92 pp at the 95% level."
+ ],
+ [
+  "M5",
+  "D2-interval|retention_figures",
+  "segment=none",
+  "The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level."
+ ],
+ [
+  "M5",
+  "D2-interval|retention_figures",
+  "windows=none",
+  "The Newcombe interval of the -2.08 pp change in D1 retention of installs is -3.92 to -0.24 pp at the 95% level."
+ ],
+ [
+  "M5",
+  "D2-age|retention_figures",
+  "segment=none",
+  "D1 retention of installs fell 2.08 pp between the two windows."
+ ],
+ [
+  "M5",
+  "D2-age|retention_figures",
+  "windows=none",
+  "D1 retention of installs fell 2.08 pp between the two windows."
+ ],
+ [
+  "M5",
+  "D2-age|retention_figures",
+  "section=premise",
+  "D1 retention of installs fell 2.08 pp between the two windows."
+ ],
+ [
+  "M4",
+  "D18|contrast",
+  "paragraph 2",
+  "The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction."
+ ],
+ [
+  "M5",
+  "D18|contrast",
+  "segment=none",
+  "The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction."
+ ],
+ [
+  "M5",
+  "D18|contrast",
+  "windows=none",
+  "The brief says \"D1 retention also looks down\"; the computed change in D1 retention of installs is -2.08 pp, which agrees with the brief's direction."
+ ],
+ [
+  "M4",
+  "D13-contrast|contrast",
+  "coverage|stat=\"caveat\"",
+  "iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before."
+ ],
+ [
+  "M5",
+  "D13-contrast|contrast",
+  "windows=none",
+  "iOS 3.4 has iOS installs retaining 45.57% at D1 from 2026-11-19 against 42.65% in the 7 days before."
+ ]
+]

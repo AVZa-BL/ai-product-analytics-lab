@@ -1,0 +1,4 @@
+test_verify_figures: mutants 12, killed 12, survived 0; tests failing somewhere 168; failing-only-with-company 167
+  candidate: tests/test_verify_figures.py::test_D2_a_sentence_of_what_moved_range_and_where_writes_a_figure_or_date_a_cited_entry_holds[a-date]
+  its mutants: ['src/analyst_iv_diagnose/verify_figures.py:544:not#1658']  killers per mutant: [14]
+  with it deselected, mutant 544:not#1658: CAUGHT (13 failed, 172 passed, 1 deselected in 24.27s)

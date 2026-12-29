@@ -1,0 +1,363 @@
+breakdown rows 490 retention rows 84 player-days 116229 -> /tmp/case-uo265w8q
+rows 126 case rows compared 42 differences 0
+=== fixture case 360
+E1 | paragraph 1 | # DAU drop in week 48 | None
+E2 | paragraph 2 | Daily active players (DAU) fell 8% week over week: the dashboard shows the week of 2026-11-23 to 2026-11-29 ag | None
+E3 | line 1 | Daily active players | None
+E4 | line 2 | distinct players with at least one session on a UTC calendar day, per day; weekly figure is the mean of the se | None
+E5 | line 3 | 2026-11-23..2026-11-29 | None
+E6 | line 4 | 2026-11-16..2026-11-22 | None
+E7 | line 5 | week_over_week | None
+E8 | line 6 | mean | None
+E9 | line 7 | 2026-12-01 | None
+E10 | line 8 | UTC | None
+E11 | line 9 | D1 retention of installs | None
+E12 | line 10 | on | None
+E13 | line 11 | any session | None
+E14 | line 12 | install | None
+E15 | line 13 | all_installs | None
+E16 | line 14 | calendar | None
+E17 | line 15 | 0 | None
+E18 | line 16 | 1 | None
+E19 | line 17 | at least one session on the UTC calendar day | None
+E20 | line 18 | the UTC date of the first session | None
+E21 | parameters|name="n_min"|stat="value" | 4 | 4.0
+E22 | parameters|name="p_min_act"|stat="value" | 0.1 | 0.1
+E23 | parameters|name="p_reference"|stat="value" | 5.0 | 5.0
+E24 | parameters|name="k_weeks"|stat="value" | 4 | 4.0
+E25 | parameters|name="L"|stat="value" | 14 | 14.0
+E26 | parameters|name="share_floor"|stat="value" | 10.0 | 10.0
+E27 | parameters|name="gross_floor"|stat="value" | 10.0 | 10.0
+E28 | parameters|name="move_floor"|stat="value" | 10.0 | 10.0
+E29 | parameters|name="top_segments"|stat="value" | 10 | 10.0
+E30 | parameters|name="contrast_min_days"|stat="value" | 7 | 7.0
+E31 | parameters|name="max_cites"|stat="value" | 16 | 16.0
+E32 | parameters|name="max_sentences"|stat="list" | premise 5, what_moved 4, range 4, where 16, coincides 6, reasons 6, conclusions 4, recommendations 6 (51 in al | None
+E33 | parameters|name="funnel_steps_max"|stat="value" | 6 | 6.0
+E34 | parameters|name="change_log_max"|stat="value" | 30 | 30.0
+E35 | parameters|name="read_source"|stat="list" | acquisition_calendar, marketing_calendar, holiday_calendar, release_notes, sdk_changelog, store_listing_histor | None
+E36 | parameters|name="instrumentation_audit"|stat="list" | sdk_changelog, server_logs, tracking_plan | None
+E37 | parameters|name="share_percent"|stat="list" | 5%, 10%, 20% | None
+E38 | parameters|name="duration_weeks"|stat="list" | 1, 2, 4 | None
+E39 | parameters|name="within_days"|stat="list" | 7, 14, 28 | None
+E40 | parameters|name="event_kinds"|stat="list" | release, campaign, incident, holiday, experiment_ramp, definition_change, tracking_change | None
+E41 | window|win="W1"|stat="dates" | base 2026-11-16..2026-11-22 (2026-W47); current 2026-11-23..2026-11-29 (2026-W48) | None
+E42 | window|win="W1"|stat="basis" | week_over_week | None
+E43 | window|win="W1"|stat="length_days" | 7 | 7.0
+E44 | window|win="W1"|stat="as_of" | 2026-12-01 | None
+E45 | window|win="W1"|stat="time_zone" | UTC | None
+E46 | window|win="W0"|stat="dates" | base 2026-11-09..2026-11-15 (2026-W46); current 2026-11-16..2026-11-22 (2026-W47) | None
+E47 | window|win="W0"|stat="basis" | week_over_week | None
+E48 | window|win="W0"|stat="length_days" | 7 | 7.0
+E49 | window|win="W0"|stat="as_of" | 2026-12-01 | None
+E50 | window|win="W0"|stat="time_zone" | UTC | None
+E51 | check|name="window_shape"|stat="state" | passed | None
+E52 | check|name="partial_window"|stat="state" | not_checkable: data_through is not given: date arithmetic alone cannot show that the last day is complete; che | None
+E53 | check|name="rows_complete"|stat="state" | passed | None
+E54 | check|name="parts_sum_to_total"|stat="state" | passed | None
+E55 | check|name="late_arriving_data"|stat="state" | not_checkable: no input of version 1 carries ingestion times; checkable with: ingestion times or an earlier ex | None
+E56 | check|name="definition_or_tracking_change"|stat="state" | not_checkable: the change log holds no such row that meets the windows; the log may be incomplete; checkable w | None
+E57 | check|name="players_tie_out"|stat="state" | passed | None
+E58 | check|name="(all)"|stat="n_passed" | 4 | 4.0
+E59 | check|name="(all)"|stat="n_failed" | 0 | 0.0
+E60 | check|name="(all)"|stat="n_not_checkable" | 3 | 3.0
+E61 | movement|metric="Daily active players"|win="W1"|seg="all"|stat="base" | 5688.7 | 5688.7
+E62 | movement|metric="Daily active players"|win="W1"|seg="all"|stat="current" | 5234.4 | 5234.4
+E63 | movement|metric="Daily active players"|win="W1"|seg="all"|stat="change" | -454.3 | -454.3
+E64 | movement|metric="Daily active players"|win="W1"|seg="all"|stat="change_pct" | -7.99 | -7.99
+E65 | movement|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="base" | 37.50 | 37.5
+E66 | movement|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="current" | 35.41 | 35.41
+E67 | movement|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="change_pp" | -0.020846 | -0.020846
+E68 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="residual" | 0.0 | 0.0
+E69 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="cuts" | 0 | 0.0
+E70 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="all"|stat="shares_withheld" | no | None
+E71 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="base" | 4048.1 | 4048.1
+E72 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="current" | 3559.7 | 3559.7
+E73 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="change" | -488.4 | -488.4
+E74 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="own_change_pct" | -12.07 | -12.07
+E75 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="contribution_pp" | -0.085859 | -0.085859
+E76 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_of_change" | 107.5 | 107.5
+E77 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_base" | 71.2 | 71.2
+E78 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="share_current" | 68.0 | 68.0
+E79 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=iOS"|stat="rank" | 1 | 1.0
+E80 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="base" | 1640.6 | 1640.6
+E81 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="current" | 1674.7 | 1674.7
+E82 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="change" | 34.1 | 34.1
+E83 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="own_change_pct" | 2.08 | 2.08
+E84 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="contribution_pp" | 0.006002 | 0.006002
+E85 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_of_change" |  | None
+E86 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_base" | 28.8 | 28.8
+E87 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="share_current" | 32.0 | 32.0
+E88 | split|metric="Daily active players"|win="W1"|dim="platform"|seg="platform=Android"|stat="rank" | 2 | 2.0
+E89 | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="residual" | 0.0 | 0.0
+E90 | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="cuts" | 0 | 0.0
+E91 | split|metric="Daily active players"|win="W1"|dim="country"|seg="all"|stat="shares_withheld" | no | None
+E92 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="base" | 2899.0 | 2899.0
+E93 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="current" | 2615.1 | 2615.1
+E94 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="change" | -283.9 | -283.9
+E95 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="own_change_pct" | -9.79 | -9.79
+E96 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="contribution_pp" | -0.049898 | -0.049898
+E97 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_of_change" | 62.5 | 62.5
+E98 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_base" | 51.0 | 51.0
+E99 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="share_current" | 50.0 | 50.0
+E100 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=US"|stat="rank" | 1 | 1.0
+E101 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="base" | 2789.7 | 2789.7
+E102 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="current" | 2619.3 | 2619.3
+E103 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="change" | -170.4 | -170.4
+E104 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="own_change_pct" | -6.11 | -6.11
+E105 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="contribution_pp" | -0.029959 | -0.029959
+E106 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_of_change" | 37.5 | 37.5
+E107 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_base" | 49.0 | 49.0
+E108 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="share_current" | 50.0 | 50.0
+E109 | split|metric="Daily active players"|win="W1"|dim="country"|seg="country=ROW"|stat="rank" | 2 | 2.0
+E110 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="change" | -289.0 | -289.0
+E111 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="own_change_pct" | -11.54 | -11.54
+E112 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=US"|stat="share_of_change" | 63.6 | 63.6
+E113 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="change" | -199.4 | -199.4
+E114 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="own_change_pct" | -12.91 | -12.91
+E115 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=iOS;country=ROW"|stat="share_of_change" | 43.9 | 43.9
+E116 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="change" | 29.0 | 29.0
+E117 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="own_change_pct" | 2.33 | 2.33
+E118 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=ROW"|stat="share_of_change" |  | None
+E119 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="change" | 5.1 | 5.1
+E120 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="own_change_pct" | 1.30 | 1.3
+E121 | split|metric="Daily active players"|win="W1"|dim="(crossed)"|seg="platform=Android;country=US"|stat="share_of_change" |  | None
+E122 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="all"|age="1"|stat="cuts" | 0 | 0.0
+E123 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="all"|age="1"|stat="rate_effect_pp" | 0.009053 | 0.009053
+E124 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="all"|age="1"|stat="mix_effect_pp" | -0.029900 | -0.0299
+E125 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="all"|age="1"|stat="reversal" | yes | None
+E126 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="all"|age="1"|stat="entry_exit" | none | None
+E127 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="numerator_base" | 1762 | 1762.0
+E128 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="numerator_current" | 922 | 922.0
+E129 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="denominator_base" | 3974 | 3974.0
+E130 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="denominator_current" | 2011 | 2011.0
+E131 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="denominator_change" | -1963 | -1963.0
+E132 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="denominator_change_pct" | -49.40 | -49.4
+E133 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="rate_base" | 44.34 | 44.34
+E134 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="rate_current" | 45.85 | 45.85
+E135 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="rate_change_pp" | 0.015096 | 0.015096
+E136 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="rate_term_pp" | 0.008101 | 0.008101
+E137 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="share_base" | 61.7 | 61.7
+E138 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="share_current" | 45.6 | 45.6
+E139 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="rank" | 1 | 1.0
+E140 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="numerator_base" | 652 | 652.0
+E141 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="numerator_current" | 640 | 640.0
+E142 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="denominator_base" | 2464 | 2464.0
+E143 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="denominator_current" | 2400 | 2400.0
+E144 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="denominator_change" | -64 | -64.0
+E145 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="denominator_change_pct" | -2.60 | -2.6
+E146 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="rate_base" | 26.46 | 26.46
+E147 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="rate_current" | 26.67 | 26.67
+E148 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="rate_change_pp" | 0.002056 | 0.002056
+E149 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="rate_term_pp" | 0.000953 | 0.000953
+E150 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="share_base" | 38.3 | 38.3
+E151 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="share_current" | 54.4 | 54.4
+E152 | split|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="rank" | 2 | 2.0
+E153 | range|metric="Daily active players"|win="W1"|seg="all"|stat="current" | -7.99 | -7.99
+E154 | range|metric="Daily active players"|win="W1"|seg="all"|stat="n" | 12 | 12.0
+E155 | range|metric="Daily active players"|win="W1"|seg="all"|stat="p_min" | 0.0769 | 0.0769
+E156 | range|metric="Daily active players"|win="W1"|seg="all"|stat="five_percent_n" | 19 | 19.0
+E157 | range|metric="Daily active players"|win="W1"|seg="all"|stat="median" | 0.49 | 0.49
+E158 | range|metric="Daily active players"|win="W1"|seg="all"|stat="min" | -1.95 | -1.95
+E159 | range|metric="Daily active players"|win="W1"|seg="all"|stat="max" | 2.36 | 2.36
+E160 | range|metric="Daily active players"|win="W1"|seg="all"|stat="position" | beyond_all | None
+E161 | range|metric="Daily active players"|win="W1"|seg="all"|stat="onset" | 2026-11-25 | None
+E162 | range|metric="Daily active players"|win="W1"|seg="all"|stat="onset_days" | 5 | 5.0
+E163 | range|metric="Daily active players"|win="W0"|seg="all"|stat="current" | 0.14 | 0.14
+E164 | range|metric="Daily active players"|win="W0"|seg="all"|stat="n" | 11 | 11.0
+E165 | range|metric="Daily active players"|win="W0"|seg="all"|stat="p_min" | 0.0833 | 0.0833
+E166 | range|metric="Daily active players"|win="W0"|seg="all"|stat="five_percent_n" | 19 | 19.0
+E167 | range|metric="Daily active players"|win="W0"|seg="all"|stat="median" | 0.86 | 0.86
+E168 | range|metric="Daily active players"|win="W0"|seg="all"|stat="min" | -1.95 | -1.95
+E169 | range|metric="Daily active players"|win="W0"|seg="all"|stat="max" | 2.36 | 2.36
+E170 | range|metric="Daily active players"|win="W0"|seg="all"|stat="position" | within | None
+E171 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="current" | 2.08 | 2.08
+E172 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="n" | 12 | 12.0
+E173 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="p_min" | 0.0769 | 0.0769
+E174 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="five_percent_n" | 19 | 19.0
+E175 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="median" | 0.30 | 0.3
+E176 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="min" | -3.47 | -3.47
+E177 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="max" | 4.31 | 4.31
+E178 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="position" | within | None
+E179 | range|metric="Daily active players"|win="W1"|seg="platform=Android"|stat="onset" | none | None
+E180 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="current" | -12.07 | -12.07
+E181 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="n" | 12 | 12.0
+E182 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="p_min" | 0.0769 | 0.0769
+E183 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="five_percent_n" | 19 | 19.0
+E184 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="median" | 0.58 | 0.58
+E185 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="min" | -1.67 | -1.67
+E186 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="max" | 3.19 | 3.19
+E187 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="position" | beyond_all | None
+E188 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="onset" | 2026-11-23 | None
+E189 | range|metric="Daily active players"|win="W1"|seg="platform=iOS"|stat="onset_days" | 7 | 7.0
+E190 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="current" | -0.020846 | -0.020846
+E191 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="n" | 0 | 0.0
+E192 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="p_min" | 1.0000 | 1.0
+E193 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="five_percent_n" | 19 | 19.0
+E194 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="median" | -0.020846 | -0.020846
+E195 | range|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="position" | cannot_be_judged | None
+E196 | looks|stat="m" | 7 | 7.0
+E197 | looks|stat="k" | 3 | 3.0
+E198 | looks|stat="m_series" | 4 | 4.0
+E199 | looks|stat="m_intervals" | 3 | 3.0
+E200 | looks|stat="m_contrasts" | 0 | 0.0
+E201 | premise|stat="size_brief" | 8% | None
+E202 | premise|stat="size_agrees" | yes: the brief's 8% and the computed -7.99% agree at the brief's rounding | None
+E203 | premise|stat="direction_agrees" | yes: the brief says fell; the computed change is negative | None
+E204 | premise|stat="cause_text" | the new tutorial that shipped in iOS 3.4 caused it | None
+E205 | premise|stat="cause_event" | ev5 | None
+E206 | premise|stat="other_metric_text" | D1 retention also looks down | None
+E207 | premise|stat="other_metric_agrees" | yes: the brief says down; the computed change in D1 retention of installs is negative | None
+E208 | event|ev="ev1"|stat="description" | ev1 | 2026-09-17 | release | platform=Android | Android 3.1: new character skins | None
+E209 | event|ev="ev1"|stat="start" | 2026-09-17 | None
+E210 | event|ev="ev2"|stat="description" | ev2 | 2026-10-08 | release | platform=iOS | iOS 3.2: performance fixes | None
+E211 | event|ev="ev2"|stat="start" | 2026-10-08 | None
+E212 | event|ev="ev3"|stat="description" | ev3 | 2026-10-22..2026-11-02 | campaign | all | Halloween event | None
+E213 | event|ev="ev3"|stat="start" | 2026-10-22 | None
+E214 | event|ev="ev3"|stat="end" | 2026-11-02 | None
+E215 | event|ev="ev4"|stat="description" | ev4 | 2026-11-17 | release | platform=Android | Android 3.5: seasonal event and store listing refresh | None
+E216 | event|ev="ev4"|stat="start" | 2026-11-17 | None
+E217 | event|ev="ev5"|stat="description" | ev5 | 2026-11-19 | release | platform=iOS | iOS 3.4: new tutorial and SDK update | None
+E218 | event|ev="ev5"|stat="start" | 2026-11-19 | None
+E219 | event|ev="ev6"|stat="description" | ev6 | 2026-11-26 | holiday | all | US Thanksgiving | None
+E220 | event|ev="ev6"|stat="start" | 2026-11-26 | None
+E221 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="onset_series" | platform=Android | None
+E222 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="onset" | none | None
+E223 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="in_window" | no | None
+E224 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="scope_share" |  | None
+E225 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="scope_share_base" | 28.8 | 28.8
+E226 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev1"|stat="scope_moved" | no | None
+E227 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="onset_series" | platform=iOS | None
+E228 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="onset" | 2026-11-23 | None
+E229 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="lag_start" | 46 | 46.0
+E230 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="lag_end" | 46 | 46.0
+E231 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="in_window" | no | None
+E232 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="scope_share" | 107.5 | 107.5
+E233 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="scope_share_base" | 71.2 | 71.2
+E234 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="scope_moved" | yes | None
+E235 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="overlaps" | 3 | 3.0
+E236 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev2"|stat="overlaps_in_scope" | 2 | 2.0
+E237 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="onset_series" | all | None
+E238 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="onset" | 2026-11-25 | None
+E239 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="lag_start" | 34 | 34.0
+E240 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="lag_end" | 23 | 23.0
+E241 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="in_window" | no | None
+E242 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="scope_share" | 100.0 | 100.0
+E243 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="scope_share_base" | 100.0 | 100.0
+E244 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="scope_moved" | yes | None
+E245 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="overlaps" | 3 | 3.0
+E246 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev3"|stat="overlaps_in_scope" | 3 | 3.0
+E247 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="onset_series" | platform=Android | None
+E248 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="onset" | none | None
+E249 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="in_window" | no | None
+E250 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="scope_share" |  | None
+E251 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="scope_share_base" | 28.8 | 28.8
+E252 | relation|metric="Daily active players"|win="W1"|seg="platform=Android"|ev="ev4"|stat="scope_moved" | no | None
+E253 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="onset_series" | platform=iOS | None
+E254 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="onset" | 2026-11-23 | None
+E255 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_start" | 4 | 4.0
+E256 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="lag_end" | 4 | 4.0
+E257 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="in_window" | yes | None
+E258 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="scope_share" | 107.5 | 107.5
+E259 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="scope_share_base" | 71.2 | 71.2
+E260 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="scope_moved" | yes | None
+E261 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps" | 2 | 2.0
+E262 | relation|metric="Daily active players"|win="W1"|seg="platform=iOS"|ev="ev5"|stat="overlaps_in_scope" | 1 | 1.0
+E263 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="onset_series" | all | None
+E264 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="onset" | 2026-11-25 | None
+E265 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="lag_start" | -1 | -1.0
+E266 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="lag_end" | -1 | -1.0
+E267 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="in_window" | no | None
+E268 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="scope_share" | 100.0 | 100.0
+E269 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="scope_share_base" | 100.0 | 100.0
+E270 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="scope_moved" | yes | None
+E271 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="overlaps" | 2 | 2.0
+E272 | relation|metric="Daily active players"|win="W1"|seg="all"|ev="ev6"|stat="overlaps_in_scope" | 2 | 2.0
+E273 | candidates|win="W1"|seg="all"|stat="n_in_L" | 2 | 2.0
+E274 | candidates|win="W1"|seg="all"|stat="n_window_scope" | 1 | 1.0
+E275 | candidates|win="W1"|seg="all"|stat="n_on_onset_day" | 0 | 0.0
+E276 | candidates|win="W1"|seg="all"|stat="n_days_at_least" | 11 | 11.0
+E277 | candidates|win="W1"|seg="all"|stat="n_days_checked" | 14 | 14.0
+E278 | candidates|win="W1"|seg="platform=iOS"|stat="n_in_L" | 2 | 2.0
+E279 | candidates|win="W1"|seg="platform=iOS"|stat="n_window_scope" | 1 | 1.0
+E280 | candidates|win="W1"|seg="platform=iOS"|stat="n_on_onset_day" | 0 | 0.0
+E281 | candidates|win="W1"|seg="platform=iOS"|stat="n_days_at_least" | 11 | 11.0
+E282 | candidates|win="W1"|seg="platform=iOS"|stat="n_days_checked" | 14 | 14.0
+E283 | coverage|stat="events_listed" | 6 | 6.0
+E284 | coverage|stat="first_date" | 2026-09-17 | None
+E285 | coverage|stat="last_date" | 2026-11-26 | None
+E286 | coverage|stat="caveat" | The change log lists 6 events from 2026-09-17 to 2026-11-26; it may be incomplete: a cause that is not logged  | None
+E287 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="cell_state" | observable | None
+E288 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="cohort_size_base" | 6438 | 6438.0
+E289 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="cohort_size_current" | 4411 | 4411.0
+E290 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="retained_base" | 2414 | 2414.0
+E291 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="retained_current" | 1562 | 1562.0
+E292 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="wilson_low_base" | 36.32 | 36.32
+E293 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="wilson_high_base" | 38.69 | 38.69
+E294 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="wilson_low_current" | 34.01 | 34.01
+E295 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="wilson_high_current" | 36.83 | 36.83
+E296 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="newcombe_low" | -0.039204 | -0.039204
+E297 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="newcombe_high" | -0.002390 | -0.00239
+E298 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="interval_level" | 95.0 | 95.0
+E299 | retention|metric="D1 retention of installs"|win="W1"|seg="all"|age="1"|stat="definition" | kind on; return_event any session; anchor_event install; denominator all_installs; window_model calendar; lag_ | None
+E300 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="cell_state" | observable | None
+E301 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="cohort_size_base" | 2464 | 2464.0
+E302 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="cohort_size_current" | 2400 | 2400.0
+E303 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="retained_base" | 652 | 652.0
+E304 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="retained_current" | 640 | 640.0
+E305 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="wilson_low_base" | 24.52 | 24.52
+E306 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="wilson_high_base" | 28.50 | 28.5
+E307 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="wilson_low_current" | 24.69 | 24.69
+E308 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="wilson_high_current" | 28.74 | 28.74
+E309 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="newcombe_low" | -0.026312 | -0.026312
+E310 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="newcombe_high" | 0.030447 | 0.030447
+E311 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="interval_level" | 97.5 | 97.5
+E312 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="definition" | kind on; return_event any session; anchor_event install; denominator all_installs; window_model calendar; lag_ | None
+E313 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=Android"|age="1"|stat="segment_sum" | yes | None
+E314 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="cell_state" | observable | None
+E315 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="cohort_size_base" | 3974 | 3974.0
+E316 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="cohort_size_current" | 2011 | 2011.0
+E317 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="retained_base" | 1762 | 1762.0
+E318 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="retained_current" | 922 | 922.0
+E319 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="wilson_low_base" | 42.58 | 42.58
+E320 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="wilson_high_base" | 46.11 | 46.11
+E321 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="wilson_low_current" | 43.37 | 43.37
+E322 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="wilson_high_current" | 48.35 | 48.35
+E323 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="newcombe_low" | -0.015362 | -0.015362
+E324 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="newcombe_high" | 0.045641 | 0.045641
+E325 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="interval_level" | 97.5 | 97.5
+E326 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="definition" | kind on; return_event any session; anchor_event install; denominator all_installs; window_model calendar; lag_ | None
+E327 | retention|metric="D1 retention of installs"|win="W1"|dim="platform"|seg="platform=iOS"|age="1"|stat="segment_sum" | yes | None
+E328 | installs|win="W1"|seg="all"|stat="base" | 6438 | 6438.0
+E329 | installs|win="W1"|seg="all"|stat="current" | 4411 | 4411.0
+E330 | installs|win="W1"|seg="all"|stat="change_pct" | -31.48 | -31.48
+E331 | installs|win="W1"|seg="all"|stat="first_day_below_base" | 2026-11-23 | None
+E332 | installs|win="W1"|seg="all"|stat="days_below_base" | 7 | 7.0
+E333 | installs|win="W1"|dim="platform"|seg="platform=Android"|stat="base" | 2464 | 2464.0
+E334 | installs|win="W1"|dim="platform"|seg="platform=Android"|stat="current" | 2400 | 2400.0
+E335 | installs|win="W1"|dim="platform"|seg="platform=Android"|stat="change_pct" | -2.60 | -2.6
+E336 | installs|win="W1"|dim="platform"|seg="platform=Android"|stat="first_day_below_base" | 2026-11-24 | None
+E337 | installs|win="W1"|dim="platform"|seg="platform=Android"|stat="days_below_base" | 3 | 3.0
+E338 | installs|win="W1"|dim="platform"|seg="platform=iOS"|stat="base" | 3974 | 3974.0
+E339 | installs|win="W1"|dim="platform"|seg="platform=iOS"|stat="current" | 2011 | 2011.0
+E340 | installs|win="W1"|dim="platform"|seg="platform=iOS"|stat="change_pct" | -49.40 | -49.4
+E341 | installs|win="W1"|dim="platform"|seg="platform=iOS"|stat="first_day_below_base" | 2026-11-23 | None
+E342 | installs|win="W1"|dim="platform"|seg="platform=iOS"|stat="days_below_base" | 7 | 7.0
+E343 | gate|ev="ev1"|stat="state" | closed at condition 3: the scope did not move with the net change | None
+E344 | gate|ev="ev1"|stat="rival" | acquisition: new_players_move_with_movement cannot_say (installs changed by less than the move floor); dischar | None
+E345 | gate|ev="ev1"|stat="unread" | partial window, late-arriving data, definition or tracking change, the scope's share was not read, the retenti | None
+E346 | gate|ev="ev2"|stat="state" | closed at condition 4: the event does not precede the onset within 14 days | None
+E347 | gate|ev="ev2"|stat="rival" | acquisition: new_players_move_with_movement fits; discharged only by a read_source of acquisition_calendar, ma | None
+E348 | gate|ev="ev2"|stat="unread" | partial window, late-arriving data, definition or tracking change, the retention contrast has too few comparab | None
+E349 | gate|ev="ev3"|stat="state" | closed: the campaign has no product test (9.1) | None
+E350 | gate|ev="ev3"|stat="rival" | acquisition: new_players_move_with_movement fits; discharged only by a read_source of acquisition_calendar, ma | None
+E351 | gate|ev="ev3"|stat="unread" | partial window, late-arriving data, definition or tracking change, the scope's share was not read | None
+E352 | gate|ev="ev4"|stat="state" | closed at condition 3: the scope did not move with the net change | None
+E353 | gate|ev="ev4"|stat="rival" | acquisition: new_players_move_with_movement cannot_say (installs changed by less than the move floor); dischar | None
+E354 | gate|ev="ev4"|stat="unread" | partial window, late-arriving data, definition or tracking change, the scope's share was not read, the retenti | None
+E355 | gate|ev="ev5"|stat="state" | open | None
+E356 | gate|ev="ev5"|stat="rival" | acquisition: new_players_move_with_movement fits; discharged only by a read_source of acquisition_calendar, ma | None
+E357 | gate|ev="ev5"|stat="unread" | partial window, late-arriving data, definition or tracking change, the retention contrast has too few comparab | None
+E358 | gate|ev="ev6"|stat="state" | closed: the cause kind holiday has no product test (9.1) | None
+E359 | gate|ev="ev6"|stat="rival" | acquisition: new_players_move_with_movement fits; discharged only by a read_source of acquisition_calendar, ma | None
+E360 | gate|ev="ev6"|stat="unread" | partial window, late-arriving data, definition or tracking change, the scope's share was not read | None

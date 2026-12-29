@@ -1,0 +1,5 @@
+test_gate_states: mutants 10, killed 7, survived 3; tests failing somewhere 74; failing-only-with-company 74
+  candidate: tests/test_gate_states.py::test_the_words_of_the_log_and_the_brief_reach_the_report_escaped_and_never_the_statement[html]
+  its mutants: ['src/analyst_iv_diagnose/gates.py:508:if#869', 'src/analyst_iv_diagnose/gates.py:645:cmp#1865']  killers per mutant: [74, 74]
+  with it deselected, mutant 508:if#869: CAUGHT (73 failed, 6 passed, 1 deselected in 20.32s)
+  with it deselected, mutant 645:cmp#1865: CAUGHT (73 failed, 6 passed, 1 deselected in 18.06s)

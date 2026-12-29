@@ -1,0 +1,14 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T29
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/report.py@T32
+@@ -46,4 +46,5 @@
+     funnel_table,
+     gate_line,
++    lifecycle_table,
+     looks_line,
+     mapping_block,
+@@ -155,4 +156,5 @@
+         ),
+         ("Funnel", funnel_table(ledger)),
++        ("Lifecycle", lifecycle_table(ledger)),
+         (
+             "What coincides",

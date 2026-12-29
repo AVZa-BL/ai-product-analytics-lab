@@ -1,0 +1,489 @@
+--- analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py@T20
++++ analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py@T21
+@@ -12,8 +12,12 @@
+ # _verdict, _NO_SENTENCE, wording_faults (they read Referee's verdict and the gates of an A/B
+ # test, or the words that mix alphabets).
+-# New here: WordClass, WORD_CLASSES, _empty, _UNUSUAL, _AFTER, _AFTER_KINDS, _LOOSE, _FAULTS,
+-# _SEARCH, _COMPOUNDS, _RERUN, _HOLDING, _EFFECTS, _DATE, _Line, _stat, _effect_cited, _own_text,
+-# _words, _registered, _series, _declared, _parameter, _faults, _unusual, _read, _lines.
+-"""Check 4: the words of a sentence (D6, D8 and D14; the first nine word classes of the contract).
++# New here: WordClass, WORD_CLASSES, _LEMMAS, _LEMMA_OF, _empty, _UNUSUAL, _AFTER, _AFTER_KINDS,
++# _OWN_KINDS, _LOOSE, _FIT, _AGREE, _SIGN, _AT_A_FIGURE, _CHANGES, _PREMISE_STATS,
++# _FAULTS, _SEARCH, _COMPOUNDS, _RERUN, _HOLDING, _EFFECTS, _DATE, _BEFORE_FIGURE, _FROM, _TO,
++# _Line, _stat, _effect_cited, _own_text, _words, _said, _registered, _series, _declared,
++# _parameter, _faults, _unusual, _fit, _shares, _event_lemmas, _named_checks, _causes, _contrary,
++# _directions, _premise_cite, _agreement, _read, _lines.
++"""Check 4: the words of a sentence (D6, D8, D9, D12, D14, D15 and D18; the word classes of the
++contract but singling out, the coincidence words, mix and rate and retention).
+ 
+ A sentence is read as a person reads it. Character references are written out, a letter that is a
+@@ -53,4 +57,29 @@
+ `edge` neither phrase is allowed. `K of M looks exceeded` has no position of its own.
+ 
++The verdict, proof and refutation words are refused in every sentence (D14). The fit words are
++refused too (D15), but `is consistent with` is allowed in kind `coincides` and `matches` and `agrees
++with` in a `premise` sentence. A share word (`accounts for`, `is concentrated in`, `offsets`) is
++allowed only in kind `accounts` and with a `split` entry cited (D9).
++
++A cause word of the closed world (D12) is a form of one lemma of a table of six classes, one for
++each cause kind. It is allowed when a cited event writes a form of the same lemma in its kind (an
++underscore read as a space) or in its description; in kind `hypothesis` or `acts` when the lemma is
++of the class of the sentence's `cause_kind`; and when it is part of the short name of a data check
++that the sentence cites or that a cited `gate.unread` entry lists. The line says `without an event`
++when the sentence cites no event.
++
++A direction word (D6) is read against the first of these that the sentence gives: the figure right
++after it (its sign, as written, and for the words that check 2 does not read, the sign of the cited
++entry that holds the magnitude); the order of the figures of `from A to B` after it; every cited
++`rate_term_pp`; the change entry of the declared segment, which must be cited (an enumeration
++`S is the only platform that fell` reads it too). `up`, `down`, `above`, `below`, `higher`,
++`lower`, `fall(s)` and `rise(s)` are read only beside a figure, and are nouns elsewhere.
++
++An agree word (`is right`, `is correct`, `agrees`, `matches`) or a disagree word (`is wrong`, `is
++incorrect`, `differs`, `overstates`, `understates`, `is off`) stands only in a `premise` sentence
++whose cites are the brief's paragraphs, `premise.size_*`, `premise.direction_*`,
++`premise.other_metric_*`, `movement` and the retention `definition`, and needs a cited agreement
++entry that says `yes` (`no` for a disagree word) (D18).
++
+ A problem line starts with the words that name its fault, which the rows of the rules assert. It
+ names each word found once, in lower case as the check read it, at most MAX_PROBLEM_LINES of them
+@@ -69,5 +98,5 @@
+ import unicodedata
+ from collections.abc import Mapping
+-from dataclasses import dataclass
++from dataclasses import dataclass, replace
+ from typing import Final
+ 
+@@ -79,9 +108,21 @@
+     more_lines,
+ )
+-from analyst_iv_diagnose.figures import is_blank, readings, unescaped
++from analyst_iv_diagnose.figures import (
++    Figure,
++    agrees,
++    entry_figures,
++    is_blank,
++    readings,
++    scan,
++    scanned_text,
++    unescaped,
++)
+ from analyst_iv_diagnose.gates import Gates
+ from analyst_iv_diagnose.ledger import Entry, Ledger
+ from analyst_iv_diagnose.locations import family_of, make, parse
++from analyst_iv_diagnose.premise import DOWN_WORDS, UP_WORDS
+ from analyst_iv_diagnose.problems import Problem
++from analyst_iv_diagnose.quality import SHORT_NAMES
++from analyst_iv_diagnose.verify_figures import _DIRECTION as _READ_BY_CHECK_2
+ from analyst_iv_diagnose.verify_figures import _without_quotations
+ 
+@@ -100,7 +141,59 @@
+ 
+ # The 17 classes, in the order of the contract. A class with no forms yet is filled where its
+-# rule is written. The Causal row is a table of lemmas, here one line for each, every form written
+-# out; the others are written as the contract lists them.
++# rule is written. The Causal row and the closed world are tables of lemmas, here one line for each,
++# every form written out; the others are written as the contract lists them.
+ # fmt: off
++# The closed world (D12): the lemmas of each cause kind's class and their forms, in lower case.
++_LEMMAS: Final[Mapping[str, Mapping[str, tuple[str, ...]]]] = {
++    "release_content": {
++        "release": ("release", "releases", "released", "releasing"),
++        "update": ("update", "updates", "updated", "updating"),
++        "patch": ("patch", "patches", "patched", "patching"),
++        "rollout": ("rollout", "rollouts", "roll out", "rolls out", "rolled out", "rolling out"),
++        "launch": ("launch", "launches", "launched", "launching"),
++        "version": ("version", "versions"),
++        "redesign": ("redesign", "redesigns", "redesigned", "redesigning"),
++        "onboarding": ("onboarding",),
++        "tutorial": ("tutorial", "tutorials"),
++        "feature": ("feature", "features"),
++        "ship": ("ship", "ships", "shipped", "shipping"),
++        "deploy": ("deploy", "deploys", "deployed", "deploying"),
++        "push": ("push", "pushes", "pushed", "pushing"),
++        "build": ("build", "builds"),
++        "go live": ("go live", "goes live", "went live", "going live"),
++    },
++    "acquisition": {
++        "acquisition": ("acquisition",),
++        "advertising": ("advertising", "advertisement", "advertisements"),
++        "store featuring": ("store featuring",),
++    },
++    "campaign": {
++        "campaign": ("campaign", "campaigns"),
++        "promotion": ("promotion", "promotions"),
++        "sale": ("sale", "sales"),
++        "offer": ("offer", "offers", "offered", "offering"),
++        "discount": ("discount", "discounts", "discounted"),
++        "live event": ("live event", "live events"),
++    },
++    "holiday": {
++        "holiday": ("holiday", "holidays"),
++        "season": ("season", "seasons", "seasonal"),
++        "payday": ("payday", "paydays"),
++    },
++    "instrumentation": {
++        "sdk": ("sdk", "sdks"),
++        "tracking change": ("tracking change", "tracking changes"),
++        "logging": ("logging",),
++        "bug": ("bug", "bugs"),
++        "bots": ("bot", "bots"),
++        "telemetry": ("telemetry",),
++        "definition change": ("definition change", "definition changes"),
++    },
++    "other_external": {
++        "outage": ("outage", "outages"),
++        "news": ("news",),
++        "competitor": ("competitor", "competitors"),
++    },
++}
+ WORD_CLASSES: Final[Mapping[str, WordClass]] = {
+     "causal": WordClass(
+@@ -204,12 +297,39 @@
+         ),
+     ),
+-    "verdict": _empty("D14", "D15"),
+-    "direction": _empty("D6"),
+-    "share_coincidence": _empty("D9", "D13"),
++    "verdict": WordClass(
++        rules=("D14", "D15"),
++        forms=(
++            "verdict", "referee", "cleared", "approved", "confirm", "confirms", "confirmed",
++            "prove", "proves", "proved", "proven", "demonstrate", "demonstrates", "demonstrated",
++            "contradict", "contradicts", "contradicted", "refute", "refutes", "refuted",
++            "disprove", "disproves", "disproved", "rule out", "rules out", "ruled out",
++            "argue against", "argues against", "weigh against", "weighs against", "at odds with",
++            "do not support", "does not support", "undermine", "undermines", "undermined",
++            "fit", "fits", "does not fit", "is consistent with", "matches", "agrees with",
++        ),
++    ),
++    "direction": WordClass(rules=("D6",), forms=(*sorted(UP_WORDS), *sorted(DOWN_WORDS))),
++    # The share words only; the coincidence words of the row are written where D13 is.
++    "share_coincidence": WordClass(
++        rules=("D9", "D13"),
++        forms=(
++            "accounts for", "account for", "is concentrated in", "are concentrated in",
++            "offset", "offsets", "offsetting",
++        ),
++    ),
+     "singling_out": _empty("D13"),
+-    "closed_world": _empty("D12"),
++    "closed_world": WordClass(
++        rules=("D12",),
++        forms=tuple(f for lemmas in _LEMMAS.values() for forms in lemmas.values() for f in forms),
++    ),
+     "mix_and_rate": _empty("D10"),
+     "retention_lifecycle": _empty("D19"),
+-    "premise_agreement": _empty("D18"),
++    "premise_agreement": WordClass(
++        rules=("D18",),
++        forms=(
++            "is right", "is correct", "agrees", "matches",
++            "is wrong", "is incorrect", "differs", "overstates", "understates", "is off",
++        ),
++    ),
+ }
+ # fmt: on
+@@ -222,4 +342,5 @@
+ _AFTER: Final = ("after", "following", "since", "afterwards", "subsequently")
+ _AFTER_KINDS: Final = ("coincides", "hypothesis", "acts")
++_OWN_KINDS: Final = ("hypothesis", "acts")  # the kinds whose cause words follow the cause kind
+ _LOOSE: Final = (
+     "greater than all",
+@@ -243,4 +364,23 @@
+     "smallest ... in the history",
+ )
++# The fit words among the forms of the verdict class (D15; the others are D14), the agree words
++# among those of premise agreement (the others disagree), and the lemma that each form of the
++# closed world belongs to.
++_FIT: Final = ("fit", "fits", "does not fit", "is consistent with", "matches", "agrees with")
++_AGREE: Final = ("is right", "is correct", "agrees", "matches")
++_LEMMA_OF: Final = {
++    form: lemma for lemmas in _LEMMAS.values() for lemma, forms in lemmas.items() for form in forms
++}
++# What the direction rule reads: the sign each direction word says, the words that count only beside
++# a figure (they are nouns elsewhere), the statistics that hold the change of a segment, and the
++# statistics of the premise that an agree or a disagree word may cite beside the brief.
++_SIGN: Final = dict.fromkeys(UP_WORDS, 1) | dict.fromkeys(DOWN_WORDS, -1)
++_AT_A_FIGURE: Final = frozenset(
++    ("up", "down", "above", "below", "higher", "lower", "fall", "falls", "rise", "rises")
++)
++_CHANGES: Final = frozenset(
++    ("own_change_pct", "change_pct", "change_pp", "rate_change_pp", "change")
++)
++_PREMISE_STATS: Final = ("size_", "direction_", "other_metric_")
+ 
+ _BETWEEN_WORDS = r"[\s-]+"  # between the words of a phrase
+@@ -426,4 +566,13 @@
+     ),
+     "forecast": ("forecast", "is refused: write what the data shows up to its last day"),
++    "verdict": (
++        "verdict word",
++        "is refused: no experiment was reviewed; write what the cited entries show",
++    ),
++    "fit": (
++        "fit word",
++        "is refused in a model sentence: write what the cited entries show, not whether a "
++        "hypothesis fits",
++    ),
+ }
+ # What each part is searched with: a class whole, or the forms of a class that a rule takes apart.
+@@ -438,4 +587,13 @@
+     "after": _pattern(tuple(f for f in WORD_CLASSES["time"].forms if f in _AFTER)),
+     "when": _pattern(tuple(f for f in WORD_CLASSES["time"].forms if f not in _AFTER)),
++    "verdict": _pattern(tuple(f for f in WORD_CLASSES["verdict"].forms if f not in _FIT)),
++    "fit": _pattern(tuple(f for f in WORD_CLASSES["verdict"].forms if f in _FIT)),
++    "direction": _pattern(WORD_CLASSES["direction"].forms),
++    "share": _pattern(WORD_CLASSES["share_coincidence"].forms),
++    "cause": _pattern(WORD_CLASSES["closed_world"].forms),
++    "agree": _pattern(tuple(f for f in WORD_CLASSES["premise_agreement"].forms if f in _AGREE)),
++    "disagree": _pattern(
++        tuple(f for f in WORD_CLASSES["premise_agreement"].forms if f not in _AGREE)
++    ),
+ }
+ _COMPOUNDS: Final = _pattern(
+@@ -455,4 +613,12 @@
+     "denominator_effect_pp",
+ )
++# What may stand between a direction word and its figure (`rose by about 5%`), and the words that
++# join the figures of `from A to B`.
++_BEFORE_FIGURE: Final = re.compile(
++    r"(?:\s+(?:by|about|approximately|approx\.?|roughly|around|circa)|\s*[~\N{ALMOST EQUAL TO}])*"
++    r"\s*"
++)
++_FROM: Final = re.compile(r"\s+from\s+")
++_TO: Final = re.compile(r"\s+to\s+")
+ _Line = tuple[str, str]  # a problem line: the rule id and the message
+ 
+@@ -650,4 +816,209 @@
+ 
+ 
++def _said(part: str, code: str, words: list[str]) -> list[_Line]:
++    """The problem line of a part for the words found, if any."""
++    lead, advice = _FAULTS[part]
++    return [(code, f"{lead} ({_quoted(words)}) {advice}")] if words else []
++
++
++def _fit(plain: str, sentence: Sentence, own: str) -> list[str]:
++    """The fit words that this sentence may not write: `is consistent with` is allowed in kind
++    `coincides`, `matches` and `agrees with` in a premise sentence (where D18 reads them)."""
++    allowed = {
++        "is consistent with": sentence.kind == "coincides",
++        "matches": sentence.section == "premise",
++        "agrees with": sentence.section == "premise",
++    }
++    return [word for word in _words("fit", plain, own) if not allowed.get(word)]
++
++
++def _shares(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
++    """A share word, allowed in kind `accounts` with a `split` entry cited."""
++    words = _words("share", plain, own)
++    if not words:
++        return []
++    if sentence.kind != "accounts":
++        lead = f"share word in kind {sentence.kind}"
++    elif not any(family_of(entry.location) == "split" for entry in entries):
++        lead = "share word without a split"
++    else:
++        return []
++    advice = "is refused: a share word stands in kind `accounts` with a split entry cited"
++    return [("D9", f"{lead} ({_quoted(words)}) {advice}")]
++
++
++def _event_lemmas(entries: list[Entry]) -> set[str]:
++    """The lemmas of the closed world that a cited event writes, in its kind (an underscore is a
++    space) or in its text; its id, date and scope are not words of its own."""
++    texts = []
++    for entry in entries:
++        if family_of(entry.location) == "event":
++            fields = entry.text.split(" | ")  # id, date, kind, scope, text
++            texts += [*fields[2:3], *fields[4:]]
++    held = " " + re.sub(r"\W+", " ", _plain(" ".join(texts).replace("_", " "))).strip() + " "
++    return {lemma for form, lemma in _LEMMA_OF.items() if f" {form} " in held}
++
++
++def _named_checks(entries: list[Entry]) -> list[str]:
++    """The short names of the checks that the cited entries name: a check's own entry, or a
++    `gate.unread` entry that lists it."""
++    named = []
++    for entry in entries:
++        if family_of(entry.location) == "check":
++            named.append(SHORT_NAMES.get(parse(entry.location).keys["name"], ""))
++        elif family_of(entry.location) == "gate" and _stat(entry) == "unread":
++            named += [short for short in SHORT_NAMES.values() if short in entry.text]
++    return [name for name in named if name]
++
++
++def _causes(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
++    """The cause words of the closed world that nothing allows: no cited event writes their lemma,
++    the sentence is no hypothesis or act of the class that holds it, and they are no short name of
++    a check that the sentence cites."""
++    for name in _named_checks(entries):
++        plain = _pattern((name,)).sub(" ", plain)
++    classes = _LEMMAS.get(sentence.cause_kind or "", {}) if sentence.kind in _OWN_KINDS else {}
++    held = _event_lemmas(entries)
++    words = [
++        word
++        for word in _used(_SEARCH["cause"], plain)
++        if _LEMMA_OF[word] not in held and _LEMMA_OF[word] not in classes
++    ]
++    if not words:
++        return []
++    lead = "cause word"
++    if not any(family_of(entry.location) == "event" for entry in entries):
++        lead += " without an event"
++    advice = "is refused: write the event that a cited entry holds, not what happened"
++    return [("D12", f"{lead} ({_quoted(words)}) {advice}")]
++
++
++def _contrary(
++    hit: re.Match[str],
++    text: str,
++    figures: tuple[Figure, ...],
++    entries: list[Entry],
++    segment: str,
++) -> str | None:
++    """Why a direction word disagrees with what it is read against, or None. A word of the nouns is
++    read only beside a figure."""
++    word, sign = hit[0], _SIGN[hit[0]]
++    after = next((f for f in figures if f.start >= hit.end()), None)
++    before = next((f for f in reversed(figures) if f.end <= hit.start()), None)
++    beside = None
++    if after is not None and _BEFORE_FIGURE.fullmatch(text, hit.end(), after.start):
++        beside = after
++    elif word in _AT_A_FIGURE and before is not None and not text[before.end : hit.start()].strip():
++        beside = before
++    if beside is None and word in _AT_A_FIGURE:
++        return None
++    way = {1: "a rise", -1: "a fall"}
++    if beside is not None:
++        if beside.value < 0 or beside.text.startswith("+"):
++            if (beside.value < 0) == (sign < 0):
++                return None
++            return f"direction: '{word}' disagrees with the sign of {beside.text}"
++        if word in _READ_BY_CHECK_2:
++            return None
++        held = [
++            figure
++            for entry in entries
++            for figure in entry_figures(entry.text, entry.value, entry.unit)
++        ]
++        if any(agrees(replace(beside, value=sign * beside.value), other) for other in held):
++            return None
++        if any(agrees(replace(beside, value=-sign * beside.value), other) for other in held):
++            return (
++                f"direction: '{word}' reads {beside.text} as {way[sign]}, but a cited entry "
++                f"holds it as {way[-sign]}"
++            )
++        return None  # no cited entry holds the digits: check 2 refuses the figure
++    if after is not None and _FROM.fullmatch(text, hit.end(), after.start):
++        then = next((f for f in figures if f.start >= after.end), None)
++        if then is not None and _TO.fullmatch(text, after.end, then.start):
++            if (then.value > after.value) - (then.value < after.value) == sign:
++                return None
++            return (
++                f"direction: '{word}' disagrees with the order of from {after.text} to {then.text}"
++            )
++    terms = [entry for entry in entries if _stat(entry) == "rate_term_pp"]
++    if terms:
++        if all(entry.value is not None and entry.value * sign > 0 for entry in terms):
++            return None
++        return f"direction: '{word}' disagrees with a cited rate term"
++    changes = [
++        entry
++        for entry in entries
++        if family_of(entry.location)
++        and parse(entry.location).keys.get("seg") == segment
++        and _stat(entry) in _CHANGES
++        and entry.value is not None
++    ]
++    if not changes:
++        return (
++            f"direction: '{word}' needs the change entry of {segment} cited, or a figure right "
++            "after it, or from A to B"
++        )
++    wrong = [entry for entry in changes if entry.value * sign <= 0]
++    if wrong:
++        return (
++            f"direction: '{word}' says {way[sign]}, but {wrong[0].id} holds the change of "
++            f"{segment} as {way[-sign]}"
++        )
++    return None
++
++
++def _directions(plain: str, sentence: Sentence, entries: list[Entry]) -> list[_Line]:
++    """The direction words of a sentence that disagree with what they are read against."""
++    text = scanned_text(plain)
++    hits = list(_SEARCH["direction"].finditer(text))
++    if not hits:
++        return []
++    figures = scan(plain)
++    segment = sentence.segment or "all"
++    found = (_contrary(hit, text, figures, entries, segment) for hit in hits)
++    return [("D6", why) for why in dict.fromkeys(found) if why is not None]
++
++
++def _premise_cite(entry: Entry) -> bool:
++    """Whether a premise sentence with an agree or a disagree word may cite this entry."""
++    family, stat = family_of(entry.location), _stat(entry) or ""
++    if family is None:
++        return entry.location.startswith("para")
++    return (
++        family == "movement"
++        or (family == "retention" and stat == "definition")
++        or (family == "premise" and stat.startswith(_PREMISE_STATS))
++    )
++
++
++def _agreement(plain: str, sentence: Sentence, entries: list[Entry], own: str) -> list[_Line]:
++    """The agree and disagree words (D18): in a premise sentence that cites only what it may, and
++    with a cited agreement entry that says yes (no, for a disagree word)."""
++    agree, disagree = _words("agree", plain, own), _words("disagree", plain, own)
++    if not agree and not disagree:
++        return []
++    if sentence.section != "premise" or not all(map(_premise_cite, entries)):
++        said = (
++            f"agree or disagree words ({_quoted(agree + disagree)}) stand only in a premise "
++            "sentence whose cites are the brief, premise.size_*, premise.direction_*, "
++            "premise.other_metric_*, movement and the retention definition"
++        )
++        return [("D18", said)]
++    states = {
++        entry.text.partition(":")[0]
++        for entry in entries
++        if family_of(entry.location) == "premise" and (_stat(entry) or "").endswith("_agrees")
++    }
++    lines = []
++    for words, wanted, against in ((agree, "yes", "no"), (disagree, "no", "yes")):
++        if words and wanted not in states:
++            lead = f"{'agree' if wanted == 'yes' else 'disagree'} word against {against}"
++            lead = lead if against in states else "agree or disagree words"
++            said = f"{lead} ({_quoted(words)}) need a cited agreement entry that says {wanted}"
++            lines.append(("D18", said))
++    return lines
++
++
+ def _read(
+     plain: str,
+@@ -660,7 +1031,5 @@
+ 
+     def refuse(part: str, code: str) -> list[_Line]:
+-        words = _words(part, plain, own)
+-        lead, advice = _FAULTS[part]
+-        return [(code, f"{lead} ({_quoted(words)}) {advice}")] if words else []
++        return _said(part, code, _words(part, plain, own))
+ 
+     plain, found, smallest = _registered(plain, sentence, entries)
+@@ -702,5 +1071,11 @@
+             )
+         )
+-    return lines + refuse("forecast", "D6")
++    lines += refuse("forecast", "D6")
++    lines += refuse("verdict", "D14")
++    lines += _said("fit", "D15", _fit(plain, sentence, own))
++    lines += _directions(plain, sentence, entries)
++    lines += _shares(plain, sentence, entries, own)
++    lines += _causes(plain, sentence, entries)
++    return lines + _agreement(plain, sentence, entries, own)
+ 
+ 

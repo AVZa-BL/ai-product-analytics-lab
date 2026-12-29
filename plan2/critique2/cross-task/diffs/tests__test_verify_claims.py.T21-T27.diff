@@ -1,0 +1,46 @@
+--- analyst-iv-diagnose/tests/test_verify_claims.py@T21
++++ analyst-iv-diagnose/tests/test_verify_claims.py@T27
+@@ -528,22 +528,4 @@
+ 
+ 
+-def for_segment(ledger: Ledger, seg: str) -> Ledger:
+-    """The ledger with the entries of the range of all players written again for a segment."""
+-    again = [
+-        Fact(
+-            label=e.label,
+-            text=e.text,
+-            file=e.file,
+-            location=make("range", **{**parse(e.location).keys, "seg": seg}),
+-            trust=e.trust,
+-            value=e.value,
+-            unit=e.unit,
+-        )
+-        for e in ledger
+-        if e.location.startswith("range|")
+-    ]
+-    return ledger.extended(again)
+-
+-
+ @pytest.mark.parametrize(
+     ("changes", "cites_segment", "is_refused"),
+@@ -558,8 +540,8 @@
+     changes: str, cites_segment: str, is_refused: bool
+ ) -> None:
+-    held = for_segment(fixture("case").ledger, IOS)
++    held = fixture("case").ledger
+     text = (
+-        f"The change of -7.99% is larger than all 12 {changes}, measured from the median of the "
+-        f"12 and this change, 0.49%; {SMALLEST}."
++        f"The change of -12.07% is larger than all 12 {changes}, measured from the median of the "
++        f"12 and this change, 0.58%; {SMALLEST}."
+     )
+     cites = tuple(series(stat, seg=cites_segment) for stat in ("current", "n", "median", "p_min"))
+@@ -571,6 +553,6 @@
+ 
+ def test_a_looks_phrase_needs_an_entry_of_the_series_of_its_own_segment() -> None:
+-    held = for_segment(fixture("case").ledger, IOS)
+-    looks = "1 of 2 looks exceeded."
++    held = fixture("case").ledger
++    looks = "2 of 4 looks exceeded."
+ 
+     assert (

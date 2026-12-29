@@ -1,0 +1,392 @@
+{
+ "T18/mutate.py": [],
+ "T22/mutations_list.py": [],
+ "T23/mutate.py": [
+  [
+   "D18 reads the headline from the base window's range",
+   "count 0 in src/analyst_iv_diagnose/verify_gates.py"
+  ],
+  [
+   "D15 a cause kind that declares an event may declare none",
+   "count 2 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "the conditions of an event give a problem before any event has a gate",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ]
+ ],
+ "T24/mutations_list.py": [
+  [
+   "report.py: the fit line is written under every sentence that is not a recommendation, not under those of Reasons only",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "report.py: Reasons come before What coincides",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "report.py: the Premise comes after Where, not before What moved",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "tables.py: the support line of a rollback names the duration in weeks, not the days",
+   "count 0 in src/analyst_iv_diagnose/tables.py"
+  ]
+ ],
+ "T25/mutations_list.py": [
+  [
+   "verify.py: the kept set is looked at once, not until it is stable (`while` became `if`)",
+   "count 0 in src/analyst_iv_diagnose/verify.py"
+  ],
+  [
+   "verify.py: the conditions on the kept set are not read",
+   "count 0 in src/analyst_iv_diagnose/verify.py"
+  ],
+  [
+   "cli.py: a replay is not read when --replay is given",
+   "count 0 in src/analyst_iv_diagnose/cli.py"
+  ]
+ ],
+ "T26/mutate.py": [
+  [
+   "the name keeps the blanks before its colon",
+   "count 0 in src/analyst_iv_diagnose/readers/changelog.py"
+  ],
+  [
+   "a share at exactly the floor is withheld",
+   "count 0 in src/analyst_iv_diagnose/events.py"
+  ],
+  [
+   "no share is withheld under the floor",
+   "count 0 in src/analyst_iv_diagnose/events.py"
+  ],
+  [
+   "the cells outside the scope are read as inside",
+   "count 0 in src/analyst_iv_diagnose/events.py"
+  ],
+  [
+   "an event whose scope names no column is related",
+   "count 0 in src/analyst_iv_diagnose/events.py"
+  ]
+ ],
+ "T27/mutations_list.py": [
+  [
+   "the log is not given to the data checks",
+   "count 0 in src/analyst_iv_diagnose/diagnose.py"
+  ],
+  [
+   "the gates list no event of the log",
+   "count 0 in src/analyst_iv_diagnose/gates.py"
+  ],
+  [
+   "a scope share under its floor keeps its text",
+   "count 0 in src/analyst_iv_diagnose/computed_table.py"
+  ],
+  [
+   "the page has no section of what coincides",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ]
+ ],
+ "T28/mutate.py": [
+  [
+   "new_players_not_read is a blocker when the prediction is read",
+   "count 0 in src/analyst_iv_diagnose/gates.py"
+  ],
+  [
+   "the blocker counts any rival, not acquisition alone",
+   "count 0 in src/analyst_iv_diagnose/gates.py"
+  ],
+  [
+   "rivals are listed last-first",
+   "count 2 in src/analyst_iv_diagnose/hypotheses.py"
+  ],
+  [
+   "the event name is the whole text of the row",
+   "count 0 in src/analyst_iv_diagnose/tables.py"
+  ],
+  [
+   "the gate line after an action is the one before the draft",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "a sentence with no event gets a gate line (the guard is dropped)",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ]
+ ],
+ "T29/mutations_list.py": [
+  [
+   "re.escape(marker), re.IGNORECASE",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "(?!\\w)\")",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "\"to protect, to reclaim, to bring back, to get back\"",
+   "count 0 in src/analyst_iv_diagnose/draft.py"
+  ],
+  [
+   "\"which, whose, who, whom,",
+   "count 0 in src/analyst_iv_diagnose/draft.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "and (other.check or \"\").startswith(\"read_source\")",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "            other.cause_kind",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "*_holds(sentence, gate, cited)]",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "        if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "for phrase in gate.unread[:1]\n        if",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "for phrase in gate.unread[-1:]\n        if",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "if any(rival.fit.state != \"does_not_fit\" for rival in gate.rivals)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "for stat in (\"state\",)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "for stat in (\"unread\",)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:\n        return",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "if check in PRODUCT_CHECKS and expect:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "_SHARED_TESTS: Final = (\"holdout\",)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "weeks",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "days",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "expected = (expect.share_percent,)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "expected = ()",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "head = rf\"Run a {check} of .+?\"",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    elif False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if first.count(gate.name) > 1:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if first.count(gate.name) < 1:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "frames = (\"other listed events within \",)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "frames = (f\"{gate.name} precedes the onset of \",)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "clause.startswith(frames)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "        if False:",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "        if entry is not None\n",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "if pattern.search(first)",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if event is None or event not in related or sentence.kind != \"hypothesis\":",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "    if True:\n        return []",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_reasons.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_gates.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_gates.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/verify_gates.py"
+  ],
+  [
+   "    while left := ():",
+   "count 0 in src/analyst_iv_diagnose/verify.py"
+  ],
+  [
+   "{k_weeks} days before",
+   "count 0 in src/analyst_iv_diagnose/tables.py"
+  ],
+  [
+   "if check == \"rollback\":",
+   "count 0 in src/analyst_iv_diagnose/tables.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "if sentence.action == \"run_check\" and sentence.expect:",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "                pass",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "return entry.value is not None and entry.value > 0",
+   "count 0 in src/analyst_iv_diagnose/report.py"
+  ],
+  [
+   "after a sentence (a read_source of a source of the rival's cause",
+   "count 0 in src/analyst_iv_diagnose/draft.py"
+  ],
+  [
+   "f\"{', '.join(ACT_MARKERS[:1])}; every other clause",
+   "count 0 in src/analyst_iv_diagnose/draft.py"
+  ]
+ ],
+ "T30/mutate.py": [
+  [
+   "last full stop kept",
+   "count 3 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "installs clause not read",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "installs clause optional",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "installs fall and above",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "hypothesis read too",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "accounts read too",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ],
+  [
+   "only describes read",
+   "count 0 in src/analyst_iv_diagnose/verify_binding.py"
+  ]
+ ],
+ "T31/mutate.py": [],
+ "T32/mutate.py": [],
+ "T35/mutate.py": [
+  [
+   "a change in points is printed without its sign",
+   "count 0 in src/analyst_iv_diagnose/hypotheses.py"
+  ]
+ ]
+}

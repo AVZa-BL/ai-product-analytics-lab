@@ -1,0 +1,8 @@
+87685: **Limits.**
+87686: - A players file that has no row on a day of a window fails its check when the breakdown counts players in that period, and a day on which the breakdown counts 0 players needs no row; a week that the breakdown counts fails for a day without a row even if the days that the file has would give the same count, since a day that nobody played cannot be told from a day that was lost. The tie-out compares only the periods whose every day the file holds, so a file that has no row for days outside the windows is compared on fewer periods (or on none, which is not checkable) and is not refused for it.
+87687: - The week-over-week header was run with the case's players file taken from the other set of the case, whose days agree with the breakdown's; a header that compares weekly distinct players on 7-day windows, the one basis that offers a lifecycle on weeks, was not run through the pipeline by a test (the tie-out of its windows has a row on small worlds).
+87688: - A failed identity was reached only by a player who is first seen after being active; no other fault of a file was tried against that blocker.
+87689: - The fit of new players reads the whole only, since the players file has no segment, and reads the change in new players against the previous transition, not against any longer history.
+87690: - The retention words, `churn` and their advice are checked only in a sentence that cites a lifecycle entry; a sentence about retention or the contrast of cohorts that cites no flow is not read by them, and the advice to label a flow as inactive this period is text that no check enforces.
+87691: - The changes of Step 5 are hand-made and not exhaustive.
+87692: 

@@ -1,0 +1,9 @@
+115067: **Limits.**
+115068: - The live run has not happened and the README says so; no check reads that sentence, so nothing fails if a later change makes it untrue.
+115069: - Only three lists of the README are read by a check. Its counts (4,136 tests, 209 rows, 487 forms), its flags, its exit codes and its descriptions of the report are written from the code and the tests as they stand and are not compared with them; the counts of rows and forms are pinned by `tests/test_completeness.py`, the README's copy of them is not.
+115070: - The three checks are not part of the suite: a later import of a tenth name from slice 1 fails check 1 only when someone runs it, and no test fails.
+115071: - The figures of the large text brief (about 9 seconds, about 860 MB, a 90 MB `diagnosis.json`, status 5) come from one run on one machine.
+115072: - The Word reader was run on hand-built files only, never on a file written by Word.
+115073: - The README counts 164 example sentences; the contract's own count is 165, and the one that its tables do not print as a cell was not identified.
+115074: - The offline demo of the README was run once as written, on the synthetic case; it is not part of the suite.
+115075: 

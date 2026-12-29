@@ -1,0 +1,20 @@
+--- analyst-iv-diagnose/tests/test_computed_table.py@T07
++++ analyst-iv-diagnose/tests/test_computed_table.py@T34
+@@ -15,5 +15,4 @@
+ 
+ from analyst_iv_diagnose.computed_table import (
+-    NOT_YET,
+     Computed,
+     facts,
+@@ -724,11 +723,2 @@
+     got = by_segment(ledger, "platform", "contribution_pp")
+     assert {seg: got[seg].text for seg in contributions} == contributions
+-
+-
+-@pytest.mark.parametrize("field", sorted(NOT_YET))
+-def test_a_family_that_a_later_step_writes_is_refused_by_name(header, windows, field):
+-    computed = Computed(header=header, windows=windows, checks=(), **{field: (object(),)})
+-
+-    assert NOT_YET[field] in FAMILY_ORDER  # the family it names is one of the grammar
+-    with pytest.raises(ValueError, match=f"{field}.*{NOT_YET[field]}"):
+-        facts(computed)
