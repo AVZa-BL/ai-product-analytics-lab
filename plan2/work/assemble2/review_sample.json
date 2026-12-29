@@ -1,0 +1,8 @@
+{"date": "2026-12-30",
+ "summary": "The whole plan was read for contradictions between sections, for numbers that a later task changes, and for steps that an executor could not follow.",
+ "lenses": [{"name": "Order", "checked": "That each task only uses files an earlier task made.", "not_checked": "Anything about the model."},
+            {"name": "Numbers", "checked": "That each count in a section is the count of the tree.", "not_checked": "Timings."}],
+ "findings": [
+  {"id": "C1", "severity": "major", "area": "numbers", "claim": "T37 repeats a count of tests that the last fix run changed", "disposition": "fixed", "note": "The count was re-recorded", "tasks": ["T37"]},
+  {"id": "C2", "severity": "nit", "area": "owner", "claim": "A question lacks a worked example", "disposition": "owner_question", "note": "Asked as a question", "tasks": [], "question": "Q3"},
+  {"id": "C3", "severity": "minor", "area": "rules", "claim": "The cap is `60` values", "disposition": "refuted", "note": "It is the contract's own number", "tasks": ["T33"]}]}

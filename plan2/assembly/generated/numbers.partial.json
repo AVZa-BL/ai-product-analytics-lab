@@ -1,0 +1,574 @@
+{
+  "amendments": {
+    "how": "numbered items of section 14 of contract/CONTRACT.md",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 24
+  },
+  "base_commit": {
+    "how": "the commit of main named in the history of the base tree",
+    "parts": [
+      "20-environment"
+    ],
+    "value": "07c17df"
+  },
+  "battery_total": {
+    "how": "battery rows of the contract, from the same assertion",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 9
+  },
+  "blocks_copies": {
+    "how": "copy blocks of those sections (replay parser)",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 0
+  },
+  "blocks_patches": {
+    "how": "patch blocks of the task sections (replay parser)",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 2
+  },
+  "case_seed": {
+    "how": "the seed named in the docstring of tests/case/make_files.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 44
+  },
+  "checks_total": {
+    "how": "headings '### 8.N Check N:' of the contract",
+    "parts": [
+      "10-goal",
+      "14-architecture-stack",
+      "24-glossary"
+    ],
+    "value": 6
+  },
+  "cut_battery": {
+    "how": "battery rows passed after the cut task, from its first assertion in final.json",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 1
+  },
+  "cut_examples": {
+    "how": "examples_passing of the cut task's result record",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 65
+  },
+  "cut_share_percent": {
+    "how": "est_source_lines of the tasks before the cut over all tasks (estimates of final.json), rounded",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 75
+  },
+  "cut_step": {
+    "how": "step of the cut task in final.json (the header goal names the same step)",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 4
+  },
+  "cut_task": {
+    "how": "last task before the cut line",
+    "parts": [
+      "12-for-the-owner",
+      "22-executor",
+      "24-glossary",
+      "30-index"
+    ],
+    "value": "T25"
+  },
+  "cut_unbuilt_rows": {
+    "how": "design 12, the sentence on the owner's answers that stay unbuilt at the cut line",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": "rows 3, 4 and 8"
+  },
+  "data_checks": {
+    "how": "rows of the table of contract 6",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 7
+  },
+  "default_model": {
+    "how": "DEFAULT_MODEL of slice 1's proposers.py",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": "claude-opus-5-5"
+  },
+  "design_revision": {
+    "how": "Status line of the design and the contract",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 8
+  },
+  "est_source_lines_before_cut": {
+    "how": "same, tasks before the cut line",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 8653
+  },
+  "est_source_lines_total": {
+    "how": "sum of est_source_lines of final.json (an estimate of the plan, not a measurement)",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 11483
+  },
+  "examples_final": {
+    "how": "examples_passing of the last built task's result record",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 164
+  },
+  "exit_bad_input": {
+    "how": "EXIT_BAD_INPUT of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 2
+  },
+  "exit_internal": {
+    "how": "EXIT_INTERNAL of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 3
+  },
+  "exit_model": {
+    "how": "EXIT_MODEL of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 4
+  },
+  "exit_needs_answers": {
+    "how": "EXIT_NEEDS_ANSWERS of cli.py",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 5
+  },
+  "exit_ok": {
+    "how": "EXIT_OK of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 0
+  },
+  "exit_trimmed": {
+    "how": "EXIT_TRIMMED of cli.py",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 1
+  },
+  "first_task": {
+    "how": "first task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T00"
+  },
+  "gate_conditions": {
+    "how": "numbered rows of the table of contract 9.4",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 7
+  },
+  "gate_passed": {
+    "how": "the pytest count of the newest work/gate-L*.out",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 4210
+  },
+  "last_built": {
+    "how": "last task with a result record",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T37"
+  },
+  "last_task": {
+    "how": "last task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T38"
+  },
+  "manual_task": {
+    "how": "the manual task of final.json",
+    "parts": [
+      "10-goal",
+      "12-for-the-owner",
+      "20-environment",
+      "22-executor",
+      "24-glossary",
+      "40-how-to-review"
+    ],
+    "value": "T38"
+  },
+  "max_output_tokens": {
+    "how": "MAX_OUTPUT_TOKENS of slice 1's proposers.py",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 32000
+  },
+  "model_calls_max": {
+    "how": "two model stages (premise, draft), each one call and at most DEFAULT_MAX_REPAIRS repairs",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 6
+  },
+  "model_calls_no_brief": {
+    "how": "the draft stage alone: one call and its repairs",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 3
+  },
+  "mutations_caught": {
+    "how": "of those, entries with caught true",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 3622
+  },
+  "mutations_equivalent": {
+    "how": "not caught, and the writer's note says 'equivalent'",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 16
+  },
+  "mutations_not_caught": {
+    "how": "of those, entries with caught false",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 87
+  },
+  "mutations_total": {
+    "how": "entries of work/Tnn/mutations.json over all tasks",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 3709
+  },
+  "origin_commit": {
+    "how": "the commit named by the Origin headers of the adapted files",
+    "parts": [
+      "20-environment"
+    ],
+    "value": "d9a6907"
+  },
+  "origin_src": {
+    "how": "source files with an Origin header",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 19
+  },
+  "origin_tests": {
+    "how": "test files with an Origin header",
+    "parts": [
+      "20-environment"
+    ],
+    "value": 4
+  },
+  "pytest_line": {
+    "how": "the pytest line of the newest gate output",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": "4210 passed in 176.84s (0:02:56)"
+  },
+  "pytest_version": {
+    "how": "pytest of the measurement",
+    "parts": [
+      "14-architecture-stack"
+    ],
+    "value": "8.4.2"
+  },
+  "python_minor": {
+    "how": "lower bound of requires-python in pyproject.toml",
+    "parts": [
+      "14-architecture-stack",
+      "20-environment"
+    ],
+    "value": "3.12"
+  },
+  "python_run": {
+    "how": "python of the measurement",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack"
+    ],
+    "value": "3.12.3"
+  },
+  "questions_answered": {
+    "how": "entries of owner_questions.json with status answered",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 5
+  },
+  "questions_default": {
+    "how": "entries of owner_questions.json with status default",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 4
+  },
+  "questions_open": {
+    "how": "entries of owner_questions.json with status open",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 21
+  },
+  "questions_total": {
+    "how": "entries of assembly/data/owner_questions.json",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review"
+    ],
+    "value": 30
+  },
+  "quoted_lines": {
+    "how": "body lines of every file block and patch block of the sections",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 108196
+  },
+  "repairs_max": {
+    "how": "DEFAULT_MAX_REPAIRS of repair.py",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack",
+      "24-glossary"
+    ],
+    "value": 2
+  },
+  "rewritten_paths": {
+    "how": "paths quoted by more than one file block",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 39
+  },
+  "rule_last": {
+    "how": "highest rule id Dn of the contract",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 19
+  },
+  "runs_calls_max": {
+    "how": "runs of the manual task times calls per run",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 30
+  },
+  "runs_count": {
+    "how": "lines 'run NAME ...' of the manual task's section",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 5
+  },
+  "section_lines": {
+    "how": "newlines of sections/Tnn.md for every task that has a section file",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 114881
+  },
+  "sections_count": {
+    "how": "rows of the table of contract 7.2",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 8
+  },
+  "slice1_names": {
+    "how": "names the package imports from analyst_iv (measured)",
+    "parts": [
+      "14-architecture-stack"
+    ],
+    "value": 9
+  },
+  "source_files": {
+    "how": "python files under src/analyst_iv_diagnose of the built tree",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack"
+    ],
+    "value": 45
+  },
+  "source_lines": {
+    "how": "newlines in those files (wc -l)",
+    "parts": [
+      "12-for-the-owner",
+      "14-architecture-stack"
+    ],
+    "value": 15912
+  },
+  "spec_refinements": {
+    "how": "entries of 'spec_refinements' in final.json",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 17
+  },
+  "steps_total": {
+    "how": "distinct 'step' values of the tasks in final.json",
+    "parts": [
+      "24-glossary"
+    ],
+    "value": 8
+  },
+  "suite_seconds": {
+    "how": "seconds of the pytest line of the newest gate output",
+    "parts": [
+      "12-for-the-owner",
+      "20-environment"
+    ],
+    "value": 177
+  },
+  "task_steps": {
+    "how": "distinct '### Step N' headings of every task section",
+    "parts": [
+      "22-executor"
+    ],
+    "value": 6
+  },
+  "tasks_after_cut": {
+    "how": "tasks of final.json with cut 'after'",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 13
+  },
+  "tasks_before_cut": {
+    "how": "tasks of final.json with cut 'before'",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 26
+  },
+  "tasks_built": {
+    "how": "tasks of final.json that have a status/Tnn.result.json (every task but the manual one)",
+    "parts": [
+      "10-goal",
+      "22-executor"
+    ],
+    "value": 38
+  },
+  "tasks_total": {
+    "how": "number of tasks in final.json",
+    "parts": [
+      "10-goal"
+    ],
+    "value": 39
+  },
+  "test_data_files": {
+    "how": "non-python files under tests of the built tree",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 23
+  },
+  "test_py_files": {
+    "how": "python files under tests of the built tree",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 78
+  },
+  "test_py_lines": {
+    "how": "newlines in those files (wc -l)",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 28643
+  },
+  "tests_changed_tasks": {
+    "how": "tasks whose modifies_existing holds a file under analyst-iv-diagnose/tests/",
+    "parts": [
+      "30-index"
+    ],
+    "value": 10
+  },
+  "tests_collected": {
+    "how": "pytest --collect-only -q over the built project tree (assembly/data/measured.json)",
+    "parts": [
+      "12-for-the-owner",
+      "20-environment",
+      "30-index"
+    ],
+    "value": 4210
+  },
+  "tests_index_sum": {
+    "how": "sum of collected_tests of the result records",
+    "parts": [
+      "30-index"
+    ],
+    "value": 3949
+  },
+  "word_classes": {
+    "how": "rows of the table of contract 8.4",
+    "parts": [
+      "12-for-the-owner",
+      "24-glossary"
+    ],
+    "value": 17
+  }
+}

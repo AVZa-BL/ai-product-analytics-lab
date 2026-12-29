@@ -1,0 +1,170 @@
+
+### A. (strict, parts_close.py missing)
+build_parts: FAILED, nothing written
+  parts_close.py is missing
+  part 60-evidence has no function in parts_front or parts_close
+  part 61-mutation-table has no function in parts_front or parts_close
+  part 70-decisions has no function in parts_front or parts_close
+  part 72-refinements has no function in parts_front or parts_close
+  part 80-not-verified has no function in parts_front or parts_close
+  part 80-not-verified-tasks has no function in parts_front or parts_close
+  part 90-owner-questions has no function in parts_front or parts_close
+exit 1
+
+### A2. (--partial, parts_close.py missing)
+build_parts: parts_close does not exist yet, skipped (--partial)
+build_parts: 8 part(s) written, 0 number(s) recorded in numbers.partial.json
+exit 0
+10-goal.md
+12-for-the-owner.md
+14-architecture-stack.md
+20-environment.md
+22-executor.md
+24-glossary.md
+30-index.md
+40-how-to-review.md
+numbers.partial.json
+
+### B. extra stems 99-extra and 00-title
+build_parts: FAILED, nothing written
+  part 00-title is not a part that assemble.sh expects (00-title is written by hand in assembly/parts/); expected: ['10-goal', '12-for-the-owner', '14-architecture-stack', '20-environment', '22-executor', '24-glossary', '30-index'
+  part 99-extra is not a part that assemble.sh expects; expected: ['10-goal', '12-for-the-owner', '14-architecture-stack', '20-environment', '22-executor', '24-glossary', '30-index', '40-how-to-review', '60-evidence', '61-mutation
+exit 1
+
+### C. 90-owner-questions has no function
+build_parts: FAILED, nothing written
+  part 90-owner-questions has no function in parts_front or parts_close
+exit 1
+
+### D. 10-goal defined twice
+build_parts: FAILED, nothing written
+  part 10-goal is defined by both parts_front and parts_close
+exit 1
+
+### E/F/G. a part that raises, one with a scratch path and TODO, one with process wording and 'contract 14'
+build_parts: FAILED, nothing written
+  part 10-goal raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/stubtest/build_parts.py", line 98, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/stubtest/parts_front.py", line 8, in _boom
+    raise KeyError("a record that is not there")
+KeyError: 'a record that is not there'
+
+  12-for-the-owner: line 3: placeholder wording: 'See /tmp/x/file.py and TODO here.'
+  12-for-the-owner: line 3: scratch path or planning machine name: 'See /tmp/x/file.py and TODO here.'
+  14-architecture-stack: line 3: process wording 'The lead'
+  14-architecture-stack: line 3: process wording 'the integrator'
+  14-architecture-stack: line 3: 'contract 14' is no section of the committed contract
+exit 1
+
+### H. unused template
+build_parts: FAILED, nothing written
+  template assembly/templates/unused.md is used by no part (its text is not in the document)
+exit 1
+
+### I. complete set (strict)
+build_parts: 15 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+
+### I2. second run
+build_parts: 15 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+generated parts sha256 first=bd953fd63eaf1999 second=bd953fd63eaf1999
+--- 10-goal.md
+## Goal
+
+The plan has 39 tasks, the cut line is after T25 and 7 is mine.
+--- final bytes of every part (must all be one newline: 0a, and not 0a0a):
+10-goal.md  2e 0a
+12-for-the-owner.md  2e 0a
+14-architecture-stack.md  2e 0a
+20-environment.md  2e 0a
+22-executor.md  2e 0a
+24-glossary.md  2e 0a
+30-index.md  2e 0a
+40-how-to-review.md  2e 0a
+60-evidence.md  2e 0a
+61-mutation-table.md  2e 0a
+70-decisions.md  2e 0a
+72-refinements.md  2e 0a
+80-not-verified-tasks.md  2e 0a
+80-not-verified.md  2e 0a
+90-owner-questions.md  2e 0a
+--- numbers.json
+{
+  "cut_task": {
+    "how": "the last task of final.json with cut 'before'",
+    "parts": [
+      "10-goal"
+    ],
+    "value": "T25"
+  },
+  "my_number": {
+    "how": "typed in the stub, for the test",
+    "parts": [
+      "10-goal"
+    ],
+    "value": 7
+  },
+  "tasks_total": {
+    "how": "number of tasks in final.json",
+    "parts": [
+      "10-goal"
+    ],
+    "value": 39
+  }
+}
+
+### N. stale generated/zz-old.md is removed
+build_parts: 15 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+10-goal.md 12-for-the-owner.md 14-architecture-stack.md 20-environment.md 22-executor.md 24-glossary.md 30-index.md 40-how-to-review.md 60-evidence.md 61-mutation-table.md 70-decisions.md 72-refinements.md 80-not-verified-tasks.md
+
+### J1. review.json exists, 62-review has no function
+build_parts: FAILED, nothing written
+  part 62-review has no function in parts_front or parts_close
+exit 1
+
+### J2. review.json exists, 62-review has a function
+build_parts: 16 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+10-goal.md 12-for-the-owner.md 14-architecture-stack.md 20-environment.md 22-executor.md 24-glossary.md 30-index.md 40-how-to-review.md 60-evidence.md 61-mutation-table.md 62-review.md 70-decisions.md 72-refinements.md 80-not-veri
+
+### J3. review.json removed again: 62-review is skipped and its old file removed
+build_parts: 15 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+10-goal.md 12-for-the-owner.md 14-architecture-stack.md 20-environment.md 22-executor.md 24-glossary.md 30-index.md 40-how-to-review.md 60-evidence.md 61-mutation-table.md 70-decisions.md 72-refinements.md 80-not-verified-tasks.md
+
+### K1. Q1 has no heading in 90-owner-questions
+build_parts: FAILED, nothing written
+  90-owner-questions has no heading 'Q1. Which option?' (owner_questions.json Q1)
+exit 1
+
+### K2. Q1 heading present
+build_parts: 15 part(s) written, 3 number(s) recorded in numbers.json
+exit 0
+
+### L. unknown argument
+Build the generated parts of the plan document: assembly/generated/<stem>.md and numbers.json.
+
+usage: build_parts.py [--partial]
+
+assemble.sh runs it without arguments (strict). It imports parts_front.py and parts_close.py (each defines PARTS,
+a dict from a part stem to a function f(ctx) -> Markdown), builds ctx with common.make_ctx(), calls the functions in
+the order of assemble.sh, checks every text with common.part_problems (scratch paths, placeholder wording, process
+wording, contract numbers, replay and marker hazards) and writes the parts with exactly one final newline.
+
+Strict mode fails (exit 1, every problem listed on stderr, nothing written) when a module is missing or raises, when
+PARTS holds a stem that assemble.sh does not expect (the list is read from assemble.sh), when an expected stem has no
+function (62-review is expected only when assembly/data/review.json exists), when two modules define one stem, when a
+part has a problem, when a template of assembly/templates is used by no part, or when a question of
+assembly/data/owner_questions.json has no heading of that text in 90-owner-questions. On success it removes the
+generated parts that are no longer expected and writes numbers.json (every number used: value, how obtained, parts).
+
+--partial builds what exists, for a writer who tests one module: a missing module is skipped, a missing stem is no error,
+the parts that pass are written, numbers go to numbers.partial.json and nothing is removed.
+
+exit 2
+
+copy deleted: ls: cannot access '/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/assemble2/stubtest': No such file or directory

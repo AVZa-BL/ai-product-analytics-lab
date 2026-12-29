@@ -1,0 +1,45 @@
+### PASS case: finished sections T00..T38 + stub parts, T09 heading = final.json title
+lint_document: PASS (39 task sections, 289 headings, 43 links checked)
+exit 0
+
+### real sections unmodified (T09 title differs between final.json and sections/T09.md)
+LINT index doc.md:44: T09: the row links to no heading of T09 (expected #task-t09--report-markdown-and-json-writer-with-the-fence-and-the-repair-loop-it-reads; it links to ['task-t09--report-markdown-and-json-writer-the-data-fence-and-the-repair-loop'])
+LINT link doc.md:44: internal link #task-t09--report-markdown-and-json-writer-the-data-fence-and-the-repair-loop matches no heading
+LINT task doc.md:11651: T09: heading is `## Task T09 — Report: Markdown and JSON writer, with the fence and the repair loop it reads`, final.json says `## Task T09 — Report: Markdown and JSON writer, the data fence and the repair loop`
+lint_document: FAIL, 3 problem(s) (index 1, link 1, task 1)
+exit 1
+
+### FAIL case c1-missing-heading
+LINT closing bad/c1-missing-heading.md:115012: closing heading missing: What is not verified
+lint_document: FAIL, 1 problem(s) (closing 1)
+exit 1
+
+### FAIL case c1b-missing-task
+LINT link bad/c1b-missing-task.md:55: internal link #task-t20--check-4-part-a-the-claims-engine-and-the-first-eleven-word-lists matches no heading
+LINT step bad/c1b-missing-task.md:31361: T19: headings are not the six steps (Step 1, 2, 3, 4, 5 evidence, 6): ### Step 1; ### Step 2; ### Step 3; ### Step 4; ### Step 5; ### Step 6; ### Step 1; ### Step 2; ###
+LINT task bad/c1b-missing-task.md:0: T20: no section heading; expected `## Task T20 — Check 4, part A: the claims engine and the first eleven word lists`
+lint_document: FAIL, 3 problem(s) (link 1, step 1, task 1)
+exit 1
+
+### FAIL case c2-duplicated-task
+LINT link bad/c2-duplicated-task.md:47: internal link #task-t12--ratio-and-funnel-through-the-pipeline is ambiguous: 2 headings give the anchor 'task-t12--ratio-and-funnel-through-the-pipeline'
+LINT step bad/c2-duplicated-task.md:17084: T12: headings are not the six steps (Step 1, 2, 3, 4, 5 evidence, 6): ### Step 1; ### Step 2; ### Step 3; ### Step 4; ### Step 5; ### Step 6; ## Task T12; ### Step 1; 
+LINT task bad/c2-duplicated-task.md:20185: T12: 2 section headings (lines 17084, 20185)
+lint_document: FAIL, 3 problem(s) (link 1, step 1, task 1)
+exit 1
+
+### FAIL case c3-broken-anchor
+LINT index bad/c3-broken-anchor.md:50: T15: the row links to no heading of T15 (expected #task-t15--typed-hypotheses-allowed-actions-and-range-views; it links to ['task-t15-typed-hypotheses-allowed-actions-and-
+LINT link bad/c3-broken-anchor.md:50: internal link #task-t15-typed-hypotheses-allowed-actions-and-range-views matches no heading
+lint_document: FAIL, 2 problem(s) (index 1, link 1)
+exit 1
+
+### FAIL case c4-broken-relative-link
+LINT link bad/c4-broken-relative-link.md:5: relative link to a file that is neither in the repository nor created by the plan: ../design/2026-12-02-analyst-iv-diagnose-desgin.md (from analyst-iv-diagnose/docs/p
+lint_document: FAIL, 1 problem(s) (link 1)
+exit 1
+
+### FAIL case c5-todo
+LINT wording bad/c5-todo.md:13: placeholder wording 'TODO': TODO: describe the layers.
+lint_document: FAIL, 1 problem(s) (wording 1)
+exit 1

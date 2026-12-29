@@ -1,0 +1,46 @@
+[
+  {
+    "id": "Q1",
+    "heading": "Q1. Which count of example sentences is the contract's own?",
+    "summary": "164 or 165",
+    "status": "open",
+    "answer": null,
+    "recommended": "164, from the tables",
+    "options": [
+      {
+        "label": "164",
+        "effect": "the tables"
+      },
+      {
+        "label": "165",
+        "effect": "the text"
+      }
+    ],
+    "affects": [
+      "T36"
+    ],
+    "source": "fake"
+  },
+  {
+    "id": "Q2",
+    "heading": "Q2. Does the design stay?",
+    "summary": "design and contract stay until the live run",
+    "status": "default",
+    "answer": "yes",
+    "recommended": "",
+    "options": [],
+    "affects": [],
+    "source": "fake"
+  },
+  {
+    "id": "Q3",
+    "heading": "Q3. The twelve decisions",
+    "summary": "twelve",
+    "status": "answered",
+    "answer": "as in design 2",
+    "recommended": "",
+    "options": [],
+    "affects": [],
+    "source": "fake"
+  }
+]

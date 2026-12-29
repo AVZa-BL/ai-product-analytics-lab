@@ -1,0 +1,288 @@
+## DECISIONS
+### D1: Order of the 39 tasks
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The eight steps and the cut line after step 4 are kept exactly. Inside them the order is risk first: the md5 guard on the case files before any figure rests on them, arithmetic modules before the task that wires them into the pipeline, the onset before the rank, the claims engine on real example sentences before the report sections, the gate and the free-text order rule before the event frames, and the retention arithmetic before its pipeline and its gate tasks. Tasks per step: 11, 2, 2, 11, 5, 2, 4, 2.
+  why: The three judges scored this order highest on coverage, early evidence and risk first (70 of 90 against 58 and 51). Every task ends green, ruff clean and with one commit; the first typed sentence meets a real check in the first check task, and 38 of the 165 example sentences pass by the third (the claims engine).
+  rejected: Design order with modules grouped as the design lists them (late evidence: no typed sentence meets a real check until the 18th task and the first offline run is the last task of step 4); harness-first order (it leaves 20 pairs of tasks that edit one file with no order between them).
+### D2: Where the 165 example sentences live
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: One data-driven test over JSON files in tests/data/rules, one file per theme, run by a harness (tests/rules_harness.py and tests/recipes.py) that builds the typed sentence through the draft path, builds the fixture the row names and runs every check module that exists, in the contract's order. A Pass row passes when no check gives a problem; a Fail row passes when a problem's code and message start with the row's own phrase. Each check task adds a data file and no test module of its own for its rows. The 9 battery rows are in the same files; a completeness test in the last retention task counts 165 rows (69 Pass, 96 Fail), 9 battery rows and 487 forms from the data files.
+  why: One code path asserts the code and the whole phrase for every row, the number of examples that pass after each task is a number the plan can state, and a row dropped by a later edit fails a count instead of passing unseen.
+  rejected: A test module per check with its own wrapper and copy of the rows (about a dozen near-identical files); counting rows in prose only.
+### D3: The each-form test for the 17 word classes
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: Every form of every refusal list is held as data in tests/data/forms/*.json and run by one test that finds the files. The forms are split by the step whose context exists: 411 by the end of step 4, then 443, 459, 474 and 487 as the free-text markers, the event frames, the lifecycle and retention classes arrive. The 17 listed refusals and the 8 known passes of contract 8 get no test of their own.
+  why: Contract 8 says the listed refusals are covered by the each-form test and the known passes are listed once, with no test per entry; the evidence paragraph of the task that writes a list shows that dropping one listed word fails the each-form test.
+  rejected: All 487 forms in step 4 (about 76 need an event, lifecycle or retention context that does not exist yet); a test per listed refusal or per known pass (it would only repeat the each-form test and the 69 Pass rows).
+### D4: How the six checks are composed
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The six checks are independent modules written one after another, each with its data file; verify.py is created once, after all six, and the harness calls the checks directly in the meantime. The 69 Pass rows also run through the composed verify() as the guard against a check that refuses what another allows.
+  why: The checks of one layer touch disjoint files and can be built beside each other; verify.py has one author and one quote.
+  rejected: Registering each check in verify.py as it arrives (six tasks editing one file in a chain).
+### D5: Case files
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The four generator scripts move to tests/case in the second task with their lint fixes, and one test compares the md5 sums of the seven generated files; the files are generated once per test process into a temporary folder and none is committed. Seeds other than 44 (the gate-seed tests use 1 and 2) are generated in the process by setting the scripts' seed. case_numbers.py moves with the others and is deleted by the last task of step 7, once the real modules reproduce its figures.
+  why: A lint fix that moves one byte of the case would move every reference value silently; the sums catch it. The design asks for the move and for the deletion.
+  rejected: Leaving the scripts under docs/ (the lint job would fail and tests would import code from a documentation folder); leaving case_numbers.py out of the move (the judge's suggestion, set aside: the design keeps its figures as the reference up to the contrast).
+### D6: Gate on generated tables
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: One parametrized test over seeds 44, 1 and 2 asserts the order rule only: the holdout of ev5 is refused until a read_source of the acquisition sources stands before it; on the six-week retention table with seed 44 the gate closes at condition 6. The scans of 464 seeds stay evidence in the design, not tests.
+  why: The order rule is the protection that does not depend on the data; the scans take 7 to 42 minutes.
+  rejected: Asserting what the generator's data happen to show; running the scans in the suite.
+### D7: Reference values that no source prints
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The Wilson and Newcombe literals, the Bonferroni level and z values and the case's retention intervals are computed by the plan with the standard library's NormalDist, checked by hand on one case (8 of 10 gives 0.4902 to 0.9433), and typed into the tests with the formula named. Das Gupta Example 5.1 and Examples 2.1 to 2.3 and the Adtributor explanatory-power tables are typed from the research notes into the task briefs, so no writer reads the scratchpad.
+  why: The contract prints no interval literal and its Das Gupta and Adtributor inputs are in neither committed document; a reference value that is only the code's own output would guard nothing.
+  rejected: An outside statistics package (the package has no dependencies); asserting only the identities.
+### D8: Retention split
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The retention marginal split reuses the ratio engine of step 2 on a ratio view of the cells (retained over cohort size), so the mix and rate effects and the reversal flag come from the code the Das Gupta vectors already guard.
+  why: One engine, one set of reference vectors, no second implementation of the same arithmetic.
+  rejected: A separate retention decomposition inside cohorts.py.
+### D9: Events and cohorts
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: events.py does not import cohorts.py: the installs lag arrives as an argument from the pipeline, and the retention pipeline task re-quotes events.py to fill it. diagnose.py reads the typed tables; inputs.py returns tables and parsed facts only.
+  why: Step 5 stays complete and testable without any module of step 7, and the door needs no module that is written later.
+  rejected: The module table's import of cohorts by events and of header by inputs.
+### D10: Shared files re-quoted whole
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The files that later tasks edit (for example computed_table, gates, tables, diagnose, cli, quality, hypotheses, premise, draft, report, decompose, rank, events and the verify modules that grow) are re-quoted whole by each editing task. Every task lists them in modifies_existing and depends on the previous editor of each, so a whole-file quote never drops an earlier edit. In the finished list the editors of each of the 19 files that have more than one are ordered one after another (the longest chain has nine).
+  why: A later quote wins, so the order of the editors of one file must be a chain, and tasks of one layer must not share a file.
+  rejected: Patch blocks against files the plan creates (not allowed by the plan's form).
+### D11: Layers
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: A task goes after every task that creates or last edited a file it quotes; two tasks at most share a layer (two writers) and only when their files are disjoint; steps 5 to 8 are one after another, each wholly after the previous step. The result is 32 layers.
+  why: It is the order a mechanical replay and two parallel writers can both follow.
+  rejected: One layer per step (it hides which tasks may be built together).
+### D12: The model in tests
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The model is never called. Every model answer in a test is a hand-written replay read by slice 1's ReplayProposer (small files that a unit test writes, and tests/replays/clean.json and blockers.json at the end of step 4 and retention.json at step 7) or a fake, a stand-in object defined in the test with scripted answers. The README says which each test uses and that the live run has not happened.
+  why: There is no key and no network here; a replay labelled hand-written cannot be mistaken for a recorded answer.
+  rejected: Recorded model answers (none exist) and any test that reaches a network.
+### D13: Copies from slice 1
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The copy marker is used only where the diff is at most half the adapted file (conftest, blanks, schemas, figures and its tests, test_verify_figures); otherwise the file is quoted whole with a header that names the slice 1 file and gives a hash for each kept definition. The copy-drift test is born with the first copy; the independence test is in T00.
+  why: A fix to slice 1 that never reaches a copy fails a hash; the merge commit is not named because slice 1 is not merged.
+  rejected: Copy markers for every file; naming a merge commit.
+### D14: Planted causes and hole fixtures
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The hole fixtures are data recipes that edit the generated case files; the 12 planted causes are small hand-built tables inside the test that uses them; the 16 fixtures of contract 1 (the case, 6 data recipes and 9 ledger recipes) are built by tests/recipes.py from the real code.
+  why: No builder exists in the committed documents; keeping them next to their tests keeps each test reviewable alone.
+  rejected: Twelve shared generators in a helper module.
+### D15: Evidence paragraph of each task
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: Step 5 of every task is one paragraph with the count of the writer's hand-made changes and how many a test refused, as in slice 1's plan.
+  why: The owner confirmed this form for slice 1; the detail of each change stays in the build record.
+  rejected: A table of every change (several thousand lines at slice 1's density).
+### D16: README of the package
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: One README, written by the last built task (T37), with three shell checks run red then green and not committed: the imported names the README lists equal the analyst_iv modules the code imports, every method of the never-computed list is named, and the root README names the package in three places.
+  why: A pytest test that matched prose would repeat the README instead of guarding behaviour.
+  rejected: A README stub in the scaffold; a test that compares README prose.
+### D17: Live run
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: The last task (T38) is manual: an owner-supplied key, spend limit and stop value, synthetic briefs only, the measured drop rates written into the README by hand. It has no file, copy or patch block and no commit.
+  why: This environment has no key; the false-reject rate of the 17 word classes stays unmeasured until the run.
+  rejected: A replay recorded from the stand-in run (it would claim a live answer that does not exist).
+### D18: Gate order and deletion of the design
+keys=['topic', 'choice', 'why', 'rejected']
+  choice: Two points the owner may still change are written as questions below; the plan assumes their recommended answers. The evidence paragraph of each task is no question: it follows the owner's earlier answer for slice 1.
+  why: Only the owner can say what the contract's gate row meant and when the design should leave the repository.
+  rejected: Deciding silently.
+
+## SPEC REFINEMENTS
+### R1
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 12 (step 4 to step 7): the sentences that pass after each step are 66, 29, 5 and 65 of the 165.
+  issue: Two sentences move against the design's count of 66, 29, 5 and 65. Example #18 (label D2-count, the counted sentence of D2: '3 checks could not be run: ...') holds only when the players tie-out is checkable, so it passes at step 6, not step 4 (ground note H02). Example #151 (oracle label D17x, the last Fail of the `D16, free text` row: 'Pull iOS 3.4.' for the event ev5) needs the change log and the gate, which exist from step 5.
+  plan_wording: 65, 30, 5 and 65 sentences pass after steps 4, 5, 6 and 7 (65 at the cut line, 95 after step 5, 100 after step 6, 165 at the end): #18 passes at step 6 and #151 at step 5.
+  needs_user_decision: False
+### R2
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 13: 30 to 34 task sections, about 32 (6, 3, 2, 8, 5, 2, 4, 2 for steps 1 to 8).
+  issue: Splitting by module keeps each task near the review size; steps 1 and 4 hold more tasks than the design's estimate.
+  plan_wording: 39 tasks (11, 2, 2, 11, 5, 2, 4, 2): 38 built tasks and the manual live run; the figure is an estimate in the design, not a promise.
+  needs_user_decision: False
+### R3
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 13: step 5 about 1,100 source lines, step 4 about 5,000, total 10,100 to 11,200, the cut line at about 8,250 of 10,770 (77%).
+  issue: The module table built from the real code prices step 5 at about 1,500 and step 4 at about 4,655.
+  plan_wording: Estimates per step: 2,589, 510, 310, 4,655, 1,500, 365, 965 and 0 source lines; total 10,894, of which 8,064 (74%) come before the cut line. Every size in the plan is an estimate.
+  needs_user_decision: False
+### R4
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 9: the table lists 32 modules and puts the printed tables in report.py.
+  issue: The package needs 37 files: parameters.py and tables.py appear in no row of the design's table, the two package files and the readers package file count too, and the door is built before header.py exists.
+  plan_wording: All 37 modules are named in some task. tables.py holds the code-printed tables and report.py the Markdown and JSON; inputs.py returns tables and parsed facts only and diagnose.py does the typed reading, so the door needs neither header.py nor figures.py.
+  needs_user_decision: False
+### R5
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 8: the gates check (check 5) holds D7, D8, D17 and D18.
+  issue: D17 is a renderer rule (a text that holds every printed blocker line), not a rule about a sentence.
+  plan_wording: D17 is built in report.missing_blockers, as slice 1's final-text check, and tested in the report tests; verify_gates holds D7, D8 and D18.
+  needs_user_decision: False
+### R6
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 11: one parametrized test per row of contract 8.
+  issue: Per-check wrappers would repeat one code path and the problem code must be asserted with the whole Fail phrase.
+  plan_wording: One parametrized test over all rows, with the rows in per-theme JSON files; it asserts the problem code and the whole phrase (the code, a space and the start of the message equal the row's Fail phrase).
+  needs_user_decision: False
+### R7
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 12 step 3: `looks` m 4, k 2 and the iOS onset from the command.
+  issue: The change log arrives in step 5; before it the command has no scope series.
+  plan_wording: The command prints looks m 2, k 1 at step 3; a test that hands a scope list to the rank function reaches m 4, k 2 and the iOS onset 2026-11-23; with the log, step 5 prints m 4, k 2.
+  needs_user_decision: False
+### R8
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 12 step 5: the ev5 gate line is asserted on file set A.
+  issue: The contract prints the gate line of file set B; on set A lines 1, 6 and 7 differ.
+  plan_wording: On set A line 1 also names the players tie-out, line 6 reads `cannot_say (retention was not read)` and line 7 `cannot_say (new players were not read)`; the contract's own seven lines are pinned on set B and the six-week table in step 7.
+  needs_user_decision: False
+### R9
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Contract 3.4, the `gate` row: the order of the states of `gate.state`, with `closed: relations are computed for additive headlines` third.
+  issue: The contract's own ratio fixture says every gate.state reads that state, which needs it first; the example generator reads it first too. Only the state of ev3 (Halloween) on the two retention file sets depends on it; none of the 165 verdicts does.
+  plan_wording: gate.state reads: relations computed for additive headlines, the cause kind has no product test, the campaign has no product test, no onset on a day pair, `closed at condition n`; one parametrized test pins the six events on file sets A, B and C. See the second question.
+  needs_user_decision: True
+### R10
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 16, default 9: after the merge the design and the contract are deleted.
+  issue: The plan cites the contract in every task and stays until the live run is recorded; the merge of the built tasks need not wait for it.
+  plan_wording: Design, contract and plan are deleted together in the commit that records the live run. See the first question.
+  needs_user_decision: True
+### R11
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 12 step 1: 463 lines of case files, about 150 lint findings.
+  issue: Slice 1's lint finds 155; formatting makes the four scripts 732 lines and leaves 58 findings that need hand fixes.
+  plan_wording: The scripts move with about 740 lines after the fixes; the md5 sums of the seven generated files are the guard that no byte moved.
+  needs_user_decision: False
+### R12
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 3: install with `pip install -e "../analyst-iv[llm]" -e .`.
+  issue: pytest and ruff come with the dev extra of the new package.
+  plan_wording: `uv pip install --python .venv/bin/python -e "../analyst-iv[llm]" -e '.[dev]'` after `uv venv --python 3.12 .venv`, from analyst-iv-diagnose/.
+  needs_user_decision: False
+### R13
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 12 step 0: slice 1 is merged (all of its built tasks) and each copy names the merge commit.
+  issue: Slice 1 is not merged today; its code exists only as the result of its own plan.
+  plan_wording: The plan's base is the repository with slice 1 applied from slice 1's own plan as one commit; a different merge commit may need the copy headers' hashes taken again, which the copy-drift test reports.
+  needs_user_decision: False
+### R14
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Design section 3: copies are drift-tested against the merge commit of slice 1; quotes.py is a copy of slice 1's quote functions.
+  issue: Slice 1 is not merged; quotes.py keeps seven definitions and not `scrubbed` or `sentences_holding`.
+  plan_wording: A copy's header names the slice 1 file and gives a hash for each kept definition and for each definition that changed; no merge commit is named. quotes.py keeps quote_in, _normalise, object_schema, TEXT_SCHEMA and MIN_QUOTE_CHARS.
+  needs_user_decision: False
+### R15
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Contract 3.4, `parameters`: every parameter of section 5 and the registered lists of 7.4.
+  issue: The contract does not say which rows of section 5 become entries, in which order, or how many: one row holds two inputs (`retention.lag_days` and `retention.ages`) and another is a set of levels.
+  plan_wording: The `parameters` family holds 20 entries: the 14 single-value rows of section 5 in the order of its table, then the six lists of 7.4 in its order. `retention.lag_days` and `retention.ages` are read by the header and the interval levels are printed by the retention entries, so none of the three is a `parameters` entry.
+  needs_user_decision: False
+### R16
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Contract 2.2 and 4.8: the day pair needs `basis: day_vs_week_earlier`; retention.* and players.* keys; contract 3.6 limits.
+  issue: The contract does not say that a retention or players key without its file is accepted and unused, that `basis` has no flag, or which module checks the rendered-ledger limit.
+  plan_wording: A retention.* or players.* header key without its file is accepted and unused; a day pair is given by `basis: day_vs_week_earlier` in the header with --current and --base; the 400,000-character limit of the rendered ledger is checked in diagnose.py (exit 5 with a question that names what to collapse).
+  needs_user_decision: False
+### R17
+keys=['spec_text', 'issue', 'plan_wording', 'needs_user_decision']
+  spec_text: Contract 9.5 and 10: blocker texts and the layout of diagnosis.md and diagnosis.json.
+  issue: The contract fixes the codes and clearing inputs of the 23 blockers but not their printed text, nor the layout of the two files.
+  plan_wording: The 23 texts sit in one table in gates.py and the layouts in tables.py and report.py as the plan's proposals; each is pinned on the case by one expected string, so a change is one edit and one visible test change.
+  needs_user_decision: False
+
+## USER DECISIONS
+### U1
+{
+ "id": "Q1",
+ "question": "Should the design and the contract stay in the repository until the live run is recorded, and be deleted in the same commit as the plan?",
+ "why_it_matters": "Every task cites the contract by section and the live run is described by the design. The design's own default deletes both at the merge of the built tasks, weeks before the live run, which would leave the plan pointing at files that no longer exist.",
+ "options": [
+  {
+   "label": "Keep until the live run is recorded",
+   "consequence": "Plan, design and contract are deleted together in one commit after the live run (git keeps them); the built tasks may be merged earlier; the repository carries three documents longer."
+  },
+  {
+   "label": "Delete at the merge of the built tasks",
+   "consequence": "The design's default 9 stands; the plan stays but every contract reference in it is dead until the live run, and the live-run task must be read against the history."
+  }
+ ],
+ "recommended": "Keep until the live run is recorded",
+ "reason": "One rule governs all three documents, the plan's references stay valid, and committed code never cites them.",
+ "tasks_affected": [
+  "T37",
+  "T38"
+ ]
+}
+### U2
+{
+ "id": "Q2",
+ "question": "In which order should an event's gate state name the reasons it is closed?",
+ "why_it_matters": "The contract's gate row and its own ratio fixture disagree, and the order decides what the report prints for ev3 (Halloween) on the two retention file sets. Neither choice changes any of the 165 example verdicts, and both cost one table of the same size.",
+ "options": [
+  {
+   "label": "The contract's gate row with relations first",
+   "consequence": "Order: relations are computed for additive headlines, the cause kind has no product test, the campaign has no product test, no onset on a day pair, then the numbered condition. ev3 reads `closed: the campaign has no product test (9.1)` on file sets B and C and `closed at condition 4` on set A."
+  },
+  {
+   "label": "The order of the example generator",
+   "consequence": "Order: relations, the data check, the cause kind, conditions 2, 3, 4 and 6, the campaign rule last. ev3 reads `closed at condition 4: the event does not precede the onset within 14 days` on every file set."
+  }
+ ],
+ "recommended": "The contract's gate row with relations first",
+ "reason": "The contract text wins where the two disagree, and this reading departs from it by one move that its own fixture needs.",
+ "tasks_affected": [
+  "T28",
+  "T35"
+ ]
+}
+### U3
+{
+ "id": "Q3",
+ "question": "Should the two gate.state texts that print `(9.1)` keep that reference until the design is deleted?",
+ "why_it_matters": "The committed contract writes `closed: the cause kind <k> has no product test (9.1)` and `closed: the campaign has no product test (9.1)` and pins them in its own gate lines; `(9.1)` is the design's section of the cause table, and a committed text may not cite a section number. Once the design is deleted the number points at nothing.",
+ "options": [
+  {
+   "label": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+   "consequence": "The two texts match the committed contract's own fixtures until the live run is recorded; the closing step of the live-run task removes the number from the two texts and from the tests of T28 and T35 in the commit that deletes the design (one edit in gates.py or hypotheses.py, one in each test)."
+  },
+  {
+   "label": "Drop ` (9.1)` now",
+   "consequence": "No committed text cites a design section at any time; the two texts and the tests that pin them differ from the committed contract's gate lines by those five characters, and the contract's own fixtures disagree with the code until the design is deleted."
+  }
+ ],
+ "recommended": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+ "reason": "The committed contract wins where a plan and it differ, and the change is one edit that the live-run task already makes in the commit that deletes the design.",
+ "tasks_affected": [
+  "T28",
+  "T35",
+  "T38"
+ ]
+}
+### U4
+{
+ "id": "Q4",
+ "question": "Should a failed partial-window check also withhold the lifecycle of the current window?",
+ "why_it_matters": "The contract's table of data checks (6) says that a failed `partial_window` withholds \"the `W1` entries\". The lifecycle has a `W1` transition from the base window to the current one (4.8 and 4.1), which ends on the last day of the current window: when that day holds partial data, the counts of the transition are biased (churned too high, new, retained and resurrected too low). The contract's own fixture for the failure lists eight families and no lifecycle, but its case is a week-over-week mean of daily values, where the lifecycle is not offered (4.8), so the fixture neither confirms nor excludes it.",
+ "options": [
+  {
+   "label": "Withhold the lifecycle of the current window too",
+   "consequence": "The row of `partial_window` in the table of checks holds the nine entry families and `lifecycle` (all `W1` entries); when the current window is partial (a single-day pair, or a week of a weekly distinct count), the new, retained, resurrected and churned counts and the quick ratio of the transition are withheld and cannot be cited. The tests of T05 and T07 pin it."
+  },
+  {
+   "label": "Withhold the nine entry families only",
+   "consequence": "The row of `partial_window` holds the nine entry families (the eight of the fixture and the funnel); the lifecycle of a partial last day stays citable, with the counts of that day short. The row of the table and the lines of the tests of T05 and T07 that name the lifecycle change back."
+  }
+ ],
+ "recommended": "Withhold the lifecycle of the current window too",
+ "reason": "The contract says the `W1` entries and defines the lifecycle's `W1` as a transition that ends on the partial day; reading its eight-family fixture as the whole rule would let a short day pass as churn.",
+ "tasks_affected": [
+  "T05",
+  "T07",
+  "T11",
+  "T32"
+ ]
+}

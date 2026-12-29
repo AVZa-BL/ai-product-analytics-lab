@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+echo "mapping attempt 1: no problems" >&2
+echo "draft attempt 1: 3 problem(s) to repair" >&2
+echo "draft attempt 2: no problems" >&2
+echo "args: $*" >&2
+exit ${STUB_EXIT:-0}

@@ -1,0 +1,13 @@
+## Decisions for the owner
+
+There are {{questions_total}} questions. {{questions_open}} are open: the owner has not yet decided them, and the plan runs on the recommended option until the owner does. {{questions_default}} are defaults that the plan took where the owner had not answered; the owner may veto each. {{questions_answered}} are answered by the owner and are listed so that nothing the owner decided is lost.
+
+**How to answer.** Reply with one line for each question you decide, giving the question's number and the number of the option as the question lists them. For example `{{id_examples}}: option 1` takes the first option of {{id_examples}}, and `{{id_ages}}: the recommended option` takes the one that the question marks as recommended. To overturn a default, name it in the same way, for example `{{id_design_stay}}: option 2`. A question that you do not answer stays as it is: nothing is built differently from what the plan says under *Until it is decided*. The line *Tasks affected* tells whoever applies the plan which tasks an answer would change.
+
+**How to read a question.** Each question says what is undecided and why it matters, then gives the options with what each costs, the recommended option and the reason, and what the plan does until the owner decides. Where a record of the planning already gave the recommendation, the question says so; where no record did, the recommendation is the planner's own and is marked so. The questions are in order of the document: open ones first, then defaults, then the answered ones.
+
+{{question_table}}
+
+Answered by the owner (no decision is open): {{answered_list}}.
+
+{{question_blocks}}

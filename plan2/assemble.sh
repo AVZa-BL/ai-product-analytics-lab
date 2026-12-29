@@ -1,27 +1,45 @@
 #!/usr/bin/env bash
 # Rebuild the plan document from the task sections and the parts in assembly/.
 #
-# No arguments; idempotent (the same inputs give the same bytes). The sections arrive byte for byte (cat):
-# they are never retyped or edited here. A fix to a section is made in its template (sections/Tnn.tpl.md),
-# the section is expanded again with tools/embed.py, and this script is run again. One part is written by
-# hand and assembled as it is (assembly/parts/00-title.md); every other part is made by assembly/build_parts.py
-# into assembly/generated/ first, from final.json, the writers' reports, the integrator's report, the sections,
-# the sandbox tree and the templates of assembly/templates/ (hand-written text with {{name}} marks that the
-# script fills from the build, so that no number of the prose is typed).
+# Usage: assemble.sh [--repo]. No other argument; idempotent (the same inputs give the same bytes). The sections
+# arrive byte for byte (cat): they are never retyped or edited here. A fix to a section is made in its template
+# (sections/Tnn.tpl.md), the section is expanded again with tools/embed.py, and this script is run again. One part
+# is written by hand and assembled as it is (assembly/parts/00-title.md); every other part is made by
+# assembly/build_parts.py into assembly/generated/ first, from final.json, the writers' reports, the integrator's
+# report, the sections, the sandbox tree and the templates of assembly/templates/ (hand-written text with {{name}}
+# marks that the script fills from the build, so that no number of the prose is typed).
 #
 # The document is installed only when it passes four checks: no scratch or absolute path, every quoted file
 # block equal to the file in the sandbox, the replay tool's lint (no placeholder, a commit block in every
 # task) and the document lint (assembly/lint_document.py).
 #
+# By default it is installed under assembly/installed/ and nothing is written into the repository. With --repo it
+# is installed there too (the repository path below); that is the last step of the job and a decision of the lead.
+#
 # Never edit the installed document by hand: change a section template, a template, a part or the data and
 # run this script again.
 set -euo pipefail
 
+to_repo=0
+case "$#:${1:-}" in
+  0:) ;;
+  1:--repo) to_repo=1 ;;
+  *) echo "usage: assemble.sh [--repo]" >&2; exit 2 ;;
+esac
+
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo=/home/user/ai-product-analytics-lab
-out="$repo/analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-replayable-plan.md"
+name=2026-12-03-analyst-iv-diagnose-replayable-plan.md
+out="$here/assembly/installed/$name"
+repo_out="$repo/analyst-iv-diagnose/docs/plans/$name"
 build="$here/assembly/plan.build.md"
-export PLAN_PROJECT=analyst-iv-diagnose
+# The environment of the plan tools (a forgotten export gives false problems); a value already exported wins.
+: "${PLAN_SANDBOX:=$here/sandbox2}"
+: "${PLAN_BASELINE:=$here/baseline3}"
+: "${PLAN_CONTRACT:=$here/base2/analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md}"
+: "${PLAN_WORK:=$here/work}"
+export PLAN_PROJECT=analyst-iv-diagnose PLAN_SANDBOX PLAN_BASELINE PLAN_CONTRACT PLAN_WORK PLAN_P2="$here"
+export PYTHONDONTWRITEBYTECODE=1
 
 python3 "$here/assembly/build_parts.py"
 
@@ -87,4 +105,8 @@ python3 "$here/tools/replay_plan.py" --only-lint "$build"
 python3 "$here/assembly/lint_document.py" "$build"
 
 install -D -m 0644 "$build" "$out"
-echo "assemble: wrote analyst-iv-diagnose/docs/plans/$(basename "$out") ($(wc -c < "$out") bytes, $(wc -l < "$out") lines, sha256 $(sha256sum "$out" | cut -c1-16))"
+echo "assemble: wrote assembly/installed/$name ($(wc -c < "$out") bytes, $(wc -l < "$out") lines, sha256 $(sha256sum "$out" | cut -c1-16))"
+if [ "$to_repo" -eq 1 ]; then
+  install -D -m 0644 "$build" "$repo_out"
+  echo "assemble: also installed analyst-iv-diagnose/docs/plans/$name in the repository"
+fi

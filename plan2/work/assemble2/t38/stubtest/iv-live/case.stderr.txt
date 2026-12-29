@@ -1,0 +1,4 @@
+mapping attempt 1: no problems
+draft attempt 1: 3 problem(s) to repair
+draft attempt 2: no problems
+args: diagnose --header ../../iv-live/case/header.md --brief ../../iv-live/case/brief.md --breakdown ../../iv-live/case/breakdown.csv --changelog ../../iv-live/case/changelog.csv --players ../../iv-live/case/players.csv --retention ../../iv-live/case/retention.csv --model claude-opus-5-5 --out ../../iv-live/out/case
