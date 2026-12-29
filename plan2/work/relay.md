@@ -505,3 +505,31 @@ Where it differs from its task entry:
 - The needs text of the retention question is unchanged.
 - Frames rows for the installs statement, the F4 slot swap and rows 52, 54, 55, 58 and 59 are deferred to T36; the battery stays at 6 of 9 rows.
 - collected_tests is 47: 40 rows of tests/test_retention_pipeline.py plus the 7 rows of retention_figures.json that tests/test_rules.py collects.
+
+## From T35
+(Contrast fits, the premise's retention reading and the gate states on file sets B and C; 57 tests; contract changes: 5)
+
+For later tasks:
+- The chat title cannot be changed from this subagent (no session-title tool): the parent renames the chat to '✅ [done] <original title>' per CLAUDE.md.
+- Harness gap, still open: tests/rules_harness.py fixture() keeps the base gates for a ledger recipe, so rows with fixtures within, installs_up, installs_small (export cells 131, 169, 175) cannot run; the fix is compute_gates(ledger, header=base.header, events=..., has_brief=True) after the recipe, and it needs the events of the run on the Fixture. If it is made, add the three rows back to contrast.json.
+- T36 still owes: the F5 contrast frame and the D19 definition-cited rule (export cells 67 and 68), the frames.json rows for the installs statement and the retention contrast, and verify_reasons._statements shapes if a contrast statement is written.
+- tables.fit_line still hard-codes headline_kind='additive' for a sentence with no event; the segment fit of a retention or ratio headline is read from the rate term only through hypotheses.fit.
+- tests/test_report_sections.py and tests/data/rules/reasons.json are re-quoted whole here: a later task that edits either must re-quote its own version (last quote wins).
+- hypotheses.contrast_unread(ledger, scope) is public and gives the phrase of a missing contrast; gates._contrast_blockers uses it.
+- Fit.reads of a contrast fit lists the movement and the change, low and high entries; the installs fit lists the movement, the change_pct and, when the days are written, the first day, the days and the window length. This is this task's own choice.
+- Whole suite 4046 passed; ruff format --check (not enforced) would reformat tests/test_parameters.py and one more file of earlier tasks.
+
+Where it differs from its task entry:
+- contrast.json has 21 rows (6 Pass, 15 Fail) and examples_passing is 127, not 26 rows and 132: four rows cannot run in the rules harness (see cuts) and the fifth example replaces row 14 of reasons.json.
+- Two files of earlier tasks are edited and re-quoted whole: tests/data/rules/reasons.json (row 14, D16-campaigns Pass, new text and cites) and tests/test_report_sections.py (one row of test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites cut). Both broke because the case's fits now read the installs.
+- The export cell numbers of the example rows are those of the oracle export (cells.json), not the task entry's numbering, which does not map to the export.
+- The red run of Step 2 is selected with -k 'retention or contrast or reasons:14' on three files and is recorded with --tb=line (51 failed, 35 passed).
+- premise.py, diagnose.py and tables.py are not edited: the premise and the range already read the first declared age, and the tests that show it (they close two changes that T34 left unrefused) are new and pass on the existing code.
+- The Step 4 run of the report-section file is joined with the states file and the seeds file runs alone, so that no recorded run passes a minute.
+
+Contract changes:
+- {"name": "new_players_not_read raised by", "was": "the rival acquisition's distinguishing prediction is cannot_say (contract 9.5)", "now": "the rival acquisition's fit is cannot_say with the phrase 'new players were not read'; installs under the move floor were read and raise no blocker", "why": "the blocker clears with a retention table or a players file, which an under-floor installs change already is; on the case (installs read) it does not appear on B and C and does on A, as the contract's example expects"}
+- {"name": "contrast_not_comparable fires for", "was": "a logged event has no contrast (contract 9.5)", "now": "one blocker per logged event with no contrast entry, when a retention table was read, the headline is additive and the event's scope is all or a column of the retention table (a release of country=US, a crossed scope or a retention headline raise none)", "why": "the phrase of an unread contrast for those scopes is 'the scope is not a segment column' or 'retention was not read', which the blocker does not clear; on B it fires for ev1 to ev6 and on C for ev1, ev2, ev3, ev6"}
+- {"name": "segment fit of an additive headline", "was": "its rate_change_pp and its retention Newcombe interval at the headline age (contract 9.2), no wording", "now": "detail 'iOS D1 retention +1.51 pp, 97.5% interval -1.54 to +4.56 pp'; the point estimate decides as for an event, a provisional cell cannot_say 'does not exclude zero'", "why": "the contract names the entries and not the words; the case's iOS segment fits does_not_fit (its D1 retention rose while the DAU fell)"}
+- {"name": "installs fit decides on the printed percent", "was": "'the change has the movement's sign and at least move_floor' (contract 9.2)", "now": "decided on installs change_pct as printed (-10.00 fits, -9.99 is under the floor), the lifecycle fallback for the whole is decided on its counts as before", "why": "the rise recipes of the harness put a change_pct with no counts; a printed -10.00 of a 9.996% fall counts as at the floor (unverified against real data)"}
+- {"name": "final text of a fitting rival", "was": "the gate line (line 7) and the final text give two wordings of the installs", "now": "Fit.detail holds the full wording ('below the base week on 7 of 7 days, first on 2026-11-23'); hypotheses.fit_reading, which tables._final_reading uses, shortens it to 'first below the base week on 2026-11-23'; no field is added to Fit", "why": "a new field changed the keys of the report's JSON (test_the_json_has_the_keys_of_the_contract_in_order); tables.py stays unedited"}

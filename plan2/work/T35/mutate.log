@@ -1,0 +1,28 @@
+caught the interval decides before the point estimate: an opposite sign with an interval that contains zero is not does_not_fit <- tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]
+caught an interval whose low end is exactly 0 excludes zero <- tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-at-zero]
+caught an interval whose high end is exactly 0 excludes zero <- tests/test_gate_states_retention.py::test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-at-zero]
+caught a provisional cell is read like an observable one <- tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]
+caught the same-sign state is given to the opposite sign <- tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]
+caught a change in points is printed without its sign <- tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits
+caught the last cohort day of the contrast is one day late <- tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits
+caught a scope the table has no column of is told as too few comparable days <- tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-dimension-the-table-lacks]
+caught a run with no retention table is told as too few comparable days <- tests/test_gate_states_retention.py::test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[no-retention-table]
+caught the share floor of the rate term is exclusive <- tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]
+caught the sign of the rate term against the net change is turned round <- tests/test_gate_states_retention.py::test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]
+caught the move floor of the installs is exclusive <- tests/test_gate_states_retention.py::test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-by-the-floor]
+caught the lifecycle is read before the installs of the whole <- tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]
+caught a rise of the installs is worded as days below the base week <- tests/test_gate_states_retention.py::test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-rise]
+caught the final text gives the gate line's wording of the installs <- tests/test_gate_states_retention.py::test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits
+caught a retention headline is read from the rate change and a count headline from the rate term <- tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]
+caught the cell of a segment is read as settled whatever its state <- tests/test_gate_states_retention.py::test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]
+caught an event reads the contrast of any event <- tests/test_gate_states_retention.py::test_each_event_of_the_six_week_table_reads_its_own_contrast
+caught the split of a segment is read at any age <- tests/test_gate_states_retention.py::test_the_segment_of_the_case_fell_against_a_rise_of_its_retention
+caught a rival read as under the move floor raises the new-players blocker <- tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]
+caught a retention headline gets a contrast blocker for each event <- tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-retention-headline]
+caught an event that has its contrast gets the contrast blocker <- tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]
+caught an event whose scope the table has no column of gets the contrast blocker <- tests/test_gate_states_retention.py::test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]
+caught the blocker names a wrong number of days <- tests/test_gate_states_retention.py::test_the_blocker_of_an_event_without_a_contrast_says_what_would_clear_it
+caught a campaign whose own new-players fit fits is offered a product test <- tests/test_gate_states_retention.py::test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]
+caught the range of a retention headline is read at the last declared age <- tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]
+caught the range is read from the entries of any age <- tests/test_gate_states_retention.py::test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]
+caught the premise reads the change of the last declared age <- tests/test_gate_states_retention.py::test_the_premise_reads_the_change_of_the_first_declared_age[the-first-is-computed-and-the-last-is-not-yet-observable]

@@ -353,12 +353,6 @@ def test_a_sentence_that_cites_what_the_ledger_lacks_is_not_printed_without_its_
         ),
         pytest.param(
             IOS,
-            "new_players_move_with_movement",
-            "cannot_say (new players were not read); entries read: none",
-            id="a-prediction-that-needs-entries-that-are-not-written",
-        ),
-        pytest.param(
-            IOS,
             None,
             "cannot_say (a test needs client and server counts; break location by install day); "
             "entries read: none",
