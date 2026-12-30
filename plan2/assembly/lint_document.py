@@ -24,7 +24,10 @@ What it checks, and nothing else:
             fragment must hold that heading; http(s) and mailto links are not followed.
   rows      each index row agrees with final.json (step, layer, depends on, part, risk) and with the document's own blocks:
             what it lists under Creates and Changes is what the task's section quotes first, quotes again or patches,
-            and what it deletes is what the section's Delete line names.
+            and what it deletes is what the section's Delete line names; the tasks that the section's own `**Depends on.**`
+            line names (a range `Tnn to Tmm` counts every task of it) are the tasks of the index row's Depends on cell.
+  earlier   Step 5 of a task that the table of the mutation evidence says was tried on the earlier base says so (and says
+            that only some of the changes were repeated when the table does), and Step 5 of the others does not.
   tree      every file of the built tree that is not in the baseline, differs from it or is missing from it is
             written, patched or deleted by a block of the document (only when the tree and PLAN_BASELINE exist).
   script    the extraction script of "For the executor" reads the same file and patch blocks as the replay tool, and,
@@ -303,6 +306,16 @@ class Lint:
             if cells[i] != value:
                 self.bad("rows", n, f"{t['id']}: the index says {cells[i]!r} under {label[i]}, final.json says {value!r}")
         start, end = self.region(t["id"])
+        own = next((self.lines[k - 1] for k in range(start, end + 1) if self.lines[k - 1].startswith("**Depends on.**")), None)
+        if own is None:
+            self.bad("rows", n, f"{t['id']}: the section has no `**Depends on.**` line")
+        else:
+            named = {f"T{k:02d}" for a, b in re.findall(r"\bT(\d\d) to T(\d\d)\b", own) for k in range(int(a), int(b) + 1)}
+            named |= set(re.findall(r"\bT\d\d\b", own))
+            named.discard(t["id"])
+            if named != set(t["depends_on"]):
+                self.bad("rows", n, f"{t['id']}: the index lists {sorted(set(t['depends_on']) - named)} that the section's Depends on "
+                                    f"line does not name, and the line names {sorted(named - set(t['depends_on']))} that the index lacks")
         files, patches = [], []
         for k in range(start, end + 1):
             m = MARKER.match(self.lines[k - 1]) or COPYMARK.match(self.lines[k - 1])
@@ -326,6 +339,38 @@ class Lint:
                 self.bad("rows", n, f"{t['id']}: the index lists for {key} {sorted(got[key] - expect[key])} that the section does not, "
                                     f"and misses {sorted(expect[key] - got[key])}")
         seen.update(files)
+
+    # ------------------------------------------------------------------------------------------ earlier base
+    def check_earlier_base(self) -> None:
+        """Step 5 of each task against the 'Tried on' column of the table of the mutation evidence."""
+        head = next((n for n, line in enumerate(self.lines, 1) if re.match(r"^\| Task \|.*\| Tried on \|$", line)), None)
+        if head is None:
+            return  # no such table in this document (a front-only build)
+        tried: dict[str, str] = {}
+        for n in range(head + 2, len(self.lines) + 1):
+            line = self.lines[n - 1]
+            if not line.startswith("|"):
+                break
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
+            m = re.match(r"\[?(T\d+)\b", cells[0])
+            if m:
+                tried[m.group(1)] = cells[-1]
+        for t in self.tasks:
+            base = tried.get(t["id"])
+            if base is None:
+                continue
+            start, end = self.region(t["id"])
+            at = next((k for k in range(start, end + 1) if self.lines[k - 1].startswith("### Step 5")), None)
+            first = next((self.lines[k - 1] for k in range((at or end) + 1, end + 1)
+                          if self.lines[k - 1].startswith("The writers made")), "") if at else ""
+            if not first:
+                continue  # the step lints report a built task without Step 5
+            says = "earlier base" in first
+            if base.startswith("earlier base") != says:
+                self.bad("earlier", at, f"{t['id']}: the table says it was tried on {base!r} and Step 5 "
+                                        f"{'says' if says else 'does not say'} 'earlier base'")
+            elif says and ("some repeated here" in base) != ("only some of them were repeated" in first):
+                self.bad("earlier", at, f"{t['id']}: the table says {base!r} and Step 5 does not agree on what was repeated")
 
     # ------------------------------------------------------------------------------------------ tree and script
     def check_tree(self) -> None:
@@ -535,6 +580,7 @@ class Lint:
     def run(self) -> int:
         first_task, closing = self.check_structure()
         self.check_index()
+        self.check_earlier_base()
         self.check_owner_box()
         self.check_tree()
         self.check_script()

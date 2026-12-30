@@ -1111,7 +1111,7 @@
   "no model wrote the retention replays: how a model answers on the retention table and whether its sentences meet the new rules was not run",
   "the D10 and D19 wording rules for 'behaviour', 'within <segment>', 'install' and 'cohort' are not implemented or tested; the fifteen lifecycle words are read only in a sentence that cites a lifecycle entry",
   "the mix and rate rules were run on the platform split of the case only (no country split)",
-  "the 164 count was taken from an export of the contract's examples and was not compared with the contract's own tables (earlier sections count 165)",
+  "the 164 count was taken from an export of the contract's examples; the contract's tables give 164 as well, and its line that says 165 counts four repeats and not five.",
   "the plan's 'rm -f tests/case/case_numbers.py' step was only run as a no-op in the sandbox, the deletion itself was made by hand before the expansion",
   "the 62 mutations are hand-made and not exhaustive; the change that does not write the gate entries again after a ledger recipe is refused by tests/test_harness.py only, not by a rule row",
   "no real retention export was used; the case tables are synthetic",
@@ -1138,6 +1138,7 @@
   "F6: the look-alike table still lacks b, f, m, n, t, z in lower case (no Cyrillic or Greek letter is drawn alike, by the Unicode confusables list), the Greek capital zeta, the small capitals and the alphabets whose look-alikes are in no table; the contract's letter list was not compared with the fonts of any reader",
   "F7: the three words before a registered phrase are counted across punctuation and clauses, so a negator in a clause that ends just before it (`was not 0, is distinguishable from sampling noise`) refuses a sentence that otherwise affirms it; a window of four words is not tried by any test (the mutation to four words survives), and the word `look` or `looks` is refused only in a sentence that cites a looks entry (a sentence that cites none may use it)",
   "F7: committed contract lines that the code now goes beyond or contradicts: line 219 (with provisional cells `no \"distinguishable\" wording is allowed`: now any word of the stem `distinguish` is refused there, in a sentence that cites a retention or a contrast entry), the D19 row at line 443 (`allowed with the interval entries cited: distinguishable from sampling noise, not distinguishable from sampling noise, binomial noise only`: the stem `distinguish` and a denial with another negator are now refused beside it) and the D8 row at line 434 (the contract lists no loose form of `K of M looks exceeded`: the word `look` or `looks` beside it is now refused)",
-  "F7: the median clause of a range phrase is compared on the text that the entry prints (`0.49%`), not on its value; how the median of a retention series is scaled when the sentence quotes it (a fraction of a percentage point) is the owner's question about the scale of a retention change and is not changed here"
+  "F7: the median clause of a range phrase is compared on the text that the entry prints (`0.49%`), not on its value; how the median of a retention series is scaled when the sentence quotes it (a fraction of a percentage point) is the owner's question about the scale of a retention change and is not changed here",
+  "The dimension word of D10 must be the column name (a plural `s` is allowed): `By countries,` and `By device type,` are refused with the word to write. The roles of figures are not read (owner question Q32), and a bare `pp` fraction passes (owner question Q34)."
  ]
 }

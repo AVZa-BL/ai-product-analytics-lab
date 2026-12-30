@@ -1,17 +1,14 @@
 ### Q. Which count of example sentences is the contract's own, {{examples_contract}} or {{examples_final}}?
 
 Key: examples
-Status: open
-Summary: The contract says {{examples_contract}} example sentences are run; the plan finds {{examples_final}} in its tables and builds {{examples_final}}.
-Why: The contract and the design state {{examples_contract}} example sentences. Counted record by record from the contract's tables, the plan finds {{examples_final}} distinct ones, and almost each has a row of the same text and verdict in the rule data files (`tests/data/rules`). The exceptions that the plan knows: the D10 Pass and Fail sentence that ends `to 54.4%.` has rows that end `at D1.` (the contract's text names no age), and a D13 Fail sentence has no row of its own text (tests written in code try that rule). The plan cannot name the one that would make up the contract's count, and it will not add a row for a sentence that nobody can name.
-Example: If the owner knows the missing sentence, the answer is `Q1: option 2` with the sentence and its rule id (`D<n>`) written beside it. If the owner does not, `Q1: option 1` stands and the contract's two statements of the count are corrected in its next revision.
+Status: closed
+Summary: The contract says {{examples_contract}} example sentences are run; its tables give {{examples_final}}, and the plan builds {{examples_final}}.
+Answer: Count {{examples_final}}. The contract's statement of its count (in its first section) and the three statements of {{examples_contract}} in the design are corrected in their next revision. No sentence is missing and none is added.
+Why: The contract counts {{examples_sum_contract}}: its printed cells, less the {{repeats_contract}} that repeat another row's cell, less one report text, plus the one example that is run and printed only by its twin (the D8 Pass on a `within` series). Its tables of section 8 print {{cells_sentence}} sentence cells and the two report texts of D17, and {{repeats_tables}} of the sentence cells repeat the text, fields and cites of another cell, so they give {{examples_sum_tables}}. The two sums differ in one place, the fifth repeat: the first Pass of D15 prints the sentence of the first Pass of D8 again (`Fewer new iOS players is one hypothesis for the iOS fall of -12.07%.`), and the contract's line names four repeats. (The contract also counts the two report texts of D17 as one; that is one cell and one report text less, which cancel.) {{examples_contract}} is reached only by running that sentence twice, and the completeness test would guard a sentence that is already a row. Almost every record has a row of the same text and verdict in the rule data files (`tests/data/rules`); the exceptions that the plan knows: the D10 Pass and Fail sentence that ends `to 54.4%.` has rows that end `at D1.` (the contract's text names no age), and a D13 Fail sentence has no row of its own text (tests written in code try that rule).
 Options:
-- Count {{examples_final}} and correct the contract :: The plan stands as built. T36 and T37 state {{examples_final}}; the contract and the design each get one edit.
-- Name the missing example :: The owner gives the sentence, its rule and its verdict; T36 adds one row to the rule files, and the counts that the completeness test asserts, the README of T37 and the text of the plan change with it.
-Recommended: Count {{examples_final}} and correct the contract :: A row for a sentence that cannot be named would be invented, and the completeness test would then guard an invented number; every record that the contract's tables print is already a row.
+Recommended:
 Basis: planner
-Built: recommended
-Meanwhile: The plan builds and states {{examples_final}} (T36 adds the last rows; T37 repeats the count) and says where it does that the contract's own count is {{examples_contract}}.
+Meanwhile: The plan builds and states {{examples_final}} (T36 adds the last rows; T37 repeats the count and gives the sum) and says where it does that the contract's own count is {{examples_contract}}.
 Affects: T36, T37
 Source: build contract amendments on the counts and on T36 (counts of example sentences).
 
@@ -24,7 +21,7 @@ Why: The contract's rule D8 allows its range phrases, this one among them, only 
 Example: The contract's D19 Pass sentence `The change of -2.08 pp in D1 retention of installs is distinguishable from sampling noise (binomial noise only; Newcombe interval -3.92 to -0.24 pp at the 95% level; 3 of 7 looks exceeded).` passes under the plan's reading. If D8 wins, it is refused for want of a `range` entry, and the example has to change.
 Options:
 - D19 wins for this phrase (as built) :: The contract's D19 Pass example passes as written. One exception to D8 is written into the contract.
-- D8 wins :: The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of the first question may move with it, and T36 changes `verify_claims.py` and its rows.
+- D8 wins :: The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of example sentences may move with it, and T36 changes `verify_claims.py` and its rows.
 Recommended: D19 wins for this phrase (as built) :: One of the contract's own Pass examples depends on it, and the rule still ties K and M to the two entries that print them.
 Basis: planner
 Built: recommended
@@ -51,7 +48,7 @@ The first reading also changes one of the contract's own examples: the D10 Pass 
 Example: The fourth reading in use. A sentence that calls the D7 change of a cohort that has not yet reached D7 `distinguishable from sampling noise` is refused; the same sentence with `binomial noise only` and the interval printed passes. Without that reading both pass.
 Options:
 - Accept all and revise the contract (as built) :: The contract's D19 and D10 rows, its word-list section and one example sentence are revised to say what the code does. Nothing in the plan changes.
-- Accept those the owner names and take the contract's wording for the rest :: Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of the first question may move.
+- Accept those the owner names and take the contract's wording for the rest :: Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of example sentences may move.
 Recommended: Accept all and revise the contract (as built) :: Each reading closes a way for a sentence to carry a figure or a verdict that its entries do not hold; the review found each by trying it.
 Basis: planner
 Built: recommended
@@ -64,8 +61,8 @@ Source: build contract amendment on the fix run for T33 to T37, items a to i; bu
 Key: words
 Status: open
 Summary: `behaviour`, `within <segment>`, `install` and `cohort` appear in rules D10 and D19 and no check reads them.
-Why: The contract's D10 row says that `behaviour` and `within S` cite the segment's `rate_term_pp`, and its D19 row says that a retention sentence holds `install` or `cohort`. The plan implements none of the four: no check reads them and no test refuses a sentence for them. The words are common in sentences that are right, so a refusal built before the live run would be a guess at the false-reject rate.
-Example: With `within S` built, a sentence that says a rate "within iOS" would have to cite iOS's `rate_term_pp` or be refused. Today it passes whether it cites it or not.
+Why: The contract's D10 row says that `behaviour` and `within S` cite the segment's `rate_term_pp`, and its D19 row says that a retention sentence holds `install` or `cohort`. The plan implements none of the four: no check reads them and no test refuses a sentence for them. The words are common in sentences that are right, so a refusal built before the live run would be a guess at the false-reject rate. The unbuilt words cost more than the example below shows. A retention sentence can rename the metric wholesale while it cites the definition of installs: all `10` variants tried (*retention of paying players*, *stickiness*, *engagement*, *measured on purchases*) passed, and the cheapest closed rule is that a sentence that declares a retention metric holds `install` once. The words that say which cohort grain, period and population a figure covers (*monthly cohorts*, *November against October*, *Q4*, *players*, *users*, *sessions*) are read by no check either, and D2 asks only that each date is held by some cited entry; the critique measured `14` of `19` grain and period phrasings and `19` of `21` population words passing, and a smaller re-try on the finished tree passed all of it. The cheapest closed rule is that when `retention` is written the metric name `D<n> retention of installs` stands verbatim.
+Example: With `within S` built, a sentence that says a rate "within iOS" would have to cite iOS's `rate_term_pp` or be refused. Today it passes whether it cites it or not. In the same way `D1 retention of paying players fell 2.08 pp between the two windows.` passes the checks of the retention rows, with the cites of the installs figure that it renames.
 Options:
 - Leave them unbuilt and say so in the README (as built) :: No code. The live run shows from live sentences whether a model writes these words in a way worth refusing.
 - Build them after the live run :: One new task after T38: each word with its rows and forms, sized after the measured drop rates.
@@ -82,8 +79,8 @@ Source: build contract amendment on T36, item h.
 Key: lifecycle_words
 Status: open
 Summary: The contract refuses the lifecycle words in sentences about retention; the plan refuses them only beside a lifecycle entry.
-Why: The contract's D19 row refuses `hazard`, `survival`, `churn faster`, `lifetime`, `left the game`, `players left`, `quit`, `lost for good`, `gone for good`, `abandoned`, `individual players`, `individual users`, `final`, `settled` and `locked` in "sentences about the retention or the players' metric". T32 reads them only in a sentence that cites a lifecycle entry, and T36 did not widen that. A finding of the review of T33 to T37 asked for the wider reading and was recorded as known and not changed.
-Example: "Survival at D1 fell in the current week." cites retention entries and no lifecycle entry. It passes under the plan's reading and is refused if the words apply to every retention sentence.
+Why: The contract's D19 row refuses `hazard`, `survival`, `churn faster`, `lifetime`, `left the game`, `players left`, `quit`, `lost for good`, `gone for good`, `abandoned`, `individual players`, `individual users`, `final`, `settled` and `locked` in "sentences about the retention or the players' metric". T32 reads them only in a sentence that cites a lifecycle entry, and T36 did not widen that. A finding of the review of T33 to T37 asked for the wider reading and was recorded as known and not changed. Run through the built checks, one sentence for each word, the narrow reading leaves the list inert in the commonest sentence about retention: {{lifecycle_passing}} of the {{lifecycle_listed}} words pass in a sentence that cites retention entries only. The two that do not, `lost for good` and `gone for good`, are refused by the quantifier word `good` (rule D6) and not by this rule. The word `churned` asks for the `late_arriving_data` check beside a lifecycle entry and asks for nothing in a retention sentence. And `individual players` is more than a causal word there: a cohort table holds no player identity, so a retention sentence that says it states something that no entry holds.
+Example: `Survival at D1 fell by 2.08 pp in the current week.` cites retention entries and no lifecycle entry, and writes the change that its entry holds. It passes under the plan's reading and is refused if the words apply to every retention sentence. (Without the figure the sentence is refused already, for want of a figure that an entry holds: rule D2.)
 Options:
 - Keep the narrow reading (as built) :: A lifecycle word is refused only beside a lifecycle entry. No change.
 - Apply the words to every sentence that cites retention or lifecycle entries :: One trigger of the word class changes in `verify_claims.py`, with its rows and forms.
@@ -98,18 +95,19 @@ Source: build contract amendments on T32, T36 (item h) and the fix run for T33 t
 
 Key: closed_lists
 Status: open
-Summary: The word lists are closed by design; the reviews found classes of wording that pass them.
-Why: A sentence is refused for a word on a list; a sentence that says the same in other words passes. The contract lists its known passes; the reviews of the built code found more. Among them: distribution words other than `accounts for`, `is concentrated in` and `offsets` (mainly, primarily, chiefly, the bulk, makes up, represents, contributed); agree and disagree synonyms (accurate, supports, reflects, equals, mistaken, corroborates); fall verbs outside the list for a fall (shrank, slid, slipped, dipped, eased, sank, contracted) written against a rise; connectives and evaluation words (hence, therefore, concerning, dramatic, severe); synonyms of `distinguishable` (chance, sampling error, `excludes zero`, and a negation worded with a word that is not on the closed list of negators, such as `fails to be distinguishable`; `isn't distinguishable` and a denial with `never`, `hardly` or another listed negator are read); `only`, `just` and `exclusively` beside a mix or rate effect; and a hyphen or hidden character inside `mix effect`. Each passes because the list is closed.
+Summary: The word lists are closed by design; the reviews found classes of wording that pass them, among them inflected and hedged forms of listed causal words.
+Why: A sentence is refused for a word on a list; a sentence that says the same in other words passes. The contract lists its known passes; the reviews of the built code found more. Among them: distribution words other than `accounts for`, `is concentrated in` and `offsets` (mainly, primarily, chiefly, the bulk, makes up, represents, contributed); agree and disagree synonyms (accurate, supports, reflects, equals, mistaken, corroborates); fall verbs outside the list for a fall (shrank, slid, slipped, dipped, eased, sank, contracted) written against a rise; connectives and evaluation words (hence, therefore, concerning, dramatic, severe); synonyms of `distinguishable` (chance, sampling error, `excludes zero`, and a negation worded with a word that is not on the closed list of negators, such as `fails to be distinguishable`; `isn't distinguishable` and a denial with `never`, `hardly` or another listed negator are read); `only`, `just` and `exclusively` beside a mix or rate effect; and a hyphen or hidden character inside `mix effect`. One class is different in kind, because the contract says that every form of a list is written out (its causal and closed-world rows are lemma tables): inflected forms of a listed causal word that the built list does not write out (`culprits`, `effects of`, `impacts of`, `owes to`, `linked with`, `ties to`, `involves`, `driver`, `causal`, `causation`), and a hedge or other filler word inside a listed phrase, because a phrase is matched only as adjacent words (`it was due in part to`, `due partly to`, `thanks in part to`, `contributed in part to`, `stems in part from`). Of {{inflected_tried}} such sentences tried, all {{inflected_tried}} passed all six checks, where the {{inflected_listed}} listed forms that they stand for were all refused. Each passes because the list is closed. The critique of the whole plan found three more classes. The hole in the direction words is one-sided: of `14` phrasings that write a rise as a fall (*shrank*, *slid*, *dipped*, *a decline of*, *is worse*, *off by*) `13` passed against a positive change, where a fall written as a rise was refused in all `8` tried; the cheapest closed fix is to refuse the fall lemmas and their noun and adjective forms beside an unsigned figure that is cited against a positive change. No check reads a comparison basis or a calendar word beside a true figure (*year over year*, *in Q4*, *yesterday*, *all-time low*: all `8` tried passed, although `window.basis` can be cited); the cheapest closed fix is a small class of such words that needs a cited `window.basis` entry. And several of the classes above contradict a figure that the sentence prints and cites (*excludes zero* beside an interval that holds `0`, *includes zero* beside `-3.92` to `-0.24`, *so nothing changed in what players do* beside a cited rate effect, *just a mix effect*); the cheapest closed guard is to refuse `zero`, `sampling error` and `chance` in a sentence that cites the Newcombe entries, unless they stand in the registered phrase. Each extends a list of contract 8.4, which the each-form test copies from the committed contract, so it is the owner's list decision.
 Example: "The fall is mainly in iOS." passes because `mainly` is not on the distribution list and no share is read. Adding the word refuses it, and also refuses a correct sentence that happens to use the word.
 Options:
 - Keep the lists closed and add the known classes to the contract's list of known passes (as built) :: No code. The owner reads the classes and knows what the checks do not catch.
-- Widen the lists now :: Each word or class is a row of the forms data and a rule edit; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run.
-Recommended: Keep the lists closed and add the known classes to the contract's list of known passes (as built) :: The false-reject rate of the lists is unmeasured, and a refused sentence costs a repair round; widen only the words that the live run shows a model writing.
+- Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words :: Each inflection is a row of the forms data and an edit of the list, and the filler rule is an edit of how a phrase is matched; it refuses the sentences of the class above and also refuses an honest sentence in which the words of a phrase happen to meet with up to two words between them, at a rate that is unmeasured until the live run.
+- Widen the lists now :: Each word or class is a row of the forms data and a rule edit, the three cheapest closed fixes above among them; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run.
+Recommended: Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words :: The inflections are the forms that the contract's own rule asks for, so they are a gap of the lists against their definition and not a new class of words, and a causal word is the one class whose false pass is a claim about why; widen the other classes only with the words that the live run shows a model writing, since the false-reject rate is unmeasured and a refused sentence costs a repair round.
 Basis: planner
-Built: recommended
-Meanwhile: The plan builds the lists as the contract gives them; the live run measures what they refuse.
+Built: Keep the lists closed and add the known classes to the contract's list of known passes (as built)
+Meanwhile: The plan builds the lists as they stand, so the inflected and hedged forms above, a rise written as a fall, the basis and calendar words and the phrases that contradict a printed figure pass until you decide, and the limits of T20 say so; the live run measures what the lists refuse.
 Affects: T20, T36, T38
-Source: build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g).
+Source: build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g); the critique of the whole plan (inflected and hedged forms).
 
 ### Q. Is a fit's move floor decided on the printed percent or on the exact change?
 
@@ -151,13 +149,13 @@ Source: build contract amendment on T34 (item a); build notes, layer for T34.
 Key: reader_limits
 Status: open
 Summary: A retention table may hold at most {{segment_value_cap}} segment values; the Word reader reads text and tables only.
-Why: First, the retention reader refuses a table whose segment columns hold more than {{segment_value_cap}} distinct values together (the `all` of a column not counted). It is one constant and not one for each column, because {{segment_value_cap}} values in {{cap_columns}} columns still took {{cap_slow_seconds}} seconds, and before the cap {{uncapped_values}} values took about {{uncapped_seconds}} seconds to be refused. The cap assumes the smallest ledger (one age and two whole windows of cohorts), and the timings come from one machine with four cores. The contract names no such limit. Second, the Word reader refuses tracked changes and text marked hidden directly on a run or a paragraph mark (`w:vanish`, `w:specVanish`, `w:webHidden`), and does not read headers, footers, comments, equations or pictures; a figure that a brief keeps only in one of them is not read. Text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read. Its text part is capped at {{docx_part_cap}} bytes. It has been run on hand-built files only.
+Why: First, the retention reader refuses a table whose segment columns hold more than {{segment_value_cap}} distinct values together (the `all` of a column not counted). It is one constant and not one for each column. It bounds the number of values: a table of thousands of values is refused within a few seconds, and with the cap taken out such a table had not been read after {{uncapped_minutes}} minutes. It does not bound the time of a run, which the door's size limit of {{door_limit}} for a file does: a file at that limit with {{segment_value_cap}} values over {{worst_days}} cohort days is accepted and takes about {{worst_seconds}} seconds and {{worst_gb}} GB. The cap assumes the smallest ledger (one age and two whole windows of cohorts), and the timings come from one machine with four cores. The contract names no such limit. Second, the Word reader refuses tracked changes and text marked hidden directly on a run or a paragraph mark (`w:vanish`, `w:specVanish`, `w:webHidden`), and does not read headers, footers, comments, equations or pictures; a figure that a brief keeps only in one of them is not read. Text hidden through a style, white or tiny text and the text of a text box inside a paragraph are not looked for and may be read. Its text part is capped at {{docx_part_cap}} bytes. It has been run on hand-built files only.
 Example: A retention export split by country and platform that holds more values than the cap is refused with a message of the form "its segment columns hold N distinct values (the most in `<column>`: M); the limit is {{segment_value_cap}} in all; group the small ones into one value of their column, so that its rows still add to the all row". The analyst groups the small countries into one value and runs again.
 Options:
 - Keep both limits as built :: No change. The report of a Word brief does not list the parts that were not read.
-- Change the cap (the owner names the number) :: One constant; the time depends on the number of values, so a larger cap needs a measured time first.
+- Change the cap (the owner names the number) :: One constant; the time of a refusal and of the longest accepted run depend on the number of values, so a larger cap needs a measured time first.
 - Make the Word reader refuse a file that holds a part it does not read :: One more check in `readers/docx.py` and its rows; a brief with a header or a logo is then refused too.
-Recommended: Keep both limits as built :: The cap was measured and keeps the longest refusal short; refusing every brief that has a header or a picture would turn away ordinary briefs. The live run and one real Word brief are the way to learn whether either limit bites.
+Recommended: Keep both limits as built :: The cap keeps the refusal of a table with thousands of values to a few seconds and the door's limit bounds the longest accepted run at about {{worst_seconds}} seconds; refusing every brief that has a header or a picture would turn away ordinary briefs. The live run and one real Word brief are the way to learn whether either limit bites.
 Basis: planner
 Built: recommended
 Meanwhile: T33 builds the cap and T02 the Word reader as described; the README lists both limits.
@@ -169,8 +167,8 @@ Source: build contract amendments on the Word reader and on the fix run for T33 
 Key: echo
 Status: open
 Summary: A reader's problem line prints the value of the cell it refuses, whatever its length.
-Why: The readers refuse a bad cell with a message that holds the cell's value, whole. A file whose cell is very long therefore gives a message of that length in the terminal and in the Question of a stopped run. A reviewer of the built code asked for a cut; the finding was set aside because the contract asks for the whole cell in the message, so that the analyst can find it. Cutting the value changes the text of every reader's refusal.
-Example: A breakdown whose `value` cell holds a very long run of letters is refused as not a number, and the message holds all of them.
+Why: The readers refuse a bad cell with a message that holds the cell's value, whole. A file whose cell is very long therefore gives a message of that length in the terminal and in the Question of a stopped run. A reviewer of the built code asked for a cut; the finding was set aside because the contract asks for the whole cell in the message, so that the analyst can find it. Cutting the value changes the text of every reader's refusal. The length is bounded already, though not by a cut: the csv module refuses a field of more than {{echo_cell_chars}} characters, and a refusal lists a bounded number of problems, so a message holds at most {{echo_cells}} cells, about {{echo_mb}} MB, which a file of cells that long makes in about {{echo_seconds}} seconds. One message is not bounded: when a model's answer has the wrong structure, the run's refusal lists the key names of the answer as the model wrote them.
+Example: A breakdown whose `value` cell holds a very long run of letters is refused as not a number, and the message holds all of them, up to {{echo_cell_chars}} characters; a longer cell is refused as a field that is too large, and the message holds none of it.
 Options:
 - Print the cell whole (as built) :: No change; the analyst sees exactly what was refused.
 - Cut the value at a fixed length, with an ellipsis and the length :: One helper in `errors.py` called by each reader and one row in each reader's refusal tests; the message no longer holds the whole cell, and the contract's sentence changes.
@@ -186,12 +184,12 @@ Source: build contract amendment on the fix run for T33 to T37 (item p); build n
 Key: reserved
 Status: open
 Summary: A segment column or value with one of these names is read as the report's own label.
-Why: The report writes the folded rest of a split as `(other)`, the whole as `(total)` and a crossed split as `(crossed)`. The reader refuses only the structural column names, so a column or a value that is literally named one of these is not told apart. A value named `(other)` collides with the folded rest: the ledger holds both under one location and the printed table loses a row (found in T12, not refused). A column named `(crossed)` or `(total)` relabels a block of the report because `breakdown.RESERVED` holds only the structural names (found in the review of T33 to T37, set aside).
-Example: A breakdown with a platform value `(other)` gives a report whose platform table has one `(other)` row where there should be two.
+Why: The report writes the folded rest of a split as `(other)`, the whole as `(total)` and a crossed split as `(crossed)`. The reader refuses only the structural column names, so a column or a value that is literally named one of these is not told apart, and the run says nothing: it ends with status `ok` and exit code `0`. A value named `(other)` in a dimension of more than ten values, where the report folds the smallest into `(other)`, collides with the folded rest: the ledger holds both under one location and the printed table loses a row (found in T12, not refused; with fewer values it prints correctly). A column named `(total)` loses its own block of the report: a line that begins `no segments:` stands in its place. A column named `(crossed)` has its rows merged into the table of crossed cells, so its own table (base, current, contribution, share, rank, residual) is not printed and the crossed cells lose their columns too (found in the review of T33 to T37, set aside). `breakdown.RESERVED` holds only the structural names.
+Example: A breakdown in which one dimension has twelve values, one of them `(other)`, gives a report whose table of that dimension has one `(other)` row where there should be two. A breakdown whose country column is named `(crossed)` gives a report with no country table: its rows stand in the table of crossed cells.
 Options:
 - Leave it and say so under the limits (as built) :: No change; the case is unlikely and named.
 - Refuse such a name at the door :: One list of reserved names in the breakdown reader (T05) and one refusal row; an analyst whose export uses one of these names renames the value before the run.
-Recommended: Refuse such a name at the door :: A wrong row in a table is worse than a refusal that says what to rename, and the fix is one list and one row. It costs one list in the breakdown reader (T05) and one refusal row, and an analyst whose export uses such a name renames the value before the run.
+Recommended: Refuse such a name at the door :: A lost row, a lost block or a merged table, with status ok, is worse than a refusal that says what to rename, and the fix is one list and one row. It costs one list in the breakdown reader (T05) and one refusal row, and an analyst whose export uses such a name renames the value before the run.
 Basis: planner
 Built: Leave it and say so under the limits (as built)
 Meanwhile: The plan builds the readers without it (T05, T12) and lists it under the limits.
@@ -202,14 +200,14 @@ Source: build notes, T12 revision outcome and review of T33 to T37; build contra
 
 Key: acts
 Status: open
-Summary: The contract gives the action `product_action` the kind `acts`; no check enforces the tie.
-Why: The contract's table of actions gives `product_action` the kind `acts`. Nothing in the code ties the two: a run accepts a sentence of kind `acts` with the action `provide_data`, and a `product_action` under another kind. One test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
+Summary: The contract gives the action `product_action` the kind `acts`; the checks enforce the tie in one direction only.
+Why: The contract's table of actions gives `product_action` the kind `acts`. Rule D16 refuses a free-text `product_action` under any other kind (`free-text action is kind acts`), and a Fail row guards that. The other direction is not tied: a sentence of kind `acts` with a plain action (`provide_data` or `rerun_when_complete`) is accepted, with the tag `acts` on a sentence that is no product action, no notice and no wider allowance of words. One test (`test_an_acts_sentence_of_another_action_needs_no_notice`) builds its case from a `provide_data` sentence of kind `acts`. The report prints the free-text notice beside a sentence whose action is `product_action`, which follows rule D17, so the notice does not depend on the kind.
 Options:
-- Refuse both mismatches :: One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case.
-- Leave the kind and the action independent (as built) :: The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks.
-Recommended: Refuse both mismatches :: The contract states the tie, a model that writes `acts` over a data request is writing something the contract does not allow. It costs one rule in `verify_binding.py` with its rows and the table of the typed fields that each kind may fill, which the plan does not carry, and the test named above needs another way to build its case.
+- Refuse the other mismatch :: One line in `verify_reasons.py` that refuses kind `acts` with any action but `product_action` as D16, one Fail row in `tests/data/rules/reasons.json`, and a change of the test above, which needs another way to build its case.
+- Leave the kind and the action independent in that direction (as built) :: The notice is keyed on the action, so no unlabelled product action can print; a data request tagged `acts` carries a wrong tag and nothing more.
+Recommended: Refuse the other mismatch :: The contract states the tie, and a model that writes `acts` over a data request is writing something the contract does not allow. It costs one line and one row, and the test named above needs another way to build its case.
 Basis: planner
-Built: Leave the kind and the action independent (as built)
+Built: Leave the kind and the action independent in that direction (as built)
 Meanwhile: The plan keys the notice on the action (T28).
 Affects: T16, T28
 Source: build contract amendment on T28 (item c).
@@ -301,16 +299,14 @@ Source: build notes, review of T18 to T25 (not fixed, recorded); build contract 
 ### Q. Is the smallest p printed half up everywhere?
 
 Key: pmin
-Status: open
-Summary: `p_min` prints with four decimals, rounded half to even, in every place that prints it; the ledger entry rounds half up.
-Why: The gate and the checks print `p_min` with the format `:.4f`, which rounds an exact half to even; the ledger entry `p4` rounds half up. They differ when `p_min` is an exact half of its last digit, as `1/32` is (it takes `31` earlier changes): it prints `0.0312` in the gate line and `0.0313` in the entry. The code is in `gates.py` (two places) and `verify_gates.py` (one); the fix run recorded it under T35's limits and did not change it.
+Status: withdrawn
+Summary: Withdrawn: the gate lines print the smallest p as the entry holds it, so the two never differ.
+Answer: The question assumed that the gate lines round the smallest p half to even and the ledger entry half up, so that an exact half such as `1/32` (after `31` earlier changes) prints `0.0312` in one and `0.0313` in the other. They do not differ, and nothing is built.
+Why: The gate takes the smallest p from the text of the `range.p_min` entry and prints that text with its four decimals. A case of `33` weeks, whose smallest p is `1/32` and whose `n` is `31`, prints `0.0313` in the table and in the gate line.
 Options:
-- Leave it and record it under the limits (as built) :: A gate line and an entry can differ in the last digit for an exact half.
-- Print half up in every place :: One rounding helper and a call in each place, with the rows of the tasks that pin the printed gate lines.
-Recommended: Print half up in every place :: A tool that checks every number against the entry that holds it should not print a figure that differs from that entry by one digit, and the change is small. It costs one rounding helper and a call in each of the three places (`gates.py` twice, `verify_gates.py` once), with the rows of the tasks that pin the printed gate lines.
+Recommended:
 Basis: planner
-Built: Leave it and record it under the limits (as built)
-Meanwhile: The plan builds the half-to-even print.
+Meanwhile: The gate lines print the entry's text, as built.
 Affects: T23, T35
 Source: build contract amendment on the fix run for T33 to T37 (item j).
 
@@ -387,14 +383,15 @@ Key: design_stay
 Status: default
 Summary: Design, contract and plan are deleted together in the commit that records the live run.
 Answer: Keep them until the live run is recorded, then delete all three in one commit (git keeps them).
-Why: Every task cites the contract by section, and the live run is described by the design. The design's own default deletes both at the merge of the built tasks, weeks before the live run, which would leave the plan pointing at files that no longer exist.
+Why: Every task cites the contract by section, and the live run is described by the design. The design's own default deletes both at the merge of the built tasks, weeks before the live run, which would leave the plan pointing at files that no longer exist. A third order is open: the closing step of T38 deletes the documents once the README records the live run, which a bad result also does, while the follow-up tasks that a bad result calls for need the contract's example rows.
 Options:
 - Keep until the live run is recorded :: The built tasks may merge earlier; the repository carries three documents longer.
 - Delete at the merge of the built tasks :: The plan stays but every contract reference in it is dead until the live run, and the live-run task must be read against the history.
+- Delete after an acceptable recorded result, with the follow-up tasks done first :: The documents stay through every bad result and every follow-up task, so those tasks can use the contract's rows; the closing step of T38 waits for a result that the owner accepts, and the repository carries three documents for as long as that takes.
 Recommended: Keep until the live run is recorded :: One rule governs all three documents, the plan's references stay valid, and committed code never cites them.
 Basis: recorded
 Built: recommended
-Meanwhile: The plan assumes the first option; T37 and T38 say so, and the closing step of T38 makes the deletion.
+Meanwhile: The plan assumes the first option; T37 and T38 say so, and the closing step of T38 makes the deletion once the README records the live run, whatever its result; T38 says that follow-up tasks are then written against the documents as git keeps them.
 Affects: T37, T38
 Source: planning record, user decision on the repository documents; owner decisions list.
 
@@ -420,13 +417,13 @@ Source: planning record, user decision on the gate state; owner decisions list.
 
 Key: nine_one
 Status: default
-Summary: The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the design is deleted.
-Answer: Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the design.
-Why: The contract writes `closed: the cause kind <k> has no product test (9.1)` and `closed: the campaign has no product test (9.1)` and pins them in its own gate lines. `(9.1)` is the design's section of the cause table, and a committed text may not cite a section number. Once the design is deleted the reference points at nothing.
+Summary: The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the contract and the design are deleted.
+Answer: Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the contract and the design.
+Why: The contract writes `closed: the cause kind <k> has no product test (9.1)` and `closed: the campaign has no product test (9.1)` and pins them in its own gate lines. `(9.1)` is contract 9.1, the section of the cause table, and a committed text may not cite a section number. Once the contract is deleted the reference points at nothing.
 Options:
-- Print both as the contract writes them, drop ` (9.1)` when the design is deleted :: The texts match the contract's fixtures until the live run is recorded; the closing step of T38 removes the reference from the two texts and from the tests of T28 and T35, one edit in the module that prints them and one in each test.
-- Drop ` (9.1)` now :: No committed text cites a design section at any time; the two texts and their tests differ from the contract's gate lines by those five characters.
-Recommended: Print both as the contract writes them, drop ` (9.1)` when the design is deleted :: The contract wins where a plan and it differ, and the change is one edit that T38 already makes.
+- Print both as the contract writes them, drop ` (9.1)` when the contract and the design are deleted :: The texts match the contract's fixtures until the live run is recorded; the closing step of T38 removes the reference from the two texts and from the tests of T28 and T35, one edit in the module that prints them and one in each test.
+- Drop ` (9.1)` now :: No committed text cites a contract section at any time; the two texts and their tests differ from the contract's gate lines by those six characters (the space and `(9.1)`).
+Recommended: Print both as the contract writes them, drop ` (9.1)` when the contract and the design are deleted :: The contract wins where a plan and it differ, and the change is one edit that T38 already makes.
 Basis: recorded
 Built: recommended
 Meanwhile: T28 and T35 print the reference; the closing step of T38 removes it.
@@ -505,3 +502,162 @@ Basis: recorded
 Meanwhile: The live-run task is a manual task; nothing in it is replayed.
 Affects: T38
 Source: owner decisions list.
+
+### Q. Should advice written outside a free-text action (revert, roll back, should) be refused?
+
+Key: adv
+Status: open
+Summary: Product advice worded as an observation passes every check, because the product-action gate keys on the typed action field.
+Why: As built, a sentence such as `Daily active players fell 7.99%; revert the last app change.` passes in `what_moved`, and in a recommendation whose action is `monitor` or `provide_data`; so does `switch off the welcome screens for new iOS players` in a `split_by` investigation. The range gate, the declared-event gate, the seven conditions, the markers and the printed notice "free text, read it" all key on the typed action, so none of them applies. In a test of the checker, `39` of `66` advice sentences worded as an observation passed every check. Design 2 row 12 kept the gate as designed; this is the way round it.
+Example: The sentence `Daily active players fell 7.99%; revert the last app change.` stands in `what_moved` with its figure checked and its cite checked, and the report says nothing about a product action, though a reader will take the second clause as one.
+Options:
+- Accept as a known pass (as built) :: Nothing is built. The class is listed with its examples under what is not verified, and the design's owner may add it to contract 8.8. A reader has to take every sentence as possible advice; the gate protects less than design 15 already says.
+- Refuse a closed list of advice words outside a free-text action :: A data edit to contract 8.4 by the design's owner (recommend, suggest, advise, should, must, consider, revert, roll back, rollback, undo, pull, restore, stop, pause, disable, switch off, ship, hold off), a parametrized set of rows and the each-form test; every product action then goes through a typed `run_check` or a free-text action. Descriptive uses ("the app stopped") are refused too, at a rate that is unmeasured until the live run; paraphrases outside the list stay open and go to contract 8.8.
+- Tie each other action to a registered sentence frame :: Closes the class by shape and not by words, as the investigate frame does. Larger: a frame for each of `provide_data`, `monitor`, `rerun_when_complete` and `split_by`, new rows, and more repairs for the model.
+Recommended: Refuse a closed list of advice words outside a free-text action :: The decision of design 2 row 12 keeps the gate as the control on product actions; without a refusal of advice words outside it, the gate is optional for a model that writes "revert ..." as an observation. A closed list is the design's own method and is cheap; the third option is better in principle but costs a frame for each action.
+Basis: planner
+Built: Accept as a known pass (as built)
+Meanwhile: Until decided the plan builds the first option: the class is disclosed under what is not verified and in the limits of T29, and nothing is refused.
+Affects: T23, T29
+Source: build notes, review of the whole plan (findings `GATE-03` and `VERB2-07`, recorded as a question).
+
+### Q. Should the code read which figure plays which role in a sentence?
+
+Key: roles
+Status: open
+Summary: A sentence that swaps the roles of its figures passes, because the checks ask only that some cited entry holds each figure.
+Why: D2 asks that some cited entry holds each figure, and D6 reads "from A to B" only against the direction word. A sentence with the roles swapped therefore passes: `rose from 5,234.4 to 5,688.7` for a fall; the figures of a mix effect and of a rate effect written the one for the other; the change written as an end of its own interval; the two retention rates or the two window dates in the wrong order. In a test `31` of `43` swap attempts on additive sentences passed, and `23` of `151` on the retention rows. For a ratio metric the split of mix against rate is the product's causal claim. Design 15 says that code guarantees the figures, the cites and the bindings; for roles that is not true until they are read.
+Example: A sentence writes the figure of the rate effect after "mix effect of" and the figure of the mix effect after "rate effect of". Each figure is held by a cited entry, so every check passes, and the report tells the opposite causal story.
+Options:
+- Disclose only (as built) :: No code. The class and its examples are listed under what is not verified and noted for the design's owner; the live run cannot show it either.
+- Read the roles of the closed forms :: A slot reader in `verify_figures` and `verify_binding`, with test rows, for "from A to B" and "to B from A" against the cited base and current, the figure after "mix effect of", "rate effect of" and "change of", the pair after "interval" in order, and "X% against Y%" with the window dates in order (the frames already read slots, D13, so the mechanism exists). A model that orders words differently is refused and repaired once more; free wording stays open and is disclosed.
+- Read the roles of the retention forms only :: The cheapest part and the one that matters for the causal claim (mix against rate): the D10 and D19 window forms. Additive sentences stay disclosed.
+Recommended: Read the roles of the closed forms :: These are closed forms that the plan already parses, the swap of mix and rate is the one swap that inverts a causal story, and the wording "code guarantees the figures" is false for roles until it is built. If the owner wants it smaller, the retention forms.
+Basis: planner
+Built: Disclose only (as built)
+Meanwhile: Until decided the plan builds the first option: the class is disclosed under what is not verified, in the README and in the limits of T36, and no role is read.
+Affects: T19, T22, T36
+Source: build notes, review of the whole plan (findings `VER1-02`, `VER1-03` and `GATE-06`, recorded as a question).
+
+### Q. What should happen to the header key `retention.kind`, which changes nothing?
+
+Key: kind
+Status: open
+Summary: The key `retention.kind` (`on`, `on_or_after`, `bracket a-b`) is validated and printed in the definition line, and it changes no cell state.
+Why: The committed contract's table of header keys says that `.kind` feeds "cell states, intervals, the definition entry"; the code reads only `window_model` and `lag_days`. With `on_or_after` a cell stays open until `as_of`, and with `bracket a-b` it closes at the end of the cohort plus `b`, so a current-week cohort (at most a week old) is compared with a base-week cohort (between one and two weeks old) as if both were equally mature. The younger window is biased low, towards a false fall of retention, a false "distinguishable" and a false range. The three kinds give the same report apart from the printed kind, the file name and its hash.
+Example: A retention file whose header says `retention.kind: on_or_after` gives the same retention row (`observable`) as one that says `on`, though the cells of its current-week cohorts are still open.
+Options:
+- Keep all three kinds and list the limit (as built) :: No code. The design's owner deletes `.kind` from the cell-state column of the contract's table, and the README and the limits say that the kind is printed, not read. A known silent bias stays; the report prints the kind in its definition line, so a reader is not blind to it.
+- Build it :: Code in `cohorts.cell_state`, with test rows: with `on_or_after`, a same-age comparison across cohorts of different age is provisional; a bracket's last day is the cohort's end plus `b`. It needs decisions that the design did not take (what "observable" means for an open-ended cell), and `on_or_after` tables get no interval and no range.
+- Refuse the two other kinds for a retention headline in this version :: About three lines and one test row. The contract's three values shrink to one in practice, and an export that uses another kind has to be cut again.
+Recommended: Refuse the two other kinds for a retention headline in this version :: A silent bias towards a fall of retention is the worst failure for a diagnosis tool; a refusal is the cheapest, honest and reversible, and the design never decided how observable an open-ended cell is.
+Basis: planner
+Built: Keep all three kinds and list the limit (as built)
+Meanwhile: Until decided the plan builds the first option and lists the limit "kind is printed, not read" in the README and under what is not verified.
+Affects: T33, T34
+Source: build notes, review of the whole plan (finding `SIGNAL-02`, recorded as a question).
+
+### Q. Should a pp entry be quoted as points or as the fraction it holds?
+
+Key: pp
+Status: open
+Summary: Every pp entry holds a fraction with six decimals under the label "(percentage points)", so a figure quoted as it stands is a bare fraction.
+Why: A pp entry such as `change_pp` `-0.020846` is a fraction (of one), labelled "(percentage points)" with the unit `pp`; the draft prompt forbids the model any conversion. The quote `-0.020846 pp` is refused, the repair advice steers the model to write no unit, and the unit-less `-0.020846` passes: a published sentence may then carry a bare fraction that a reader takes as `0.02` or as `2` points. The correct form in points, `-2.08 pp`, needs the multiplication by a hundred that the prompt forbids. The table side (heads that say "x100 = pp") is recorded; the model's side was not.
+Example: A model that quotes the entry of a fall of two points writes `-0.020846` and the sentence is kept; a reader of the report who sees `-0.020846` and no unit cannot tell a fraction from a figure in points.
+Options:
+- Write pp entries as points (x100) :: The label, the value and the quote agree: `_CLASSES['pp']` gets scale `100` and the row of `_SHIFT` for `('pp', 'pp')` becomes `0`. It touches the ledger, the heads of the tables, many reference rows and the committed contract's six-decimal pp class.
+- Keep the fraction, label it and say so in the prompt :: One label string (for example "fraction; times a hundred = percentage points") and one prompt sentence: quote a pp entry times a hundred with `pp`, or as it stands with no unit; each with its test rows. The contract's label text changes (an owner edit); the checker's shift rule stays.
+- Accept and list the limit (as built) :: No change; the live run shows how often the model writes a bare fraction. The median clause of a retention range stays as the entry prints it.
+Recommended: Keep the fraction, label it and say so in the prompt :: The smallest change that makes the number mean what its label says; the first option rewrites a committed entry class.
+Basis: planner
+Built: Accept and list the limit (as built)
+Meanwhile: Until decided the plan builds the third option and lists the limit in the README and under what is not verified.
+Affects: T19, T33, T36
+Source: build notes, review of the whole plan (finding `STAT1-01`, recorded as a question).
+
+### Q. Should a day with no denominator in a rate series withhold the headline's range silently?
+
+Key: zero
+Status: open
+Summary: A rate series with one day of zero denominator (`0/0`) makes the headline range `cannot_be_judged`, and nothing in the report says why.
+Why: With one `0/0` day in the case's ratio table the run ends with status `ok` and exit code `0`, but the headline range becomes `cannot_be_judged` with `n` `0`: the table of the usual range loses its headline row, the looks line shrinks (`2,1` becomes `1,0`), and the blockers that rest on `beyond_all` (`no_change_log`, `five_percent_unreachable`) disappear, while the base-window row still prints `within, n=5`. The limits of T14 record the withhold and say that a literal reading of the sums of contract 4.1 would keep the day; it is in no blocker and in no question. The owner's answer "the defaults stay" keeps it as built.
+Example: A ratio headline whose iOS series has one day of `0/0` is run once without it and once with it. The first run prints a usual-range row for the headline and lists `no_change_log`; the second prints no such row and no such blocker, and both end with status `ok`.
+Options:
+- Keep the day in the window sums, as contract 4.1 reads :: The range is computed. A day with no denominator adds nothing to a sum, so weekly windows are unaffected, and the history of a series no longer stops at the first such day.
+- Withhold as built and say so in a named blocker :: One blocker (for example `range_not_judged`, cleared by "a table with every day's denominator above zero"), which is a contract 9.5 edit by the owner (the `24`th blocker), one test with the `0/0` day and one line in the limits of T14; the reader is told why the row is missing.
+- Leave it as built, silent (as built) :: No change; a reader sees status `ok` and a table with one row fewer.
+Recommended: Withhold as built and say so in a named blocker :: The withhold is a recorded default that stands; what is wrong is that nothing says that it happened.
+Basis: planner
+Built: Leave it as built, silent (as built)
+Meanwhile: Until decided the plan builds the third option and records the withhold under what T14 does not verify.
+Affects: T14
+Source: build notes, review of the whole plan (finding `DEF-01`, recorded as a question).
+
+### Q. How is a reversal of a ratio split defined?
+
+Key: rev
+Status: open
+Summary: The code, contract 4.5 and the glossary state the rule of a reversal in three different ways.
+Why: The code (`decompose.py`, the line that tests `len(both) >= 2`) needs at least two segments with a non-zero denominator in both windows, and the overall rate moving against all of them. Contract 4.5 and the row of contract 9.5 for the blocker `reversal` say "every segment with a non-zero base denominator", with no minimum and the base window only. The glossary of the plan said "rose in every segment and fell overall". The reading decides whether the blocker `reversal` is printed and whether the D10 form "although the rate rose in both" is accepted or refused. The plan recorded it once, as not confirmed with the owner.
+Example: A split with two platforms, where one platform has no players in the current window and the other rose while the overall rate fell: by the code this is no reversal (one compared segment), by the letter of the contract it is one.
+Options:
+- Keep the code's reading and reword the glossary (as built) :: No code change; the glossary says "in every segment present in both windows, with at least two such segments", and the design's owner words the contract the same way. A reversal with one segment is vacuous (it needs two groups), and a segment that leaves does not count.
+- Follow the contract to the letter :: One line in `decompose.py` (drop the minimum of two and test the base denominator only). A segment that leaves counts and a single segment can reverse; rows and the D10 forms change.
+Recommended: Keep the code's reading and reword the glossary (as built) :: A Simpson reversal needs at least two compared groups, and counting segments that exist in one window only would make it an artefact of entry and exit.
+Basis: planner
+Built: recommended
+Meanwhile: Until decided the plan builds the first option and words the glossary as the option says.
+Affects: T11
+Source: build notes, review of the whole plan (finding `DEF-03`, recorded as a question).
+
+### Q. Are the closing lists of the limits of each task and of the mutation evidence kept?
+
+Key: closing
+Status: open
+Summary: The closing part "What each task could not check" copies the limits of each task, and "Mutation evidence" repeats each task's Step 5.
+Why: "What each task could not check" runs to `476` lines (about `70,900` characters and `300` items when it was counted) and copies the **Limits.** list of each task; its own introduction says that its counts are stale. "Mutation evidence" repeats each task's Step 5. The plan is scaffolding that is deleted after the live run. The review compared only the sections of T26 and T31 (`7` of `9` items the same), so a check of every item does not yet exist.
+Example: Cutting the first part leaves each limit in its own task, where the engineer reads it while building; what is lost is one cross-task view of the limits, and the ranked list under "What is not verified" stays.
+Options:
+- Keep both (as built) :: No work; a long part to review that says again what the tasks say, with counts that are stale by its own admission.
+- Cut them after a per-item check :: A script shows that every item of the closing list is present in its task's limits (any that is not is moved there); the subsections of "What is not verified" that are not per task and the totals sentence of the mutation table stay, and the two "How to read" paragraphs go. About `700` lines less; the script is the evidence for the cut.
+Recommended: Cut them after a per-item check :: The project's working rules ask what would be missed without them; if the script shows nothing, nothing is. A cut needs its evidence, and the script has not run.
+Basis: planner
+Built: Keep both (as built)
+Meanwhile: Until the script has run the plan builds the first option and keeps both parts.
+Affects:
+Source: build notes, review of the whole plan (finding `MIN-03`, recorded as a question).
+
+### Q. What should a failed live run leave for the owner to record?
+
+Key: livefail
+Status: open
+Summary: A live run that stops with exit code `4` (cut-off answer, refusal, wrong structure after the repairs) writes no folder and no log.
+Why: T38 tells the operator to "record it whole: it is a result", but on exit `4` the package writes no output folder and no log: the paid raw answers are kept nowhere, and the error line holds only the list of violations (the model's unknown key names echoed uncapped, about `50` KB seen). The one run that the plan exists to learn from can end with nothing to record except a copy of the terminal.
+Example: A model that answers the draft with a structure of its own is repaired twice and refused at the third attempt. The run prints one error line and exits `4`; the answers that were paid for are not on disk, and the operator has the error line and the exit code.
+Options:
+- Wording only: say what can be recorded (as built) :: T38 says what a failed run leaves (the exit code and the messages file, the copy of the error line) and that its raw answers are not kept. The echoed list of violations stays uncapped; a cap is one line in `repair.py` and a test.
+- Write the raw answers to a file under the out folder :: The out folder has to be created after the paid calls (see {{q_out_check}}); a second place where provider output and input text land on disk; code and a test.
+- Print each raw answer on the error line, escaped and capped :: A small change in the message of `repair.py` (each answer escaped by `_controls` and cut at a cap such as `20,000` characters); the run already copies stderr into its messages file, so the record is kept without a new file or folder.
+Recommended: Print each raw answer on the error line, escaped and capped :: It keeps the one thing the run exists to find out, with no new file and no new place on disk.
+Basis: planner
+Built: Wording only: say what can be recorded (as built)
+Meanwhile: Until decided the plan builds the wording of the first option, and T38 says that the raw answers of a failed run are not kept.
+Affects: T09, T38
+Source: build notes, review of the whole plan (finding `SAFE-04`, recorded as a question).
+
+### Q. May diagnosis.json keep the model's raw answers?
+
+Key: raw
+Status: open
+Summary: `diagnosis.json` holds each attempt's raw answer, its problems and the feedback sent, including sentences about figures that were withheld.
+Why: The report of slice 1, in its plan tree, wrote a hash instead of the raw answer when a figure was withheld; slice 2 dropped that code and writes the response text, the problems and the feedback verbatim, while the Markdown prints only rule codes. The plan says on purpose that the raw answer is the only record of what the model said, but not that the guard of slice 1 was removed to keep it.
+Example: A draft whose sentence states a figure that no entry holds is withheld, and the report's Markdown says only which rule refused it; `diagnosis.json` holds the whole sentence, figure included, and a reader of the JSON may take it for a result.
+Options:
+- Keep the raw answers and say so (as built) :: No code. T09's limits and the README say that `diagnosis.json` holds unverified model text; the JSON can hold figures that are not results, and it is the only record of what the model said.
+- Store a hash of a withheld answer, as slice 1's report did :: A few lines and a test: when any entry is withheld, the response and the feedback are stored as a hash and not as text. The evidence of a failed answer is lost exactly when it is wanted (see {{q_livefail}}).
+Recommended: Keep the raw answers and say so (as built) :: The live run needs them, and the Markdown already carries the guard where a reader looks.
+Basis: planner
+Built: recommended
+Meanwhile: Until decided the plan builds the first option: T09's limits and the README say that `diagnosis.json` holds raw model answers.
+Affects: T09
+Source: build notes, review of the whole plan (finding `DER-06`, recorded as a question).

@@ -1,0 +1,7 @@
+2026-12-30T10:46:21Z F22 start: read brief, lead notes, findings
+2026-12-30T10:52:42Z F22 reproduced: where_is.py shows CIT-03,04,05,10 as the findings say; amendment/refinement mechanism read (Amendment texts: parts_close AM_CHANGES/AM_PLAIN; refinements(): parts_close + final.json count tie); plan: edit parts_close, T03 (+sandbox parameters.py comment), T15, T23, T25, T28(.md+.tpl.md), T33, T34, T07, new refinement entries
+2026-12-30T10:56:10Z F22 edits done: parameters.py comment + T03 block, T03 design 4, T15, T23(+tpl), T25(+tpl), T28(+tpl), T33(+tpl), T34(+tpl); next: T07 limit dup, parts_close (parameters entry, Amendment 20, Amendment 2, blockers entry, 4 new refinements), final.json
+2026-12-30T10:57:44Z F22 parts_close.py + final.json (spec_refinements 22->26, before-copies in work/patches/fixd-F22/before) edited; next: assemble, checks, verification script
+2026-12-30T11:02:32Z F22 fix green: suite 4481 passed (comment-only change in parameters.py), ruff run, assemble exit 0
+2026-12-30T11:04:31Z F22 records and sections done: check_sections 0 problems, stale_terms 0, check_deps 40 (no new hit), assemble exit 0, suite 4481 passed, ruff clean, citations verifier all ok, mutant of the new build guard refused (exit 1) and restored
+2026-12-30T11:04:49Z F22 test red: no test added (plan text and one code comment); red evidence = critique2/citations/where_is.py output before the fix, green evidence = work/fixd-F22/verify_citations.py (all ok); final: contract_changes and final_json_notes to the lead in the structured result

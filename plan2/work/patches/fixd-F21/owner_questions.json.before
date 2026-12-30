@@ -1,0 +1,708 @@
+[
+  {
+    "id": "Q1",
+    "heading": "Q1. Which count of example sentences is the contract's own, 165 or 164?",
+    "summary": "The contract says 165 example sentences are run; the plan finds 164 in its tables and builds 164.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Count 164 and correct the contract",
+    "built": "Count 164 and correct the contract",
+    "options": [
+      {
+        "label": "Count 164 and correct the contract",
+        "effect": "The plan stands as built. T36 and T37 state 164; the contract and the design each get one edit."
+      },
+      {
+        "label": "Name the missing example",
+        "effect": "The owner gives the sentence, its rule and its verdict; T36 adds one row to the rule files, and the counts that the completeness test asserts, the README of T37 and the text of the plan change with it."
+      }
+    ],
+    "affects": [
+      "T36",
+      "T37"
+    ],
+    "source": "build contract amendments on the counts and on T36 (counts of example sentences)."
+  },
+  {
+    "id": "Q2",
+    "heading": "Q2. May a sentence say \"K of M looks exceeded\" without a range entry?",
+    "summary": "Rule D19 lets the phrase stand on the looks entries alone; rule D8 asks for the range entry as well.",
+    "status": "open",
+    "answer": null,
+    "recommended": "D19 wins for this phrase (as built)",
+    "built": "D19 wins for this phrase (as built)",
+    "options": [
+      {
+        "label": "D19 wins for this phrase (as built)",
+        "effect": "The contract's D19 Pass example passes as written. One exception to D8 is written into the contract."
+      },
+      {
+        "label": "D8 wins",
+        "effect": "The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of the first question may move with it, and T36 changes `verify_claims.py` and its rows."
+      }
+    ],
+    "affects": [
+      "T36"
+    ],
+    "source": "build contract amendments on the review of T18 to T25, on T36 and on the fix run for T33 to T37."
+  },
+  {
+    "id": "Q3",
+    "heading": "Q3. Does the owner accept the readings of D19 and D10 that the fix run added?",
+    "summary": "The [fix run](#glossary-and-labels) made the retention and mix-and-rate rules stricter than the contract's text; each stricter reading is built and tested, and the options below name them.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Accept all and revise the contract (as built)",
+    "built": "Accept all and revise the contract (as built)",
+    "options": [
+      {
+        "label": "Accept all and revise the contract (as built)",
+        "effect": "The contract's D19 and D10 rows, its word-list section and one example sentence are revised to say what the code does. Nothing in the plan changes."
+      },
+      {
+        "label": "Accept those the owner names and take the contract's wording for the rest",
+        "effect": "Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of the first question may move."
+      }
+    ],
+    "affects": [
+      "T34",
+      "T35",
+      "T36"
+    ],
+    "source": "build contract amendment on the fix run for T33 to T37, items a to i; build notes, owner questions of that fix run."
+  },
+  {
+    "id": "Q4",
+    "heading": "Q4. Are the D10 and D19 words that no code reads to be built?",
+    "summary": "`behaviour`, `within <segment>`, `install` and `cohort` appear in rules D10 and D19 and no check reads them.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Build them after the live run",
+    "built": "Leave them unbuilt and say so in the README (as built)",
+    "options": [
+      {
+        "label": "Leave them unbuilt and say so in the README (as built)",
+        "effect": "No code. The live run shows from live sentences whether a model writes these words in a way worth refusing."
+      },
+      {
+        "label": "Build them after the live run",
+        "effect": "One new task after T38: each word with its rows and forms, sized after the measured drop rates."
+      },
+      {
+        "label": "Build them now",
+        "effect": "T36 grows by four rules and their rows and forms, and the false-reject rate of the new rules is as unmeasured as that of the old ones."
+      }
+    ],
+    "affects": [
+      "T36",
+      "T38"
+    ],
+    "source": "build contract amendment on T36, item h."
+  },
+  {
+    "id": "Q5",
+    "heading": "Q5. Do the lifecycle words stay free in a sentence that cites retention only?",
+    "summary": "The contract refuses the lifecycle words in sentences about retention; the plan refuses them only beside a lifecycle entry.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Apply the words to every sentence that cites retention or lifecycle entries",
+    "built": "Keep the narrow reading (as built)",
+    "options": [
+      {
+        "label": "Keep the narrow reading (as built)",
+        "effect": "A lifecycle word is refused only beside a lifecycle entry. No change."
+      },
+      {
+        "label": "Apply the words to every sentence that cites retention or lifecycle entries",
+        "effect": "One trigger of the word class changes in `verify_claims.py`, with its rows and forms."
+      }
+    ],
+    "affects": [
+      "T32",
+      "T36"
+    ],
+    "source": "build contract amendments on T32, T36 (item h) and the fix run for T33 to T37 (item p)."
+  },
+  {
+    "id": "Q6",
+    "heading": "Q6. Do the closed word lists stay closed?",
+    "summary": "The word lists are closed by design; the reviews found classes of wording that pass them, among them inflected and hedged forms of listed causal words.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
+    "built": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+    "options": [
+      {
+        "label": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+        "effect": "No code. The owner reads the classes and knows what the checks do not catch."
+      },
+      {
+        "label": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
+        "effect": "Each inflection is a row of the forms data and an edit of the list, and the filler rule is an edit of how a phrase is matched; it refuses the sentences of the class above and also refuses an honest sentence in which the words of a phrase happen to meet with up to two words between them, at a rate that is unmeasured until the live run."
+      },
+      {
+        "label": "Widen the lists now",
+        "effect": "Each word or class is a row of the forms data and a rule edit; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run."
+      }
+    ],
+    "affects": [
+      "T20",
+      "T36",
+      "T38"
+    ],
+    "source": "build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g); the critique of the whole plan (inflected and hedged forms)."
+  },
+  {
+    "id": "Q7",
+    "heading": "Q7. Is a fit's move floor decided on the printed percent or on the exact change?",
+    "summary": "The installs fit decides the move floor on the printed percent; the new-players fit decides it on the exact counts.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Decide both on the exact change",
+    "built": "Keep both as built",
+    "options": [
+      {
+        "label": "Decide both on the printed percent",
+        "effect": "What the reader sees is what decides; the new-players fit changes (T32) with its test, and a printed `-10.00` always fits."
+      },
+      {
+        "label": "Decide both on the exact change",
+        "effect": "The floor is a rule about the data and printing is its display; the installs fit changes (T35), and a printed `-10.00` can read `cannot_say`."
+      },
+      {
+        "label": "Keep both as built",
+        "effect": "No change; the two fits disagree only when a figure rounds across the floor."
+      }
+    ],
+    "affects": [
+      "T32",
+      "T35"
+    ],
+    "source": "build contract amendments on T35 (item d) and the fix run for T26 to T32 (item l)."
+  },
+  {
+    "id": "Q8",
+    "heading": "Q8. What should a run do when the header names no retention ages and the file holds fewer than the default ages?",
+    "summary": "The default ages are 1, 7 and 30; a file that holds fewer is refused with a message that names the missing age.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Refuse and name the age (as built)",
+    "built": "Refuse and name the age (as built)",
+    "options": [
+      {
+        "label": "Refuse and name the age (as built)",
+        "effect": "The analyst adds one header line. Nothing is read that the header did not say."
+      },
+      {
+        "label": "Read the ages the file holds when the header declares none",
+        "effect": "No refusal; the ages printed depend on the file, and the headline age (the first age) can change from one export to the next."
+      }
+    ],
+    "affects": [
+      "T04",
+      "T34"
+    ],
+    "source": "build contract amendment on T34 (item a); build notes, layer for T34."
+  },
+  {
+    "id": "Q9",
+    "heading": "Q9. Which limits do the readers keep: the segment values of a retention table, and what the Word reader leaves unread?",
+    "summary": "A retention table may hold at most 60 segment values; the Word reader reads text and tables only.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep both limits as built",
+    "built": "Keep both limits as built",
+    "options": [
+      {
+        "label": "Keep both limits as built",
+        "effect": "No change. The report of a Word brief does not list the parts that were not read."
+      },
+      {
+        "label": "Change the cap (the owner names the number)",
+        "effect": "One constant; the time depends on the number of values, so a larger cap needs a measured time first."
+      },
+      {
+        "label": "Make the Word reader refuse a file that holds a part it does not read",
+        "effect": "One more check in `readers/docx.py` and its rows; a brief with a header or a logo is then refused too."
+      }
+    ],
+    "affects": [
+      "T02",
+      "T33"
+    ],
+    "source": "build contract amendments on the Word reader and on the fix run for T33 to T37 (item l)."
+  },
+  {
+    "id": "Q10",
+    "heading": "Q10. Should a reader's error repeat the whole of a hostile cell?",
+    "summary": "A reader's problem line prints the value of the cell it refuses, whatever its length.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Print the cell whole (as built)",
+    "built": "Print the cell whole (as built)",
+    "options": [
+      {
+        "label": "Print the cell whole (as built)",
+        "effect": "No change; the analyst sees exactly what was refused."
+      },
+      {
+        "label": "Cut the value at a fixed length, with an ellipsis and the length",
+        "effect": "One helper in `errors.py` called by each reader and one row in each reader's refusal tests; the message no longer holds the whole cell, and the contract's sentence changes."
+      }
+    ],
+    "affects": [
+      "T02",
+      "T05"
+    ],
+    "source": "build contract amendment on the fix run for T33 to T37 (item p); build notes, review of T33 to T37."
+  },
+  {
+    "id": "Q11",
+    "heading": "Q11. Should a column or a value named `(other)`, `(total)` or `(crossed)` be refused?",
+    "summary": "A segment column or value with one of these names is read as the report's own label.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Refuse such a name at the door",
+    "built": "Leave it and say so under the limits (as built)",
+    "options": [
+      {
+        "label": "Leave it and say so under the limits (as built)",
+        "effect": "No change; the case is unlikely and named."
+      },
+      {
+        "label": "Refuse such a name at the door",
+        "effect": "One list of reserved names in the breakdown reader (T05) and one refusal row; an analyst whose export uses one of these names renames the value before the run."
+      }
+    ],
+    "affects": [
+      "T05",
+      "T12"
+    ],
+    "source": "build notes, T12 revision outcome and review of T33 to T37; build contract amendment on the fix run for T33 to T37 (item p)."
+  },
+  {
+    "id": "Q12",
+    "heading": "Q12. Must kind `acts` be tied to the action `product_action`?",
+    "summary": "The contract gives the action `product_action` the kind `acts`; no check enforces the tie.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Refuse both mismatches",
+    "built": "Leave the kind and the action independent (as built)",
+    "options": [
+      {
+        "label": "Refuse both mismatches",
+        "effect": "One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case."
+      },
+      {
+        "label": "Leave the kind and the action independent (as built)",
+        "effect": "The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks."
+      }
+    ],
+    "affects": [
+      "T16",
+      "T28"
+    ],
+    "source": "build contract amendment on T28 (item c)."
+  },
+  {
+    "id": "Q13",
+    "heading": "Q13. Is a marker refused in every clause of a free-text action, or in the first only?",
+    "summary": "The plan refuses the 32 relative and purpose markers of a free-text action in every clause; the contract names the first clause.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Every clause (as built)",
+    "built": "Every clause (as built)",
+    "options": [
+      {
+        "label": "Every clause (as built)",
+        "effect": "Stricter than the contract; a model that writes a purpose after a semicolon is refused and repairs."
+      },
+      {
+        "label": "First clause only",
+        "effect": "Exactly the contract's text; a purpose or a relative claim can stand in a later clause."
+      }
+    ],
+    "affects": [
+      "T29"
+    ],
+    "source": "build contract amendments on T29 (item b) and on the fix run for T26 to T32 (item g)."
+  },
+  {
+    "id": "Q14",
+    "heading": "Q14. Which refusals does the players file get?",
+    "summary": "The reader and the tie-out refuse two things that the contract does not list.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep both refusals (as built)",
+    "built": "Keep both refusals (as built)",
+    "options": [
+      {
+        "label": "Keep both refusals (as built)",
+        "effect": "The contract's next revision lists the extra refusal and the missing-day rule."
+      },
+      {
+        "label": "Drop the refusal of a second `first_seen` and read the first date",
+        "effect": "The flows depend on the order of the rows for a player with conflicting dates, silently."
+      },
+      {
+        "label": "Fail the tie-out on every missing day, also when the breakdown cell is zero",
+        "effect": "An export that omits quiet days must add them."
+      }
+    ],
+    "affects": [
+      "T31",
+      "T32"
+    ],
+    "source": "build contract amendments on T31 (item a) and on the fix run for T26 to T32 (item j); build notes, owner questions of that fix run."
+  },
+  {
+    "id": "Q15",
+    "heading": "Q15. Which refusals does the change-log reader get, and how is an event named?",
+    "summary": "The reader refuses a bar in a log text or scope, and an event's name is the text before its first colon.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Accept both and list them in the contract (as built)",
+    "built": "Accept both and list them in the contract (as built)",
+    "options": [
+      {
+        "label": "Accept both and list them in the contract (as built)",
+        "effect": "The contract's section on the change log gets two sentences. Nothing else changes."
+      },
+      {
+        "label": "Ask the log's writer to avoid the bar and the colon",
+        "effect": "The two refusals stay; the README names them as input rules."
+      },
+      {
+        "label": "Name the event by the text before the first colon that is followed by a space",
+        "effect": "A time of day stays in the name; the name rule changes in `readers/changelog.py`, which every check calls, and the rows of T26 and T30 change."
+      }
+    ],
+    "affects": [
+      "T26",
+      "T30"
+    ],
+    "source": "build contract amendment on the fix run for T26 to T32 (items d and e); build notes, owner questions of that fix run."
+  },
+  {
+    "id": "Q16",
+    "heading": "Q16. How should the retention reader and the retention range treat what the contract does not list?",
+    "summary": "The reader refuses a count above its cohort and mixed cohort grains; too short a history raises an error that T34 turns into a blocker.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+    "built": "Accept both and revise the contract (as built)",
+    "options": [
+      {
+        "label": "Accept both and revise the contract (as built)",
+        "effect": "The contract's sections on the retention table and the retention range change."
+      },
+      {
+        "label": "Return `cannot_be_judged` for fewer than two windows instead of raising",
+        "effect": "One change in `cohorts.py` and its caller; no catch is needed."
+      }
+    ],
+    "affects": [
+      "T33",
+      "T34"
+    ],
+    "source": "build contract amendment on T33 (items a and c); build notes, owner questions of layer T33."
+  },
+  {
+    "id": "Q17",
+    "heading": "Q17. If the plan stops at the cut line, should the report list every rule as verified?",
+    "summary": "At the cut line `diagnosis.json` lists D1 to D19 as verified although D10, part of D13 and D19 have no code yet.",
+    "status": "open",
+    "answer": null,
+    "recommended": "List only the rules that have code, and add the rest as they are built",
+    "built": "List D1 to D19 from the start (as built)",
+    "options": [
+      {
+        "label": "List D1 to D19 from the start (as built)",
+        "effect": "No change; the report overstates until T36."
+      },
+      {
+        "label": "List only the rules that have code, and add the rest as they are built",
+        "effect": "One list in the report changes in T25 and again in T36; the cut-line report is honest."
+      }
+    ],
+    "affects": [
+      "T25",
+      "T36"
+    ],
+    "source": "build notes, review of T18 to T25 (not fixed, recorded); build contract amendment on that review (item d)."
+  },
+  {
+    "id": "Q18",
+    "heading": "Q18. Is the smallest p printed half up everywhere?",
+    "summary": "`p_min` prints with four decimals, rounded half to even, in every place that prints it; the ledger entry rounds half up.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Print half up in every place",
+    "built": "Leave it and record it under the limits (as built)",
+    "options": [
+      {
+        "label": "Leave it and record it under the limits (as built)",
+        "effect": "A gate line and an entry can differ in the last digit for an exact half."
+      },
+      {
+        "label": "Print half up in every place",
+        "effect": "One rounding helper and a call in each place, with the rows of the tasks that pin the printed gate lines."
+      }
+    ],
+    "affects": [
+      "T23",
+      "T35"
+    ],
+    "source": "build contract amendment on the fix run for T33 to T37 (item j)."
+  },
+  {
+    "id": "Q19",
+    "heading": "Q19. Are 3 gate seeds kept in the suite?",
+    "summary": "The order rule of the product-action gate is tested on 3 seeds of generated data; one seed would cost less time.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep 3 seeds (as built)",
+    "built": "Keep 3 seeds (as built)",
+    "options": [
+      {
+        "label": "Keep 3 seeds (as built)",
+        "effect": "No change; the cost is the 15 seconds."
+      },
+      {
+        "label": "Keep one seed",
+        "effect": "The design and the contract are revised to say one; a fault that only some tables show can pass."
+      }
+    ],
+    "affects": [
+      "T29",
+      "T35"
+    ],
+    "source": "build notes, review of T26 to T32 (not fixed on purpose) and owner questions of its fix run."
+  },
+  {
+    "id": "Q20",
+    "heading": "Q20. Should a run check that `--out` can be written before the paid calls?",
+    "summary": "A folder that cannot be written is found only after the model has been called.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Check the folder before the first call",
+    "built": "Leave it and keep the docstring's warning (as built)",
+    "options": [
+      {
+        "label": "Leave it and keep the docstring's warning (as built)",
+        "effect": "No change."
+      },
+      {
+        "label": "Check the folder before the first call",
+        "effect": "One function in the command and one row of its test; the check creates the folder, or tries a small file in it and removes it."
+      }
+    ],
+    "affects": [
+      "T10",
+      "T25"
+    ],
+    "source": "build notes, review of T18 to T25 (not fixed, recorded)."
+  },
+  {
+    "id": "Q21",
+    "heading": "Q21. Is the ledger slice 2's own, or does it subclass the ledger of slice 1 on main?",
+    "summary": "The plan builds its own ledger module; subclassing main's `Entry` and `Ledger` is the literal reading of \"use main's ledger\" and costs a tenth import.",
+    "status": "default",
+    "answer": "Slice 2 owns its ledger. The design's section on the modules slice 2 newly owns lists `ledger.py` among them, and the owner's answers to the re-base ([Q28](#q28-how-does-slice-2-build-on-slice-1-as-it-stands-on-main)) fix the imported names at 9; the plan took that reading and built no subclass. The owner may still ask for the subclass.",
+    "recommended": "Slice 2 owns its ledger (as built)",
+    "built": "Slice 2 owns its ledger (as built)",
+    "options": [
+      {
+        "label": "Slice 2 owns its ledger (as built)",
+        "effect": "Nothing changes; the imports stay at 9 names, and the module is slice 2's to maintain."
+      },
+      {
+        "label": "Subclass main's `Entry` and `Ledger`",
+        "effect": "A tenth import and the changes above, then a re-run of the suite and of the mutation lists of the tasks that read the ledger; a change to main's ledger can then break slice 2."
+      }
+    ],
+    "affects": [
+      "T00",
+      "T02",
+      "T37"
+    ],
+    "source": "re-base rules, decision on the ledger; owner's answer to the re-base."
+  },
+  {
+    "id": "Q22",
+    "heading": "Q22. How is the folded rest of a ratio dimension written?",
+    "summary": "For a ratio metric the plan sums the rate terms of the folded segments into `(other)`, gives that row no rank and writes a `cuts` entry; the committed contract lists `cuts` for an additive dimension only.",
+    "status": "default",
+    "answer": "The four defaults of the ratio split stand as built: the `(other)` row has the sum of the rate terms of the segments it folds, so that the rows add up to the rate effect; it has no rank; the whole of a ratio dimension has a `cuts` entry; the crossed cells of a ratio carry no cut.",
+    "recommended": "Keep the four defaults (as built)",
+    "built": "Keep the four defaults (as built)",
+    "options": [
+      {
+        "label": "Keep the four defaults (as built)",
+        "effect": "No change."
+      },
+      {
+        "label": "The owner names the defaults to change",
+        "effect": "T12 changes in the place each default names, with the rows of its tests and the tasks that read those entries."
+      }
+    ],
+    "affects": [
+      "T12"
+    ],
+    "source": "build notes, outcome of the revision of T12 (new defaults of the revision, which the owner may overturn)."
+  },
+  {
+    "id": "Q23",
+    "heading": "Q23. Do the design and the contract stay in the repository until the live run is recorded?",
+    "summary": "Design, contract and plan are deleted together in the commit that records the live run.",
+    "status": "default",
+    "answer": "Keep them until the live run is recorded, then delete all three in one commit (git keeps them).",
+    "recommended": "Keep until the live run is recorded",
+    "built": "Keep until the live run is recorded",
+    "options": [
+      {
+        "label": "Keep until the live run is recorded",
+        "effect": "The built tasks may merge earlier; the repository carries three documents longer."
+      },
+      {
+        "label": "Delete at the merge of the built tasks",
+        "effect": "The plan stays but every contract reference in it is dead until the live run, and the live-run task must be read against the history."
+      }
+    ],
+    "affects": [
+      "T37",
+      "T38"
+    ],
+    "source": "planning record, user decision on the repository documents; owner decisions list."
+  },
+  {
+    "id": "Q24",
+    "heading": "Q24. In which order does an event's gate state name the reasons it is closed?",
+    "summary": "The plan follows the contract's gate row, with \"relations are computed for additive headlines\" first.",
+    "status": "default",
+    "answer": "The contract's gate row, with relations first.",
+    "recommended": "The contract's gate row, with relations first",
+    "built": "The contract's gate row, with relations first",
+    "options": [
+      {
+        "label": "The contract's gate row, with relations first",
+        "effect": "ev3 reads as in the example above; one table of the same size as the other."
+      },
+      {
+        "label": "The order of the example generator",
+        "effect": "Relations, the data check, the cause kind, the numbered conditions, the campaign rule last; ev3 reads the second form on every file set."
+      }
+    ],
+    "affects": [
+      "T28",
+      "T35"
+    ],
+    "source": "planning record, user decision on the gate state; owner decisions list."
+  },
+  {
+    "id": "Q25",
+    "heading": "Q25. Do two gate texts keep the reference `(9.1)`?",
+    "summary": "The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the design is deleted.",
+    "status": "default",
+    "answer": "Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the design.",
+    "recommended": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+    "built": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+    "options": [
+      {
+        "label": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+        "effect": "The texts match the contract's fixtures until the live run is recorded; the closing step of T38 removes the reference from the two texts and from the tests of T28 and T35, one edit in the module that prints them and one in each test."
+      },
+      {
+        "label": "Drop ` (9.1)` now",
+        "effect": "No committed text cites a design section at any time; the two texts and their tests differ from the contract's gate lines by those five characters."
+      }
+    ],
+    "affects": [
+      "T28",
+      "T35",
+      "T38"
+    ],
+    "source": "planning record, user decision on the two texts; build contract, defaults, first item."
+  },
+  {
+    "id": "Q26",
+    "heading": "Q26. Does a failed `partial_window` check also withhold the lifecycle?",
+    "summary": "The code withholds the lifecycle of the current window too; the contract says \"the `W1` entries\" and its fixture lists no lifecycle.",
+    "status": "default",
+    "answer": "Withhold the lifecycle of the current window too.",
+    "recommended": "Withhold the lifecycle of the current window too",
+    "built": "Withhold the lifecycle of the current window too",
+    "options": [
+      {
+        "label": "Withhold the lifecycle of the current window too",
+        "effect": "The row of `partial_window` holds the nine entry families (the contract's eight and `funnel`) and `lifecycle`; the tests of T05 and T07 pin it; the contract's text is revised to list it."
+      },
+      {
+        "label": "Withhold the nine entry families only",
+        "effect": "The lifecycle of a partial last day stays citable, with the counts of that day short; the row and the lines of the tests of T05 and T07 that name the lifecycle change back."
+      }
+    ],
+    "affects": [
+      "T05",
+      "T07",
+      "T11",
+      "T32"
+    ],
+    "source": "planning record, user decision on partial_window; build contract amendment on the fix run for T26 to T32 (items m and o)."
+  },
+  {
+    "id": "Q27",
+    "heading": "Q27. What are the owner's decisions of the design's second section?",
+    "summary": "The decisions that the owner took before the plan are in the design's second section; the plan builds them and changes none.",
+    "status": "answered",
+    "answer": "They stand as the design's second section states them. The plan builds them as they are: scope, architecture, tests, independence; input; depth; metric kinds; size of version 1; package; reuse path; who writes; recommendations; plan shape; export form; lifecycle basis; product-action gate.",
+    "recommended": "",
+    "built": "",
+    "options": [],
+    "affects": [],
+    "source": "design, section on decisions already made with the owner."
+  },
+  {
+    "id": "Q28",
+    "heading": "Q28. How does slice 2 build on slice 1 as it stands on main?",
+    "summary": "Slice 2 imports 9 names from slice 1, builds the modules that main lacks itself, and takes main's replay file format.",
+    "status": "answered",
+    "answer": "Adapt. Slice 2 imports exactly the names the contract lists and no others, builds whatever main lacks inside slice 2, reads the replay file in main's format (one object holding a list for each stage), and quotes a file that is derived from slice 1's plan tree whole, with an origin header.",
+    "recommended": "",
+    "built": "",
+    "options": [],
+    "affects": [
+      "T00",
+      "T02",
+      "T04",
+      "T09"
+    ],
+    "source": "owner decisions list, re-base decisions."
+  },
+  {
+    "id": "Q29",
+    "heading": "Q29. Do the 15 defaults of the plan stand?",
+    "summary": "The defaults taken where the contract and the design are silent stand as the plan states them.",
+    "status": "answered",
+    "answer": "The defaults stand as written. Two of them, the `(9.1)` texts and the words of the gate, may still be changed by the owner, as [Q25](#q25-do-two-gate-texts-keep-the-reference-91) and [Q24](#q24-in-which-order-does-an-events-gate-state-name-the-reasons-it-is-closed) say.",
+    "recommended": "",
+    "built": "",
+    "options": [],
+    "affects": [],
+    "source": "owner decisions list."
+  },
+  {
+    "id": "Q30",
+    "heading": "Q30. Who runs the live run, and with what?",
+    "summary": "The live run is made by hand on the owner's machine, with the owner's key and a spend limit set in the provider's console.",
+    "status": "answered",
+    "answer": "The owner, or an engineer beside the owner, types the commands of the live-run task by hand in a shell on the owner's own machine. The key is in the environment of that shell and in no file, and the spend limit is set in the provider's console before the first call. No key is given to an agent on a hosted machine.",
+    "recommended": "",
+    "built": "",
+    "options": [],
+    "affects": [
+      "T38"
+    ],
+    "source": "owner decisions list."
+  }
+]

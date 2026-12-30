@@ -1,12 +1,18 @@
 {
-  "fingerprint": "da595962eb8f7078dab724aae3a06e62e78ee68fd876144c2518e3d119a25da5",
+  "fingerprint": "b9a5edafd2cac3edf1506d4eb6f74050c91ea779a910b1700a085ce371ab4d48",
   "forms": 487,
   "forms_files": 7,
-  "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the package's own prepare() in a temporary folder",
+  "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of a draft call (the case, and the six-week input) rendered by the package's own prepare() in a temporary folder, with the premise of the saved clean replay",
   "ledger_case": {
-    "characters": 69008,
-    "entries": 353,
-    "limit": 400000
+    "case": {
+      "characters": 69900,
+      "entries": 360
+    },
+    "limit": 400000,
+    "six_weeks": {
+      "characters": 84837,
+      "entries": 424
+    }
   },
   "marker_variants": 9,
   "modules": [
@@ -145,7 +151,7 @@
     },
     {
       "doc": "Parameters, registered lists and caps as data. A leaf: imports nothing of the package.\n\nEvery parameter is a row with the class and the text its `parameters` entry writes; the registered\nlists and the per-section caps are tuples. Nothing here is computed.",
-      "lines": 297,
+      "lines": 298,
       "module": "analyst_iv_diagnose.parameters",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py",
       "summary": "Parameters, registered lists and caps as data. A leaf: imports nothing of the package."
@@ -348,7 +354,7 @@
   "rules_files": 13,
   "rules_pass": 91,
   "rules_rows": 263,
-  "schema": 2,
+  "schema": 3,
   "slice1_imports": [
     "analyst_iv.__version__",
     "analyst_iv.proposers.AnthropicProposer",
@@ -361,7 +367,7 @@
     "analyst_iv.proposers.text_block"
   ],
   "source_files": 45,
-  "source_lines": 16367,
+  "source_lines": 16368,
   "test_data_files": 23,
   "test_py_files": 77,
   "test_py_lines": 29661,

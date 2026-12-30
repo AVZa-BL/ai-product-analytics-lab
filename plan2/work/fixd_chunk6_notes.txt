@@ -1,0 +1,495 @@
+====================================================================================================
+GROUP F19
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 139.32s (0:02:19)
+FINDING minimalism-b/MIN-04 [fixed]: The README no longer prints the number of tests (4,136) or of rule rows (209, 74 pass, 135 fail). The sentence that test_completeness pins these counts now says it pins the number of rows and forms without printing them. The mirror was already wrong: the tree collects 4,481 tests and test_completeness pins 91 pass, 172 fail, 487 forms.
+FINDING DEF-04 [fixed]: The sections 'What the tests guard', 'Decisions' and 'How the tests stand in for the model' are cut from the README. Two sentences stay in 'Install and run' (no test calls a model, tests/conftest.py guards it; every model answer in a test is a hand-written replay or a fake). The cut table was already wrong: it listed test_gate_seeds_retention (deleted by F2) and left out test_reader_cap. The T37 checks and 37 hand-made README changes behave as before.
+FINDING RG-08 [fixed]: 'The live run has not happened.' now stands in one place (the status paragraph); the first not-verified bullet that repeated it is removed. The T38 grep needs one pattern per place (status line, heading, rates bullet), and T38 Step 5 edits one status paragraph and one bullet.
+FINDING SAFE-01 [fixed]: README has a 'What is sent' paragraph next to the key paragraph: brief and header lines verbatim, change-log text verbatim, segment names with per-segment figures, base names of the brief and header files, the closed schemas, and on a repair the previous answer and the problem lines; at most 400,000 characters per draft call, about 70,000 for the synthetic case (measured: 353 entries, 69,008 characters); it goes to the Anthropic API and, with the default fallback setting, possibly to the provider's fallback model; 'Do not use it on files you may not send there'; --no-model and --replay send nothing. The synthetic-data line adds that the repository holds no production, customer or employer data. T38's introduction carries the same sentence.
+FINDING SAFE-02 [fixed]: The fence sentence in the README and in the glossary row now reads: untrusted text in message content reaches a prompt only inside a fenced block; segment and metric names also appear as enum values in the output schema, where the checks, not the fence, bind them. fence.py's docstring is slice 1's and stays; this is recorded as accepted.
+FINDING VERB2-01 [fixed]: The false sentence 'a paraphrase that uses no listed word passes' is corrected in the README, the glossary, the owner box and the not-verified list: inflected and hedged forms of listed words (culprits, effects of, owes to, it was due in part to) also pass, 28 of 28 tried. The class is added to Q6 with the recommendation to write the inflections out and let the multiword causal phrases take up to two filler words. The code is deliberately unchanged: whether to close them is the owner's under Q6. Q6 'Built' stays the closed lists, so the count of questions where the build differs from the recommendation rises by one.
+--- tasks_touched
+  * T37
+  * T38
+--- sections_regenerated
+  * T37
+  * T38
+--- contract_changes
+  * Q6 recommends writing out the inflections of the listed causal words and a two-filler rule for multiword causal phrases; the built plan stays closed. While the lists stay as built, the committed contract line 424 ('every form written out'; the Causal and Closed-world rows are lemma tables) and line 441 are contradicted by the code (for example 'culprits' passes).
+  * Contract section 14 item 23 (a) ('The package README states 4,136 tests, 209 rows...') is now false: the README prints no count. The lead must edit it. The assembly line AM_PLAIN['t37'] is already updated.
+--- final_json_notes
+  * T37 assertions[1] says the README states 'which tests use fakes and which use hand-written replays'; now it is two sentences in 'Install and run'. Reword if the assertion is checked literally.
+  * T37 writer_notes and risk_note mention the Decisions section, the per-file stand-in table and README counts (4,136, 209, 74, 135, 487); these are no longer in the README and the text must drop them.
+  * T36 'demo' and 'tests' entries still carry older numbers than the tree now collects.
+  * modifies_existing and depends_on need no change: the README is quoted last by T37 and T38 quotes no blocks.
+--- cuts
+  * README: the figures '4,136 tests pass' and '209 rows, 74 pass, 135 fail' (no number a run prints is kept).
+  * README: the sections 'What the tests guard', 'Decisions' and the second table 'How the tests stand in for the model' (two sentences kept). Evidence: the table was already wrong (listed a deleted test file, missed test_reader_cap; counts stale: 4,481 collected, 263 rows pinned); the T37 checks and 37 hand-made README changes give the same results (21 of 23 recorded changes refused, 2 not, on purpose); pytest tests/test_independence.py passes (38) on the new README.
+  * README: the first not-verified bullet, which repeated the live-run status.
+  * T37 record set: the mutation 'count of tests (4,136 to 400)' (it tested a figure that is no longer in the README).
+  * Plan text: the generated 'README states counts' bullet and its _readme_compare number function.
+--- unverified
+  * Committed design line 235 (row 9, 'After the merge') says the Decisions table moves to the README; this now contradicts the cut of the README's Decisions section.
+  * 'What is sent' was read from the code and measured once on the synthetic case (353 entries, 69,008 characters); no check compares the README with the code.
+  * The fallback behaviour (setting 'default', so a safety decline may run on a fallback model) is taken from slice 1's proposer and its comment; no live call was made to see it.
+  * A repair sent as one more content block of the same turn has not been tried with a model (said in the README status).
+  * The figures 28 of 28 and 14 of 14 come from the critique's probe (repro_inflections.py), reproduced on the current tree and run once more; they are not pinned by a test.
+  * Q6's recommended option (write the inflections out, two filler words) is not built; the plan builds the closed lists.
+  * The fence.py docstring in slice 1 still describes the fence as the only binding for untrusted text; it is slice 1's and stays (accepted).
+--- notes_for_later_tasks
+  * T38 Step 5 edits one status paragraph (the single place 'The live run has not happened.') and one bullet (rates, 'unmeasured on real drafts'); T38.readme-grep.txt lists status line, heading and rates bullet.
+  * The README prints no number of tests, rule rows or forms.
+  * README 'Named and never computed' is now the last section; T37 check 2 reads the 15 methods up to the next heading or the end of the file.
+  * The first not-verified bullet of the README was removed; the 'person reads' bullet now names the inflected and hedged passes (no number).
+  * The parent must rename this chat to '✅ [done] <original title>': this subagent has no session-title tool and was not given the title. Do it only if the whole task is complete and verified.
+  * Checks run on the final state: check_sections 0 problems, stale_terms 0 hits, check_deps 40 missing (the known 40, no new hit), check_final 0 errors, check_coverage 0 errors, check_modifies 0 problems, section_state T37 and T38 safe. The owner box was trimmed to fit its 1100-word limit; the counts 28 of 28 sit in the not-verified list and in Q6 as marks (inflected_tried, inflected_listed).
+--- files_changed
+  * sandbox2/analyst-iv-diagnose/README.md
+  * sections/T37.tpl.md
+  * sections/T37.md
+  * sections/T38.tpl.md
+  * sections/T38.md
+  * sections/T38.readme-grep.txt
+  * work/T37/mutations.json
+  * work/T37/mutate.py
+  * work/T37/mut_results.json
+  * status/T37.result.json
+  * assembly/parts_front.py
+  * assembly/parts_close.py
+  * assembly/templates/front-glossary.md
+  * assembly/templates/close-not-verified.md
+  * assembly/templates/close-questions.md
+--- tests_added_or_changed
+--- mutations
+  * {"task": "T37", "change": "37 hand-made README and source changes re-run on the cut README (work/T37/mutate.py); the row 'count of tests 4,136 to 400' was removed with the count", "caught_by": "T37 shell checks c1, c2, c3 (imported names, the 15 methods read to the end of the file, the three root README places)", "caught": true}
+  * {"task": "T37", "change": "record set of 23 changes: 21 refused, 2 not refused on purpose (the same 2 as before)", "caught_by": "c1, c2, c3", "caught": true}
+  * {"task": "T37", "change": "README status changed from 'The live run has not happened' to 'The live run has happened'", "caught_by": "none of the three checks (not refused on purpose; T38 Step 5 makes this edit and its grep finds the line)", "caught": false}
+====================================================================================================
+GROUP F20
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: not run: no change under the sandbox (find -newer shows no changed file in sandbox2/analyst-iv-diagnose; ruff check src tests: All checks passed!)
+FINDING SAFE-05 [fixed]: Reproduced: a dropped sentence holding ESC sequences reached the terminal raw through the Step 4 script (cat -v showed ^[[2J ^[]0;pwned ^G). Fuzzing every row of tests/data/rules with ESC, BEL, RLO, ZWSP and U+2028 injected at the start, the end and inside each word (43,360 variants, 135,603 stored problem lines) found 1,484 stored problem lines that quote the model's words with a raw control or format character (D13 frame messages, D8 range-phrase messages), so the problem lines the script prints are the same class as the sentence text. Fix: the script prints both the sentence text and every problem line with repr (item text and the problem line, f-strings with !r); repr escapes every non-printable character (control, format, bidi, line separator, lone surrogate) and leaves readable letters alone, where json.dumps would leave U+202E/U+2028 and a lone surrogate. The prose of Step 4 says so and the recorded example output was regenerated. Message lengths left alone as the brief says.
+FINDING RG-09 [fixed]: (1) Reproduced on the final tree: two status-4 runs of one name left two lines in runs.txt and the second overwrote NAME.stderr.txt. run() now begins with test ! -e on NAME.stderr.txt and returns 2 with one line on stderr, running nothing; the prose before the function and after it says so. tee -a was NOT added on purpose: after the refusal the file never exists when tee starts, so -a changes nothing in any reachable state (CLAUDE.md: leave out what nothing needs); the refusal is what protects, and a mutant without it is caught. (2) Step 4 now says the list is the five names of Step 3 and to add the name of every rerun to it; Step 3 says the name of a rerun goes into that list. (3) Ledger size: the front matter said 69,008 characters in 353 entries (the ledger before the premise). Measured on the final tree: 353 / 69,008 before the premise, 360 / 69,900 in the draft call with the clean replay's premise; six-week input 417 / 83,945 before and 424 / 84,837 with the premise. The front matter now reads about 70,000 characters in about 360 entries, about 85,000 for the six-week input (all far below 400,000); T38 'What is sent' says about 70,000 for the case's files and about 85,000 for the six-week input. Deviation from the brief's wording: the brief says 'about 84,000 in 417' for six weeks; 417 is the count before the premise, so the draft-call figure that matches the 360 is 424 and 84,837, written as about 85,000. The numbers are marks counted by the build, not typed (see contract_changes: none; build change under files_changed). Remainder accepted as stated: no token or cost figure exists; the cap on the echoed violation list stays with the owner question.
+--- tasks_touched
+  * T38
+  * T37
+--- sections_regenerated
+  * T38 (re-expanded from its template with embed.py, exit 0; section_state said safe; section equals the re-expansion byte for byte)
+  * T37 not re-expanded: only the text of unverified item 7 of status/T37.result.json changed (it quoted 353 entries and 69,008 characters), which the assembler prints in the not-verified list
+--- contract_changes
+--- final_json_notes
+  * No change needed in final.json for T38 (no source_files, test_files, modifies_existing or depends_on change).
+  * Build change worth knowing for the lead's replay: assembly/common.py MEASURE_SCHEMA is now 3 and _ledger_size measures the draft-call ledger (with the clean replay's premise) for the case and the six-week input; measured.json ledger_case is now {case, six_weeks, limit}; parts_front.py rounds them (characters to 1,000, entries to 10) into the marks ledger_entries, ledger_characters, ledger_six_characters. Backups of the changed build files are in work/patches/fixd-F20/.
+--- cuts
+  * tee -a not added to run() (nothing breaks without it once the refusal exists; mutant without the refusal is caught)
+  * entries of the six-week ledger not stated in the front matter (the owner box is at 1,099 of its 1,100 words); the six-week figure is stated in characters there and in T38
+--- unverified
+  * No live run: the function run and the Step 4 script were run only with --replay in place of a model and on a replay-written or hand-edited diagnosis.json; no file written by a live run was read, and how a real model's text looks was not seen.
+  * The fuzz that shows stored problem lines quote model text raw used the project's rule rows with characters injected, not a live model.
+  * The six-week ledger figure (424 entries, 84,837 characters) uses the clean replay's premise; a live premise adds quotes of its own, so a live run differs a little (hence 'about').
+  * The T38 Limits sentence says run was tried only with --replay: not run in zsh or on Windows, as before.
+  * check_deps.py reports 40 (the known count after F4), no new hit; the brief said 39 known, the lead's notes say 40 since chunk 2. check_headers not run: no derived file changed.
+  * gate.sh was run once by mistake with no argument while listing it; it stopped at once on an unbound variable (line 10) before any check and nothing was written; the process was killed. The replay and the gate were otherwise not run.
+  * Recorded outputs made false: none (T38 has no RUN marker or recorded count; the Step 4 example output was regenerated from an edited diagnosis.json and the format of the old example was reproduced exactly before the repr change).
+--- notes_for_later_tasks
+  * The 'For the owner' box is at 1,099 of its 1,100 words (lint_document.py OWNER_WORDS): any text added to it must displace words; this group shortened 'What that is in tokens, and what it costs, was not measured' to 'Tokens and cost were not measured' to make room.
+  * A later change to the ledger text of the front matter or the T38 'What is sent' bullet must keep the two in step (about 70,000 for the case's files, about 85,000 for the six-week input; the build counts the front-matter numbers, T38 and the T37 README type them).
+  * Stored problem lines in diagnosis.json can hold raw control or format characters from the model's text (frame and range-phrase messages quote the sentence); anything that prints them to a terminal must escape them, as Step 4 now does with repr.
+  * The chat title was not renamed '[done]': this group is one slice of the open fix run, not the whole task.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T38.read-example.txt
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-live-run.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/common.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/data/measured.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T37.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F20.log
+--- tests_added_or_changed
+  * No test of the project added or changed (T38 is a manual task; nothing under the sandbox changed).
+  * Scratch checker work/fixd-F20/check_t38.py (not part of the plan or the project): extracts the function run and the Step 4 script from the section text and runs them with --replay in place of a model and on a diagnosis.json whose dropped sentence and whose problem line hold escape sequences; guards: a reused name is refused and leaves the record and runs.txt alone, a rerun under a new name works, nothing printed by Step 4 is a non-printable character.
+--- mutations
+  * {"task": "T38", "change": "run(): the test ! -e refusal line deleted", "caught_by": "work/fixd-F20/check_t38.py (4 checks fail: the marker of the first run is overwritten, runs.txt gets a second line, no message, no return 2)", "caught": true}
+  * {"task": "T38", "change": "run(): the refusal inverted (test -e), so a fresh name is refused", "caught_by": "work/fixd-F20/check_t38.py (stops with an error: the first run writes no runs.txt)", "caught": true}
+  * {"task": "T38", "change": "Step 4 script: the sentence text printed raw again ({text} for {text!r})", "caught_by": "work/fixd-F20/check_t38.py (not printable: 0x7, 0x1b)", "caught": true}
+  * {"task": "T38", "change": "Step 4 script: the problem lines printed raw again ({line} for {line!r})", "caught_by": "work/fixd-F20/check_t38.py (not printable: 0x1b)", "caught": true}
+====================================================================================================
+GROUP F21
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 156.31s (0:02:36); ruff check src tests: All checks passed (run after the README edit, the only sandbox change)
+FINDING GAPS-05 [fixed]: Q1 (examples) is now status closed with the arithmetic (contract 169 - 4 - 1 + 1 = 165; tables 170 - 5 - 2 + 1 = 164; the one real difference is the fifth repeat, D15 Pass 1 = D8 Pass 1); option 2 dropped. Sums are marks read from the committed contract line and the counts amendment, and the build raises if either sum stops giving its stated count (two mutations of the contract line, four->five and 165->166, are both caught). README line, T36/T37 Limits bullets and T36/T37 unverified items no longer say the missing sentence 'was not identified'. Q2 and Q3 no longer say 'the count of the first question'.
+FINDING GAPS-03 [fixed]: Q5 (lifecycle_words): example is now `Survival at D1 fell by 2.08 pp in the current week.` (the old one is refused by D2 'no figure'); added the measured facts: 13 of the 15 contract words pass in a retention-only sentence, the two refused (`lost for good`, `gone for good`) fall to the D6 quantifier `good`, `churned` needs no late_arriving_data check there, `individual players` states something no cohort table holds. Reproduced before the edit.
+FINDING GAPS-12 [fixed]: Q9: the time bound is the door's 20 MB file limit (about 22 s and 0.6 GB for 60 values over 7,900 cohort days, reproduced 21.9-23.5 s, 621 MB); the cap bounds the number of values (5,000 values refused in 1.2 s; with the cap lifted it had not finished after 8 minutes); the '21.5 s' claim is gone (20 columns of 3 values took 2.4 s). Q10: an echoed cell is at most 131,072 characters (longer cell: refused as 'field larger than field limit', none of it echoed), a message holds at most 21 cells (about 2.75 MB, about 2 s), reproduced; the model's own key names in a wrong-structure refusal are not capped, said in words with no link to Q-LIVEFAIL (it does not exist yet).
+FINDING GAPS-09 [fixed]: Q11: effect corrected and reproduced: a column named `(total)` loses its own block (a 'no segments:' line stands in its place), a column named `(crossed)` has its rows merged into the crossed-cell table (its own columns are lost), both with status ok and exit 0; a value `(other)` loses a row only in a dimension of more than ten values. 'relabels' is gone; the recommendation reason says lost row, lost block or merged table.
+FINDING GAPS-06 [fixed]: Q12 (acts): premise was half wrong and is corrected: a free-text product_action under another kind is refused by D16 (`free-text action is kind acts`, verify_reasons.py:540, Fail row in tests/data/rules/reasons.json:923); only kind acts with a plain action (provide_data, rerun_when_complete) passes. Option 1 now 'Refuse the other mismatch' (one line in verify_reasons.py, one Fail row, one test needing another way to build its case); the table of typed fields and the verify_binding.py rule are gone. The T28 amendment text and its question list were adjusted to match.
+FINDING GAPS-04 [fixed]: Q18 (pmin) withdrawn: the gate reads the range.p_min entry's own text (gates.py `Fraction(texts[("W1","p_min")])`), so 1/32 prints 0.0313 (checked on a 33-week case, n 31: table and gate line). Withdrawn with its number kept (Q19 to Q30 unchanged). Removed everywhere: T35 Limits bullet (md and tpl), T35.result.json unverified item, the 'What is not verified' bullet, amendment 24(j) text and its question list, the owner box and the summary table (row 'withdrawn'). No assertion was added to a test (the behaviour is right and unguarded changes cost more than they guard), so the claim is pinned only by the reproducer.
+FINDING NEWCOMER3-04 [fixed]: Q25 (nine_one): `(9.1)` is contract 9.1 (the cause table), not the design's; deleted with the contract and the design; the removed text ` (9.1)` is six characters (space and `(9.1)`), not five. The Defaults row of 'Decisions made while planning' says the same. The Q29 answer ('the `(9.1)` texts') needed no change.
+--- tasks_touched
+  * T35
+  * T36
+  * T37
+--- sections_regenerated
+  * T36 (embed.py from T36.tpl.md, exit 0)
+  * T37 (embed.py from T37.tpl.md, exit 0; README block now equals the sandbox)
+  * T35 not regenerated: unsafe, the Limits bullet was removed by hand in T35.md and T35.tpl.md
+--- contract_changes
+  * CONTRACT.md item 22(j) and 23(a): the wording 'the missing one is not identified' and the README quote ('164 ... not the contract's 165: the one that the tables do not print as a cell is not identified') are stale; the committed contract line 30 counts four repeats where the tables hold five, which is the whole difference (item 9 already has the right arithmetic).
+  * CONTRACT.md item 24(j): 'printed the smallest p half to even' is false (the gate line prints the entry's own text, 1/32 prints 0.0313) and was removed from the printed amendment; the lead's record should drop it and Q18 (withdrawn).
+  * CONTRACT.md item 24(l): the sentence with the '21.5 s' timing that parts_close._cap_timings used to parse is gone from the code (the build no longer reads CONTRACT.md for it) and the claim does not reproduce; correct the record to 'time bound = the 20 MB file limit, about 22 s and 0.6 GB'.
+  * Committed contract line 30 and design lines 157, 178 and 219 state 165; they are not edited here and Q1 says they are corrected in their next revision.
+  * New owner-question statuses 'closed' (Q1) and 'withdrawn' (Q18) in assembly/common.py (NO_OPTIONS, schema, validate), parts_close.py (questions, render_question, part_owner_questions: questions_total = entries not withdrawn, closed_list, withdrawn_list, questions_closed) and parts_front.py (questions block, review); templates close-owner-questions.md and front-review.md say 'closed by a count' and list the withdrawn question without counting it. R4c's new questions must use the five statuses and the 29 live-question count (30 entries) as base.
+  * New marks in parts_close.py: examples_sum_contract, examples_sum_tables, cells_sentence, repeats_contract, repeats_tables (read from the committed contract line and the counts amendment, with a raise if the sums stop holding); door_limit (ast of inputs._LIMITS['csv']); echo_cells (_MAX_PROBLEMS + 1); hand-measured once in _MEASURED_ONCE: lifecycle_passing 13, lifecycle_listed 15, worst_seconds 22, worst_gb 0.6, worst_days 7900, echo_cell_chars 131072, echo_mb 2.75, echo_seconds 2, uncapped_minutes 8. Removed: cap_columns, cap_slow_seconds, uncapped_values, uncapped_seconds and _cap_timings.
+--- final_json_notes
+  * No change needed in final.json: its notes that mention 165 and 'one example is not identified' are not printed in the document; modifies_existing and depends_on of T35, T36 and T37 stay as they are.
+  * R4c: when the 9 new questions are added, Q-numbers continue after Q30; the live-question count becomes 29 plus the new ones (Q18 stays withdrawn and uncounted); Q10 describes the unbounded wrong-structure key-name echo in words and can link Q-LIVEFAIL once it exists.
+--- cuts
+  * T35 Limits bullet and T35.result.json unverified item 7 on the p_min rounding (the claim was false; nothing is lost: the first half of the bullet, 'points rounded half up as the entries are', is stated in the T35 test table and step text).
+  * Q1 option 2 (name the missing example): there is no 165th sentence to name.
+  * Q12 'table of the typed fields each kind may fill' and the verify_binding.py rule: not needed once only one mismatch is left to refuse.
+  * Mark machinery for the '21.5 s' sentence (_cap_timings and four marks): replaced by one measured set, typed once.
+--- unverified
+  * Q18 (gate line prints 0.0313 for 1/32) and Q5, Q9, Q10, Q11, Q12 facts are pinned only by the reproducers run on a scratch copy (not kept), no test in the package guards them; the optional gate-test assertion was not added on purpose.
+  * The hand-measured numbers (13 of 15 words, 22 s, 0.6 GB, 7,900 days, 2 s, 8 minutes) come from one machine with four cores and are typed once in parts_close._MEASURED_ONCE; 131072 and 2.75 MB were measured, not derived by the build, and nothing re-measures them if the code changes.
+  * Committed contract line 30 and design lines 157, 178, 219 still say 165 (not edited); the plan says so in Q1, T36 Limits and T37 Limits.
+  * The owner box is within the 1100-word cap only after three trims in parts_front.py (defaults 'you may veto', shorter 'Each lists...' line, 'For 9 the plan builds...'); the margin is at most a word or two, so R4c's new questions will need another trim.
+  * check_deps still reports the known 40 hits (no new ones); the replay of T36 and T37 was only re-expanded from templates (embed.py), not replayed task by task; no whole-plan replay was run.
+--- notes_for_later_tasks
+  * F24 edits Q1 too: Q1 is now status closed with no Options/Recommended/Built/Example keys; keep it that way (the validator requires Built to be empty for closed and withdrawn).
+  * Marks in the question template must be typed once and never as digits in prose; backticked digits are exempt (used for `0.0313`, `1/32`, `31`, `33` in Q18).
+  * T36 and T37 re-expansion is safe (section_state); T35 is unsafe, edit md and tpl by hand.
+  * This subagent did not rename the chat: it is a workflow subagent of a larger run that is not finished (F22 to F24, R4c and R4d remain); no session-title action was taken.
+--- files_changed
+  * assembly/common.py
+  * assembly/parts_close.py
+  * assembly/parts_front.py
+  * assembly/templates/close-questions.md
+  * assembly/templates/close-owner-questions.md
+  * assembly/templates/front-review.md
+  * assembly/templates/close-not-verified.md
+  * assembly/data/owner_questions.json (derived)
+  * sections/T35.md
+  * sections/T35.tpl.md
+  * sections/T36.md
+  * sections/T36.tpl.md
+  * sections/T37.md
+  * sections/T37.tpl.md
+  * status/T35.result.json
+  * status/T36.result.json
+  * status/T37.result.json
+  * sandbox2/analyst-iv-diagnose/README.md
+  * status/fixd-F21.log
+  * assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (rebuilt)
+--- tests_added_or_changed
+--- mutations
+  * {"task": "assembly (owner question Q1)", "change": "committed contract line 30 changed from 'four repeat another row's cell' to 'five repeat'", "caught_by": "parts_close._example_cells: the contract's own sum does not give the count that it states", "caught": true}
+  * {"task": "assembly (owner question Q1)", "change": "committed contract line 30 changed from '165 sentences run' to '166 sentences run'", "caught_by": "parts_close._example_cells: the contract's own sum does not give the count that it states", "caught": true}
+====================================================================================================
+GROUP F22
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 177.09s (0:02:57)
+FINDING CIT-03 [fixed]: Reproduced with where_is.py (contract 5 holds 'Every parameter is printed in the `parameters` entries'). The Refinements entry 'The `parameters` family' (assembly/parts_close.py) now quotes that sentence as committed text beside contract 3.4, no longer says the contract is silent on which rows become entries, and says: the plan prints 20 entries (the number is counted from the built parameters.py with ast, not typed); three names of its table (retention.lag_days, retention.ages, the interval levels) are read by the header or printed by the retention entries, so they are not entries; the contract does not say in which order the entries stand. The code comment in parameters.py (plan L4370, T03's quote) says why the three are not entries, without a section number (src may not cite one). The T03 block was replaced from the sandbox file (T03 is the only quote of parameters.py). Amendment 20 (the T34 amendment) got one pointer sentence: retention.ages is read by the header and is not a parameters entry (see the refinement). Note: the rendered Amendment 20 did not itself repeat the exclusion; the words '(3.x parameters, `retention.ages`)' stand in item 20(a) of the scratch contract (the lead's file), see contract_changes.
+FINDING CIT-04 [fixed]: T15 (plain Markdown, the narrative row of test_the_closed_lists_hold_their_words_in_their_order) now cites contract 9.1 and 9.2 (the cause table with its product tests, the predictions and the phrases that name what a fit did not read), 8.4 (the twelve instrumentation words) and 8.6 (the eight pause words). The brief's parenthetical '(states and product tests)' was replaced by a more exact one after reading 9.1 and 9.2: the product tests are the last column of the 9.1 table; the 'not read' phrases and fit states are 9.2. verify_citations.py confirms halted and suspended stand in 8.6 only.
+FINDING CIT-05 [fixed]: T28 Limits (section and template, edited alike by hand, T28 stays frozen): 'Contract 10 asks for the notice beside each free-text `product_action`; the text of the contract that this task was first written from asked for it whenever a kept sentence has kind `acts`, which every recommendation has, so a run that keeps a `monitor` would otherwise stop (the amendment *The notice beside a free-text action* records the choice).' The plan has no term 'working contract' and sections hold no typed amendment numbers, so the sentence says it in plain words and names the amendment by its title.
+FINDING CIT-10 [fixed]: (a) T33 and T34 (section and template by hand; T33 not re-expanded so that no RUN marker is re-recorded): the figures 37.50%, 35.41%, -2.08 pp, [-3.92, -0.24] and iOS installs -49.40% are now cited to 'contract 1, 4.9 and 8.2', and design 11 only for the literals. The brief said 'contract 1 and 8.2' for all of them; contract 1 holds the fall to 35.41% but its only 49.40 is the +49.40% of the `rise` fixture, so the iOS fall (and the 7 of 7 days) is cited to 4.9, where the committed contract states it. T34's 'Missed without it' cell said 'The figures of design 11' for the installs rows and now says contract 4.9 (it holds -31.48, -49.40, -2.60). (b) T23 now says 'not read here (the plan moves rule D17 out of design 8's `verify_gates`, see the refinement *Where rule D17 is checked*)'. (c) T03 drops 'design 4'; final.json T03 contract_refs still lists 'design 4' (rendered nowhere), see final_json_notes.
+FINDING CIT-11 [fixed]: Amendment 2 (AM_PLAIN 'modules' in parts_close.py) renders: '8 modules are slice 2's own (design 3); 7 of them are derived from slice 1's plan tree and quoted whole with an origin header, and `readers/docx.py` is new.' The 7 and the name are computed from the built tree (a module file whose first line is '# Origin:'); the build raises if not exactly one of the eight lacks the header. Mutation: with the header test forced to True the build fails with exit 1 and a ValueError, restored.
+FINDING NEWC1-09 [fixed]: Recorded in one place, as Refinements entries (Committed / The plan / Built by), not as new Amendments or Defaults rows: both of those are generated from numbered items of the scratch contract (section 14 and the defaults section), which only the lead may extend, and their count checks would fail. Four new entries and one extended entry in parts_close.py: (1) 'The `cuts` of a ratio dimension and the reversal of the crossed cells' (T12; quotes contract 3.4 and 9.5; links the existing owner question Q22, which records that the defaults stand); the flag reversal for the crossed cells IS in contract 3.4, so only the blocker for the crossed cells is stated as the plan's reading; (2) 'What `rows_complete` finds in a ratio or funnel table besides the contract's list' (T11; contract 6); (3) 'The reversal of a ratio split' (T11; contract 4.5; says the reading is the plan's own and not confirmed with the owner); (4) 'A day with no denominator in a rate series' (T14; contract 4.1; 'No blocker of 9.5 names this case'); (5) the existing entry 'The printed texts of blockers and the layout of the two files' (T07) now quotes contract 9.5's `relations_not_computed` input and says the section references '(4.3, 4.9)' are left out of the printed input. Also removed a clause that stood twice in the T07 Limits bullet. The two owner questions Q-REV and Q-ZERO do not exist yet (group FD writes them), so no entry links them, see notes_for_later_tasks. final.json spec_refinements goes 22 to 26 (the build ties the two counts); this edit was not named by the group's brief and follows the precedent of F9, F14 and F16, see final_json_notes.
+FINDING NEW2-01 [fixed]: T25 Limits (section and template by hand): 'and `diagnosis.json` still lists D1 to D19 as verified, from the first version of the report on: that is the plan's choice and not the contract's, and owner question Q17 asks whether it should; they get code in T26 to T36.' The first rewording I tried dropped 'still lists D1 to D19 as verified' and the build failed (parts_front._cut_gap reads that sentence with a regular expression: 'T25 no longer says which rules have no code at the cut line'); the final wording keeps the shape that the regex reads. Q17 is the cutline question (verified in the assembled document).
+--- tasks_touched
+  * T03
+  * T07
+  * T15
+  * T23
+  * T25
+  * T28
+  * T33
+  * T34
+--- sections_regenerated
+  * none re-expanded. T03 (plain Markdown): the fenced body of parameters.py replaced from the sandbox file by python3 -I, prose edited. T15 and T07 (plain Markdown): prose only. T23, T25, T28, T33, T34: prose edited by hand alike in the section and its template (T33 is safe but was not re-expanded so that no RUN output is re-recorded; its template carries the same text, so a later re-expansion gives the same prose). T11, T12 and T14 sections are unchanged: they are only named as 'Built by' of new refinement entries. The assembled document was rebuilt by assemble.sh (exit 0, 125,441 lines).
+--- contract_changes
+  * None to the committed design or contract; the plan records departures as refinements. For the scratch contract (the lead's file, section 14), places that now disagree with the plan text: (1) item 2 says all eight modules are 'derived from slice 1's plan tree, quoted whole with an origin header'; design 3 says seven of the eight derive from slice 1's plan tree and `readers.docx` has no origin header (the title still matches ^Eight modules, so the build key is unaffected). (2) item 20(a) writes '(3.x parameters, `retention.ages`)': retention.ages is read by the header and is not a `parameters` entry. (3) item 11(d) says `verification.rules` lists D1 to D19 'as 9.3 prescribes': committed 9.3 is Actions; the list is the plan's choice (owner question Q17). (4) the stub text at CONTRACT.md line 450 requires the notice 'when a kept sentence has kind `acts`'; committed contract 10 and the built code tie it to a free-text `product_action` (the amendment The notice beside a free-text action). The lead may reword these four; no build count depends on them.
+--- final_json_notes
+  * spec_refinements goes from 22 to 26 entries (four appended after the entry 'Where the two schemas are checked' was not touched; the new entries are appended at the end of the list in final.json and sit after 'The printed texts of blockers...' in refinements() of parts_close.py; only the count is read by the build). The brief did not name this edit; it follows F9, F14 and F16, and the build's count check (len(R) + superseded = spec_refinements) would fail otherwise. Round trip asserted before writing (json.dumps indent=1, ensure_ascii=False, no final newline); before-copy: work/patches/fixd-F22/before/final.json. Besides the append, the `issue` and `plan_wording` of the record 'Contract 3.4, `parameters`' were rewritten, because the old `issue` said the contract does not say which rows become entries (contract 5 does).
+  * No change needed to any task's modifies_existing or depends_on. T03 `contract_refs` still lists 'design 4' (the section no longer cites it; the field is not rendered in the document); the lead may drop it, T04 and T05 cite design 4 correctly (Inputs).
+--- cuts
+--- unverified
+  * Committed text that now contradicts what is built, left as it is (the plan lists each as a refinement): contract 5 first sentence and the contract 3.4 `parameters` row ('every parameter ... is printed in the `parameters` entries': 20 entries are printed, three names are not); contract 3.4 `split` row (`cuts` listed for an additive dimension only); contract 4.5 'Reversal: `yes` when `R` moves against the rate of every segment with a non-zero base denominator'; contract 6 `rows_complete` list; contract 4.1 value of a ratio window (the sums keep a 0/0 day, the plan withholds the range); contract 9.5 `relations_not_computed` clearing input (printed without '(4.3, 4.9)').
+  * The claim 'No blocker of 9.5 names this case' (0/0 day) rests on the blockers being exactly the contract's table, which I read, not on a run of a table with a 0/0 day; the triage finding DEF-01 reports the silent withhold. The claim that the crossed cells raise the blocker `reversal` is pinned by an existing test (test_ratio_pipeline.py); I did not re-run it separately beyond the whole suite.
+  * The new refinement entries rest on the Limits paragraphs of T07, T11, T12 and T14 and on reading decompose.py, quality.py, computed_table.py and gates.py; I did not construct a new run for each.
+  * check_deps.py reports 40, the count the lead recorded after F4 (no import changed; the only code-block change is a comment). work/check_modifies.py raised an IndexError when run with no argument, so I did not use it (no modifies_existing changed). The gate and the replay were not run (the lead's).
+  * The recorded outputs that this group makes false: none (no test, count or run changed). check_headers.py was not needed (parameters.py is not a derived file).
+  * The session title was not changed to done: this is group F22 of a multi-group workflow and the session's task is not complete.
+--- notes_for_later_tasks
+  * Group FD (writes Q-ZERO and Q-REV): after the two questions exist, append 'The owner decides: {q('zero')}' / '{q('rev')}' (the helper q('key') of refinements() in assembly/parts_close.py) to the entries 'A day with no denominator in a rate series' and 'The reversal of a ratio split', and drop the sentence 'This reading is the plan's own and has not been confirmed with the owner' from the second once the question says so.
+  * Any later edit of the T25 Limit must keep its start 'At the cut line the rules <list> have no code, and `diagnosis.json` still lists D1 to D<n> as verified': assembly/parts_front.py _cut_gap reads it with a regular expression (the build fails otherwise).
+  * Amendment 2 (AM_PLAIN 'modules' in parts_close.py) now counts the module files whose first line is '# Origin:' in the built tree and names the one that has none; it raises unless exactly one of the eight lacks the header, so a header added to readers/docx.py (or removed from another module) stops the build until the sentence is looked at.
+  * The refinement 'The `parameters` family' takes its count of entries from the built parameters.py (ast), so a change of PARAMETERS is followed by the text; final.json's record of it still says 20 (typed).
+  * Sections carry no typed amendment numbers; T28 names its amendment by title, so a renumbering of section 14 of the scratch contract does not make it false.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/parameters.py (comment only)
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T03.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T07.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T15.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T23.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T23.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T25.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T25.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T28.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T33.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/final.json (spec_refinements only)
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/installed/2026-12-03-analyst-iv-diagnose-replayable-plan.md (generated by assemble.sh)
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F22.log
+  * before-copies: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/patches/fixd-F22/before/; scripts and the citation verifier: /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixd-F22/
+--- tests_added_or_changed
+--- mutations
+  * {"task": "T03", "change": "the code comment of parameters.py put back to the old words ('retention.lag_days, retention.ages and the interval levels are not entries')", "caught_by": "nothing: it is a comment and no test reads it (the plan text of the refinement and the section are what carry the reason)", "caught": false}
+  * {"task": "T07", "change": "build guard of Amendment 2 (parts_close.amendments_text): the test for an origin header forced to True, so that all eight modules count as derived", "caught_by": "bash assemble.sh exit 1: ValueError \"amendment 'modules' says one module has no origin header; the built tree has []\"", "caught": true}
+  * {"task": "T25", "change": "the Limit reworded so that it no longer reads 'At the cut line the rules ... have no code, and `diagnosis.json` still lists D1 to D19 as verified' (my first wording)", "caught_by": "bash assemble.sh exit 1: parts_front._cut_gap ValueError 'T25 no longer says which rules have no code at the cut line' (happened for real while editing, then fixed)", "caught": true}
+====================================================================================================
+GROUP F23
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: not run: no change under the sandbox
+FINDING NEWC1-02 / NEWCOMER3-05 / CIT-07 [fixed]: The Index Depends-on column and each task's own **Depends on.** line now name the same set of tasks. final.json depends_on was completed for 23 tasks (T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T31, T36; before-copy in work/patches/fixd-F23/final.json.before). T28 and T30 already had T26 and T19 in final.json, so their prose Depends lines were edited instead, by hand in both .md and .tpl.md. assembly/lint_document.py check_row now compares the set of T-ids in the section's Depends line (ranges Tnn to Tmm expanded, self removed) with the index row and blocks on a difference (kind rows). Four mutants were all refused, one by this check. front-index.md says the two lists are equal and that the assembly checks it.
+FINDING NEWC1-04 [fixed]: front-review.md has a new paragraph 'Quoted twice' with three generated marks (superseded_percent, superseded_lines, quoted_lines): 51 percent, 59,824 of 116,480 lines on this tree. It says the last block of a path counts and that the task that modifies a file says in prose what changed. The brief's 53,993 of 108,111 were older counts; the marks are computed by the build (parts_front.review, new helper _superseded_lines). The tool-made 'changed lines +N -M' footers under re-quotes are the accepted remainder and are not built.
+FINDING NEWC1-05 [fixed]: Step 5 of T00 to T17 ends its first line with 'They were tried on the earlier base and were not repeated on this code.' (T01-T08, T11-T15) or '..., and only some of them were repeated on this code.' (T00, T09, T10, T16, T17), taken from the Tried on column of the mutation table. lint_document now checks that Step 5 agrees with that column for every task (check_earlier_base): three mutants (clause removed from T05, clause added to T18, wrong clause on T09) were refused.
+FINDING NEWC1-06 [fixed]: T10 Why no longer says 'the first command that works': it says no step of the task types the command, test_the_case_through_the_command runs the same command through main on the files of the case, and the typed demo is the README's, written in T37.
+FINDING NEWC1-07 / NEWCOMER3-08 [fixed]: Glossary: Mapping row added (the header block of diagnosis.md, the JSON key, and the model stage named mapping in the attempts log and as the replay key, which is slice 1's name; the Premise row points to it). Retention words (D10/D19, tests/data/rules/retention_words.json) and lifecycle words (the forms of tests/data/forms/retention_refused.json, T32) get their own row. Writers row added and 'authors' replaced by 'writers' in front-review.md and close-not-verified.md. Layer is now 'a build batch'. The file name of retention_words.json was not changed.
+FINDING NEWC1-08 [fixed]: Glossary row Reference papers with locators (Adtributor NSDI 2014, Tables 2 to 4 and Equation 4; Das Gupta P23-186, 1993, Example 5.1 and Examples 2.1 to 2.3) and which values match a printed figure. T11 Why no longer says 'held to outside figures': it says held to a published figure where the plan has one. While checking I found T06 claimed a comparison with the paper's printed tables that its own record denies; T06 was corrected to say the vectors were typed from planning notes that cite the tables and checked against the formula only.
+FINDING NEWC1-11 [fixed]: The Base paragraph now says the plan must be committed on a branch that already holds 07c17df (branch from origin/main). The glossary-front box sentence says the same in fewer words (owner box 1100-word limit held).
+FINDING NEWC1-13 [fixed]: T07 Limits: the repeated clause was already single (removed earlier by group F22, not edited here). T02: double comma removed. front-executor.md says once how quoted tracebacks are shortened (interpreter import-machinery lines left out or given with the usual system path; project-file lines and the error must match).
+FINDING NEW2-04 [fixed]: T24 Why names the riders (escaping, never written through, the window_before guard); the Step 5 headline reads '73 of the 77 were refused by a test of this task; the 4 changes of window_before ... are refused by the row no_window_before_the_base that T25 adds to tests/test_cli.py'. T24.md and T24.tpl.md hand-edited to agree (the MUTATIONS marker line in the template is a literal line). The title and Index title were not changed, to avoid a heading, anchor and final.json cascade.
+FINDING NEW2-05 [fixed]: T25 Limits (md and tpl): new bullet says the messages of this step name --retention FILE and --changelog without them being flags yet; --changelog is made in T27 and --retention in T34.
+FINDING NEW2-10 [fixed]: See NEWC1-07: Writers glossary row and 'authors' replaced by 'writers' (two places in front-review.md, one in close-not-verified.md).
+FINDING NEWCOMER3-07 [fixed]: T36 (tpl and installed, re-expanded and compared byte for byte afterwards) says the two commands that begin with '$ ' are typed like any other command and are the evidence of the deletion, and the rest of the step is a record. front-executor.md Step 5 sentence says the same in general.
+FINDING DER-01 [fixed]: Text fixed; the owner's decision on branch shape still stands. The Base paragraph says the plan must be committed on a branch that holds 07c17df and gives the steps tried, in a throwaway worktree: git merge 07c17df stops with an add/add conflict only in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md; git checkout --theirs on that file, git add, git commit finish it; the merge brings in slice 1's plan analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md (44,551 lines), which main does not hold, so git rm and commit; then base ok prints. The T00 CI patch applies on either base; the T37 README patch fails before the merge (patch failed: README.md:11) and passes git apply --check after it. git fetch origin main is named and marked not tried.
+FINDING CIT-09 [fixed]: close-evidence.md, under Verification evidence: the build notes and the planning record are kept outside the repository and are not part of this plan, and the figures taken from them (review counts, which tasks were tried on the earlier base, the owner's recorded answers) cannot be re-checked from it.
+--- tasks_touched
+  * T00
+  * T01
+  * T02
+  * T03
+  * T04
+  * T05
+  * T06
+  * T08
+  * T09
+  * T10
+  * T11
+  * T12
+  * T13
+  * T14
+  * T15
+  * T16
+  * T17
+  * T24
+  * T25
+  * T28
+  * T30
+  * T36
+  * final.json depends_on of T05-T25, T31, T36
+--- sections_regenerated
+  * T36 (re-expanded from T36.tpl.md; embed exit 0; a second expansion after the last sentence refinement compared byte for byte equal to sections/T36.md)
+--- contract_changes
+--- final_json_notes
+  * final.json depends_on edited as the brief says for T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T31, T36 so that each equals the set of tasks named in the task's own Depends on line (before-copy: work/patches/fixd-F23/final.json.before; format json.dumps(indent=1, ensure_ascii=False), no final newline, round trip asserted; check_final 0 errors, layer rule held).
+  * T28 and T30: final.json depends_on unchanged (they already listed T26 and T19); their prose Depends lines gained T26 and T19, by hand in .md and .tpl.md.
+  * No change to modifies_existing or titles; check_modifies reports 0 problems.
+--- cuts
+  * tool-made 'changed lines +N -M' footers under re-quotes: not built (accepted remainder, said in How to review)
+  * title of T24 and Index title not changed to name the riders (named in the Why instead, avoiding a heading and anchor cascade)
+  * no test or helper added to the sandbox; the plan lint gained two checks (Depends-on equality, Step 5 agreeing with the Tried on column), each shown refused by a mutant
+--- unverified
+  * Replay and gate were not run (as the brief says). The text edits touch no recorded output, but the lead's replay is the proof of that.
+  * DER-01 recovery steps were tried in a throwaway worktree of the planning clone's history (HEAD 0f35ba6 plus git merge 07c17df), not on the real branch the owner will use; the claim that the merge brings back slice 1's plan and that git rm clears it comes from that trial. git fetch origin main was not tried. Whether main ever deleted slice 1's plan was not found in 07c17df's history, so the text says only that main does not hold it.
+  * Reference papers: neither paper could be read by the plan's writers. The Adtributor vectors are checked against the printed formula only (T06 text corrected to match its record), not against Tables 2 to 4. Das Gupta outputs were recomputed with exact fractions and agree with the print as T11 Limits say, but the inputs were not compared with the printed ones. The Wilson literals equal scipy.stats.binomtest(...).proportion_ci(method='wilson'); scipy has no Newcombe interval, so the Newcombe ends were recomputed by a separate decimal script that uses scipy's z, not by a library routine. Those scripts are not part of the plan.
+  * Superseded-lines share (51 percent, 59,824 of 116,480) is computed by parts_front._superseded_lines from the sections; the brief's 53,993 of 108,111 came from an older tree. I did not compare it with an independent count.
+  * work/check_deps.py still reports 40 missing, the known baseline; I did not examine whether any of the 40 changed identity.
+  * Committed contract text: none contradicted by these edits; the design and the contract were not read line by line against the new glossary rows.
+--- notes_for_later_tasks
+  * T24 Step 5 headline in sections/T24.md and the stand-in line in sections/T24.tpl.md are literal (73 of 77, and the 4 changes of window_before refused by T25's row no_window_before_the_base); do not re-expand T24.tpl.md over them. work/T24/mutations.json is unchanged at 77 entries, all caught, so plan-wide mutation totals are untouched. A note is in status/T24.result.json.
+  * T25: its messages name --retention and --changelog before those flags exist (T34 and T27); noted in status/T25.result.json and in T25 Limits.
+  * assembly/lint_document.py now has check_earlier_base: if the Tried on column of the mutation table or the Step 5 wording of T00-T17 changes, the two must be changed together. Any new task section must keep a **Depends on.** line whose T-ids equal final.json depends_on.
+  * parts_front.review() now registers superseded_lines, superseded_percent and quoted_lines; the glossary build allows the citation numbers of the two reference papers (allow list in parts_front.glossary).
+--- files_changed
+  * sections/T00.md
+  * sections/T01.md
+  * sections/T02.md
+  * sections/T03.md
+  * sections/T04.md
+  * sections/T05.md
+  * sections/T06.md
+  * sections/T07.md (not edited: already single)
+  * sections/T08.md
+  * sections/T09.md
+  * sections/T10.md
+  * sections/T11.md
+  * sections/T12.md
+  * sections/T13.md
+  * sections/T14.md
+  * sections/T15.md
+  * sections/T16.md
+  * sections/T17.md
+  * sections/T24.md
+  * sections/T24.tpl.md
+  * sections/T25.md
+  * sections/T25.tpl.md
+  * sections/T28.md
+  * sections/T28.tpl.md
+  * sections/T30.md
+  * sections/T30.tpl.md
+  * sections/T36.md
+  * sections/T36.tpl.md
+  * final.json
+  * status/T24.result.json
+  * status/T25.result.json
+  * status/fixd-F23.log
+  * assembly/parts_front.py
+  * assembly/lint_document.py
+  * assembly/templates/front-glossary.md
+  * assembly/templates/front-executor.md
+  * assembly/templates/front-review.md
+  * assembly/templates/front-index.md
+  * assembly/templates/close-not-verified.md
+  * assembly/templates/close-evidence.md
+  * work/fixd-F23/ (helper scripts, backups in work/patches/fixd-F23/)
+--- tests_added_or_changed
+--- mutations
+  * {"task": "T28", "change": "removed T26 from the section's Depends on line (index still lists it)", "caught_by": "lint_document rows: 'the index lists [T26] that the section's Depends on line does not name'", "caught": true}
+  * {"task": "T05", "change": "removed the 'tried on the earlier base' sentence from Step 5", "caught_by": "lint_document earlier: table says 'earlier base' and Step 5 does not", "caught": true}
+  * {"task": "T18", "change": "added 'They were tried on the earlier base.' to Step 5 of a task built in this plan", "caught_by": "lint_document earlier: table says 'its own build' and Step 5 says 'earlier base'", "caught": true}
+  * {"task": "T09", "change": "changed 'only some of them were repeated' to 'were not repeated' for a task the table marks 'some repeated here'", "caught_by": "lint_document earlier: Step 5 does not agree on what was repeated", "caught": true}
+====================================================================================================
+GROUP FD
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 174.16s (0:02:54) (whole suite, run once after the README edit; output in P2/work/fixd-FD/suite.txt); ruff check src tests: All checks passed; src/ and tests/ byte-identical to their state before the group (only the sandbox README changed)
+FINDING COV-02 [cut]: Recorded in T35 Limits (T35.md and T35.tpl.md, by hand, same bullet in both) and as a new refinement of the design spec: R entry 'The twelve generators of planted causes' in assembly/parts_close.py plus entry 27 of spec_refinements in final.json (26 to 27). States that no test asserts a retention drop offers only predicts none and break_location_by_age beyond tests/test_hypotheses.py (rows of the cause table); appended unverified item in status/T35.result.json.
+FINDING MIN-06 [cut]: Recorded as a T14 Limits bullet (T14.md, plain Markdown, no template) and an appended unverified item in status/T14.result.json: gates._range early return, base_window_unusual=False changed to True survives the nine covering test files, probably equivalent (nothing reads the field on that path). DEVIATION from the brief's 'T08 Step 5 list': T08 builds tables.py, not gates._range (first built in T14, last quote T35), and Step 5 and mutations.json of T00-T17 must not be edited, so the Limits of T14 carry it.
+FINDING VER1-05 [cut]: Q6 (closed_lists) Why now holds the one-sided hole (13 of 14 rise-as-fall phrasings pass on the current tree, 8 of 8 fall-as-rise refused) and the cheapest closed fix (refuse the fall lemmas and their noun and adjective forms beside an unsigned figure cited against a positive change); Option 3 and Meanwhile extended, recommended option and Built unchanged. Also in close-not-verified.md word-list bullet, T20 Limits (md and tpl) and an appended T20 unverified item.
+FINDING VER1-11 [cut]: Q6 Why adds the class 'basis and calendar words' (8 of 8 phrasings pass; window.basis can be cited) with the cheapest closed fix (a small class needing a cited window.basis entry). Same limit places as VER1-05 (T20 bullet in both files, close-not-verified word-list bullet, T20 unverified item).
+FINDING GAPS-11 [cut]: Q6 Why adds the classes that contradict a printed figure (excludes zero beside an interval holding 0, includes zero beside -3.92 to -0.24, 'so nothing changed in what players do', 'just a mix effect') and the cheapest guard (refuse zero, sampling error and chance when the sentence cites the newcombe entries, unless in the registered phrase); also named in the close-not-verified word-list bullet.
+FINDING VER1-13 [cut]: Q4 (words) Why and Example extended: 10 of 10 definition-word variants pass (paying players, stickiness, engagement, measured on purchases); cheapest closed rule: a sentence that declares a retention metric holds `install` once. Recommended option and Built unchanged.
+FINDING VERB2-10 [cut]: Q4 (words) Why extended with the grain, period and population words, the critique's 14 of 19 and 19 of 21 and a re-try of a smaller sample on the current tree (all passed), and the cheapest rule: when 'retention' is written, the metric name 'D<n> retention of installs' stands verbatim.
+FINDING VERB2-08 [cut]: Contract line 435 (section 8.4): new subsection 'Wording of the committed contract that the plan leaves as it is' in close-not-verified.md with the proposed wording and 'The plan builds the committed text'; T20 Limits (md and tpl) lists the passing forms (since as a reason, after, following, afterwards, subsequently with a date elsewhere; afterward passes with no date, afterwards refused; because refused) with the checked sentence; appended T20 unverified item. Reproduced on the current tree first.
+FINDING SIGNAL-05 [cut]: Second entry of the new subsection in close-not-verified.md: contract line 256 (section 4.9), proposed 'the 14 days of the pair of windows' without 'on which 4.3 can place an onset', printed '11 of 14' stays (strictly 13 days qualify, 11 of 13), quotation in design 15 noted, the plan builds the committed text.
+FINDING SIGNAL-06 [cut]: Third entry of the new subsection: contract line 168 (section 4.2), proposed wording names the world of the second clause (exchangeable changes with a centre from the earlier n alone: 29.0, 12.2, 9.1, 5.7; independent levels give 26.2, 11.4, 8.6, 5.5); no plan change.
+FINDING VERB2-11 [cut]: Sandbox README bullet 'A person reads the model-written sections' now says the rates are unmeasured on real drafts, that the one count so far is 18 of 18 hand-picked harmless sentences refused, and that the live run measures the rate; line 157 still holds 'unmeasured on real drafts', so T38.readme-grep.txt is unchanged. T37 re-expanded (exit 0), whole suite re-run, appended T37 unverified item (first count on a biased corpus).
+FINDING GAPS-08 [cut]: T29 Limits bullet (T29.md and T29.tpl.md by hand): a premise sentence is not range-gated, D8 names no premise sentence, the premise cause_event part was not built, D18 Pass 1 accepted at every range state, variants with the event outside the quote or fit and cause words refused; appended T29 unverified item.
+FINDING GAPS-10 [cut]: T36 Limits (T36.tpl.md, then re-expanded, exit 0): the D10 dimension word is matched as the column name, case ignored, plural s allowed (regex \bdim s?\b read in verify_binding.py); 'By countries,' for country and 'By device type,' for device_type are refused with 'the sentence names no dimension; write <dim>'. Appended T36 unverified item.
+FINDING RG-10 [cut]: T32 Limits bullet (md and tpl by hand): ruff format --check reports two files (tests/test_parameters.py, tests/test_reasons_step5.py), no format gate by the repository's convention. The stale T32 result item ('three earlier files are unformatted') stays untouched; its CURATED rewording in parts_close.py now says 'on the finished tree ruff format --check reports two files'; the 'What the gate and the suite do not enforce' bullet of close-not-verified.md names the two files and the check command.
+FINDING NEWCOMER3-06 [cut]: Q23 (design_stay): third option 'Delete after an acceptable recorded result, with the follow-up tasks done first', Why sentence and Meanwhile extended; recommended option and Built unchanged. T38 (T38.md and T38.tpl.md by hand) Step 6 now says which order applies until the owner decides (Step 6 runs once the README records the live run whatever the result; follow-up tasks are written against the documents as git keeps them; the third option is the owner's alternative).
+FINDING Q-ADV [fixed]: Q31 (key adv), open, built = option 1 'Accept as a known pass (as built)', recommended option 2 (closed advice list). Linked from close-not-verified.md (new bullet), T29 Limits (md and tpl) and the README. 39 of 66 measured again on the current tree.
+FINDING Q-ROLES [fixed]: Q32 (roles), built option 1 'Disclose only', recommended 2. Linked from close-not-verified.md, T36 Limits (tpl then re-expanded) and the README.
+FINDING Q-KIND [fixed]: Q33 (kind), built option c (as built, 'Keep all three kinds and list the limit'), recommended 'Refuse the two other kinds'. Linked from close-not-verified.md 'Decisions' bullet, T33 Limits (tpl, re-expanded) and README limit 'retention.kind is printed, not read'.
+FINDING Q-PP [fixed]: Q34 (pp), built option 3 'Accept and list the limit', recommended option 2. Linked from close-not-verified.md, T36 Limits and README Limits. Checked on the current tree: -0.020846 (no unit) and -2.08 pp pass, -0.020846 pp refused.
+FINDING Q-ZERO [fixed]: Q35 (zero), built C 'Leave it as built, silent', recommended B (named blocker). Linked from T14 Limits, the refinement 'A day with no denominator in a rate series' (now ends with the question mark) and close-not-verified.md.
+FINDING Q-REV [fixed]: Q36 (rev), built = recommended (option 1, Built: recommended). Glossary split row now says 'in every segment present in both windows, with at least two such segments' with a Q36 link (parts_front.glossary now passes q_rev); the refinement 'The reversal of a ratio split' links it; close-not-verified.md 'Decisions' bullet.
+FINDING Q-CLOSING [fixed]: Q37 (closing), built option 1 'Keep both', recommended 2 (cut after a per-item check); Affects is empty (no task). Linked from the intros of close-not-verified-tasks.md and close-mutation.md.
+FINDING Q-LIVEFAIL [fixed]: Q38 (livefail), built option 1 'Wording only', recommended 3. T38 (md and tpl): the three 'record it whole' rows now say 'record the line whole' and that raw answers are not kept; the sentence after the table says what a status 4 run leaves; T09 Limits bullet; linked from close-not-verified.md.
+FINDING Q-RAW [fixed]: Q39 (raw), built = recommended (option 1). T09 Limits bullet (plain Markdown) and README Limits bullet say diagnosis.json holds the model's raw answers; slice 1's hash is attributed to slice 1's report in its plan tree (no 'digest' exists in main's analyst_iv src).
+--- tasks_touched
+  * T09
+  * T14
+  * T20
+  * T29
+  * T32
+  * T33
+  * T35
+  * T36
+  * T37
+  * T38
+--- sections_regenerated
+  * T33
+  * T36
+  * T37
+--- contract_changes
+  * None applied (the committed contract and design are untouched). Three wordings are recorded as deferred items for the design's owner in the new close-not-verified subsection 'Wording of the committed contract that the plan leaves as it is', each stating 'the plan builds the committed text': line 435 (section 8.4, D6 time words: allow only directly before a held ISO date, read since as a conjunction as refused, add afterward); line 256 (section 4.9: 'the 14 days of the pair of windows', drop 'on which 4.3 can place an onset'; design 15 quotes the count too); line 168 (section 4.2: name the world of the second clause).
+  * If the owner takes the recommended options, the contract would change as the new questions say (8.4 advice list for Q31, parameter table / pp label for Q33 and Q34, a 24th blocker in 9.5 for Q35, the reversal wording in 4.5 and 9.5 for Q36); none is applied.
+--- final_json_notes
+  * spec_refinements grew from 26 to 27 (COV-02 entry appended at the end: spec_text 'Design section 11: the planted causes are twelve generators...', issue, plan_wording); before-copy at P2/work/patches/fixd-FD/final.json; round trip asserted (json.dumps indent=1, ensure_ascii=False, no final newline) before and after; the matching R entry is in assembly/parts_close.py refinements().
+  * No change to modifies_existing or depends_on in final.json is needed: no task gained or lost a file. The new questions' Affects use existing task ids (T09, T11, T14, T19, T22, T23, T29, T33, T34, T36, T38; Q37 has none).
+  * F24 (totals): questions are now 38 not withdrawn (39 with the withdrawn Q18), 27 open, 6 defaults, 4 answered, 1 closed; 16 questions where built differs from recommended; spec_refinements 27; the per-task unverified items total 337 (10 items appended in this group: T09, T14, T20 twice, T29, T32, T33, T35, T36, T37); the owner box is at 1100 words.
+--- cuts
+--- unverified
+  * Facts re-checked by running the critics' reproducers on the current tree at the start of the group (VERB2-07, VERB2-08, VERB2-10, VERB2-11, VER1-05, VER1-11, VER1-13, GATE-03, SIGNAL-02, STAT1-01, DEF-01), not by a test; the README and Limits sentences about them are not read by any check.
+  * SAFE-04, DER-06, DEF-03 and GAPS-10 were verified by reading the code only (repair.py message echoes the violation list uncapped and exit 4 writes nothing; report._attempts_json writes answer, problems and feedback_sent verbatim; decompose.py len(both) >= 2; verify_binding.py regex \b<dim>s?\b). COV-02, MIN-06, GAPS-08 and RG-10 are taken from the findings' evidence and were not re-run (MIN-06: the mutant survives nine test files per the finding).
+  * The claim that slice 1 wrote a hash of a withheld answer rests on the finding DER-06 (slice 1's plan tree, '_hidden/_digest'); main's analyst_iv src holds no 'digest', so the plan says 'the report of slice 1, in its plan tree'.
+  * The false-reject count (18 of 18 refused) is a first count on a hand-picked, biased corpus; the 14 of 19 and 19 of 21 in Q4 are the critique's counts, and only a smaller sample (7 grain, 6 population variants) was re-tried here; the 13 of 14 and 8 of 8 (VER1-05) and 8 of 8 (VER1-11) were counted on the current tree by the reproducers.
+  * Recorded outputs were not replayed: T37's re-expansion ran its three shell checks (exit 0, output unchanged apart from the README text); T38's README grep output is unchanged (lines 12, 151, 157 did not move), but T38 as a whole, T09, T14, T20, T29, T32, T35 prose edits were not replayed. The lead's replay is still needed.
+  * The owner box is exactly at its limit (1100 words, limit 1100) after the 7 new links; three words were taken out of the question head in parts_front.py ('with costs'). Any added word fails the lint.
+  * check_deps still reports 40 missing (the known 40, no new hit). check_sections --latest-per-file reports 0 problems with 115 superseded quotes, assemble's own count is 114 (the flag differs; the value is the same as before this group).
+  * The chat title was NOT renamed with the done prefix: this is a workflow subagent whose parent session has the other groups of the job (F24 and the replay) still open, so the whole task is not complete; the lead or user should run /rename when the whole job is done.
+--- notes_for_later_tasks
+  * Question numbers: Q31 adv, Q32 roles, Q33 kind, Q34 pp, Q35 zero, Q36 rev, Q37 closing, Q38 livefail, Q39 raw (position in close-questions.md; Q18 stays withdrawn in place). Task Limits cite them as 'owner question Q<n>' in plain text; marks are only possible in the assembly templates.
+  * A mark {{q_<key>}} in a template other than the questions and not-verified ones needs its value passed by the part builder (glossary now passes q_rev in parts_front.py).
+  * Typed numbers in templates must be in backticks, marks or a reference ('section 4.9', 'design 11'); finding ids such as `GATE-03` must be in backticks too.
+  * T33, T36 and T37 are safe to re-expand (0 differing blocks); embed.py needs the PLAN_* environment variables (PLAN_SANDBOX etc.).
+  * The README of the sandbox changed (bullet on the false-reject count, new 'Advice and the roles of figures' bullet in What is not verified, three bullets in Limits for retention.kind, pp and raw answers); README lines 12, 151 and 157 did not move, and T37 quotes it whole. A README edit before line 157 would require regenerating T38.readme-grep.txt.
+  * The CURATED rewording of T32 item 3 in parts_close.py now reads '(on the finished tree `ruff format --check` reports two files)'; its key (index and sha1 of the original text) is unchanged.
+  * MIN-06 sits in T14's Limits and unverified list, not T08's; T14's Step 5 and mutations.json were not edited.
+  * Nothing was committed; before-copies of every edited file are in P2/work/patches/fixd-FD/ and the journal is P2/status/fixd-FD.log.
+--- files_changed
+  * P2/assembly/templates/close-questions.md
+  * P2/assembly/templates/close-not-verified.md
+  * P2/assembly/templates/close-not-verified-tasks.md
+  * P2/assembly/templates/close-mutation.md
+  * P2/assembly/templates/front-glossary.md
+  * P2/assembly/parts_close.py
+  * P2/assembly/parts_front.py
+  * P2/assembly/data/owner_questions.json (rewritten by the build: 39 entries, Q31 to Q39)
+  * P2/final.json
+  * P2/sections/T09.md
+  * P2/sections/T14.md
+  * P2/sections/T20.md
+  * P2/sections/T20.tpl.md
+  * P2/sections/T29.md
+  * P2/sections/T29.tpl.md
+  * P2/sections/T32.md
+  * P2/sections/T32.tpl.md
+  * P2/sections/T33.md
+  * P2/sections/T33.tpl.md
+  * P2/sections/T35.md
+  * P2/sections/T35.tpl.md
+  * P2/sections/T36.md
+  * P2/sections/T36.tpl.md
+  * P2/sections/T37.md
+  * P2/sections/T38.md
+  * P2/sections/T38.tpl.md
+  * P2/status/T09.result.json
+  * P2/status/T14.result.json
+  * P2/status/T20.result.json
+  * P2/status/T29.result.json
+  * P2/status/T32.result.json
+  * P2/status/T33.result.json
+  * P2/status/T35.result.json
+  * P2/status/T36.result.json
+  * P2/status/T37.result.json
+  * P2/sandbox2/analyst-iv-diagnose/README.md
+  * P2/status/fixd-FD.log
+  * P2/work/fixd-FD/suite.txt
+  * P2/work/patches/fixd-FD/ (before-copies of every file above)
+--- tests_added_or_changed
+--- mutations
+FAILED: []

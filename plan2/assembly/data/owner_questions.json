@@ -2,21 +2,12 @@
   {
     "id": "Q1",
     "heading": "Q1. Which count of example sentences is the contract's own, 165 or 164?",
-    "summary": "The contract says 165 example sentences are run; the plan finds 164 in its tables and builds 164.",
-    "status": "open",
-    "answer": null,
-    "recommended": "Count 164 and correct the contract",
-    "built": "Count 164 and correct the contract",
-    "options": [
-      {
-        "label": "Count 164 and correct the contract",
-        "effect": "The plan stands as built. T36 and T37 state 164; the contract and the design each get one edit."
-      },
-      {
-        "label": "Name the missing example",
-        "effect": "The owner gives the sentence, its rule and its verdict; T36 adds one row to the rule files, and the counts that the completeness test asserts, the README of T37 and the text of the plan change with it."
-      }
-    ],
+    "summary": "The contract says 165 example sentences are run; its tables give 164, and the plan builds 164.",
+    "status": "closed",
+    "answer": "Count 164. The contract's statement of its count (in its first section) and the three statements of 165 in the design are corrected in their next revision. No sentence is missing and none is added.",
+    "recommended": "",
+    "built": "",
+    "options": [],
     "affects": [
       "T36",
       "T37"
@@ -38,7 +29,7 @@
       },
       {
         "label": "D8 wins",
-        "effect": "The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of the first question may move with it, and T36 changes `verify_claims.py` and its rows."
+        "effect": "The phrase needs a range entry everywhere. The D19 Pass example can no longer pass as written, so one contract example changes or goes, the count of example sentences may move with it, and T36 changes `verify_claims.py` and its rows."
       }
     ],
     "affects": [
@@ -61,7 +52,7 @@
       },
       {
         "label": "Accept those the owner names and take the contract's wording for the rest",
-        "effect": "Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of the first question may move."
+        "effect": "Each reading that is taken back is one rule edit in `verify_binding.py` or `verify_claims.py` of T36, with its rows and mutations; the count of example sentences may move."
       }
     ],
     "affects": [
@@ -126,10 +117,10 @@
   {
     "id": "Q6",
     "heading": "Q6. Do the closed word lists stay closed?",
-    "summary": "The word lists are closed by design; the reviews found classes of wording that pass them.",
+    "summary": "The word lists are closed by design; the reviews found classes of wording that pass them, among them inflected and hedged forms of listed causal words.",
     "status": "open",
     "answer": null,
-    "recommended": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
+    "recommended": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
     "built": "Keep the lists closed and add the known classes to the contract's list of known passes (as built)",
     "options": [
       {
@@ -137,8 +128,12 @@
         "effect": "No code. The owner reads the classes and knows what the checks do not catch."
       },
       {
+        "label": "Keep the other lists closed, write out the inflections of the listed causal words and let the multiword causal phrases take up to two filler words",
+        "effect": "Each inflection is a row of the forms data and an edit of the list, and the filler rule is an edit of how a phrase is matched; it refuses the sentences of the class above and also refuses an honest sentence in which the words of a phrase happen to meet with up to two words between them, at a rate that is unmeasured until the live run."
+      },
+      {
         "label": "Widen the lists now",
-        "effect": "Each word or class is a row of the forms data and a rule edit; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run."
+        "effect": "Each word or class is a row of the forms data and a rule edit, the three cheapest closed fixes above among them; every word that is added can refuse a correct sentence, and the rate at which it does is unmeasured until the live run."
       }
     ],
     "affects": [
@@ -146,7 +141,7 @@
       "T36",
       "T38"
     ],
-    "source": "build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g)."
+    "source": "build notes, known passes found by the review of T18 to T25; build contract amendments on that review and on the fix run for T33 to T37 (item g); the critique of the whole plan (inflected and hedged forms)."
   },
   {
     "id": "Q7",
@@ -215,7 +210,7 @@
       },
       {
         "label": "Change the cap (the owner names the number)",
-        "effect": "One constant; the time depends on the number of values, so a larger cap needs a measured time first."
+        "effect": "One constant; the time of a refusal and of the longest accepted run depend on the number of values, so a larger cap needs a measured time first."
       },
       {
         "label": "Make the Word reader refuse a file that holds a part it does not read",
@@ -279,19 +274,19 @@
   {
     "id": "Q12",
     "heading": "Q12. Must kind `acts` be tied to the action `product_action`?",
-    "summary": "The contract gives the action `product_action` the kind `acts`; no check enforces the tie.",
+    "summary": "The contract gives the action `product_action` the kind `acts`; the checks enforce the tie in one direction only.",
     "status": "open",
     "answer": null,
-    "recommended": "Refuse both mismatches",
-    "built": "Leave the kind and the action independent (as built)",
+    "recommended": "Refuse the other mismatch",
+    "built": "Leave the kind and the action independent in that direction (as built)",
     "options": [
       {
-        "label": "Refuse both mismatches",
-        "effect": "One rule in `verify_binding.py` and its rows, with the table of the typed fields that each kind may fill, which the plan does not carry; the test above needs another way to build its case."
+        "label": "Refuse the other mismatch",
+        "effect": "One line in `verify_reasons.py` that refuses kind `acts` with any action but `product_action` as D16, one Fail row in `tests/data/rules/reasons.json`, and a change of the test above, which needs another way to build its case."
       },
       {
-        "label": "Leave the kind and the action independent (as built)",
-        "effect": "The notice is keyed on the action, so no unlabelled product action can print; the kind `acts` has no other use in the checks."
+        "label": "Leave the kind and the action independent in that direction (as built)",
+        "effect": "The notice is keyed on the action, so no unlabelled product action can print; a data request tagged `acts` carries a wrong tag and nothing more."
       }
     ],
     "affects": [
@@ -430,21 +425,12 @@
   {
     "id": "Q18",
     "heading": "Q18. Is the smallest p printed half up everywhere?",
-    "summary": "`p_min` prints with four decimals, rounded half to even, in every place that prints it; the ledger entry rounds half up.",
-    "status": "open",
-    "answer": null,
-    "recommended": "Print half up in every place",
-    "built": "Leave it and record it under the limits (as built)",
-    "options": [
-      {
-        "label": "Leave it and record it under the limits (as built)",
-        "effect": "A gate line and an entry can differ in the last digit for an exact half."
-      },
-      {
-        "label": "Print half up in every place",
-        "effect": "One rounding helper and a call in each place, with the rows of the tasks that pin the printed gate lines."
-      }
-    ],
+    "summary": "Withdrawn: the gate lines print the smallest p as the entry holds it, so the two never differ.",
+    "status": "withdrawn",
+    "answer": "The question assumed that the gate lines round the smallest p half to even and the ledger entry half up, so that an exact half such as `1/32` (after `31` earlier changes) prints `0.0312` in one and `0.0313` in the other. They do not differ, and nothing is built.",
+    "recommended": "",
+    "built": "",
+    "options": [],
     "affects": [
       "T23",
       "T35"
@@ -563,6 +549,10 @@
       {
         "label": "Delete at the merge of the built tasks",
         "effect": "The plan stays but every contract reference in it is dead until the live run, and the live-run task must be read against the history."
+      },
+      {
+        "label": "Delete after an acceptable recorded result, with the follow-up tasks done first",
+        "effect": "The documents stay through every bad result and every follow-up task, so those tasks can use the contract's rows; the closing step of T38 waits for a result that the owner accepts, and the repository carries three documents for as long as that takes."
       }
     ],
     "affects": [
@@ -598,19 +588,19 @@
   {
     "id": "Q25",
     "heading": "Q25. Do two gate texts keep the reference `(9.1)`?",
-    "summary": "The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the design is deleted.",
+    "summary": "The two texts that print `(9.1)` are printed as the contract writes them, and lose the reference when the contract and the design are deleted.",
     "status": "default",
-    "answer": "Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the design.",
-    "recommended": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
-    "built": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+    "answer": "Print both as the contract writes them; drop ` (9.1)` in the commit that deletes the contract and the design.",
+    "recommended": "Print both as the contract writes them, drop ` (9.1)` when the contract and the design are deleted",
+    "built": "Print both as the contract writes them, drop ` (9.1)` when the contract and the design are deleted",
     "options": [
       {
-        "label": "Print both as the contract writes them, drop ` (9.1)` when the design is deleted",
+        "label": "Print both as the contract writes them, drop ` (9.1)` when the contract and the design are deleted",
         "effect": "The texts match the contract's fixtures until the live run is recorded; the closing step of T38 removes the reference from the two texts and from the tests of T28 and T35, one edit in the module that prints them and one in each test."
       },
       {
         "label": "Drop ` (9.1)` now",
-        "effect": "No committed text cites a design section at any time; the two texts and their tests differ from the contract's gate lines by those five characters."
+        "effect": "No committed text cites a contract section at any time; the two texts and their tests differ from the contract's gate lines by those six characters (the space and `(9.1)`)."
       }
     ],
     "affects": [
@@ -700,5 +690,241 @@
       "T38"
     ],
     "source": "owner decisions list."
+  },
+  {
+    "id": "Q31",
+    "heading": "Q31. Should advice written outside a free-text action (revert, roll back, should) be refused?",
+    "summary": "Product advice worded as an observation passes every check, because the product-action gate keys on the typed action field.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Refuse a closed list of advice words outside a free-text action",
+    "built": "Accept as a known pass (as built)",
+    "options": [
+      {
+        "label": "Accept as a known pass (as built)",
+        "effect": "Nothing is built. The class is listed with its examples under what is not verified, and the design's owner may add it to contract 8.8. A reader has to take every sentence as possible advice; the gate protects less than design 15 already says."
+      },
+      {
+        "label": "Refuse a closed list of advice words outside a free-text action",
+        "effect": "A data edit to contract 8.4 by the design's owner (recommend, suggest, advise, should, must, consider, revert, roll back, rollback, undo, pull, restore, stop, pause, disable, switch off, ship, hold off), a parametrized set of rows and the each-form test; every product action then goes through a typed `run_check` or a free-text action. Descriptive uses (\"the app stopped\") are refused too, at a rate that is unmeasured until the live run; paraphrases outside the list stay open and go to contract 8.8."
+      },
+      {
+        "label": "Tie each other action to a registered sentence frame",
+        "effect": "Closes the class by shape and not by words, as the investigate frame does. Larger: a frame for each of `provide_data`, `monitor`, `rerun_when_complete` and `split_by`, new rows, and more repairs for the model."
+      }
+    ],
+    "affects": [
+      "T23",
+      "T29"
+    ],
+    "source": "build notes, review of the whole plan (findings `GATE-03` and `VERB2-07`, recorded as a question)."
+  },
+  {
+    "id": "Q32",
+    "heading": "Q32. Should the code read which figure plays which role in a sentence?",
+    "summary": "A sentence that swaps the roles of its figures passes, because the checks ask only that some cited entry holds each figure.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Read the roles of the closed forms",
+    "built": "Disclose only (as built)",
+    "options": [
+      {
+        "label": "Disclose only (as built)",
+        "effect": "No code. The class and its examples are listed under what is not verified and noted for the design's owner; the live run cannot show it either."
+      },
+      {
+        "label": "Read the roles of the closed forms",
+        "effect": "A slot reader in `verify_figures` and `verify_binding`, with test rows, for \"from A to B\" and \"to B from A\" against the cited base and current, the figure after \"mix effect of\", \"rate effect of\" and \"change of\", the pair after \"interval\" in order, and \"X% against Y%\" with the window dates in order (the frames already read slots, D13, so the mechanism exists). A model that orders words differently is refused and repaired once more; free wording stays open and is disclosed."
+      },
+      {
+        "label": "Read the roles of the retention forms only",
+        "effect": "The cheapest part and the one that matters for the causal claim (mix against rate): the D10 and D19 window forms. Additive sentences stay disclosed."
+      }
+    ],
+    "affects": [
+      "T19",
+      "T22",
+      "T36"
+    ],
+    "source": "build notes, review of the whole plan (findings `VER1-02`, `VER1-03` and `GATE-06`, recorded as a question)."
+  },
+  {
+    "id": "Q33",
+    "heading": "Q33. What should happen to the header key `retention.kind`, which changes nothing?",
+    "summary": "The key `retention.kind` (`on`, `on_or_after`, `bracket a-b`) is validated and printed in the definition line, and it changes no cell state.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Refuse the two other kinds for a retention headline in this version",
+    "built": "Keep all three kinds and list the limit (as built)",
+    "options": [
+      {
+        "label": "Keep all three kinds and list the limit (as built)",
+        "effect": "No code. The design's owner deletes `.kind` from the cell-state column of the contract's table, and the README and the limits say that the kind is printed, not read. A known silent bias stays; the report prints the kind in its definition line, so a reader is not blind to it."
+      },
+      {
+        "label": "Build it",
+        "effect": "Code in `cohorts.cell_state`, with test rows: with `on_or_after`, a same-age comparison across cohorts of different age is provisional; a bracket's last day is the cohort's end plus `b`. It needs decisions that the design did not take (what \"observable\" means for an open-ended cell), and `on_or_after` tables get no interval and no range."
+      },
+      {
+        "label": "Refuse the two other kinds for a retention headline in this version",
+        "effect": "About three lines and one test row. The contract's three values shrink to one in practice, and an export that uses another kind has to be cut again."
+      }
+    ],
+    "affects": [
+      "T33",
+      "T34"
+    ],
+    "source": "build notes, review of the whole plan (finding `SIGNAL-02`, recorded as a question)."
+  },
+  {
+    "id": "Q34",
+    "heading": "Q34. Should a pp entry be quoted as points or as the fraction it holds?",
+    "summary": "Every pp entry holds a fraction with six decimals under the label \"(percentage points)\", so a figure quoted as it stands is a bare fraction.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep the fraction, label it and say so in the prompt",
+    "built": "Accept and list the limit (as built)",
+    "options": [
+      {
+        "label": "Write pp entries as points (x100)",
+        "effect": "The label, the value and the quote agree: `_CLASSES['pp']` gets scale `100` and the row of `_SHIFT` for `('pp', 'pp')` becomes `0`. It touches the ledger, the heads of the tables, many reference rows and the committed contract's six-decimal pp class."
+      },
+      {
+        "label": "Keep the fraction, label it and say so in the prompt",
+        "effect": "One label string (for example \"fraction; times a hundred = percentage points\") and one prompt sentence: quote a pp entry times a hundred with `pp`, or as it stands with no unit; each with its test rows. The contract's label text changes (an owner edit); the checker's shift rule stays."
+      },
+      {
+        "label": "Accept and list the limit (as built)",
+        "effect": "No change; the live run shows how often the model writes a bare fraction. The median clause of a retention range stays as the entry prints it."
+      }
+    ],
+    "affects": [
+      "T19",
+      "T33",
+      "T36"
+    ],
+    "source": "build notes, review of the whole plan (finding `STAT1-01`, recorded as a question)."
+  },
+  {
+    "id": "Q35",
+    "heading": "Q35. Should a day with no denominator in a rate series withhold the headline's range silently?",
+    "summary": "A rate series with one day of zero denominator (`0/0`) makes the headline range `cannot_be_judged`, and nothing in the report says why.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Withhold as built and say so in a named blocker",
+    "built": "Leave it as built, silent (as built)",
+    "options": [
+      {
+        "label": "Keep the day in the window sums, as contract 4.1 reads",
+        "effect": "The range is computed. A day with no denominator adds nothing to a sum, so weekly windows are unaffected, and the history of a series no longer stops at the first such day."
+      },
+      {
+        "label": "Withhold as built and say so in a named blocker",
+        "effect": "One blocker (for example `range_not_judged`, cleared by \"a table with every day's denominator above zero\"), which is a contract 9.5 edit by the owner (the `24`th blocker), one test with the `0/0` day and one line in the limits of T14; the reader is told why the row is missing."
+      },
+      {
+        "label": "Leave it as built, silent (as built)",
+        "effect": "No change; a reader sees status `ok` and a table with one row fewer."
+      }
+    ],
+    "affects": [
+      "T14"
+    ],
+    "source": "build notes, review of the whole plan (finding `DEF-01`, recorded as a question)."
+  },
+  {
+    "id": "Q36",
+    "heading": "Q36. How is a reversal of a ratio split defined?",
+    "summary": "The code, contract 4.5 and the glossary state the rule of a reversal in three different ways.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep the code's reading and reword the glossary (as built)",
+    "built": "Keep the code's reading and reword the glossary (as built)",
+    "options": [
+      {
+        "label": "Keep the code's reading and reword the glossary (as built)",
+        "effect": "No code change; the glossary says \"in every segment present in both windows, with at least two such segments\", and the design's owner words the contract the same way. A reversal with one segment is vacuous (it needs two groups), and a segment that leaves does not count."
+      },
+      {
+        "label": "Follow the contract to the letter",
+        "effect": "One line in `decompose.py` (drop the minimum of two and test the base denominator only). A segment that leaves counts and a single segment can reverse; rows and the D10 forms change."
+      }
+    ],
+    "affects": [
+      "T11"
+    ],
+    "source": "build notes, review of the whole plan (finding `DEF-03`, recorded as a question)."
+  },
+  {
+    "id": "Q37",
+    "heading": "Q37. Are the closing lists of the limits of each task and of the mutation evidence kept?",
+    "summary": "The closing part \"What each task could not check\" copies the limits of each task, and \"Mutation evidence\" repeats each task's Step 5.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Cut them after a per-item check",
+    "built": "Keep both (as built)",
+    "options": [
+      {
+        "label": "Keep both (as built)",
+        "effect": "No work; a long part to review that says again what the tasks say, with counts that are stale by its own admission."
+      },
+      {
+        "label": "Cut them after a per-item check",
+        "effect": "A script shows that every item of the closing list is present in its task's limits (any that is not is moved there); the subsections of \"What is not verified\" that are not per task and the totals sentence of the mutation table stay, and the two \"How to read\" paragraphs go. About `700` lines less; the script is the evidence for the cut."
+      }
+    ],
+    "affects": [],
+    "source": "build notes, review of the whole plan (finding `MIN-03`, recorded as a question)."
+  },
+  {
+    "id": "Q38",
+    "heading": "Q38. What should a failed live run leave for the owner to record?",
+    "summary": "A live run that stops with exit code `4` (cut-off answer, refusal, wrong structure after the repairs) writes no folder and no log.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Print each raw answer on the error line, escaped and capped",
+    "built": "Wording only: say what can be recorded (as built)",
+    "options": [
+      {
+        "label": "Wording only: say what can be recorded (as built)",
+        "effect": "T38 says what a failed run leaves (the exit code and the messages file, the copy of the error line) and that its raw answers are not kept. The echoed list of violations stays uncapped; a cap is one line in `repair.py` and a test."
+      },
+      {
+        "label": "Write the raw answers to a file under the out folder",
+        "effect": "The out folder has to be created after the paid calls (see [Q20](#q20-should-a-run-check-that---out-can-be-written-before-the-paid-calls)); a second place where provider output and input text land on disk; code and a test."
+      },
+      {
+        "label": "Print each raw answer on the error line, escaped and capped",
+        "effect": "A small change in the message of `repair.py` (each answer escaped by `_controls` and cut at a cap such as `20,000` characters); the run already copies stderr into its messages file, so the record is kept without a new file or folder."
+      }
+    ],
+    "affects": [
+      "T09",
+      "T38"
+    ],
+    "source": "build notes, review of the whole plan (finding `SAFE-04`, recorded as a question)."
+  },
+  {
+    "id": "Q39",
+    "heading": "Q39. May diagnosis.json keep the model's raw answers?",
+    "summary": "`diagnosis.json` holds each attempt's raw answer, its problems and the feedback sent, including sentences about figures that were withheld.",
+    "status": "open",
+    "answer": null,
+    "recommended": "Keep the raw answers and say so (as built)",
+    "built": "Keep the raw answers and say so (as built)",
+    "options": [
+      {
+        "label": "Keep the raw answers and say so (as built)",
+        "effect": "No code. T09's limits and the README say that `diagnosis.json` holds unverified model text; the JSON can hold figures that are not results, and it is the only record of what the model said."
+      },
+      {
+        "label": "Store a hash of a withheld answer, as slice 1's report did",
+        "effect": "A few lines and a test: when any entry is withheld, the response and the feedback are stored as a hash and not as text. The evidence of a failed answer is lost exactly when it is wanted (see [Q38](#q38-what-should-a-failed-live-run-leave-for-the-owner-to-record))."
+      }
+    ],
+    "affects": [
+      "T09"
+    ],
+    "source": "build notes, review of the whole plan (finding `DER-06`, recorded as a question)."
   }
 ]

@@ -123,8 +123,6 @@ add("../README.md: drop the trailing slash of the link target in the table row",
 
 add("README.md: change the status from `The live run has not happened` to `The live run has happened`",
     None, lambda: readme(sub("**The live run has not happened.**", "**The live run has happened.**")))
-add("README.md: change the count of tests in the status line (4,136 to 400)",
-    None, lambda: readme(sub("(4,136 tests pass)", "(400 tests pass)")))
 
 only = sys.argv[1:] 
 results = []

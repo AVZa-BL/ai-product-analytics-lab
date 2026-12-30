@@ -1,0 +1,38 @@
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: drop `text_block` from the list of names imported from analyst_iv.proposers
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: add a name the code does not import (`Usage`) to the list of analyst_iv.proposers
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: write the module of the eight names as analyst_iv.documents
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: delete the line `analyst_iv: __version__`
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: misspell `ReplayProposer` as `ReplayProposers` in the list
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  README.md: list `__version__` under analyst_iv.proposers instead of analyst_iv
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  src/report.py: import a tenth name from slice 1 (`from analyst_iv.ledger import Ledger`)
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  src/repair.py: stop importing `text_block` from analyst_iv.proposers
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  src/cli.py: a star import from analyst_iv.proposers
+OK  {'c1': 1, 'c2': 0, 'c3': 0}  src/cli.py: import a name of a submodule of slice 1 as a name (`from analyst_iv import proposers`)
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `interrupted time series` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `difference in differences` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `synthetic control` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `structural time series (CausalImpact)` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `STL and control charts` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `weekday-matched band with backtest coverage` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `step against the weekday baseline` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `Holm and Benjamini-Hochberg` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `annual seasonality and holidays` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `tracking and bot audits` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `break location by install day` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `history-based dispersion check` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `last-day-shape check` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `Kaplan-Meier` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: delete the bullet that names `rollback, holdout or ramp` from Named and never computed
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: rename the heading `Named and never computed` to `Methods left out`
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: move the bullet `Kaplan-Meier` out of Named and never computed into Limits
+OK  {'c1': 0, 'c2': 1, 'c3': 0}  README.md: write `Kaplan-Meier` as `Kaplan Meier`
+OK  {'c1': 0, 'c2': 0, 'c3': 0}  README.md: write `Holm and Benjamini-Hochberg` in lower case
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: delete the table row of analyst-iv-diagnose
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: take the README link of analyst-iv-diagnose out of the sentence that lists the READMEs
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: delete the clause on analyst-iv-diagnose from the bullet on how the projects depend on each other
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: misspell the folder in the table row (`analyst-iv-diagnosis/`)
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: write the README link as analyst-iv-diagnose/readme.md
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: say that analyst-iv-diagnose builds on `referee/` instead of `analyst-iv/`
+OK  {'c1': 0, 'c2': 0, 'c3': 1}  ../README.md: drop the trailing slash of the link target in the table row
+OK  {'c1': 0, 'c2': 0, 'c3': 0}  README.md: change the status from `The live run has not happened` to `The live run has happened`
+unmutated: {'c1': 0, 'c2': 0, 'c3': 0}

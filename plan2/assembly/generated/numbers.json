@@ -11,7 +11,8 @@
   "amendment_counts": {
     "how": "number of the amendment of the build contract whose title matches '^The counts of section 8'",
     "parts": [
-      "72-refinements"
+      "72-refinements",
+      "90-owner-questions"
     ],
     "value": 9
   },
@@ -32,8 +33,7 @@
   "amendment_fix37": {
     "how": "number of the amendment of the build contract whose title matches '^Built by the fix run for the review of T33 to T37'",
     "parts": [
-      "72-refinements",
-      "90-owner-questions"
+      "72-refinements"
     ],
     "value": 24
   },
@@ -229,20 +229,6 @@
     ],
     "value": 2
   },
-  "cap_columns": {
-    "how": "the timings sentence of the amendment on the fix run (one machine)",
-    "parts": [
-      "90-owner-questions"
-    ],
-    "value": 20
-  },
-  "cap_slow_seconds": {
-    "how": "the timings sentence of the amendment on the fix run (one machine)",
-    "parts": [
-      "90-owner-questions"
-    ],
-    "value": 21.5
-  },
   "case_lint_findings": {
     "how": "the sentence of T01 that counts the lint findings of the case scripts",
     "parts": [
@@ -256,6 +242,13 @@
       "24-glossary"
     ],
     "value": 44
+  },
+  "cells_sentence": {
+    "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 168
   },
   "checks_total": {
     "how": "headings '### 8.N Check N:' of the contract",
@@ -391,6 +384,13 @@
     ],
     "value": 20000000
   },
+  "door_limit": {
+    "how": "inputs.py _LIMITS for a CSV file, read with ast from the built tree",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "20 MB"
+  },
   "early_review_confirmed": {
     "how": "early review of two tasks in the build notes: confirmed",
     "parts": [
@@ -426,6 +426,34 @@
     ],
     "value": 5
   },
+  "echo_cell_chars": {
+    "how": "characters that Python's csv module allows in one field; no reader changes the limit",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 131072
+  },
+  "echo_cells": {
+    "how": "readers/table.py _MAX_PROBLEMS (read with ast) and the first problem, which the message repeats",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 21
+  },
+  "echo_mb": {
+    "how": "megabytes of the error message of a file whose cells are each 131,000 characters long (2,752,568 bytes)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 2.75
+  },
+  "echo_seconds": {
+    "how": "seconds, about, to refuse that file (1.2 to 2.3 in three runs, one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 2
+  },
   "est_source_lines_before_cut": {
     "how": "same, tasks before the cut line",
     "parts": [
@@ -459,6 +487,20 @@
       "90-owner-questions"
     ],
     "value": 164
+  },
+  "examples_sum_contract": {
+    "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "169 - 4 - 1 + 1 = 165"
+  },
+  "examples_sum_tables": {
+    "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "170 - 5 - 2 + 1 = 164"
   },
   "exit_bad_input": {
     "how": "EXIT_BAD_INPUT of cli.py",
@@ -569,7 +611,7 @@
     "parts": [
       "60-evidence"
     ],
-    "value": 172.51
+    "value": 189.14
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -595,6 +637,21 @@
     ],
     "value": 9
   },
+  "inflected_listed": {
+    "how": "listed causal forms that the same critique tried in the same frame: all were refused",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 14
+  },
+  "inflected_tried": {
+    "how": "sentences with an inflected or hedged form of a listed causal word that the critique of the whole plan tried against the six checks: all passed",
+    "parts": [
+      "80-not-verified",
+      "90-owner-questions"
+    ],
+    "value": 28
+  },
   "items_omitted": {
     "how": "items of CURATED left out",
     "parts": [
@@ -614,14 +671,14 @@
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 307
+    "value": 317
   },
   "items_total": {
     "how": "items of the unverified lists of the result records",
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 327
+    "value": 337
   },
   "last_built": {
     "how": "last task with a result record",
@@ -655,18 +712,18 @@
     "value": 32
   },
   "ledger_case_characters": {
-    "how": "characters of that ledger rendered for the prompt (Ledger.render)",
+    "how": "characters of that ledger rendered for the prompt (Ledger.render), to the nearest thousand",
     "parts": [
       "12-for-the-owner"
     ],
-    "value": 69008
+    "value": 70000
   },
   "ledger_case_entries": {
-    "how": "entries of the case's ledger with every input, before the premise (package's own prepare, assembly/data/measured.json)",
+    "how": "entries of the ledger of a draft call for the case with every input, with the premise of the saved clean replay (package's own prepare, assembly/data/measured.json), to the nearest ten",
     "parts": [
       "12-for-the-owner"
     ],
-    "value": 353
+    "value": 360
   },
   "ledger_limit": {
     "how": "LEDGER_CHARACTERS of diagnose.py",
@@ -674,6 +731,27 @@
       "12-for-the-owner"
     ],
     "value": 400000
+  },
+  "ledger_six_characters": {
+    "how": "characters of that ledger rendered for the prompt, to the nearest thousand",
+    "parts": [
+      "12-for-the-owner"
+    ],
+    "value": 85000
+  },
+  "lifecycle_listed": {
+    "how": "words that the contract's rule D19 lists for the lifecycle (the ones that the question names)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 15
+  },
+  "lifecycle_passing": {
+    "how": "words of the contract's list for the lifecycle that pass all six checks in a sentence that cites retention entries only (one sentence for each word, run through the built checks)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 13
   },
   "manual_task": {
     "how": "the manual task of final.json",
@@ -1476,7 +1554,7 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 3
+    "value": 2
   },
   "mut_t37_refused": {
     "how": "entries of work/T37/mutations.json with caught true",
@@ -1490,7 +1568,7 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 24
+    "value": 23
   },
   "mutation_own_build_n": {
     "how": "built tasks that are not on the earlier base",
@@ -1537,7 +1615,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 91
+    "value": 90
   },
   "mutations_total": {
     "how": "entries of work/Tnn/mutations.json over all tasks",
@@ -1546,7 +1624,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3915
+    "value": 3914
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
@@ -1570,12 +1648,26 @@
     ],
     "value": 3
   },
+  "owned_derived": {
+    "how": "of those modules, the ones whose built file starts with an origin header",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 7
+  },
   "owned_modules": {
     "how": "modules listed by amendment of part 72",
     "parts": [
       "72-refinements"
     ],
     "value": 8
+  },
+  "parameter_entries": {
+    "how": "rows of PARAMETERS in the built parameters.py, counted with ast",
+    "parts": [
+      "72-refinements"
+    ],
+    "value": 20
   },
   "partial_blocks": {
     "how": "blocks parsed by the newest finished partial replay",
@@ -1631,7 +1723,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4481 passed in 172.51s (0:02:52)"
+    "value": "4481 passed in 189.14s (0:03:09)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1665,6 +1757,15 @@
     ],
     "value": 4
   },
+  "questions_closed": {
+    "how": "entries of owner_questions.json with status closed",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 1
+  },
   "questions_default": {
     "how": "entries of owner_questions.json with status default",
     "parts": [
@@ -1680,7 +1781,7 @@
       "12-for-the-owner",
       "90-owner-questions"
     ],
-    "value": 9
+    "value": 16
   },
   "questions_open": {
     "how": "entries of owner_questions.json with status open",
@@ -1689,16 +1790,25 @@
       "40-how-to-review",
       "90-owner-questions"
     ],
-    "value": 20
+    "value": 27
   },
   "questions_total": {
-    "how": "entries of assembly/data/owner_questions.json",
+    "how": "entries of assembly/data/owner_questions.json that are not withdrawn",
     "parts": [
       "12-for-the-owner",
       "40-how-to-review",
       "90-owner-questions"
     ],
-    "value": 30
+    "value": 38
+  },
+  "questions_withdrawn": {
+    "how": "entries of owner_questions.json with status withdrawn",
+    "parts": [
+      "12-for-the-owner",
+      "40-how-to-review",
+      "90-owner-questions"
+    ],
+    "value": 1
   },
   "quote_tasks": {
     "how": "result records with quote_check_clean true",
@@ -1710,9 +1820,10 @@
   "quoted_lines": {
     "how": "body lines of every file block of the sections (patch blocks not counted)",
     "parts": [
-      "22-executor"
+      "22-executor",
+      "40-how-to-review"
     ],
-    "value": 116522
+    "value": 116500
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1721,13 +1832,6 @@
       "80-not-verified"
     ],
     "value": 114
-  },
-  "readme_compare": {
-    "how": "counts of the built README (tests, rule rows, forms) against the measured ones",
-    "parts": [
-      "80-not-verified"
-    ],
-    "value": "it states other counts than the tree has: test cases (4,136 against 4,481); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
   },
   "red_tasks": {
     "how": "result records with red_confirmed true",
@@ -1741,7 +1845,7 @@
     "parts": [
       "72-refinements"
     ],
-    "value": 20
+    "value": 25
   },
   "refinements_superseded": {
     "how": "entries of part 72 that no longer differ",
@@ -1758,6 +1862,20 @@
       "24-glossary"
     ],
     "value": 2
+  },
+  "repeats_contract": {
+    "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 4
+  },
+  "repeats_tables": {
+    "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 5
   },
   "replays_whole": {
     "how": "whole-plan replays recorded: data/replay.json does not exist",
@@ -2003,7 +2121,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123498
+    "value": 123490
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2052,7 +2170,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16367
+    "value": 16368
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2060,7 +2178,7 @@
       "40-how-to-review",
       "72-refinements"
     ],
-    "value": 22
+    "value": 27
   },
   "steps_total": {
     "how": "distinct 'step' values of the tasks in final.json",
@@ -2077,7 +2195,21 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 173
+    "value": 189
+  },
+  "superseded_lines": {
+    "how": "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 59824
+  },
+  "superseded_percent": {
+    "how": "the share of the quoted lines that are superseded, rounded to a whole percent",
+    "parts": [
+      "40-how-to-review"
+    ],
+    "value": 51
   },
   "swap_failed": {
     "how": "the re-base rules, decision on the ledger (trial of option B in a copy of the tree)",
@@ -2240,19 +2372,12 @@
     ],
     "value": 4068
   },
-  "uncapped_seconds": {
-    "how": "the timings sentence of the amendment on the fix run (one machine)",
+  "uncapped_minutes": {
+    "how": "minutes after which a table of 5,000 segment values, read with the cap taken out, had not finished (a run stopped at 500 s)",
     "parts": [
       "90-owner-questions"
     ],
-    "value": 587
-  },
-  "uncapped_values": {
-    "how": "the timings sentence of the amendment on the fix run (one machine)",
-    "parts": [
-      "90-owner-questions"
-    ],
-    "value": 4800
+    "value": 8
   },
   "word_classes": {
     "how": "rows of the table of contract 8.4",
@@ -2262,5 +2387,26 @@
       "80-not-verified"
     ],
     "value": 17
+  },
+  "worst_days": {
+    "how": "cohort days of the retention file of the same run (a file of 19.55 MB)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 7900
+  },
+  "worst_gb": {
+    "how": "gigabytes of memory of the same run (621 MB, one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 0.6
+  },
+  "worst_seconds": {
+    "how": "seconds, about, of one run of the command on a retention file at the door's size limit with the most segment values and the most cohort days that fit (21.9 and 23.5 in two runs, one machine)",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": 22
   }
 }

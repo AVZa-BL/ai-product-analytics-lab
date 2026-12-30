@@ -165,8 +165,7 @@
    "contract_refs": [
     "contract 3.1 to 3.4 (locations, the 18 families, the 145 statistic names)",
     "contract 5 (parameters)",
-    "contract 7.2 and 7.4 (caps and registered lists as data)",
-    "design 4"
+    "contract 7.2 and 7.4 (caps and registered lists as data)"
    ],
    "assertions": [
     "Example sentences of the 165 (contract 8) that the harness passes after this task: 0 (it adds none); battery rows of contract 8.7 after it: 0 of 9",
@@ -248,6 +247,7 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
     "T01",
     "T02",
     "T04"
@@ -291,6 +291,9 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
+    "T02",
     "T03",
     "T04",
     "T05"
@@ -339,7 +342,11 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
+    "T02",
     "T03",
+    "T04",
     "T05",
     "T06"
    ],
@@ -383,7 +390,13 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
+    "T02",
+    "T03",
     "T04",
+    "T05",
+    "T06",
     "T07"
    ],
    "contract_refs": [
@@ -427,6 +440,13 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
     "T07",
     "T08"
    ],
@@ -473,11 +493,15 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
     "T02",
+    "T03",
     "T04",
     "T05",
     "T06",
     "T07",
+    "T08",
     "T09"
    ],
    "contract_refs": [
@@ -523,6 +547,10 @@
    ],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T02",
+    "T03",
+    "T04",
     "T05",
     "T06"
    ],
@@ -576,8 +604,11 @@
    ],
    "copies": [],
    "depends_on": [
+    "T03",
+    "T05",
     "T07",
     "T08",
+    "T09",
     "T10",
     "T11"
    ],
@@ -622,6 +653,9 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T00",
+    "T01",
+    "T02",
     "T03",
     "T04",
     "T05"
@@ -671,6 +705,16 @@
    ],
    "copies": [],
    "depends_on": [
+    "T01",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
     "T12",
     "T13"
    ],
@@ -721,7 +765,14 @@
    ],
    "copies": [],
    "depends_on": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
     "T07",
+    "T09",
+    "T10",
     "T14"
    ],
    "contract_refs": [
@@ -763,6 +814,13 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T07",
+    "T09",
+    "T10",
     "T15"
    ],
    "contract_refs": [
@@ -809,7 +867,14 @@
    ],
    "copies": [],
    "depends_on": [
+    "T01",
+    "T02",
+    "T03",
+    "T05",
+    "T07",
+    "T09",
     "T10",
+    "T12",
     "T14"
    ],
    "contract_refs": [
@@ -855,6 +920,9 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T01",
+    "T03",
+    "T07",
     "T10",
     "T16",
     "T17"
@@ -903,6 +971,10 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T02",
+    "T03",
+    "T04",
+    "T16",
     "T17",
     "T18"
    ],
@@ -950,8 +1022,14 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T02",
+    "T03",
+    "T04",
     "T14",
     "T15",
+    "T16",
+    "T17",
+    "T18",
     "T19"
    ],
    "contract_refs": [
@@ -998,6 +1076,10 @@
    ],
    "copies": [],
    "depends_on": [
+    "T05",
+    "T17",
+    "T18",
+    "T19",
     "T20"
    ],
    "contract_refs": [
@@ -1039,6 +1121,9 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T02",
+    "T03",
+    "T04",
     "T15",
     "T16",
     "T18",
@@ -1088,7 +1173,12 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
     "T15",
+    "T16",
     "T17",
     "T18"
    ],
@@ -1138,10 +1228,12 @@
    ],
    "copies": [],
    "depends_on": [
+    "T08",
     "T09",
     "T10",
     "T14",
     "T16",
+    "T18",
     "T19"
    ],
    "contract_refs": [
@@ -1190,7 +1282,9 @@
    ],
    "copies": [],
    "depends_on": [
+    "T09",
     "T10",
+    "T16",
     "T17",
     "T18",
     "T19",
@@ -1527,6 +1621,7 @@
    "modifies_existing": [],
    "copies": [],
    "depends_on": [
+    "T01",
     "T02",
     "T04",
     "T05"
@@ -1830,9 +1925,15 @@
    "copies": [],
    "depends_on": [
     "T01",
+    "T07",
+    "T08",
+    "T15",
+    "T16",
+    "T24",
     "T29",
     "T30",
     "T32",
+    "T34",
     "T35"
    ],
    "contract_refs": [
@@ -1891,7 +1992,7 @@
    ],
    "assertions": [
     "Example sentences of the contract's examples that the harness passes after this task: 164 (it adds none); battery rows of contract 8.7 after it: 9 of 9",
-    "The package README states: the status (built and tested offline only; the live run has not happened), which tests use fakes and which use hand-written replays, the limits (among them the Word reader's and what `read_text` no longer refuses), the 9 names imported from analyst_iv (`__version__` and 8 names of `analyst_iv.proposers`), the named-not-computed list of contract 9.6, the commands to create the environment and run the tests, and the flag of each input role",
+    "The package README states: the status (built and tested offline only; the live run has not happened), that no test calls a model and that every model answer in a test is a hand-written replay or a fake, the limits (among them the Word reader's and what `read_text` no longer refuses), the 9 names imported from analyst_iv (`__version__` and 8 names of `analyst_iv.proposers`), the named-not-computed list of contract 9.6, the commands to create the environment and run the tests, and the flag of each input role",
     "The root README names the package in three places: a row of the projects table, the sentence that lists the READMEs, and the bullet on how the projects depend on each other (it builds on analyst-iv only; installed from its folder first)"
    ],
    "behaviours_guarded": [
@@ -1902,7 +2003,7 @@
    "risk_note": "A documentation task kept because it is the design's last build step and the one place that says the live run has not happened. It has no pytest case (a test that matched prose would repeat the README, not guard behaviour); the three checks are the guard and are not committed.",
    "est_source_lines": 0,
    "est_test_lines": 0,
-   "writer_notes": "Creates analyst-iv-diagnose/README.md (a file block; structure after analyst-iv/README.md: Status, What it does, Running it, The inputs (one flag per role: --header, --brief, --breakdown, --retention, --changelog, --players, --current, --base, --out, --no-model, --replay, --model, --force; exit codes 0 to 5), What the report holds (the eight sections and what code prints), The examples (the 164 example sentences and 9 battery rows, the 487 forms, what each test file guards), What is not verified, Limits, Imported names, Named and never computed, Decisions). It must say plainly: the model is never called in a test; for every test file that stands in for the model it names which of two it uses: a hand-written replay (slice 1's ReplayProposer over a JSON file: tests/replays/clean.json, blockers.json and retention.json, and the small files that a unit test writes into its temporary folder; each labelled hand-written, nothing records a live answer) or a fake (a stand-in object defined in the test, with scripted answers); the live run is the last task and has not happened; the false-reject rates of the 17 word classes are unmeasured; the free-text action cannot be proved safe and the order rule is the only protection (battery A1 stays allowed); the parameters are proposals with no source; real retention exports have not been seen; the Word reader (a zip read with defusedxml) refuses a file with tracked changes or with hidden text, and does not read text boxes, headers, footers, comments, equations or pictures; `read_text` no longer refuses a brief paragraph that is only a number in a format it does not read (for example `1,5`), and a lone number has `value=None` (the premise reads figures from the quotation itself); it no longer refuses a brief of more than 3,000 facts either, so a text brief of 400,000 one-letter paragraphs (1.2 MB) builds a ledger of about 250 MB before the ledger size limit is looked at (the door caps a file at 20 MB). The imported-names section is a fenced list with one module per line and its names (`analyst_iv: __version__` and `analyst_iv.proposers: AnthropicProposer DEFAULT_MODEL Proposer ProposerError ReplayProposer Request Response text_block`) and nothing else, so that the check can read it. The named-not-computed section lists every method of contract 9.6 by name. Patches the root README.md in three places (a patch block, not a file block; the file is slice 1's and outside the project): one new row after the analyst-iv row (line 13 of main's file), one added README link in the sentence that starts `Start with the lab's README` (line 17), one added clause in the first bullet of `How the repository is organised` (line 21); the patch is checked with `git apply --check` on main's README.md. Step 1 holds the three checks as shell commands (a python -I -c snippet with ast for the imported names; a grep loop over the contract 9.6 method names typed in the command; a grep -c for the three root README places); Step 2 runs them red (`# expect: fail`) before the README exists; Step 4 runs them green and the whole suite; they are not committed. No example row is added. This is the last built task: after it the replay of the plan is complete and the next task is manual. The section `Decisions` replaces a section that would point at the design: it is a table of the owner's decisions (decision, choice) written in the README's own words so that it stands alone when the design is deleted: scope and independence (three slices, each complete; the model drafts, code verifies; nothing imported from the lab's own package), files first and read-only SQL later, depth (where it moved, with a check against the usual range; why-candidates only as hypotheses with the check that would test them; no causal wording), metric kinds (additive, ratio and retention), size of version 1 (core, a change log and lifecycle accounting), a separate package that uses slice 1 as a library, reuse by adaptation (adapted from slice 1's plan tree with the origin named in each file's first lines), the model writes every section and code verifies it, recommendations only behind the gate (typed next checks and free-text actions checked by the gate, the cites, the frames and the word lists), one plan with a cut line, a strict file contract (long form CSV, ISO periods, a header block, no model mapping), the lifecycle basis (a day against the same weekday a week earlier, or weekly distinct players), the product-action gate kept as designed. No section number of the design appears in it, and no link to the design.\n\nWhat the finished tasks before you tell you: the build script does not show you the reports of earlier writers. Before you write a test, run  python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/notes_of.py --for T37  : it prints, for every finished task that this task depends on (directly or through others), the files it created, the contract changes it made and the notes it left for later tasks (fixtures and helpers of its tests, refusal words, stopgaps that a later task replaces, what a stub comment got wrong). The code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations. Nothing from that output goes into the plan as a scratch path.\n\nForm rule from the lead (a defect of finished sections, now checked by check_sections.py as PROCESS): the finished plan is read by people who have only the repository, the committed design and contract, and the plan, so its prose never tells how the plan was produced. Never write 'the writer of this section', 'by the writer', 'the sandbox', 'the stub' or 'the stub's comment', 'the notes this plan was built from', 'the task entry', 'the oracle', 'the lead', 'final.json'. Never write that you did not run the whole suite or the replay of the plan: Step 4 runs the whole suite and whoever executes the plan replays all of it. The Limits say only what is unverified about the project (an input, a platform, a behaviour no test pins, a value not compared with its published source: say 'was not compared with <the source>' and nothing about why). A number or a table that comes from the committed design or contract is said to come from there ('the design's reference vectors'), not from 'the notes'.\n\nCitation rule from the lead (a defect of a finished section, now checked by check_sections.py as CITE): 'contract N.M' and 'design N' in the plan's prose mean the sections of the committed files under docs/design/, by the numbers printed in their headings (contract 3.5 is Withholding, 9.5 Blockers, 10 Printed by code). CONTRACT.md of the planning is not in the repository and its numbers differ from the committed ones from section 3 on (its 3.6 is Withholding, the committed 3.6 is Limits), so never cite it by number, whether you write 'contract' or 'section'. Cite a committed section only when it says what you cite it for. A fact that only CONTRACT.md gives (a late import and the task that adds it, what a creator writes, a default of its section 12) is cited as the task ('T24 adds the import') or said in words, never by a number.\n\nEvidence rule from the lead (Step 5 of a finished section ran to four paragraphs of history, now caught by check_sections.py as PROCESS): Step 5 holds, in this order: the line @@MUTATIONS@@; one paragraph (about 150 words at most) that names the kinds of change you tried (which rules, boundaries and lists); and, only if you cut a test or a file as redundant or left a change unrefused, one short paragraph with the evidence (what was cut and which change is still refused, or why the unrefused change cannot be shown). It never tells how the list of changes was made or grew: no 'run first against', 'as first written', 'the list was run again', 'had been named', 'the files as they stood before', no description of a fixture that was changed after a run; the finished tests are what the plan shows. What stays unverified goes to Limits.\n\nMeasured totals after T36, for the numbers the README states: 4,136 tests in all; 164 example sentences (the 164 distinct records of the contract's example tables; the contract's own count of 165 includes one example that its tables do not print as a cell, not identified); the rules data files hold 209 rows (74 Pass, 135 Fail); 9 battery rows; 487 forms and 9 marker variants; check_imports reports 15 imports. The README states 164 and says what it counts; it does not claim 165. tests/case/case_numbers.py is gone (T36).",
+   "writer_notes": "[Changed by fix group F19: the README prints no count of tests, rule rows or forms and has no sections What the tests guard or Decisions and no per-file table of stand-ins for the model; read the sandbox README, not the structure and the totals described below.] Creates analyst-iv-diagnose/README.md (a file block; structure after analyst-iv/README.md: Status, What it does, Running it, The inputs (one flag per role: --header, --brief, --breakdown, --retention, --changelog, --players, --current, --base, --out, --no-model, --replay, --model, --force; exit codes 0 to 5), What the report holds (the eight sections and what code prints), The examples (the 164 example sentences and 9 battery rows, the 487 forms, what each test file guards), What is not verified, Limits, Imported names, Named and never computed, Decisions). It must say plainly: the model is never called in a test; for every test file that stands in for the model it names which of two it uses: a hand-written replay (slice 1's ReplayProposer over a JSON file: tests/replays/clean.json, blockers.json and retention.json, and the small files that a unit test writes into its temporary folder; each labelled hand-written, nothing records a live answer) or a fake (a stand-in object defined in the test, with scripted answers); the live run is the last task and has not happened; the false-reject rates of the 17 word classes are unmeasured; the free-text action cannot be proved safe and the order rule is the only protection (battery A1 stays allowed); the parameters are proposals with no source; real retention exports have not been seen; the Word reader (a zip read with defusedxml) refuses a file with tracked changes or with hidden text, and does not read text boxes, headers, footers, comments, equations or pictures; `read_text` no longer refuses a brief paragraph that is only a number in a format it does not read (for example `1,5`), and a lone number has `value=None` (the premise reads figures from the quotation itself); it no longer refuses a brief of more than 3,000 facts either, so a text brief of 400,000 one-letter paragraphs (1.2 MB) builds a ledger of about 250 MB before the ledger size limit is looked at (the door caps a file at 20 MB). The imported-names section is a fenced list with one module per line and its names (`analyst_iv: __version__` and `analyst_iv.proposers: AnthropicProposer DEFAULT_MODEL Proposer ProposerError ReplayProposer Request Response text_block`) and nothing else, so that the check can read it. The named-not-computed section lists every method of contract 9.6 by name. Patches the root README.md in three places (a patch block, not a file block; the file is slice 1's and outside the project): one new row after the analyst-iv row (line 13 of main's file), one added README link in the sentence that starts `Start with the lab's README` (line 17), one added clause in the first bullet of `How the repository is organised` (line 21); the patch is checked with `git apply --check` on main's README.md. Step 1 holds the three checks as shell commands (a python -I -c snippet with ast for the imported names; a grep loop over the contract 9.6 method names typed in the command; a grep -c for the three root README places); Step 2 runs them red (`# expect: fail`) before the README exists; Step 4 runs them green and the whole suite; they are not committed. No example row is added. This is the last built task: after it the replay of the plan is complete and the next task is manual. The section `Decisions` replaces a section that would point at the design: it is a table of the owner's decisions (decision, choice) written in the README's own words so that it stands alone when the design is deleted: scope and independence (three slices, each complete; the model drafts, code verifies; nothing imported from the lab's own package), files first and read-only SQL later, depth (where it moved, with a check against the usual range; why-candidates only as hypotheses with the check that would test them; no causal wording), metric kinds (additive, ratio and retention), size of version 1 (core, a change log and lifecycle accounting), a separate package that uses slice 1 as a library, reuse by adaptation (adapted from slice 1's plan tree with the origin named in each file's first lines), the model writes every section and code verifies it, recommendations only behind the gate (typed next checks and free-text actions checked by the gate, the cites, the frames and the word lists), one plan with a cut line, a strict file contract (long form CSV, ISO periods, a header block, no model mapping), the lifecycle basis (a day against the same weekday a week earlier, or weekly distinct players), the product-action gate kept as designed. No section number of the design appears in it, and no link to the design.\n\nWhat the finished tasks before you tell you: the build script does not show you the reports of earlier writers. Before you write a test, run  python3 /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/notes_of.py --for T37  : it prints, for every finished task that this task depends on (directly or through others), the files it created, the contract changes it made and the notes it left for later tasks (fixtures and helpers of its tests, refusal words, stopgaps that a later task replaces, what a stub comment got wrong). The code in the sandbox is the truth: where a note and the code differ, follow the code and say so in your deviations. Nothing from that output goes into the plan as a scratch path.\n\nForm rule from the lead (a defect of finished sections, now checked by check_sections.py as PROCESS): the finished plan is read by people who have only the repository, the committed design and contract, and the plan, so its prose never tells how the plan was produced. Never write 'the writer of this section', 'by the writer', 'the sandbox', 'the stub' or 'the stub's comment', 'the notes this plan was built from', 'the task entry', 'the oracle', 'the lead', 'final.json'. Never write that you did not run the whole suite or the replay of the plan: Step 4 runs the whole suite and whoever executes the plan replays all of it. The Limits say only what is unverified about the project (an input, a platform, a behaviour no test pins, a value not compared with its published source: say 'was not compared with <the source>' and nothing about why). A number or a table that comes from the committed design or contract is said to come from there ('the design's reference vectors'), not from 'the notes'.\n\nCitation rule from the lead (a defect of a finished section, now checked by check_sections.py as CITE): 'contract N.M' and 'design N' in the plan's prose mean the sections of the committed files under docs/design/, by the numbers printed in their headings (contract 3.5 is Withholding, 9.5 Blockers, 10 Printed by code). CONTRACT.md of the planning is not in the repository and its numbers differ from the committed ones from section 3 on (its 3.6 is Withholding, the committed 3.6 is Limits), so never cite it by number, whether you write 'contract' or 'section'. Cite a committed section only when it says what you cite it for. A fact that only CONTRACT.md gives (a late import and the task that adds it, what a creator writes, a default of its section 12) is cited as the task ('T24 adds the import') or said in words, never by a number.\n\nEvidence rule from the lead (Step 5 of a finished section ran to four paragraphs of history, now caught by check_sections.py as PROCESS): Step 5 holds, in this order: the line @@MUTATIONS@@; one paragraph (about 150 words at most) that names the kinds of change you tried (which rules, boundaries and lists); and, only if you cut a test or a file as redundant or left a change unrefused, one short paragraph with the evidence (what was cut and which change is still refused, or why the unrefused change cannot be shown). It never tells how the list of changes was made or grew: no 'run first against', 'as first written', 'the list was run again', 'had been named', 'the files as they stood before', no description of a fixture that was changed after a run; the finished tests are what the plan shows. What stays unverified goes to Limits.\n\nMeasured totals after T36, for the numbers the README states: 4,136 tests in all; 164 example sentences (the 164 distinct records of the contract's example tables; the contract's own count of 165 includes one example that its tables do not print as a cell, not identified); the rules data files hold 209 rows (74 Pass, 135 Fail); 9 battery rows; 487 forms and 9 marker variants; check_imports reports 15 imports. The README states 164 and says what it counts; it does not claim 165. tests/case/case_numbers.py is gone (T36).",
    "layer": 31,
    "cut": "after"
   },
@@ -2137,8 +2238,8 @@
   },
   {
    "spec_text": "Contract 3.4, `parameters`: every parameter of section 5 and the registered lists of 7.4.",
-   "issue": "The contract does not say which rows of section 5 become entries, in which order, or how many: one row holds two inputs (`retention.lag_days` and `retention.ages`) and another is a set of levels.",
-   "plan_wording": "The `parameters` family holds 20 entries: the 14 single-value rows of section 5 in the order of its table, then the six lists of 7.4 in its order. `retention.lag_days` and `retention.ages` are read by the header and the interval levels are printed by the retention entries, so none of the three is a `parameters` entry.",
+   "issue": "Contract 5 says that every parameter is printed in the `parameters` entries, and its table holds one row of two inputs (`retention.lag_days` and `retention.ages`) and one row that is a set of levels; the contract does not say in which order the entries stand.",
+   "plan_wording": "The `parameters` family holds 20 entries: the 14 single-value rows of section 5 in the order of its table, then the six lists of 7.4 in its order. Three names of the table, `retention.lag_days`, `retention.ages` and the interval levels, are read by the header or printed by the retention entries, so they are not `parameters` entries.",
    "needs_user_decision": false
   },
   {
@@ -2177,6 +2278,31 @@
    "spec_text": "Design section 3: a script lists every `analyst_iv` import of `src/` and `tests/` and refuses any name outside these 9; a script run in the gate (`check_headers.py`) checks that every name listed as kept is a definition with the origin's text.",
    "issue": "The first script was not built: a tenth name imported from slice 1 passed every test. The second compares a header with slice 1's plan tree at the commit the headers name, and that tree is not in the repository, so a script that a clone could run in the gate cannot exist.",
    "plan_wording": "The first is delivered as a test: `tests/test_independence.py` reads every `.py` file of `src` and `tests` and refuses any name of slice 1 beyond the nine (a lazy import, a star import and `import analyst_iv.x` included); it reads import statements and text, not imports made at run time, and `import anthropic` only through the load test. The second stays a tool of the plan: the headers are checked against the origin while the plan is built and by nothing once it is applied; the test headers are checked by no tool."
+  },
+  {
+   "spec_text": "Contract 3.4, `split`: `cuts` among the statistics of an additive dimension; contract 9.5: the blocker `reversal` per dimension.",
+   "issue": "The contract lists `cuts` for an additive dimension only, and a ratio dimension folds its rest into `(other)`; it lists the flag `reversal` for the crossed cells and words the blocker per dimension.",
+   "plan_wording": "The whole of a ratio dimension has a `cuts` entry (the number of values beyond the top), which the blocker `segments_outside_top` reads; the crossed cells of a ratio have no cut and no `cuts`; the blocker `reversal` is raised for the crossed cells as for a dimension."
+  },
+  {
+   "spec_text": "Contract 6, `rows_complete`: no missing period between the first and the last, no duplicate row, every cell present in every period, funnel steps nested.",
+   "issue": "The contract does not say what the check does with a row that has a numerator and no denominator, or with a step that the header names and no period holds.",
+   "plan_wording": "`rows_complete` also finds a row with a numerator and no denominator and a step of the header that no period has; its count of problems includes both."
+  },
+  {
+   "spec_text": "Contract 4.5: the reversal is `yes` when `R` moves against the rate of every segment with a non-zero base denominator.",
+   "issue": "Read to the letter the rule includes a segment that leaves, whose rate change is 0 by the entry and exit rule, so a reversal could never stand beside one; it also says nothing of a single segment.",
+   "plan_wording": "The reversal is `yes` when at least two segments have a denominator in both windows and the overall rate moves against the rate of every one of them; segments of one window only are not compared and one compared segment is not a reversal. The reading is the plan's own and has not been confirmed with the owner."
+  },
+  {
+   "spec_text": "Contract 4.1: the value of a window of a ratio is the sum of the numerators over the sum of the denominators.",
+   "issue": "A day whose denominator is 0 has no rate; read literally the sums keep it in its window, and the range of the series would rest on a day without a rate.",
+   "plan_wording": "A window that holds such a day is not whole: a pair of windows with one has no range and the history of the series stops at the first window that has one. No blocker names the case."
+  },
+  {
+   "spec_text": "Design section 11: the planted causes are twelve generators, with entries and gate states asserted.",
+   "issue": "A mix shift with no rate change and a retention drop from cohort quality are not planted cases of their own: the test of the Das Gupta formula still refuses a broken mix effect, and a cohort step and a period step give the same entries. A twelfth generator would guard nothing that the listed cases do not.",
+   "plan_wording": "The plan builds the cases that its tasks list, not twelve generators. No test asserts that a retention drop offers only hypotheses with `predicts` `none` and `break_location_by_age`, beyond the test of the rows of the cause table."
   }
  ],
  "user_decisions": [

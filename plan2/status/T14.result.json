@@ -734,6 +734,7 @@
   "The byte-for-byte comparison covers case A, a day pair, and a rate, a ratio and a funnel table with equal daily denominators; not a table of weeks (it has no daily series, so total_ranges returns before reading any denominator) and no retention headline. The two uneven tables differ in 6 range lines each; only the W1 and W0 'current' figures of those lines are typed in a test.",
   "The null rates printed beside an onset (20.0% and 23.8%, 26.3% and 37.7%, 38.7% and 62.1%) are the contract's words from its own simulation and were not measured again; the test types the printed lines.",
   "Real exports: every series is synthetic (hand-built weeks, two uneven three-week tables and the case generator's files); a headline of weeks that do not run Monday to Sunday, a history longer than twelve earlier changes through the command and the entries of a series at a retention age were not tried.",
-  "None of the contract's example sentences can pass yet: the run writes no sentence, and the harness for them does not exist."
+  "None of the contract's example sentences can pass yet: the run writes no sentence, and the harness for them does not exist.",
+  "A day with no denominator withholds the range of a rate headline without a word in the report (owner question Q35). One change of `gates._range`, `base_window_unusual=False` on the early return changed to `True`, is refused by no test; it is probably equivalent, since nothing reads the field on that path."
  ]
 }

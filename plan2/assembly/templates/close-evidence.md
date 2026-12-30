@@ -1,6 +1,6 @@
 ## Verification evidence
 
-What was checked while the plan was built, and what each check can and cannot show. Every figure here is counted from the records of the build when this document is made; the checks that were not made are listed under [*What is not verified*](#what-is-not-verified).
+What was checked while the plan was built, and what each check can and cannot show. Every figure here is counted from the records of the build when this document is made. The build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them (the counts of the reviews, which tasks were tried on the earlier base, the answers that the owner recorded) cannot be re-checked from it. The checks that were not made are listed under [*What is not verified*](#what-is-not-verified).
 
 ### The plan and its suite
 

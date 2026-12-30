@@ -1,0 +1,365 @@
+{
+ "id": "T25",
+ "title": "The six checks composed, the model steps and the offline end to end (cut line)",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T25.md",
+ "source_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py"
+ ],
+ "test_files": [
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_tamper.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_end_to_end.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_cli.py",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/replays/clean.json",
+  "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/replays/blockers.json"
+ ],
+ "collected_tests": 46,
+ "examples_passing": 65,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "verify.py: the size limits are not checked",
+   "caught_by": "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of reasons is not run",
+   "caught_by": "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of gates runs before the check of claims",
+   "caught_by": "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of binding is given the gates where it asks for the closed sets",
+   "caught_by": "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of claims is given the closed sets and the gates the wrong way round",
+   "caught_by": "tests/test_verify.py::test_the_checks_run_in_the_contract_order_each_with_the_objects_it_names",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the number of repairs is not the one that was asked",
+   "caught_by": "tests/test_verify.py::test_a_sentence_that_still_fails_cannot_reach_the_report",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the progress callback is not passed to the repair loop",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the repair loop checks the size limits only",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[mended-by-the-second-answer]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the kept set is looked at once, not until it is stable (`while` became `if`)",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: what is dropped in a later round is not listed",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the conditions on the kept set are not read",
+   "caught_by": "tests/test_verify.py::test_what_a_dropped_sentence_leaves_unmet_on_the_kept_set_is_dropped_until_none_is",
+   "caught": true
+  },
+  {
+   "change": "verify.py: a kept report that cannot be mended by dropping is handed on (the bug is not raised)",
+   "caught_by": "tests/test_verify.py::test_a_sentence_that_still_fails_cannot_reach_the_report",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the premise is asked without a brief",
+   "caught_by": "tests/test_end_to_end.py::test_without_a_brief_only_the_draft_is_asked",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the closed sets are built as for a run with no brief",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the ledger is not prepared again with the quotes of the premise",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: a run that dropped a sentence has the status ok",
+   "caught_by": "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the dropped sentences are not given to the report",
+   "caught_by": "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the kept sentences are not given to the report",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the attempts are not given to the report",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the progress line of the premise names the task `map`",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the attempts of the premise are not kept with those of the draft",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the premise is asked with the default number of repairs, not the request's",
+   "caught_by": "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the draft is asked with the default number of repairs, not the request's",
+   "caught_by": "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the model is asked although the request says no model",
+   "caught_by": "tests/test_end_to_end.py::test_the_request_says_how_many_repairs_and_no_model_means_no_question",
+   "caught": true
+  },
+  {
+   "change": "cli.py: --no-model with --replay is not refused",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_model_with_a_replay]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: a failed model or replay is an internal error (3), not a model error (4)",
+   "caught_by": "tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing",
+   "caught": true
+  },
+  {
+   "change": "cli.py: the message of a failed model is not the error's",
+   "caught_by": "tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing",
+   "caught": true
+  },
+  {
+   "change": "cli.py: a replayed run does not say it was replayed",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "cli.py: --model is ignored",
+   "caught_by": "tests/test_cli.py::test_the_flags_choose_the_proposer[a-named-model]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: a replay is not read when --replay is given",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "cli.py: the progress of the attempts is not printed",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "cli.py: the brief is read from a flag of another name",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "cli.py: the status line of a trimmed run does not count the sentences",
+   "caught_by": "tests/test_end_to_end.py::test_a_figure_is_repaired_and_a_cause_with_no_event_is_dropped",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the premise is asked although a question stopped the run",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the draft is asked although a question stopped the run",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[needs_answers_with_a_replay]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: a failed model or replay is not caught as a model error",
+   "caught_by": "tests/test_end_to_end.py::test_a_replay_that_is_used_up_is_exit_4_and_writes_nothing",
+   "caught": true
+  },
+  {
+   "change": "cli.py: --no-model still makes a proposer",
+   "caught_by": "tests/test_cli.py::test_the_flags_choose_the_proposer[none-with-no-model]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of figures is not run (the tamper test alone)",
+   "caught_by": "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-number]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of binding is not run (the tamper test alone)",
+   "caught_by": "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-segment]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: the check of claims is not run (the tamper test alone)",
+   "caught_by": "tests/test_tamper.py::test_one_edit_of_a_sentence_that_passed_is_refused[a-share-word]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: _say does not make a message one line (the call of one_line left out, so a line feed is written out as an escape and not as a space)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[forged_status_line]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: _say writes no control character out (the call of _controls left out)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[control_characters_in_a_flag]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: _say prints the line as it is (the printer as it was before the review of the cut line)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[forged_status_line]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: _proposer does not catch the ValueError of an integer of over 4,300 digits",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[replay_with_a_huge_integer]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: _proposer does not catch the RecursionError of brackets nested too deep",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[replay_nested_too_deep]",
+   "caught": true
+  },
+  {
+   "change": "cli.py: a refusal prints a `status:` line before its message (not the last line, so the tail of stderr still matches)",
+   "caught_by": "tests/test_cli.py::test_exit_statuses[no_model_with_a_replay]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the closed sets are always built for a run with a brief (the draft is offered a premise section when there is no brief)",
+   "caught_by": "tests/test_end_to_end.py::test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief[no-brief]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the closed sets are always built for a run with no brief (the draft is never offered a premise section)",
+   "caught_by": "tests/test_end_to_end.py::test_the_clean_replay_gives_a_complete_diagnosis",
+   "caught": true
+  },
+  {
+   "change": "verify.py: run_draft asks one repair more than the request (`max_repairs + 1`)",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "caught": true
+  },
+  {
+   "change": "verify.py: drop_failed also drops the last sentence of the report",
+   "caught_by": "tests/test_verify.py::test_what_still_fails_after_the_last_repair_is_dropped_and_the_rest_keeps_its_numbers[a-conclusion-that-rests-on-a-dropped-sentence-goes-with-it]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "tests/test_tamper.py: rows for a window, a direction word and a cite dropped (kept: number, segment, share word). Evidence: with the six-row table, removing check_figures from verify failed the number, direction-word and cite rows alike and removing check_binding failed the segment and window rows alike, so each dropped row is refused by the same check as a kept row; with the three-row table removing check_figures, check_binding and check_claims fails a-number, a-segment, a-share-word respectively (mutations 38-40).",
+  "tests/test_verify.py: the fifth-sentence (size limit) row of the run_draft table. Evidence: mutation 1 (verify omits check_sizes) is caught by the order test; the empty-answer refusal of parse_report is held by test_draft.py.",
+  "tests/test_verify.py: the second unreadable-draft row (an answer with no sentence), held by test_draft.py.",
+  "tests/test_cli.py: the monkeypatched `trimmed` case and the DROPPED import, replaced by the real trimmed run in test_end_to_end.py (mutations 16 and 33 fail it: status ok for a dropped sentence, status line without the count).",
+  "slice 1's all-passing-rows-through-verify test and the per-entry tests of the contract's refusal lists and known passes (not carried over): tests/test_rules.py runs every check on every row (65 pass).",
+  "slice 1's long-list tests (cites and rule lines): held by test_verify_evidence.py, test_verify_figures.py, test_verify_claims.py and test_draft.py here.",
+  "slice 1's dropped-sentence-cannot-remove-a-blocker test: held by the trimmed replay through the final check of run_diagnosis and the BLOCKERS assertion of the clean run.",
+  "tests/test_end_to_end.py: test_a_replay_file_is_in_the_format_of_main_and_cites_locations_not_ids (2 rows), cut after the review of the cut line. Its key-set check guards no code: nothing reads the key set of a replay, and an extra key `origin` in both replay files leaves all 137 rows of the end-to-end, verify, tamper, diagnose, cli and rules files passing; `each a list` is enforced by ReplayProposer.from_file; a cite written as an id (E12) is refused by the clean-replay test, the order test and three tamper rows (LookupError in id_of), and a draft that is no list fails the replay runs of the end-to-end file (6 rows failed).",
+  "tests/test_verify.py: the row no-repair-is-allowed of the repair and drop table, cut after the review of the cut line. It was never the only test to fail for a change: run_draft with max_repairs + 1, the repair loop with number <= max_repairs + 1 and drop_failed that also drops the last sentence are refused by 6, 6 and 3 other tests; the two changes that it had caught first (the number of repairs, a later round not listed) are now caught first by test_a_sentence_that_still_fails_cannot_reach_the_report and by the row of a conclusion that rests on a dropped sentence.",
+  "slice 1's test_verify.py after the state these tests come from: 2 rows added by its plan (the words that mix alphabets, listed twenty at most) are not carried as rows of this file, because the rule is left out; the boundary of the helper that lists words (`_quoted`: nothing counted when none is left out, `and 1 more` for one) is carried as 2 rows of test_verify_claims.py (T36 quotes the file)."
+ ],
+ "contract_changes": [
+  {
+   "name": "run_diagnosis on_attempt",
+   "was": "Callable[[Attempt], None]",
+   "now": "Callable[[str], None] given one progress line per attempt ('<stage> attempt <n>: <k> problem(s) to repair' or 'no problems', the line Provenance prints)",
+   "why": "the contract passes on_attempt=_say, which prints a line; an end-to-end test holds stderr progress equal to Provenance's Model calls lines"
+  },
+  {
+   "name": "--replay",
+   "was": "repeatable, ReplayProposer.from_files",
+   "now": "one FILE, ReplayProposer.from_file (main has no from_files); format is main's JSON object of lists with keys mapping and draft, no format/origin/calls fields",
+   "why": "slice 1 on main only has from_file; origin is stamped hand-written by the command whenever --replay is given"
+  },
+  {
+   "name": "stage name of the premise",
+   "was": "map",
+   "now": "mapping",
+   "why": "progress lines and the replay key use main's stage name"
+  },
+  {
+   "name": "Request.max_repairs",
+   "was": "a field of the request to the model",
+   "now": "a keyword of run_draft/run_premise (Request has no such field); build_request takes 3 args (ledger, gates, closed)",
+   "why": "main's Request has no max_repairs"
+  },
+  {
+   "name": "drop_failed",
+   "was": "drops until stable",
+   "now": "single round (as slice 1 wrote it); the repeat-until-clean loop lives in run_draft together with conditions_on_kept_set",
+   "why": "a conclusion may cite only entries the body cites, so dropping a body sentence can fail a conclusion in the next round"
+  },
+  {
+   "name": "DiagnoseResult.status",
+   "was": "ok or needs_answers",
+   "now": "trimmed when sentences were dropped (exit 1)",
+   "why": "the command's exit statuses and status line report a trimmed run"
+  },
+  {
+   "name": "who asks the model steps",
+   "was": "nobody (prepare only)",
+   "now": "run_diagnosis asks the premise (brief given, no question stopped the run) and the draft",
+   "why": "the cut line: the pipeline runs offline end to end on replays"
+  }
+ ],
+ "deviations_from_task": [
+  "diagnose.py, cli.py and tests/test_cli.py are quoted whole again in this section (last quote wins); cli.py header gains '# New here: _proposer.'",
+  "slice 1's test_verify.py (8 tests) is reduced and adapted: 5 have a counterpart (3 in test_verify.py, tamper table as test_tamper.py with 3 rows, hand-written draft as the replay tests in test_end_to_end.py), 3 go with evidence; test_verify.py also holds 2 new tests (order of checks, conditions on the kept report).",
+  "the monkeypatched trimmed case of tests/test_cli.py is removed in favour of the real trimmed end-to-end run; test_cli gains a NoLiveModel stand-in for AnthropicProposer (autouse), 3 exit-status cases and test_the_flags_choose_the_proposer (4 rows): 19 rows become 25, and 30 after the review of the cut line (5 more exit-status cases: a forged status line, a control character in a flag, a replay nested too deep, a replay with a huge integer, no window before the base; Case gained `holds`).",
+  "the replay-location helpers (saved, case_run, with_ids, answer_text, written) live in tests/test_end_to_end.py and are imported by test_verify.py and test_tamper.py.",
+  "no --changelog flag yet (T27); the blockers replay's dropped sentence uses D2 and D12 (a cause with no event).",
+  "tests/test_tamper.py has 3 rows, not the six forms that the design names, with evidence in cuts."
+ ],
+ "notes_for_later_tasks": [
+  "tests/test_end_to_end.py holds the helpers: saved(name), case_run(brief=True) (cached Run(ledger, gates, closed)), with_ids(answer, brief=True), answer_text(name, number=0), written(replay, folder, brief=True), command(out, replay, *more, brief=True), run(capsys, *argv), read_outputs, section, progress_of; case_run(brief=False) has different ids (no brief entries).",
+  "replays hold cites as locations; resolve them with rules_harness.id_of(ledger, location). Ledger with premise quotes is E1-E148; ids shift only after premise entries when a later task adds entries.",
+  "run_draft calls conditions_on_kept_set(kept, gates) on the kept report each round; T29/T30 fill it in (the test uses a fake); a round that finds problems and can drop nothing raises RuntimeError.",
+  "T27 adds --changelog; before it the report's Not shown prints no_change_log clears-with --changelog for a flag that does not exist.",
+  "the progress line format is written in diagnose._progress and report._attempt_line, tied only by an equality assertion in the clean end-to-end test.",
+  "sentence ids are S1..Sn by position in the answer; dropped sentences leave gaps; set A blockers printed: check_not_checkable x4, five_percent_unreachable, no_change_log, time_of_year.",
+  "no test builds AnthropicProposer: test_cli replaces cli.AnthropicProposer with a stand-in by autouse fixture; any new CLI test that does not use test_cli's fixture must do the same.",
+  "any task that adds a line to stderr writes it through cli._say, which makes it one line (line breaks become spaces) and writes control characters as \\uXXXX; test_exit_statuses holds that `status:` starts a line of stderr only as the last line of exits 0, 1 and 5, so a new stderr line that bypasses _say is found only if a row feeds it a line feed.",
+  "cli._proposer turns the RecursionError and ValueError that ReplayProposer.from_file lets through into a ProposerError (exit 4); main's from_file is read-only.",
+  "tests/test_end_to_end.py also holds Recording(responses), a ReplayProposer that keeps each request it is asked in `requests`, and test_the_draft_may_be_a_premise_only_in_a_run_that_has_a_brief (2 rows), which reads the section enum of the schema of the draft request of run_diagnosis with and without a brief; it pins the has_brief argument of the closed sets in diagnose.run_diagnosis in both directions."
+ ],
+ "unverified": [
+  "AnthropicProposer is never built or called in any test (a stand-in is used for the command-line tests); behaviour with a real key, network and the live API, and acceptance of the premise and draft schemas by the API, were not run.",
+  "Both replay files are written by hand, not recorded from a model: whether a model's own draft passes the six checks, and how many repairs it needs, is unknown.",
+  "conditions_on_kept_set returns () at this step; the loop that reads it is tested with a fake only.",
+  "No change log, retention table or players file is read yet, so the cause and the other metric of the premise are compared with no data.",
+  "max_repairs has no command-line flag: another value is reached only through run_diagnosis directly.",
+  "A real subprocess run of python -m analyst_iv_diagnose with --replay was not made; the command is run through main(argv) in tests.",
+  "The 40 hand-made changes are not exhaustive; mutations 38-40 were run against test_tamper.py alone.",
+  "An --out that cannot be written for a reason other than the three cheap checks is found only by the write, after the model calls (cli docstring and Limits say so); no writability probe was added.",
+  "argparse's own messages (an unknown flag, a bad choice) do not go through _say, so a line feed typed into a flag name is printed by argparse as it is; only InputError, ProposerError, OSError, internal-error and progress lines are one line.",
+  "A base window whose window before it leaves the calendar but is a valid week before the current one (current 0001-01-08, base 0001-01-01) runs to status ok with the window before shown as not available; only the case with both windows in the first week of year 1 (status 5) is held by a row.",
+  "The two cut tests of this section are judged by hand-made changes only (the six above and the extra key and id cite in a replay file); the new test of the premise section reads the enum of the draft schema that run_diagnosis builds, not what a live model does with it."
+ ]
+}

@@ -260,17 +260,21 @@ def _questions_block(ctx) -> str:
     import parts_close
 
     qs = ctx.owner_questions()
-    n = {k: sum(q["status"] == k for q in qs) for k in ("open", "answered", "default")}
-    total = _num(ctx, "questions_total", len(qs), "entries of assembly/data/owner_questions.json")
+    n = {k: sum(q["status"] == k for q in qs) for k in ("open", "answered", "default", "closed", "withdrawn")}
+    total = _num(ctx, "questions_total", len(qs) - n["withdrawn"], "entries of assembly/data/owner_questions.json that are not withdrawn")
     cnt = {k: _num(ctx, f"questions_{k}", v, f"entries of owner_questions.json with status {k}") for k, v in n.items()}
-    differ = [q for q in qs if q["status"] != "answered" and q["built"] != q["recommended"]]
+    differ = [q for q in qs if q["status"] not in common.NO_OPTIONS and q["built"] != q["recommended"]]
     n_differ = _num(ctx, "questions_differ", len(differ), "questions of owner_questions.json whose built option is not the recommended one")
     head = (f"[*{OWNER_QUESTIONS}*](#{common.slug(OWNER_QUESTIONS)}) holds {total} questions: {cnt['open']} open, "
-            f"{cnt['default']} defaults that the plan took and you may veto, {cnt['answered']} answered by you. "
-            "Each lists its options with their costs, its recommendation and what is built until you decide.")
+            f"{cnt['default']} defaults you may veto, {cnt['answered']} answered by you, "
+            f"{cnt['closed']} closed by a count. "
+            "Each lists options, a recommendation and what is built until you decide.")
+    gone = [q for q in qs if q["status"] == "withdrawn"]
+    if gone:  # a withdrawn question keeps its number, so that no later number and no link moves
+        head += " " + ", ".join(anchor_link(q["id"], q["heading"]) for q in gone) + (" is" if len(gone) == 1 else " are") + " withdrawn, not counted."
     if not differ:
         return head
-    return (head + f" For {n_differ} of them the plan builds an option other than the recommended one: " + ", ".join(anchor_link(q["id"], q["heading"]) for q in differ) + ".")
+    return (head + f" For {n_differ} the plan builds an option other than the recommended one: " + ", ".join(anchor_link(q["id"], q["heading"]) for q in differ) + ".")
 
 
 def _not_in_plan(ctx) -> str:
@@ -316,16 +320,19 @@ def _cut_text(ctx) -> str:
 
 
 def _unverified_items(ctx) -> list[str]:
+    import parts_close
+
     f = _facts(ctx)
     items = [
-        "**No model has been called.** The tests use saved replays and stand-ins, with neither a network nor a key: how a "
+        "**No model has been called.** The tests use saved replays and stand-ins: how a "
         "real model writes on these inputs, how often its sentences pass the checks and how many repairs a run needs are "
         "unknown until the live run.",
         "**No real data.** Every file is synthetic: the usual-range check, its parameters and the shapes of real exports "
         "are untried on your metrics.",
         f"**The word lists have never met a model.** How often the "
         f"{_num(ctx, 'word_classes', f['word_classes'], 'rows of the table of contract 8.4')} {_g('word classes')} refuse a "
-        "sentence that a person would keep is unmeasured, and a paraphrase that uses no listed word passes.",
+        "sentence that a person would keep is unmeasured, and a paraphrase, or an inflected or hedged form of a listed word, "
+        f"passes ({parts_close.question_mark(ctx, 'q_closed_lists')}).",
         f"**The product-action {_g('gate')} protects less than it looks.** A product action that passes is still a test to "
         "run, never a finding about cause. Free text remains: an investigation's observation, a free-text action's "
         "first clause.",
@@ -394,8 +401,8 @@ def _checked_text(ctx) -> str:
 def _base_text(ctx) -> str:
     f = _facts(ctx)
     commit = _num(ctx, "base_commit", f["base_commit"], "the commit of main named in the history of the base tree")
-    return (f"The plan builds on slice 1 as it stands on main at commit `{commit}`; your branch must hold that commit "
-            "before the first task ([Environment](#environment), *Base*, has the check).")
+    return (f"The plan builds on slice 1 as it stands on main at commit `{commit}`; branch from `origin/main`, which holds it "
+            "([Environment](#environment), *Base*, has the check).")
 
 
 def owner(ctx) -> str:
@@ -433,13 +440,18 @@ def _live_values(ctx) -> dict:
                  "two model stages (premise, draft), each one call and at most DEFAULT_MAX_REPAIRS repairs")
     runs_n = _num(ctx, "runs_count", runs, "lines 'run NAME ...' of the manual task's section")
     ledger = ctx.measured["ledger_case"]
+    case, six = ledger["case"], ledger["six_weeks"]
     return {
         "manual_task": manual, "runs_count": runs_n,
         "runs_calls_max": _num(ctx, "runs_calls_max", runs * calls.value, "runs of the manual task times calls per run"),
         "key_commands": "\n".join(key.group(0).split("\n")[:2]), "key_set_output": key.group(1),
         "model_calls_max": calls, "repairs_max": repairs,
-        "ledger_entries": _num(ctx, "ledger_case_entries", ledger["entries"], "entries of the case's ledger with every input, before the premise (package's own prepare, assembly/data/measured.json)"),
-        "ledger_characters": _num(ctx, "ledger_case_characters", ledger["characters"], "characters of that ledger rendered for the prompt (Ledger.render)"),
+        "ledger_entries": _num(ctx, "ledger_case_entries", round(case["entries"], -1),
+                               "entries of the ledger of a draft call for the case with every input, with the premise of the saved clean replay (package's own prepare, assembly/data/measured.json), to the nearest ten"),
+        "ledger_characters": _num(ctx, "ledger_case_characters", round(case["characters"], -3),
+                                  "characters of that ledger rendered for the prompt (Ledger.render), to the nearest thousand"),
+        "ledger_six_characters": _num(ctx, "ledger_six_characters", round(six["characters"], -3),
+                                      "characters of that ledger rendered for the prompt, to the nearest thousand"),
         "ledger_limit": _num(ctx, "ledger_limit", ledger["limit"], "LEDGER_CHARACTERS of diagnose.py"),
         "ledger_link": _g("ledger"),
     }
@@ -612,7 +624,8 @@ def _base_paragraph(ctx) -> str:
             f"{_num(ctx, 'origin_tests', f['origin_tests'], 'test files with an Origin header')} test headers by no tool; once "
             "the plan is applied none is checked, because the tool is not delivered (the plan tree is not a folder of the "
             "repository: only the plan that quotes its files is, in the history of the branch), although the design says that a script in the gate checks them. "
-            "The plan is valid only against that revision of the design and the contract. Two checks before T00, from the "
+            "The plan is valid only against that revision of the design and the contract. The plan must be committed on a "
+            f"branch that already holds commit `{commit}`: branch from `origin/main`. Two checks before T00, from the "
             "repository root: the commit of main must be in the history of your branch (without it `analyst-iv/` holds no "
             "project file and the install of T00 fails), and the design and the contract must say that revision in their "
             "Status line (an older revision is another document).\n\n"
@@ -630,11 +643,20 @@ def _base_paragraph(ctx) -> str:
             "analyst-iv-diagnose/docs/design/2026-12-02-analyst-iv-diagnose-contract.md:Status: revision "
             f"{f['revision']}\n"
             "```\n\n"
-            f"If `base ok` is missing, run `git merge {commit}` from the repository root and repeat the check (if git does "
-            f"not know the commit, `git fetch origin main` brings it; neither was tried here). If a line names another "
-            "revision, or a file is not found, the branch holds an older design or contract (or none): it needs the commit "
-            "that brings revision "
-            f"{f['revision']} before T00 is applied.")
+            f"If `base ok` is missing, the branch was not made from main, and `git merge {commit}` from the repository root "
+            "is the recovery. It was tried in a throwaway copy of a branch that holds slice 1's own plan commits and not "
+            f"`{commit}`, and it is not clean: the merge stops with an add/add conflict in "
+            "`analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md`, which both sides added. "
+            "`git checkout --theirs analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md` keeps the text of main, "
+            "and `git add` of that file and `git commit` finish the merge. The merged tree still holds slice 1's plan, "
+            "`analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md` (44,551 lines), which main does not hold (`CLAUDE.md` "
+            "says to delete a plan once its work has merged): remove it with `git rm` and commit, or a later merge of the "
+            "branch into main would add it. Then the check prints `base ok`. The patch of T37 "
+            "(the root `README.md`) applies only after the merge: on a branch that does not hold the commit "
+            "`git apply` refuses it, and the patch of T00 (the CI file) applies either way. "
+            "If git does not know the commit, `git fetch origin main` brings it (that was not tried here). "
+            "If a line names another revision, or a file is not found, the branch holds an older design or contract "
+            f"(or none): it needs the commit that brings revision {f['revision']} before T00 is applied.")
 
 
 def environment(ctx) -> str:
@@ -682,6 +704,22 @@ def _superseded(ctx) -> int:
                if any(p in events[u.id]["deletes"] or p.removeprefix("analyst-iv-diagnose/") in events[u.id]["deletes"]
                       for u in ctx.built_tasks[i + 1:]))
     return total - len(last) + gone
+
+
+def _superseded_lines(ctx) -> int:
+    """Body lines of the file blocks counted by `_superseded` (the same blocks, in the same order): a block that a later
+    block of its path replaces, and the last block of a path that a later task deletes."""
+    events = _file_events(ctx)
+    blocks = [(i, b) for i, t in enumerate(ctx.built_tasks) for b in _parsed(ctx, t.id) if b.kind == "file"]
+    last = {b.path: k for k, (_, b) in enumerate(blocks)}
+    total = 0
+    for k, (i, b) in enumerate(blocks):
+        gone = last[b.path] == k and any(
+            b.path in events[u.id]["deletes"] or b.path.removeprefix("analyst-iv-diagnose/") in events[u.id]["deletes"]
+            for u in ctx.built_tasks[i + 1:])
+        if last[b.path] != k or gone:
+            total += max(b.end_line - b.line - 1, 0)
+    return total
 
 
 def superseded_num(ctx):
@@ -811,7 +849,10 @@ def _case_seed(ctx):
 def glossary(ctx) -> str:
     f = _facts(ctx)
     c = ctx.cut
+    import parts_close
+
     return ctx.fill("front-glossary", {
+        "q_rev": parts_close.question_mark(ctx, "q_rev"),
         "steps_total": ctx.n("steps_total"), "cut_task": _num(ctx, "cut_task", c.last_task, "last task before the cut line"),
         "cut_step": ctx.n("cut_step"), "cut_gives": c.gives,
         "sections_count": _num(ctx, "sections_count", f["sections_count"], "rows of the table of contract 7.2"),
@@ -826,7 +867,8 @@ def glossary(ctx) -> str:
         "origin_commit": _num(ctx, "origin_commit", f["origin_commit"], "the commit named by the Origin headers of the adapted files"),
         "rule_last": _num(ctx, "rule_last", f["rule_last"], "highest rule id Dn of the contract"),
         "rule_origin": _rule_origin(ctx),
-    }, allow=("7-day",))
+    }, allow=("7-day", "NSDI 2014", "Tables 2 to 4", "Equation 4", "P23-186, 1993", "Example 5.1, with 13 age groups",
+                  "Examples 2.1 to 2.3"))
 
 
 # -------------------------------------------------------------------------------------------------- 30-index
@@ -942,15 +984,21 @@ def _example_quote(ctx, tid: str) -> str:
 def review(ctx) -> str:
     qs = ctx.owner_questions()
     cnt = {k: _num(ctx, f"questions_{k}", sum(q["status"] == k for q in qs), f"entries of owner_questions.json with status {k}")
-           for k in ("open", "answered", "default")}
+           for k in ("open", "answered", "default", "closed", "withdrawn")}
     first = _ids(ctx)[0]
     gate = ctx.last_gate()
     pytest_line = re.sub(r"^pytest: ", "", next(c for c in gate["checks"] if c.startswith("pytest: ")))
     return ctx.fill("front-review", {
-        "questions_total": _num(ctx, "questions_total", len(qs), "entries of assembly/data/owner_questions.json"),
+        "questions_total": _num(ctx, "questions_total", len(qs) - cnt["withdrawn"].value, "entries of assembly/data/owner_questions.json that are not withdrawn"),
         "questions_open": cnt["open"], "questions_answered": cnt["answered"], "questions_default": cnt["default"],
+        "questions_closed": cnt["closed"],
         "spec_refinements": ctx.n("spec_refinements"), "amendments": ctx.n("amendments"),
         "section_lines": ctx.n("section_lines"), "plan_path": _plan_path(),
+        "quoted_lines": _num(ctx, "quoted_lines", _quoted_lines(ctx), "body lines of every file block of the sections (patch blocks not counted)"),
+        "superseded_lines": _num(ctx, "superseded_lines", _superseded_lines(ctx),
+                                 "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes"),
+        "superseded_percent": _num(ctx, "superseded_percent", round(100 * _superseded_lines(ctx) / _quoted_lines(ctx)),
+                                   "the share of the quoted lines that are superseded, rounded to a whole percent"),
         "first_owner_heading": DECISIONS,
         "proves_text": _proves_text(ctx),
         "pytest_line": _num(ctx, "pytest_line", pytest_line, "the pytest line of the newest gate output"),

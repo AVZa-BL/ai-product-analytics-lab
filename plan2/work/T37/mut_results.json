@@ -290,11 +290,5 @@
   "failed": [],
   "expected": null,
   "ok": true
- },
- {
-  "change": "README.md: change the count of tests in the status line (4,136 to 400)",
-  "failed": [],
-  "expected": null,
-  "ok": true
  }
 ]

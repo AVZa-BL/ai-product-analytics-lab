@@ -1,0 +1,9 @@
+2026-12-30T09:33:35Z start: read F20.json, lead notes, T38 template; ledger numbers come from assembly/data/measured.json via parts_front.py marks ledger_entries/ledger_characters (front-live-run.md); T38 line 17 already says about 70,000
+2026-12-30T09:51:36Z reproduced: gap1 run() overwrites stderr (work/fixd-F20/repro_rerun_final.sh), SAFE-05 ESC reaches terminal in step 4 and ALSO stored problem lines quote model text raw (fuzz_problem_lines.py)
+2026-12-30T09:55:25Z T38.tpl.md edited (run() refusal, step 4 list prose, repr in step 4, six-week ledger size, limits) and T38.read-example.txt regenerated from an edited diagnosis.json (work/fixd-F20/mk_example.py); next: re-expand, check_t38 script, front matter marks
+2026-12-30T09:57:09Z check_t38.py: old section red (5 fails), new green; mutations no-refusal/refuse-new-name/text-raw/line-raw run
+2026-12-30T09:57:29Z T38.md installed from re-expansion
+2026-12-30T09:58:10Z build: common.py _ledger_size now measures the draft call with premise + six weeks (MEASURE_SCHEMA 3), parts_front.py marks ledger_six_*, front-live-run.md text; backups in work/patches/fixd-F20; next T37 record text, assemble
+2026-12-30T10:00:26Z assemble exit 0 after build/T38/T37-record changes; owner box was exactly 1100 words, trimmed 'What that is in tokens' sentence to fit
+2026-12-30T10:03:36Z records and sections done: check_sections 0, stale_terms 0, check_deps 40 (no new), assemble exit 0; gate.sh was started by mistake with no argument, died at once (unbound $1), killed; no sandbox change so suite not run
+2026-12-30T10:04:16Z done; final assemble exit 0, sha de3849b5f31b3121 twice

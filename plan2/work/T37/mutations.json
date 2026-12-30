@@ -113,10 +113,5 @@
   "change": "README.md: change the status from `The live run has not happened` to `The live run has happened`",
   "caught_by": "not caught: no check reads the status prose; a test that matched it would only repeat the README",
   "caught": false
- },
- {
-  "change": "README.md: change the count of tests in the status line (4,136 to 400)",
-  "caught_by": "not caught: no check reads the number of tests; a test that matched it would only repeat the README",
-  "caught": false
  }
 ]

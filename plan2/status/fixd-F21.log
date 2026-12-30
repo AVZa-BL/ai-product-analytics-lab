@@ -1,0 +1,12 @@
+2026-12-30T10:04:59Z started F21: read brief and findings; plan text only (questions in assembly/templates/close-questions.md, parts_close.py, parts_front.py, T35, T37 README)
+2026-12-30T10:09:25Z read all sources; mechanism decision pending (status for closed/withdrawn questions); reproducers next
+2026-12-30T10:20:36Z reproduced: Q10 echo 21 x 131,072 B = 2,752,568 B in 1.2 s; Q9 60 values x 7,900 days file 19.55 MB ok 23.5 s 621 MB, 20 cols x 3 values 28 days 7 ages 2.4 s, 5,000 values refused by cap in 1.2 s, without the cap not finished in 500 s
+2026-12-30T10:24:57Z reproduced Q5 (13 of 15 accepted; example w/o figure refused D2 no figure, with 2.08 pp accepted), Q11 (crossed merges split rows into the cell table, total loses its block, exit 0), Q12 (product_action under another kind refused D16, acts with provide_data/rerun_when_complete accepted, KIND_RULES gone), Q18 (gate line prints 0.0313 at n 31 on 33 weeks); all reproduced, no sandbox code change needed (plan text only)
+2026-12-30T10:27:47Z backups in work/patches/fixd-F21 (flattened names); plan: new statuses closed (Q1) and withdrawn (Q18) in common.py/parts_close.py/parts_front.py + templates; marks for measured numbers in parts_close CUSTOM
+2026-12-30T10:31:59Z machinery + marks + questions edited in assembly (common.py, parts_close.py, parts_front.py, templates); next: T35/T36/T37 text, README, records, assemble
+2026-12-30T10:33:15Z README + T36/T37 limits templates edited; next: re-expand T36/T37, T35 by hand, result.json
+2026-12-30T10:35:25Z T36/T37 re-expanded and installed, T35 bullet/result item removed; next: check_sections, assemble
+2026-12-30T10:36:57Z assemble exit 0 (owner box trimmed to fit 1100 words); next: suite+ruff, read output, records
+2026-12-30T10:44:05Z fix green: suite 4481 passed, ruff clean, assemble exit 0 twice (sha identical), check_sections 0 problems, stale_terms 0, check_deps 40
+2026-12-30T10:44:37Z records and sections done; scratch copy removed; count guard mutations caught (repeats four->five, stated 165->166)
+2026-12-30T10:45:38Z final: Q10 wording tightened; assemble exit 0, 0 problems

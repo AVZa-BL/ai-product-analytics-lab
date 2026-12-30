@@ -1,0 +1,15 @@
+2026-12-30T11:26:26Z FD start: read brief; journals of F19-F23 read
+2026-12-30T11:32:47Z copied current sandbox src/tests to work/fixd-FD/cur and verifier2 scripts to work/fixd-FD/v2 for re-checking facts before recording them
+2026-12-30T11:37:05Z reproduced on the current tree: VERB2-07 advice, VERB2-08 since/afterward, VERB2-10 grain, VERB2-11 18 of 18, VER1-05 13 of 14 (down after a figure closed by F5), VER1-11 8 of 8, VER1-13 10 of 10, VER1-02/03 role swaps, GATE-03, GATE-06, SIGNAL-02 kind, STAT1-01 pp, DEF-01 0/0 day; next SAFE-04, DER-06, DEF-03, then edits
+2026-12-30T11:41:40Z re-measured battery1 'recommendation worded as an observation' 39 of 66 on the current tree; drafting the nine questions
+2026-12-30T11:44:03Z PART A: nine question blocks appended to close-questions.md (Q31..Q39)
+2026-12-30T11:45:11Z questions appended; owner box trimmed by 3 words in parts_front.py (7 new links in the list); assemble exit above
+2026-12-30T11:45:49Z T14 limits: Q35 zero-denominator + MIN-06 (placed in T14, not T08)
+2026-12-30T11:48:22Z limits added to T09 T14 T20 T29 T32 T35 (md+tpl)
+2026-12-30T11:50:51Z T33 (kind), T36 (GAPS-10, roles, pp) templates edited and re-expanded
+2026-12-30T11:51:20Z README edited (rate count, advice/roles, kind, pp, raw); T37 re-expanded; T38 rows and Step 6 order edited
+2026-12-30T11:51:44Z result.json: one unverified item appended to T09 T14 T20 T29 T32 T33 T35 T36 T37
+2026-12-30T11:53:29Z final.json spec_refinements 26->27 (COV-02); parts_close R entries (COV-02, rev, zero); templates edited (not-verified, glossary, intros)
+2026-12-30T11:54:22Z whole suite after the README edit: 4481 passed in 174.16s; ruff check clean (see next line)
+2026-12-30T11:54:37Z Q4 (words), Q6 (closed_lists), Q23 (design_stay) amended in close-questions.md
+2026-12-30T11:58:34Z records and sections done: assemble exit 0 twice (same bytes), check_sections 0 problems, stale_terms 0, check_deps 40 (no new), suite 4481 passed, ruff clean; scratch copies deleted next

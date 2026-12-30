@@ -303,8 +303,8 @@
   "The brief wording of the installs in the final text is derived from the full wording with one regular expression in fit_reading; an installs wording written elsewhere would not be shortened.",
   "The four rows that cannot run in the harness (export cells 131, 169, 175, 181) are not verified through the rules harness; their rules are refused by tests of earlier tasks (shown by mutation).",
   "The 37 hand-made changes are not exhaustive.",
-  "The p_min of the gate lines (gates.py, verify_gates.py) is still written with Python's :.4f, which rounds half to even where the ledger's p4 entry rounds half up (1/32 prints 0.0312 against 0.0313: it needs 31 earlier changes); only the points of a fit were made half up here.",
   "the order rule is tried on the same seeds, files and rows as before; the three changes of the order rule that both versions let through are not new",
-  "The words of condition 4 for an onset that is `none` (`no onset was found: the series does not move in the headline's direction on any day of the pair`) are the plan's, since the contract gives words to `not_located` only; the rule also returns `none` when a day of the 42 it needs is missing from the series, and the line then says the same. A series with a missing day is not in the case's files and is not tested."
+  "The words of condition 4 for an onset that is `none` (`no onset was found: the series does not move in the headline's direction on any day of the pair`) are the plan's, since the contract gives words to `not_located` only; the rule also returns `none` when a day of the 42 it needs is missing from the series, and the line then says the same. A series with a missing day is not in the case's files and is not tested.",
+  "The twelve generators of planted causes in design 11 are reduced to the cases listed; no test asserts that a retention drop offers only `predicts` `none` and `break_location_by_age`, beyond the test of the rows of the cause table."
  ]
 }

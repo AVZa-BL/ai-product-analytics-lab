@@ -1,0 +1,165 @@
+{
+ "id": "T37",
+ "title": "README, the root README row and three shell checks",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.md",
+ "source_files": [
+  "analyst-iv-diagnose/README.md"
+ ],
+ "test_files": [],
+ "collected_tests": 0,
+ "examples_passing": 164,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "README.md: drop `text_block` from the list of names imported from analyst_iv.proposers",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: add a name the code does not import (`Usage`) to the list of analyst_iv.proposers",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: write the module of the eight names as analyst_iv.documents",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: delete the line `analyst_iv: __version__`",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: misspell `ReplayProposer` as `ReplayProposers` in the list",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: list `__version__` under analyst_iv.proposers instead of analyst_iv",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "src/report.py: import a tenth name from slice 1 (`from analyst_iv.ledger import Ledger`)",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "src/repair.py: stop importing `text_block` from analyst_iv.proposers",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "src/cli.py: a star import from analyst_iv.proposers",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "src/cli.py: import a name of a submodule of slice 1 as a name (`from analyst_iv import proposers`)",
+   "caught_by": "check 1 (imported names)",
+   "caught": true
+  },
+  {
+   "change": "README.md: delete, one at a time, each of the 15 bullets of the Named and never computed list (15 runs)",
+   "caught_by": "check 2 (methods named), all 15",
+   "caught": true
+  },
+  {
+   "change": "README.md: rename the heading `Named and never computed` to `Methods left out`",
+   "caught_by": "check 2 (methods named)",
+   "caught": true
+  },
+  {
+   "change": "README.md: move the bullet `Kaplan-Meier` out of Named and never computed into Limits",
+   "caught_by": "check 2 (methods named)",
+   "caught": true
+  },
+  {
+   "change": "README.md: write `Kaplan-Meier` as `Kaplan Meier`",
+   "caught_by": "check 2 (methods named)",
+   "caught": true
+  },
+  {
+   "change": "README.md: write `Holm and Benjamini-Hochberg` in lower case",
+   "caught_by": "not caught on purpose: check 2 compares without regard to case, so a method written in lower case still counts as named",
+   "caught": false
+  },
+  {
+   "change": "../README.md: delete the table row of analyst-iv-diagnose",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: take the README link of analyst-iv-diagnose out of the sentence that lists the READMEs",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: delete the clause on analyst-iv-diagnose from the bullet on how the projects depend on each other",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: misspell the folder in the table row (`analyst-iv-diagnosis/`)",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: write the README link as analyst-iv-diagnose/readme.md",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: say that analyst-iv-diagnose builds on `referee/` instead of `analyst-iv/`",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "../README.md: drop the trailing slash of the link target in the table row",
+   "caught_by": "check 3 (root README places)",
+   "caught": true
+  },
+  {
+   "change": "README.md: change the status from `The live run has not happened` to `The live run has happened`",
+   "caught_by": "not caught: no check reads the status prose; a test that matched it would only repeat the README",
+   "caught": false
+  }
+ ],
+ "cuts": [
+  "No pytest file for the README: its three lists are guarded by three one-command shell checks that are run in the section and not committed; a test that matched the README's status would only repeat its prose. Evidence: each check is refused by the mutations (21 of 23 entries), and the two it misses are prose.",
+  "No check of the README's other claims (flags, exit codes, report sections, what a live run sends): they are read from the code once; a check would restate them. Evidence: the full suite still passes with the README present, and the demo of the README ran as written (exit 0).",
+  "Step 1 holds the table only: the check commands are typed once, in Step 2, because the replay runs every bash block and a plain command before the README exists would fail it.",
+  "The README's counts of tests, rule rows and forms, its table of the test files ('What the tests guard'), its second table of the test files ('How the tests stand in for the model') and its table of the owner's decisions were cut: nothing is missed without them. Evidence: the counts were wrong (4,136 tests against 4,481 collected; 209 rows against the 263 that tests/test_completeness.py pins), the table of the test files already listed a file that is gone (test_gate_seeds_retention) and left out one that exists (test_reader_cap), and the three checks refuse the same 21 of 23 changes on the shorter README. What stays: the two sentences on what stands in for the model (no test calls a model, a guard in tests/conftest.py) and on what tests/test_completeness.py pins, now in 'Install and run'."
+ ],
+ "contract_changes": [],
+ "deviations_from_task": [
+  "Step 1 holds the table and one paragraph only; the three commands are typed once, in Step 2 (as expect-fail) and once in Step 4 (as RUN), because the replay runs every bash block.",
+  "The README counts 164 example sentences, not the contract's 165 (the one that its tables do not print as a cell was not identified); the README and the section Limits say so.",
+  "The three checks are not committed and the task has no test file; the commit adds the two README files only.",
+  "The fifteen deletions of a method bullet are one entry of mutations.json (15 runs, all refused by check 2), so the list has 24 entries for 38 runs.",
+  "The root README's first bullet gets a clause that says the project builds on analyst-iv/ only and is installed from its folder first; the nine names are said to be listed in the project's README."
+ ],
+ "notes_for_later_tasks": [
+  "The parent must rename this chat to '✅ [done] <original title>' (never stack the prefix): this subagent has no session-title tool, so it could not do it (CLAUDE.md: mark finished chats as done).",
+  "The README states 164 example sentences, 17 word classes, 21 header keys, exit codes 0 to 5, at most 30 events, a 20 MB cap, at most 6 propose() calls and at most 400,000 characters of ledger for a draft call: if a later task changes any of them, the README's text must be changed with it; nothing reads those numbers. It prints no count of tests, rule rows or forms.",
+  "check 1 reads the two lines of the README that begin 'analyst_iv: ' and 'analyst_iv.proposers: ' (a module, a colon, the names); no other line of the README may begin with a module of analyst_iv and a colon. check 2 reads the section under '## Named and never computed' up to the next '## ' heading or the end of the file (it is the last section). check 3 reads ../README.md for the table row, the link in the 'Start with the lab' sentence and the first bullet clause.",
+  "tests/test_independence.py scans the README for the lab's name, in any letter case and with a space, a hyphen, an underscore or nothing between the two words; the README holds none of those (the full suite passes with it). It also refuses a name of slice 1 beyond the nine in src and tests, so check 1 reads src only.",
+  "The next task (T38) is the manual live run: nothing in the README or the tests has run against a model, and the README's Status paragraph (the one place that says the live run has not happened) and the bullet on the rates in 'What is not verified' must change only if that run is made and reported.",
+  "The sandbox root README.md is changed (3 places); the patch applies to the baseline copy with git apply --check. Any later task that edits the root README must patch the version this task leaves.",
+  "The README demo (mktemp -d, make_files.py, analyst-iv-diagnose diagnose --no-model) was run once as written and exits 0; it writes into a temporary folder of the reader's own."
+ ],
+ "unverified": [
+  "The live run: no test and no command here has called a model; the README says so and no check reads that sentence.",
+  "The README's flags, exit codes, descriptions of the report and account of what a live run sends are written from the code as read once; only the nine imported names, the 15 methods and the three root README places are read by a check.",
+  "The large-brief figures (400,000 one-letter paragraphs: about 9 seconds, about 860 MB, a 90 MB diagnosis.json, status 5) come from one run on one machine.",
+  "The Word reader was run on hand-built files only.",
+  "164 example sentences against the contract's 165: the contract's line counts four repeated sentences where its tables hold five.",
+  "The three shell checks are not part of the suite, so a README that lists a name that the code no longer imports, or leaves out one that it imports, is found only when someone runs check 1; a tenth name of slice 1 is refused by tests/test_independence.py.",
+  "The full replay of the plan with this section was not run here (the section was expanded and checked with the quote checker, and each command was run with bash -e as the replay does).",
+  "What a live run sends was read from the requests that the code builds (the premise, the draft, the repair block and slice 1's proposer) and measured once on the synthetic case (the ledger of a draft call: about 360 entries and 70,000 characters, about 420 entries and 85,000 characters for the six-week input); no check compares the README with the code, and what the provider does after a safety decline is taken from the comment of slice 1's proposer, not tried."
+ ]
+}

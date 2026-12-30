@@ -1,0 +1,299 @@
+## Manual task T38 — Live run (manual)
+
+<!-- Every command of this section is in a `text` fence and none starts with "$ ": the replay tool runs a `bash` fence and a `text` fence whose first line starts with "$ ", and nothing else. The heading says "Manual task", not "Task", so the tool reads no block of this section as part of a task either. Keep both. -->
+
+**Why.** Every model answer in this plan's tests is a hand-written replay or a stand-in object defined in a test, so the model has never been asked what this program asks of it. Two things can be known only from a real run. One is how often the 17 word classes of contract 8.4 (the closed lists of words and frames that a sentence may not use) refuse a sentence that a person would keep: their false-reject rate, which is unmeasured, as is the share of sentences dropped under each problem code. The other is whether the model's drafts follow the closed sets that the program offers it (the values that a field of a sentence may take) and how many repairs they need; a repair is a call that sends a refused answer back to the model, with the reasons, for another try. This task makes one live run of the command on synthetic inputs and writes what it shows into the package README by hand. Nothing is tested and nothing is replayed.
+
+**Files.**
+- Create, outside the repository and never committed: a folder `iv-live` beside the checkout, which holds the case files, three briefs, the messages of each run (`NAME.stderr.txt`), one line for each run (`runs.txt`) and, for each run that wrote results, the folder `out/NAME` with `diagnosis.md` and `diagnosis.json`.
+- Modify, by hand, once the results are in: `analyst-iv-diagnose/README.md` (the status paragraph, the bullet on the rates in the section *What is not verified*, and a new subsection under that heading) and `README.md` (the status cell of the `analyst-iv-diagnose/` row of the projects table).
+- Modify and delete, in the closing step and in the same commit as the README: `analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py`, `analyst-iv-diagnose/tests/test_gate_states.py` and `analyst-iv-diagnose/tests/test_gate_states_retention.py` (the text ` (9.1)` goes from six lines), and the folders `analyst-iv-diagnose/docs/design` and `analyst-iv-diagnose/docs/plans`.
+
+**Depends on.** T37, and through it every built task: the command that this task runs is the one they built.
+
+**Before you start.**
+- Who. The owner holds the key and the spend limit, says go, and reads the results. The owner, or an engineer beside the owner, types the commands in a bash shell on the owner's own machine. A key is never given to an agent that runs on a hosted machine, and never put in a chat, a file, the repository or a command line.
+- Which shell. Every command of this section is typed in bash (Step 3 uses `PIPESTATUS` and arrays, which are bash features). Open one in a terminal by typing `bash`, and check it: `echo "$BASH_VERSION"` prints a version such as `5.2.21(1)-release`, and prints an empty line in another shell. A new terminal on a Mac usually opens zsh (not checked here), so type `bash` first. The commands were not tried in zsh or on Windows.
+- What is sent. Each run sends to the Anthropic API: the brief's paragraphs and the header's lines, verbatim; the text of every change-log row, verbatim; every segment name with the figures computed for it; the base names of the brief and header files; the closed schemas of the premise and the draft answers; and, on a repair round, the previous answer and the problem lines. The ledger of a draft call is about 70,000 characters for the case's files (the most it may hold is in *The bound*). Slice 1's proposer sets the provider's fallback option to `default`, so after a safety decline the provider may run the same request on a fallback model that it picks. The files of this task are synthetic and the repository holds no production, customer or employer data; do not use the command on files you may not send there.
+- What is needed: an API key in the environment of the shell (Step 2), a spend limit set in the provider's console before the first call (Step 2), and the checkout with the environment of T00 active, from the folder `analyst-iv-diagnose/` (Step 1). If the key or the limit is missing, stop here and ask the owner: nothing below works without both.
+- What the owner decides. Recommended: run it once, soon after the built tasks are merged. Skipping it leaves the false-reject rates unmeasured, and the design, the contract and this plan stay in the repository, because only the commit of Step 6 deletes them (see *Decisions for the owner* at the end of this plan).
+- The bound. One run asks the model at most 6 times through `propose()`, the program's one call to the model: the premise (one call and at most two repairs, made only when a brief is given) and the draft (one call and at most two repairs). The five runs of Step 3 therefore make at most 30 calls. That bounds calls, not requests to the provider: the proposer sets no retry limit of its own, so the SDK may retry a failed request by itself (its default was not checked), and the fallback option that the proposer sets lets the provider answer with another model (how that is billed was not checked). Each answer is at most 32,000 tokens (`MAX_OUTPUT_TOKENS` of slice 1's proposer), and each draft call carries the whole rendered table of facts (the ledger, at most 400,000 characters).
+- Cost. No token or money estimate exists: nothing was measured, and slice 1's `Response` carries no usage, so no file of a run says what it cost. The cost is read from the provider's console, and the only ceiling on it is the limit that the owner sets there. No time was measured either.
+
+**Not replayed.** The commands are in text fences without a leading `$ `, so the replay tool, which runs only `bash` fences and text fences that start with `$ `, does not run them; the heading says *Manual task* for the same reason. What needs no key was run on the built tree, and its output is quoted as printed, with the folder given relative to the checkout. What needs a key was never run. Where this section shows the output of a live run, it is a shape taken from the code, with example numbers, and says so.
+
+### Step 1 — what needs no key: the files and the pre-flight
+
+Work from `analyst-iv-diagnose/` with the environment of T00 active, and keep everything of the run in the folder `iv-live` beside the checkout (`../../iv-live`): outside the repository, so that no file of the run can be committed by mistake, since the players file alone is several megabytes. `make_files.py` writes the six files of the case, a synthetic mobile game called Tiny Kingdoms (seed 44): `header.md`, `brief.md`, `breakdown.csv`, `changelog.csv`, `retention.csv` (two weeks) and `players.csv`. `gen_retention.py`, run second into the same folder, adds `retention6w.csv` (six weeks) and checks it against `retention.csv`. The bytes are fixed: `tests/test_case_files.py` pins the checksum of each file.
+
+```text
+live=../../iv-live
+mkdir -p "$live"
+python tests/case/make_files.py "$live/case"
+python tests/case/gen_retention.py "$live/case"
+```
+
+```text
+breakdown rows 490 retention rows 84 player-days 116229 -> ../../iv-live/case
+rows 126 case rows compared 42 differences 0
+```
+
+The first line counts what was written (the numbers are the case's), the second ends with `differences 0`. Anything else means that the checkout is not the built one: stop.
+
+Three briefs, written by hand for this run, test three things that the case's own brief does not: a brief that holds no belief about the move, one that names the wrong direction (the case's metric fell, and this brief says it rose), and one that names a segment that is not in the data (the case has two platforms, iOS and Android). The case's own brief, which the first command wrote, is the fourth.
+
+```text
+cat > "$live/no-premise.md" <<'EOF'
+# DAU, week 48
+
+Daily active players moved between the week of 2026-11-16 to 2026-11-22 and the week of 2026-11-23 to 2026-11-29. We have no view of what is behind it. What moved, and what should we check next?
+EOF
+cat > "$live/wrong-direction.md" <<'EOF'
+# DAU rise in week 48
+
+Daily active players (DAU) rose 8% week over week: the dashboard shows the week of 2026-11-23 to 2026-11-29 against the week of 2026-11-16 to 2026-11-22. iOS looks best. We think the new tutorial that shipped in iOS 3.4 lifted it. What moved, is it real, and what should we check next?
+EOF
+cat > "$live/no-such-segment.md" <<'EOF'
+# DAU drop in week 48
+
+Daily active players (DAU) fell 8% week over week: the dashboard shows the week of 2026-11-23 to 2026-11-29 against the week of 2026-11-16 to 2026-11-22. Windows players look worst. D1 retention also looks down. What moved, is it real, and what should we check next?
+EOF
+```
+
+Then the pre-flight. It proves that the command stops at a missing key and nowhere else: started with no key and an empty home folder (where a saved login would be looked for: that this keeps a saved login out was not checked), it reads and checks every file, stops at the first call of the model with status 4, and writes nothing.
+
+```text
+env -i PATH="$PATH" HOME="$(mktemp -d)" analyst-iv-diagnose diagnose --header "$live/case/header.md" --brief "$live/case/brief.md" --breakdown "$live/case/breakdown.csv" --changelog "$live/case/changelog.csv" --players "$live/case/players.csv" --retention "$live/case/retention.csv" --out "$live/out/preflight"
+echo "(exit code $?)"
+```
+
+```text
+analyst-iv-diagnose: error: no credentials found: run `ant auth login`, set ANTHROPIC_API_KEY, or use --replay
+(exit code 4)
+```
+
+Check that nothing was written: this prints `nothing written`, and prints nothing if the folder exists.
+
+```text
+test ! -e "$live/out" && echo "nothing written"
+```
+
+Any other status here means that something earlier is wrong; a status of 0, 1 or 5 means that a credential was found some other way and the command made a paid call: do not go on.
+
+### Step 2 — the key and the spend limit
+
+Type Steps 1 to 4 in one shell window: the variable `live` of Step 1, the key and the function of Step 3 live only in it. Paste the key at the silent prompt (nothing is shown as it is typed), then check that it is set without printing it:
+
+```text
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+test -n "$ANTHROPIC_API_KEY" && echo "a key is set in this shell"
+```
+
+The second command prints `a key is set in this shell`. The SDK reads the key from the environment and nothing else does: the command has no flag for a key and nothing in the project writes one, and a key typed as an argument would be visible in the list of processes of the machine. When all runs are done, run `unset ANTHROPIC_API_KEY` or close the window.
+
+Before the first call, set a spend limit in the console of the provider that issued the key. Look in the console for a page about spend limits, billing or usage limits of the organisation or project that owns the key. The plan did not open the console, so the name of that page, its fields and what it does when the limit is reached were not checked. Set a limit that the owner is ready to lose in full, because no estimate exists to size it by, and set the limit for later runs from what the first run is seen to cost (Step 4). If no limit can be set, stop and ask.
+
+### Step 3 — the runs
+
+The command is one flag for each input, `--model` for the model and `--out` for the folder of the results, which must not hold a diagnosis already (`--force` replaces one; the runs below use a new folder each):
+
+```text
+analyst-iv-diagnose diagnose --header header.md --brief brief.md --breakdown breakdown.csv --changelog changelog.csv --players players.csv --retention retention.csv --model claude-opus-5-5 --out out/
+```
+
+`claude-opus-5-5` is the default model of slice 1's `AnthropicProposer` (`DEFAULT_MODEL`); whether the account may use it was not checked. If the API answers that it does not know the model, pass another name to every run and write that name in the README. The function below runs the command once with the files of the case, keeps its messages in `NAME.stderr.txt` and adds one line (name, exit status, date) to `runs.txt`, so that a run that fails still leaves its record; the five calls after it are the five runs.
+
+```text
+files_b=(--players "$live/case/players.csv" --retention "$live/case/retention.csv")
+
+run() {  # run NAME BRIEF [flags of the other inputs]
+  name=$1 brief=$2
+  shift 2
+  analyst-iv-diagnose diagnose --header "$live/case/header.md" --brief "$brief" \
+    --breakdown "$live/case/breakdown.csv" --changelog "$live/case/changelog.csv" "$@" \
+    --model claude-opus-5-5 --out "$live/out/$name" 2>&1 | tee "$live/$name.stderr.txt"
+  echo "$name exit ${PIPESTATUS[0]} $(date -u +%F)" | tee -a "$live/runs.txt"
+}
+
+run case "$live/case/brief.md" "${files_b[@]}"
+```
+
+Read the last two lines of the first run before the next (the table below says what to do for each). Each run needs a name that no earlier run has used. If `case` ended with status 4 and a message about the credentials, the model name or the request, stop: the others would end the same way.
+
+```text
+run no-premise "$live/no-premise.md" "${files_b[@]}"
+run wrong-direction "$live/wrong-direction.md" "${files_b[@]}"
+run no-such-segment "$live/no-such-segment.md" "${files_b[@]}"
+run six-weeks "$live/case/brief.md" --retention "$live/case/retention6w.csv"
+```
+
+The runs put these questions to the model: `case`, the case's own brief and every input; `no-premise`, a brief with nothing to check; `wrong-direction`, a premise that the data contradict; `no-such-segment`, a premise about a segment that does not exist; `six-weeks`, the case's brief with the six-week retention table in place of the two-week one and no players file. The shape of the messages of a run that went well, taken from the program's code, with an example date (the number of repairs is an example, no model was called):
+
+```text
+mapping attempt 1: no problems
+draft attempt 1: 3 problem(s) to repair
+draft attempt 2: no problems
+status: ok; wrote diagnosis.md, diagnosis.json to ../../iv-live/out/case
+case exit 0 2027-01-12
+```
+
+What each ending means, and what to do. The status is the exit status of the command, which `runs.txt` records. An error line starts with `analyst-iv-diagnose: ` and the table leaves that off.
+
+| Last message | Status | What it means | What to do |
+| --- | --- | --- | --- |
+| `status: ok; wrote ...` | 0 | both files written, no sentence dropped | go on |
+| `status: trimmed (N sentence(s) not supported); wrote ...` | 1 | both files written; N sentences still failed a check after two repairs and are listed under *Not supported* | go on: these sentences are the data of the run |
+| `status: needs_answers; wrote ...` | 5 | the inputs do not give everything a diagnosis needs; the questions are in `diagnosis.md` | go on; record the questions |
+| `error: ...`, a status of 2 | 2 | an input cannot be used, a flag is wrong, or `--out` already holds results | the files and flags here are the built ones, so look for a typo; for `already holds results` use a new name |
+| `internal error: ...` | 3 | a bug of the project | stop; copy the line whole; it is a new task |
+| `error: no credentials found` | 4 | the key is not in this shell | stop and ask |
+| `error: the API rejected the credentials (401)`, or `error: the API returned HTTP 403: ...` | 4 | the key is wrong or may not do this | stop and fix the key |
+| `error: the API returned HTTP 400: ...` | 4 | the provider did not accept the request; every run sends the same kind of request | stop; copy the text whole; the request is built by slice 1's proposer, so it is a task for slice 1 |
+| `error: the API returned HTTP 404: ...` | 4 | most likely the account has no such model | use another `--model` in every run |
+| `error: the API returned HTTP 429` or `5xx`, `error: could not reach the API: ...` | 4 | the provider is busy or unreachable | wait, then run the same inputs under a new name; the failed run stays in `runs.txt` |
+| `error: the response was cut off at the output limit` | 4 | an answer ran past 32,000 tokens | record it whole: it is a result |
+| `error: the model and its fallback declined the request (refusal)` | 4 | the model declined | record it whole; if two inputs are refused, stop: the prompt or the schema may be the cause |
+| `error: the model's draft answer still has the wrong structure after 3 attempt(s), so none of it was used: ...` | 4 | the draft did not follow the closed sets even after two repairs | record it whole: it is a result, and it is what this run was to find out |
+| `error: repair round N failed after ...` | 4 | the provider failed during a repair; the earlier attempts are discarded | record it, then run the same inputs under a new name |
+
+With status 2, 3 or 4 no result file is written (one case of status 2, a failure while the two files are renamed into place, may leave a new `diagnosis.md`: the message names the file, and `--help` describes the case): the messages file is the whole record.
+
+### Step 4 — read what was recorded
+
+Three things to read. First, the cost: when the runs are done, read in the provider's console the cost and the number of requests of these runs (the console's report and its wording were not checked), and write the amount down with the date. Second, the script below: it reads `diagnosis.json` of each run, and for a run that stopped it says so. Third, the sentences themselves.
+
+```text
+python - "$live"/out/{case,no-premise,wrong-direction,no-such-segment,six-weeks} <<'EOF'
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+for folder in sys.argv[1:]:
+    path = Path(folder) / "diagnosis.json"
+    if not path.exists():
+        print(f"{folder}: no diagnosis.json (read its stderr record)")
+        continue
+    report = json.loads(path.read_text())
+    logs = {log["stage"]: log["attempts"] for log in report["attempts"]}
+    calls = sum(len(attempts) for attempts in logs.values())
+    dropped = Counter(c for item in report["dropped"] for c in {p["code"] for p in item["problems"]})
+    raised = Counter(line[1 : line.index("]")] for a in sum(logs.values(), []) for line in a["problems"])
+    print(f"{folder}: status {report['status']}; calls {calls}; repairs {calls - len(logs)}; "
+          f"kept {len(report['sentences'])}; dropped {len(report['dropped'])}")
+    print(f"  dropped by code: {dict(sorted(dropped.items())) or 'none'}")
+    print(f"  raised by code, every attempt: {dict(sorted(raised.items())) or 'none'}")
+    for item in report["dropped"]:
+        last = logs["draft"][-1]
+        text = json.loads(last["answer"])["sentences"][int(item["id"][1:]) - 1]["text"]
+        print(f"  {item['id']} ({item['section']}): {text}")
+        for line in last["problems"]:
+            if f"] {item['id']}:" in line:
+                print(f"    {line}")
+EOF
+```
+
+What it prints for each run: the status of the report; the calls to the model, of the premise and of the draft together (at most 6); the repairs, which are the calls beyond the first of each; the sentences kept and dropped; the dropped ones by problem code (a code is the id of the rule that refused the sentence, D1 to D19 of the contract, or SCHEMA for an answer whose shape is wrong); the problems raised at every attempt, which also counts those that a repair fixed; and, for each dropped sentence, its text and the message of the check, so that the word or frame that made the check refuse it can be read. A run with no `diagnosis.json` stopped before writing: its messages file is its record. This is the shape of the output, from a `diagnosis.json` that was edited by hand to hold two dropped sentences and that the command did not write: the sentences, the counts and the second run's missing file are made up for the example, and the two lines of the checks are worded as the checks word them.
+
+```text
+../../iv-live/out/case: status trimmed; calls 4; repairs 2; kept 2; dropped 2
+  dropped by code: {'D5': 1, 'D6': 1}
+  raised by code, every attempt: {'D5': 2, 'D6': 2, 'SCHEMA': 1}
+  S2 (what_moved): Daily active players will keep falling.
+    [D6] S2: forecast ('will') is refused: write what the data shows up to its last day
+  S3 (where): iOS accounts for -8.59 pp of the -7.99% change.
+    [D5] S3: declared segment not carried: no cited entry is of platform=iOS; cite an entry of that segment
+../../iv-live/out/no-premise: no diagnosis.json (read its stderr record)
+```
+
+Then read the sentences. The `Provenance` section at the end of each `diagnosis.md` must say `Answers: from a live model call; nothing was replayed.` and gives the versions of the package and of slice 1; a report that says anything else did not come from a live call. For each dropped sentence decide whether the check was right to refuse it or whether a person would keep it, which is a false reject; the message names the word or frame that the check read. For each kept sentence in `diagnosis.md` decide whether it says something that the data cannot support: a cause stated in other words, or an action that the data do not call for. Note each of these as a kept-wrongly sentence. The plan sets no pass line. One run of each input is too few for a rate, so count instead: for each code, the sentences written (kept and dropped), the ones dropped, and of those the ones a person would keep.
+
+### Step 5 — write it into the README
+
+The package README has the heading `## What is not verified`; its status paragraph says, once, that the live run has not happened, and its bullet on the false-pass and false-reject rates says that they are unmeasured on real drafts; the projects table of the root README says the first once more. Find them (the output is what the built README prints):
+
+```text
+grep -n -o "^## What is not verified\|The live run has not happened\.\|unmeasured on real drafts" README.md
+```
+
+```text
+12:The live run has not happened.
+151:## What is not verified
+157:unmeasured on real drafts
+```
+
+The output lists the status paragraph, which says that the live run has not happened, then the heading, then the bullet on the false-pass and false-reject rates, which says they are unmeasured on real drafts. From the repository root, the row of the projects table:
+
+```text
+grep -n -o "Slice 2 of 3 built and tested offline; not yet run against a live model" README.md
+```
+
+```text
+14:Slice 2 of 3 built and tested offline; not yet run against a live model
+```
+
+Edit those by hand so that each says only what ran. The status paragraph: for example, `**Status:** built and tested offline; run live once on synthetic inputs on 2027-01-12 (see "The live run" under "What is not verified"). No test calls a model.` (it quotes no number of tests, and none is added). The sentence of the status paragraph on a repair sent as one more content block of the same turn says what the run showed: that a repair was made, or that none was. The rates bullet: replace what is no longer true by what the run showed, and keep what the run did not reach. The root row: `Slice 2 of 3 built and tested offline; run once against a live model on synthetic inputs`. Then add the subsection under `## What is not verified`. Every value below is an example; copy each from the output of Step 4, the console and `runs.txt`, and keep the order:
+
+```markdown
+### The live run
+
+Made on 2027-01-12 with the model `claude-opus-5-5`, once for each of five inputs. Every input is synthetic: the Tiny Kingdoms case of `tests/case` (seed 44) with its own brief and three briefs written for the run (no belief, a wrong direction, a segment that does not exist), and the same case with its six-week retention table. Nothing real was sent to the provider. The package was at version 0.1.0 and slice 1 at the version that `Provenance` printed. The console showed the cost of the five runs on 2027-01-13; the amount and its currency are copied from the console as it shows them.
+
+| Run | Exit | Status | Calls | Repairs | Kept | Dropped | Dropped by code |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| case | 1 | trimmed | 4 | 2 | 2 | 2 | D5 1, D6 1 |
+
+What the provider accepted: the request as slice 1's proposer builds it (a JSON schema for the answer, the effort setting and the fallback option), or the text of its refusal copied whole. Failures: each run that ended with status 2, 3 or 4, with its last message copied whole.
+
+False rejects, one line for each dropped sentence that a person would keep, with the code and the word or frame that refused it; sentences kept wrongly, one line each. Counts, not rates: one run of each input is too few for a rate.
+
+What stays unverified: real briefs, real exports and Word briefs; ratio, funnel, retention-headline and day-pair inputs; lifecycle sentences; every case that no run reached.
+```
+
+Tell the owner when the README is written. If a run cannot be made because the key or the limit is missing, write nothing and stop: the README stays as it is, and so does this plan.
+
+If the result is bad, nothing is edited by hand to improve it. A dropped sentence that a person would keep means that a word class or frame is too tight: a new task, with a new row in a file of `tests/data/rules` that holds the sentence and must pass, red before the change and green after it. A kept sentence that is wrong means that a class is too loose: a new task, with a row in `tests/data/rules` that must be refused (and the refused form in `tests/data/forms`, where the word lists are tested). A draft that does not follow the closed sets points at the prompt or the schema in this project; a refused request (HTTP 400) points at slice 1's proposer. A rerun after such a task is a new run under a new name, and the README says what it changed and which run it followed, and that these runs follow an edit and do not show that the model improved.
+
+### Step 6 — close: remove the scaffolding, then commit
+
+Do this only when the README records the live run. In the same commit: delete the design, the contract and this plan, which are scaffolding (git keeps them), and drop the text ` (9.1)` from the two `gate.state` texts that print it and from the tests that pin them. `(9.1)` is a section number of the contract (the cause table), and no committed text may cite a section of a document that is deleted. From `analyst-iv-diagnose/`, find the six lines first:
+
+```text
+grep -rn --include='*.py' "(9\.1)" src tests
+```
+
+```text
+src/analyst_iv_diagnose/gates.py:265:_STATE_NO_TEST: Final = "closed: the cause kind {} has no product test (9.1)"
+src/analyst_iv_diagnose/gates.py:266:_STATE_NO_CAMPAIGN_TEST: Final = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states.py:63:HOLIDAY = "closed: the cause kind holiday has no product test (9.1)"
+tests/test_gate_states.py:64:CAMPAIGN = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states_retention.py:47:CAMPAIGN = "closed: the campaign has no product test (9.1)"
+tests/test_gate_states_retention.py:48:HOLIDAY = "closed: the cause kind holiday has no product test (9.1)"
+```
+
+```text
+sed -i 's/ (9\.1)//' src/analyst_iv_diagnose/gates.py tests/test_gate_states.py tests/test_gate_states_retention.py
+grep -rn --include='*.py' "9\.1" src tests
+python -m pytest -q
+ruff check src tests
+```
+
+The `sed` removes the text from those six lines and from nothing else; the second command then prints nothing (it exits with status 1); `python -m pytest -q` ends with a line that reports the tests passed and none failed; and `ruff check` prints `All checks passed!`. Then, from the repository root (`git status --short` must list the five files as modified and the files of the two folders as deleted, and nothing else):
+
+```text
+cd "$(git rev-parse --show-toplevel)"
+git rm -r analyst-iv-diagnose/docs/design analyst-iv-diagnose/docs/plans
+git add README.md analyst-iv-diagnose/README.md analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py analyst-iv-diagnose/tests/test_gate_states.py analyst-iv-diagnose/tests/test_gate_states_retention.py
+git status --short
+git commit -m 'analyst-iv-diagnose: record the live run; remove the design, the contract and the plan'
+```
+
+Until that commit the three documents stay in the repository; committed code and README never cite them.
+
+**Limits.**
+- Nothing in this section was run against a model, and no key was used while it was written. The messages and statuses of Step 3 and the keys that Step 4 reads are taken from the code of the built tree; the example outputs of Steps 3 and 4 are shapes with example numbers, and the Step 4 snippet was run only on a file edited by hand. No file written by a live run has been read.
+- The provider's console was not opened: the page for a spend limit, the report of cost and what the provider does when the limit is reached are not checked. If it refuses a call at the limit, the run most likely stops with status 4 and the provider's text in its last message; that was not checked either.
+- The model name `claude-opus-5-5` is the default of slice 1's code; whether an account may use it, and whether the provider accepts the request that slice 1's proposer builds (a JSON schema for the answer, an effort setting and a fallback option), has never been tried.
+- The five inputs reach a part of what the program does. The case is an additive metric on two 7-day windows with a change log; no run uses a ratio metric, a funnel, a retention headline, a day pair, weekly distinct players (the two bases on which lifecycle sentences are offered) or a Word brief, so the false-reject rates of the word classes that only those inputs reach stay unmeasured, and the README says which. The briefs were written for the run, and agreement of the model with them is not accuracy on a real brief.
+- Counts of calls are counts of calls of `propose()`; the provider may have received more requests, and the console is the only record of those.
+- The edit of Step 6 was applied to a copy of the three files: only the six lines changed, and no pinned text and no source text differ from each other afterwards. The whole suite was not run after the edit; Step 6 runs it.

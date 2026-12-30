@@ -101,12 +101,15 @@ OWNER QUESTIONS (interchange file assembly/data/owner_questions.json, written by
       heading      the exact text of the heading in 90-owner-questions; must start with '<id>. ' ; unique
       summary      one line for the table of the owner box
       status       'open' (the owner has to decide; the plan runs on `recommended` meanwhile), 'answered' (the owner
-                   has decided; `answer` holds it) or 'default' (the planning took a default without the owner;
-                   `answer` holds it, the owner may veto)
-      answer       text for answered and default, null for open
+                   has decided; `answer` holds it), 'default' (the planning took a default without the owner;
+                   `answer` holds it, the owner may veto), 'closed' (a count or a measurement settled it; `answer`
+                   holds the outcome and nothing is asked) or 'withdrawn' (its premise was false; `answer` says so;
+                   it keeps its number so that no later number and no link moves, and it is not counted as a question)
+      answer       text for every status but open, null for open
       recommended  the recommended option (non-empty for open)
-      built        the label of the option that the plan builds meanwhile (it may differ from `recommended`; '' when answered)
-      options      list of {label, effect} (at least two for open)
+      built        the label of the option that the plan builds meanwhile (it may differ from `recommended`; '' when
+                   answered, closed or withdrawn)
+      options      list of {label, effect} (at least two for open; none for answered, closed and withdrawn)
       affects      task ids ('T25', ...) that exist in final.json
       source       where it is recorded (may name a planning record; the generators must not print it unchanged)
     `load_owner_questions(path=None)` validates and returns the list (FileNotFoundError with a plain message when the
@@ -181,7 +184,7 @@ REPLAY_JSON = DATA / "replay.json"
 REVIEW_JSON = DATA / "review.json"
 
 OPTIONAL_PARTS = {"62-review": REVIEW_JSON}
-MEASURE_SCHEMA = 2
+MEASURE_SCHEMA = 3
 
 
 # ----------------------------------------------------------------------------------------------- text helpers
@@ -918,10 +921,14 @@ def load_amendments(path: Path = CONTRACT_AMENDED) -> list[Amendment]:
 
 # ----------------------------------------------------------------------------------------------- data files
 
+# the statuses of a question that lists no options, no recommendation and no built option
+NO_OPTIONS = ("answered", "closed", "withdrawn")
+
 OWNER_QUESTION_SCHEMA = {
-    "id": "Q<n>", "heading": "str, starts with '<id>. '", "summary": "str", "status": "open | answered | default",
+    "id": "Q<n>", "heading": "str, starts with '<id>. '", "summary": "str",
+    "status": "open | answered | default | closed | withdrawn",
     "answer": "str, or null when open", "recommended": "str (non-empty when open)",
-    "built": "str: the label of the option the plan builds meanwhile ('' when answered)",
+    "built": "str: the label of the option the plan builds meanwhile ('' when answered, closed or withdrawn)",
     "options": "[{label: str, effect: str}] (at least two when open)", "affects": "[task id]", "source": "str",
 }
 
@@ -952,14 +959,14 @@ def validate_owner_questions(items: Any, task_ids: list[str]) -> list[dict]:
         for key in ("summary", "source"):
             if not (isinstance(q[key], str) and q[key].strip()):
                 problems.append(f"{where}: {key} must be a non-empty string")
-        if q["status"] not in ("open", "answered", "default"):
-            problems.append(f"{where}: status must be open, answered or default")
+        if q["status"] not in ("open", "default", *NO_OPTIONS):
+            problems.append(f"{where}: status must be open, default, answered, closed or withdrawn")
         if (q["status"] == "open") != (q["answer"] is None) or (q["answer"] is not None and not (isinstance(q["answer"], str) and q["answer"].strip())):
             problems.append(f"{where}: answer is null exactly when status is open, otherwise non-empty text")
         if not isinstance(q["recommended"], str) or (q["status"] == "open" and not q["recommended"].strip()):
             problems.append(f"{where}: recommended must be text (non-empty when open)")
-        if not isinstance(q["built"], str) or (q["status"] == "answered") != (q["built"] == ""):
-            problems.append(f"{where}: built is the label of an option, and empty exactly when the question is answered")
+        if not isinstance(q["built"], str) or (q["status"] in NO_OPTIONS) != (q["built"] == ""):
+            problems.append(f"{where}: built is the label of an option, and empty exactly when the question is answered, closed or withdrawn")
         opts = q["options"]
         if not (isinstance(opts, list) and all(isinstance(o, dict) and set(o) == {"label", "effect"}
                                                  and all(isinstance(v, str) and v.strip() for v in o.values()) for o in opts)):
@@ -1048,21 +1055,39 @@ def _collect() -> tuple[dict[str, int], str, str]:
 
 _LEDGER_SCRIPT = """
 import json
+import sys
 from pathlib import Path
-from analyst_iv_diagnose.diagnose import LEDGER_CHARACTERS, DiagnoseRequest, prepare
 
-roles = {"header": "header.md", "brief": "brief.md", "breakdown": "breakdown.csv", "changelog": "changelog.csv",
-         "players": "players.csv", "retention": "retention.csv"}
-request = DiagnoseRequest(paths={r: str(Path("case") / f) for r, f in roles.items()}, current=None, base=None,
-                          no_model=True, max_repairs=2)
-ledger = prepare(request).ledger
-print(json.dumps({"entries": len(ledger.entries), "characters": len(ledger.render()), "limit": LEDGER_CHARACTERS}))
+from analyst_iv.proposers import ReplayProposer
+
+from analyst_iv_diagnose.diagnose import LEDGER_CHARACTERS, DiagnoseRequest, prepare
+from analyst_iv_diagnose.premise import run_premise
+from analyst_iv_diagnose.repair import DEFAULT_MAX_REPAIRS
+
+mapping = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["mapping"]
+core = {"header": "header.md", "brief": "brief.md", "breakdown": "breakdown.csv", "changelog": "changelog.csv"}
+case = core | {"players": "players.csv", "retention": "retention.csv"}
+six_weeks = core | {"retention": "retention6w.csv"}
+
+
+def size(roles):
+    request = DiagnoseRequest(paths={r: str(Path("case") / f) for r, f in roles.items()}, current=None, base=None,
+                              no_model=False, max_repairs=DEFAULT_MAX_REPAIRS)
+    quotes, _ = run_premise(prepare(request).inputs.ledger, ReplayProposer({"mapping": mapping}),
+                            metric="Daily active players", max_repairs=DEFAULT_MAX_REPAIRS)
+    ledger = prepare(request, quotes).ledger
+    return {"entries": len(ledger.entries), "characters": len(ledger.render())}
+
+
+print(json.dumps({"case": size(case), "six_weeks": size(six_weeks), "limit": LEDGER_CHARACTERS}))
 """
 
 
 def _ledger_size() -> dict:
-    """The rendered ledger of the case with every input, before the premise entries: the package's own `prepare`, run in
-    a temporary folder outside the built tree, on the files that the case's own scripts write there."""
+    """The rendered ledger that a draft call carries, for the case with every input and for the six-week input (the runs
+    of the manual task), with the premise entries that the saved premise answer of tests/replays/clean.json gives (a
+    live premise adds entries of its own): the package's own `prepare`, run in a temporary folder outside the built tree,
+    on the files that the case's own scripts write there."""
     py = Path(os.environ.get("PLAN_PYTHON") or PROJECT_DIR / ".venv/bin/python")
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     tmp = Path(tempfile.mkdtemp(prefix="ledger-size-", dir=WORK))
@@ -1072,7 +1097,8 @@ def _ledger_size() -> dict:
                                   capture_output=True, text=True, timeout=300, check=False)
             if proc.returncode != 0:
                 raise RuntimeError(f"tests/case/{script} failed: {proc.stderr[-500:]}")
-        proc = subprocess.run([str(py), "-c", _LEDGER_SCRIPT], cwd=tmp, env=env, capture_output=True, text=True,
+        clean = PROJECT_DIR / "tests" / "replays" / "clean.json"
+        proc = subprocess.run([str(py), "-c", _LEDGER_SCRIPT, str(clean)], cwd=tmp, env=env, capture_output=True, text=True,
                               timeout=300, check=False)
         if proc.returncode != 0:
             raise RuntimeError(f"measuring the ledger failed: {proc.stderr[-500:]}")
@@ -1127,8 +1153,8 @@ def measure(force: bool = False) -> dict:
     result = {
         "schema": MEASURE_SCHEMA, "fingerprint": fp, "python": py_version, "pytest": pytest_version,
         "how": f"pytest --collect-only -q in the built project (Python {py_version}, pytest {pytest_version}); "
-               "files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of the case rendered by the "
-               "package's own prepare() in a temporary folder",
+               "files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of a draft call (the case, and the six-week input) rendered by the "
+               "package's own prepare() in a temporary folder, with the premise of the saved clean replay",
         "tests_collected": sum(by_file.values()), "tests_by_file": dict(sorted(by_file.items())),
         "source_files": len(src), "source_lines": sum(_lines(p.read_bytes()) for p in src),
         "test_py_files": len(tests), "test_py_lines": sum(_lines(p.read_bytes()) for p in tests),

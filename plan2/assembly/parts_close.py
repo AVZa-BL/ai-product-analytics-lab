@@ -19,14 +19,16 @@ ctx.num / ctx.n, so that generated/numbers.json says where it came from.
 THE QUESTIONS (templates/close-questions.md). One block for each question, in the order of the document:
 
     ### Q<n>. <the question, as the heading of part 90 and of the owner box>
-    Status: open | default | answered
+    Status: open | default | answered | closed | withdrawn
     Summary: one line, for the table of the owner box
-    Answer: what the owner decided (answered) or what the plan took (default); absent when open
+    Answer: what the owner decided (answered), what the plan took (default), the outcome (closed: a count or a
+            measurement settled it) or why there is nothing to decide (withdrawn: its premise was false; the question
+            keeps its number, so that no later number and no link moves, and is not counted); absent when open
     Why: what the question is and why it matters (paragraphs allowed)
     Example: a worked case (optional)
     Options:
-    - <label> :: <what it costs and what it changes>
-    Recommended: <label> :: <reason>
+    - <label> :: <what it costs and what it changes>          (none for answered, closed and withdrawn)
+    Recommended: <label> :: <reason>                           (none for answered, closed and withdrawn)
     Basis: recorded | planner          (recorded: a record gave the recommendation; planner: this part's own)
     Meanwhile: what the plan builds until the owner answers, and the task that builds it
     Affects: T25, T36
@@ -178,6 +180,20 @@ def _assigned(path: Path, name: str) -> Any:
     raise ValueError(f"{path.name}: no module-level literal {name}")
 
 
+def _has_origin(rel: str) -> bool:
+    """Whether the built file `rel` (under src/analyst_iv_diagnose) starts with an origin header."""
+    return (_SRC / rel).read_text(encoding="utf-8").startswith("# Origin:")
+
+
+def _parameter_entries(c: common.Ctx) -> common.Num:
+    """The rows of PARAMETERS in the built parameters.py (ast, no import)."""
+    tree = ast.parse((_SRC / "parameters.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "PARAMETERS" and isinstance(node.value, ast.Tuple):
+            return N(c, "parameter_entries", len(node.value.elts), "rows of PARAMETERS in the built parameters.py, counted with ast")
+    raise ValueError("parameters.py: no module-level tuple PARAMETERS")
+
+
 def _seg_cap(c: common.Ctx) -> common.Num:
     return N(c, "segment_value_cap", _assigned(_SRC / "readers" / "retention.py", "_MAX_SEGMENT_VALUES"),
              "readers/retention.py _MAX_SEGMENT_VALUES, read with ast from the built tree")
@@ -224,25 +240,12 @@ def _word_classes(c: common.Ctx) -> common.Num:
     return N(c, "word_classes", int(m.group(1)), "the phrase 'N word classes' of the README of the built tree")
 
 
-def _readme_compare(c: common.Ctx) -> common.Num:
-    """The counts the built README states, set against the counts measured on the same tree."""
-    text = (common.PROJECT_DIR / "README.md").read_text(encoding="utf-8")
-    found = {
-        "tests": re.search(r"\(([\d,]+) tests pass\)", text),
-        "rows": re.search(r"holds ([\d,]+) rows,\s+([\d,]+) that must pass and ([\d,]+) that must be refused", text),
-        "forms": re.search(r"holds the ([\d,]+) refused forms", text),
-    }
-    for key, m in found.items():
-        if not m:
-            raise ValueError(f"README.md of the built tree no longer states its {key} count in the form this part reads")
-    said = [int(x.replace(",", "")) for m in found.values() for x in m.groups()]
-    m = c.measured
-    has = [m["tests_collected"], m["rules_rows"], m["rules_pass"], m["rules_fail"], m["forms"]]
-    labels = ["test cases", "rows of the rule files", "of them that must pass", "of them that must be refused", "refused forms"]
-    diffs = [f"{label} ({a:,} against {b:,})" for label, a, b in zip(labels, said, has) if a != b]
-    out = ("it states other counts than the tree has: " + "; ".join(diffs) + "; the plan leaves them as its README task quotes them"
-           if diffs else "the counts it states agree with the tree")
-    return N(c, "readme_compare", out, "counts of the built README (tests, rule rows, forms) against the measured ones")
+def _inflected_tried(c: common.Ctx) -> common.Num:
+    return N(c, "inflected_tried", 28, "sentences with an inflected or hedged form of a listed causal word that the critique of the whole plan tried against the six checks: all passed")
+
+
+def _inflected_listed(c: common.Ctx) -> common.Num:
+    return N(c, "inflected_listed", 14, "listed causal forms that the same critique tried in the same frame: all were refused")
 
 
 def _batteries(c: common.Ctx) -> common.Num:
@@ -269,23 +272,6 @@ def _risk_high(c: common.Ctx) -> common.Num:
 
 
 _RULES_MD = common.P2 / "rebase" / "RULES.md"
-
-
-def _cap_timings(c: common.Ctx) -> dict[str, common.Num]:
-    """Timings of the reader cap, from the sentence of the amendment on the fix run for the retention tasks."""
-    text = amendment(c, "fix37").text
-    m = re.search(r"ONE constant \(`_MAX_SEGMENT_VALUES = (\d+)`\).*?because (\d+) values in (\d+) columns still took "
-                  r"([\d.]+) s; before the cap ([\d,]+) values took about (\d+) s", text, re.S)
-    if not m:
-        raise ValueError("the amendment on the fix run no longer gives the timings of the segment value cap")
-    cap = int(m.group(1))
-    if cap != _seg_cap(c).value or int(m.group(2)) != cap:
-        raise ValueError("the cap in the amendment's timings differs from the constant of the built reader")
-    how = "the timings sentence of the amendment on the fix run (one machine)"
-    return {"cap_columns": N(c, "cap_columns", int(m.group(3)), how),
-            "cap_slow_seconds": N(c, "cap_slow_seconds", float(m.group(4)), how, digits=1),
-            "uncapped_values": N(c, "uncapped_values", int(m.group(5).replace(",", "")), how),
-            "uncapped_seconds": N(c, "uncapped_seconds", int(m.group(6)), how)}
 
 
 def _act_markers(c: common.Ctx) -> common.Num:
@@ -333,13 +319,93 @@ def _checks_total(c: common.Ctx) -> common.Num:
     return N(c, "checks_total", len(re.findall(r"^### 8\.\d+ Check \d+:", text, re.MULTILINE)), "headings '### 8.N Check N:' of the contract")
 
 
+_WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+
+
+def _example_cells(c: common.Ctx) -> dict[str, common.Num]:
+    """The two sums of the count of example sentences, read from the contract's own statement and from the tables of section 8.
+
+    The contract's line says `169 cells: four repeat another row's cell, one is a report text, and one example ... is run but
+    printed only by its twin`; the amendment on the counts says what the tables hold (cells that carry text, repeats, the two
+    report texts, the one example that no cell prints). Each sum must give the count that the plan states for it."""
+    line = re.search(r"\((\d+) sentences run, in \d+ rows of section 8; the tables print (\d+) cells: (\w+) repeat another row's "
+                     r"cell, (\w+) is a report text, and (\w+) example", common.CONTRACT_COMMITTED.read_text(encoding="utf-8"))
+    if not line:
+        raise ValueError("the committed contract no longer states its count of example sentences in the form that the owner questions read")
+    stated, cells, repeats, reports, hidden = (int(line.group(1)), int(line.group(2)), *(_WORD_NUMBERS[line.group(i)] for i in (3, 4, 5)))
+    tables = re.search(r"give (\d+) cells that carry text \((\d+) sentence cells and the (\w+) report texts of D17\), (\d+) cells that repeat "
+                       r".*? and so (\d+) sentences run \((\d+) distinct printed sentences and the D8 Pass on a `within` series",
+                       amendment(c, "counts").text, re.S)
+    if not tables:
+        raise ValueError("the amendment on the counts no longer says what the tables of section 8 hold, in the form that the owner questions read")
+    text_cells, sentence_cells, repeats_t, run, distinct = (int(tables.group(1)), int(tables.group(2)), int(tables.group(4)),
+                                                          int(tables.group(5)), int(tables.group(6)))
+    reports_t = _WORD_NUMBERS[tables.group(3)]
+    if cells - repeats - reports + hidden != stated or stated != c.n("examples_contract").value:
+        raise ValueError("the contract's own sum does not give the count that it states")
+    if text_cells - repeats_t - reports_t + hidden != run or run != c.n("examples_final").value or sentence_cells - repeats_t + hidden != run \
+            or distinct + hidden != run:
+        raise ValueError("the sum of the tables does not give the count that the plan builds")
+    how = "the contract's statement of its count (section 1) and the amendment on the counts of section 8"
+    return {
+        "examples_sum_contract": N(c, "examples_sum_contract", f"{cells} - {repeats} - {reports} + {hidden} = {stated}", how),
+        "examples_sum_tables": N(c, "examples_sum_tables", f"{text_cells} - {repeats_t} - {reports_t} + {hidden} = {run}", how),
+        "cells_sentence": N(c, "cells_sentence", sentence_cells, how),
+        "repeats_contract": N(c, "repeats_contract", repeats, how),
+        "repeats_tables": N(c, "repeats_tables", repeats_t, how),
+    }
+
+
+def _limit_of_door(c: common.Ctx) -> common.Num:
+    """The size that the door allows a CSV file, from the built inputs.py (`_LIMITS`, read with ast), in whole megabytes."""
+    tree = ast.parse((_SRC / "inputs.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        target = node.target if isinstance(node, ast.AnnAssign) else None
+        if isinstance(target, ast.Name) and target.id == "_LIMITS" and isinstance(node.value, ast.Dict):
+            for key, val in zip(node.value.keys, node.value.values):
+                if isinstance(key, ast.Constant) and key.value == "csv" and isinstance(val, ast.Tuple):
+                    size = ast.literal_eval(val.elts[0])
+                    return N(c, "door_limit", f"{size // 1_000_000} MB", "inputs.py _LIMITS for a CSV file, read with ast from the built tree")
+    raise ValueError("inputs.py: no _LIMITS entry for a CSV file")
+
+
+def _echo_cells(c: common.Ctx) -> common.Num:
+    """A refusal echoes the first problem and keeps at most _MAX_PROBLEMS problems: so many cells in one message."""
+    kept = _assigned(_SRC / "readers" / "table.py", "_MAX_PROBLEMS")
+    return N(c, "echo_cells", kept + 1, "readers/table.py _MAX_PROBLEMS (read with ast) and the first problem, which the message repeats")
+
+
+# Numbers that were measured once, by running the built command or the built checks, and that nothing in the build can count
+# again. Each is registered with the way it was measured; a new measurement replaces the value here and the text follows.
+_MEASURED_ONCE: dict[str, tuple[Any, int | None, str]] = {
+    "lifecycle_passing": (13, None, "words of the contract's list for the lifecycle that pass all six checks in a sentence that cites "
+                                    "retention entries only (one sentence for each word, run through the built checks)"),
+    "lifecycle_listed": (15, None, "words that the contract's rule D19 lists for the lifecycle (the ones that the question names)"),
+    "worst_seconds": (22, None, "seconds, about, of one run of the command on a retention file at the door's size limit with the most "
+                                "segment values and the most cohort days that fit (21.9 and 23.5 in two runs, one machine)"),
+    "worst_gb": (0.6, 1, "gigabytes of memory of the same run (621 MB, one machine)"),
+    "worst_days": (7900, None, "cohort days of the retention file of the same run (a file of 19.55 MB)"),
+    "echo_cell_chars": (131072, None, "characters that Python's csv module allows in one field; no reader changes the limit"),
+    "echo_mb": (2.75, 2, "megabytes of the error message of a file whose cells are each 131,000 characters long (2,752,568 bytes)"),
+    "echo_seconds": (2, None, "seconds, about, to refuse that file (1.2 to 2.3 in three runs, one machine)"),
+    "uncapped_minutes": (8, None, "minutes after which a table of 5,000 segment values, read with the cap taken out, had not finished (a run stopped at 500 s)"),
+}
+
+
+def _once(name: str) -> Callable[[common.Ctx], common.Num]:
+    value, digits, how = _MEASURED_ONCE[name]
+    return lambda c: N(c, name, value, how, digits)
+
+
 CUSTOM: dict[str, Callable[[common.Ctx], Any]] = {
     "gate_seeds": _gate_seeds, "checks_total": _checks_total,
     "segment_value_cap": _seg_cap, "docx_part_cap": _docx_cap, "default_ages": _default_ages,
     "imported_names": _imported_names, "dependencies": _dependencies, "defaults_n": _defaults_n,
-    "word_classes": _word_classes, "readme_compare": _readme_compare, "battery_rows": _batteries, "layers": _layers, "task_depth": _max_chain,
+    "word_classes": _word_classes, "inflected_tried": _inflected_tried, "inflected_listed": _inflected_listed, "battery_rows": _batteries, "layers": _layers, "task_depth": _max_chain,
     "tasks_high_risk": _risk_high, "act_markers": _act_markers, "seeds_seconds": _seeds_seconds,
     "swap_failed": _swap_failed, "design_decisions": _design_decisions,
+    "door_limit": _limit_of_door, "echo_cells": _echo_cells,
+    **{name: _once(name) for name in _MEASURED_ONCE},
 }
 
 
@@ -360,8 +426,8 @@ def values_for(ctx: common.Ctx, text: str, extra: dict[str, Any] | None = None) 
             out[mark] = ctx.n(mark)
         elif mark in CUSTOM:
             out[mark] = CUSTOM[mark](ctx)
-        elif mark in ("cap_columns", "cap_slow_seconds", "uncapped_values", "uncapped_seconds"):
-            out[mark] = _cap_timings(ctx)[mark]
+        elif mark in ("examples_sum_contract", "examples_sum_tables", "cells_sentence", "repeats_contract", "repeats_tables"):
+            out[mark] = _example_cells(ctx)[mark]
         else:
             raise KeyError(f"template mark {{{{{mark}}}}} has no source (standard number, amendment, custom number or extra)")
     return out
@@ -655,16 +721,16 @@ def questions(ctx: common.Ctx) -> list[dict]:
         if f"Q{len(items) + 1}" != qid:
             raise ValueError(f"{qid}: out of order")
         status = q["Status"]
-        if status not in ("open", "default", "answered"):
-            raise ValueError(f"{qid}: Status is open, default or answered")
+        if status not in ("open", "default", *common.NO_OPTIONS):
+            raise ValueError(f"{qid}: Status is open, default, answered, closed or withdrawn")
         options = _options(q["Options"], qid)
         labels = [o["label"] for o in options]
-        if status == "answered":
+        if status in common.NO_OPTIONS:
             if options or q["Recommended"]:
-                raise ValueError(f"{qid}: an answered question lists no options and no recommendation")
+                raise ValueError(f"{qid}: a question with status {status} lists no options and no recommendation")
             recommended, reason, built = "", "", ""
             if q.get("Built"):
-                raise ValueError(f"{qid}: an answered question has no Built")
+                raise ValueError(f"{qid}: a question with status {status} has no Built")
         else:
             rec_label, sep, reason = q["Recommended"].partition(" :: ")
             if not sep or rec_label.strip() not in labels:
@@ -719,11 +785,14 @@ def _task_links(ctx: common.Ctx, ids: list[str]) -> str:
 def render_question(ctx: common.Ctx, q: dict) -> str:
     out = [f"### {q['heading']}", ""]
     status = {"open": "open: the owner decides", "default": "a default that the plan took; the owner may veto it",
-              "answered": "answered by the owner"}[q["status"]]
+              "answered": "answered by the owner", "closed": "closed: a count settles it and nothing is asked",
+              "withdrawn": "withdrawn: its premise was false and nothing is asked"}[q["status"]]
     out.append(f"**Status:** {status}. **Tasks affected:** {_task_links(ctx, q['affects'])}.")
     out.append("")
     if q["answer"]:
-        out += [("**The answer.** " if q["status"] == "answered" else "**What the plan took.** ") + md_safe(q["answer"]), ""]
+        label = {"answered": "The answer.", "closed": "How it is closed.", "withdrawn": "Why it is withdrawn.",
+                 "default": "What the plan took."}[q["status"]]
+        out += [f"**{label}** " + md_safe(q["answer"]), ""]
     out += [md_safe(q["_why"]), ""]
     if q["_example"]:
         out += ["**Example.** " + md_safe(q["_example"]), ""]
@@ -733,7 +802,7 @@ def render_question(ctx: common.Ctx, q: dict) -> str:
         out.append("")
         who = "the planner's recommendation; no record gave one" if q["_basis"] == "planner" else "as the planning record recommends"
         out += [f"**Recommended: {md_safe(q['recommended'])}** ({who}). {md_safe(q['_reason'])}", ""]
-    if q["status"] == "answered":
+    if q["status"] in common.NO_OPTIONS:
         lead = "What the plan builds."
     elif q["built"] == q["recommended"]:
         lead = "Until it is decided the plan builds the recommended option."
@@ -748,21 +817,29 @@ def part_owner_questions(ctx: common.Ctx) -> str:
         raise ValueError("data/owner_questions.json was out of date and has been rewritten; "
                          "run `python3 assembly/parts_close.py` and then build again, so that the front parts read it")
     qs = questions(ctx)
-    n = {k: sum(q["status"] == k for q in qs) for k in ("open", "default", "answered")}
+    n = {k: sum(q["status"] == k for q in qs) for k in ("open", "default", "answered", "closed", "withdrawn")}
     cnt = {k: N(ctx, f"questions_{k}", v, f"entries of owner_questions.json with status {k}") for k, v in n.items()}
-    total = N(ctx, "questions_total", len(qs), "entries of assembly/data/owner_questions.json")
+    total = N(ctx, "questions_total", len(qs) - n["withdrawn"], "entries of assembly/data/owner_questions.json that are not withdrawn")
     rows = []
     for q in qs:
-        if q["status"] != "answered":
-            rows.append([common.anchor_link(q["id"], q["heading"]), q["status"], md_safe(q["summary"], table=True),
-                         md_safe(q["recommended"], table=True),
-                         "the same" if q["built"] == q["recommended"] else md_safe(q["built"], table=True)])
-    differ = [q for q in qs if q["status"] != "answered" and q["built"] != q["recommended"]]
+        if q["status"] == "answered":
+            continue
+        if q["status"] in common.NO_OPTIONS:  # closed, withdrawn: nothing is recommended or built beyond what the question states
+            rows.append([common.anchor_link(q["id"], q["heading"]), q["status"], md_safe(q["summary"], table=True), "none", "as stated"])
+            continue
+        rows.append([common.anchor_link(q["id"], q["heading"]), q["status"], md_safe(q["summary"], table=True),
+                     md_safe(q["recommended"], table=True),
+                     "the same" if q["built"] == q["recommended"] else md_safe(q["built"], table=True)])
+    differ = [q for q in qs if q["status"] not in common.NO_OPTIONS and q["built"] != q["recommended"]]
     n_differ = N(ctx, "questions_differ", len(differ), "questions of owner_questions.json whose built option is not the recommended one")
-    answered = ", ".join(common.anchor_link(q["id"], q["heading"]) for q in qs if q["status"] == "answered")
+    def listed(status: str) -> str:
+        return ", ".join(common.anchor_link(q["id"], q["heading"]) for q in qs if q["status"] == status) or "none"
+
+    answered = listed("answered")
     extra = {
         "questions_total": total, "questions_open": cnt["open"], "questions_default": cnt["default"],
-        "questions_answered": cnt["answered"],
+        "questions_answered": cnt["answered"], "questions_closed": cnt["closed"], "closed_list": listed("closed"),
+        "withdrawn_list": listed("withdrawn"),
         "questions_differ": n_differ,
         "differ_list": ", ".join(common.anchor_link(q["id"], q["heading"]) for q in differ),
         "question_table": table(["Question", "Status", "In short", "Recommended", "The plan builds"], rows),
@@ -1034,8 +1111,8 @@ def _mod(ctx: common.Ctx, name: str) -> str:
 
 # default number -> (regex of its title in the build contract, the reason, the files that build it, other tasks)
 DEFAULT_ROWS: dict[int, tuple[str, str, tuple[str, ...], tuple[str, ...]]] = {
-    1: (r"^The two `gate.state` texts", "The contract pins both texts, with the reference, in its own gate lines, and the reference names a section of the "
-        "design that is to be deleted. The plan follows the contract's lines; dropping the reference later is one edit in the code and one in each "
+    1: (r"^The two `gate.state` texts", "The contract pins both texts, with the reference, in its own gate lines, and the reference names contract 9.1, its "
+        "cause table, and the contract is to be deleted with the design. The plan follows the contract's lines; dropping the reference later is one edit in the code and one in each "
         "test that pins it. The owner may change this ({q_nine_one}).", (), ("T28", "T35")),
     2: (r"^The \d+ blocker texts", "The contract gives the code, the condition and the clearing input of each blocker and not the printed text; "
         "one table of texts keeps a change of wording to one edit.", ("gates.py", "tables.py"), ()),
@@ -1211,11 +1288,13 @@ def refinements(ctx: common.Ctx) -> list[str]:
         ("The install command", [quote("design", "`pip install -e \"../analyst-iv[llm]\" -e .`")],
          "The `dev` extra of the new package brings pytest and ruff, so the plan installs the package with that extra and not bare.",
          ["T00"], None),
-        ("The `parameters` family", [quote("contract", "every parameter of section 5 and the registered lists of 7.4")],
-         "The contract does not say which rows of section 5 become entries, in which order, or how many. The family holds the single-value rows of "
-         "the table of section 5 in the order of that table and then the registered lists of 7.4 in their order. `retention.lag_days` and "
-         "`retention.ages` are read by the header and the interval levels are printed by the retention entries, so none of the three is a "
-         "`parameters` entry.",
+        ("The `parameters` family",
+         [quote("contract", "every parameter of section 5 and the registered lists of 7.4"),
+          quote("contract", "Every parameter is printed in the `parameters` entries")],
+         f"The plan prints {_parameter_entries(ctx)} entries: the single-value rows of the table of section 5 in the order of that table, then the "
+         "registered lists of 7.4 in their order. Three names of that table, `retention.lag_days`, `retention.ages` and the interval levels, are "
+         "read by the header or printed by the retention entries, so they are not `parameters` entries. The contract does not say in which order "
+         "the entries stand.",
          [mod("parameters.py")], None),
         ("Header keys without their file, the day pair and the ledger limit",
          [quote("contract", "`week_over_week` (7-day windows) or `day_vs_week_earlier` (1-day windows)"),
@@ -1224,12 +1303,45 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "header with `--current` and `--base`; there is no flag for `basis`. The limit of the rendered ledger is checked in `diagnose.py`.",
          [mod("header.py"), mod("diagnose.py")], None),
         ("The printed texts of blockers and the layout of the two files",
-         [quote("contract", "Not model sentences; each is written from the entries and the `Gates` object.")],
+         [quote("contract", "Not model sentences; each is written from the entries and the `Gates` object."),
+          quote("contract", "none: relations, the gate and product actions need an additive headline on 7-day windows (4.3, 4.9)")],
          "The contract fixes the codes and the clearing inputs of the blockers and not their printed text, and it fixes neither the layout of "
-         "`diagnosis.md` nor that of `diagnosis.json`. The texts sit in one table in `gates.py` and the layouts in `tables.py` and `report.py`, as "
+         "`diagnosis.md` nor that of `diagnosis.json`. The clearing inputs are the contract's but for the section references that its table of 9.5 "
+         "adds to the input of `relations_not_computed` (`(4.3, 4.9)`): the printed input leaves them out, since a section number means nothing in "
+         "a report. The texts sit in one table in `gates.py` and the layouts in `tables.py` and `report.py`, as "
          f"the plan's proposals (the defaults *the blocker texts* and *the layout* of each file in the table of {common.anchor_link('Decisions made while planning', 'Decisions made while planning')}); "
          "each is pinned on the case by an expected string.",
          [mod("gates.py"), mod("tables.py"), mod("report.py")], None),
+        ("The `cuts` of a ratio dimension and the reversal of the crossed cells",
+         [quote("contract", "per dimension (`seg` `all`): `residual` (val; with a `(total)` row), `cuts` (cnt), `shares_withheld` (words)"),
+          quote("contract", "the overall rate moves against every segment's rate (per dimension)")],
+         "The contract lists `cuts` among the statistics of an additive dimension and not of a ratio one. The plan writes `cuts`, the number of "
+         "values beyond the top, for the whole of a ratio dimension too, because the blocker `segments_outside_top` of 9.5 reads it; the crossed "
+         "cells of a ratio write the effects and no segment row, so they have no cut and no `cuts`. The contract lists the flag `reversal` for the "
+         "crossed cells and words the blocker `reversal` for a dimension; the plan raises the blocker for the crossed cells as it does for a "
+         f"dimension. {q('ratio_rest')} records the owner's answer that the defaults of the ratio split stand.",
+         ["T12"], None),
+        ("What `rows_complete` finds in a ratio or funnel table besides the contract's list",
+         [quote("contract", "no missing period between the first and the last, no duplicate row, every cell present in every period (history included), funnel steps nested")],
+         "The plan adds two things to what the contract lists: a row that has a numerator and no denominator, which has no rate, and a step that "
+         "the header names and no period holds (a cell that every period lacks). The count of problems of the check includes both, so a table with "
+         "either one fails it.",
+         ["T11"], None),
+        ("The reversal of a ratio split",
+         [quote("contract", "Reversal: `yes` when `R` moves against the rate of every segment with a non-zero base denominator")],
+         "The plan reads the rule as `yes` when at least two segments have a denominator in both windows and the overall rate moves against the "
+         "rate of every one of them (a rate that does not move is not against). Read to the letter, the contract's wording would include a segment "
+         "that leaves, whose rate change is 0 by the entry and exit rule of the same section, and so would never find a reversal beside one; the plan "
+         "does not compare the segments of one window only, and one compared segment is not a reversal. This reading is the plan's own and has not "
+         f"been confirmed with the owner: {q('rev')} asks which of the three statements of the rule (the code's, the contract's, the glossary's) stands.",
+         ["T11"], None),
+        ("A day with no denominator in a rate series",
+         [quote("contract", "ratio, the sum of the numerators over the sum of the denominators")],
+         "A day whose denominator is 0 has no rate. Read literally, the sums of 4.1 keep such a day in its window. The plan withholds the range "
+         "instead, so that no figure rests on a day that has no rate: a window that holds such a day is not whole, a pair of windows with one has "
+         "no range, and the history of the series stops at the first window that has one. No blocker of 9.5 names this case, and the report does "
+         f"not say that the range was withheld: {q('zero')} asks whether to keep the day, withhold silently as built, or name the withhold in a blocker.",
+         ["T14"], None),
         ("Where the two schemas are checked",
          [quote("contract", "the schema passes `schemas.py`"), quote("design", "`schemas.py` on the premise and draft schemas")],
          "No `tests/schemas.py` is kept: only the two schema tests used it, and the comparison of each closed schema with its expected text refused "
@@ -1264,6 +1376,15 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "clause `is one of N listed events` in the text, `CAPS` in `tests/test_verify_evidence.py` holds one `coincides` row of another frame at "
          "400 and one row of the frame F4 at 500, and the prompt says `a coincides sentence that lists events`.",
          [mod("parameters.py"), mod("draft.py"), mod("verify_evidence.py")], None),
+        ("The twelve generators of planted causes",
+         [quote("design", "twelve generators; entries and gate states asserted")],
+         "The design lists twelve generators of planted causes. The plan builds the cases that its tasks list and not twelve generators: a mix shift "
+         "with no rate change is not a planted case of its own (the test of the Das Gupta formula would still refuse a broken mix effect), and a "
+         "retention drop from cohort quality is not a case apart from the cohort step and the period step that the tests plant. No test asserts "
+         "that a retention drop offers only hypotheses with `predicts` `none` and `break_location_by_age`, beyond the test of the rows of the cause "
+         "table (`tests/test_hypotheses.py`). A twelfth generator would guard nothing that those tests do not, so the design's number is not "
+         "built and not edited here.",
+         ["T35"], None),
         ("The two scripts of the independence rule",
          [quote("design", "a script lists every `analyst_iv` import of `src/` and `tests/` and refuses any name outside these 9"),
           quote("design", "a script run in the gate (`check_headers.py`) checks that every name listed as kept is a definition with the origin's text")],
@@ -1300,7 +1421,8 @@ def superseded(ctx: common.Ctx) -> list[str]:
 
 AM_PLAIN = {  # key -> (what it states, built by (file or task))
     "imports": ("Slice 2 imports {imported_names} names from slice 1 and no others; the independence test enforces it.", ["T00"]),
-    "modules": ("{modules} modules are slice 2's own, derived from slice 1's plan tree and quoted whole with an origin header.",
+    "modules": ("{modules} modules are slice 2's own (design 3); {derived} of them are derived from slice 1's plan tree and quoted whole with an "
+                "origin header, and {new_module} is new.",
                 ["errors.py", "vocab.py", "ledger.py", "fence.py", "problems.py", "repair.py", "readers/text.py", "readers/docx.py"]),
     "model": ("The two model calls are the stages `mapping` and `draft` of slice 1's `Proposer`; a repair round is the same request with one more "
               "content block, and the repair loop is slice 2's own function.", ["repair.py"]),
@@ -1318,7 +1440,7 @@ AM_PLAIN = {  # key -> (what it states, built by (file or task))
             "the repeat-until-clean loop of `run_draft`, the statuses of a run, and the order of the model steps.", ["T25"]),
     "t27": ("The gate of each logged event exists, in the state `not read`, from the task that reads the log; a relation's scope share under its "
             "floor is an entry with no text, and the events table prints `withheld`.", ["T27"]),
-    "t37": ("No contract change: the README states the measured counts, and three shell checks guard what it lists.", ["T37"]),
+    "t37": ("No contract change: the README prints no count of tests, rule rows or forms, and three shell checks guard what it lists.", ["T37"]),
     "fix2": ("The second fix run, for the critique of the whole plan, deleted definitions that nothing read, did not keep `tests/schemas.py`, and made "
              "every sentence of action `investigate`, in any section, read the frame of D16; where it changed a rule, the built file wins.",
              ["T16", "T36"]),
@@ -1337,8 +1459,8 @@ AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]
             "The reader refuses what the contract does not list: a column that is not one it names, and an event with no name.",
             ["T26"], ["changelog"]),
     "t28": ("The notice beside a free-text action", [("contract", "the blockers and the notice beside")],
-            "The notice is required for a kept sentence whose action is `product_action`, and not for every sentence of kind `acts`. Nothing ties the "
-            "kind to the action, so a sentence of another action with kind `acts` is accepted.", ["T28"], ["acts"]),
+            "The notice is required for a kept sentence whose action is `product_action`, and not for every sentence of kind `acts`. A free-text action "
+            "under another kind is refused (D16); a sentence of another action with kind `acts` is accepted.", ["T28"], ["acts"]),
     "t29": ("Markers in a free-text action", [("contract", "The first clause is the action")],
             "A marker of the {act_markers} relative and purpose markers is refused in every clause of a free-text action, not only in the first.",
             ["T29"], ["markers"]),
@@ -1361,7 +1483,8 @@ AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]
             "cohort and a table that mixes cohort grains.", ["T33", "T34"], ["retention_reader"]),
     "t34": ("Retention ages that the file lacks", [("contract", "inputs (default 0; 1, 7, 30)")],
             "A header that declares a retention age of which the file holds no row is refused with a message that names the age. The default ages "
-            "count as declared, so a header that declares none needs a file that holds all of them.", ["T34"], ["ages"]),
+            "count as declared, so a header that declares none needs a file that holds all of them. `retention.ages` is read by the header and is not a "
+            "`parameters` entry (see the refinement *The `parameters` family*).", ["T34"], ["ages"]),
     "t35": ("When new players were not read", [("contract", "the rival acquisition's distinguishing prediction is `cannot_say` (no retention table, no lifecycle)")],
             "The blocker `new_players_not_read` is raised by a rival acquisition whose fit is `cannot_say` with the phrase `new players were not read`. "
             "The installs fit is decided on the printed percent, which the owner may change.", ["T35"], ["floor"]),
@@ -1374,8 +1497,8 @@ AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]
               "A retention sentence writes the age it declares as `D<n>` and no other. `distinguishable from sampling noise` is refused when the cell it "
               "rests on is provisional or not yet observable. The D10 example sentence about the audience must end ` at D1.`, because it declares D1; "
               "the contract and the example export keep it without, so the rule data match all but one of the exported sentences by text until the "
-              "contract is revised. The same fix run capped the segment values of a retention table, and printed the smallest p half to even.",
-              ["T33", "T37"], ["design_decisions", "reader_limits", "pmin"]),
+              "contract is revised. The same fix run capped the segment values of a retention table.",
+              ["T33", "T37"], ["design_decisions", "reader_limits"]),
 }
 
 
@@ -1387,7 +1510,12 @@ def amendments_text(ctx: common.Ctx) -> tuple[str, str, str]:
         raise ValueError(f"part 72 knows {len(keys)} amendments; the build contract has {ctx.n('amendments').value}")
     values = {"examples_final": ctx.n("examples_final"), "examples_contract": ctx.n("examples_contract"), "act_markers": _act_markers(ctx)}
     module_files = AM_PLAIN["modules"][1]
-    values_plain = {"imported_names": _imported_names(ctx), "modules": N(ctx, "owned_modules", len(module_files), "modules listed by amendment of part 72")}
+    new_modules = [f for f in module_files if not _has_origin(f)]
+    if len(new_modules) != 1:
+        raise ValueError(f"amendment 'modules' says one module has no origin header; the built tree has {new_modules}")
+    values_plain = {"imported_names": _imported_names(ctx), "modules": N(ctx, "owned_modules", len(module_files), "modules listed by amendment of part 72"),
+                    "derived": N(ctx, "owned_derived", len(module_files) - len(new_modules), "of those modules, the ones whose built file starts with an origin header"),
+                    "new_module": f"`{new_modules[0]}`"}
     rows = []
     for key, (title, quotes, plan, tasks, qs) in sorted(AM_CHANGES.items(), key=lambda kv: am(ctx, kv[0]).value):
         built = []
@@ -1470,7 +1598,7 @@ CURATED: dict[tuple[str, int, str], list[tuple[str, str]] | None] = {
                               "no replay of the plan from the real earlier files was made for it at that point, and the red run was recorded on a copy of the tree with the task's source changes backed out.")],
     ("T30", 5, "f46d0901"): _OMIT,
     ("T32", 3, "b9098252"): [("(no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted)",
-                              "(no git where the task was built); ruff format is not enforced by the plan (three earlier files were unformatted then)")],
+                              "(no git where the task was built); ruff format is not enforced by the plan (on the finished tree `ruff format --check` reports two files)")],
     ("T32", 5, "c2888d70"): _OMIT,
     ("T33", 3, "8aa93696"): [("the last 11 were made after the review of this task", "the last 11 were added after the review of this task")],
     ("T36", 4, "899078db"): _OMIT,

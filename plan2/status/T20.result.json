@@ -671,6 +671,8 @@
   "The 124 mutations are hand-made and not exhaustive; the cut rows were judged by them only.",
   "The count of heavy slice 1 tests (23 functions, 6 with a counterpart) comes from a static listing; the heavy suite was not run or collected, as instructed.",
   "Words in alphabets without a look-alike table, digit-for-letter (sh1p) and glued digits (cause2) can still hide a listed word.",
-  "The whole-suite run (`pytest -q && ruff check src tests`) is in the plan but was not run in the shared sandbox; the three affected test files (433 + 41 rule tests) and test_independence.py (27) were run and pass."
+  "The whole-suite run (`pytest -q && ruff check src tests`) is in the plan but was not run in the shared sandbox; the three affected test files (433 + 41 rule tests) and test_independence.py (27) were run and pass.",
+  "The time words of D6 pass wherever an ISO date stands in the sentence, `since` as a reason included; `afterward` passes in a sentence with no date. The wording that would close this is for the design's owner and is listed in what is not verified.",
+  "A rise written as a fall in other words passes against a positive change (13 of 14 phrasings tried, a fall written as a rise is refused), and a comparison basis or a calendar word beside a true figure is read by no check (8 of 8 passed); both wait for the owner's decision on the word lists (owner question Q6)."
  ]
 }

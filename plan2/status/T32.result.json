@@ -484,6 +484,7 @@
   "A players file with a missing day inside a window now fails the tie-out and was run by hand on the day pair (before, base and current day) and on a weekly distinct headline (a day of the week, a file that ends early); the weekly case is tested at the check on small worlds, not through the pipeline.",
   "The commit of Step 6 was not run (no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted), only ruff check, which is clean.",
   "No sentence of the contract that cites a lifecycle flow in prose from a model was run; the rule rows hold the sentences only.",
-  "The chat title is not renamed here (a section writer has no session-title tool): the parent or user should run /rename to prefix the original title with the done mark once the task is accepted."
+  "The chat title is not renamed here (a section writer has no session-title tool): the parent or user should run /rename to prefix the original title with the done mark once the task is accepted.",
+  "`ruff format --check src tests` reports two files, `tests/test_parameters.py` and `tests/test_reasons_step5.py`; no format gate runs, by the repository's convention."
  ]
 }

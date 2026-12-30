@@ -1,8 +1,9 @@
 # What earlier fix groups changed (the lead keeps this current; read it first)
 
-State after chunk 5 (groups F1 to F18), whole suite 4,481 tests, ruff clean, assemble exit 0 (gate result of chunk 5 is
-in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7 changed, 'Chunk 3' what F8 to F11
-changed, 'Chunk 4' what F12 to F15 changed and 'Chunk 5' what F16 to F18 changed.
+State after chunk 6 (groups F1 to F23 and FD; only F24 is left), whole suite 4,481 tests (chunk 6 added no test), ruff clean,
+assemble exit 0 (gate results are in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7
+changed, 'Chunk 3' what F8 to F11 changed, 'Chunk 4' what F12 to F15 changed, 'Chunk 5' what F16 to F18 changed and 'Chunk 6'
+what F19 to F23 and FD changed.
 
 ## Code and test files (sandbox2/analyst-iv-diagnose)
 
@@ -179,3 +180,38 @@ from T04 on; T02 and T05 `N passed` lines.
   line `4,136 tests pass` (F19 removes it).
 - Stale items the F16 fixer saw and did not touch (F23 or the final pass may take them): the not-verified bullet still says `add a test that makes the checker of
   tests/schemas.py report a problem` although F2 deleted that file; `status/T00.result.json` `unverified[4]` says the nine modules load (`IMPORTED` lists one).
+
+## Chunk 6 (F19 to F23 and FD): what changed
+
+Only the README of the sandbox, one comment of `parameters.py`, the sections, the records and the assembly changed; no test was added or removed (4,481).
+- F19 (README, T37, T38): the package README prints no count of tests, rule rows or forms and has no sections `What the tests guard`, `Decisions` or the table of
+  stand-ins (two sentences stay in `Install and run`); `The live run has not happened.` stands once; a paragraph `What is sent`; the fence sentence says untrusted text
+  reaches a prompt only inside a fence and that segment and metric names are also enum values of the output schema; inflected and hedged forms of listed words pass
+  (28 of 28 tried, added to Q6). T37 lost the mutation of the test count (23 changes, 21 refused, 2 not on purpose; the status change is also not refused).
+- F20 (T38): Step 4 prints the sentence text and every stored problem line with `repr`; `run()` refuses a reused name (`test ! -e`); the ledger of the draft call is now
+  measured by the assembly (`common.MEASURE_SCHEMA` 3, `measured.json` `ledger_case` {case, six_weeks, limit}; marks `ledger_entries`, `ledger_characters`,
+  `ledger_six_characters`): about 360 entries and 70,000 characters, about 85,000 for the six-week input. The owner box stays at its word limit.
+- F21 (owner questions): new statuses `closed` (Q1, with the arithmetic of the 165 and 164) and `withdrawn` (Q18, numbering kept), so there are five statuses; marks for
+  the sums (`examples_sum_contract`, `examples_sum_tables`, ...) are read from the committed contract line and the build raises if they stop holding; hand-measured
+  numbers are typed once in `parts_close._MEASURED_ONCE`. Q5, Q9, Q10, Q11, Q12 and Q25 have corrected premises. T35 Limits bullet on `p_min` rounding is gone (false).
+- F22 (citations): `spec_refinements` 22 to 26 (four new entries: cuts of a ratio dimension, `rows_complete` in a ratio or funnel table, the reversal of a ratio
+  split, a day with no denominator) and the `parameters` entry rewritten; Amendment 2 counts the modules with `# Origin:` (seven of eight) and raises otherwise;
+  T03, T07, T15, T23, T25, T28, T33, T34 cite exact sections. T25's Limit must keep its start `At the cut line the rules <list> have no code, and
+  diagnosis.json still lists D1 to D<n> as verified` (`parts_front._cut_gap` reads it).
+- F23 (plan text): `final.json` `depends_on` of 23 tasks equals each task's own `Depends on` line; `lint_document` compares the two (check_row) and Step 5 of T00 to T17
+  with the Tried on column (check_earlier_base); Base paragraph on branching from `origin/main` and the add/add recovery; glossary rows Mapping, Retention words,
+  Reference papers, Writers; T24 Step 5 headline `73 of the 77` is literal (do not re-expand `T24.tpl.md`); front-review has `Quoted twice` marks
+  (`superseded_percent`, `superseded_lines`, `quoted_lines`: these move when a section changes; F24 does not type them).
+- FD: owner questions Q31 to Q39 (adv, roles, kind, pp, zero, rev, closing, livefail, raw) at the end of `close-questions.md`; `spec_refinements` 27 (twelve generators of
+  planted causes); the deferred findings are Limits and unverified items (T14, T20, T29, T32, T35, T36, T37) and a subsection of the not-verified part with three wordings
+  of the committed contract. The owner box is at exactly 1,100 words: any word added there must displace one.
+- Counts for F24 (read them from the build, do not retype them): 39 entries Q1 to Q39, 38 live (Q18 withdrawn), 1 closed (Q1); the fixer of FD counted 27 open,
+  6 defaults, 4 answered, 16 questions where built differs from recommended, 27 refinements, 337 unverified items in the per-task lists.
+- Contract: item 25 has sub-item (t) (script `work/add_item25_chunk6.py`), and nine passages of items 2, 11, 20, 22, 23, 24 and the stub of section 10 were corrected in place
+  (the missing example, the README counts, the `p_min` print, the 21.5 s, the origin header of `readers/docx.py`, `retention.ages`, D1 to D19, the free-text notice). No section-14 item was added.
+- `final.json`: T37 `assertions[1]` reworded, a bracketed note leads `writer_notes` of T37 (the old structure and totals below it are history), `design 4` dropped from T03
+  `contract_refs`. Still carrying older numbers (F24 decides): T36 `demo` (`4,136 tests`), T36 `assertions` (209 rows, 74 Pass, 135 Fail) and `behaviours_guarded`, T37 `writer_notes`
+  totals paragraph. None of this text is printed in the document (grep of the installed document: 0 hits for 4,136, 209 rows, What the tests guard).
+- Recorded outputs that chunk 6 made false: none new; the T24 Step 5 headline is literal. The final replay still re-records T00 Step 4, T18 and T19 Step 4 and the suite counts.
+- Open owner-question candidates after Q39 (R4c): the earlier list of chunks 1 to 5, and from chunk 6 whether the design's row `After the merge` (design line 235: the Decisions table
+  moves to the README) stays now that the README has no Decisions section; whether to commit slice 1's origin tree. Stale items: `status/T00.result.json` `unverified[4]`.

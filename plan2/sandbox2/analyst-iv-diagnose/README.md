@@ -9,11 +9,11 @@ written in digits, checks every sentence against an evidence ledger, prints the 
 lines and the limits itself, and drops what fails. It is advisory: there is no experiment, so the
 data show where and when, never why, and no listed causal wording passes.
 
-**Status:** built and tested offline only (4,136 tests pass). **The live run has not happened.** No
-test and no command of this repository has called a model, and slice 1's `AnthropicProposer`, which
-this package would call, has not been run either. What a model writes on these inputs, how often
-its sentences pass the checks and how many repairs a run needs are not known. Every model answer in
-a test is a hand-written replay or a fake (see "How the tests stand in for the model").
+**Status:** built and tested offline only. **The live run has not happened.** No test and no
+command of this repository has called a model, and slice 1's `AnthropicProposer`, which this
+package would call, has not been run either; a repair sent as one more content block of the same
+turn has not been tried with a model. What a model writes on these inputs, how often its sentences
+pass the checks and how many repairs a run needs are not known.
 
 ## How it works
 
@@ -47,6 +47,13 @@ python -m pytest -q
 ruff check src tests
 ```
 
+No test calls a model, needs a key or opens a socket (a guard in `tests/conftest.py` closes both).
+Every model answer in a test is a hand-written replay (slice 1's `ReplayProposer`, served from a
+JSON file or from answers typed in the test) or a fake defined in the test; nothing records a live
+answer, and the report says `replayed from hand-written answers`. `tests/test_completeness.py` pins
+the number of rows of the rule files and of refused forms (the numbers are in the test, not here), so
+that a row or a form that is dropped fails.
+
 The offline demo writes the synthetic case (a fall of 7.99% in daily active players, seed 44) into
 a folder of your own and prints every section that code writes for it, with no model:
 
@@ -61,6 +68,18 @@ analyst-iv-diagnose diagnose --header "$case/header.md" --breakdown "$case/break
 Without `--no-model` and `--replay`, the live model is called through slice 1's `AnthropicProposer`
 (`--model` defaults to slice 1's `DEFAULT_MODEL`). Credentials come only from the environment that
 the SDK reads, as slice 1's README describes; nothing here reads, stores or logs a key.
+
+**What is sent.** A live run sends to the Anthropic API: the brief's paragraphs and the header's
+lines, verbatim; the text of every change-log row, verbatim; every segment name with the figures
+computed for it; the base names of the brief and header files; the closed schemas of the premise
+and the draft answers; and, on a repair round, the previous answer and the problem lines. The
+ledger of a draft call is at most 400,000 characters (about 70,000 for the synthetic case).
+Untrusted text in message content reaches a prompt only inside a fenced block; segment and metric
+names also appear as enum values in the output schema, where the checks, not the fence, bind them.
+Slice 1's proposer sets the provider's fallback option to `default`, so after a safety decline the
+provider may run the same request on a fallback model that it picks. Do not use it on files you may
+not send there. `--no-model` and `--replay` send nothing.
+
 `--replay FILE` serves saved answers instead: a JSON object of lists, one list for each task
 (`mapping`, `draft`). The three files in `tests/replays` are hand-written and name entries by their
 location, which the tests turn into ids before the command reads them; they are not meant to be run
@@ -129,65 +148,30 @@ Relations, the contrast, the gate and product actions exist for an additive head
 windows only. For a ratio, funnel or retention headline, or for a day pair, the change log is still
 printed by date and checked, and the state of the gate says why nothing more is offered.
 
-## How the tests stand in for the model
-
-No test calls a model, needs a key or opens a socket (a guard in `tests/conftest.py` closes both).
-Two stand-ins are used, and each test file that uses one is named here.
-
-- **A hand-written replay**: slice 1's `ReplayProposer`, served from a JSON file or from answers
-  typed in the test. `tests/replays/clean.json`, `blockers.json` and `retention.json` are
-  hand-written, and so are the small files that a test writes into its temporary folder. Nothing
-  records a live answer, and the report says `replayed from hand-written answers`. A recorder is a
-  replay behind a small class that keeps the requests it is asked.
-- **A fake**: an object defined in the test, with scripted answers or none. There is one.
-
-| Test file | What stands in for the model |
-| --- | --- |
-| `test_end_to_end.py` | the replays `clean.json` and `blockers.json`, files written from them into the temporary folder, and a recorder |
-| `test_retention_replay.py` | the replay `retention.json` and files written from it |
-| `test_cli.py` | small replay files written into the temporary folder, and the fake `NoLiveModel` in place of `AnthropicProposer`, which fails the test if it is asked |
-| `test_verify.py` | a replay of answers typed in the test, from the sentences of `blockers.json`, behind a recorder |
-| `test_repair.py` | a replay of answers typed in the test, behind a recorder |
-| `test_premise.py`, `test_reasons_step5.py` | a replay of answers typed in the test |
-| `test_tamper.py` | none: the sentences of `clean.json` are edited and checked |
-
-## What the tests guard
-
-`tests/data/rules` holds 209 rows, 74 that must pass and 135 that must be refused: the 164
-distinct example sentences of the rules (each as a model would type it, with its verdict and the
-rule that gives it), the 9 battery sentences and the rows made for rules that no example reaches.
-`tests/data/forms` holds the 487 refused forms of the word lists, each refused in the context its
-row names, and 9 variants of the first clause of a free-text action. `tests/test_completeness.py`
-pins these counts, so that a row or a form that is dropped fails.
-
-| Area | Test files | What they guard |
-| --- | --- | --- |
-| The door and the readers | `test_inputs`, `test_reader_text`, `test_reader_docx`, `test_reader_table`, `test_breakdown`, `test_retention_reader`, `test_changelog`, `test_players`, `test_header`, `test_periods`, `test_ledger` | what is refused before any model call and why, what each reader keeps, the windows of a run, the ids of the ledger |
-| The compute modules | `test_decompose`, `test_decompose_ratio`, `test_funnel`, `test_rank`, `test_onset`, `test_cohorts`, `test_lifecycle`, `test_events`, `test_quality`, `test_parameters`, `test_locations`, `test_computed_table` | reference values (Das Gupta's rates and effects, Adtributor's tables, Wilson and Newcombe literals, the smallest p of the range for n = 4, 9, 12 and 19), exact-fraction identities, the onset on hand-built series, the grammar of a location, the order and the withholding of entries |
-| Gates and hypotheses | `test_gates`, `test_hypotheses`, `test_gate_actions`, `test_gate_states`, `test_gate_states_retention`, `test_gate_seeds`, `test_gate_seeds_retention`, `test_reasons_step5` | the blockers and what clears them, the seven conditions and six states of an event's gate, the shapes of a product action, and its order rule on three seeds |
-| What code prints | `test_tables`, `test_report`, `test_report_sections` | every table and line printed by code, the two output files and their keys, text from a file that cannot make structure |
-| The model layer | `test_draft`, `test_premise`, `test_quotes`, `test_fence`, `test_repair` | the typed sentence and the closed schema, the quote check, the data fence, the repair loop |
-| The six checks | `test_verify_evidence`, `test_figures`, `test_verify_figures`, `test_verify_binding`, `test_table_72`, `test_verify_claims`, `test_claims_b`, `test_event_frames`, `test_retention_words`, `test_verify_gates`, `test_verify_reasons`, `test_rules`, `test_each_form`, `test_harness`, `test_completeness` | each rule fires on its example and passes the sentence that must pass; the harness that runs the rows |
-| The pipeline | `test_diagnose`, `test_cli`, `test_log_pipeline`, `test_lifecycle_pipeline`, `test_retention_pipeline`, `test_ratio_pipeline`, `test_planted_ratio`, `test_verify`, `test_end_to_end`, `test_retention_replay`, `test_tamper` | the command on the case's files, offline, end to end; planted causes; a passing report that is edited by one number, segment or word is refused by the check that reads that part |
-| The case and the guards | `test_case_files`, `test_independence` | the generator's files by checksum; no import of Referee, numpy, scipy or yaml, no tenth name from slice 1, no assignment to a slice 1 module, no key and no network in a test |
-
 ## What is not verified
 
-- **The live run has not happened.** Slice 1's `AnthropicProposer` has not been run, and a repair
-  sent as one more content block of the same turn has not been tried with a model. This package
-  inherits that untried behaviour.
 - **A person reads the model-written sections.** Code guarantees the figures, the cites, the
-  bindings and the listed words only. The word lists and the frames are lists. The false-pass and
-  false-reject rates of the 17 word classes are unmeasured on real drafts. False rejects are
-  expected: a second unsigned figure after `or` or `and`, the from-to form with a period between the
-  figures, a sentence with no figure and `than` beside a range entry are refused for no safety
-  reason, and the prompt asks for one figure to a fact.
+  bindings and the listed words only. The word lists and the frames are lists, and a list is not
+  closed under inflection: a paraphrase that uses no listed word passes, and so do some inflected
+  and hedged forms of a listed word (`culprits`, `effects of`, `owes to`, `it was due in part to`).
+  The false-pass and false-reject rates of the 17 word classes are unmeasured on real drafts; the
+  one count so far is 18 of 18 hand-picked harmless sentences that use a listed word (`no cause is
+  claimed`, `counted once per player per day`, `it matches the export`), all refused, and the live
+  run measures the rate. False rejects are expected: a second unsigned figure after `or` or `and`,
+  the from-to form with a period between the figures, a sentence with no figure and `than` beside a
+  range entry are refused for no safety reason, and the prompt asks for one figure to a fact.
 - **The free-text action cannot be proved safe.** It is checked by the gate, the cites, the event
   frames and the word lists, and a list of words cannot read a ground. The order rule is the only
   protection: `Revert iOS 3.4 for iOS players, the point where the iOS fall starts` is a causal
   claim in other words and is allowed (a tested fact, battery row A1). A stricter gate, closed while
   the rival fits, was declined: condition 7 asks for a sentence recommending the reading of every
   rival, and does not read the cause.
+- **Advice and the roles of figures are not read outside their forms.** A product action written as
+  an ordinary sentence (`Daily active players fell 7.99%; revert the last app change.`) passes where
+  the action is not a free-text action, because the gate keys on the action field, so every sentence
+  may be advice. A sentence that swaps the roles of its figures (`rose from 5,234.4 to 5,688.7` for a
+  fall, the figures of the mix effect and of the rate effect written the one for the other, the two
+  ends of an interval) passes when each figure is held by a cited entry.
 - **The parameters are proposals with no source**, tested on planted inputs only: the 14 values
   and 6 lists of the Parameters table, the onset rule, the `24h` cell-day rule, the fit rules and
   their floors, the registered lists and the premise's name matching.
@@ -195,16 +179,17 @@ pins these counts, so that a row or a form that is dropped fails.
   false-alarm rate. The onset is a timing aid, never a test: it exists in series with no change and
   can precede the event it is read against. No pointing label is a test: the frames say when and
   how often by chance, never why.
-- **No real data has been used**: every export is synthetic, and the shapes of real exports (lag,
-  definitions, crossed dimensions), and real retention exports above all, are unknown. The reader
-  contracts are proposals. The premise step's recall is unmeasured: its answer is accepted only as
+- **No real data has been used**: every export is synthetic and the repository holds no
+  production, customer or employer data. The shapes of real exports (lag, definitions, crossed
+  dimensions), and real retention exports above all, are unknown. The reader contracts are
+  proposals. The premise step's recall is unmeasured: its answer is accepted only as
   verbatim quotes.
 - **Retention intervals are binomial noise only.** Multiplicity under dependent looks is not
   established: no adjusted decision is made on a rank p, and Bonferroni covers only the intervals
   of retention segments.
 - **The example sentences are counted as 164**, the distinct records of the contract's example
-  tables; the contract's own count is 165, and the one example that its tables do not print as a
-  cell was not identified.
+  tables. The contract's own count is 165; it counts twice one sentence that two of its rules print
+  alike, and no sentence is missing.
 - **The independence tests read import statements and text, and nothing that runs.**
   `tests/test_independence.py` refuses, in `src` and `tests`, an import of Referee, numpy, scipy or
   yaml, a name of slice 1 beyond the nine of "Imported names" (in a function too) and an assignment
@@ -247,6 +232,18 @@ pins these counts, so that a row or a form that is dropped fails.
   column took two minutes and ended with status 5). A table within the limit can still be too large
   (60 values over six weeks of install days are); the question then names the retention table and
   what it holds.
+- **`retention.kind` is printed, not read.** `on`, `on_or_after` and `bracket a-b` are accepted and
+  printed in the definition line, and none changes a cell state: with `on_or_after` or a bracket, a
+  cohort of the current week can be compared with a more mature cohort of the base week, which
+  biases the younger window towards a fall of retention.
+- **A `pp` figure may be quoted as a fraction.** Every `pp` entry holds a fraction with six decimals
+  (`-0.020846`) under the label percentage points, and the prompt forbids converting it. A sentence
+  may quote it with no unit or converted (`-2.08 pp`), and a reader can take the bare fraction for a
+  figure in points; the unit after the unconverted figure (`-0.020846 pp`) is refused.
+- **`diagnosis.json` holds the model's raw answers.** Each attempt's answer, problems and feedback
+  are written as they came, including sentences about figures that a check withheld, which the
+  Markdown prints only as rule codes. Read the JSON as the record of what the model said, not as
+  results.
 - **Figures in a sentence** are read as written: a comma decimal is not read (`1,5` is the figures 1
   and 5); a range written with `to` is two exact figures; a hedge is attached to the figure it
   stands next to, through emphasis marks, quotes, brackets, commas and dashes, and with another word
@@ -304,23 +301,3 @@ need.
 - a last-day-shape check
 - Kaplan-Meier
 - a rollback, holdout or ramp (the only designs that could support "caused")
-
-## Decisions
-
-The owner's decisions that shaped version 1.
-
-| Decision | Choice |
-| --- | --- |
-| Scope and independence | Three slices, each complete, built in order: the model drafts and code verifies. A test guards behaviour, and as little is kept as can be. Nothing is imported from the lab's own package. |
-| Input | Files first. Read-only SQL is a later, separate step. |
-| Depth | Where it moved: code decomposes the change by the dimensions given, and with enough history checks whether the move lies within normal variation. Why-candidates appear only as hypotheses with the check that would test them. No causal wording. |
-| Metric kinds | Additive, ratio and retention with cohorts. Retention can also be what moved (`headline: retention`). Relations, the contrast, the gate and product actions exist only for an additive headline on 7-day windows. |
-| Size of version 1 | The core, a change log and lifecycle accounting of players. The change log is read for every metric kind. |
-| Package | A separate package, `analyst_iv_diagnose`, that uses slice 1 as a library: the nine names under "Imported names". |
-| Reuse | Files that slice 1 on main does not have are adapted from slice 1's plan tree, each written whole with its origin named in its first lines. Slice 1 is not edited. |
-| Who writes | The model writes every section and code verifies it; code also prints tables. No section is rendered from templates in place of model sentences. |
-| Recommendations | Next checks and product actions, only behind the gate and never as the consequence of a cause: typed tests, and free-text actions in the model's own words checked by the gate, the cites, the frames and the word lists only. |
-| Build order | Eight steps, with a cut line after the fourth: a verified diagnosis for additive and ratio metrics with next checks, and no change log, lifecycle, retention or product action. All eight steps are built; the live run is the last. |
-| Input contract | Long-form CSVs, ISO periods and a header block; no model mapping. The cost falls on the analyst who prepares the files. |
-| Lifecycle basis | A day against the same weekday a week earlier, or weekly distinct players; not a week-over-week mean. |
-| The product-action gate | Kept as designed: condition 7 asks for a sentence recommending the reading of every rival the data do not rule out. The stricter variant, closed while the rival fits, was declined. |

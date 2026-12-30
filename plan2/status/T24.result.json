@@ -432,7 +432,8 @@
   "tables.window_before(base) is the one place that shifts a base window back 7 days for printing (the Mapping line and the mapping of diagnosis.json); it gives None where the shift leaves the calendar, printed as `not available` and written as null. Its test is the row no_window_before_the_base of tests/test_cli.py (T25's quote), not a test of this task.",
   "tests/test_tables.py is quoted whole by T24 (last quote wins); a later change to its escaping rows edits the T24 quote.",
   "tables._MARKS now also escapes @, $, the colon of :// and the dot of www.; shape() of tests/test_report.py compares live_links as well as live_marks, so a task that writes a new text of a file or a model into the page adds its place to planted() and is checked for bare links and math by the HOSTILE rows.",
-  "report._write_part is the one way a part file is created (remove the name, create exclusively); write_outputs replaces it into place as before."
+  "report._write_part is the one way a part file is created (remove the name, create exclusively); write_outputs replaces it into place as before.",
+  "The Step 5 headline of T24.md and the line that stands for it in T24.tpl.md are written by hand, not by the @@MUTATIONS@@ marker: 73 of the 77 changes are refused by a test of this task, and the 4 changes of `window_before` by the row `no_window_before_the_base` that T25 adds. Do not re-expand the template over it; work/T24/mutations.json is unchanged and still lists the 77."
  ],
  "unverified": [
   "No model was called: the sentences are typed by hand, the verifier does not run on them, and a draft written by a real model was never printed by this code.",

@@ -1,0 +1,10 @@
+2026-12-30T09:14:37Z F19 start: read findings and lead notes; no journal before
+2026-12-30T09:19:33Z reproduced: README (4,136 and 209 rows stale vs 4481 collected); inflections 28 of 28 gap sentences PASS on the current sandbox (work/fixd-F19/verifier2/out_inflections.txt); what-is-sent measured (353 entries, 69,008 chars)
+2026-12-30T09:21:25Z before-copies saved in work/patches/fixd-F19 and work/fixd-F19/before; about to edit sandbox README.md
+2026-12-30T09:22:48Z sandbox README.md edited (status, tests paragraph, what is sent, three sections cut, not-verified bullets); T37 checks c1 c2 c3 pass; plan text edits next
+2026-12-30T09:25:20Z T37 done: tpl edited, re-expanded (embed exit 0), work/T37/mutations.json and status/T37.result.json updated (count-of-tests mutation dropped: 23 changes, 21 refused; mutate.py rerun on the new README 37 of 37 rows as expected); next T38, assembly text (glossary, front, Q6, not-verified bullet, readme_compare), then suite and assemble
+2026-12-30T09:25:40Z T38 done: tpl edited (files bullet, What is sent bullet, Step 5), T38.readme-grep.txt regenerated, T38.md re-expanded
+2026-12-30T09:26:29Z assembly text edited (glossary rows, parts_front item, not-verified bullets, Q6 third option and recommendation, readme_compare removed, AM_PLAIN t37); assemble not yet run
+2026-12-30T09:28:55Z assemble exit 0 after plan text edits (owner box trimmed to fit 1100 words; numbers as marks inflected_tried 28 and inflected_listed 14)
+2026-12-30T09:30:44Z checks: check_sections 0 problems, stale_terms 0, check_deps 40 (no new), check_final 0, check_modifies 0, assemble 0; suite running
+2026-12-30T09:32:04Z records and sections done: suite 4481 passed, ruff clean, assemble 0, scratch copies removed

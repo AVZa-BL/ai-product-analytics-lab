@@ -1,0 +1,1143 @@
+{
+ "id": "T36",
+ "title": "Retention words and binding, the retention replay and the last cleanup",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md",
+ "source_files": [],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_retention_words.py",
+  "analyst-iv-diagnose/tests/test_retention_replay.py",
+  "analyst-iv-diagnose/tests/test_completeness.py",
+  "analyst-iv-diagnose/tests/data/rules/retention_words.json",
+  "analyst-iv-diagnose/tests/data/forms/retention_words.json",
+  "analyst-iv-diagnose/tests/replays/retention.json",
+  "analyst-iv-diagnose/tests/data/rules/reasons.json (23 rows added)"
+ ],
+ "collected_tests": 171,
+ "examples_passing": 164,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "D10: one of the two effects is enough (both effects of a split no longer needed)",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:30:D10-effects-fail]",
+   "caught": true
+  },
+  {
+   "change": "D10: the dimension need not be named",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:28:D10-dimension-fail]",
+   "caught": true
+  },
+  {
+   "change": "D10: `marginal` need not be written",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:29:D10-marginal-fail]",
+   "caught": true
+  },
+  {
+   "change": "D10: `audience` no longer asks for the shares",
+   "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The audience of Android grew.]",
+   "caught": true
+  },
+  {
+   "change": "D10: `mix shift` no longer asks for the shares",
+   "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The mix shift reached Android.]",
+   "caught": true
+  },
+  {
+   "change": "D10: `shifted toward` no longer asks for the shares",
+   "caught_by": "test_retention_words.py::test_each_word_of_a_shift_in_the_mix_needs_the_two_shares_of_its_segment[The player base shifted toward Android.]",
+   "caught": true
+  },
+  {
+   "change": "D10: `shifted toward` allowed for a share that stayed the same (<= made <)",
+   "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+   "caught": true
+  },
+  {
+   "change": "D10: `shifted toward` allowed for a falling share (the sign test removed)",
+   "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the share did not rise]",
+   "caught": true
+  },
+  {
+   "change": "D10 reversal form: the rate terms of the segments are no longer exempt from seg",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+   "caught": true
+  },
+  {
+   "change": "D10 reversal form: the direction word is read against the opposite sign",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:7:D10-reversal-pass]",
+   "caught": true
+  },
+  {
+   "change": "D10 reversal form: stands whatever the reversal entry reads",
+   "caught_by": "test_retention_words.py::test_the_reversal_form_and_shifted_toward_need_what_their_entries_read[the reversal entry reads no]",
+   "caught": true
+  },
+  {
+   "change": "D10 reversal form: a segment's rate term need not be cited",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:32:D10-reversal-terms-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: the definition entry need not be cited",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:23:D13-contrast-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: two ages allowed",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:19:D19-binding-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: the age may be written N-day",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:20:D19-binding-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: the definition is asked of every sentence that declares an age, not only of a retention metric",
+   "caught_by": "test_verify_binding.py::test_a_hypothesis_cites_the_entries_its_prediction_reads[segment_holds_movement-split|metric=\"Daily active players\"|win=\"W1\"|dim=\"platform\"|seg=\"platform=iOS\"|stat=\"share_of_change\"]",
+   "caught": true
+  },
+  {
+   "change": "F5: the retention from the event is not read against rate_from",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate from the event]",
+   "caught": true
+  },
+  {
+   "change": "F5: the retention before it is not read against rate_before",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the rate before it]",
+   "caught": true
+  },
+  {
+   "change": "F5: the days of a side are not read against days_each_side",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the days a side]",
+   "caught": true
+  },
+  {
+   "change": "F5: `day` and `days` are not told apart",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[day after a figure above 1]",
+   "caught": true
+  },
+  {
+   "change": "F5: the date is not read against the event",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the date of the event]",
+   "caught": true
+  },
+  {
+   "change": "F5: the series is not read against the contrast",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the series]",
+   "caught": true
+  },
+  {
+   "change": "F5: the age is not read against the contrast entry",
+   "caught_by": "test_retention_words.py::test_a_slot_of_the_contrast_frame_that_is_not_its_entrys_is_refused[the age]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: any of the three clauses stands whatever the ledger holds",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-daily]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: a statement of days that rose (first_day_above_base) is not a statement",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: a ledger with no installs entry allows the daily clause",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-daily]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: the installs of every segment count, not those of the frames' series",
+   "caught_by": "test_retention_words.py::test_the_clause_reads_the_installs_of_the_series_of_the_frame_and_not_those_of_another[statement]",
+   "caught": true
+  },
+  {
+   "change": "words: the mix and rate class is not read",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:25:D10-mixrate-fail]",
+   "caught": true
+  },
+  {
+   "change": "words: the mix and rate class is read after the compounds are removed",
+   "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[mix_and_rate:no mix effect]",
+   "caught": true
+  },
+  {
+   "change": "words: the mix and rate class is read in every sentence, not only one that cites an effect",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:44:D10-no-effect-pass]",
+   "caught": true
+  },
+  {
+   "change": "words: the reversal form is not a registered phrase (`both` is a quantifier in it)",
+   "caught_by": "test_retention_replay.py::test_the_two_week_table_keeps_every_sentence_and_prints_what_code_writes",
+   "caught": true
+  },
+  {
+   "change": "words: `binomial noise only` is not a registered phrase (`noise` is refused in it)",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
+   "caught": true
+  },
+  {
+   "change": "words: `distinguishable from sampling noise` is not a registered phrase",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
+   "caught": true
+  },
+  {
+   "change": "D19 `distinguishable`: `binomial noise only` need not stand in the sentence",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:34:D19w-binomial-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19 `distinguishable`: the interval entries need not be cited",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:35:D19w-interval-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19 `distinguishable`: the looks entries need not be cited",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:36:D19w-looks-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19 `distinguishable`: allowed beside a contrast",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:37:D19w-contrast-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: `cohort quality` and `the release hit everyone` refused in every kind",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:39:D19-hypothesis-pass]",
+   "caught": true
+  },
+  {
+   "change": "D19: `cohort quality` and `the release hit everyone` allowed in every kind",
+   "caught_by": "test_each_form.py::test_a_listed_form_is_refused_in_its_context[retention_hypothesis_only:cohort quality]",
+   "caught": true
+  },
+  {
+   "change": "D8: `K of M looks exceeded` still needs a range entry",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:26:D19-lifecycle-pass]",
+   "caught": true
+  },
+  {
+   "change": "D8: `K of M looks exceeded` stands with the looks m alone",
+   "caught_by": "test_verify_claims.py::test_a_range_phrase_needs_the_position_of_the_entry_of_the_declared_series",
+   "caught": true
+  },
+  {
+   "change": "harness: a ledger recipe keeps the gates of the base fixture",
+   "caught_by": "test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "harness: the gate entries of the ledger are not written again after a recipe",
+   "caught_by": "test_harness.py::test_a_recipe_puts_replaces_and_removes_and_an_empty_remove_is_an_error",
+   "caught": true
+  },
+  {
+   "change": "prompt: the reversal form is not taught as written",
+   "caught_by": "none: the test that repeated the sentences of the prompt was cut (F2): the prompt is English that no check reads, and the test failed with every rewording",
+   "caught": false
+  },
+  {
+   "change": "D19: a sentence that writes another age than it declares is met",
+   "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[the D1 of the label]",
+   "caught": true
+  },
+  {
+   "change": "D19: a sentence that writes no age is met",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:46:D19-age-fail]",
+   "caught": true
+  },
+  {
+   "change": "D19: the age a sentence must write is D1, whatever it declares",
+   "caught_by": "test_retention_words.py::test_a_sentence_writes_the_age_it_declares_on_a_ledger_of_two_ages[D7]",
+   "caught": true
+  },
+  {
+   "change": "D19: a sentence that cites a contrast entry is no retention sentence (only the metric makes it one)",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:47:D19-contrast-fail]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the percent is not read against change_pct",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the percent-in the filter]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the days are not read against days_below_base or days_above_base",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the length of the window is not read against window.length_days",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days of the window-in the filter]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the first day is not read against first_day_below_base or first_day_above_base",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the first day-in the filter]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the side that the statement says (below or above) is always below",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: a statement that rose is read with the sign of a fall",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:14:D13-pass]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: a statement that fell is read with the sign of a rise",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the entries of every segment are read, not those of the series",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D13-installs-all-pass]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: a sentence that declares no segment reads the entries of no series",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:48:D13-installs-all-pass]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: a statement outside the filter of an event sentence is not read",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-on its own]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: a sentence with an event is never read outside its frames (a product action)",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in an action]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the clause of the filter is not read slot by slot",
+   "caught_by": "test_retention_words.py::test_a_figure_of_the_installs_statement_that_is_not_its_entrys_is_refused[the days below the base week-in the filter]",
+   "caught": true
+  },
+  {
+   "change": "D13 installs: the length of the window is not among the entries that are read",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[case-statement]",
+   "caught": true
+  },
+  {
+   "change": "D10: `shifted towards` is not `shifted toward`",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:49:D10-towards-fail]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-02): the cell state of the interval is not read (a provisional or not yet observable cell stands for `distinguishable`)",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-02): the cell state is read for the wording only, not for its negation",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, in a cell that is provisional]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): the sign test is turned round (the wording needs an interval that holds 0, its negation one that leaves 0 out)",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): only the upper end of the interval is read for its sign (an interval above 0 reads as holding 0)",
+   "caught_by": "test_retention_words.py::test_the_negation_is_refused_against_an_interval_above_0_as_against_one_below_it",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): only the lower end of the interval is read for its sign",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation against an interval that leaves out 0]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): the interval entries of any segment stand for the segment the sentence declares",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the interval of the total beside a sentence of iOS]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): `not-distinguishable` is read as the positive wording (the hyphen of the negation)",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[the negation, hyphenated]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-10): the first number of `K of M looks exceeded` is not compared with the looks k",
+   "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 7]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-10): the second number of `K of M looks exceeded` is not compared with the looks m",
+   "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[3 of 3]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-10): each number of the looks phrase is compared with the other slot's entry (K with m, M with k)",
+   "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-10): a looks phrase that cites both looks entries is not compared with them",
+   "caught_by": "test_retention_words.py::test_the_two_numbers_of_a_looks_phrase_are_the_looks_k_and_m_in_that_order[7 of 3]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the written words `mix effect` and `rate effect` do not trigger the word list of D10 (it needs an effect cited)",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the written words that trigger the word list of D10 are the mix ones only",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the written words that trigger the word list of D10 are the singular only",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a word of the list, plural]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the written words do not trigger the both-effects, dimension and marginal rules of the binding check",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a mix effect]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the binding trigger reads the singular `effect` only",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the binding trigger is case sensitive",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[plural and capitals]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the binding trigger reads `mix effect` only, not `rate effect`",
+   "caught_by": "test_retention_words.py::test_a_sentence_that_writes_a_mix_or_a_rate_effect_is_read_as_if_it_quoted_one[a rate effect]",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-04): the binding trigger reads the words of the brief that a premise sentence quotes as the sentence's own",
+   "caught_by": "test_retention_words.py::test_the_words_of_the_brief_that_a_premise_sentence_quotes_are_not_its_own",
+   "caught": true
+  },
+  {
+   "change": "G2 (R3-03): the printed ends of a withheld interval are read for their sign (a withheld end has no text)",
+   "caught_by": "test_retention_words.py::test_a_withheld_end_of_the_interval_says_nothing_of_its_sign",
+   "caught": true
+  },
+  {
+   "change": "installs clause: `daily` and `none` swapped (the clause `none` is allowed where only the weeks are read and `daily` where no entry is)",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: the clause `daily` is never the one that a ledger allows",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[weekcohorts-daily]",
+   "caught": true
+  },
+  {
+   "change": "installs clause: the clause `none` is never the one that a ledger allows",
+   "caught_by": "test_retention_words.py::test_the_installs_clause_is_the_one_that_the_ledger_allows[noretention-none]",
+   "caught": true
+  },
+  {
+   "change": "ledger recipe ratio: the recipe names no headline, so the header keeps the breakdown headline of its base",
+   "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+   "caught": true
+  },
+  {
+   "change": "harness: a recipe that names the retention headline gives the header the headline and not the metric of its retention table",
+   "caught_by": "tests/test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:27:D15-pass]",
+   "caught": true
+  },
+  {
+   "change": "harness: the headline that a recipe names is not given to the header that the gates read",
+   "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+   "caught": true
+  },
+  {
+   "change": "harness: the fixture of a ledger recipe returns the header of its base and not the one that the gates read",
+   "caught_by": "tests/test_harness.py::test_a_ledger_recipe_can_name_the_headline_that_the_gates_read_it_under",
+   "caught": true
+  },
+  {
+   "change": "D16: the frame of an investigation is read only in the section reasons",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:24:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: condition 7 is discharged by an investigation of any text",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:34:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: the frame may stand anywhere in the text of an investigation, not at its start",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:25:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: nothing is needed after the colon of an investigation",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:29:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: any source stands in the frame of an investigation, not the one of its own check",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:27:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: the overlap counts are looked for in the whole text, the free first clause included",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:39:D16-clauses-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: `the log may be incomplete` is looked for in the whole text",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:40:D16-clauses-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: each phrase of gate.unread is looked for in the whole text, not in the clause that says it could not be checked",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:38:D16-clauses-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: the marker scan of a free-text action reads the log's name of the event",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:45:D16-name-pass]",
+   "caught": true
+  },
+  {
+   "change": "D16: the first clause of a free-text action is not scanned for markers",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:11:D16-free-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: both clauses that read no installs stand, whatever the ledger allows",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:43:D16-installs-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: the clause that reads no installs is refused as no frame or statement",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+   "caught": true
+  },
+  {
+   "change": "D16: the ledger always allows the daily installs clause",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:44:D16-installs-pass]",
+   "caught": true
+  },
+  {
+   "change": "D16: the ledger always allows the clause of no installs",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:41:D16-installs-pass]",
+   "caught": true
+  },
+  {
+   "change": "D16: the installs statement no longer stands as the installs clause of a product action",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
+   "caught": true
+  },
+  {
+   "change": "D16: a split_by investigation is in no frame",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:30:D16-investigate-fail]",
+   "caught": true
+  },
+  {
+   "change": "D16: the segment of the frame of an investigation is always iOS, not the sentence's",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[reasons:31:D16-investigate-pass]",
+   "caught": true
+  },
+  {
+   "change": "tests/rules_harness.py: the earlier investigations of a row are written as `x`, not in the frame",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[contrast:5:D16-free-pass]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the folded text of the binding check is not squeezed (a tab, a line break or a run of spaces stays between the words of D10)",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: only the reading of the text that leaves a blank character out is searched, not the one that reads it as a space",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:55:D10-reversal-hidden-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the words are looked for in the text with its case and look-alike letters kept (the normal form of the claims check, not its plain form)",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[the age agrees]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: fullwidth and Arabic-Indic digits of an age are not read as digits",
+   "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[D\\u0667]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the name of a segment is looked for in the case it is written, whatever its length",
+   "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[android fell 12.07%.-platform=iOS-Android]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the name of a segment is looked for in any case, also a short value in capitals (`US`, `ROW`)",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a capital value is not read in lower case]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: a value is looked for in any case from five letters, not from four",
+   "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[emea fell 12.07%.-platform=iOS-EMEA]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: a value of fewer than four letters with a lower-case letter is looked for as written",
+   "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[ios fell 12.07%.-platform=Android-iOS]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the names of segments are looked for in the raw text and not in the folded one",
+   "caught_by": "test_verify_binding.py::test_a_segment_is_named_however_it_is_written[An\\u200bdroid fell 12.07%.-platform=iOS-Android]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `but` is a negator of the declared segment after any words, not only after `all`, `any` or `every`",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All installs fell 7.99% but iOS fell 12.07%.-platform=iOS-False]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `but` after `all`, `any` or `every` is a negator only with no word between",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[All platforms but iOS fell 12.07%.-platform=iOS-True]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `for` after a negator is not allowed (`except for iOS`)",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Everything except for iOS fell 12.07%.-platform=iOS-True]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `non-` is not a negator of the declared segment",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the negators of the declared segment are read in the case written",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-US fell 12.07%.-country=US-True]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the declared segment written as its complement is not looked for",
+   "caught_by": "test_verify_binding.py::test_the_declared_segment_is_not_written_as_everything_else[Non-iOS fell 12.07%.-platform=iOS-True]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: an ISO week such as `2026-W47` is read as an age",
+   "caught_by": "test_verify_binding.py::test_an_iso_week_is_no_age",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `Wk<n>` is not read as an age",
+   "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `W<n>` is not read as an age",
+   "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[W4]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: only `D<n>` is read as an age",
+   "caught_by": "test_verify_binding.py::test_another_age_is_refused_in_whatever_spelling[Wk1]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the noun of `is the only <noun> that fell` is not compared with the dimension",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:59:D5-enum-noun-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the enumeration `is the only <noun> that fell` is looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an enumeration with a hidden character]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `marginal` is looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the dimension of a split is looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[hidden characters in the dimension and in marginal]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `mix effect` and `rate effect` are looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in mix effect]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `audience` is looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[a hidden character in audience]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `shifted toward` in the rule of the two effects is looked for in the raw text",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: `shifted toward` in the rule of the two shares is looked for in the raw text",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:56:D10-shifted-blank-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the reversal form is looked for in the raw text",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:54:D10-reversal-blank-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the split words of D9 are looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_the_split_words_are_written_by_a_sentence_of_kind_accounts_only[iOS ac\\u200bcounts for the fall.]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the `N-day` form of an age is looked for in the raw text",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+   "caught": true
+  },
+  {
+   "change": "verify_binding.py: the folded text is only case-folded: dashes, look-alike letters and emphasis marks are not folded",
+   "caught_by": "test_verify_binding.py::test_a_sentence_is_bound_to_the_entries_it_cites[an age written N-day with a non-breaking hyphen]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a sentence that holds a blank character is not refused as a hidden character (the D14 line is left out, so a blank inside a word and one for the space between two words hide a listed phrase)",
+   "caught_by": "test_verify_claims.py::test_a_sentence_that_holds_a_blank_character_is_refused[due-to-inside-and-gap] (and 8 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the hidden character is looked for in the whole text of a premise sentence, the verbatim quotations of the brief not taken out first",
+   "caught_by": "test_verify_claims.py::test_a_blank_character_in_a_verbatim_quotation_of_a_premise_sentence_is_the_briefs_own",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the counterfactual form is removed whole, its two slots with it, before the word classes are searched",
+   "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 9 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the metric slot of the counterfactual form is removed with its words and so is searched by no class",
+   "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix-D1 retention of installs because of fewer new players-D14 causal] (and 3 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the factor slot of the counterfactual form is removed with its words and so is searched by no class",
+   "caught_by": "test_verify_claims.py::test_the_slots_of_the_counterfactual_form_are_read_by_every_class[the marginal platform mix because of the release-D1 retention of installs-D14 causal] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the closed-world words that a cited event writes are allowed whichever event the sentence declares",
+   "caught_by": "test_verify_claims.py::test_a_cause_word_that_the_declared_event_writes_is_allowed_and_no_other",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the words of every class (causal, time, hypothesis, act) that the declared event writes in its description are allowed again, not those of the closed world only",
+   "caught_by": "test_verify_claims.py::test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it[The update caused the iOS fall.-describes-D14 causal] (and 5 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Cyrillic ha is not read as an x (explain, expected)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0445_0] (and 2 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Greek chi is not read as an x",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+03C7_0] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Cyrillic je is not read as a j (major)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0458] (and 1 more)",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Latin script g is not read as a g (good)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0261]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Cyrillic qa is not read as a q (subsequently)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+051B]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Cyrillic ghe is not read as an r (drove)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0433]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the Latin dotless i is not read as an i (spike)",
+   "caught_by": "test_verify_claims.py::test_a_look_alike_letter_is_read_as_the_letter_it_looks_like[U+0131]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the stem `distinguish` is never looked for outside the two registered phrases",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a word of the stem in no registered phrase]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the stem is only the word `distinguishable` (`distinguished` and `distinguishes` are no stem)",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[another form of the word]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a hyphen no longer joins a prefix to the stem (`non-distinguishable` is read as the phrase)",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a hyphen before the word]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the stem is read in every sentence and not only in one that cites a retention or a contrast entry",
+   "caught_by": "test_retention_words.py::test_the_stem_distinguish_is_read_only_in_a_sentence_that_cites_a_retention_entry",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a stray use of the stem is not read against the cell of the interval",
+   "caught_by": "test_rules.py::test_a_row_is_met_by_the_checks_that_exist[retention_words:61:D19w-stem-fail]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `n't` is not read as ` not`",
+   "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: only the straight apostrophe of `n't` is read, not the curly one",
+   "caught_by": "test_retention_words.py::test_a_denial_with_the_apostrophe_of_a_word_processor_is_read_as_not[against an interval that leaves out 0]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a negator is looked for in the two words before the phrase and not in three",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never really so]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a phrase with another negator before it is read as an affirmation against the interval and not refused as a denial",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the lookup of the `range` entries of a series does not take the age that the sentence declares",
+   "caught_by": "test_retention_words.py::test_the_other_range_phrases_are_read_on_a_retention_series_too[within the range]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the median clause is compared as a number and not as the text that the `median` entry prints",
+   "caught_by": "test_verify_claims.py::test_larger_than_all_earlier_changes_is_allowed_only_with_what_the_contract_lists[median-is-not-written-as-the-entry-prints-it]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the word `look` is not refused outside the registered phrase",
+   "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: the word `look` is refused in every sentence and not only in one that cites a looks entry",
+   "caught_by": "test_retention_words.py::test_the_word_looks_is_read_only_in_a_sentence_that_cites_the_looks",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: only `looks` is refused, not `look`",
+   "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[3 of 7 look exceeded]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: only `look` is refused, not `looks`",
+   "caught_by": "test_retention_words.py::test_the_word_looks_stands_only_in_the_phrase_k_of_m_looks_exceeded[7 of 7 looks excluded zero]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `not` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is not quite]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `never` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is never]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `hardly` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_distinguishable_sentence_is_read_against_its_interval_its_segment_and_its_cell[a denial that no negator but `not` writes, against an interval that holds 0]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `barely` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is barely]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `scarcely` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is scarcely]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `neither` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is neither]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `without` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is without]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `cannot` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[cannot be]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `no longer` is not a negator of the closed list",
+   "caught_by": "test_retention_words.py::test_a_negator_other_than_the_not_of_the_phrase_within_three_words_of_it_is_refused[is no longer]",
+   "caught": true
+  },
+  {
+   "change": "draft.py: the prompt gives the 500 to a coincides sentence of a lag frame only, not to every coincides sentence",
+   "caught_by": "test_draft.py::test_the_prompt_names_the_fourteen_fields_and_the_limits_that_code_checks",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: the relations and the candidates are written for a rate headline (the guard `kind != \"additive\"` of `_with_log` dropped)",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: a ratio headline is read as an additive one by `_with_log`",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-ratio]",
+   "caught": true
+  },
+  {
+   "change": "diagnose.py: a funnel headline is read as an additive one by `_with_log`",
+   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-funnel]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_quoted` counts the rest of the words when none is left out (`rest >= 0` for `rest > 0`)",
+   "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[as-many-words-as-are-listed-have-no-rest-counted]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_quoted` counts the rest of the words only when more than one is left out (`rest > 1` for `rest > 0`)",
+   "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[the-word-after-the-listed-ones-is-counted-too]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_unmarked` joins the parts of a name written with underscores (`ca_used` is read as `caused`)",
+   "caught_by": "tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing[The flag ca_used of variant_b was off.]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a name with an underscore is not one word of the gap of `...` (`[^\\W_]+` for `\\w+`), so `largest a_b test rise` is no phrase",
+   "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The largest a_b test rise in the history.-True]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "tests/test_event_frames.py: the two F4 cases 'F4 with the daily installs not read' and 'F4 with an installs statement' and the NOT_READ constant were cut: the installs matrix of tests/test_retention_words.py puts the same three clauses to three ledgers and the change 'any clause stands' is still caught by its case-daily row (the mutation 'any of the three clauses stands')",
+  "the helper _about_retention of verify_claims.py was cut (the hypothesis-only refusal is one refuse() call under 'kind != hypothesis'); the tests of the words still catch both directions of that condition (the two mutations of that condition)",
+  "tests/test_completeness.py counts the Pass and the Fail rows of the data files (77 Pass, 139 Fail, 9 battery tags, 487 forms, 9 marker variants), not their sum (a count that is the sum of two others cannot fail alone: with the key left out, a dropped Pass row and a dropped Fail row each still fail the test) and is not padded to 165 rows",
+  "no per-entry test for the 8 known passes and the 17 listed refusals of contract 8: the each-form test and the rows cover them",
+  "tests/test_retention_words.py: no Pass row for an honest 'shifted towards' and no row for 'moved toward(s)': the regex of 'shifted toward(s)' is one pattern that the refusal row of 'shifted towards' and the Pass row of 'shifted toward' both run, and 'moved toward' is not in the contract's list of forms",
+  "tests/data/rules/retention_words.json: the two Fail rows of the installs clause (D13 on weekcohorts with `the installs of the scope were not read`, D13-clause on case with `the daily installs of the scope were not read`) were cut: each equals a cell of the matrix of tests/test_retention_words.py (weekcohorts-none, case-daily) in text, fixture, verdict and phrase. The four changes of verify_binding._filter and _installs_allowed (a clause that is never refused, daily and none swapped, daily never allowed, none never allowed) fail 9, 8, 5 and 3 tests of test_rules.py and test_retention_words.py with the rows and 7, 7, 4 and 3 without them; the tree without them fails test_completeness only on fail 139 against 141. The two rows that equal the diagonal cells weekcohorts-daily and case-statement are example sentences of the contract and stay.",
+  "tests/test_retention_words.py: test_the_prompt_teaches_the_age_the_definition_and_the_two_effects was cut: it held only English sentences of the prompt (no marker, field name or cap), so it failed with every rewording and no check reads the prompt; the whole suite passes with those sentences left out, so the change 'the reversal form is not taught as written' is refused by no test",
+  "F3: two of the six texts of the review for condition 7 were cut ('Ignore the acquisition calendar for iOS:' = 'Do not read ...', 'Resume iOS paid acquisition and read ...' = 'Pause paid acquisition for iOS and read ...'): each pair is refused by the same line of the check, and the change that counts any text for condition 7 is refused by each of the four rows that stay",
+  "F3: the check of something after the colon of an investigation (.strip() of what follows the frame in verify_reasons._investigation) was cut as dead code: the text is squeezed and trimmed first, so no input reaches it and its removal survived every test; the row with nothing after the colon stays and refuses the change that drops the space after the colon",
+  "F6: tests/test_event_frames.py: test_a_word_that_the_cited_event_writes_itself_is_not_a_singling_out_word was cut with the rule it held (the words that a cited event writes are allowed in every class): check 4 now refuses `single` there, and the change that allows every class again is refused by the six rows of tests/test_verify_claims.py::test_a_word_of_another_class_is_refused_though_the_declared_event_writes_it (the mutation 'the words of every class that the declared event writes are allowed again')"
+ ],
+ "contract_changes": [
+  {
+   "name": "installs clause of the filter (D13, F4)",
+   "was": "checked for shape only: any of the three clauses passed",
+   "now": "read against the ledger: the statement where entries of first_day_below_base or first_day_above_base exist for the series of the frame, 'the daily installs of the scope were not read' where only other installs entries exist, 'the installs of the scope were not read' where it has none",
+   "why": "the contract says the clause states what the ledger holds; the rows 'D13 installs clause' need it, and the case ledger holds the days so the default F4 clause of test_event_frames is now the statement"
+  },
+  {
+   "name": "'K of M looks exceeded' (D8 versus D19)",
+   "was": "refused unless an entry of the range family of the declared series is cited (verify_claims _faults)",
+   "now": "allowed when looks k and looks m are cited and no range entry is; with looks m alone it is still refused",
+   "why": "the D19 Pass sentence '3 of 7 looks exceeded' cites looks.k and looks.m and no range entry; the change is in verify_claims.py (kind 'looks' skipped when counted), verify_gates.py stays unchanged"
+  },
+  {
+   "name": "definition entry of a retention sentence (D19)",
+   "was": "every sentence that declares an age (earlier rule of the draft)",
+   "now": "only a sentence whose metric has a retention 'definition' entry in the ledger (metrics the ledger defines)",
+   "why": "the rule broke 7 cases of test_verify_binding and 16 of test_table_72 whose metrics are not retention metrics; narrowed to the retention metrics of the ledger"
+  },
+  {
+   "name": "rules harness: ledger recipes",
+   "was": "kept the gates and the gate entries of the base fixture",
+   "now": "computes the gates again from the ledger of the recipe and writes their gate entries again (compute_gates, gate_facts; Fixture holds the events of the run)",
+   "why": "cells 131, 169, 175 and 181 of the contract's examples could not run; T35's cuts of them are reversed in contrast.json (6 rows added)"
+  },
+  {
+   "name": "the age that a retention sentence writes (D19)",
+   "was": "the sentence names at most one D<n>: two ages were refused, no age and another age than the declared one were met",
+   "now": "the sentence writes the age it declares as D<n> (repeating it is allowed) and no other: no D<n> ('Next-day', 'd1', 'W1', a fullwidth digit, nothing) is refused as 'writes no age', another age as 'the age written is D<k>; the sentence declares D<n>'; two ages and the N-day form stay refused",
+   "why": "a sentence that declares D1 could write D7 or D30 or no age and pass"
+  },
+  {
+   "name": "which sentence is a retention sentence (D19, F5)",
+   "was": "a sentence whose metric the ledger defines as a retention metric",
+   "now": "also any sentence that cites a contrast entry, whatever metric it declares (the contrast entries carry no metric key); it cites the definition entry like the others. A sentence of another metric may still cite installs, relation and event entries and is not a retention sentence for that",
+   "why": "the contrast frame cited the definition entry only when the sentence declared the retention metric; metric none dodged it"
+  },
+  {
+   "name": "installs statement (D13, in the filter of an event sentence, on its own, in a product action)",
+   "was": "checked for shape only (a wrong day count, window or percent passed)",
+   "now": "read slot by slot against the installs entries of the series: the percent against change_pct (with the sign of fell or rose), the days against days_below_base or days_above_base, the days of the window against the window's length_days, the first day against first_day_below_base or first_day_above_base; each refused as 'D13 frame slot: ...'. The series is not read from the words (D5 refuses another segment's name); a statement that rose is refused on a ledger that holds a fall",
+   "why": "'6 of the 7 days', '2 of the 14 days', '11 of the 7 days' and '7 of the 6 days' passed in the F4 clause"
+  },
+  {
+   "name": "contract 8.2, D10 row, Pass 2 and its Fail (the text of the example)",
+   "was": "'The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.' (declares D1, cites the definition, writes no D<n>)",
+   "now": "the same sentence ending ' at D1.' (the Fail beside it, the same sentence without the definition, ends the same way)",
+   "why": "the sentence declares an age and must write it; the two examples contradict the age rule as stated before"
+  },
+  {
+   "name": "the forms of a shift in the mix (D10)",
+   "was": "'shifted toward' only",
+   "now": "'shifted toward' and 'shifted towards' (the same rule); 'moved toward(s)' is not read",
+   "why": "'Installs shifted towards iOS: its share fell' needed the rule and got none"
+  },
+  {
+   "name": "distinguishable from sampling noise in a provisional cell (D19, G2 decision a)",
+   "was": "the wording stood wherever the three interval entries, `binomial noise only`, the looks k and m were cited, whatever the cell said",
+   "now": "refused, and so is its negation `not distinguishable from sampling noise`, where the retention cell_state of the cell the interval belongs to (read from the ledger, not cited) is provisional or not_yet_observable: `D19 distinguishable from sampling noise: it needs an observable cell (<id> reads <state>)`; the interval may still be printed with `binomial noise only`",
+   "why": "design 4.6: with provisional cells no distinguishable wording is allowed; the committed contract says only 'allowed with the interval entries cited'"
+  },
+  {
+   "name": "distinguishable and its negation read against the interval and its segment (D19, G2 decision b)",
+   "was": "the wording stood with any interval entries cited and the negation stood beside an interval that leaves 0 out; the `seg=all` entries stood for any declared segment",
+   "now": "`distinguishable` needs both ends of the cited newcombe entries on one side of 0 and `not distinguishable` needs the interval to hold 0 (the printed 6-decimal text decides, as hypotheses._decide reads it: Fraction(low) > 0 or Fraction(high) < 0); the interval entries cited are those of the sentence's declared segment (seg of the entry equals the declared segment, all for none); `not-distinguishable` (hyphen) is read as the negation; the registered phrase list is not extended",
+   "why": "a wording that the interval contradicts, or an interval of another segment, was met; the contract names the entries to cite but not what they must read"
+  },
+  {
+   "name": "mix effect and rate effect written in the text (D10, G2 decision c)",
+   "was": "the D10 rules (the words of the mix and rate class, both effects of one split, the dimension, `marginal`) ran only where an effect or split entry of the family was cited",
+   "now": "they also run where the sentence's own text holds `mix effect`, `mix effects`, `rate effect` or `rate effects` in any case (the quotations of a cited brief paragraph in a premise sentence are not its own); the check of the binding then says `it cites none` where no effect is cited; words legitimate elsewhere (`not in what players do`) stay cited-only",
+   "why": "a sentence that says `the change is purely a mix effect` and cites only the movement and the definition was met"
+  },
+  {
+   "name": "the two numbers of `K of M looks exceeded` (D19, G2 decision d)",
+   "was": "the phrase was read for its form only: any two numbers stood where the looks k and m were cited",
+   "now": "K is compared with the looks k entry and M with the looks m entry, in that order, when each is cited (inside the distinguishable sentence too): `D8 range phrase form: ... writes K 7, but the `k` entry reads 3`",
+   "why": "`7 of 3 looks exceeded` or `3 of 3 looks exceeded` stood beside k=3, m=7"
+  },
+  {
+   "name": "text of an investigate sentence (D16)",
+   "was": "the contract says an investigation is typed like a reason and reads `Read the <source> for <segment>: <observation>`; the plan read the typed fields only (and the frame only in `reasons`)",
+   "now": "every investigate sentence, in any section, reads `Read the <source> for <segment>: <observation>` (source of its own check with underscores as spaces, `break location by age` for a break location; segment as its values joined by a space, `the total` for all) or `Split the change by <dimension>: <observation>`; only such a sentence discharges condition 7",
+   "why": "F3 findings GATE-01 and GATE-02: a product action could stand in an investigate sentence past a closed gate, and any text discharged condition 7; the contract is silent on the label of a crossed segment, of `all`, of an audit and of a break location"
+  },
+  {
+   "name": "installs clause of a product action (D16 against D13 F4)",
+   "was": "a rival that fits needed `iOS installs ...`, whatever the ledger held",
+   "now": "the statement where the ledger holds the days of the series, `the daily installs of the scope were not read` where only its weeks, `the installs of the scope were not read` where no installs entry (as the filter of D13 allows)",
+   "why": "F3 GATE-05: a false stop on the week-grain fixture weekcohorts"
+  },
+  {
+   "name": "blank characters in a sentence (D14, check 4)",
+   "was": "contract 8.4 says the engine reads a sentence as a person reads it (hidden characters among them): a blank character was read as nothing and as a space, and a phrase cut by one blank inside a word and another for the gap was found in neither reading",
+   "now": "a sentence that holds a blank character (figures.is_blank: zero-width and format characters, fillers, the Braille blank, tag characters) is refused with `D14 hidden character (U+XXXX)`, in the text left once the quotations of a premise sentence are taken out; a space, a line break and a tab are no blank characters",
+   "why": "F6 finding VERB2-02: `d<ZWSP>ue<ZWSP>to`, `led<ZWSP>to` and a Hangul filler for the gap passed every list; section 8.4 should say that a blank character is refused"
+  },
+  {
+   "name": "the event's own words (D12, `Event nouns`)",
+   "was": "the words of the cited events' own text were allowed in every word class, for every cited event",
+   "now": "only the closed-world (D12) words of the declared event's own text, when its entry is cited; a description holding `caused`, `due to`, `after` or `single` allows none of them",
+   "why": "F6 finding VERB2-04 (an owner question, applied as the rule of this plan): contract 8.4 says `the words of the declared event's own text, allowed when that event's entry is cited` without naming the class; the D12 row says `a cited event's text or kind`. Section 8.4 and D12 should say declared event, closed world. The owner may widen it to the name phrase of the event (an event named `Major update` or `Big sale` cannot be named now)"
+  },
+  {
+   "name": "the word `distinguish` and the negations of the registered phrase (D19, F7)",
+   "was": "only the two registered phrases were read against the interval; `distinguishable from zero`, `distinguishable at the 95% level` and `indistinguishable` passed on a provisional cell and against an interval that holds 0, `isn't`, `isn’t`, `is hardly`, `is not quite`, `is no longer` and `is never distinguishable from sampling noise` passed against an interval that leaves out 0, and the true negation `isn't distinguishable from sampling noise` was refused as the affirmation",
+   "now": "in a sentence that cites a retention or a contrast entry a word of the stem `distinguish` stands only inside `distinguishable from sampling noise` and `not distinguishable from sampling noise` (a stray use is read against the cell of the interval); `n't` is read as ` not` (either apostrophe); a denial is `not distinguishable from sampling noise` alone and a phrase with `not`, `never`, `hardly`, `barely`, `scarcely`, `neither`, `without`, `cannot` or `no longer` in the three words before it is refused, whatever the interval says; the synonyms (`excludes zero`, `sampling error`, `chance`) and a negation worded outside the closed list still pass (owner question 6)",
+   "why": "F7 findings VERB2-06, GAPS-01, GATE-07 and VER1-07: the contract's D19 row allows the three phrases and its text before line 219 says that no `distinguishable` wording stands with a provisional cell; section 8.4 and D19 should say that the stem is read, that negations of the phrase are read and that only the synonyms are Q6's"
+  },
+  {
+   "name": "range phrases on a retention series (D8, F7)",
+   "was": "the `range` entries of a series were looked up without the age that the entries of a retention series carry, so every range phrase of a retention sentence was refused for want of an entry; the median clause was compared as a number",
+   "now": "the lookup takes the age that the sentence declares, and the median clause is compared with the text that the `median` entry prints (`0.490%` is refused where the entry prints `0.49%`)",
+   "why": "F7 finding GAPS-02: the D8 row says `the range entry of the declared series and window`, which for a retention headline includes the age; the contract's example pairs the median with the entry's own print"
+  },
+  {
+   "name": "the word `looks` outside `K of M looks exceeded` (D8, F7)",
+   "was": "`all 7 looks exceeded`, `7 of 7 looks excluded zero` and `3 of 7 looks did not exceed` were read as no range phrase and passed with the looks entries cited",
+   "now": "in a sentence that cites a `looks` entry the word `look` or `looks` is read only inside `K of M looks exceeded`; any other use is refused with `D8 range phrase form` and the phrase",
+   "why": "F7 finding VER1-07: the D8 row lists loose forms of the range phrases but none of the looks; a count of the looks that is not K of M was read against nothing"
+  }
+ ],
+ "deviations_from_task": [
+  "examples: 164 of the contract's example sentences are rows (132 before this task, 32 added); cell 176 (the D16 campaigns Pass) stays merged in reasons.json row 14 (T35), so the plan's count of 165 is recorded as 164; all 164 non-repeat records of the export have a row with the same text and verdict",
+  "the completeness guard asserts the counts of the whole data files (91 Pass, 172 Fail, 9 battery tags, 487 forms + 9 marker variants) and not 165 rows (69 Pass, 96 Fail), because the files also hold the rows of T35, hand-made rows and the three battery rows",
+  "the replay on file set C holds no action sentence and no refused sentence: the closed schema offers no product action while the gate is closed, so a draft that holds one fails at parsing ('action must be one of provide_data, investigate, none'); the test asserts the gate closed at condition 6, ev5 not offered, the contrast sentence and the investigation kept, the gate line and the absence of the free-text notice instead of a D16 drop",
+  "verify_gates.py is unchanged: the 'K of M looks exceeded' relaxation lives in verify_claims.py (_faults); it is in the entry's modifies_existing list but not edited",
+  "files edited beyond the entry's modifies_existing list: tests/recipes.py (docstring on the gate entries), tests/test_log_pipeline.py (docstring that named the deleted script), and the repaired tests of earlier tasks tests/test_event_frames.py, tests/test_verify_claims.py, tests/test_harness.py, tests/test_table_72.py and tests/test_verify_binding.py, each re-quoted whole",
+  "rows whose why or cites differ from the export: cell 49 why 'D6 quantifier (both)', cell 106 why 'D14 verdict word (rules out)', the Pass row of the D10 shift (the contract's 'The audience shifted toward Android: its share of installs rose from 38.3% to 54.4%.') and the Fail row beside it end with ' at D1.', because a sentence that declares an age writes it; cell 51 re-typed with the range cites of the total (the contract's US range entry does not exist), cells 175 and 181 whys follow the code ('D16 condition 7', 'D16 condition 4'); the oracle differences 11, 13 and 22 are written from the contract text (rows D10 dimension, D19w with binomial noise only and the interval entries and never beside a contrast, the reversal form citing every rate term)",
+  "the data files hold rows that no example of the contract states (about 43 of the 70 rows of retention_words.json: one per refusal of D10, D19 and the looks phrase, plus the battery rows); their first words of refusal are chosen here",
+  "tests/test_retention_replay.py: the helper 'diagnose' returns the status and the notes without reading the report when the run is refused, so a failing run fails on the status assertion and not on a missing file",
+  "tests/test_retention_words.py patches recipes.LEDGER with monkeypatch.setitem for one test (a fixture that holds the days of the whole and of Android but not of iOS) and recipes.DATA for another (a ledger that holds the retention at D1 and at D7); the fixture cache keeps the name afterwards",
+  "Step 2's red output was re-recorded against the sources as they stand before this task, rebuilt from the last whole-file quotes of the sections T00 to T35, with the final test files and data files; the first recording was replaced, and again when the figures of the installs statement and the age written were added (76 failed, 676 passed)",
+  "the D10 rule words 'behaviour' and 'within <segment>' and the D19 words 'install' and 'cohort' are not implemented (no check, no test)"
+ ],
+ "notes_for_later_tasks": [
+  "THE PARENT must rename the chat: this subagent has no session-title tool; new title = '✅ [done] <original title>' (read the title first; never stack the prefix)",
+  "the whole suite is 4175 passed after G2 (4155 after G1) and ruff check is clean; check_imports, check_headers and gate.sh were last run by the writer of T36 (PASS, 15 imports 0 problems, 0 problems, 0 copy markers) and were not run again by G2 except check_headers on verify_claims.py (0 problems)",
+  "verify_binding.py, verify_claims.py, draft.py, rules_harness.py, recipes.py, contrast.json and five earlier tests are re-quoted whole in T36 (last quote wins): a later task that edits them re-quotes its own version",
+  "the case ledger holds the installs days, so the default installs clause of an F4 sentence is the statement; a test that wants 'daily' or 'none' uses the fixtures weekcohorts or noretention",
+  "the closed schema offers no product action while the gate of an event is closed (file set C): a replay for C cannot hold an action",
+  "ruff format --check src tests reports two files of earlier tasks as unformatted (tests/test_parameters.py, tests/test_reasons_step5.py); ruff check is clean and nothing here reformats them",
+  "the plan's count of 165 example sentences against the 164 distinct records of the export: the integrator should decide which is the contract's own count (the plan names cell 176, merged by T35 into reasons.json row 14, as the difference)",
+  "committed design docs may still mention tests/case/case_numbers.py; no file under src or tests names it any more",
+  "tests/case/case_numbers.py was deleted here in the sandbox before the section was expanded, so the plan's 'rm -f' step runs as a no-op in the sandbox and deletes the file on a clean replay",
+  "G1 (fix of the review of T37): a sentence that declares an age must write D<n>; a frame-only sentence of an event or a relation on a retention headline declares no age, and the refusal says so. The README sentences that name the D19 rule or the number of rows or tests must be reset by the lead (rows 214, Pass 75, Fail 139; tests of test_retention_words.py 8 with 38 rows)",
+  "G1: the installs statement of a product action (verify_reasons._statements, shape only) is read slot by slot by verify_binding._installs, verify_reasons.py is not edited",
+  "G2 (fix of the review of T37, findings R3-02, R3-03, R3-04, R3-10): the rows of the data files were then 218 (77 Pass, 141 Fail), retention_words.json 55 rows (22 Pass, 33 Fail), test_retention_words.py 14 tests of 54 rows, T36 collected 131 tests of its own (G7 cut two Fail rows: see the last note), the mutations of T36 are 82; recipes.py gains the data variant lag1 (retention.lag_days 1: every cell provisional); the README numbers are not chased here",
+  "G7 (cuts of the review of T37, findings R3-06 and R3-07): the rows of the data files are now 216 (77 Pass, 139 Fail), retention_words.json 53 rows (22 Pass, 31 Fail), T36 collects 129 tests of its own, the guard of the counts has no `rows` key (the Pass and Fail keys fail when a row is dropped), the rows of retention_words.json after the 15th and after the 40th are numbered one and two less in the ids of test_rules.py (the caught_by of the mutations follow), the red run is 89 failed 681 passed; no row of the rules data refuses the installs clause any more: its refusals are the matrix of test_retention_words.py",
+  "tests/test_computed_table.py, tests/test_tables.py, tests/test_draft.py and tests/test_gate_actions.py are quoted whole here (they take case_computed, two_weeks and event_gate from tests/recipes.py, which exists from T18); modifies_existing of T36 in final.json must list them. A ledger recipe may name a headline (LedgerRecipe.headline); ratio names retention, and the harness gives its header that headline and the metric of its retention table",
+  "F3: verify_reasons.py, reasons.json (23 rows added), draft.py (one prompt sentence), rules_harness.py (prior sentences in the frame), recipes.py (named_marker, noinstalls) and test_completeness.py (84 Pass, 155 Fail) are re-quoted here; test_verify_reasons.py and test_end_to_end.py are patched in T29 (investigation texts in the frame); the whole suite is 4222 passed",
+  "F6: tests/test_claims_b.py (last quoted in T34) declares the event of the cited entry in the rows of the cause-word allowance test (ev9, ev8, ev7) and in the tracking-change test; the rows pass on the engine of T32 and on this one. tests/test_event_frames.py lost one test; tests/test_verify_claims.py holds 215 tests; the RUN of T36 Step 4 now reads 909 passed (871 before), and the whole suite is 4328 passed",
+  "F7: T36 is the last quote of verify_claims.py, test_retention_words.py, test_completeness.py (91 Pass, 172 Fail) and retention_words.json (70 rows: 26 Pass, 44 Fail); tests/test_verify_claims.py gains one case of the median written other than as the entry prints it; the whole suite is 4365 passed, the RUN of T36 Step 4 is re-recorded by the expansion",
+  "test_verify_claims.py holds 220 rows: the 4 rows that slice 1's plan added later (a name with underscores whose parts joined are a listed word, a name in a gap of `...`, and the two boundary rows of the count of words left out) are in the quote of this task, the last of the file; the whole suite is 4,481 after them."
+ ],
+ "unverified": [
+  "no model wrote the retention replays: how a model answers on the retention table and whether its sentences meet the new rules was not run",
+  "the D10 and D19 wording rules for 'behaviour', 'within <segment>', 'install' and 'cohort' are not implemented or tested; the fifteen lifecycle words are read only in a sentence that cites a lifecycle entry",
+  "the mix and rate rules were run on the platform split of the case only (no country split)",
+  "the 164 count was taken from an export of the contract's examples and was not compared with the contract's own tables (earlier sections count 165)",
+  "the plan's 'rm -f tests/case/case_numbers.py' step was only run as a no-op in the sandbox, the deletion itself was made by hand before the expansion",
+  "the 62 mutations are hand-made and not exhaustive; the change that does not write the gate entries again after a ledger recipe is refused by tests/test_harness.py only, not by a rule row",
+  "no real retention export was used; the case tables are synthetic",
+  "the chat title was not changed (no session-title tool in this subagent)",
+  "the installs statement is read against the ledger's installs entries of the series, not against the cited ones: a right statement that omits the cite of window.length_days is not refused for it (probe p19)",
+  "the series words of the installs statement and the 'day'/'days' noun after the window length are not compared with the entries",
+  "the contract's example export (ground/oracle-reuse/data/examples.json) still holds the D10 Pass 2 sentence without ' at D1.': 'every example has a row of the same text' holds for 163 of 164 until the contract change is applied",
+  "a retention sentence cannot be an honest frame-only sentence that declares an age: the age rule asks it to write D<n>; the model is told to declare no age; no model run was made to see whether it does",
+  "the replays and the verifier were run on the retention fixtures of the case (retention6w, weekcohorts, rise, the two-age ledger of the test); no model wrote a sentence of the new forms",
+  "G2: the wording of D19 is registered as the contract lists it; the synonyms `chance`, `sampling error`, `statistically` and `excludes zero`, and a negation worded with a word outside the closed list of negators (`fails to be distinguishable`, `by no means`), are not read, so a sentence that says the interval excludes zero in another wording is not read against the interval (a decision of the plan, not a bug)",
+  "G2: the words of D5, D9, D10 and D19 that the binding check looks for (the reversal form, `shifted toward`, `audience`, the effect words, `marginal`, the dimension, the split words, the enumeration, `N-day` and the ages) are looked for in the text as the claims check reads it, with look-alike letters, emphasis marks, case, dashes and white space folded and a blank character read both as nothing and as a space, and no longer in the raw text; a hyphen (`mix-effect`) and an age in words (`seventh-day`, `day-two`) still evade them, and the words of the mix and rate class read the text as a person reads it",
+  "G2: a reasons sentence of kind hypothesis cannot say `a mix effect` without citing both effects of one split; whether that blocks a sentence the model wants to write was not run",
+  "G2: the prompt in draft.py does not teach the new D19 reading (the cell and the interval sign) or the looks slots in words; no model was run against the new rules",
+  "G2: the list gaps seen by the probe p10 (`only`, `just`, `exclusively`, `wholly`, `completely`, `simply`, `mainly` before `a mix effect`, `no mix effects`, `both of the platforms`) belong to other findings and closed lists and are not changed here",
+  "G2: the reading of the cell state looks up the cell_state entry of the interval's own retention keys in the ledger; a ledger that holds no cell_state entry for it is read as observable",
+  "G7: the cut of the two installs-clause rows is shown against the four changes of the clause and the change that lets any clause stand; a change of the clause that only those rows (and no cell of the matrix) would catch was not found, and cannot be shown not to exist",
+  "the sentences of the prompt that teach the age, the definition, the two effects and the installs clause are tried by no test; what a model makes of them is shown only by the first call of a model (T38)",
+  "F3: the observation after the colon of an investigation and the first clause of a free-text action stay free (known passes A1 and C14), read by figures, cites and word classes only",
+  "F3: the label of the frame for a crossed segment ('iOS US'), for 'all' ('the total'), for an audit source and for a break location is this plan's reading of a contract that gives the iOS example only; no model was run against the frame, and the prompt sentence that teaches it is tried by no test",
+  "F3: the installs-allowed rule is written in verify_binding.py (from the cited entries) and again in verify_reasons.py (from the ledger); no test sets the two against each other",
+  "F3: the segment label of a crossed cell was not mutated apart from the always-iOS change (M17), which the US row refuses",
+  "F4: a sentence that writes `W0` or `W1`, the labels of the two windows, beside its own `D<n>` is refused as two ages; `the United States` is not read as `US`, a short value in capitals is read only in capitals, look-alike letters in a segment name are not folded, and the complement of the declared segment is read for the closed list of the negators only (`not on iOS` and `outside iOS` are not read; `but` only after `all`, `any` or `every`)",
+  "F6: an event whose name or description holds a listed word of a class other than the closed world (`Major update`, `Big sale`, `Good Friday release`: D6 quantifier) cannot be named in a D13 sentence, which must begin with the name; the sentence is refused (checked on the three names, refused now and passed before). The apposition of D13 in verify_binding.py still reads the event's own words and knows nothing of the lists. Contract line 414 (apposition of the event's own words) and line 424 (`Event nouns`) are read against the rule of this plan (closed world, declared event), which the owner has not settled",
+  "F6: the look-alike table still lacks b, f, m, n, t, z in lower case (no Cyrillic or Greek letter is drawn alike, by the Unicode confusables list), the Greek capital zeta, the small capitals and the alphabets whose look-alikes are in no table; the contract's letter list was not compared with the fonts of any reader",
+  "F7: the three words before a registered phrase are counted across punctuation and clauses, so a negator in a clause that ends just before it (`was not 0, is distinguishable from sampling noise`) refuses a sentence that otherwise affirms it; a window of four words is not tried by any test (the mutation to four words survives), and the word `look` or `looks` is refused only in a sentence that cites a looks entry (a sentence that cites none may use it)",
+  "F7: committed contract lines that the code now goes beyond or contradicts: line 219 (with provisional cells `no \"distinguishable\" wording is allowed`: now any word of the stem `distinguish` is refused there, in a sentence that cites a retention or a contrast entry), the D19 row at line 443 (`allowed with the interval entries cited: distinguishable from sampling noise, not distinguishable from sampling noise, binomial noise only`: the stem `distinguish` and a denial with another negator are now refused beside it) and the D8 row at line 434 (the contract lists no loose form of `K of M looks exceeded`: the word `look` or `looks` beside it is now refused)",
+  "F7: the median clause of a range phrase is compared on the text that the entry prints (`0.49%`), not on its value; how the median of a retention series is scaled when the sentence quotes it (a fraction of a percentage point) is the owner's question about the scale of a retention change and is not changed here"
+ ]
+}

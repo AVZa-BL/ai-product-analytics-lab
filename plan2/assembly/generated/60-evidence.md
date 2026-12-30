@@ -1,12 +1,12 @@
 ## Verification evidence
 
-What was checked while the plan was built, and what each check can and cannot show. Every figure here is counted from the records of the build when this document is made; the checks that were not made are listed under [*What is not verified*](#what-is-not-verified).
+What was checked while the plan was built, and what each check can and cannot show. Every figure here is counted from the records of the build when this document is made. The build notes and the planning record are kept outside the repository and are not part of this plan; the figures taken from them (the counts of the reviews, which tasks were tried on the earlier base, the answers that the owner recorded) cannot be re-checked from it. The checks that were not made are listed under [*What is not verified*](#what-is-not-verified).
 
 ### The plan and its suite
 
-The 38 built tasks add 45 modules (16,367 lines) and 77 test files (29,661 lines), with 23 data files for the tests. The suite collects 4,481 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
+The 38 built tasks add 45 modules (16,368 lines) and 77 test files (29,661 lines), with 23 data files for the tests. The suite collects 4,481 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
 
-The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,481 tests in 172.51 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,481 tests.
+The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,481 tests in 189.14 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,481 tests.
 
 Two limits of this evidence. The header tool, `check_headers.py`, belongs to the plan and is not delivered with the repository (the tree it compares with is not a folder of the repository: only the plan that quotes its files is, in the history of the branch); the import tool is delivered as a test: `tests/test_independence.py` refuses any name of slice 1 beyond the nine, in `src` and `tests`, as an import statement. And the gate runs `ruff check` only: `ruff format --check` is not part of it, and two test files, `tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean.
 

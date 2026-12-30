@@ -1,0 +1,75 @@
+build_parts: FAILED, nothing written
+  parts_close: import failed
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/build_parts.py", line 42, in _load
+    module = importlib.import_module(name)
+  File "/usr/local/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 1655, in <module>
+    refresh_owner_questions()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 684, in refresh_owner_questions
+    items = question_items(ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 678, in question_items
+    return [{k: v for k, v in q.items() if not k.startswith("_")} for q in questions(ctx)]
+                                                                           ~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 628, in questions
+    filled = ctx.fill(QUESTIONS_TEMPLATE, values_for(ctx, raw))
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/common.py", line 825, in fill
+    return fill(self.template(name), values, allow, strict, name=f"template {name}")
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/common.py", line 351, in fill
+    raise ValueError(f"{name}: number(s) typed in the template, make each a mark: {shown}")
+ValueError: template close-questions: number(s) typed in the template, make each a mark: line 102: '28', line 102: '28', line 102: '14'
+
+  part 60-evidence has no function in parts_front or parts_close
+  part 61-mutation-table has no function in parts_front or parts_close
+  part 70-decisions has no function in parts_front or parts_close
+  part 72-refinements has no function in parts_front or parts_close
+  part 80-not-verified has no function in parts_front or parts_close
+  part 80-not-verified-tasks has no function in parts_front or parts_close
+  part 90-owner-questions has no function in parts_front or parts_close
+  part 12-for-the-owner raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py", line 408, in owner
+    "base_text": _base_text(ctx), "checked_text": _checked_text(ctx), "decided_text": _decided_text(ctx),
+                                                  ~~~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py", line 383, in _checked_text
+    f"{_earlier_base_text(ctx)} ([*{EVIDENCE}*](#{common.slug(EVIDENCE)})).")
+       ~~~~~~~~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py", line 363, in _earlier_base_text
+    import parts_close  # the same reading of the build notes as the mutation table (part 61)
+    ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 1655, in <module>
+    refresh_owner_questions()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 684, in refresh_owner_questions
+    items = question_items(ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 678, in question_items
+    return [{k: v for k, v in q.items() if not k.startswith("_")} for q in questions(ctx)]
+                                                                           ~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 628, in questions
+    filled = ctx.fill(QUESTIONS_TEMPLATE, values_for(ctx, raw))
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/common.py", line 825, in fill
+    return fill(self.template(name), values, allow, strict, name=f"template {name}")
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/common.py", line 351, in fill
+    raise ValueError(f"{name}: number(s) typed in the template, make each a mark: {shown}")
+ValueError: template close-questions: number(s) typed in the template, make each a mark: line 102: '28', line 102: '28', line 102: '14'
+
+  template assembly/templates/close-decisions.md is used by no part (its text is not in the document)
+  template assembly/templates/close-evidence.md is used by no part (its text is not in the document)
+  template assembly/templates/close-mutation.md is used by no part (its text is not in the document)
+  template assembly/templates/close-not-verified-tasks.md is used by no part (its text is not in the document)
+  template assembly/templates/close-not-verified.md is used by no part (its text is not in the document)
+  template assembly/templates/close-owner-questions.md is used by no part (its text is not in the document)
+  template assembly/templates/close-questions.md is used by no part (its text is not in the document)
+  template assembly/templates/close-refinements.md is used by no part (its text is not in the document)
+  template assembly/templates/front-owner.md is used by no part (its text is not in the document)

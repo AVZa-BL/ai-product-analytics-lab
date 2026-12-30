@@ -561,6 +561,7 @@
     "The two __version__ constants are both 0.1.0, so the tests set report.VERSION and report.ANALYST_IV_VERSION to different strings; no run was made against a slice 1 whose version differs.",
     "The four keys of a check row of the JSON and closed_sets null are choices of this task; a parameter list other than the 20 of PARAMETERS was not tried (parameters_table reads the module-level list).",
     "One change of the list, Path.replace in place of os.replace, is refused by no test: it is equivalent (the method calls the function).",
-    "The whole suite and the linter over src and tests (the last command of Step 4) were not run by this task: only tests/test_report.py and ruff on its three files, because another task was being built in the same project."
+    "The whole suite and the linter over src and tests (the last command of Step 4) were not run by this task: only tests/test_report.py and ruff on its three files, because another task was being built in the same project.",
+    "`diagnosis.json` keeps the raw answer of every attempt, with its problems and its feedback, including sentences about figures that a check withheld; the report of slice 1, in its plan tree, wrote a hash instead. A run that stops on a wrong structure writes no JSON and no folder, its raw answers are kept nowhere, and its error line lists the violations without a cap (owner questions Q39 and Q38)."
   ]
 }

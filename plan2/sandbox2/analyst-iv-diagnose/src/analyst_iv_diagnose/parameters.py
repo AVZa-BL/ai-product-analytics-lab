@@ -55,7 +55,8 @@ _CAPS = (
 )
 
 # The 20 `parameters` entries, in this order: the 14 single-value rows, then the six registered
-# lists. retention.lag_days, retention.ages and the interval levels are not entries.
+# lists. retention.lag_days and retention.ages are read by the header and the interval levels are
+# printed by the retention entries, so none of the three is an entry here.
 PARAMETERS: Final[tuple[Parameter, ...]] = (
     Parameter(
         name="n_min",

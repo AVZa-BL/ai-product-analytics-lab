@@ -1,0 +1,309 @@
+{
+ "id": "T35",
+ "title": "Contrast fits, the premise's retention reading and the gate states on file sets B and C",
+ "section_file": "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.md",
+ "source_files": [
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py",
+  "analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py"
+ ],
+ "test_files": [
+  "analyst-iv-diagnose/tests/test_gate_states_retention.py",
+  "analyst-iv-diagnose/tests/test_gate_seeds.py",
+  "analyst-iv-diagnose/tests/data/rules/contrast.json",
+  "analyst-iv-diagnose/tests/test_report_sections.py",
+  "analyst-iv-diagnose/tests/data/rules/reasons.json",
+  "analyst-iv-diagnose/tests/test_gate_states.py"
+ ],
+ "collected_tests": 63,
+ "examples_passing": 127,
+ "red_confirmed": true,
+ "green": true,
+ "ruff_clean": true,
+ "quote_check_clean": true,
+ "mutations": [
+  {
+   "change": "the interval decides before the point estimate: an opposite sign with an interval that contains zero is not does_not_fit",
+   "caught_by": "test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[up-the-point-estimate-decides-not-the-interval]",
+   "caught": true
+  },
+  {
+   "change": "an interval whose low end is exactly 0 excludes zero",
+   "caught_by": "test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[rise-low-at-zero]",
+   "caught": true
+  },
+  {
+   "change": "an interval whose high end is exactly 0 excludes zero",
+   "caught_by": "test_the_point_estimate_of_the_contrast_decides_and_the_interval_only_has_to_exclude_zero[down-high-at-zero]",
+   "caught": true
+  },
+  {
+   "change": "a provisional cell is read like an observable one",
+   "caught_by": "test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]",
+   "caught": true
+  },
+  {
+   "change": "the same-sign state is given to the opposite sign",
+   "caught_by": "test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[C]",
+   "caught": true
+  },
+  {
+   "change": "a change in points is printed without its sign",
+   "caught_by": "test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "caught": true
+  },
+  {
+   "change": "the last cohort day of the contrast is one day late",
+   "caught_by": "test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "caught": true
+  },
+  {
+   "change": "a scope the table has no column of is told as too few comparable days",
+   "caught_by": "test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[a-dimension-the-table-lacks]",
+   "caught": true
+  },
+  {
+   "change": "a run with no retention table is told as too few comparable days",
+   "caught_by": "test_an_event_with_no_contrast_says_why_in_the_words_of_the_contract[no-retention-table]",
+   "caught": true
+  },
+  {
+   "change": "the share floor of the rate term is exclusive",
+   "caught_by": "test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "caught": true
+  },
+  {
+   "change": "the sign of the rate term against the net change is turned round",
+   "caught_by": "test_for_a_retention_headline_a_segment_is_read_from_its_rate_term_against_the_share_floor[down-by-the-floor]",
+   "caught": true
+  },
+  {
+   "change": "the move floor of the installs is exclusive",
+   "caught_by": "test_the_installs_of_the_scope_fit_when_they_moved_with_the_headline_by_the_move_floor[down-by-the-floor]",
+   "caught": true
+  },
+  {
+   "change": "the lifecycle is read before the installs of the whole",
+   "caught_by": "test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "caught": true
+  },
+  {
+   "change": "a rise of the installs is worded as days below the base week",
+   "caught_by": "test_the_installs_are_worded_briefly_and_in_full_for_the_gate_line[a-rise]",
+   "caught": true
+  },
+  {
+   "change": "the final text gives the gate line's wording of the installs",
+   "caught_by": "test_ev5_holds_the_seven_lines_of_the_contract_and_the_final_text_says_what_still_fits",
+   "caught": true
+  },
+  {
+   "change": "a retention headline is read from the rate change and a count headline from the rate term",
+   "caught_by": "test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[up]",
+   "caught": true
+  },
+  {
+   "change": "the cell of a segment is read as settled whatever its state",
+   "caught_by": "test_a_segment_is_read_from_its_rate_change_and_its_retention_interval[a-provisional-cell]",
+   "caught": true
+  },
+  {
+   "change": "an event reads the contrast of any event",
+   "caught_by": "test_each_event_of_the_six_week_table_reads_its_own_contrast",
+   "caught": true
+  },
+  {
+   "change": "the split of a segment is read at any age",
+   "caught_by": "test_the_segment_of_the_case_fell_against_a_rise_of_its_retention",
+   "caught": true
+  },
+  {
+   "change": "a rival read as under the move floor raises the new-players blocker",
+   "caught_by": "test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[two-weeks]",
+   "caught": true
+  },
+  {
+   "change": "a retention headline gets a contrast blocker for each event",
+   "caught_by": "test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-retention-headline]",
+   "caught": true
+  },
+  {
+   "change": "an event that has its contrast gets the contrast blocker",
+   "caught_by": "test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[six-weeks]",
+   "caught": true
+  },
+  {
+   "change": "an event whose scope the table has no column of gets the contrast blocker",
+   "caught_by": "test_the_installs_clear_the_new_players_blocker_and_each_event_without_a_contrast_has_one[a-scope-with-no-column]",
+   "caught": true
+  },
+  {
+   "change": "the blocker names a wrong number of days",
+   "caught_by": "test_the_blocker_of_an_event_without_a_contrast_says_what_would_clear_it",
+   "caught": true
+  },
+  {
+   "change": "a campaign whose own new-players fit fits is offered a product test",
+   "caught_by": "test_the_six_gate_states_of_the_case_on_the_two_week_and_the_six_week_table[B]",
+   "caught": true
+  },
+  {
+   "change": "the range of a retention headline is read at the last declared age",
+   "caught_by": "test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]",
+   "caught": true
+  },
+  {
+   "change": "the range is read from the entries of any age",
+   "caught_by": "test_the_range_of_a_retention_headline_is_the_range_of_its_first_declared_age[age-1-first]",
+   "caught": true
+  },
+  {
+   "change": "the premise reads the change of the last declared age",
+   "caught_by": "test_the_premise_reads_the_change_of_the_first_declared_age[the-first-is-computed-and-the-last-is-not-yet-observable]",
+   "caught": true
+  },
+  {
+   "change": "a hypothesis is not range-gated by the check of the gates (the cut D8 row of the harness)",
+   "caught_by": "test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all[one-earlier-change-fewer-cannot-be-judged]",
+   "caught": true
+  },
+  {
+   "change": "a fit line that read nothing prints no word for it (the cut new-players row of the report test)",
+   "caught_by": "test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites[a-segment-whose-share-is-withheld]",
+   "caught": true
+  },
+  {
+   "change": "the order rule asks for an investigation of a rival that does not fit (the cut installs_up and installs_small rows of the harness)",
+   "caught_by": "test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]",
+   "caught": true
+  },
+  {
+   "change": "the points of a fit are rounded half to even again, as f-string formatting does (a tie after an even digit prints one hundredth low)",
+   "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+   "caught": true
+  },
+  {
+   "change": "the points of a fit are cut at two decimals in place of rounded half up",
+   "caught_by": "test_the_contrast_is_worded_with_its_cohort_days_rates_change_and_interval",
+   "caught": true
+  },
+  {
+   "change": "the points of a fit give a zero a sign (+0.00 and -0.00)",
+   "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-zero-has-no-sign]",
+   "caught": true
+  },
+  {
+   "change": "the points of a fit write a positive figure with no plus sign",
+   "caught_by": "test_the_points_of_a_fit_are_rounded_half_up_as_the_entries_are_and_a_zero_has_no_sign[a-tie-is-rounded-up]",
+   "caught": true
+  },
+  {
+   "change": "the total of the case is read from the split of its age, which it has not, in place of the movement of its age",
+   "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+   "caught": true
+  },
+  {
+   "change": "the total of the case is read from the cell of the base window against the one before it, in place of the current against the base",
+   "caught_by": "test_the_total_of_the_case_is_read_from_the_change_of_its_retention_at_the_first_age",
+   "caught": true
+  },
+  {
+   "change": "an onset that is `none` is read like the onset that is not located again (the branch for `none` in condition 4 is dropped)",
+   "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]",
+   "caught": true
+  },
+  {
+   "change": "the words of the two are swapped: `none` reads `the onset is not located` and `not_located` reads `no onset was found`",
+   "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[an-onset-that-is-not-located]",
+   "caught": true
+  },
+  {
+   "change": "an onset that is `none` no longer closes condition 4",
+   "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]",
+   "caught": true
+  },
+  {
+   "change": "the blocker `onset_not_located` is raised for an onset that is `none` as well",
+   "caught_by": "test_an_onset_that_is_not_located_is_a_blocker_for_the_series_an_event_is_read_on[a-scope-series]",
+   "caught": true
+  },
+  {
+   "change": "the relation entry of an event writes an onset that is `none` as `not_located`",
+   "caught_by": "test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]",
+   "caught": true
+  },
+  {
+   "change": "condition 4 reads the window before the onset, so that the `in_window` no of a series with no onset says the event does not precede it",
+   "caught_by": "test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]",
+   "caught": true
+  }
+ ],
+ "cuts": [
+  "tests/data/rules/contrast.json: 21 rows, not the 26 planned. Cut: the D8 hypothesis row (export cell 131, fixture within), the D16-order Pass with installs_up (169), the D16-order Fail with installs_small (175) and the D16-closed Fail at condition 4 (181). Evidence: the harness's fixture() keeps the BASE gates for a ledger recipe (the known harness gap), so within/installs_up/installs_small cannot move a gate: with the code written, rows 131 and 169 stay red and 175 passes for the reason of the plain case row; the D8 gate of a hypothesis is refused by tests/test_verify_gates.py (mutation: a hypothesis not range-gated, caught by test_hypotheses_coincidences_and_product_actions_need_the_headline_beyond_all), the order rule's skip of a rival that does not fit by tests/test_reasons_step5.py (mutation: skip removed, caught by test_a_rival_that_fits_needs_the_installs_statement_and_one_that_does_not_needs_nothing[does-not-fit-needs-nothing]); cell 181 repeats the D16-closed row of reasons.json (case with no table, condition 4) and the state of ev2 is pinned by the state test.",
+  "tests/data/rules/contrast.json: the D16-campaigns Pass (cell 176, campaign_logged, ev5) is not a row here: it is the same example as row 14 of reasons.json in the older wording ('retention was not read', no installs statement), which this task's code makes fail; row 14 takes the new text and cites instead, so the example stays once.",
+  "tests/test_report_sections.py: the row 'a-prediction-that-needs-entries-that-are-not-written' of the fit-line test is cut (every prediction of the case is read now); the row 'a-segment-whose-share-is-withheld' prints the same line of the same renderer (mutation: a fit that read nothing prints no word, caught by that row).",
+  "A planned test that seed 44 on the six-week table closes ev5 at condition 6 was not written: the state test on set C and the D16 condition 6 row on the retention6w fixture already pin it.",
+  "tests/test_gate_seeds_retention.py (3 rows on set B) and the 3 rows of T29's tests/test_gate_seeds.py (set A) were twins: the same test body with another file set, another rules file and another fixture. One test of 6 rows in tests/test_gate_seeds.py (T29's file, changed here) takes them as parameters. Evidence: the order-rule changes of verify_reasons._order (never refuses, only a rival that fits is investigated, a rival that fits is skipped) fail the same rows before and after (6 of 6, 3 of 6 and 3 of 6 rows); three changes (any kind of cause discharges, another segment discharges, a source that the rival does not list discharges) survived both versions and are refused by other tests"
+ ],
+ "contract_changes": [
+  {
+   "name": "new_players_not_read raised by",
+   "was": "the rival acquisition's distinguishing prediction is cannot_say (contract 9.5)",
+   "now": "the rival acquisition's fit is cannot_say with the phrase 'new players were not read'; installs under the move floor were read and raise no blocker",
+   "why": "the blocker clears with a retention table or a players file, which an under-floor installs change already is; on the case (installs read) it does not appear on B and C and does on A, as the contract's example expects"
+  },
+  {
+   "name": "contrast_not_comparable fires for",
+   "was": "a logged event has no contrast (contract 9.5)",
+   "now": "one blocker per logged event with no contrast entry, when a retention table was read, the headline is additive and the event's scope is all or a column of the retention table (a release of country=US, a crossed scope or a retention headline raise none)",
+   "why": "the phrase of an unread contrast for those scopes is 'the scope is not a segment column' or 'retention was not read', which the blocker does not clear; on B it fires for ev1 to ev6 and on C for ev1, ev2, ev3, ev6"
+  },
+  {
+   "name": "segment fit of an additive headline",
+   "was": "its rate_change_pp and its retention Newcombe interval at the headline age (contract 9.2), no wording",
+   "now": "detail 'iOS D1 retention +1.51 pp, 97.5% interval -1.54 to +4.56 pp'; the point estimate decides as for an event, a provisional cell cannot_say 'does not exclude zero'",
+   "why": "the contract names the entries and not the words; the case's iOS segment fits does_not_fit (its D1 retention rose while the DAU fell)"
+  },
+  {
+   "name": "installs fit decides on the printed percent",
+   "was": "'the change has the movement's sign and at least move_floor' (contract 9.2)",
+   "now": "decided on installs change_pct as printed (-10.00 fits, -9.99 is under the floor), the lifecycle fallback for the whole is decided on its counts as before",
+   "why": "the rise recipes of the harness put a change_pct with no counts; a printed -10.00 of a 9.996% fall counts as at the floor (unverified against real data)"
+  },
+  {
+   "name": "final text of a fitting rival",
+   "was": "the gate line (line 7) and the final text give two wordings of the installs",
+   "now": "Fit.detail holds the full wording ('below the base week on 7 of 7 days, first on 2026-11-23'); hypotheses.fit_reading, which tables._final_reading uses, shortens it to 'first below the base week on 2026-11-23'; no field is added to Fit",
+   "why": "a new field changed the keys of the report's JSON (test_the_json_has_the_keys_of_the_contract_in_order); tables.py stays unedited"
+  }
+ ],
+ "deviations_from_task": [
+  "contrast.json has 21 rows (6 Pass, 15 Fail) and examples_passing is 127, not 26 rows and 132: four rows cannot run in the rules harness (see cuts) and the fifth example replaces row 14 of reasons.json.",
+  "Two files of earlier tasks are edited and re-quoted whole: tests/data/rules/reasons.json (row 14, D16-campaigns Pass, new text and cites) and tests/test_report_sections.py (one row of test_a_hypothesis_has_its_fit_line_after_the_entries_it_cites cut). Both broke because the case's fits now read the installs.",
+  "The export cell numbers of the example rows are those of the oracle export (cells.json), not the task entry's numbering, which does not map to the export.",
+  "The red run of Step 2 is selected with -k 'retention or contrast or reasons:14' on three files and is recorded with --tb=line (51 failed, 35 passed).",
+  "premise.py, diagnose.py and tables.py are not edited: the premise and the range already read the first declared age, and the tests that show it (they close two changes that T34 left unrefused) are new and pass on the existing code.",
+  "The Step 4 run of the report-section file is joined with the states file and the seeds file runs alone, so that no recorded run passes a minute."
+ ],
+ "notes_for_later_tasks": [
+  "The chat title cannot be changed from this subagent (no session-title tool): the parent renames the chat to '✅ [done] <original title>' per CLAUDE.md.",
+  "Harness gap, still open: tests/rules_harness.py fixture() keeps the base gates for a ledger recipe, so rows with fixtures within, installs_up, installs_small (export cells 131, 169, 175) cannot run; the fix is compute_gates(ledger, header=base.header, events=..., has_brief=True) after the recipe, and it needs the events of the run on the Fixture. If it is made, add the three rows back to contrast.json.",
+  "T36 still owes: the F5 contrast frame and the D19 definition-cited rule (export cells 67 and 68), the frames.json rows for the installs statement and the retention contrast, and verify_reasons._statements shapes if a contrast statement is written.",
+  "tables.fit_line still hard-codes headline_kind='additive' for a sentence with no event; the segment fit of a retention or ratio headline is read from the rate term only through hypotheses.fit.",
+  "tests/test_report_sections.py and tests/data/rules/reasons.json are re-quoted whole here: a later task that edits either must re-quote its own version (last quote wins).",
+  "hypotheses.contrast_unread(ledger, scope) is public and gives the phrase of a missing contrast; gates._contrast_blockers uses it.",
+  "Fit.reads of a contrast fit lists the movement and the change, low and high entries; the installs fit lists the movement, the change_pct and, when the days are written, the first day, the days and the window length. This is this task's own choice.",
+  "Whole suite 4046 passed; ruff format --check (not enforced) would reformat tests/test_parameters.py and one more file of earlier tasks.",
+  "tests/test_gate_seeds.py is T29's file and this task's: the last quote (this task) holds the 6 rows; there is no tests/test_gate_seeds_retention.py. final.json: test_files of T35 drops it, modifies_existing adds tests/test_gate_seeds.py"
+ ],
+ "unverified": [
+  "No real retention export or installs file has been used; the planted causes are the case's two-week table with retained counts scaled by hand, on D1 only (D7 is not observable on the case).",
+  "Only seeds 44, 1 and 2 are run on the two-week table and none on the six-week table; condition 6 closing ev5 on every seed of the six-week table is not known.",
+  "The installs floor is decided on the printed percent; a fall of 9.996% prints as -10.00 and counts as at the floor.",
+  "The words of the segment fit and the rate-term fit, and the entries listed as read, are this task's choice, not the contract's.",
+  "The brief wording of the installs in the final text is derived from the full wording with one regular expression in fit_reading; an installs wording written elsewhere would not be shortened.",
+  "The four rows that cannot run in the harness (export cells 131, 169, 175, 181) are not verified through the rules harness; their rules are refused by tests of earlier tasks (shown by mutation).",
+  "The 37 hand-made changes are not exhaustive.",
+  "the order rule is tried on the same seeds, files and rows as before; the three changes of the order rule that both versions let through are not new",
+  "The words of condition 4 for an onset that is `none` (`no onset was found: the series does not move in the headline's direction on any day of the pair`) are the plan's, since the contract gives words to `not_located` only; the rule also returns `none` when a day of the 42 it needs is missing from the series, and the line then says the same. A series with a missing day is not in the case's files and is not tested."
+ ]
+}
