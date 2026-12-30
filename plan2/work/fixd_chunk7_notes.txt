@@ -1,0 +1,113 @@
+====================================================================================================
+GROUP F24
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: not run: no change under the sandbox
+FINDING NEWC1-01 [fixed]: T02 record 45 -> 96 and T09 record 58 -> 75, so the Index cells now equal the Step 1 sentences (T02's five files collect 8+6+38+19+25 = 96 since F12, the finding's 72 predates it; T09 is 58+6+11 = 75). The build recomputes the sum (still 4,136, which equals the sum of the records) and the 'more for 8, fewer for 9' sentence, which I recounted by hand on the finished tree and which agrees. T02 Step 5 'Of the 71 tests' is reworded to 'Of the 71 tests that refuse at least one of the changes, 68 are the only test that refuses one of them': I recomputed 71/68/3 from work/T02/mutations.json (71 distinct refusing tests, 68 sole, 3 repeats), so 71 was never a count of the five files and now says what it counts. No lint added: Step 4 is multi-command in many tasks and T00, T04 and T15 differ from the Index only because later fixes changed what the replay will re-record, so a mechanical check would fail on a true plan.
+FINDING NEW2-02 [fixed]: The cut line is 64, not 65: the era count (rows by text and verdict in the latest quote at or before T25) gives 64, which is 66 minus the two sentences the Refinements entry names (D2 counted sentence to step 6, last D16 free-text Fail to step 5). Front matter, Verification evidence and Refinements all print 64 from T25's record, and refinements() now raises unless design step 4 minus 2 equals the cut task's count (mutation: T25 examples_passing 65 fails the build with that message). I also removed the entry's sentence that every later step asserts its own count, because the sections no longer carry tallies.
+FINDING NEW2-06 [fixed]: Front matter L17 now reads 'The tests run the 164 example sentences the plan finds in the contract (it states 165, Q1) and its 9 battery rows.' and L29 (cut line) 'At the line 64 of the 164 example sentences (Q1) and 1 of the 9 battery rows pass.' Both come from marks (examples_final, examples_contract, cut_examples), the owner box stays at exactly 1,100 words (cut 'and the plan gives no price' and 'that', 'through the checks').
+FINDING CIT-01 [fixed]: Q1 answer now reads 'Count 164. The four statements of 165 in the committed files (contract 1, design 11, design 12 and design 15) are corrected in their next revision.' The list is built by a new _count_statements in parts_close.py that scans the committed contract and design for the stated count by section and raises if the places are not exactly those four, so the answer cannot go out of step. The evidence line in Verification now says 'The contract states 165; Q1 says why the plan counts 164' (it asked the owner which count is right, stale since Q1 closed).
+FINDING CIT-02 [fixed]: Running tallies are gone from Step 4 and Limits of T20 to T36 (T19, T20, T21, T27, T30, T32, T34, T35, T36 hand-edited in .md and .tpl.md, identical sentence for sentence; T30's Limits bullet 'The count of 95 of the contract's 165 ...' deleted). The total is stated once in T36 Limits (164, all but three are rows of the data files by text and verdict; the three are the D10 Pass and Fail whose rows end 'at D1.' and a D13 Fail with the installs clause, which tests written in code try) and in the README, which already said 164 with the contract's 165.
+FINDING XT-02 [fixed]: Reproduced the chain by script (work/fixd-F24/era_count.py): 4 at T18, 18, 39, 46, 56, 64 at T23 to T26, 75 at T27 and T28, 82 at T29, 93 at T30, 98 at T32, 111 at T34, 132 at T35, 161 at T36 plus the 3 code-tried ones = 164. The prose no longer carries it; T34 says 'adds 7 rows, all example sentences of the contract (a row stands for every record of the contract that prints the same sentence with the same verdict under another rule)'. The examples_passing of T18 to T37 in the records follow the chain, T36 = T37 = 164, so the build marks are consistent. No row flag was added: rows do not map 1:1 to records (7 rows of retention_figures.json serve 13 records, 3 records have no row) so a flag could not give 164.
+FINDING NEWCOMER3-01 [fixed]: Same cause as CIT-02: T30 said 94 in Step 4 and 95 in Limits, T36 '132 + 32'. Now no chain is printed; T36 Step 4 reads 'The rules file completes the example sentences of the contract that the data files hold as rows (the limits below name the three that are not) and brings the rows of the battery to 9 of 9.' The T18, T22 and T23 statements are per-task increments of their own data file and are true, so I left them.
+FINDING NEWCOMER3-02 [fixed]: T30 Step 4 now says the rules file adds 11 of the contract's example sentences (4 that pass and 7 that fail), three rows of the battery (T1, T3 and X1), which brings it to 6 of 9, and four rows of the clauses of an action (C2, C3, C5 and C6, rows of frames.json that are not contract rows). The battery chain 1, 3, 6, 9 was recomputed (T19, T27, T30, T36).
+FINDING build-marks-4210-216-77-139 [not fixed on purpose]: Those totals (4,210 tests, 216/77/139 rule rows) are marks of the build: the document now prints 4,481 tests, 263 rows (91 Pass, 172 Fail), 125,667 lines, from the measured file, nothing to edit by hand. The only literal 4,210 left is in Replays, where it is the recorded fact of an old replay.
+--- tasks_touched
+  * T02
+  * T09
+  * T18
+  * T19
+  * T20
+  * T21
+  * T22
+  * T23
+  * T24
+  * T25
+  * T26
+  * T27
+  * T28
+  * T29
+  * T30
+  * T31
+  * T32
+  * T33
+  * T34
+  * T35
+  * T36
+  * T37
+--- sections_regenerated
+--- contract_changes
+  * None made. Owner question Q1 now records that the four committed statements of 165 (contract 1; design 11, the verifier rows; design 12, step 4; design 15) are corrected in their next revision: contract section 1 (about line 30) and design lines about 157, 178 and 219. The plan counts 164, the contract states 165.
+--- final_json_notes
+  * No change to modifies_existing or depends_on in final.json is needed. final.json (not edited, the brief does not allow it) still carries old tallies in unprinted fields of T19 to T37: assertions, demo and writer_notes with figures such as T34 106, T35 127, T36 'demo' 4,136 tests and 209 rows; nothing in the document reads them.
+  * T02's record test_files still lists test_copy_drift.py, test_reader_table.py and test_inputs.py (not the four files the section creates); it is unprinted and unchecked, left as is.
+--- cuts
+  * No row flag added to the rule data files: rows do not map one to one to the 164 records (3 records have no row, 7 rows of retention_figures.json serve 13 records), so a flag could not give 164 and nothing would break without it.
+  * No lint comparing the Index Tests cell with Step 4 counts: Step 4 is multi-command in many tasks, and T00 (38 against 27), T04 (179 against 184) and T15 (56 against 57) differ only because later fixes changed what the replay re-records, so it would fail a true plan.
+  * Running tallies deleted from T19, T20, T21, T27, T30, T32, T34, T35 and T36 Step 4 and Limits, with the T27, T30 and T32 unverified lines whose only content was a total, and the CURATED entries (T20,0), (T27,0), (T36,10) that rewrote them; the three remaining keys that shifted were renumbered (hashes unchanged).
+  * Owner box trimmed by 10 words ('and the plan gives no price', 'that', 'through the checks') to take the two added front-matter phrases and stay at 1,100.
+  * Not added: a README edit (it already says 164 with the contract's 165), so T37 is not re-expanded.
+--- unverified
+  * The new _count_statements check in parts_close.py was run (assemble exit 0, so the committed files state the count in exactly contract 1, design 11, 12 and 15) but I did not mutate it; only the refinements() guard has a mutation that is caught.
+  * The era counts (4, 18, 39, 46, 56, 64, 75, 82, 93, 98, 111, 132, 161 + 3) are matches of text and verdict against the latest quote of each task, not a run of the tests at each task; the document no longer prints them, so only T36 Limits (164, all but three) and T27/T29/T30/T32 increments (11, 7, 11, 5) rest on them.
+  * The Index Tests cell is the writer's count at build time; I set only T02 (96) and T09 (75). T00 (38), T04 (179) and T15 (56) differ from the Step 4 prints (27, 184, 57) and several later tasks differ between record and finished tree by design (the build says so: more for 8, fewer for 9).
+  * No sandbox file changed, so no whole-suite run, ruff run or test mutation was made.
+--- notes_for_later_tasks
+  * Recorded outputs this group makes false: none. Outputs already stale from earlier chunks and for the final replay to re-record: T02 Step 4 prints '72 passed' (its five files collect 96, which the Index and Step 1 now say) and, I believe, the Step 4 counts of T00, T04 and T15 against their Index cells; T09 Step 4 prints '58 passed' and '17 passed', which add to the 75 of the Index.
+  * After the replay re-records those Step 4 counts, re-read the Index cells of T00, T02, T04, T09 and T15 against them.
+  * check_deps reports 40 missing, equal to the 40 known hits in the lead's notes (the brief says 39); check_sections --latest-per-file 0 problems; stale_terms 0 hits; lint_document PASS. section_state is unchanged: T19, T20, T21, T27, T30, T32, T34 and T35 stay UNSAFE, T36 safe, because I only edited prose.
+  * T18 (line 1476) and T22 (line 1614) still say 'of the contract's 165 example sentences' about their own rows (4 and 10); true increments, left alone. If the lead wants one wording across the plan, change them in .md and .tpl.md together.
+  * The session title already starts with the done mark, so I did not rename it.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T02.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T21.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T21.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T27.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T32.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T35.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T02.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T09.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T18.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T19.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T20.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T21.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T22.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T23.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T24.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T25.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T26.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T27.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T28.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T29.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T30.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T31.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T32.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T33.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T34.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T35.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T37.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-evidence.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-questions.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-live-run.md
+--- tests_added_or_changed
+--- mutations
+  * {"task": "T25", "change": "examples_passing in status/T25.result.json set from 64 to 65 (the cut line count) and the plan assembled", "caught_by": "refinements() guard in assembly/parts_close.py (design step 4 minus the two named moves must equal the cut task's count): ValueError 'the cut line should hold 64, the record of the cut task says 65'; assemble exit 1; record restored byte for byte and the document rebuilt to the same sha256 (32b6010991101718)", "caught": true}
+FAILED: []

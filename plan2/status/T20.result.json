@@ -666,7 +666,7 @@
   "The parent should rename the chat `✅ [done] <original title>` after the lead accepts T20 (the subagent has no session-title tool). No git was run in the sandbox; the Step 6 commit message carries no trailers."
  ],
  "unverified": [
-  "Only 39 of the contract's 165 example sentences run (18 earlier + the 21 rows of claims_a.json); the rest wait for entries that later tasks write.",
+  "At this task only the 21 rows of claims_a.json are example sentences of the contract that run; the rest wait for entries that later tasks write.",
   "Timing is tested for the `...` gap only; blank-character, quotation and counterfactual long-sentence cases were probed once by script on an earlier build and are not in any test.",
   "The 124 mutations are hand-made and not exhaustive; the cut rows were judged by them only.",
   "The count of heavy slice 1 tests (23 functions, 6 with a counterpart) comes from a static listing; the heavy suite was not run or collected, as instructed.",

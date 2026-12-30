@@ -322,6 +322,24 @@ def _checks_total(c: common.Ctx) -> common.Num:
 _WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 
 
+def _count_statements(c: common.Ctx, stated: int) -> common.Num:
+    """Where the committed contract and design write the count that the contract states: `contract 1, design 11, ...`, read
+    from the files, so that the owner question that names the edits cannot go out of step with them."""
+    found = []
+    for name, path in (("contract", common.CONTRACT_COMMITTED), ("design", common.DESIGN)):
+        section = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            heading = re.match(r"## (\d+)\. ", line)
+            if heading:
+                section = heading.group(1)
+            if section and re.search(rf"(?<![\d,.]){stated}(?![\d,]|\.\d)", line) and f"{name} {section}" not in found:
+                found.append(f"{name} {section}")
+    if found != ["contract 1", "design 11", "design 12", "design 15"]:
+        raise ValueError(f"the committed contract and design state the count {stated} in {found}: owner question Q1 names "
+                         "contract 1, design 11, design 12 and design 15")
+    return N(c, "examples_statements", ", ".join(found[:-1]) + " and " + found[-1], "the sections of the committed contract and design that write the contract's count")
+
+
 def _example_cells(c: common.Ctx) -> dict[str, common.Num]:
     """The two sums of the count of example sentences, read from the contract's own statement and from the tables of section 8.
 
@@ -353,6 +371,7 @@ def _example_cells(c: common.Ctx) -> dict[str, common.Num]:
         "cells_sentence": N(c, "cells_sentence", sentence_cells, how),
         "repeats_contract": N(c, "repeats_contract", repeats, how),
         "repeats_tables": N(c, "repeats_tables", repeats_t, how),
+        "examples_statements": _count_statements(c, stated),
     }
 
 
@@ -426,7 +445,7 @@ def values_for(ctx: common.Ctx, text: str, extra: dict[str, Any] | None = None) 
             out[mark] = ctx.n(mark)
         elif mark in CUSTOM:
             out[mark] = CUSTOM[mark](ctx)
-        elif mark in ("examples_sum_contract", "examples_sum_tables", "cells_sentence", "repeats_contract", "repeats_tables"):
+        elif mark in ("examples_sum_contract", "examples_sum_tables", "cells_sentence", "repeats_contract", "repeats_tables", "examples_statements"):
             out[mark] = _example_cells(ctx)[mark]
         else:
             raise KeyError(f"template mark {{{{{mark}}}}} has no source (standard number, amendment, custom number or extra)")
@@ -1231,6 +1250,9 @@ def refinements(ctx: common.Ctx) -> list[str]:
     if not step4:
         raise ValueError("the committed design no longer counts the sentences that pass at step 4")
     design_step4 = N(ctx, "design_step4_sentences", int(step4.group(1)), "the committed design, section 12, step 4")
+    if design_step4.value - 2 != ctx.n("cut_examples").value:
+        raise ValueError(f"the design counts {design_step4.value} sentences at step 4 and the entry below names two that pass later: "
+                         f"the cut line should hold {design_step4.value - 2}, the record of the cut task says {ctx.n('cut_examples').value}")
     mod = lambda f: _mod(ctx, f)  # noqa: E731
     R = [
         ("The sentences that pass at each step",
@@ -1238,7 +1260,7 @@ def refinements(ctx: common.Ctx) -> list[str]:
          f"At the cut line the test passes {ctx.n('cut_examples')} example sentences, not the design's {design_step4}. Some sentences pass later "
          "than the design's split puts them: the counted sentence of D2 (`3 checks could not be run: ...`) holds only when the players tie-out "
          "is checkable, so it passes at step 6, and the last Fail of the `D16, free text` row (`Pull iOS 3.4.` for the event `ev5`) needs the "
-         "change log and the gate, which come at step 5. The count after each later step is the one that the section of that step asserts.",
+         "change log and the gate, which come at step 5. The tasks after the cut line add the other sentences.",
          [ctx.n("cut_task"), "T29", "T32"], None),
         ("The number of tasks", [quote("design", "Task sections: 30 to 34")],
          f"{ctx.n('tasks_total')} tasks, {ctx.n('tasks_built')} built and the manual live run, in {ctx.n('steps_total')} steps. Splitting by module keeps "
@@ -1449,7 +1471,7 @@ AM_PLAIN = {  # key -> (what it states, built by (file or task))
 AM_CHANGES: dict[str, tuple[str, list[str], list[str], str, list[str], list[str]]] = {
     # key -> (title, committed quotes (which, needle), what the plan does, tasks, questions)
     "counts": ("The count of the example sentences", [("contract", "165 sentences run, in 58 rows of section 8; the tables print 169 cells")],
-               "The tables of section 8 give {examples_final} sentences that run. The plan builds and asserts that count, and adds no row for a "
+               "The tables of section 8 give {examples_final} sentences that run. The plan builds and states that count, and adds no row for a "
                "sentence that no table prints; the contract states {examples_contract}.", ["T36", "T37"], ["examples"]),
     "rev25": ("A phrase of D8 that D19 allows", [("contract", "Allowed only with the `range` entry of the declared series and window")],
               "`K of M looks exceeded` is allowed when the sentence cites `looks.k` and `looks.m` of the declared series; it needs no `range` entry. "
@@ -1582,32 +1604,25 @@ CURATED: dict[tuple[str, int, str], list[tuple[str, str]] | None] = {
     ("T15", 2, "a264fc6c"): _OMIT,
     ("T16", 5, "5eeb1908"): _OMIT,
     ("T19", 6, "ea02405b"): [("No coverage tool is installed in the sandbox, so", "No coverage tool was installed where the task was built, so")],
-    ("T20", 0, "681c9221"): [("Only 39 of", "At this task only 39 of")],
     ("T20", 3, "8f227b25"): _OMIT,
     ("T20", 5, "bde3dd55"): _OMIT,
     ("T21", 6, "16dad636"): [("was recorded with T22's binding rows present in the sandbox.",
                               "was recorded with the binding rows of T22 already present in the tree, so a replay in the order of the plan may print another count there.")],
     ("T23", 3, "13ab431e"): [("not compared with the lost oracle.", "not compared with another reading.")],
     ("T26", 7, "8bb7082e"): [(" and CONTRACT.md was not edited here", ", and the committed contract text is not edited by the plan")],
-    ("T27", 0, "289f6726"): [("is the lead's figure", "is a planning figure"), ("from the lead's list of contract example numbers", "from the planner's list of contract example numbers")],
-    ("T27", 4, "6c3b5140"): _OMIT,
+    ("T27", 3, "6c3b5140"): _OMIT,
     ("T28", 7, "aed45906"): _OMIT,
     ("T29", 3, "c6c342cd"): _OMIT,
     ("T29", 4, "bf08d533"): [("(59 and the 19 of the G3 fixes)", "(59 of the task and 19 of a later fix)"),
                              ("the replay of the plan (fresh executor with the real pre-T29 files) was not done, the red run was recorded on a private copy of the tree with T29's source changes backed out.",
                               "no replay of the plan from the real earlier files was made for it at that point, and the red run was recorded on a copy of the tree with the task's source changes backed out.")],
-    ("T30", 5, "f46d0901"): _OMIT,
-    ("T32", 3, "b9098252"): [("(no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted)",
+    ("T30", 4, "f46d0901"): _OMIT,
+    ("T32", 2, "b9098252"): [("(no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted)",
                               "(no git where the task was built); ruff format is not enforced by the plan (on the finished tree `ruff format --check` reports two files)")],
-    ("T32", 5, "c2888d70"): _OMIT,
+    ("T32", 4, "c2888d70"): _OMIT,
     ("T33", 3, "8aa93696"): [("the last 11 were made after the review of this task", "the last 11 were added after the review of this task")],
     ("T36", 4, "899078db"): _OMIT,
     ("T36", 7, "26a7d5cc"): _OMIT,
-    ("T36", 10, "746ace9c"): [("example export (ground/oracle-reuse/data/examples.json) still holds", "example sentences, as the reference data holds them, still hold"),
-                              ("the D10 Pass 2 sentence", "the D10 Pass and Fail sentences"),
-                              ("without ' at D1.': 'every example", "without ' at D1.', so 'every example"),
-                              ("holds for 163 of 164 until the contract change is applied",
-                               "does not hold for them, nor for a D13 Fail sentence (the owner questions, Q1, give what is known)")],
     ("T37", 6, "f86f9ac8"): _OMIT,
 }
 

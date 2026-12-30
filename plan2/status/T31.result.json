@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_lifecycle.py"
  ],
  "collected_tests": 50,
- "examples_passing": 94,
+ "examples_passing": 93,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
@@ -321,7 +321,7 @@
   "T32: lifecycle.METRIC ('Active players in the window') is defined and not yet used; the lifecycle entries' metric key is that constant. Computed.lifecycle takes the stub's type tuple[Transition, Transition] | None and quality.run_checks(players=...) takes Players | None (the late imports of CONTRACT.md 10.2/10.3); computed_table.facts must give a lifecycle family when the players file is read and the reading is offered, and Computed.lifecycle must be not None once the players file is read, or the Mapping says the key was not used (relayed note from T09).",
   "T32: players_tie_out compares each day's len(players[day]) with the breakdown's (total) value of that day: on the case every one of the 21 days equals (checked apart from the code against the generator's files). Fixtures: tests.case_data.file_set('day_pair')['players'] and file_set('B')['players'] are the same file; DAY_PAIR_FLAGS give the pair 2026-11-29 / 2026-11-22.",
   "T32: the reader's problems name rows as position + 2 (the sheet's row unless a blank row comes before it, as the other typed readers do) and the first 20 are kept on InputError.problems; a refusal with several cells reads '<file>: <n> cell(s) cannot be read; first: <problem>'.",
-  "The lead: the result file of T30 reports examples_passing 95 while the relay and the entry of T31 say 94; the counts of T34 (108), T35 (134) and T36 (165) in CONTRACT.md 11 follow the 94."
+  "examples_passing after T30 is 93: each of the contract's example records with a row of the same text and verdict in the rule data files as T30 quotes them (the figures 94 and 95 of the first records, and the later figures that followed them, did not add up)."
  ],
  "unverified": [
   "A players file near the door's limit of 20,000,000 bytes (about six times the case's 3.5 MB) was not timed; the 20 s bound of the test only catches a reader that is quadratic in the rows.",

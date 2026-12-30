@@ -1,8 +1,8 @@
 ### What each task could not check
 
-Each built task ends with a list of what it did not check, kept in its result record: 337 items for the 38 built tasks. They are printed here as the records state them, task by task. An item speaks of the plan as it stood at its own task: "yet" means "at this step", and a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them, and the figures at the end of the build are those of [Verification evidence](#verification-evidence). [T38](#manual-task-t38--live-run-manual) has no list: it is the live run, and nothing in it has been run. [Q37](#q37-are-the-closing-lists-of-the-limits-of-each-task-and-of-the-mutation-evidence-kept) asks whether this part is kept.
+Each built task ends with a list of what it did not check, kept in its result record: 334 items for the 38 built tasks. They are printed here as the records state them, task by task. An item speaks of the plan as it stood at its own task: "yet" means "at this step", and a count inside an item is the count that the task had when it was built; later tasks and fixes changed many of them, and the figures at the end of the build are those of [Verification evidence](#verification-evidence). [T38](#manual-task-t38--live-run-manual) has no list: it is the live run, and nothing in it has been run. [Q37](#q37-are-the-closing-lists-of-the-limits-of-each-task-and-of-the-mutation-evidence-kept) asks whether this part is kept.
 
-Two kinds of change were made to the task records. 22 items are reworded where they described how the task was built and not what is unverified; the facts that they state are unchanged, except that the clauses that named a test of an earlier base, which the plan no longer has, are dropped. 20 items are left out: they said only that the whole suite, a replay or the commit step of the task was not run when the task was built, or that a step was run by hand and has since been run by a replay. The whole suite has since run on the finished tree, and the replays are described under [Replays](#replays). A label that named a group of the fixes after a review (`G3`) is replaced by the review that the fix answered. The 317 items that remain are listed for 38 tasks.
+Two kinds of change were made to the task records. 19 items are reworded where they described how the task was built and not what is unverified; the facts that they state are unchanged, except that the clauses that named a test of an earlier base, which the plan no longer has, are dropped. 20 items are left out: they said only that the whole suite, a replay or the commit step of the task was not run when the task was built, or that a step was run by hand and has since been run by a replay. The whole suite has since run on the finished tree, and the replays are described under [Replays](#replays). A label that named a group of the fixes after a review (`G3`) is replaced by the review that the fix answered. The 314 items that remain are listed for 38 tasks.
 
 #### T00: Scaffold: package, CI job, independence guard
 
@@ -230,7 +230,7 @@ Section: [T17](#task-t17--the-premise-task-quote-check-schema-and-entries).
 Section: [T18](#task-t18--check-1-evidence-and-the-rule-row-harness).
 
 - No model and no network: every sentence is typed by hand; how a model uses the cap and the cites is shown by no test.
-- Four of the contract's 165 example sentences run; the other 161 and the 9 battery rows are not run.
+- Four of the contract's example sentences run (the Pass of D1, its two Fail sentences and the Pass of the conclusions row) and none of its 9 battery rows; the others wait for the checks and entries that later tasks write.
 - Data recipes noretention, daypair, retention6w and `campaign_logged`, and ledger recipes ratio, weekcohorts and rise, are not exercised by any test (the last three cannot be applied yet).
 - The paragraph numbers of the harness's quotes and the ratio recipe's base are guarded by no test (the two unrefused changes).
 - The 500 cap is applied to every coincides sentence, whatever its frame; the contract gives it to the frame F4 only, and no check looks for that frame.
@@ -243,7 +243,7 @@ Section: [T19](#task-t19--check-2-figures-and-quotations-d2-to-d4).
 - No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.
 - Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.
 - A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that. `up` and `down` after a figure are read the same way: `5.1% down from 7.0%` with no comma is a fall of 5.1.
-- Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.
+- The 4 example sentences of Check 1 and 14 of D2 to D4 run, and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.
 - A Word-authored brief and the case's change log are not used; the 155 mutations are hand-made and not exhaustive.
 - The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.
 - The 14-row grid of blank characters sees a character that is blank only through `figures.is_blank`; a break that made one character blank only where it stands in a place of a sentence is not tried, and no code path does that. No coverage tool was installed where the task was built, so the cut is shown by changes and by the per-character breaks of `is_blank`, not by line coverage.
@@ -252,7 +252,7 @@ Section: [T19](#task-t19--check-2-figures-and-quotations-d2-to-d4).
 
 Section: [T20](#task-t20--check-4-part-a-the-claims-engine-and-the-first-eleven-word-lists).
 
-- At this task only 39 of the contract's 165 example sentences run (18 earlier + the 21 rows of `claims_a.json`); the rest wait for entries that later tasks write.
+- At this task only the 21 rows of `claims_a.json` are example sentences of the contract that run; the rest wait for entries that later tasks write.
 - Timing is tested for the `...` gap only; blank-character, quotation and counterfactual long-sentence cases were probed once by script on an earlier build and are not in any test.
 - The 124 mutations are hand-made and not exhaustive; the cut rows were judged by them only.
 - Words in alphabets without a look-alike table, digit-for-letter (sh1p) and glued digits (cause2) can still hide a listed word.
@@ -341,7 +341,6 @@ Section: [T26](#task-t26--change-log-reader-relations-candidates-chance-count-an
 
 Section: [T27](#task-t27--the-log-in-the-pipeline-events-relations-coverage-and-the-log-blockers).
 
-- `examples_passing` 76 is a planning figure (65 reported by [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) plus the 11 contract rows of events.json, 4 Pass and 7 Fail): the rows were made from the planner's list of contract example numbers and all pass the harness, but the contract's 165 sentences were not recounted against the rule files
 - A rate headline that is beyond all earlier changes was not run with a log (no test joined a daily ratio series with a log): the `kind != additive` clause of `diagnose._with_log` is written from the contract and no test of this task refuses its removal (a test of [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-the-last-cleanup) does)
 - A retention headline through a run, an event whose scope names two dimensions through the pipeline, a log of 30 events and a ledger near 400,000 characters were not run
 - The ramp reading of `experiment_ramp_overlaps`, and the onset direction for a series that moved the other way, were not compared with another reading
@@ -381,7 +380,6 @@ Section: [T30](#task-t30--event-frames-d13-slots-singling-out-and-the-absence-fo
 - Frame grammar where the contract is silent: the small words an apposition may add (a, an, the, with, and, of, for, in, on, to), F2's scope text, and the series text of a crossed segment (values joined by a space) were not compared with a log written in other words or run on a crossed-segment relation.
 - The installs clause of F4 is checked for its shape only (three forms); installs entries, the installs statement's slots and F5 do not exist in the case yet, so no contract example sentence that needs them is in the rule files.
 - A sentence that writes an event's name and declares and cites no event is read by check 3 but not by the singling-out check of check 4.
-- `examples_passing` 95 of 165 assumes [T29](#task-t29--reasons-free-text-actions-and-the-order-rule) adds 8 rows (94 if it adds 7); not recounted by a tool.
 - No real model call, network or API key was used; the changes of the mutation list are hand-made and not exhaustive.
 - A sentence that writes the name shared by two events, declares none and cites none is read as about the first of them in the file; the case holds no two events with one name, and only the rows of the names test add them
 - After the review of [T26](#task-t26--change-log-reader-relations-candidates-chance-count-and-coverage) to [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair): a phrase of F3 inside the first clause of a free-text action (`..., as it precedes the onset of iOS by 2 days`) is read by no frame; probed on the free-text row, it passes with a figure that the ledger holds elsewhere. The contract leaves the first clause free; closing it needs a line of the D16 row (the lag stands in a clause of its own).
@@ -404,7 +402,6 @@ Section: [T31](#task-t31--players-reader-and-lifecycle-flows).
 
 Section: [T32](#task-t32--lifecycle-in-the-pipeline-players-tie-out-and-the-day-pair).
 
-- `examples_passing` 99 is the count after [T31](#task-t31--players-reader-and-lifecycle-flows) (94) plus the five rows of this task; no program recounted the 165 sentences.
 - The week-over-week case pairs the header and breakdown of set A with the players file of set B, whose days agree on the days they share; a weekly distinct headline on 7-day windows with a players file, the one weekly basis that offers a lifecycle, was not run through the pipeline.
 - A players file with a missing day inside a window now fails the tie-out and was run by hand on the day pair (before, base and current day) and on a weekly distinct headline (a day of the week, a file that ends early); the weekly case is tested at the check on small worlds, not through the pipeline.
 - The commit of Step 6 was not run (no git where the task was built); ruff format is not enforced by the plan (on the finished tree `ruff format --check` reports two files), only ruff check, which is clean.
@@ -475,7 +472,7 @@ Section: [T36](#task-t36--retention-words-and-binding-the-retention-replay-and-t
 - No real retention export was used; the case tables are synthetic
 - The installs statement is read against the ledger's installs entries of the series, not against the cited ones: a right statement that omits the cite of `window.length_days` is not refused for it (probe p19)
 - The series words of the installs statement and the 'day'/'days' noun after the window length are not compared with the entries
-- The contract's example sentences, as the reference data holds them, still hold the D10 Pass and Fail sentences without ' at D1.', so 'every example has a row of the same text' does not hold for them, nor for a D13 Fail sentence (the owner questions, Q1, give what is known)
+- The contract's example sentences, as the reference data holds them, still hold the D10 Pass and Fail sentences without ' at D1.', and a D13 Fail has no row of its own text: 'every example has a row of the same text and verdict' holds for all but three of the 164 until the contract change is applied (the owner questions, Q1, give what is known)
 - A retention sentence cannot be an honest frame-only sentence that declares an age: the age rule asks it to write D&lt;n&gt;; the model is told to declare no age; no model run was made to see whether it does
 - The replays and the verifier were run on the retention fixtures of the case (retention6w, weekcohorts, rise, the two-age ledger of the test); no model wrote a sentence of the new forms
 - After the review of [T33](#task-t33--retention-reader-and-cohorts-cell-states-intervals-range-contrast-and-installs) to [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks): the wording of D19 is registered as the contract lists it; the synonyms `chance`, `sampling error`, `statistically` and `excludes zero`, and a negation worded with a word outside the closed list of negators (`fails to be distinguishable`, `by no means`), are not read, so a sentence that says the interval excludes zero in another wording is not read against the interval (a decision of the plan, not a bug)

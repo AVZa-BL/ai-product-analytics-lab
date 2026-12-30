@@ -21,7 +21,7 @@
   "analyst-iv-diagnose/tests/test_end_to_end.py"
  ],
  "collected_tests": 80,
- "examples_passing": 83,
+ "examples_passing": 82,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

@@ -177,3 +177,11 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 - Independent fact checked: git merge-tree of HEAD with 07c17df gives exactly one conflict, add/add in analyst-iv/docs/design/2026-11-27-analyst-iv-slice1-design.md; the branch holds slice 1's plan (44,551 lines), main does not. One sentence of the Base paragraph said the merge "brings back" that plan; now "the merged tree still holds" it (assembly/parts_front.py, before-copy work/patches/fixd-chunk6/).
 - Records: CONTRACT.md item 25 (t) and nine in-place corrections (work/add_item25_chunk6.py); final.json: T37 assertions[1], T37 writer_notes note, T03 contract_refs 'design 4' dropped (round trip asserted; 27 refinements); fixd-lead-notes.md Chunk 6. Before-copies work/patches/fixd-chunk6/.
 - Next: chunk 7 = F24 (all totals and tallies, Index Tests column, the 164/165 sentence), then R4c and R4d.
+2026-12-30T12:05Z backup 68523cf (fix chunk 6 done, clean state; ls-remote verified, repo clean at 0f35ba6). Chunk 7 (F24 only) LAUNCHED: run wf_02e4ee84-3e5, task wbnumjhq1. Resume: Workflow({scriptPath: P2/wf-fix-d.js, resumeFromRunId: 'wf_02e4ee84-3e5', args:{groups:['F24']}}). Transcript /root/.claude/projects/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/subagents/workflows/wf_02e4ee84-3e5
+
+## Chunk 7 (F24) done, R4b closed, 12-30 12:27 UTC
+- Run wf_02e4ee84-3e5 (task wbnumjhq1): 1 agent, 0 failed, ~1,093 s, 166,999 tokens; result work/fixd_chunk7_result.json, notes work/fixd_chunk7_notes.txt. F24 green, assemble 0, sandbox byte-identical (find -newer marker: 0 files).
+- Gate work/gate-L40.out: PASS, 4,481 passed in 150 s, check_headers 0 problems, copy markers 0.
+- Checks: check_sections 150/115/0, check_final --contract 0/0, check_coverage 0/0, stale_terms 0, check_deps 40, check_modifies 0 problems, section_state: no latest-quote block differs. assemble twice: exit 0, lint PASS (809 links), same sha256 bc311cc32b0e95e5 (6,276,596 bytes, 125,667 lines).
+- Records: CONTRACT.md item 25 (u) (work/add_item25_chunk7.py); fixd-lead-notes.md Chunk 7. Stale outputs for the final replay: T02 Step 4 (72 vs 96), T09 Step 4 (58 and 17 vs 75), T00 (27 vs 38), T04 (184 vs 179), T15 (57 vs 56).
+- Next: R4c (questions Q40 and later, AM_PLAIN fix2 text, mutation run), then R4d.

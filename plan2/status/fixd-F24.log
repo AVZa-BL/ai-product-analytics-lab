@@ -1,0 +1,8 @@
+2026-12-30T12:05:29Z F24 started: read brief and lead notes
+2026-12-30T12:07:49Z F24 reproducing: export (examples.json 164 non-repeat) vs rows: 161 match by text+verdict, 3 do not (D10 pair now 'at D1.', D13 Fail); result records examples_passing disagree with sections (T22 49, T23 70, T24 64, T25 65)
+2026-12-30T12:12:17Z F24 backup of sections, templates, records, assembly in work/patches/fixd-F24/before.tar.gz; decision: no flag on rows (rows do not map 1:1 to the 164 records: 161 by text and verdict, 3 not, one row serves up to 5), drop running tallies, cut line 64 (era_count.py in work/fixd-F24)
+2026-12-30T12:15:46Z F24 sections: 11 prose edits applied to T19,T20,T21,T27,T30,T32,T34,T35,T36 (.md and .tpl.md); next records, parts, Q1, index
+2026-12-30T12:16:28Z F24 records: examples_passing T18-T37 set from era_count, tally items reworded/deleted (T27 u0, T30 u3, T32 u0 deleted: CURATED indexes to shift)
+2026-12-30T12:18:30Z F24 plan text: front matter L17/L29, evidence line, Q1 answer (four statements derived by _count_statements), refinement guard 66-2=cut, Amendment 9 'states', CURATED keys shifted; assemble exit 0 (owner box 1100 words)
+2026-12-30T12:21:03Z F24 Index: T02 45->96 (Step 1: five files collect 96), T09 58->75 (Step 1: 75); T02 Step 5 '71 tests' reworded (71 = tests that refuse a change, verified 68+3 from mutations.json)
+2026-12-30T12:22:10Z F24 verified: assemble exit 0, check_sections 0 problems, stale_terms 0, check_deps 40, no sandbox file changed; returning

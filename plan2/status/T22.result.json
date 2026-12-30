@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/data/rules/binding.json"
  ],
  "collected_tests": 259,
- "examples_passing": 49,
+ "examples_passing": 56,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
@@ -412,7 +412,7 @@
  ],
  "notes_for_later_tasks": [
   "The parent renames the chat '✅ [done] <original title>' (a subagent has no session-title tool); no git was run in the sandbox.",
-  "examples_passing 49 = 39 through T20 + the 10 rows of binding.json; T21's claims_b.json rows (7 so far, still being written) are not counted. The recorded outputs of Step 2 ('48 deselected') and Step 4 ('58 passed' of tests/test_rules.py) include T21's rows and drift with them: re-record at the replay.",
+  "examples_passing 56 = 46 through T21 + the 10 rows of binding.json. The recorded outputs of Step 2 ('48 deselected') and Step 4 ('58 passed' of tests/test_rules.py) include T21's rows and drift with them: re-record at the replay.",
   "check_binding reads an event description entry as `id | date | kind | scope | name: text` (5 fields; scope is the 4th, name is the part of the last field before ': '). The change-log task must write descriptions in that form, and an iOS/US 'range' entry once a change-log scope names them; the D11 pair and the D5-metrics examples can then become rows of binding.json.",
   "T30 (D13 frames) and T36 (D10/D19, D15/D16) extend verify_binding.py: a hypothesis that declares an event is not asked for its prediction's reads here (it is read through its relation), and no check reads the typed fields that each kind may fill (D15/D16 would).",
   "verify_binding.py imports the private name _without_quotations from verify_figures; keep them in step if T19's helper is renamed.",

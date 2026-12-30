@@ -833,7 +833,7 @@
   "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",
   "Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.",
   "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that. `up` and `down` after a figure are read the same way: `5.1% down from 7.0%` with no comma is a fall of 5.1.",
-  "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
+  "The 4 example sentences of Check 1 and 14 of D2 to D4 run, and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
   "A Word-authored brief and the case's change log are not used; the 155 mutations are hand-made and not exhaustive.",
   "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.",
   "The 14-row grid of blank characters sees a character that is blank only through figures.is_blank; a break that made one character blank only where it stands in a place of a sentence is not tried, and no code path does that. No coverage tool is installed in the sandbox, so the cut is shown by changes and by the per-character breaks of is_blank, not by line coverage."

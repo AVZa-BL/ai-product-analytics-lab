@@ -281,7 +281,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 65
+    "value": 64
   },
   "cut_rules_listed": {
     "how": "the limits of T25: the last rule that diagnosis.json lists as verified at the cut line",
@@ -488,6 +488,13 @@
     ],
     "value": 164
   },
+  "examples_statements": {
+    "how": "the sections of the committed contract and design that write the contract's count",
+    "parts": [
+      "90-owner-questions"
+    ],
+    "value": "contract 1, design 11, design 12 and design 15"
+  },
   "examples_sum_contract": {
     "how": "the contract's statement of its count (section 1) and the amendment on the counts of section 8",
     "parts": [
@@ -611,7 +618,7 @@
     "parts": [
       "60-evidence"
     ],
-    "value": 189.14
+    "value": 150.46
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -664,21 +671,21 @@
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 22
+    "value": 19
   },
   "items_shown": {
     "how": "items printed in part 80-not-verified-tasks",
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 317
+    "value": 314
   },
   "items_total": {
     "how": "items of the unverified lists of the result records",
     "parts": [
       "80-not-verified-tasks"
     ],
-    "value": 337
+    "value": 334
   },
   "last_built": {
     "how": "last task with a result record",
@@ -1723,7 +1730,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4481 passed in 189.14s (0:03:09)"
+    "value": "4481 passed in 150.46s (0:02:30)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -2121,7 +2128,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123490
+    "value": 123489
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2195,7 +2202,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 189
+    "value": 150
   },
   "superseded_lines": {
     "how": "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes",
@@ -2363,14 +2370,14 @@
     "parts": [
       "30-index"
     ],
-    "value": 9
+    "value": 8
   },
   "tests_index_sum": {
     "how": "sum of collected_tests of the result records",
     "parts": [
       "30-index"
     ],
-    "value": 4068
+    "value": 4136
   },
   "uncapped_minutes": {
     "how": "minutes after which a table of 5,000 segment values, read with the cap taken out, had not finished (a run stopped at 500 s)",

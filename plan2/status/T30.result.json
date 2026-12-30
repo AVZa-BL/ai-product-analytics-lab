@@ -18,7 +18,7 @@
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/data/forms/act_marker_variants.json"
  ],
  "collected_tests": 155,
- "examples_passing": 95,
+ "examples_passing": 93,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
@@ -689,7 +689,6 @@
   "Frame grammar where the contract is silent: the small words an apposition may add (a, an, the, with, and, of, for, in, on, to), F2's scope text, and the series text of a crossed segment (values joined by a space) were not compared with a log written in other words or run on a crossed-segment relation.",
   "The installs clause of F4 is checked for its shape only (three forms); installs entries, the installs statement's slots and F5 do not exist in the case yet, so no contract example sentence that needs them is in the rule files.",
   "A sentence that writes an event's name and declares and cites no event is read by check 3 but not by the singling-out check of check 4.",
-  "examples_passing 95 of 165 assumes T29 adds 8 rows (94 if it adds 7); not recounted by a tool.",
   "No real model call, network or API key was used; the changes of the mutation list are hand-made and not exhaustive.",
   "tests/test_end_to_end.py and tests/test_harness.py passed in the shared sandbox (605 passed with test_rules and test_each_form), but the whole suite was not run, as instructed.",
   "a sentence that writes the name shared by two events, declares none and cites none is read as about the first of them in the file; the case holds no two events with one name, and only the rows of the names test add them",

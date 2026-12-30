@@ -15,7 +15,7 @@
   "analyst-iv-diagnose/tests/test_gate_states.py"
  ],
  "collected_tests": 63,
- "examples_passing": 127,
+ "examples_passing": 132,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

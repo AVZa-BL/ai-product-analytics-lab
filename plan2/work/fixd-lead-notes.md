@@ -1,9 +1,9 @@
 # What earlier fix groups changed (the lead keeps this current; read it first)
 
-State after chunk 6 (groups F1 to F23 and FD; only F24 is left), whole suite 4,481 tests (chunk 6 added no test), ruff clean,
+State after chunk 7 (all groups F1 to F24 and FD), whole suite 4,481 tests (chunk 6 added no test), ruff clean,
 assemble exit 0 (gate results are in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7
 changed, 'Chunk 3' what F8 to F11 changed, 'Chunk 4' what F12 to F15 changed, 'Chunk 5' what F16 to F18 changed and 'Chunk 6'
-what F19 to F23 and FD changed.
+what F19 to F23 and FD changed and 'Chunk 7' what F24 changed.
 
 ## Code and test files (sandbox2/analyst-iv-diagnose)
 
@@ -215,3 +215,17 @@ Only the README of the sandbox, one comment of `parameters.py`, the sections, th
 - Recorded outputs that chunk 6 made false: none new; the T24 Step 5 headline is literal. The final replay still re-records T00 Step 4, T18 and T19 Step 4 and the suite counts.
 - Open owner-question candidates after Q39 (R4c): the earlier list of chunks 1 to 5, and from chunk 6 whether the design's row `After the merge` (design line 235: the Decisions table
   moves to the README) stays now that the README has no Decisions section; whether to commit slice 1's origin tree. Stale items: `status/T00.result.json` `unverified[4]`.
+
+## Chunk 7 (F24): what changed
+
+Sections, records and the assembly only; the sandbox is byte-identical (4,481 tests).
+- Running tallies of example sentences are gone from Step 4 and Limits of T19, T20, T21, T27, T30, T32, T34, T35, T36 (prose only, `.md` and `.tpl.md` alike; these stay UNSAFE
+  to re-expand). T36 Limits states the total once (164; all but three are rows by text and verdict). The cut line is 64 and `refinements()` raises unless design step 4 minus two
+  equals the cut task's record. The era chain is in the records (`examples_passing` of T18 to T37; `work/fixd-F24/era_count.py`) and not printed.
+- Front matter lines 17 and 29 print `164 ... (it states 165, Q1)` and `64 of the 164` from marks (`examples_final`, `examples_contract`, `cut_examples`); the owner box lost 10 words and is at 1,100.
+- Q1's answer names the four committed statements of 165 (contract 1; design 11, 12, 15) through `parts_close._count_statements`, which raises if the committed files change.
+- Index cells: T02 96 and T09 75 now equal Step 1; the build's `more for 8, fewer for 9` sentence was recounted and agrees. T02 Step 5 says what its 71 counts.
+- Not done on purpose: a row flag (rows do not map one to one to records), a lint of Index cells against Step 4 (T00, T04, T15 differ only because the replay will re-record them).
+- Recorded outputs that are stale and the final replay must re-record: T02 Step 4 (`72 passed`; its five files collect 96), T09 Step 4 (`58` and `17`; Index 75), T00 (`27` against 38), T04 (184 against 179), T15 (57 against 56); then re-read the Index cells of T00, T02, T04, T09 and T15 against them.
+- Unprinted `final.json` fields (assertions, demo, writer_notes of T19 to T37) still carry the tallies and totals of the time each task was built (T36 `demo` 4,136); nothing prints them.
+- After F24 the work of R4c is: questions Q40 and later for the candidates listed above, the `AM_PLAIN["fix2"]` text for all groups, the mutation run for the new fixes, then R4d.

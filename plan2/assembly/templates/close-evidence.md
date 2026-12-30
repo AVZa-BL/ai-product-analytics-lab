@@ -16,7 +16,7 @@ These runs show that a test can fail and that, with the code, it passes. They do
 
 ### Example sentences
 
-A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an {{gl_example_sentence}}). At {{cut_task}}, the cut line, the test passes {{cut_examples}} example sentences; at {{last_example_task}} and after it, {{examples_final}}. The contract states {{examples_contract}}: {{q_examples}} asks the owner which count is right. The rule data files hold {{rules_rows}} rows ({{rules_pass}} Pass, {{rules_fail}} Fail), of which {{rules_battery}} are the battery. The rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches.
+A rule row of the contract has a Pass and a Fail sentence, and one test types each as the contract does and runs it through the checks (an {{gl_example_sentence}}). At {{cut_task}}, the cut line, the test passes {{cut_examples}} example sentences; at {{last_example_task}} and after it, {{examples_final}}. The contract states {{examples_contract}}; {{q_examples}} says why the plan counts {{examples_final}}. The rule data files hold {{rules_rows}} rows ({{rules_pass}} Pass, {{rules_fail}} Fail), of which {{rules_battery}} are the battery. The rows are the contract's example sentences, the battery of contract 8.7 and one row for each rule that no example reaches.
 
 Passing these sentences shows that the checks give the contract's verdicts on the contract's own examples. It does not show how the checks treat the free sentences that a model writes; no model was run (see [*What is not verified*](#what-is-not-verified)).
 

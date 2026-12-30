@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_events.py"
  ],
  "collected_tests": 80,
- "examples_passing": 65,
+ "examples_passing": 64,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

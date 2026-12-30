@@ -4,7 +4,7 @@
     "heading": "Q1. Which count of example sentences is the contract's own, 165 or 164?",
     "summary": "The contract says 165 example sentences are run; its tables give 164, and the plan builds 164.",
     "status": "closed",
-    "answer": "Count 164. The contract's statement of its count (in its first section) and the three statements of 165 in the design are corrected in their next revision. No sentence is missing and none is added.",
+    "answer": "Count 164. The four statements of 165 in the committed files (contract 1, design 11, design 12 and design 15) are corrected in their next revision. No sentence is missing and none is added.",
     "recommended": "",
     "built": "",
     "options": [],

@@ -22,7 +22,7 @@
   "analyst-iv-diagnose/tests/test_diagnose.py"
  ],
  "collected_tests": 68,
- "examples_passing": 106,
+ "examples_passing": 111,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

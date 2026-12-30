@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_inputs.py",
   "analyst-iv-diagnose/tests/test_copy_drift.py"
  ],
- "collected_tests": 45,
+ "collected_tests": 96,
  "examples_passing": 0,
  "red_confirmed": true,
  "green": true,

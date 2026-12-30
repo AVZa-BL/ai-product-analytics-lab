@@ -16,7 +16,7 @@
   "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/replays/blockers.json"
  ],
  "collected_tests": 46,
- "examples_passing": 65,
+ "examples_passing": 64,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

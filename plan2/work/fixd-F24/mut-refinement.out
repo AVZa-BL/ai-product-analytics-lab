@@ -1,0 +1,14 @@
+build_parts: FAILED, nothing written
+  part 72-refinements raised
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/build_parts.py", line 100, in main
+    text = functions[stem][1](ctx)
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 1560, in part_refinements
+    differ, gone = refinements(ctx), superseded(ctx)
+                   ~~~~~~~~~~~^^^^^
+  File "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py", line 1254, in refinements
+    raise ValueError(f"the design counts {design_step4.value} sentences at step 4 and the entry below names two that pass later: "
+                     f"the cut line should hold {design_step4.value - 2}, the record of the cut task says {ctx.n('cut_examples').value}")
+ValueError: the design counts 66 sentences at step 4 and the entry below names two that pass later: the cut line should hold 64, the record of the cut task says 65
+
+  template assembly/templates/close-refinements.md is used by no part (its text is not in the document)

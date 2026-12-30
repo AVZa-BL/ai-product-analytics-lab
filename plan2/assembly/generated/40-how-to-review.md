@@ -2,7 +2,7 @@
 
 **Read first.** The box [*For the owner*](#for-the-owner) is the owner's part. Then the closing sections, which are the owner's too: [*Decisions for the owner*](#decisions-for-the-owner) (38 questions: 27 open, 4 answered by the owner, 6 taken as a default that the owner may veto and 1 closed by a count), [*Refinements of the design spec*](#refinements-of-the-design-spec) (27 places where the plan words something differently from the design, and 25 amendments to the contract) and [*What is not verified*](#what-is-not-verified). An engineer starts from the [index](#index-of-the-tasks). A task section opens with *Why*, *Files* and *Depends on*, then has its steps ([*For the executor*](#for-the-executor)): Step 1 holds the tests, with a table that says what each test guards and what would be missed without it; Step 5 is the record of the changes tried against them; *Limits* closes the section.
 
-**Where to read it.** The plan is very long (its task sections alone are 123,490 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
+**Where to read it.** The plan is very long (its task sections alone are 123,489 lines, because every file is quoted whole): GitHub may show it as plain text or not at all. Read it raw or locally. To print the closing sections, from *Decisions made while planning* to the end of the file, from the repository root:
 
 ```bash
 sed -n '/^## Decisions made while planning/,$p' analyst-iv-diagnose/docs/plans/2026-12-03-analyst-iv-diagnose-replayable-plan.md | less
@@ -22,7 +22,7 @@ python -m pytest -q
 Expected: `All checks passed!` from the linter and, at the end of the output of pytest, a line that says how many tests passed and in how long. The plan recorded this one; the count depends on the tree you run it on and the time on the machine:
 
 ```text
-4481 passed in 189.14s (0:03:09)
+4481 passed in 150.46s (0:02:30)
 ```
 
 **How to run one task again.** The replay tool that checked the plan is not part of the repository, so a replay is done by hand with the script of [*For the executor*](#for-the-executor): from a fresh copy of the repository, write the files of a task and type its commands, and compare each output with the quoted output (durations are written `0.XXs`). Example, for T00, from the root of the copy (the script is saved in the folder above it):

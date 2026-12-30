@@ -307,6 +307,8 @@ def _cut_gap(ctx) -> str:
 
 
 def _cut_text(ctx) -> str:
+    import parts_close
+
     c = ctx.cut
     after = _num(ctx, "cut_build_after", ctx.n("tasks_after_cut").value - ctx.n("tasks_manual").value,
                  "tasks of final.json after the cut line, less the manual one")
@@ -314,8 +316,9 @@ def _cut_text(ctx) -> str:
             f"{ctx.n('cut_step')}), the first {ctx.n('tasks_before_cut')} tasks, the work can stop with a complete tool: "
             f"{c.gives}. It has no change log, no lifecycle of players, no retention and no product action (design 12); "
             f"the {after} build tasks after the line add them, and the live run follows. At the line "
-            f"{ctx.n('cut_examples')} of the contract's {ctx.n('examples_final')} {_g('example sentences')} and "
-            f"{ctx.n('cut_battery')} of its {ctx.n('battery_total')} battery rows pass. "
+            f"{ctx.n('cut_examples')} of the {ctx.n('examples_final')} {_g('example sentences')} "
+            f"({parts_close.question_mark(ctx, 'q_examples')}) and "
+            f"{ctx.n('cut_battery')} of the {ctx.n('battery_total')} battery rows pass. "
             f"{_cut_gap(ctx)} Design 12 notes that your answers in {_unbuilt_rows(ctx)} of design 2 stay unbuilt if the plan stops there.")
 
 
@@ -347,6 +350,8 @@ def _unverified_items(ctx) -> list[str]:
 
 
 def _built_text(ctx) -> str:
+    import parts_close
+
     none, shell = _no_red(ctx)
     ids = _task_ids(ctx)
     if set(none) != {ids["first"]}:
@@ -358,8 +363,9 @@ def _built_text(ctx) -> str:
             f"{ctx.n('test_data_files')} test data files, written test-first in every task but {exceptions} (their "
             "sections say why). One command, `analyst-iv-diagnose diagnose`, with one flag for each input and an output "
             "folder, writes `diagnosis.md` and `diagnosis.json`. A model writes every section; code recomputes every "
-            f"figure and checks every sentence. The tests run the contract's {ctx.n('examples_final')} example sentences "
-            f"and its {ctx.n('battery_total')} battery rows through the checks.")
+            f"figure and checks every sentence. The tests run the {ctx.n('examples_final')} example sentences the plan "
+            f"finds in the contract (it states {ctx.n('examples_contract')}, {parts_close.question_mark(ctx, 'q_examples')}) "
+            f"and its {ctx.n('battery_total')} battery rows.")
 
 
 def _earlier_base_text(ctx) -> str:

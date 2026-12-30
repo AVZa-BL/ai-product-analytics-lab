@@ -12,7 +12,7 @@
   "analyst-iv-diagnose/tests/test_reader_cap.py"
  ],
  "collected_tests": 129,
- "examples_passing": 99,
+ "examples_passing": 98,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,

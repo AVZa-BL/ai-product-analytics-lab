@@ -20,7 +20,7 @@
   "analyst-iv-diagnose/tests/test_report_sections.py"
  ],
  "collected_tests": 42,
- "examples_passing": 99,
+ "examples_passing": 98,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
@@ -468,7 +468,7 @@
  ],
  "notes_for_later_tasks": [
   "T34: extend the D19 scope to the retention and contrast cites, and place the Retention and Installs sections consistently with Lifecycle (now after Funnel, before What coincides).",
-  "T36: the distinguishable-from rules, cohort-quality and 'the release hit everyone' words are not read; examples after T32 are 99 of 165 and the battery is at 6 of 9 (this task adds none).",
+  "T36: the distinguishable-from rules, cohort-quality and 'the release hit everyone' words are not read; the battery is at 6 of 9 after T32 (this task adds none).",
   "Later editors of quality, computed_table, diagnose, cli, gates, hypotheses, tables, report and verify_claims must quote them whole from the version of this task; tests/test_report_sections.py too.",
   "The case's fixtures with a players file (set B and day_pair) pass the tie-out, so (all) n not checkable is 3 there; a later check that changes this must change that row.",
   "A day of the before, base or current window that the players file has no row for fails the players tie-out when the breakdown counts players in its period (the flows would read it as no one); a day outside the windows that the file lacks is still not compared, and the tie-out compares a period only when every day of it is in the file.",
@@ -479,7 +479,6 @@
   "The fit of new players reads lifecycle new and new_previous as well as new_change_pct: a test that puts a percent into the ledger for it must put the two counts beside it."
  ],
  "unverified": [
-  "examples_passing 99 is the count after T31 (94) plus the five rows of this task; no program recounted the 165 sentences.",
   "The week-over-week case pairs the header and breakdown of set A with the players file of set B, whose days agree on the days they share; a weekly distinct headline on 7-day windows with a players file, the one weekly basis that offers a lifecycle, was not run through the pipeline.",
   "A players file with a missing day inside a window now fails the tie-out and was run by hand on the day pair (before, base and current day) and on a weekly distinct headline (a day of the week, a file that ends early); the weekly case is tested at the check on small worlds, not through the pipeline.",
   "The commit of Step 6 was not run (no git in the scratch tree); ruff format is not enforced by the plan (three earlier files are unformatted), only ruff check, which is clean.",

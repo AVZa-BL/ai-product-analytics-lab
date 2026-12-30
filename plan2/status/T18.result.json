@@ -399,7 +399,7 @@
  ],
  "unverified": [
   "No model and no network: every sentence is typed by hand; how a model uses the cap and the cites is shown by no test.",
-  "Four of the contract's 165 example sentences run; the other 161 and the 9 battery rows are not run.",
+  "Four of the contract's example sentences run (the Pass of D1, its two Fail sentences and the Pass of the conclusions row) and none of its 9 battery rows; the others wait for the checks and entries that later tasks write.",
   "Data recipes noretention, daypair, retention6w and campaign_logged, and ledger recipes ratio, weekcohorts and rise, are not exercised by any test (the last three cannot be applied yet).",
   "The paragraph numbers of the harness's quotes and the ratio recipe's base are guarded by no test (the two unrefused changes).",
   "The 500 cap is applied to every coincides sentence, whatever its frame; the contract gives it to the frame F4 only, and no check looks for that frame.",

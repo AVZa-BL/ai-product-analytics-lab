@@ -12,7 +12,7 @@
   "analyst-iv-diagnose/tests/data/rules/gates.json"
  ],
  "collected_tests": 116,
- "examples_passing": 70,
+ "examples_passing": 64,
  "red_confirmed": true,
  "green": true,
  "ruff_clean": true,
