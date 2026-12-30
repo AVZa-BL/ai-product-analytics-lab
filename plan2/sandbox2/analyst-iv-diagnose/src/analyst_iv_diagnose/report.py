@@ -7,8 +7,11 @@
 # _dropped_json, _gates_json, render_json, missing_blockers, write_outputs, _CUT.
 # Left out here: 53 other definitions (ten of them are in `tables.py` here: the escaping of a text,
 # the word `withheld` with its reason and the lines of the sentences that are not supported; the
-# others are the readout of an A/B test: Referee's verdict, its effect notes, the ship wording and
-# the counts, which no module here holds).
+# other 43 are the readout of an A/B test, among them Referee's verdict, its effect notes, the ship
+# wording and the counts; the texts of `What this does not tell you`; the cut of a cited line to the
+# sentences that hold the figures of the sentence citing it: _around, _held, _passages; what is
+# hidden of a model's text while an effect is withheld: _hidden, _prefix, _digest, NOT_AN_ID; and
+# the lines of an empty section, the names readout.md and readout.json and the class `Readout`).
 # New here: every other definition.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.

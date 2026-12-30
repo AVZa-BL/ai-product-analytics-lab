@@ -611,14 +611,14 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 4481
+    "value": 4486
   },
   "gate_seconds": {
     "how": "pytest line of the newest gate output",
     "parts": [
       "60-evidence"
     ],
-    "value": 150.46
+    "value": 146.04
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -1526,14 +1526,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 43
+    "value": 44
   },
   "mut_t35_tried": {
     "how": "entries of work/T35/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 43
+    "value": 44
   },
   "mut_t36_not": {
     "how": "entries of work/T36/mutations.json with caught false",
@@ -1599,7 +1599,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3828
+    "value": 3829
   },
   "mutations_earlier_base": {
     "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
@@ -1631,7 +1631,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3918
+    "value": 3919
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
@@ -1730,7 +1730,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4481 passed in 150.46s (0:02:30)"
+    "value": "4486 passed in 146.04s (0:02:26)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1830,7 +1830,7 @@
       "22-executor",
       "40-how-to-review"
     ],
-    "value": 116595
+    "value": 116597
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -2128,7 +2128,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123586
+    "value": 123588
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2177,7 +2177,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16377
+    "value": 16379
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2202,7 +2202,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 150
+    "value": 146
   },
   "superseded_lines": {
     "how": "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes",
@@ -2377,7 +2377,7 @@
     "parts": [
       "30-index"
     ],
-    "value": 4139
+    "value": 4141
   },
   "uncapped_minutes": {
     "how": "minutes after which a table of 5,000 segment values, read with the cap taken out, had not finished (a run stopped at 500 s)",

@@ -2262,7 +2262,7 @@
   {
    "spec_text": "Contract 4.3 and 9.4, condition 4: an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`.",
    "issue": "The contract gives those words to `not_located` only; an onset that is `none` (no day of the pair qualifies) closes condition 4 as well and has no words, and the blocker `onset_not_located`, which asks for the windows to be moved, is raised only for `not_located`.",
-   "plan_wording": "An onset that is `none` reads `no onset was found: the series does not move in the headline's direction on any day of the pair` in the gate line and in `gate.state`; `not_located` keeps the contract's words; both close condition 4."
+   "plan_wording": "An onset that is `none` reads `no onset was found: no day of the pair is shown to start a move in the headline's direction that lasts to the end of the current window` in the gate line and in `gate.state`; `not_located` keeps the contract's words; both close condition 4."
   },
   {
    "spec_text": "Contract 6, `rows_complete`: no missing period between the first and the last, no duplicate row, every cell present in every period.",

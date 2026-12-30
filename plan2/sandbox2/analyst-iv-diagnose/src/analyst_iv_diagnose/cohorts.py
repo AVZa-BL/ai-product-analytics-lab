@@ -471,7 +471,7 @@ class _View:
                     if (start, end, age, row_dim, seg) in self.rows:
                         continue
                     blank = self._blank(start, end, age, row_dim, seg)
-                    if True:
+                    if cell_state(blank, self.header, self.header.as_of) != "not_yet_observable":
                         return f"{start} D{age} {'all' if row_dim is None else f'{dim}={seg}'}"
         return None
 

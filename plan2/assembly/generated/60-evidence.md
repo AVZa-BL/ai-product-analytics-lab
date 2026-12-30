@@ -4,9 +4,9 @@ What was checked while the plan was built, and what each check can and cannot sh
 
 ### The plan and its suite
 
-The 38 built tasks add 45 modules (16,377 lines) and 77 test files (29,747 lines), with 23 data files for the tests. The suite collects 4,486 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
+The 38 built tasks add 45 modules (16,379 lines) and 77 test files (29,747 lines), with 23 data files for the tests. The suite collects 4,486 tests. The remaining task, [T38](#manual-task-t38--live-run-manual), is manual and builds nothing: it is the live run.
 
-The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,481 tests in 150.46 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives 4,486 tests, which is not the count of the gate: the gate ran on an earlier state of the tree.
+The newest run of the plan's gate, on the tree after the last built task, passed. It ran 4,486 tests in 146.04 seconds and `ruff check` reported nothing. The plan's import tool found 0 problems in 15 imports from slice 1 (the plan may import 9 names), its header tool found 0 problems in 19 files derived from slice 1's plan tree, and 0 copy markers stand in the sections. A collection of the tree as it stands gives the same 4,486 tests.
 
 Two limits of this evidence. The header tool, `check_headers.py`, belongs to the plan and is not delivered with the repository (the tree it compares with is not a folder of the repository: only the plan that quotes its files is, on the branch `main-88v6ax`, not on main); the import tool is delivered as a test: `tests/test_independence.py` refuses any name of slice 1 beyond the nine, in `src` and `tests`, as an import statement. And the gate runs `ruff check` only: `ruff format --check` is not part of it, and two test files, `tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean.
 

@@ -66,8 +66,8 @@ SCOPE_MOVED = "closed at condition 3: the scope did not move with the net change
 NOT_BEFORE = "closed at condition 4: the event does not precede the onset within 14 days"
 NOT_LOCATED = "the onset is not located"
 NO_ONSET = (
-    "no onset was found: the series does not move in the headline's direction on any day of"
-    " the pair"
+    "no onset was found: no day of the pair is shown to start a move in the headline's direction"
+    " that lasts to the end of the current window"
 )
 STATES = {
     "ev1": SCOPE_MOVED,

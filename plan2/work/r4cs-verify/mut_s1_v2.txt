@@ -1,0 +1,37 @@
+== S1-a named again: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-cohort-not-yet-due-with-no-row-is-not-an-absent-row]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row]
+    FAILED tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due[a-cohort-not-yet-due-is-no-row-for-the-sum-to-lack]
+    3 failed, 157 passed in 44.59s
+== S1-b none named: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-absent]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[the-all-row-absent]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-due-cohort-with-no-row-beside-one-not-yet-due-is-named]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]
+    FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
+    FAILED tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due[a-cohort-that-is-due-is]
+    6 failed, 154 passed in 57.38s
+== S1-c provisional let off: exit 1
+    FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
+    1 failed, 159 passed in 46.41s
+== S1-d only all row let off: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-cohort-not-yet-due-with-no-row-is-not-an-absent-row]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row]
+    FAILED tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due[a-cohort-not-yet-due-is-no-row-for-the-sum-to-lack]
+    3 failed, 157 passed in 52.58s
+== S1-e as_of minus a day: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[the-all-row-absent]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-due-cohort-with-no-row-beside-one-not-yet-due-is-named]
+    FAILED tests/test_retention_pipeline.py::test_a_row_that_a_cohort_lacks_fails_parts_sum_to_total_as_a_row_that_is_not_there
+    3 failed, 157 passed in 56.16s
+== S1-f as_of plus a day: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-cohort-not-yet-due-with-no-row-is-not-an-absent-row]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row]
+    FAILED tests/test_retention_pipeline.py::test_a_cohort_that_the_export_leaves_out_fails_the_sum_of_the_segments_only_when_it_is_due[a-cohort-not-yet-due-is-no-row-for-the-sum-to-lack]
+    3 failed, 157 passed in 47.90s
+== S1-g blank unit always day: exit 1
+    FAILED tests/test_cohorts.py::test_a_cell_the_file_lacks_is_read_in_the_unit_of_the_ages_other_rows
+    1 failed, 159 passed in 53.37s
+== S1-h any not-due blank in current window closes first_absent to None: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-due-cohort-with-no-row-beside-one-not-yet-due-is-named]
+    1 failed, 159 passed in 47.44s

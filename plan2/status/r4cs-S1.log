@@ -9,3 +9,4 @@
 2026-12-30T18:23:06Z T34 section and template patched by hand (test file body, red block, prose in both); T34.red.txt re-recorded on the tree before T34 (62 failed, 8 passed)
 2026-12-30T18:25:01Z records and sections done: T33/T34 sections, templates, red, parts_close, final.json[19], close-questions Q ages; check_sections 0 problems, stale_terms 0, check_deps 40 (the known), assemble exit 0 (sha a15de48f12e7c46f)
 2026-12-30T18:29:42Z test tidied (cosmetic), T34 block re-patched, assemble exit 0 (sha 6cf3851ac6e72f20); final whole suite running
+2026-12-30T18:34:35Z S1 done: whole suite 4486 passed, ruff check clean, mutations a-d caught (a and b re-run on the final test files), check_sections 0 problems, stale_terms 0, check_deps 40 (known), assemble exit 0 (sha 6cf3851ac6e72f20); scratch trees pre33 and pre34 deleted

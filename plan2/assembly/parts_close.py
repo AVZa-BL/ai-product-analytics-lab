@@ -1373,10 +1373,11 @@ def refinements(ctx: common.Ctx) -> list[str]:
          [quote("contract", "an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`")],
          "The contract gives the words `the onset is not located` to an onset that is `not_located` (the move began on or before the base window's "
          "first day) and none to an onset that is `none` (no day of the pair qualifies), which closes condition 4 as well. The plan keeps the "
-         "contract's words for `not_located` and says `no onset was found: the series does not move in the headline's direction on any day of the "
-         "pair` for `none`, in the gate line and in `gate.state`, so that an event on a series that never fell is not told to move the windows, "
-         "which only a `not_located` onset asks for (the blocker `onset_not_located`). Both close condition 4, and the words of `none` sit in one "
-         "place in `gates.py`.",
+         "contract's words for `not_located` and says `no onset was found: no day of the pair is shown to start a move in the headline's "
+         "direction that lasts to the end of the current window` for `none`, in the gate line and in `gate.state`, so that an event on a series "
+         "that never fell, or that fell and recovered, is not told to move the windows, which only a `not_located` onset asks for (the blocker "
+         "`onset_not_located`). The words hold whichever way a series gets `none`: it moves only the other way, it moves and recovers before "
+         "the last day, or no onset can be searched for it. Both close condition 4, and the words of `none` sit in one place in `gates.py`.",
          ["T28", "T35"], None),
         ("A window that the table does not reach, and a cohort with no row",
          [quote("contract", "no missing period between the first and the last")],

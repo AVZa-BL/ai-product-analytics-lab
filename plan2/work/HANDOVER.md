@@ -213,3 +213,9 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
   Resume: Workflow({scriptPath: P2/wf-r4c-s.js, resumeFromRunId: 'wf_34b92635-479'}).
   After it: gate L41 (background), per-file counts, section_state, check_sections, assemble x2, CONTRACT 25 (l) wording + sub-item (w), notes, backup.
   Then: optional small tool repair (R2-1 fingerprint, R2-4 parent-death, R2-7 confirm uncovered, wording), then the final mutation run in a fresh folder.
+- Watchdog 18:32Z: backup.sh now prunes work/mut bulk (workers, copies, stcopy, pylib, .uvcache, _runs; before-copy work/patches/backup.sh.before-mut-excludes). Backup pushed: 6ca74be (sandbox MID-FIX; last clean sandbox state stays 76fe644). GitHub printed a Dependabot notice: 1 critical vulnerability on the default branch (not looked at yet; check which file at R5, report it, do not act on it unasked).
+
+## R4c-S done (2026-12-30 ~20:00Z)
+- wf_34b92635-479 finished, verifier round 2 pass; I re-checked (lead notes, section "R4c-S run"). Gate L41 PASS 4,486; assemble sha 5ed310a859b3c1df (x2).
+- Next: S4 (line 4 of an event gate when the onset entry is withheld): wf-r4c-s4.js; then gate L42, counts (baseline counts_new7.txt), section_state, assemble x2, CONTRACT 25 (l)/(w) wording for S4, backup.
+- Then: tool repair is optional (rule: fresh work folder, --fresh, no --max-per-module on --estimate); final mutation run over the final tree (background; estimate 15 h with 4 workers, consider --per-line); classify survivors; test-gap fixes; R4d; R5.

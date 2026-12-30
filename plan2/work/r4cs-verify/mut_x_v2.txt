@@ -1,0 +1,35 @@
+== X1-i unread flag removed: exit 1
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-cohort-not-yet-due-with-no-row-is-not-an-absent-row]
+    FAILED tests/test_cohorts.py::test_segment_sum_asks_whether_a_dimensions_rows_add_to_the_all_row[a-segment-row-of-a-cohort-not-yet-due-is-not-an-absent-row]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-total-row-of-the-window-before-is-absent]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-segment-row-of-the-window-before-is-absent]
+    FAILED tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count
+    6 failed, 154 passed in 51.98s
+== X1-j first_absent scans current only: exit 0
+    160 passed in 45.87s
+== X1-k blank given retained=0 (looks present): exit 1
+    FAILED tests/test_cohorts.py::test_a_hole_decides_the_state_of_its_row_and_the_other_rows_are_unaffected[an-absent-cell-is-as-a-blank-one]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[the-table-starts-inside-the-window-before]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-total-row-of-the-window-before-is-absent]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-segment-row-of-the-window-before-is-absent]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-hole-does-not-hide-a-row-that-does-not-add-up]
+    FAILED tests/test_cohorts.py::test_the_older_pair_says_nothing_of_a_cohort_the_table_lacks_and_still_adds_what_it_holds[a-row-of-the-base-week-is-not-let-off]
+    FAILED tests/test_cohorts.py::test_the_tiles_stop_at_the_first_one_that_is_not_all_observable
+    FAILED tests/test_cohorts.py::test_fewer_than_two_usable_tiles_give_no_range[one-tile]
+    FAILED tests/test_retention_pipeline.py::test_a_table_that_starts_inside_the_window_before_the_base_has_no_older_cells_to_count
+    9 failed, 151 passed in 48.05s
+== X2-e none branch never taken: exit 1
+                    "closed at condition 1: a data check failed",
+                    "FAIL; partial window failed",
+    FAILED tests/test_gate_states.py::test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]
+    FAILED tests/test_gate_states.py::test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]
+    FAILED tests/test_gate_states.py::test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev4]
+    3 failed, 79 passed in 18.37s
+== X2-g words truncated: exit 1
+                    "closed at condition 1: a data check failed",
+                    "FAIL; partial window failed",
+    FAILED tests/test_gate_states.py::test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]
+    FAILED tests/test_gate_states.py::test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev1]
+    FAILED tests/test_gate_states.py::test_an_event_on_a_series_that_never_fell_reads_that_no_onset_was_found[ev4]
+    3 failed, 79 passed in 18.37s

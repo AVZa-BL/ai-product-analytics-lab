@@ -1,0 +1,16 @@
+verifier: start, diff review
+verifier: suite 4486 passed, ruff checked
+verifier: reproducers nocohort_notdue/due/base compared OK; next onset_try, mutations
+verifier: mutate.py written
+verifier: mutations S1 a-h and S2 a-d run
+verifier: check_sections 0, stale 0, final 0/0, coverage 0/0, headers 19x0, origin 22/0 done
+verifier: T34 red re-run 62/8 identical; pre34 deleted
+verifier: assemble x2 exit 0 hash 9b2094b8c1b48227
+verifier: records checked; T34.result collected_tests stale 68 vs 70 noted
+verifier: done. verdict problems (2 should_fix: T34.result collected_tests 68 vs 70; tables.py header false claim still in T34 block; 2 nits). suite 4486 passed, ruff clean, all mutations caught, assemble x2 9b2094b8c1b48227
+verifier round 2: start; read journal, repairs V1 (T34.result collected_tests 70) and V2 (tables.py header + T34 block) to check
+verifier r2: diff hunks read (tables.py header new; rest as round 1), 19 headers 0, ast count 75/22/53/43/65 confirmed, section_state same as r1 (0 non-superseded differs), check_sections 0, stale 0, final 0/0, coverage 0/0, modifies 0, deps 40, origin 22/0; suite running
+verifier r2: suite 4486 passed (175s), ruff run, counts diff only +3 test_cohorts +2 test_retention_pipeline; reproducers re-run: notdue/due same as r1, base differs only by S2's words (S1-only tree byte-identical to before)
+verifier r2: mutations S1 a-h, S2 a-d, extra X1-i,k X2-e,g caught; X1-j (first_absent scans current only) NOT caught, same in before tree -> pre-existing test gap (nit); next: assemble x2, installed text
+verifier r2: assemble x2 exit 0 sha b1a20df9b3fed457 identical; installed text read (Refinement 19/20 right; old words 0, which no module here holds 0); final.json 28 round trip ok; records T33/T34/T35 agree; tests_index 4141 = sum of records
+verifier r2: done. verdict pass (no must_fix/should_fix). V1 collected_tests 70 ok, V2 tables.py header ok (ast 75/22/53/43/65), suite 4486 passed, ruff clean, assemble x2 b1a20df9b3fed457; nits: first_absent base-window scan untested (pre-existing), V3/V4 open, gate record 4,481 stale (lead gate)

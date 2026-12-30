@@ -4,9 +4,8 @@
 # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
 # Adapted here: _MARKS, _controls, _withheld, code_span (was _code), not_supported (was
 # _not_supported).
-# Left out here: 65 other definitions (the rest of slice 1's report.py: those that `report.py` here
-# keeps or adapts, and the readout of an A/B test: Referee's verdict, its effect notes, the ship
-# wording and the counts, which no module here holds).
+# Left out here: 65 other definitions (the rest of slice 1's report.py: the 22 that `report.py`
+# here keeps or adapts, and the 43 that its header lists as left out).
 # New here: every other definition.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 

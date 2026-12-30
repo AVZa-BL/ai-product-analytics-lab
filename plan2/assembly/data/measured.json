@@ -1,5 +1,5 @@
 {
-  "fingerprint": "5f28beb44bb101bb726963abfadaa363595b134bc88fcd0873dd4d9120c36e7c",
+  "fingerprint": "dc63e2725deec2b385c723c66f035918802afbee106a39eb526b70229120fe6f",
   "forms": 487,
   "forms_files": 7,
   "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of a draft call (the case, and the six-week input) rendered by the package's own prepare() in a temporary folder, with the premise of the saved clean replay",
@@ -263,14 +263,14 @@
     },
     {
       "doc": "The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and\nthe files.\n\nEvery table is printed by `tables` from ledger entries; this module orders the sections and writes\na line of its own only where no table fits: the headline, Inputs, Questions, the lines that follow\nthe Mapping block, the sentences of the draft with the entries they cite, and Provenance. A section\nis written only when it has something to put in it. A string that a file or a model wrote reaches\nthe Markdown through `escape_prose` or `code_span`, and the JSON holds it as it is. A run that\nstopped for answers prints what it knows.",
-      "lines": 561,
+      "lines": 564,
       "module": "analyst_iv_diagnose.report",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/report.py",
       "summary": "The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and"
     },
     {
       "doc": "What code prints: the tables, lines and fixed texts of the report. Pure.\n\nEvery table is built from ledger entries read by location, so a table never shows a figure the\nledger does not hold. The one exception is `split_tables`, which prints the rows beyond the top\nsegments from the typed splits. A table returns its lines, with no heading: the report orders them.\nA cell that holds a text from a file or a model is escaped, so that it cannot change the structure\nof the table or of the page.",
-      "lines": 1100,
+      "lines": 1099,
       "module": "analyst_iv_diagnose.tables",
       "path": "analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py",
       "summary": "What code prints: the tables, lines and fixed texts of the report. Pure."
@@ -367,7 +367,7 @@
     "analyst_iv.proposers.text_block"
   ],
   "source_files": 45,
-  "source_lines": 16377,
+  "source_lines": 16379,
   "test_data_files": 23,
   "test_py_files": 77,
   "test_py_lines": 29747,
