@@ -644,7 +644,8 @@
   "Five of six 200,000-character timing rows (kept only the `largest a` gap row): with the gap made unbounded all six were run and only the gap row failed; the other readings were probed once by script (each under 2 s) and are not tested.",
   "Three conditions removed from the code as redundant (entry trust == parsed, event entry stat == description, ISO-date look-arounds): equivalent mutants had survived them.",
   "17 of the 23 test functions of slice 1's test_verify_claims.py not carried over: they test code that is left out (Referee verdict words, ship and cause rules over A/B gates, noun-verb and modal rules, mixed-alphabet words); 6 have a counterpart.",
-  "No tests for the eight word classes that have no forms yet (verdict, direction, share_coincidence, singling_out, closed_world, mix_and_rate, retention_lifecycle, premise_agreement): later tasks fill them."
+  "No tests for the eight word classes that have no forms yet (verdict, direction, share_coincidence, singling_out, closed_world, mix_and_rate, retention_lifecycle, premise_agreement): later tasks fill them.",
+  "slice 1's test_verify_claims.py after the state these tests come from: 6 rows added by its plan (five gate states of one sentence with a flag named `roll_out` that must not be read as emphasis, and one with a name of one-letter parts in a phrase gap) are carried as 2 rows, `ca_used` and `a_b`, which T36 quotes with the file; slice 1's 2 rows of `test_verify.py` on the listing helper are carried as 2 rows of the same file (the test of the rest of the words left out). Nothing of the file was left out for them."
  ],
  "contract_changes": [],
  "deviations_from_task": [

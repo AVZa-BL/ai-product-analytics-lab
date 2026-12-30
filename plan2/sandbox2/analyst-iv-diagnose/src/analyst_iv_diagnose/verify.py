@@ -1,4 +1,6 @@
-# Origin: slice 1's verify.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's verify.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/verify.py`, lines 31905 to 31991 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: drop_failed.
 # Adapted here: DraftOutcome, verify, run_draft.
 """The verifier composed, and the draft step: ask, verify, repair, drop, verify again.

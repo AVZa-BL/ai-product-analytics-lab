@@ -1,16 +1,25 @@
 # Origin: slice 1's tests/test_independence.py as its plan tree wrote it (commit d9a6907; not on
-# main). Kept as written there: `mentions`, `imports` and the guard half, from the comment above
-# REAL_HOME to the end of the file.
+# main): the block `analyst-iv/tests/test_independence.py`, lines 529 to 682 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
+# Kept as written there: `imports` and the guard half, from the comment above REAL_HOME to the end
+# of the file.
+# Adapted here: `mentions` (any letter case, a space, a hyphen, an underscore or nothing between the
+# two words, and a pattern in place of a substring).
 """Does the project keep to its boundaries: no lab, no Referee, nothing undeclared, slice 1 left as
 it is, and no real credential or network for a test?
 
-The lab's name is searched for in the code, the tests, the project file, the README and the
-examples. `docs/` is left out: the documents written there name the lab, as they must to say what
-this project does not depend on.
+What the scans read: the import statements of the `.py` files of `src` and `tests` (a lazy import
+inside a function counts), and text. The lab's name is searched for in the code, in every file under
+`tests/` (the data and the replays too), in the project file, the README and the examples. `docs/`
+is left out: the documents written there name the lab, as they must to say what this project does
+not depend on. What the scans do not see: an import made at run time (`importlib`, `__import__`, a
+name put together as a string), and `import anthropic`, which only the load test below checks, and
+only for the modules of slice 1.
 """
 
 import ast
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -27,9 +36,37 @@ TESTS = sorted((ROOT / "tests").rglob("*.py"))
 PYPROJECT = ROOT / "pyproject.toml"
 # The README is written by a later task: until the file exists there is nothing in it to scan.
 READMES = [path for path in (ROOT / "README.md",) if path.exists()]
-EXAMPLES = sorted(path for path in (ROOT / "examples").rglob("*") if path.is_file())
-# Spelled in two parts so that this file does not match itself (a test's name counts too).
-LAB = ("analytics" + "_lab", "analytics" + "-lab")
+
+
+def files_under(folder: Path) -> list[Path]:
+    """Every file under the folder, the data and the replays too, but not the compiled files that
+    a run leaves: they are not text, and they hold the path of the checkout, which may name the
+    lab."""
+    return sorted(
+        path for path in folder.rglob("*") if path.is_file() and "__pycache__" not in path.parts
+    )
+
+
+EXAMPLES = files_under(ROOT / "examples")
+TEST_FILES = files_under(ROOT / "tests")
+LAB_FILES = [*SRC, *TEST_FILES, PYPROJECT, *READMES, *EXAMPLES]
+# Spelled in parts so that this file does not match itself (a test's name counts too). A pattern:
+# a space, a hyphen, an underscore or nothing between the two words, in any letter case.
+LAB = ("analytics" + r"[\s_-]?" + "lab",)
+# The nine names that this project imports from slice 1, as `module.name`, and no others.
+SLICE_1_NAMES = frozenset(
+    {
+        "analyst_iv.__version__",
+        "analyst_iv.proposers.AnthropicProposer",
+        "analyst_iv.proposers.DEFAULT_MODEL",
+        "analyst_iv.proposers.Proposer",
+        "analyst_iv.proposers.ProposerError",
+        "analyst_iv.proposers.ReplayProposer",
+        "analyst_iv.proposers.Request",
+        "analyst_iv.proposers.Response",
+        "analyst_iv.proposers.text_block",
+    }
+)
 # Slice 1 reaches Referee, and Referee brings numpy and scipy; slice 1 itself installs yaml. This
 # project imports none of the four, whatever is installed on the machine that runs the tests.
 NOT_INSTALLED = ("referee", "numpy", "scipy", "yaml")
@@ -40,10 +77,11 @@ IMPORTED = ("proposers",)
 PATCHERS = ("setattr", "delattr", "patch", "object")
 
 
-def mentions(path: Path, names: tuple[str, ...]) -> bool:
-    """The file holds one of the names, in code, a comment or a string; a file may be a picture."""
+def mentions(path: Path, patterns: tuple[str, ...]) -> bool:
+    """The file holds a match of one of the patterns, in any letter case, in code, a comment or a
+    string; a file may be a picture."""
     data = path.read_bytes()
-    return any(name.encode() in data for name in names)
+    return any(re.search(pattern.encode(), data, re.IGNORECASE) for pattern in patterns)
 
 
 def imports(path: Path, names: tuple[str, ...]) -> bool:
@@ -58,6 +96,27 @@ def imports(path: Path, names: tuple[str, ...]) -> bool:
         if any(module.split(".")[0] in names for module in modules):
             return True
     return False
+
+
+def slice_1_names(path: Path) -> set[str]:
+    """Every name that the file imports from slice 1, at any depth, as `module.name`. A module
+    imported whole (`import analyst_iv.x`) is given as the module and a star as `module.*`, so
+    neither is one of the nine."""
+    found: set[str] = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            found |= {
+                alias.name for alias in node.names if alias.name.split(".")[0] == "analyst_iv"
+            }
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+            if (node.module or "").split(".")[0] == "analyst_iv":
+                found |= {f"{node.module}.{alias.name}" for alias in node.names}
+    return found
+
+
+def imports_beyond(path: Path, allowed: frozenset[str]) -> bool:
+    """The file imports a name of slice 1 that is not one of the names allowed."""
+    return not slice_1_names(path) <= allowed
 
 
 def assigns(path: Path, names: tuple[str, ...]) -> bool:
@@ -100,10 +159,9 @@ def assigns(path: Path, names: tuple[str, ...]) -> bool:
 @pytest.mark.parametrize(
     ("offends", "names", "files"),
     [
-        pytest.param(
-            mentions, LAB, [*SRC, *TESTS, PYPROJECT, *READMES, *EXAMPLES], id="lab-not-named"
-        ),
+        pytest.param(mentions, LAB, LAB_FILES, id="lab-not-named"),
         pytest.param(imports, NOT_INSTALLED, [*SRC, *TESTS], id="no-referee-numpy-scipy-yaml"),
+        pytest.param(imports_beyond, SLICE_1_NAMES, [*SRC, *TESTS], id="no-tenth-name-of-slice-1"),
         pytest.param(assigns, ("analyst_iv",), [*SRC, *TESTS], id="no-assignment-to-slice-1"),
     ],
 )
@@ -153,6 +211,57 @@ def test_the_scan_for_assignments_to_slice_1_sees_each_way_to_assign(
     snippet.write_text(source, encoding="utf-8")
 
     assert assigns(snippet, ("analyst_iv",)) is offends
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        pytest.param("from analyst_iv.ledger import Ledger", id="a-name-of-another-module"),
+        pytest.param(
+            "from analyst_iv.proposers import Proposer, Tenth", id="another-name-of-proposers"
+        ),
+        pytest.param("import analyst_iv.ledger", id="a-module-imported-whole"),
+        pytest.param("from analyst_iv import proposers", id="a-module-imported-as-a-name"),
+        pytest.param("def f():\n    from analyst_iv.ledger import Ledger", id="a-lazy-import"),
+    ],
+)
+def test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth(tmp_path, source) -> None:
+    # The project imports only the nine, so on the real files alone a scan that stopped seeing one
+    # form of import would go on passing.
+    snippet = tmp_path / "snippet.py"
+    snippet.write_text(source, encoding="utf-8")
+
+    assert imports_beyond(snippet, SLICE_1_NAMES) is True
+
+
+@pytest.mark.parametrize(
+    "spelling",
+    [
+        pytest.param("Analytics" + " Lab", id="capitals-and-a-space"),
+        pytest.param("analytics" + "_lab", id="an-underscore"),
+        pytest.param("analytics" + "-lab", id="a-hyphen"),
+        pytest.param("Analytics" + "Lab", id="no-separator"),
+    ],
+)
+def test_the_scan_for_the_labs_name_sees_each_spelling(tmp_path, spelling) -> None:
+    # The project names the lab nowhere, so on the real files alone a needle that had narrowed
+    # would go on passing.
+    note = tmp_path / "note.json"
+    note.write_text(f'{{"brief": "built beside the {spelling} projects"}}', encoding="utf-8")
+
+    assert mentions(note, LAB)
+
+
+def test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones(tmp_path) -> None:
+    for name in ("test_a.py", "data/rows.json", "replays/deep/answer.txt", "__pycache__/a.pyc"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(b"x")
+
+    found = [str(path.relative_to(tmp_path)) for path in files_under(tmp_path)]
+
+    assert found == ["data/rows.json", "replays/deep/answer.txt", "test_a.py"]
+    # and the scan of the project is given every one of them under tests/, not only the code
+    assert set(files_under(ROOT / "tests")) <= set(LAB_FILES)
 
 
 def test_the_modules_of_slice_1_that_are_imported_load_without_referee_or_the_sdk() -> None:

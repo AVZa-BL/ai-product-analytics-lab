@@ -898,5 +898,25 @@
   "change": "diagnose.py: a funnel headline is read as an additive one by `_with_log`",
   "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-funnel]",
   "caught": true
+ },
+ {
+  "change": "verify_claims.py: `_quoted` counts the rest of the words when none is left out (`rest >= 0` for `rest > 0`)",
+  "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[as-many-words-as-are-listed-have-no-rest-counted]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `_quoted` counts the rest of the words only when more than one is left out (`rest > 1` for `rest > 0`)",
+  "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[the-word-after-the-listed-ones-is-counted-too]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: `_unmarked` joins the parts of a name written with underscores (`ca_used` is read as `caused`)",
+  "caught_by": "tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing[The flag ca_used of variant_b was off.]",
+  "caught": true
+ },
+ {
+  "change": "verify_claims.py: a name with an underscore is not one word of the gap of `...` (`[^\\W_]+` for `\\w+`), so `largest a_b test rise` is no phrase",
+  "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The largest a_b test rise in the history.-True]",
+  "caught": true
  }
 ]

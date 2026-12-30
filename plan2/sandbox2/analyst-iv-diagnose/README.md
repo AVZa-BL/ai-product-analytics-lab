@@ -169,7 +169,7 @@ pins these counts, so that a row or a form that is dropped fails.
 | The model layer | `test_draft`, `test_premise`, `test_quotes`, `test_fence`, `test_repair` | the typed sentence and the closed schema, the quote check, the data fence, the repair loop |
 | The six checks | `test_verify_evidence`, `test_figures`, `test_verify_figures`, `test_verify_binding`, `test_table_72`, `test_verify_claims`, `test_claims_b`, `test_event_frames`, `test_retention_words`, `test_verify_gates`, `test_verify_reasons`, `test_rules`, `test_each_form`, `test_harness`, `test_completeness` | each rule fires on its example and passes the sentence that must pass; the harness that runs the rows |
 | The pipeline | `test_diagnose`, `test_cli`, `test_log_pipeline`, `test_lifecycle_pipeline`, `test_retention_pipeline`, `test_ratio_pipeline`, `test_planted_ratio`, `test_verify`, `test_end_to_end`, `test_retention_replay`, `test_tamper` | the command on the case's files, offline, end to end; planted causes; a passing report that is edited by one number, segment or word is refused by the check that reads that part |
-| The case and the guards | `test_case_files`, `test_independence` | the generator's files by checksum; no import of Referee, numpy, scipy or yaml, no assignment to a slice 1 module, no key and no network in a test |
+| The case and the guards | `test_case_files`, `test_independence` | the generator's files by checksum; no import of Referee, numpy, scipy or yaml, no tenth name from slice 1, no assignment to a slice 1 module, no key and no network in a test |
 
 ## What is not verified
 
@@ -205,13 +205,19 @@ pins these counts, so that a row or a form that is dropped fails.
 - **The example sentences are counted as 164**, the distinct records of the contract's example
   tables; the contract's own count is 165, and the one example that its tables do not print as a
   cell was not identified.
-- **Nothing in the test suite fails if the code imports a tenth name from slice 1.** The guard in
-  `tests/test_independence.py` refuses imports of Referee, numpy, scipy and yaml and assignments
-  to a slice 1 module, and checks that `proposers` loads without them; it does not read which
-  names are imported. "Imported names" is the list the code had when it was built.
+- **The independence tests read import statements and text, and nothing that runs.**
+  `tests/test_independence.py` refuses, in `src` and `tests`, an import of Referee, numpy, scipy or
+  yaml, a name of slice 1 beyond the nine of "Imported names" (in a function too) and an assignment
+  to a slice 1 module; it refuses the lab's name, in any letter case, in `src`, in every file under
+  `tests/`, in the project file, the README and the examples. It does not see an import made at
+  run time (`importlib`, `__import__`, a name put together as a string), and `import anthropic` is
+  checked only by the load of `analyst_iv.proposers` with the SDK blocked, not in this package's own
+  modules. That the README lists the names that the code imports is not tested.
 - A file adapted from slice 1's plan tree (the tree that slice 1's plan builds, commit d9a6907, not
   on main) is not compared with slice 1 afterwards: a later fix there is not detected. Its first
-  lines name the origin and say what is kept, adapted, left out or new.
+  lines name the origin and say what is kept, adapted, left out or new. Nothing delivered checks
+  those lists: a tool used while the package was built did, and it is not delivered because the
+  tree that they name is not in the repository.
 - Game-domain knowledge (what "active" means, store featuring, the live-ops calendar, payday) and
   metric semantics (distinct counts across segments, an attribute that migrates read as a mix
   shift, late data under-counting recent days) enter only through the inputs.
@@ -271,9 +277,10 @@ analyst_iv.proposers: AnthropicProposer DEFAULT_MODEL Proposer ProposerError Rep
 Not imported: slice 1's ledger, its Word reader, its checks and its report. This package owns seven
 modules that slice 1 does not have (`errors`, `vocab`, `readers/text`, `readers/docx`, `problems`,
 `fence`, `repair`) and its own `ledger`, and the files that it adapts from slice 1's plan tree say
-so in their first lines. With `referee`, `numpy`, `scipy`, `yaml` and the SDK blocked,
-`analyst_iv.proposers` still loads (a test); the SDK is imported only when the live model is
-called. This package never assigns to an attribute of a slice 1 module.
+so in their first lines. A test refuses a tenth name of slice 1 in `src` and `tests`. With
+`referee`, `numpy`, `scipy`, `yaml` and the SDK blocked, `analyst_iv.proposers` still loads (a
+test); the SDK is imported only when the live model is called. This package never assigns to an
+attribute of a slice 1 module.
 
 ## Named and never computed
 

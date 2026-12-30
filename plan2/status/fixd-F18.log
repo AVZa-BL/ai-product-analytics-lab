@@ -1,0 +1,11 @@
+Wed Dec 30 08:46:11 UTC 2026
+start: read brief, lead notes and finding file
+reproduced: read all findings; checked that headers lack document/block, Left out lines and New lines (see work/fixd-F18 numbers); NEWC1-03, NEW2-03, DER-05 hold as read; NEW2-07/DER-08 Base paragraph says 19 + 3 (4 before F2) test files with header
+backup: before-copies in work/patches/fixd-F18/before (tool, 22 sandbox headers, 13 sections, parts_front, glossary)
+reproduced+design: tool extended (check_headers.py: New catch-all, Left-out count, 90 percent rule); 21 slice-1 blocks verified equal to heavy files, lines in work/fixd-F18/blocks.json; 7 pairs fail the new rule (six files + ledger)
+sandbox headers rewritten (script work/fixd-F18/headers.py)
+fix green: whole suite after the header edits (see work/fixd-F18/suite1.txt)
+sections patched: 22 blocks in 11 sections (T00 T02 T04 T09 T17 T18 T19 T29 T30 T34 T36), bodies only
+prose edited: T02 (1167, Files line), T04 (Files), T08 Limits, T16, T17; assembly: glossary row Plan tree, Base paragraph
+records and sections done: assemble.sh exit 0
+done: pairs 19/19 0 problems, suite 4481 passed, ruff clean, check_sections 0, stale_terms 0, check_deps 40 (no new), assemble exit 0; no mutations.json edit (no code behaviour or test changed; mutants of the header rules caught by check_headers.py)

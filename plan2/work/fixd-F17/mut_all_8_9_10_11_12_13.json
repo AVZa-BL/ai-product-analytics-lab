@@ -1,0 +1,22 @@
+[
+ {
+  "i": 8,
+  "task": "T36",
+  "change": "verify_claims.py: `_quoted` counts the rest of the words when it is 0 (`>= 0` for `> 0`)",
+  "new": "1 failed, 219 passed in 17.67s",
+  "failed": [
+   "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[as-many-words-as-are-listed-have-no-rest-counted]"
+  ],
+  "old": "216 passed in 17.90s"
+ },
+ {
+  "i": 9,
+  "task": "T36",
+  "change": "verify_claims.py: `_quoted` counts the rest of the words only when it is above 1 (`> 1` for `> 0`)",
+  "new": "1 failed, 219 passed in 20.17s",
+  "failed": [
+   "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[the-word-after-the-listed-ones-is-counted-too]"
+  ],
+  "old": "216 passed in 18.79s"
+ }
+]

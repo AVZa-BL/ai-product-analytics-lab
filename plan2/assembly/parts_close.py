@@ -795,9 +795,10 @@ def _gate_text(ctx: common.Ctx) -> str:
         f"{seconds} seconds and {ruff}. The plan's import tool found {imp_problems} problems in {imports} imports from "
         f"slice 1 (the plan may import {names} names), its header tool found {head_problems} problems in {headers} files "
         f"derived from slice 1's plan tree, and {copies} copy markers stand in the sections. {same}\n\n"
-        "Two limits of this evidence. The import and header tools belong to the plan and are not delivered with the "
-        "repository; in the delivered repository `tests/test_independence.py` is what keeps slice 2 to slice 1's module "
-        "`proposers`. And the gate runs `ruff check` only: `ruff format --check` is not part of it, and two test files, "
+        "Two limits of this evidence. The header tool, `check_headers.py`, belongs to the plan and is not delivered with the repository (the "
+        "tree it compares with is not a folder of the repository: only the plan that quotes its files is, in the history of the branch); the import tool is delivered as a test: `tests/test_independence.py` refuses "
+        "any name of slice 1 beyond the nine, in `src` and `tests`, as an import statement. And the gate runs `ruff check` only: "
+        "`ruff format --check` is not part of it, and two test files, "
         "`tests/test_parameters.py` and `tests/test_reasons_step5.py`, were found not to be format-clean."
     )
 
@@ -1263,6 +1264,18 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "clause `is one of N listed events` in the text, `CAPS` in `tests/test_verify_evidence.py` holds one `coincides` row of another frame at "
          "400 and one row of the frame F4 at 500, and the prompt says `a coincides sentence that lists events`.",
          [mod("parameters.py"), mod("draft.py"), mod("verify_evidence.py")], None),
+        ("The two scripts of the independence rule",
+         [quote("design", "a script lists every `analyst_iv` import of `src/` and `tests/` and refuses any name outside these 9"),
+          quote("design", "a script run in the gate (`check_headers.py`) checks that every name listed as kept is a definition with the origin's text")],
+         "The design promises two scripts, neither of them a test of the package. The first is delivered as a test, `tests/test_independence.py`: it "
+         "reads every `.py` file of `src` and `tests`, collects the names imported from `analyst_iv` (`from analyst_iv… import x`, a lazy import, a star "
+         "import, `import analyst_iv.x`) and refuses any that is not one of the nine; it runs with the suite, so in the gate too. The second cannot "
+         "be delivered: `check_headers.py` compares each name that a header lists as kept with the origin's text, and the origin, slice 1's plan tree at "
+         "the commit the headers name, is not a folder of the repository (only the plan that quotes its files is, in the history of the branch). The headers are checked against it by a tool of the plan while the plan is built, and by "
+         "nothing once the plan is applied (the test headers by no tool at all), so the lists of what is kept as written can no longer be told from the "
+         "origin by a delivered check. Both scans read import statements and text, not imports made at run time, and `import anthropic` is checked only "
+         "by the load test. The design's two sentences are not edited here: the first now describes a test, the second a script that the repository does not hold.",
+         ["T00", "T37"], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:

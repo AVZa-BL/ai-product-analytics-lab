@@ -1,4 +1,6 @@
-# Origin: slice 1's verify_evidence.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's verify_evidence.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/src/analyst_iv/verify_evidence.py`, lines 17163 to 17343 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _ID_IN_TEXT, _PLAIN_ID, _AS_E, _ids, _plain, _written.
 # Adapted here: _WITHHELD (was _WITHHELD_FIGURE), _cites, check_evidence.
 # Left out here: _WITHHELD_ESTIMATE, _UNADJUSTED, _ESTIMATE_SECTIONS, _TEST_WORDS, _trust,

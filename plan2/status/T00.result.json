@@ -13,7 +13,7 @@
   "analyst-iv-diagnose/tests/conftest.py",
   "analyst-iv-diagnose/tests/test_independence.py"
  ],
- "collected_tests": 27,
+ "collected_tests": 38,
  "examples_passing": 0,
  "red_confirmed": false,
  "green": true,
@@ -325,8 +325,8 @@
  "notes_for_later_tasks": [
   "tests/test_independence.py has no `# copy:` header on purpose (its first lines say 'Adapted from analyst-iv/tests/test_independence.py'); a drift scan that walks `# copy:` headers will not see it. tests/conftest.py is byte-identical to slice 1's.",
   "No file of src/ or tests/ may assign to, delete or patch an attribute of a slice 1 module, of an alias of one, or of a name imported from analyst_iv (setattr, delattr, monkeypatch.setattr, patch, patch.object, also with a dotted string 'analyst_iv.x.y'): pass fakes (a proposer, a client) as arguments instead. Patching this project's own modules is fine.",
-  "IMPORTED in tests/test_independence.py lists the nine slice 1 modules that this project imports (vocab, errors, ledger, fence, problems, proposers, repair, readers.text, readers.docx); the load test does not cover a tenth until it is added there.",
-  "The lab-name scan reads every .py file of src/ and tests/ (a case generator moved into tests/ included: the files of docs/design/case use the standard library only and do not name the lab), pyproject.toml, and README.md and the files of examples/ as soon as they exist; the import scan reads src/ and tests/ for referee, numpy, scipy and yaml.",
+  "SLICE_1_NAMES in tests/test_independence.py holds the nine names of slice 1 that this project may import (`__version__` and the eight of proposers); an import of any other name in src or tests, `import analyst_iv.x`, a star import and a lazy import included, fails test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]. IMPORTED lists the one module besides the package root that the load test imports with the four packages and the SDK blocked (proposers); a task that imports a name of another module of slice 1 changes SLICE_1_NAMES and IMPORTED together.",
+  "The lab-name scan reads every .py file of src/, every file under tests/ (the data and the replays too, not the compiled files in __pycache__, which hold the path of the checkout), pyproject.toml, and README.md and the files of examples/ as soon as they exist, in any letter case and with a space, a hyphen, an underscore or nothing between the two words; a case generator moved into tests/ is read too (the files of docs/design/case use the standard library only and do not name the lab). The import scans read src/ and tests/ for referee, numpy, scipy and yaml and for any name of slice 1 beyond the nine.",
   "The autouse fixture isolated_from_real_credentials (tests/conftest.py) applies to every test: no ANTHROPIC_* or proxy variable, HOME, USERPROFILE and XDG_CONFIG_HOME point at a fresh temporary folder, and connect, connect_ex, sendto and getaddrinfo fail the test; a test that needs a response uses an in-test fake or a mock transport that opens no socket.",
   "The sandbox project has a venv (CPython 3.12.13) with slice 1 and slice 2 installed editable plus python-docx 1.2.0, lxml 6.2.1, anthropic 1.17.0, pytest 8.4.2 and ruff 0.17.6; referee, numpy, scipy and yaml are not installed. uv prints a UV_NATIVE_TLS deprecation warning on this machine, so no uv output can be quoted.",
   "pyproject.toml registers analyst_iv_diagnose.cli:main, which the command-line task must define; readers/__init__.py exists (T00 owns it); .github/workflows/ci.yml is patched by T00 only."
@@ -334,8 +334,8 @@
  "unverified": [
   "The CI workflow on GitHub's runners, and `uv pip install --system`, the install form CI uses. Checked instead: actionlint 1.7.12 exit 0 on the patched file, the YAML parse (10 jobs, the new job present), the `changes` step against 12 simulated events, and git apply in a one-section replay in a fresh copy of the base repository (6 files written, 1 copy, 1 patch, 6 commands, 0 output differences, clean git status, tree equal to the sandbox, 27 passed).",
   "The guard against a real key, a real profile or a real proxy: it met a dummy key and made-up proxies only; it does not cover sendmsg with an address, gethostbyname, getnameinfo or a call of the C-level socket class.",
-  "Scan bypasses: an importlib.import_module('referee') or __import__ passes the import scan; the assignment scan does not follow a slice 1 module through another variable, sys.modules, vars(), patch.dict or monkeypatch.setitem, and does not see an in-place change of a value that slice 1 holds (a list appended to).",
-  "mentions and imports (kept from slice 1) were shown to refuse an offending file but not tried against a broken version of themselves; the new assignment scan was.",
+  "Scan bypasses: an importlib.import_module('referee') or __import__ passes the import scan; the assignment scan does not follow a slice 1 module through another variable, sys.modules, vars(), patch.dict or monkeypatch.setitem, and does not see an in-place change of a value that slice 1 holds (a list appended to). `import anthropic` in the package's own modules is refused by no scan (the load test blocks the SDK while slice 1's modules load, and nothing else checks it), and the scan for the names of slice 1 reads import statements only.",
+  "imports (kept from slice 1) was shown to refuse an offending file but not tried against a broken version of itself; mentions (adapted), the scan for the names of slice 1 and the assignment scan were: the second fix run made 27 changes by hand (15 to the scans and their lists, 12 to a copy of the tree), each refused.",
   "The load test shows that the nine modules load without referee, numpy, scipy, yaml and the SDK, not that every function of them works without them.",
   "Platforms other than Linux (the USERPROFILE row of the guard reads a variable that Linux does not set), and the versions that uv resolves on another day.",
   "The whole plan replays: only this section was replayed, alone, on the base repository."

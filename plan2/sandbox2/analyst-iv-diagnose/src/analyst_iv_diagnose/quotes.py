@@ -1,7 +1,13 @@
-# Origin: slice 1's mapping.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's mapping.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/mapping.py`, lines 25734 to 27053 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: MIN_QUOTE_CHARS, object_schema, TEXT_SCHEMA, _STRAIGHT, _EMPHASIS,
 # _normalise.
 # Adapted here: quote_in.
+# Left out here: scrubbed, sentences_holding, 96 other definitions (the rest of slice 1's mapping
+# stage: the model's map of the files of an experiment, with its schema, prompt, answer parser and
+# checks, and the rules for randomisation, time, counts and metrics that those checks apply).
+# New here: none.
 """The quote check: a quotation is a verbatim snippet of one paragraph, or it is nothing.
 
 Spacing, case, Markdown emphasis, curly quotes and dashes, full-width digits and zero-width

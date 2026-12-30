@@ -1,7 +1,10 @@
-# Origin: slice 1's ledger.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's ledger.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/ledger.py`, lines 2897 to 3095 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: ENTRY_ID, Entry, Fact, InputRecord, Ledger, _line, build_ledger,
 # is_entry_id, one_line.
-# Left out here: MAX_FACTS, place, short_label, sentences (no module of slice 2 reads them).
+# Left out here: MAX_FACTS, place, short_label, sentences, _LABEL_EDGE, _LABEL_CHARS, _SENTENCE_END
+# (no module of slice 2 reads them).
 """The evidence ledger: numbered facts that every sentence of a diagnosis has to cite.
 
 Readers and the computed table hand over `Fact`s; the ledger numbers them E1, E2, ... in the order

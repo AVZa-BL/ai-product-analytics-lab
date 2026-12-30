@@ -1,4 +1,6 @@
-# Origin: slice 1's cli.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's cli.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/cli.py`, lines 41503 to 41674 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _listed.
 # Adapted here: EXIT_OK, EXIT_TRIMMED, EXIT_BAD_INPUT, EXIT_INTERNAL, EXIT_MODEL,
 # EXIT_NEEDS_ANSWERS, OUTPUT_EXIT (was _EXIT), build_parser, _say, _diagnose (was _readout), main.

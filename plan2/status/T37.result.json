@@ -151,7 +151,7 @@
   "The parent must rename this chat to '✅ [done] <original title>' (never stack the prefix): this subagent has no session-title tool, so it could not do it (CLAUDE.md: mark finished chats as done).",
   "The README states 4,136 tests, 209 rows (74 Pass and 135 Fail), 9 battery rows, 487 forms with 9 marker variants, 164 example sentences, 17 word classes, 21 header keys, exit codes 0 to 5, at most 30 events, a 20 MB cap and at most 6 propose() calls: if a later task changes any of them (for example by adding a test), the README's text must be changed with it; nothing reads those numbers.",
   "check 1 reads the two lines of the README that begin 'analyst_iv: ' and 'analyst_iv.proposers: ' (a module, a colon, the names); no other line of the README may begin with a module of analyst_iv and a colon. check 2 reads the section under '## Named and never computed' up to the next '## ' heading. check 3 reads ../README.md for the table row, the link in the 'Start with the lab' sentence and the first bullet clause.",
-  "tests/test_independence.py scans the README for the lab's package name; the README holds neither analytics_lab nor analytics-lab (the full suite passes with it).",
+  "tests/test_independence.py scans the README for the lab's name, in any letter case and with a space, a hyphen, an underscore or nothing between the two words; the README holds none of those (the full suite passes with it). It also refuses a name of slice 1 beyond the nine in src and tests, so check 1 reads src only.",
   "The next task (T38) is the manual live run: nothing in the README or the tests has run against a model, and the README's Status paragraph and 'What is not verified' must change only if that run is made and reported.",
   "The sandbox root README.md is changed (3 places); the patch applies to the baseline copy with git apply --check. Any later task that edits the root README must patch the version this task leaves.",
   "The README demo (mktemp -d, make_files.py, analyst-iv-diagnose diagnose --no-model) was run once as written and exits 0; it writes into a temporary folder of the reader's own."
@@ -162,7 +162,7 @@
   "The large-brief figures (400,000 one-letter paragraphs: about 9 seconds, about 860 MB, a 90 MB diagnosis.json, status 5) come from one run on one machine.",
   "The Word reader was run on hand-built files only.",
   "164 example sentences against the contract's 165: the missing one was not identified.",
-  "The three shell checks are not part of the suite, so a later tenth import from slice 1 is found only when someone runs check 1.",
+  "The three shell checks are not part of the suite, so a README that lists a name that the code no longer imports, or leaves out one that it imports, is found only when someone runs check 1; a tenth name of slice 1 is refused by tests/test_independence.py.",
   "The full replay of the plan with this section was not run here (the section was expanded and checked with the quote checker, and each command was run with bash -e as the replay does)."
  ]
 }

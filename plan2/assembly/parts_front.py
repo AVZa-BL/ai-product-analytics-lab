@@ -589,11 +589,29 @@ def _base_paragraph(ctx) -> str:
             "(the module `proposers` and the version are all that this project imports) and the design and the contract "
             f"are at revision {_num(ctx, 'design_revision', f['revision'], 'Status line of the design and the contract')}. "
             f"{_num(ctx, 'origin_src', f['origin_src'], 'source files with an Origin header')} source files and "
-            f"{_num(ctx, 'origin_tests', f['origin_tests'], 'test files with an Origin header')} test files are adapted from "
-            f"slice 1's plan tree (commit `{origin}`, which is not on main): each starts with a header that names the origin "
-            "and says what is kept as written. They are not compared with slice 1 afterwards (design 3), so if slice 1 "
+            f"{_num(ctx, 'origin_tests', f['origin_tests'], 'test files with an Origin header')} test support files carry a "
+            f"header: each is adapted from a block of slice 1's plan tree (commit `{origin}`, which is not on main; see "
+            f"{_g('plan tree')}), and its header names that block and says what is kept as written there, what is adapted, "
+            "what is left out and what is new. About 15 further test files are rewritten from slice 1's tests and carry none: "
+            f"they come from the same tree (commit `{origin}`), and the rows that are kept, adapted and left out are counted "
+            "only where a task says so. Slice 1's plan "
+            "went on after that commit: its commit `0f35ba6` holds 65 more test rows, which it added from a mutation run of "
+            "its own. Each of the 65 was read, and the rows added by slice 1 after that commit were carried or are listed: "
+            "45 have a counterpart here and are carried (35 rows of `test_figures.py`, 2 of `test_verify_evidence.py` and 8 "
+            "of slice 1's `test_verify_claims.py` (6) and `test_verify.py` (2), which come to 4 rows of `test_verify_claims.py`), and 20 are "
+            "not carried, because the code they test is left out of this project (8 rows of `test_report.py` and 2 of "
+            "`test_gates.py` on the Referee verdict, the counts and the cut of an entry around a figure, and 9 rows of "
+            "`test_counts.py`, a file with no counterpart here) or because the row guards nothing (1 row of "
+            "`test_figures.py`); the Limits of T18, T19, T20, T24 and T25 give the rows of their files. "
+            "The files with a header are not compared with slice 1 afterwards (design 3), so if slice 1 "
             "changes on main they may need re-basing by hand; CI runs this project's job on any change under "
             "`analyst-iv/`, which shows a break. "
+            f"The {_num(ctx, 'origin_src', f['origin_src'], 'source files with an Origin header')} source headers are checked "
+            "against that tree, name by name, by `check_headers.py`, a tool of the plan (see "
+            f"{anchor_link('*Verification evidence*', 'Verification evidence')}), while the plan is built, and the "
+            f"{_num(ctx, 'origin_tests', f['origin_tests'], 'test files with an Origin header')} test headers by no tool; once "
+            "the plan is applied none is checked, because the tool is not delivered (the plan tree is not a folder of the "
+            "repository: only the plan that quotes its files is, in the history of the branch), although the design says that a script in the gate checks them. "
             "The plan is valid only against that revision of the design and the contract. Two checks before T00, from the "
             "repository root: the commit of main must be in the history of your branch (without it `analyst-iv/` holds no "
             "project file and the install of T00 fails), and the design and the contract must say that revision in their "
@@ -805,6 +823,7 @@ def glossary(ctx) -> str:
         "gate_conditions": _num(ctx, "gate_conditions", f["gate_conditions"], "numbered rows of the table of contract 9.4"),
         "battery_total": ctx.n("battery_total"), "exit_text": _exit_text(ctx), "case_seed": _case_seed(ctx),
         "ci_job": _ci_job(), "last_task": _ids(ctx)[1],
+        "origin_commit": _num(ctx, "origin_commit", f["origin_commit"], "the commit named by the Origin headers of the adapted files"),
         "rule_last": _num(ctx, "rule_last", f["rule_last"], "highest rule id Dn of the contract"),
         "rule_origin": _rule_origin(ctx),
     }, allow=("7-day",))

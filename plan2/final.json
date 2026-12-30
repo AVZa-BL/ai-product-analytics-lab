@@ -2172,6 +2172,11 @@
    "spec_text": "Contract 7.1: a text is at most 400 characters, with 500 for a `coincides` sentence with the frame F4 and 650 for a product action.",
    "issue": "The check of the cap reads the kind of a sentence and not the frame that it holds, and no other check reads the frame for the cap, so a `coincides` sentence of the frame F3 or F6 (a lag) can run to 500 characters where the contract allows 400.",
    "plan_wording": "500 characters for every `coincides` sentence, whatever its frame (the plan's default); the prompt says `500 for a coincides sentence`. To give the 500 to the frame F4 only, as the contract reads it, `_cap` looks for the clause `is one of N listed events` in the text, `CAPS` in `tests/test_verify_evidence.py` holds one `coincides` row of another frame at 400 and one row of the frame F4 at 500, and the prompt says `a coincides sentence that lists events`."
+  },
+  {
+   "spec_text": "Design section 3: a script lists every `analyst_iv` import of `src/` and `tests/` and refuses any name outside these 9; a script run in the gate (`check_headers.py`) checks that every name listed as kept is a definition with the origin's text.",
+   "issue": "The first script was not built: a tenth name imported from slice 1 passed every test. The second compares a header with slice 1's plan tree at the commit the headers name, and that tree is not in the repository, so a script that a clone could run in the gate cannot exist.",
+   "plan_wording": "The first is delivered as a test: `tests/test_independence.py` reads every `.py` file of `src` and `tests` and refuses any name of slice 1 beyond the nine (a lazy import, a star import and `import analyst_iv.x` included); it reads import statements and text, not imports made at run time, and `import anthropic` only through the load test. The second stays a tool of the plan: the headers are checked against the origin while the plan is built and by nothing once it is applied; the test headers are checked by no tool."
   }
  ],
  "user_decisions": [

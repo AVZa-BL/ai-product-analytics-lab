@@ -918,6 +918,26 @@
    "change": "diagnose.py: a funnel headline is read as an additive one by `_with_log`",
    "caught_by": "test_log_pipeline.py::test_a_rate_that_fell_beyond_all_its_earlier_changes_still_has_no_relation_or_candidates[a-funnel]",
    "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_quoted` counts the rest of the words when none is left out (`rest >= 0` for `rest > 0`)",
+   "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[as-many-words-as-are-listed-have-no-rest-counted]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_quoted` counts the rest of the words only when more than one is left out (`rest > 1` for `rest > 0`)",
+   "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[the-word-after-the-listed-ones-is-counted-too]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: `_unmarked` joins the parts of a name written with underscores (`ca_used` is read as `caused`)",
+   "caught_by": "tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing[The flag ca_used of variant_b was off.]",
+   "caught": true
+  },
+  {
+   "change": "verify_claims.py: a name with an underscore is not one word of the gap of `...` (`[^\\W_]+` for `\\w+`), so `largest a_b test rise` is no phrase",
+   "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The largest a_b test rise in the history.-True]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -1084,7 +1104,8 @@
   "tests/test_computed_table.py, tests/test_tables.py, tests/test_draft.py and tests/test_gate_actions.py are quoted whole here (they take case_computed, two_weeks and event_gate from tests/recipes.py, which exists from T18); modifies_existing of T36 in final.json must list them. A ledger recipe may name a headline (LedgerRecipe.headline); ratio names retention, and the harness gives its header that headline and the metric of its retention table",
   "F3: verify_reasons.py, reasons.json (23 rows added), draft.py (one prompt sentence), rules_harness.py (prior sentences in the frame), recipes.py (named_marker, noinstalls) and test_completeness.py (84 Pass, 155 Fail) are re-quoted here; test_verify_reasons.py and test_end_to_end.py are patched in T29 (investigation texts in the frame); the whole suite is 4222 passed",
   "F6: tests/test_claims_b.py (last quoted in T34) declares the event of the cited entry in the rows of the cause-word allowance test (ev9, ev8, ev7) and in the tracking-change test; the rows pass on the engine of T32 and on this one. tests/test_event_frames.py lost one test; tests/test_verify_claims.py holds 215 tests; the RUN of T36 Step 4 now reads 909 passed (871 before), and the whole suite is 4328 passed",
-  "F7: T36 is the last quote of verify_claims.py, test_retention_words.py, test_completeness.py (91 Pass, 172 Fail) and retention_words.json (70 rows: 26 Pass, 44 Fail); tests/test_verify_claims.py gains one case of the median written other than as the entry prints it; the whole suite is 4365 passed, the RUN of T36 Step 4 is re-recorded by the expansion"
+  "F7: T36 is the last quote of verify_claims.py, test_retention_words.py, test_completeness.py (91 Pass, 172 Fail) and retention_words.json (70 rows: 26 Pass, 44 Fail); tests/test_verify_claims.py gains one case of the median written other than as the entry prints it; the whole suite is 4365 passed, the RUN of T36 Step 4 is re-recorded by the expansion",
+  "test_verify_claims.py holds 220 rows: the 4 rows that slice 1's plan added later (a name with underscores whose parts joined are a listed word, a name in a gap of `...`, and the two boundary rows of the count of words left out) are in the quote of this task, the last of the file; the whole suite is 4,481 after them."
  ],
  "unverified": [
   "no model wrote the retention replays: how a model answers on the retention table and whether its sentences meet the new rules was not run",

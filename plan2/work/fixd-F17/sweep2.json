@@ -1,0 +1,348 @@
+[
+ {
+  "range": "(0x00AD, 0x00AD),",
+  "kind": "low",
+  "edge": "U+00AC",
+  "category": "Sm",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AC]"
+  ],
+  "ranges": "(0x00AD, 0x00AD), -> (0x00AC, 0x00AD),"
+ },
+ {
+  "range": "(0x00AD, 0x00AD),",
+  "kind": "high",
+  "edge": "U+00AE",
+  "category": "So",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AE]"
+  ],
+  "ranges": "(0x00AD, 0x00AD), -> (0x00AD, 0x00AE),"
+ },
+ {
+  "range": "(0x034F, 0x034F),",
+  "kind": "low",
+  "edge": "U+034E",
+  "category": "Mn",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+034E]"
+  ],
+  "ranges": "(0x034F, 0x034F), -> (0x034E, 0x034F),"
+ },
+ {
+  "range": "(0x034F, 0x034F),",
+  "kind": "high",
+  "edge": "U+0350",
+  "category": "Mn",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+0350]"
+  ],
+  "ranges": "(0x034F, 0x034F), -> (0x034F, 0x0350),"
+ },
+ {
+  "range": "(0x061C, 0x061C),",
+  "kind": "low",
+  "edge": "U+061B",
+  "category": "Po",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061B]"
+  ],
+  "ranges": "(0x061C, 0x061C), -> (0x061B, 0x061C),"
+ },
+ {
+  "range": "(0x061C, 0x061C),",
+  "kind": "high",
+  "edge": "U+061D",
+  "category": "Po",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061D]"
+  ],
+  "ranges": "(0x061C, 0x061C), -> (0x061C, 0x061D),"
+ },
+ {
+  "range": "(0x115F, 0x1160),",
+  "kind": "low",
+  "edge": "U+115E",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+115E]"
+  ],
+  "ranges": "(0x115F, 0x1160), -> (0x115E, 0x1160),"
+ },
+ {
+  "range": "(0x115F, 0x1160),",
+  "kind": "high",
+  "edge": "U+1161",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1161]"
+  ],
+  "ranges": "(0x115F, 0x1160), -> (0x115F, 0x1161),"
+ },
+ {
+  "range": "(0x17B4, 0x17B5),",
+  "kind": "low",
+  "edge": "U+17B3",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B3]"
+  ],
+  "ranges": "(0x17B4, 0x17B5), -> (0x17B3, 0x17B5),"
+ },
+ {
+  "range": "(0x17B4, 0x17B5),",
+  "kind": "high",
+  "edge": "U+17B6",
+  "category": "Mc",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B6]"
+  ],
+  "ranges": "(0x17B4, 0x17B5), -> (0x17B4, 0x17B6),"
+ },
+ {
+  "range": "(0x180B, 0x180F),",
+  "kind": "low",
+  "edge": "U+180A",
+  "category": "Po",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+180A]"
+  ],
+  "ranges": "(0x180B, 0x180F), -> (0x180A, 0x180F),"
+ },
+ {
+  "range": "(0x180B, 0x180F),",
+  "kind": "high",
+  "edge": "U+1810",
+  "category": "Nd",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1810]"
+  ],
+  "ranges": "(0x180B, 0x180F), -> (0x180B, 0x1810),"
+ },
+ {
+  "range": "(0x200B, 0x200F),",
+  "kind": "low",
+  "edge": "U+200A",
+  "category": "Zs",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+200A]"
+  ],
+  "ranges": "(0x200B, 0x200F), -> (0x200A, 0x200F),"
+ },
+ {
+  "range": "(0x200B, 0x200F),",
+  "kind": "high",
+  "edge": "U+2010",
+  "category": "Pd",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2010]"
+  ],
+  "ranges": "(0x200B, 0x200F), -> (0x200B, 0x2010),"
+ },
+ {
+  "range": "(0x202A, 0x202E),",
+  "kind": "low",
+  "edge": "U+2029",
+  "category": "Zp",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2029]"
+  ],
+  "ranges": "(0x202A, 0x202E), -> (0x2029, 0x202E),"
+ },
+ {
+  "range": "(0x202A, 0x202E),",
+  "kind": "high",
+  "edge": "U+202F",
+  "category": "Zs",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+202F]"
+  ],
+  "ranges": "(0x202A, 0x202E), -> (0x202A, 0x202F),"
+ },
+ {
+  "range": "(0x2060, 0x206F),",
+  "kind": "low",
+  "edge": "U+205F",
+  "category": "Zs",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+205F]"
+  ],
+  "ranges": "(0x2060, 0x206F), -> (0x205F, 0x206F),"
+ },
+ {
+  "range": "(0x2060, 0x206F),",
+  "kind": "high",
+  "edge": "U+2070",
+  "category": "No",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2070]"
+  ],
+  "ranges": "(0x2060, 0x206F), -> (0x2060, 0x2070),"
+ },
+ {
+  "range": "(0x3164, 0x3164),",
+  "kind": "low",
+  "edge": "U+3163",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3163]"
+  ],
+  "ranges": "(0x3164, 0x3164), -> (0x3163, 0x3164),"
+ },
+ {
+  "range": "(0x3164, 0x3164),",
+  "kind": "high",
+  "edge": "U+3165",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3165]"
+  ],
+  "ranges": "(0x3164, 0x3164), -> (0x3164, 0x3165),"
+ },
+ {
+  "range": "(0xFE00, 0xFE0F),",
+  "kind": "low",
+  "edge": "U+FDFF",
+  "category": "So",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FDFF]"
+  ],
+  "ranges": "(0xFE00, 0xFE0F), -> (0xFDFF, 0xFE0F),"
+ },
+ {
+  "range": "(0xFE00, 0xFE0F),",
+  "kind": "high",
+  "edge": "U+FE10",
+  "category": "Po",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FE10]"
+  ],
+  "ranges": "(0xFE00, 0xFE0F), -> (0xFE00, 0xFE10),"
+ },
+ {
+  "range": "(0xFEFF, 0xFEFF),",
+  "kind": "low",
+  "edge": "U+FEFE",
+  "category": "Cn",
+  "recorded": false
+ },
+ {
+  "range": "(0xFEFF, 0xFEFF),",
+  "kind": "high",
+  "edge": "U+FF00",
+  "category": "Cn",
+  "recorded": false
+ },
+ {
+  "range": "(0xFFA0, 0xFFA0),",
+  "kind": "low",
+  "edge": "U+FF9F",
+  "category": "Lm",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FF9F]"
+  ],
+  "ranges": "(0xFFA0, 0xFFA0), -> (0xFF9F, 0xFFA0),"
+ },
+ {
+  "range": "(0xFFA0, 0xFFA0),",
+  "kind": "high",
+  "edge": "U+FFA1",
+  "category": "Lo",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FFA1]"
+  ],
+  "ranges": "(0xFFA0, 0xFFA0), -> (0xFFA0, 0xFFA1),"
+ },
+ {
+  "range": "(0xFFF0, 0xFFF8),",
+  "kind": "low",
+  "edge": "U+FFEF",
+  "category": "Cn",
+  "recorded": false
+ },
+ {
+  "range": "(0xFFF0, 0xFFF8),",
+  "kind": "high",
+  "edge": "U+FFF9",
+  "category": "Cf",
+  "recorded": false
+ },
+ {
+  "range": "(0x1BCA0, 0x1BCA3),",
+  "kind": "low",
+  "edge": "U+1BC9F",
+  "category": "Po",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1BC9F]"
+  ],
+  "ranges": "(0x1BCA0, 0x1BCA3), -> (0x1BC9F, 0x1BCA3),"
+ },
+ {
+  "range": "(0x1BCA0, 0x1BCA3),",
+  "kind": "high",
+  "edge": "U+1BCA4",
+  "category": "Cn",
+  "recorded": false
+ },
+ {
+  "range": "(0x1D173, 0x1D17A),",
+  "kind": "low",
+  "edge": "U+1D172",
+  "category": "Mc",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D172]"
+  ],
+  "ranges": "(0x1D173, 0x1D17A), -> (0x1D172, 0x1D17A),"
+ },
+ {
+  "range": "(0x1D173, 0x1D17A),",
+  "kind": "high",
+  "edge": "U+1D17B",
+  "category": "Mn",
+  "recorded": true,
+  "failed": [
+   "test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D17B]"
+  ],
+  "ranges": "(0x1D173, 0x1D17A), -> (0x1D173, 0x1D17B),"
+ },
+ {
+  "range": "(0xE0000, 0xE0FFF),",
+  "kind": "low",
+  "edge": "U+DFFFF",
+  "category": "Cn",
+  "recorded": false
+ },
+ {
+  "range": "(0xE0000, 0xE0FFF),",
+  "kind": "high",
+  "edge": "U+E1000",
+  "category": "Cn",
+  "recorded": false
+ }
+]

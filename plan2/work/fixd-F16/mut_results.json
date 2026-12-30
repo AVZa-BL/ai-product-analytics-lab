@@ -1,0 +1,137 @@
+[
+ [
+  "mentions: letter case no longer ignored",
+  true,
+  "test_the_scan_for_the_labs_name_sees_each_spelling[capitals-and-a-space]; test_the_scan_for_the_labs_name_sees_each_spelling[no-separator]"
+ ],
+ [
+  "needle: a space or other white space no longer allowed",
+  true,
+  "test_the_scan_for_the_labs_name_sees_each_spelling[capitals-and-a-space]"
+ ],
+ [
+  "needle: an underscore no longer allowed",
+  true,
+  "test_the_scan_for_the_labs_name_sees_each_spelling[an-underscore]"
+ ],
+ [
+  "needle: a hyphen no longer allowed",
+  true,
+  "test_the_scan_for_the_labs_name_sees_each_spelling[a-hyphen]"
+ ],
+ [
+  "needle: a separator is required (two words run together are not seen)",
+  true,
+  "test_the_scan_for_the_labs_name_sees_each_spelling[no-separator]"
+ ],
+ [
+  "files_under reads only .py files",
+  true,
+  "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones"
+ ],
+ [
+  "files_under no longer leaves out compiled files",
+  true,
+  "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones"
+ ],
+ [
+  "lab scan reads the code of tests only, as before",
+  true,
+  "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones"
+ ],
+ [
+  "names: `import analyst_iv.x` not read",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-whole]"
+ ],
+ [
+  "names: only modules compared, not names",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[another-name-of-proposers]; test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-whole]; test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-as-a-name]"
+ ],
+ [
+  "names: only the top level of a file read",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-lazy-import]"
+ ],
+ [
+  "names: the names of the package root not read (each counted as __version__)",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-as-a-name]"
+ ],
+ [
+  "names: the names of proposers not read (each counted as Proposer)",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[another-name-of-proposers]"
+ ],
+ [
+  "names: the nine lose one (text_block)",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "names: a tenth added to the nine (Tenth)",
+  true,
+  "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-name-of-another-module]; test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-lazy-import]"
+ ],
+ [
+  "tree: a tenth name imported in src (from a module of slice 1)",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "tree: a tenth name imported lazily in src",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "tree: a tenth name of proposers imported in src",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "tree: slice 1's module imported whole in a test",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "tree: slice 1's module imported as a name in a test",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]"
+ ],
+ [
+  "tree: the lab named in tests/data, capitals and a space",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in tests/data, underscore",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in tests/data, hyphen",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in tests/replays, no separator",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in a test file",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in the README, capitals",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ],
+ [
+  "tree: the lab named in pyproject.toml",
+  true,
+  "test_the_project_keeps_inside_its_boundaries[lab-not-named]"
+ ]
+]

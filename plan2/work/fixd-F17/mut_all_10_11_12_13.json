@@ -1,0 +1,42 @@
+[
+ {
+  "i": 10,
+  "task": "T36",
+  "change": "verify_claims.py: `_unmarked` joins the parts of a name with underscores (`ca_used` is read as `caused`)",
+  "new": "1 failed, 219 passed in 17.80s",
+  "failed": [
+   "tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing[The"
+  ],
+  "old": "216 passed in 18.34s"
+ },
+ {
+  "i": 11,
+  "task": "T36",
+  "change": "verify_claims.py: a name with an underscore is no word of a gap (`a_b` is two words, so `largest a_b test rise` is no phrase; `[^\\W_]+` for `\\w+`)",
+  "new": "1 failed, 219 passed in 17.82s",
+  "failed": [
+   "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The"
+  ],
+  "old": "216 passed in 17.68s"
+ },
+ {
+  "i": 12,
+  "task": "T18",
+  "change": "verify_evidence.py: `_ids` counts the rest of the ids when it is 0 (`>= 0` for `> 0`)",
+  "new": "1 failed, 39 passed in 0.19s",
+  "failed": [
+   "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[20-E1019]"
+  ],
+  "old": "38 passed in 0.19s"
+ },
+ {
+  "i": 13,
+  "task": "T18",
+  "change": "verify_evidence.py: `_ids` counts the rest of the ids only when it is above 1 (`> 1` for `> 0`)",
+  "new": "1 failed, 39 passed in 0.30s",
+  "failed": [
+   "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[21-E1019"
+  ],
+  "old": "38 passed in 0.18s"
+ }
+]

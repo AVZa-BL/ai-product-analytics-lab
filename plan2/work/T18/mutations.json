@@ -333,5 +333,15 @@
   "change": "the 500 goes to a `coincides` sentence that holds the frame F4 (`is one of N listed events`) only, as the contract reads it",
   "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
   "caught": true
+ },
+ {
+  "change": "verify_evidence.py: `_ids` counts the rest of the repeated ids when none is left out (`rest >= 0` for `rest > 0`)",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[20-E1019]",
+  "caught": true
+ },
+ {
+  "change": "verify_evidence.py: `_ids` counts the rest of the repeated ids only when more than one is left out (`rest > 1` for `rest > 0`)",
+  "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[21-E1019 and 1 more]",
+  "caught": true
  }
 ]

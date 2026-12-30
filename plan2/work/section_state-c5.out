@@ -1,0 +1,153 @@
+T00: 7 quoted blocks equal the sandbox now, 0 differ (7 blocks are the latest quote of their file); re-expansion is safe
+T01: 5 quoted blocks equal the sandbox now, 1 differ (6 blocks are the latest quote of their file); re-expansion is safe
+   latest                       file missing analyst-iv-diagnose/tests/case/case_numbers.py
+T02: 13 quoted blocks equal the sandbox now, 0 differ (13 blocks are the latest quote of their file); re-expansion is safe
+T03: 4 quoted blocks equal the sandbox now, 0 differ (4 blocks are the latest quote of their file); re-expansion is safe
+T04: 5 quoted blocks equal the sandbox now, 0 differ (5 blocks are the latest quote of their file); re-expansion is safe
+T05: 1 quoted blocks equal the sandbox now, 3 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/tests/test_quality.py
+   SUPERSEDED by T11            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/readers/breakdown.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py
+T06: 1 quoted blocks equal the sandbox now, 1 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T14            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py
+T07: 1 quoted blocks equal the sandbox now, 3 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_computed_table.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+T08: 0 quoted blocks equal the sandbox now, 2 differ (0 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+T09: 5 quoted blocks equal the sandbox now, 2 differ (5 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T24            differs      analyst-iv-diagnose/tests/test_report.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+T10: 1 quoted blocks equal the sandbox now, 4 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/tests/test_diagnose.py
+   SUPERSEDED by T25            differs      analyst-iv-diagnose/tests/test_cli.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+T11: 3 quoted blocks equal the sandbox now, 2 differ (3 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T14            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/decompose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py
+T12: 2 quoted blocks equal the sandbox now, 5 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+T13: 1 quoted blocks equal the sandbox now, 1 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T14            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/rank.py
+T14: 2 quoted blocks equal the sandbox now, 6 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T27            differs      analyst-iv-diagnose/tests/test_rank.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+T15: 1 quoted blocks equal the sandbox now, 3 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_gate_actions.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+T16: 0 quoted blocks equal the sandbox now, 2 differ (0 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_draft.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py
+T17: 4 quoted blocks equal the sandbox now, 2 differ (4 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+T18: 4 quoted blocks equal the sandbox now, 3 differ (4 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/rules_harness.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/recipes.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_harness.py
+T19: 4 quoted blocks equal the sandbox now, 1 differ (4 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T30            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py
+T20: 2 quoted blocks equal the sandbox now, 3 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_each_form.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_claims.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+T21: 2 quoted blocks equal the sandbox now, 3 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/tests/test_claims_b.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_claims.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+T22: 1 quoted blocks equal the sandbox now, 3 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_table_72.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_binding.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py
+T23: 2 quoted blocks equal the sandbox now, 3 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_verify_reasons.py
+   SUPERSEDED by T30            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py
+T24: 1 quoted blocks equal the sandbox now, 5 differ (1 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_report_sections.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+   SUPERSEDED by T25            differs      analyst-iv-diagnose/tests/test_cli.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_tables.py
+T25: 4 quoted blocks equal the sandbox now, 5 differ (4 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_verify.py
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_end_to_end.py
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+T26: 4 quoted blocks equal the sandbox now, 0 differ (4 blocks are the latest quote of their file); re-expansion is safe
+T27: 2 quoted blocks equal the sandbox now, 10 differ (2 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_log_pipeline.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_report_sections.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_claims.py
+T28: 0 quoted blocks equal the sandbox now, 11 differ (0 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_gate_states.py
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_end_to_end.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_report_sections.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_log_pipeline.py
+   SUPERSEDED by T29            differs      analyst-iv-diagnose/tests/test_verify_reasons.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_harness.py
+T29: 7 quoted blocks equal the sandbox now, 7 differ (7 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_gate_seeds.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/data/rules/reasons.json
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py
+   SUPERSEDED by T30            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_gates.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+T30: 5 quoted blocks equal the sandbox now, 7 differ (5 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_event_frames.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_binding.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_reasons.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/tests/test_claims_b.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_binding.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_table_72.py
+T31: 4 quoted blocks equal the sandbox now, 0 differ (4 blocks are the latest quote of their file); re-expansion is safe
+T32: 3 quoted blocks equal the sandbox now, 10 differ (3 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/quality.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/computed_table.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/diagnose.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/hypotheses.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+   SUPERSEDED by T34            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_report_sections.py
+T33: 5 quoted blocks equal the sandbox now, 0 differ (5 blocks are the latest quote of their file); re-expansion is safe
+T34: 11 quoted blocks equal the sandbox now, 4 differ (11 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/src/analyst_iv_diagnose/gates.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_computed_table.py
+   SUPERSEDED by T35            differs      analyst-iv-diagnose/tests/test_report_sections.py
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/test_verify_claims.py
+T35: 6 quoted blocks equal the sandbox now, 2 differ (6 blocks are the latest quote of their file); re-expansion is UNSAFE
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/data/rules/contrast.json
+   SUPERSEDED by T36            differs      analyst-iv-diagnose/tests/data/rules/reasons.json
+T36: 24 quoted blocks equal the sandbox now, 0 differ (24 blocks are the latest quote of their file); re-expansion is safe
+T37: 1 quoted blocks equal the sandbox now, 0 differ (1 blocks are the latest quote of their file); re-expansion is safe
+T38: 0 quoted blocks equal the sandbox now, 0 differ (0 blocks are the latest quote of their file); re-expansion is safe

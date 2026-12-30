@@ -1,7 +1,13 @@
-# Origin: slice 1's readers/csv.py as its plan tree wrote it (commit d9a6907; not on main).
-# Kept as written there: _MAX_PROBLEMS, _Rows, _DELIMITERS, _check_header, _check_widths,
-# _refusal, _column_letters.
+# Origin: slice 1's readers/csv.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/src/analyst_iv/readers/csv.py`, lines 7474 to 7730 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
+# Kept as written there: _MAX_PROBLEMS, _Rows, _DELIMITERS, _check_header, _check_widths, _refusal,
+# _column_letters.
 # Adapted here: Table, _filled_rows.
+# Left out here: MAX_TABLE_ROWS, MAX_TABLE_COLUMNS, SAMPLE_ROWS, ID_COLUMNS, _NOT_COMPARED,
+# _LISTED_COLUMNS, CsvRead, read_csv, _has_id_column, _check_size, _dataset, dataset_text, _cells
+# (the caps on rows and columns, the per-player file and the facts that slice 1 made of a table).
+# New here: every other definition.
 """Strict rows of a CSV: the typed table every CSV role arrives as.
 
 Strict means that nothing is guessed and nothing is read partially: a file that is not UTF-8, has

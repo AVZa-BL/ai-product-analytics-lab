@@ -125,6 +125,11 @@ def hedges_of(text: str) -> tuple[str, ...]:
             id="fractions-are-the-quotient",
         ),
         pytest.param(
+            "10000000000000000/1",
+            [("10000000000000000/1", 1e16, 0, None)],
+            id="a-quotient-that-python-prints-with-an-exponent-has-no-decimals",
+        ),
+        pytest.param(
             "21 days at 5%",
             [("21", 21.0, 0, None), ("5%", 5.0, 0, "percent")],
             id="days-and-percent-are-claims",
@@ -505,6 +510,15 @@ def test_a_long_run_of_one_mark_is_read_in_a_moment(run: str) -> None:
             pytest.param(chr(code), True, id=f"U+{code:04X}")
             for code in sorted({code for low, high in RANGES for code in (low, high)})
         ],
+        # the character next to each range draws something, so it is no blank: a range that ran one
+        # code point too far would hide it from the scanner and write it as \uXXXX in the report (a
+        # registered sign, a Hangul vowel, a Mongolian digit); one that is not assigned yet or is a
+        # format character is left out, the second being a blank through its category
+        *[
+            pytest.param(chr(code), False, id=f"next-to-U+{code:04X}")
+            for code in sorted({c for low, high in RANGES for c in (low - 1, high + 1)})
+            if unicodedata.category(chr(code)) not in ("Cn", "Cf")
+        ],
         pytest.param(BRAILLE_BLANK, True, id="the-braille-blank"),
         pytest.param("\N{ARABIC NUMBER SIGN}", True, id="a-format-character-outside-the-ranges"),
         # what draws something, or is a space already, is none
@@ -549,6 +563,10 @@ def test_a_text_has_a_second_reading_only_when_it_holds_a_blank_character(text, 
         ("a&amp;b &#" + "9" * 5000 + "; &quot;c&quot;", 'a&b \ufffd "c"'),
         ("&#" + "9" * 4301 + "x", "\ufffdx"),  # with no semicolon
         ("&#" + "0" * 5000 + "86;ariant", "Variant"),  # zeros in front do not make a number big
+        # the number 0 is written as U+FFFD, as html.unescape writes &#0;, however many zeros
+        ("&#" + "0" * 5000 + ";", "\ufffd"),
+        # seven digits can still be a character (U+10FFFD), and stay one beside a long reference
+        ("&#" + "9" * 5000 + "; &#1114109;", "\ufffd \U0010fffd"),
     ],
 )
 def test_a_character_reference_is_written_out_however_many_digits_it_has(text, expected) -> None:
@@ -557,11 +575,22 @@ def test_a_character_reference_is_written_out_however_many_digits_it_has(text, e
 
 @pytest.mark.parametrize(
     "written",
-    ["1.234.567", "400_0000", "400__000", "400_00", "400_7", "1_234_567_8", "1_23", "4000_000"],
+    [
+        "1.234.567",
+        "400_0000",
+        "400__000",
+        "400_00",
+        "400_7",
+        "1_234_567_8",
+        "1_23",
+        "4000_000",
+        "1.5e3 million",
+    ],
 )
 def test_digits_that_are_no_number_are_kept_whole_and_match_nothing(written) -> None:
-    """A dotted chain that is not a version and digits joined by underscores that are no groups of
-    three are one figure that cannot be compared, so that no digit of it can be changed unseen."""
+    """A dotted chain that is not a version, digits joined by underscores that are no groups of
+    three and a number with an exponent and a size are one figure that cannot be compared, so that
+    no digit of it can be changed unseen."""
     (chain,) = scan(f"there were {written} players")
     assert chain.text == written
     assert math.isnan(chain.value)
@@ -634,6 +663,7 @@ def agree(sentence: str, entry_text: str, value: float | None, unit: str | None)
         # points written in a document are quoted as written or as the fraction they are
         ("0.4 pp", "a lift of 0.4 pp", None, None, True),
         ("0.004", "a lift of 0.4 pp", None, None, True),
+        ("0.40 pp", "a lift of 0.4 pp", None, None, False),  # no more decimals than it writes
         ("40 pp", "a lift of 0.4 pp", None, None, False),
         # a tie goes up, as for a computed entry
         ("0.3 pp", "a lift of 0.35 pp", None, None, False),
@@ -765,6 +795,7 @@ def test_an_entry_is_quoted_as_its_value_or_as_the_figures_of_its_text(
         ("24,310", (24310.0, None)),
         ("$1,234.50", (1234.5, "money")),
         (f"{MINUS}5", (-5.0, None)),
+        ("-5", (-5.0, None)),
         (".5", (0.5, None)),
         ("5 %", (5.0, "percent")),
         # a cell that hedges is read; the hedge stays in its text, where the verifier finds it
@@ -775,9 +806,11 @@ def test_an_entry_is_quoted_as_its_value_or_as_the_figures_of_its_text(
         ("NaN", (None, None)),
         ("1_000", (None, None)),
         ("1e3", (None, None)),
+        ("24X7", (None, None)),  # a letter between digits is no number format
         ("2026-11-01", (None, None)),
         ("\N{FULLWIDTH DIGIT ONE}\N{FULLWIDTH DIGIT TWO}", (None, None)),
         ("1.", (None, None)),
+        ("1" * 80, (float("1" * 80), None)),  # the longest cell that is one number
         ("1" + "0" * 400, (None, None)),  # too long for one number, and infinite as a float
         # a sentence that holds figures is not one number
         ("rose about 5% to 4.6%", (None, None)),

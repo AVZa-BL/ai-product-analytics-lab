@@ -1,4 +1,6 @@
-# Origin: slice 1's vocab.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's vocab.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/vocab.py`, lines 338 to 359 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept whole.
 """Closed vocabularies shared by modules that cannot import each other.
 

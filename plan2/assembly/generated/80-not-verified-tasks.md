@@ -10,8 +10,8 @@ Section: [T00](#task-t00--scaffold-package-ci-job-independence-guard).
 
 - The CI workflow on GitHub's runners, and `uv pip install --system`, the install form CI uses, were not run. Checked instead: actionlint 1.7.12 exit 0 on the patched file, the YAML parse (10 jobs, the new job present), the `changes` step against 12 simulated events, and git apply in a one-section replay in a fresh copy of the base repository (6 files written, 1 copy, 1 patch, 6 commands, 0 output differences, clean git status, tree equal to the built tree, 27 passed).
 - The guard against a real key, a real profile or a real proxy: it met a dummy key and made-up proxies only; it does not cover sendmsg with an address, gethostbyname, getnameinfo or a call of the C-level socket class.
-- Scan bypasses: an `importlib.import_module`('referee') or `__import__` passes the import scan; the assignment scan does not follow a slice 1 module through another variable, sys.modules, vars(), patch.dict or monkeypatch.setitem, and does not see an in-place change of a value that slice 1 holds (a list appended to).
-- Mentions and imports (kept from slice 1) were shown to refuse an offending file but not tried against a broken version of themselves; the new assignment scan was.
+- Scan bypasses: an `importlib.import_module`('referee') or `__import__` passes the import scan; the assignment scan does not follow a slice 1 module through another variable, sys.modules, vars(), patch.dict or monkeypatch.setitem, and does not see an in-place change of a value that slice 1 holds (a list appended to). `import anthropic` in the package's own modules is refused by no scan (the load test blocks the SDK while slice 1's modules load, and nothing else checks it), and the scan for the names of slice 1 reads import statements only.
+- Imports (kept from slice 1) was shown to refuse an offending file but not tried against a broken version of itself; mentions (adapted), the scan for the names of slice 1 and the assignment scan were: the second fix run made 27 changes by hand (15 to the scans and their lists, 12 to a copy of the tree), each refused.
 - The load test shows that the nine modules load without referee, numpy, scipy, yaml and the SDK, not that every function of them works without them.
 - Platforms other than Linux (the USERPROFILE row of the guard reads a variable that Linux does not set), and the versions that uv resolves on another day.
 - The whole plan replays: only this section was replayed, alone, on the base repository.
@@ -242,7 +242,7 @@ Section: [T19](#task-t19--check-2-figures-and-quotations-d2-to-d4).
 - Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.
 - A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that. `up` and `down` after a figure are read the same way: `5.1% down from 7.0%` with no comma is a fall of 5.1.
 - Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.
-- A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.
+- A Word-authored brief and the case's change log are not used; the 155 mutations are hand-made and not exhaustive.
 - The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.
 - The 14-row grid of blank characters sees a character that is blank only through `figures.is_blank`; a break that made one character blank only where it stands in a place of a sentence is not tried, and no code path does that. No coverage tool was installed where the task was built, so the cut is shown by changes and by the per-character breaks of `is_blank`, not by line coverage.
 
@@ -499,4 +499,4 @@ Section: [T37](#task-t37--readme-the-root-readme-row-and-three-shell-checks).
 - The large-brief figures (400,000 one-letter paragraphs: about 9 seconds, about 860 MB, a 90 MB diagnosis.json, status 5) come from one run on one machine.
 - The Word reader was run on hand-built files only.
 - 164 example sentences against the contract's 165: the missing one was not identified.
-- The three shell checks are not part of the suite, so a later tenth import from slice 1 is found only when someone runs check 1.
+- The three shell checks are not part of the suite, so a README that lists a name that the code no longer imports, or leaves out one that it imports, is found only when someone runs check 1; a tenth name of slice 1 is refused by `tests/test_independence.py`.

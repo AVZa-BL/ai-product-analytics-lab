@@ -1,0 +1,286 @@
+====================================================================================================
+GROUP F16
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4440 passed in 136.47s (0:02:16) (4429 + 11: 1 row, 5 + 4 + 1 tests); tests/test_independence.py 38 passed (27 before)
+FINDING COV-01 [fixed]: Reproduced on a copy of the tree: a tenth name (from analyst_iv.ledger import Ledger) appended to src and two names imported in a test file gave '27 passed'. tests/test_independence.py now collects every name imported from analyst_iv by every .py file of src and tests (ast.walk, so a lazy import counts; from analyst_iv import x, from analyst_iv.proposers import x, import analyst_iv.x, a star) as module.name and refuses any that is not one of the nine (SLICE_1_NAMES). New row [no-tenth-name-of-slice-1] of test_the_project_keeps_inside_its_boundaries, plus a 5-row test of the checker itself (a name of another module, another name of proposers, a module imported whole, a module imported as a name, a lazy import). Red: the new test file on the hostile copy fails the row and names errors.py and test_hostile.py. Class covered: every static form of import of a slice 1 name in src and tests. Origin-header script: not deliverable (the origin tree at d9a6907 is not in the repository), so it is recorded as a place that differs (Refinements entry 22 and final.json spec_refinements 22nd), in the owner box (_base_paragraph: the source headers are checked by a tool of the plan while it is built, the test headers by no tool, none once the plan is applied), in the not-verified bullet and in the gate text. The build notes' h-19 is corrected in work/final_report_notes.md (a correction line below it). The brief said 4 test headers: the tree now has 3 (tests/schemas.py went in F2); the box prints the counts as marks.
+FINDING DER-03 [fixed]: Reproduced: the lab's name in tests/data/_hostile.json in four spellings, plus a hostile .py, gave '27 passed'. The lab scan (mentions) is now a case-insensitive pattern, analytics + [\s_-]? + lab, written in parts, and reads every file under tests/ (data and replays too) through files_under, which leaves out __pycache__ (the compiled files hold the checkout path, which names the lab in this very checkout: without that exclusion the real row fails on any machine whose path holds the lab's name). Tests: 4-row spelling test, and a test of files_under on a small tree plus an assertion that the project row is given every file under tests/. Stated reach in T00 table, T00 Limits, the file's docstring, the README bullet and the not-verified bullet: static imports and text; not importlib, __import__ or string-built names; import anthropic in the package's own modules is refused by no scan (only the load test, for slice 1's modules, checks the SDK). anthropic was NOT added to the static scan, as the brief says to state it, not to build it. Checked before widening: every file of the project (tests/data, tests/replays, tests/case, README, pyproject) passes the wider scan.
+FINDING DER-04 [fixed]: T37 check 1 is unchanged (the README-versus-src name comparison, run record unchanged: 9 and 9). Its Guards cell now says it reads src only because tests/test_independence.py covers src and tests; Missed-without-it no longer claims a tenth import (the suite refuses it); the Why paragraph and the Limits bullet ('a later import of a tenth name ... no test fails') are corrected; README (quoted whole in T37) now describes the real reach of the independence tests instead of 'nothing fails if the code imports a tenth name'. T37 re-expanded from its edited template (embed exit 0).
+--- tasks_touched
+  * T00
+  * T37
+--- sections_regenerated
+  * T37 (template edited in prose, then re-expanded with embed.py, exit 0; section_state said safe; only the README block, the check 1 row, the Why paragraph and the Limits bullet differ)
+  * T00 (no template exists: section is plain Markdown; the fenced body of tests/test_independence.py replaced from the sandbox by a script, the Why, the Step 3 table and prose and the Limits edited by hand; Step 5 and mutations.json untouched as the brief says; section_state: 7 blocks equal)
+--- contract_changes
+  * Design (committed, not edited here), section 3: the sentence 'a script lists every analyst_iv import of src/ and tests/ and refuses any name outside these 9' is now met by a test (tests/test_independence.py) and not by a script; the sentence 'a script run in the gate (check_headers.py) checks that every name listed as kept is a definition with the origin's text' (design line 56) and the testing-table row 'Origin headers. A script (not a test of the package, run in the gate) ...' (design line 162) describe a delivered script that cannot exist, because the tree it compares with (slice 1's plan tree at d9a6907) is not in the repository. Recorded as the 22nd entry of 'Refinements of the design spec' (a place that differs). Suggested for contract item 25 sub-item (q): what the independence test reads and does not read (static imports and text; not importlib or __import__ or string-built names; import anthropic only through the load test for slice 1's modules); the lab's name is searched in any letter case with a space, hyphen, underscore or nothing between the words, in every file under tests/ except __pycache__. No contract text is contradicted.
+--- final_json_notes
+  * final.json: I appended the 22nd entry to spec_refinements (keys spec_text, issue, plan_wording; the count check of refinements() ties it to the 22nd entry in parts_close.py); before-copy work/patches/fixd-F16/final.json.before; json round trip asserted before and after, no final newline. No task's modifies_existing or depends_on needs a change: tests/test_independence.py belongs to T00 alone (T00's block is the last quote), T37 changes only the README block it already creates, and check_deps still reports 40.
+  * Before-copies of every edited plan file are in work/patches/fixd-F16/ (T00.md, T37.md, T37.tpl.md, T00 and T37 result records, parts_front.py, parts_close.py, close-not-verified.md, close-refinements.md (unchanged), final.json, final_report_notes.md).
+--- cuts
+  * Not added: a row for a star import in the checker test (a star gives module.* which is never one of the nine, so the other rows already refuse it; no mutant of mine needed it).
+  * Not added: Pass rows for the nine names or for slice 2's own package (the real files row already imports all nine in many forms and analyst_iv_diagnose everywhere; mutants that over-refuse fail it).
+  * Not added: a negative row for the lab needle (analytics ... lab far apart); the real tree has no such text and no mutant needed it.
+  * Not added: anthropic in the static scan of src (the brief says to state it; stated in T00 Limits, the file docstring, README and the not-verified bullet).
+  * Not added: a regression guard for the wiring of the names row (it is covered by the real files rows; the hostile-tree mutants show each refusal).
+  * Evidence: all 27 hand-made changes are caught (15 to the scans and their lists, 12 to a tree copy); the removed-row case is not a mutant a test can see and was dropped from the list.
+--- unverified
+  * Committed design lines 56 and 162 (and the word 'script' in line 37) would contradict the delivered state: they promise check_headers.py in the gate; nothing delivered checks origin headers. The design is not edited here.
+  * The test headers (3 files: blanks.py, conftest.py, test_independence.py) are checked by no tool; check_headers.py cannot read the free-form header of a test file (it fails on the old header too). I compared test_independence.py by hand: `imports` and the guard half equal slice 1's, `mentions` differs as the header says.
+  * Recorded outputs that my change makes false and that the lead's replay re-records: T00 Step 4 ('27 passed in 0.XXs' and its 27-dot line; now 38) and T00 status record unverified[0] ('... 27 passed' of the original one-section replay, whose CURATED hash I did not touch); whole-suite counts quoted from T04 on (4,440 now); T37 Step 4 outputs are unchanged. No RUN marker of T37 changed.
+  * The scans still miss imports made at run time (importlib, __import__, string-built names), and no scan refuses import anthropic in the package's own modules; stated in T00 Limits, README and the not-verified bullet, not fixed (brief).
+  * The lab needle has no word boundary: 'analytics label' would match; none exists in the tree, and a match would be a visible test failure, not a silent pass.
+  * The wider lab scan was run on this tree only (data, replays, case, README, pyproject all pass); no example folder exists, so the examples branch is exercised only by its empty list.
+  * The README sentences (one bullet, one row, one sentence in Imported names and in the origin bullet) are prose that no check reads; check 1 of T37 still compares only the list.
+  * Not run, as the brief says: the replay and the gate (lead). check_deps reports 40, the same as before (no new hit); check_sections 0 problems; stale_terms 0; check_final 0; check_coverage 0; assemble exit 0.
+--- notes_for_later_tasks
+  * Any task that imports another name from slice 1 must change SLICE_1_NAMES (and IMPORTED if it loads another module) in tests/test_independence.py together; the rows of the real files then pass.
+  * Stale items I saw and did not touch (not made false by this group): the not-verified bullet still says 'add a test that makes the checker of tests/schemas.py report a problem' although F2 deleted tests/schemas.py; status/T00.result.json unverified[4] still says 'the nine modules load' (IMPORTED lists one); README line 12 '4,136 tests pass' (F19 removes it).
+  * Open owner-question candidate for R4c: whether the design's two sentences about scripts (lines 37, 56, 162) stay or are reworded to say test and plan-only tool; Refinements entry 22 states the plan's default.
+  * The chat was not renamed to done: this group is one part of the lead's larger fix run (CLAUDE.md: partial work is not renamed).
+  * Scratch copies of the hostile tree were deleted; work/fixd-F16/mutate.py and mut_results.json hold the 27 changes and their results.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_independence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/README.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T00.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T37.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T00.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T37.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/final.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/final_report_notes.md
+--- tests_added_or_changed
+  * tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1] (new row; guards the nine-name rule over src and tests)
+  * tests/test_independence.py::test_the_project_keeps_inside_its_boundaries[lab-not-named] (changed: pattern, any case and spelling, every file under tests/ except __pycache__)
+  * tests/test_independence.py::test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth (5 rows; guards the checker: another module, another name of proposers, module imported whole, module imported as a name, lazy import)
+  * tests/test_independence.py::test_the_scan_for_the_labs_name_sees_each_spelling (4 rows: capitals and a space, underscore, hyphen, no separator)
+  * tests/test_independence.py::test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones (files_under on a small tree, and the project row holds every file under tests/)
+--- mutations
+  * {"task": "T00", "change": "mentions: letter case no longer ignored", "caught_by": "test_the_scan_for_the_labs_name_sees_each_spelling[capitals-and-a-space], [no-separator]", "caught": true}
+  * {"task": "T00", "change": "needle: white space no longer allowed between the two words", "caught_by": "test_the_scan_for_the_labs_name_sees_each_spelling[capitals-and-a-space]", "caught": true}
+  * {"task": "T00", "change": "needle: underscore no longer allowed", "caught_by": "test_the_scan_for_the_labs_name_sees_each_spelling[an-underscore]", "caught": true}
+  * {"task": "T00", "change": "needle: hyphen no longer allowed", "caught_by": "test_the_scan_for_the_labs_name_sees_each_spelling[a-hyphen]", "caught": true}
+  * {"task": "T00", "change": "needle: a separator required (two words run together not seen)", "caught_by": "test_the_scan_for_the_labs_name_sees_each_spelling[no-separator]", "caught": true}
+  * {"task": "T00", "change": "files_under reads only .py files", "caught_by": "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones", "caught": true}
+  * {"task": "T00", "change": "files_under no longer leaves out __pycache__", "caught_by": "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones (and the lab row on any checkout whose path names the lab)", "caught": true}
+  * {"task": "T00", "change": "LAB_FILES gets the code of tests only (as before the fix)", "caught_by": "test_the_files_scanned_for_the_labs_name_are_all_but_the_compiled_ones", "caught": true}
+  * {"task": "T00", "change": "slice_1_names ignores ast.Import (import analyst_iv.x)", "caught_by": "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-whole]", "caught": true}
+  * {"task": "T00", "change": "imports_beyond compares modules only, not names", "caught_by": "the tenth-name test rows another-name-of-proposers, a-module-imported-whole, a-module-imported-as-a-name", "caught": true}
+  * {"task": "T00", "change": "slice_1_names reads only the top level of a file (ast.walk replaced by body)", "caught_by": "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-lazy-import]", "caught": true}
+  * {"task": "T00", "change": "names of the package root counted as __version__ whatever they are", "caught_by": "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[a-module-imported-as-a-name]", "caught": true}
+  * {"task": "T00", "change": "names of proposers counted as Proposer whatever they are", "caught_by": "test_the_scan_for_names_of_slice_1_refuses_each_way_to_import_a_tenth[another-name-of-proposers]", "caught": true}
+  * {"task": "T00", "change": "SLICE_1_NAMES loses text_block", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1] (real files)", "caught": true}
+  * {"task": "T00", "change": "SLICE_1_NAMES gains analyst_iv.ledger.Ledger", "caught_by": "tenth-name test rows a-name-of-another-module and a-lazy-import", "caught": true}
+  * {"task": "T00", "change": "tree: from analyst_iv.ledger import Ledger appended to src/errors.py", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]", "caught": true}
+  * {"task": "T00", "change": "tree: lazy import of analyst_iv.documents.Document inside a function in src", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]", "caught": true}
+  * {"task": "T00", "change": "tree: from analyst_iv.proposers import Tenth in src", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]", "caught": true}
+  * {"task": "T00", "change": "tree: import analyst_iv.documents in a test file", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]", "caught": true}
+  * {"task": "T00", "change": "tree: from analyst_iv import proposers in a test file", "caught_by": "test_the_project_keeps_inside_its_boundaries[no-tenth-name-of-slice-1]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in tests/data, capitals and a space", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in tests/data with an underscore", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in tests/data with a hyphen", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in tests/replays, words run together", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in a comment of a test file, capitals and a space", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in the README, capitals and a hyphen", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+  * {"task": "T00", "change": "tree: the lab named in a comment of pyproject.toml, underscore", "caught_by": "test_the_project_keeps_inside_its_boundaries[lab-not-named]", "caught": true}
+====================================================================================================
+GROUP F17
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 163.36s (0:02:43)
+FINDING DER-02 [fixed]: Reproduced: widening figures.is_blank's range (0xFFA0, 0xFFA0) to (0xFFA0, 0xFFA1) passed the old suite (477 passed in test_figures) and fails the new row next-to-U+FFA1. All 65 rows that slice 1's plan added after d9a6907 (commit e2646f1; 3436a01 added one assertion to test_report) were read, file by file, by comparing collected ids and bodies of the two trees: 45 are carried (35 of test_figures, 2 of test_verify_evidence, 6 of slice 1's test_verify_claims as 2 rows, 2 of slice 1's test_verify as 2 rows of test_verify_claims) and 20 are not (test_report 8 rows and 5 assertions, test_gates 2, test_counts 9: Referee verdict, counts, entry cut around a figure and image cites have no code here; test_figures 1: next-to-U+FFF9, a format character, whose range-widening mutant is equivalent and whose category rule is guarded by the row of a format character outside the ranges). The hexadecimal-reference row of 5,000 digits stays cut as T19 recorded. The sandbox gains 41 rows (35+2+2+2), tests only, no source change. Sections, counts, Limits of T18, T19, T20, T24, T25, the Step 5 paragraphs, the narrative tables, the records and the Base paragraph are brought up to date.
+--- tasks_touched
+  * T18
+  * T19
+  * T20
+  * T24
+  * T25
+  * T36
+--- sections_regenerated
+  * T36 (re-expanded from its template with tools/embed.py, exit 0: the new test_verify_claims.py quote, 916 passed in the Step 4 run, 184 changes in Step 5, three narrative rows; 24 of 24 quoted blocks equal the sandbox)
+  * T18, T19, T20, T24, T25 are unsafe and were NOT re-expanded: the fenced body of the last-quote block of tests/test_figures.py (T19) and tests/test_verify_evidence.py (T18) was replaced with the exact text of the sandbox file by a small script; prose, tables, counts, Limits and the Step 5 paragraph edited by hand in both .md and .tpl.md; the Step 4 recorded outputs of T18 (61 passed) and T19 (692 passed) were changed by hand
+--- contract_changes
+--- final_json_notes
+  * No change needed: T36's modifies_existing already lists tests/test_verify_claims.py, and T18 and T19 create the files they already list.
+--- cuts
+  * tests/test_figures.py: next-to-U+FFF9 of slice 1 not carried (U+FFF9 is a format character, blank by its category; widening (0xFFF0, 0xFFF8) to it changes nothing, and the row of a format character outside the ranges kills the removal of the category rule); evidence: the widening mutant is equivalent, the removal of the Cf rule fails a-format-character-outside-the-ranges with and without the row
+  * tests/test_figures.py: the hexadecimal-reference row of 5,000 digits stays cut (T19's earlier cut: html.unescape takes hex of any length, coverage unchanged)
+  * test_report.py: 8 rows and 5 changed assertions of slice 1 not carried (Referee verdict and rounding, counts report, entry cut around a figure, image entry); slice 2 cuts an entry at 300 characters, tested in test_report_sections.py
+  * test_gates.py (2 rows, Referee difference) and test_counts.py (9 rows, no counterpart file) of slice 1 not carried
+  * test_verify.py: 2 rows of slice 1 (words that mix alphabets listed twenty at most) not carried as such, the rule is left out; their boundary is carried as 2 rows on _quoted in test_verify_claims.py
+--- unverified
+  * The recorded whole-suite counts (4,440 before this group, 4,481 now; data/measured.json, the replay's 'whole suite at the end' line) and every recorded 'N passed' line of an unsafe section that this group changed are for the replay to re-record: T19 Step 4 (692) and T18 Step 4 (61) were computed from the row counts, with the dot lines made by a small function that reproduces the old 657 and 59 outputs exactly, not run on the era trees; T36's 916 comes from a real re-expansion against the current tree.
+  * The saved red runs of T18 and T19 were run again against the trees before the tasks with the Step 1 test files taken from the sections: the output is the same collection errors, so the saved files and INCLUDE ranges are unchanged.
+  * Range-end mutants were run on the blank-character test only (-k a_character_is_blank), the other new-row mutants on the whole test file of the changed file; only the FFA1 mutant was run against the whole suite (by the review).
+  * The next-to-U+XXXX rows are made from unicodedata of the interpreter (Python 3.12 here): another Unicode version assigns other code points, so the 27 rows (and the 7 unlisted equivalent changes) can differ on another Python.
+  * The slice 1 counts per file (65 added rows; 443 to 479, 139 to 147, 30 to 32, 596 to 602, 57 to 59, 98 to 100, 505 to 514) come from collecting two plan trees; collecting slice 1's test_report and test_counts needed numpy, scipy and python-docx installed in a scratch folder, now deleted. The counts typed in the Base paragraph (65, 45, 20, 35, 2, 8, 4, 9) are not marks of the build and are checked by no tool.
+  * The whole-plan replay and the gate were not run (the lead's job); the chat title was not changed (this is one step of a larger run).
+--- notes_for_later_tasks
+  * T36 is the last quote of tests/test_verify_claims.py and T19 of tests/test_figures.py and T18 of tests/test_verify_evidence.py: any later change to these files goes into those sections (T19 and T18 are unsafe, so patch the fenced body only; T36 is safe).
+  * Counts now: test_figures.py 512 rows (18 tests), test_verify_evidence.py 40 rows (10 tests), test_verify_claims.py at T36 220 rows (+4), whole suite 4,481. T19 says 709 rows for its two files and T18 61 for its three.
+  * The replay must re-record the 'N passed' lines of T18 and T19 Step 4 (if it differs from 61 and 692) and the measured whole-suite counts.
+  * check_deps still reports the 40 known hits and no new one; check_sections 0 problems; stale_terms 0 hits; assemble exit 0, the same sha twice.
+  * Scratch files of this group (scripts, id lists, mutation results) remain in work/fixd-F17; the large copies were deleted.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_figures.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_claims.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_verify_evidence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T20.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T24.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T25.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T25.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.tpl.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T18/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T19/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/T36/mutations.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T18.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T19.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T20.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T24.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T25.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/T36.result.json
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/status/fixd-F17.log
+--- tests_added_or_changed
+  * tests/test_figures.py: 27 rows test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+XXXX] (the neighbour of each range end draws something and is no blank; 27 of 34 range-widening changes are refused each by its own row, 7 change nothing)
+  * tests/test_figures.py: test_scan_reads_each_number_as_it_is_written[a-quotient-that-python-prints-with-an-exponent-has-no-decimals] (decimals of 10000000000000000/1)
+  * tests/test_figures.py: two rows of test_a_character_reference_is_written_out_however_many_digits_it_has (5,000 zeros is U+FFFD; 5,000 nines beside &#1114109; keeps the 7-digit character); written with \ufffd escapes
+  * tests/test_figures.py: row 1.5e3 million in test_digits_that_are_no_number_are_kept_whole_and_match_nothing (an exponent with a size is one figure that cannot be compared)
+  * tests/test_figures.py: row 0.40 pp vs 0.4 pp in test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states (no more decimals than it writes)
+  * tests/test_figures.py: three rows of test_a_cell_is_read_as_one_number_or_kept_as_text (-5, 24X7, 80 digits)
+  * tests/test_verify_claims.py: row ca_used in test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing (_unmarked must not join the parts of a name)
+  * tests/test_verify_claims.py: row a_b in test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out (a name is one word of the gap)
+  * tests/test_verify_claims.py: new test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out (2 rows: nothing counted when none is left out, and 1 more for one; guards _quoted)
+  * tests/test_verify_evidence.py: new test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out (2 rows: 20 and 21 repeated ids; guards _ids)
+--- mutations
+  * {"task": "T19", "change": "figures.py: is_blank range (0xFFA0, 0xFFA0) widened to (0xFFA0, 0xFFA1) (the reproducer of DER-02; the old 477-row file passes)", "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FFA1]", "caught": true}
+  * {"task": "T19", "change": "figures.py: each of the 17 ranges of is_blank widened by one code point at the low or the high end (27 effective of 34; the old file kills 0 of 27; the 7 others add an unassigned code point or U+FFF9 and change nothing)", "caught_by": "tests/test_figures.py::...is_blank...[next-to-U+XXXX], each by the row of the character it adds (exactly one failure each)", "caught": true}
+  * {"task": "T19", "change": "figures.py: _decimals_of abs(exponent) for max(-exponent, 0)", "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-quotient-that-python-prints-with-an-exponent-has-no-decimals]", "caught": true}
+  * {"task": "T19", "change": "figures.py: _within_the_limit digits for digits or '0'", "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (row of 5,000 zeros)", "caught": true}
+  * {"task": "T19", "change": "figures.py: _within_the_limit len(digits) > 6 for > 7", "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (row of 5,000 nines and &#1114109;)", "caught": true}
+  * {"task": "T19", "change": "figures.py: the nan guard of an exponent with a size word dropped (1.5e3 million read as a figure)", "caught_by": "tests/test_figures.py::test_digits_that_are_no_number_are_kept_whole_and_match_nothing[1.5e3 million]", "caught": true}
+  * {"task": "T19", "change": "figures.py: _as_fraction decimals + 3 for + 2", "caught_by": "tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[0.40 pp-a lift of 0.4 pp-None-None-False]", "caught": true}
+  * {"task": "T19", "change": "figures.py: a hyphen-minus cell is no negative number (== _MINUS for in (-, _MINUS))", "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[-5-expected4]", "caught": true}
+  * {"task": "T19", "change": "figures.py: a cell of 80 digits is text (< for <= _LONGEST_NUMBER)", "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[1111...-expected17]", "caught": true}
+  * {"task": "T19", "change": "figures.py: a letter between digits is a number format (A-Z added to _NUMBERISH)", "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[24X7-expected13]", "caught": true}
+  * {"task": "T19", "change": "figures.py: unescaped without its fallback (5 rows fail, the old file 3) and a long reference kept as written (3 rows fail, the old file 2), for the Step 5 text", "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has", "caught": true}
+  * {"task": "T18", "change": "verify_evidence.py: _ids counts the rest when none is left out (rest >= 0 for > 0; old file passes)", "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[20-E1019]", "caught": true}
+  * {"task": "T18", "change": "verify_evidence.py: _ids counts the rest only when more than one is left out (rest > 1 for > 0; old file passes)", "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[21-E1019 and 1 more]", "caught": true}
+  * {"task": "T36", "change": "verify_claims.py: _quoted counts the rest of the words when none is left out (rest >= 0 for > 0; old file passes)", "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[as-many-words-as-are-listed-have-no-rest-counted]", "caught": true}
+  * {"task": "T36", "change": "verify_claims.py: _quoted counts the rest only when more than one is left out (rest > 1 for > 0; old file passes)", "caught_by": "tests/test_verify_claims.py::test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out[the-word-after-the-listed-ones-is-counted-too]", "caught": true}
+  * {"task": "T36", "change": "verify_claims.py: _unmarked joins the parts of a name written with underscores (ca_used read as caused; old file passes)", "caught_by": "tests/test_verify_claims.py::test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing[The flag ca_used of variant_b was off.]", "caught": true}
+  * {"task": "T36", "change": "verify_claims.py: _GAP word [^\\W_]+ for \\w+ (a_b is no word of the gap; old file passes)", "caught_by": "tests/test_verify_claims.py::test_three_dots_stand_for_up_to_three_words_none_of_them_to_or_out[The largest a_b test rise in the history.-True]", "caught": true}
+====================================================================================================
+GROUP F18
+green: True
+red_confirmed: True
+assemble_exit: 0
+ruff_clean: True
+suite_summary: 4481 passed in 154.18s (0:02:34)
+FINDING NEWC1-03 [fixed]: Glossary row 'Plan tree' added (assembly/templates/front-glossary.md, after 'Design, contract'; the commit is a counted mark): the files that slice 1's plan quotes in its own blocks at d9a6907, not on main and in the history of this branch, the git show command that prints the plan, and how a header names its block. Each of the 22 derived files now names the document and the block in its Origin sentence: the block path and the lines of its fenced text in analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md. I checked once that those lines are the heavy file, byte for byte, for all 21 blocks (draft.py: lines 16715 to 17158, and so on); slice 1's plan quotes each of the files once. T04 Files line no longer gives analyst-iv/src/analyst_iv/problems.py as a path on main (main holds no such file). The 'not in the repository' sentences (Base paragraph, Verification evidence, the amendment on the two scripts, the not-verified bullet) now say 'the plan tree is not a folder of the repository: only the plan that quotes its files is, in the history of the branch', so they agree with the new row.
+FINDING NEW2-03 [fixed]: draft.py, inputs.py, readers/table.py, report.py and tables.py have 'New here: every other definition.' (quotes.py has 'New here: none.' because all 7 of its definitions are named; ledger.py had no New line and has none to add). tools/check_headers.py now reads 'every other definition' under New as 'every definition of the file that no list names, none of which may be in the origin', so a changed shared definition outside Adapted is refused. That found and fixed: draft.py _FIELDS and _RULES, report.py _CUT, tables.py _withheld (now under Adapted).
+FINDING NEW2-07 [fixed]: Base paragraph (assembly/parts_front.py _base_paragraph) now reads: N source files and M test support files carry a header (each adapted from a block of slice 1's plan tree, naming that block and saying what is kept, adapted, left out and new); about 15 further test files are rewritten from slice 1's tests and carry none, and their rows kept, adapted and left out are counted only where a task says so. N and M stay build-counted marks (19 and 3: F2 deleted tests/schemas.py, so the brief's 4 is now 3). 'About 15' is typed: I counted 15 sandbox test files with a same-named counterpart among slice 1's tests at d9a6907 (test_cli, test_draft, test_fence, test_figures, test_inputs, test_ledger, test_quotes, test_reader_table, test_reader_text, test_repair, test_report, test_verify, test_verify_claims, test_verify_evidence, test_verify_figures).
+FINDING NEW2-08 [fixed]: T08 Limits, T16 and T17 now say that check_headers.py is a tool of the plan that the gate runs and that is not delivered with the repository (see Verification evidence), and T08 says it is the tool that does the header check. The Base paragraph and the Verification evidence paragraph (assembly/parts_close.py) now name check_headers.py. The import check is not named in T08, T16 or T17 (no such sentence stands there); Verification evidence already says it is delivered as a test (tests/test_independence.py).
+FINDING DER-05 [fixed]: Six headers (tables.py, report.py, draft.py, quotes.py, readers/table.py, inputs.py) got a Left out here line and a New here line. By name where the set is small (draft 12, inputs 4, readers/table 13), by count and family where it is large (tables.py 65 other definitions; report.py 53, ten of them in tables.py here; quotes.py 2 names plus 96 other definitions, the rest of slice 1's mapping stage). ledger.py was the seventh header the new rule found: 3 definitions (_LABEL_EDGE, _LABEL_CHARS, _SENTENCE_END) were left out and unnamed; added, and T02's two sentences now say seven, not four. The tool (tools/check_headers.py, before-copy in work/patches/fixd-F18/before) now refuses: a file that keeps under 90 percent of the origin's definitions and has no Left out line that accounts for the rest; an 'N other definitions' count that is not the true number; a New list 'every other definition' that holds a definition the origin has; 'New here: none' with an unnamed definition. 19 of 19 pairs of gate.sh: 0 problems (run with the same python and heavy tree as gate.sh).
+FINDING DER-08 [fixed]: Same Base paragraph sentence as NEW2-07: header files counted by the build, the 15 or so further test files said to carry none, rows counted only where a task says so. No per-file row counts were added for the near-identical test files (test_ledger, test_fence, test_reader_text): the brief's wording leaves them as they are, and the sentence now says so.
+--- tasks_touched
+  * T00
+  * T02
+  * T04
+  * T08
+  * T09
+  * T16
+  * T17
+  * T18
+  * T19
+  * T29
+  * T30
+  * T34
+  * T36
+--- sections_regenerated
+--- contract_changes
+--- final_json_notes
+  * No change of modifies_existing or depends_on is needed: no file is new and no file moved to another task.
+  * The writer_notes of final.json for T00, T02, T04 and T09 quote the line counts of errors.py (19), vocab.py (24), fence.py (56), repair.py (143), problems.py (50), blanks.py (31) and conftest.py (40) at the time they were written; each is now two lines longer. They are not printed in the document and were left as they are.
+--- cuts
+--- unverified
+  * The plan's gate (tools/gate.sh) and the replay were not run (the lead's). I ran what gate.sh runs for headers: tools/check_headers.py over its 19 pairs, same python (baseline2/venv) and same heavy tree (base/analyst-iv/src/analyst_iv): 0 problems for 19 of 19. The Kept whole test files conftest.py and blanks.py also give 0 problems; the three test headers have no pair in gate.sh and test_independence.py's header is prose that no tool reads.
+  * The line numbers in the headers are not checked by any tool: check_headers.py does not read slice 1's plan. I checked them once against the plan at d9a6907 (git show of the document), for all 21 blocks: each block's fenced text equals the heavy file byte for byte. The commit fixes them, so they cannot drift. That d9a6907 is reachable from the delivered branch was not checked here (this repository does hold the commit).
+  * The tool checks names and counts only. The words in brackets that say what the left-out definitions are (the readout of an A/B test, slice 1's mapping stage, ten of them are in tables.py here) are mine, read from the names; no tool compares them.
+  * 'About 15 further test files' is typed in the Base paragraph, not counted by the build. 15 is what I counted (a same-named test in a file of slice 1's tests at d9a6907); test_tables.py and test_premise.py take a few rows from slice 1's report and mapping tests and are not in the 15.
+  * No test of the package reads a header, and I added no test: the mutants of the header rules (8, all refused) are caught by tools/check_headers.py only. I did not append them to any work/Tnn/mutations.json or to status/Tnn.result.json: they are not changes to a task's code that a test refuses, and the Step 5 paragraphs and gap counts would read wrongly with them. Say if the lead wants them recorded.
+  * Recorded outputs made false: none (no test, count or command output of a section changed; the whole suite is unchanged at 4481 passed and the headers are comments). Sections that are earlier quotes of the six files (T08, T10, T12, T14, T16, T24, T25, T27 to T32) keep their older header text on purpose, true for their own era; T08, T16 and T17 prose were edited only for the tool sentence (T17 also for the new Left out and New lines).
+  * check_deps.py reports 40, the number known after chunk 4 (the 39 of the brief plus the verify_binding one): no new hit.
+  * The committed design (3, 'Origin named, not tracked', and the line that says a script in the gate checks the names listed as kept) is not contradicted: the tool still does that and now also checks the other lists; the headers say more than the design promises.
+  * The check_sections, stale_terms and lint checks were run after the section patches: 0 problems, 0 hits, lint PASS. section_state shows no latest-quote block differing from the sandbox for T00, T02, T04, T09, T17, T18, T19, T29, T30, T34, T36; the blocks that differ are superseded ones, as before.
+--- notes_for_later_tasks
+  * A derived file's header names its block by path and lines; those lines are fixed by commit d9a6907. A later change of one of these files must keep the lists true under tools/check_headers.py: with 'New here: every other definition' in draft.py, inputs.py, readers/table.py, report.py and tables.py, a definition that slice 1 also has and that was changed must be under Adapted here, and the Left out counts (tables.py 65, report.py 53, quotes.py 96) are the true number of definitions that no name of the header accounts for, so a name that moves between lists changes them.
+  * The change to tools/check_headers.py (a New 'every other definition' and 'none', an 'N other definitions' item under Left out, and the 90 percent rule) must be kept by anyone who replaces the tool; the before-copy is work/patches/fixd-F18/before/check_headers.py, and the 19-pair check is work/fixd-F18/pairs.sh.
+  * The Base paragraph now counts 'test support files' (3 after F2 deleted tests/schemas.py) from the build; the glossary row 'Plan tree' takes the commit from the same build mark. The whole-plan replay needs no re-recording for this group.
+  * The earlier-era quotes of tables.py, report.py, draft.py, cli.py, verify_claims.py and others keep their older headers (T08, T12, T14, T24 and so on); only the last quote of each file carries the new text, so check_sections --latest-per-file is the check that matters.
+--- files_changed
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/tools/check_headers.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/cli.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/draft.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/errors.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/fence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/figures.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/inputs.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/ledger.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/problems.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/quotes.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/table.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/readers/text.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/repair.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/report.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/tables.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_claims.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_evidence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/verify_figures.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/src/analyst_iv_diagnose/vocab.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/blanks.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/conftest.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sandbox2/analyst-iv-diagnose/tests/test_independence.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T00.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T02.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T04.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T08.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T09.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T16.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T17.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T18.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T19.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T29.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T30.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T34.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/sections/T36.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_front.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/parts_close.py
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/front-glossary.md
+  * /tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/assembly/templates/close-not-verified.md
+--- tests_added_or_changed
+--- mutations
+  * {"task": "T34", "change": "tables.py header: _withheld removed from the Adapted list (a changed shared definition no list names)", "caught_by": "tools/check_headers.py (the plan's gate; no test of the package reads a header)", "caught": true}
+  * {"task": "T34", "change": "tables.py header: the Left out here line deleted (13 percent of the origin's definitions kept)", "caught_by": "tools/check_headers.py: no Left out line below 90 percent", "caught": true}
+  * {"task": "T17", "change": "quotes.py header: '96 other definitions' changed to 95", "caught_by": "tools/check_headers.py: count is not the number of unaccounted definitions", "caught": true}
+  * {"task": "T17", "change": "quotes.py: a new definition added while the header says 'New here: none.'", "caught_by": "tools/check_headers.py: a definition no list names", "caught": true}
+  * {"task": "T34", "change": "report.py header: '53 other definitions' changed to 52", "caught_by": "tools/check_headers.py", "caught": true}
+  * {"task": "T36", "change": "draft.py header: _RULES removed from the Adapted list", "caught_by": "tools/check_headers.py via 'New here: every other definition'", "caught": true}
+  * {"task": "T02", "change": "readers/table.py header: _cells removed from the Left out list", "caught_by": "tools/check_headers.py: 90 percent rule, one definition not accounted for", "caught": true}
+  * {"task": "T02", "change": "inputs.py: a kept definition (_SPLIT) changed in the file (the rule from before this group)", "caught_by": "tools/check_headers.py: kept name differs", "caught": true}
+FAILED: []

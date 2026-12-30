@@ -1,4 +1,6 @@
-# Origin: slice 1's repair.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's repair.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/repair.py`, lines 6651 to 6794 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: MAX_FEEDBACK_LINES, AnswerError, RepairResult, _feedback_lines.
 # Adapted here: DEFAULT_MAX_REPAIRS (comment), Attempt, AttemptLog, run_with_repairs (a request has
 # a stage and no feedback argument; a response has no usage). New here: _with_feedback.

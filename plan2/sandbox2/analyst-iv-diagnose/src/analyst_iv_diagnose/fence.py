@@ -1,4 +1,6 @@
-# Origin: slice 1's fence.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's fence.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/fence.py`, lines 3930 to 3983 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept whole.
 """Untrusted text reaches a prompt only inside a block bound to its own digest.
 

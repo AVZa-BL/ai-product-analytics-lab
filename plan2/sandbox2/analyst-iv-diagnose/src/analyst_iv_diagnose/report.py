@@ -1,9 +1,15 @@
-# Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/report.py`, lines 29939 to 31131 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: Status, _section, ENTRY_TEXT_CHARS.
 # Adapted here: REPORT_VERSION, OUTPUT_NAMES, render_markdown, _headline, _inputs, _mapping,
 # _questions, _entry, _sentence, _sentences, _attempt_line, _provenance, _attempts_json,
-# _dropped_json, _gates_json, render_json, missing_blockers, write_outputs.
-# New here: _blocks, _gate_blocks, _write_part, _fell.
+# _dropped_json, _gates_json, render_json, missing_blockers, write_outputs, _CUT.
+# Left out here: 53 other definitions (ten of them are in `tables.py` here: the escaping of a text,
+# the word `withheld` with its reason and the lines of the sentences that are not supported; the
+# others are the readout of an A/B test: Referee's verdict, its effect notes, the ship wording and
+# the counts, which no module here holds).
+# New here: every other definition.
 """The report: diagnosis.md and diagnosis.json from one Diagnosis, the check of the final text and
 the files.
 

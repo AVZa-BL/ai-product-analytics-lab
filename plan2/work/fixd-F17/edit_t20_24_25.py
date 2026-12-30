@@ -1,0 +1,22 @@
+import sys
+sys.path.insert(0, "/tmp/claude-0/-home-user-ai-product-analytics-lab/0ab66a9e-9311-5230-8c4a-44bb110e8763/scratchpad/plan2/work/fixd-F17")
+from rep import rep
+T20 = [
+ ("of the 28 tests of `test_verify_claims.py`, 23 are new",
+  "of the 28 tests of `test_verify_claims.py`, 23 are new; slice 1's plan went on after the state that these tests come from (`d9a6907`) and its branch (`0f35ba6`) added 6 rows to its `test_verify_claims.py` (a flag named `roll_out`, in five states of its gates, and a name of one-letter parts in the gap of `roll ... out`) and 2 to its `test_verify.py` (the words that mix alphabets, listed twenty at most with the rest counted), which are carried as 4 rows and written with the file by T36, the last task to quote it (see Limits)"),
+ ("- The changes of Step 5 are hand-made and not exhaustive, and the rows that were cut were judged by those changes only.",
+  "- Slice 1's plan added 8 rows after the state these tests come from (its commits `e2646f1` and `3436a01`, from a mutation run of its own), and all 8 were read against the code of this package. The 6 rows of its `test_verify_claims.py` are carried as 2: the five states of its gates give one sentence five times and this package has no such gates, so the flag whose parts joined are a listed word is one row (`ca_used`, which `_unmarked` must not read as `caused`), and the name in the gap of a phrase is the other (`a_b`, which `_GAP` reads as one word). The 2 rows of its `test_verify.py` test a rule that is left out here, the words that mix alphabets, but they hold the boundary of the helper that lists the words of a rule, which stays (`_quoted`, nothing counted when none is left out and `and 1 more` for one), and are carried as 2 rows on `verify_claims.py`. Each of the 4 rows refuses a change that the earlier rows pass (`_unmarked` joining the parts of a name, `_GAP` reading `a_b` as two words, and `_quoted` counting a rest of 0 or only a rest above 1); the file holds them from T36, which quotes it last, and the whole of the 8 is carried: none is left out.\n- The changes of Step 5 are hand-made and not exhaustive, and the rows that were cut were judged by those changes only."),
+]
+T24 = [
+ ("- The changes of Step 5 are hand-made and not exhaustive.",
+  "- Slice 1's plan added 8 rows and changed 5 assertions of its `test_report.py` after the state these tests come from (its commits `e2646f1` and `3436a01`, from a mutation run of its own). All were read and none is carried: they test what this package's report has no code for, the table of the Referee effects and its counts, the image of a figure and the cut of an entry around a figure, which is the only one of the three with a counterpart (`_entry` here cuts a cited entry at `ENTRY_TEXT_CHARS`, 300 characters, with no figure to keep, and `test_the_text_of_a_cited_entry_is_cut_at_300_characters` of `tests/test_report_sections.py` tests the cut).\n- The changes of Step 5 are hand-made and not exhaustive."),
+]
+T25 = [
+ ("of the 5 tests of `tests/test_verify.py`, 2 are new (the order of the checks and the conditions on the kept report).",
+  "of the 5 tests of `tests/test_verify.py`, 2 are new (the order of the checks and the conditions on the kept report); slice 1's plan went on after the state that these tests come from (`d9a6907`) and its branch (`0f35ba6`) added 2 rows to its `test_verify.py` (the words that mix alphabets, listed twenty at most with the rest counted), which are not carried here (see Limits)."),
+ ("- The changes of Step 5 are hand-made and not exhaustive, and the two tests left out after the review",
+  "- Slice 1's plan added 2 rows to its `test_verify.py` after the state these tests come from (its commit `e2646f1`). They test the rule of the words that mix alphabets, which this package leaves out, through the check that composes the rules, so no row of this file has a subject for them; the boundary they hold is that of the helper that lists the words of a rule, which stays in `verify_claims.py` and is carried as 2 rows of `tests/test_verify_claims.py` (T20, written by T36). The slice 1 rows of the other files that it added in the same run are counted under T07, T09, T18, T19, T20 and T24.\n- The changes of Step 5 are hand-made and not exhaustive, and the two tests left out after the review"),
+]
+rep("T20.tpl.md", T20); rep("T20.md", T20)
+rep("T24.tpl.md", T24); rep("T24.md", T24)
+rep("T25.tpl.md", T25); rep("T25.md", T25)

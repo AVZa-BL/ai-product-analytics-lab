@@ -1,0 +1,128 @@
+{
+ "src/analyst_iv/cli.py": {
+  "marker": 41501,
+  "first": 41503,
+  "last": 41674,
+  "equal": true
+ },
+ "src/analyst_iv/draft.py": {
+  "marker": 16713,
+  "first": 16715,
+  "last": 17158,
+  "equal": true
+ },
+ "src/analyst_iv/errors.py": {
+  "marker": 315,
+  "first": 317,
+  "last": 333,
+  "equal": true
+ },
+ "src/analyst_iv/fence.py": {
+  "marker": 3928,
+  "first": 3930,
+  "last": 3983,
+  "equal": true
+ },
+ "src/analyst_iv/figures.py": {
+  "marker": 1909,
+  "first": 1911,
+  "last": 2604,
+  "equal": true
+ },
+ "src/analyst_iv/inputs.py": {
+  "marker": 17979,
+  "first": 17981,
+  "last": 18217,
+  "equal": true
+ },
+ "src/analyst_iv/ledger.py": {
+  "marker": 2895,
+  "first": 2897,
+  "last": 3095,
+  "equal": true
+ },
+ "src/analyst_iv/problems.py": {
+  "marker": 6586,
+  "first": 6588,
+  "last": 6646,
+  "equal": true
+ },
+ "src/analyst_iv/mapping.py": {
+  "marker": 25732,
+  "first": 25734,
+  "last": 27053,
+  "equal": true
+ },
+ "src/analyst_iv/readers/csv.py": {
+  "marker": 7472,
+  "first": 7474,
+  "last": 7730,
+  "equal": true
+ },
+ "src/analyst_iv/readers/text.py": {
+  "marker": 7376,
+  "first": 7378,
+  "last": 7469,
+  "equal": true
+ },
+ "src/analyst_iv/repair.py": {
+  "marker": 6649,
+  "first": 6651,
+  "last": 6794,
+  "equal": true
+ },
+ "src/analyst_iv/report.py": {
+  "marker": 29937,
+  "first": 29939,
+  "last": 31131,
+  "equal": true
+ },
+ "src/analyst_iv/verify.py": {
+  "marker": 31903,
+  "first": 31905,
+  "last": 31991,
+  "equal": true
+ },
+ "src/analyst_iv/verify_claims.py": {
+  "marker": 21756,
+  "first": 21758,
+  "last": 22557,
+  "equal": true
+ },
+ "src/analyst_iv/verify_evidence.py": {
+  "marker": 17161,
+  "first": 17163,
+  "last": 17343,
+  "equal": true
+ },
+ "src/analyst_iv/verify_figures.py": {
+  "marker": 19425,
+  "first": 19427,
+  "last": 19773,
+  "equal": true
+ },
+ "src/analyst_iv/vocab.py": {
+  "marker": 336,
+  "first": 338,
+  "last": 359,
+  "equal": true
+ },
+ "tests/blanks.py": {
+  "marker": 761,
+  "first": 763,
+  "last": 791,
+  "equal": true
+ },
+ "tests/conftest.py": {
+  "marker": 485,
+  "first": 487,
+  "last": 524,
+  "equal": true
+ },
+ "tests/test_independence.py": {
+  "marker": 527,
+  "first": 529,
+  "last": 682,
+  "equal": true
+ }
+}

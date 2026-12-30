@@ -1,4 +1,6 @@
-# Origin: slice 1's verify_figures.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's verify_figures.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/src/analyst_iv/verify_figures.py`, lines 19427 to 19773 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _NAMED, MAX_FIGURES, _LEVEL, Source, Held, Refusal, Keyed, _ABOUT,
 # _UNIT_ADVICE, _same_hedge, _written, _listed, _way.
 # Adapted here: _near_miss (the advice for a sign), check_figures (codes D2, D3 and D4, the

@@ -13,7 +13,7 @@
   "analyst-iv-diagnose/tests/test_verify_evidence.py",
   "analyst-iv-diagnose/tests/data/rules/evidence.json"
  ],
- "collected_tests": 59,
+ "collected_tests": 61,
  "examples_passing": 4,
  "red_confirmed": true,
  "green": true,
@@ -354,6 +354,16 @@
    "change": "the 500 goes to a `coincides` sentence that holds the frame F4 (`is one of N listed events`) only, as the contract reads it",
    "caught_by": "tests/test_verify_evidence.py::test_D1_the_text_is_at_most_the_cap_of_its_sentence[a-coincides-sentence]",
    "caught": true
+  },
+  {
+   "change": "verify_evidence.py: `_ids` counts the rest of the repeated ids when none is left out (`rest >= 0` for `rest > 0`)",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[20-E1019]",
+   "caught": true
+  },
+  {
+   "change": "verify_evidence.py: `_ids` counts the rest of the repeated ids only when more than one is left out (`rest > 1` for `rest > 0`)",
+   "caught_by": "tests/test_verify_evidence.py::test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out[21-E1019 and 1 more]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -384,7 +394,8 @@
   "Ledger recipes do not recompute gate entries: edit them with an explicit put. Data recipes noretention, daypair, retention6w and campaign_logged are built and tested by no test; the first task that uses each tests it.",
   "The harness's PremiseQuotes gives paragraph 2 to all five quotes; nothing reads paragraph_of yet, so the first task that does should check the number against the case's brief.",
   "check_evidence reads sentence.cites as written (repeats and a list over sixteen are its faults); every other rule reads distinct_cites. Its messages start with the Fail phrases of contract 8.1 and cap with first_lines (20 lines).",
-  "The fixture of the case takes 15-25 s once per test process; fixtures are cached per name, so a test file should not build more fixtures than it needs."
+  "The fixture of the case takes 15-25 s once per test process; fixtures are cached per name, so a test file should not build more fixtures than it needs.",
+  "test_verify_evidence.py holds 40 rows: the 2 rows that slice 1's plan added after the state these tests come from (the listing of the repeated ids at 20 and at 21) are carried; no later row of that file is left out."
  ],
  "unverified": [
   "No model and no network: every sentence is typed by hand; how a model uses the cap and the cites is shown by no test.",

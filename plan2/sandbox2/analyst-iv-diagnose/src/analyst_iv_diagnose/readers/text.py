@@ -1,4 +1,6 @@
-# Origin: slice 1's readers/text.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's readers/text.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/src/analyst_iv/readers/text.py`, lines 7378 to 7469 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _NO_BREAK_SPACES, _BLANK_LINE, clean_text.
 # Adapted here: decode_text, read_text (a paragraph is not typed with a value and a unit, and the
 # facts are not counted here).

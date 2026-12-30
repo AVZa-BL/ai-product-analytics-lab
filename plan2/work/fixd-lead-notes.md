@@ -1,8 +1,8 @@
 # What earlier fix groups changed (the lead keeps this current; read it first)
 
-State after chunk 4 (groups F1 to F15), whole suite 4,429 tests, ruff clean, assemble exit 0 (gate result of chunk 4 is
+State after chunk 5 (groups F1 to F18), whole suite 4,481 tests, ruff clean, assemble exit 0 (gate result of chunk 5 is
 in the handover). The first part below is chunk 1; the section 'Chunk 2' lists what F4 to F7 changed, 'Chunk 3' what F8 to F11
-changed and 'Chunk 4' what F12 to F15 changed.
+changed, 'Chunk 4' what F12 to F15 changed and 'Chunk 5' what F16 to F18 changed.
 
 ## Code and test files (sandbox2/analyst-iv-diagnose)
 
@@ -143,3 +143,39 @@ from T04 on; T02 and T05 `N passed` lines.
   reading is refinement 21).
 - Recorded outputs that chunk 4 made false (the final replay re-records them): T02 Step 4 (`72 passed`; its five files collect 96), whole-suite counts quoted from T04
   on (4,429 now), the README line `4,136 tests pass` (F19 removes it).
+
+## Chunk 5 (F16 to F18): what changed
+
+- F16 (COV-01, DER-03, DER-04; `tests/test_independence.py`, README, T00, T37): the test now collects every name imported from `analyst_iv` by every `.py` file of
+  `src` and `tests` (`ast.walk`: a lazy import, a star import and `import analyst_iv.x` count) as `module.name` and refuses any that is not one of the nine
+  (`SLICE_1_NAMES`; a task that imports another name changes `SLICE_1_NAMES`, and `IMPORTED` if it loads another module, in the same step). The lab's name is a
+  case-insensitive pattern (`analytics`, one of space, underscore or hyphen or nothing, `lab`) and is searched in every file under `tests/` except `__pycache__`
+  (`files_under`; the compiled files hold the checkout path). Reach stated in T00, the file docstring, the README and the not-verified bullet: static imports and
+  text only; `importlib`, `__import__` and names built from strings are not seen; `import anthropic` in the package's own modules is refused by no scan. T37 check 1
+  is unchanged (it reads `src` only because the test covers `src` and `tests`; its Guards cell, Why paragraph and Limits bullet are corrected). The origin-header
+  script of the design cannot be delivered (the origin tree is not in the repository), so refinement 22 records it (`final.json` `spec_refinements` has 22 entries;
+  `refinements()` in `parts_close.py` has the 22nd); the owner box (`_base_paragraph`), the not-verified bullet and the gate text say that source headers are
+  checked by a tool of the plan while the plan is built, the test headers by no tool. T00 patched by hand (plain Markdown), T37 re-expanded (safe).
+- F17 (DER-02; tests only, `tests/test_figures.py`, `tests/test_verify_claims.py`, `tests/test_verify_evidence.py`): slice 1's plan changed seven of its test blocks
+  after `d9a6907` (checked: every source block is the same at the branch head). Of the 65 rows it added, 45 are carried and 20 are not (report 8 rows and 5 assertions,
+  gates 2, counts 9 have no code here; one figures row is equivalent). The sandbox gains 41 rows: figures +35 (27 `next-to-U+XXXX` rows that each refuse one widening of
+  a range of `figures.is_blank`, the old file refused none; 7 more widenings change nothing), verify_claims +4, verify_evidence +2. The rows come from the `unicodedata`
+  of Python 3.12. T18, T19, T20, T24, T25 (unsafe) patched by hand in the fenced bodies, prose in both `.md` and `.tpl.md`; T36 re-expanded.
+- F18 (NEWC1-03, NEW2-03, NEW2-07, NEW2-08, DER-05, DER-08; headers, `tools/check_headers.py`, T00, T02, T04, T08, T09, T16, T17, T18, T19, T29, T30, T34, T36, front
+  glossary, Base paragraph): each of the 22 derived files names the block and the lines of its fenced text in slice 1's plan at `d9a6907` (checked again for all 22 by
+  `work/check_origin_lines.py`; the commit is an ancestor of `main-88v6ax` and NOT of `origin/main`, so the branch must keep that history). Glossary row `Plan tree`. The
+  tool now also checks that `New here: every other definition` holds no definition of the origin, that an `N other definitions` count is the true number, that a file
+  keeping under 90 percent of the origin's definitions has a `Left out here` line, and that `New here: none` means none; that found `draft._FIELDS`, `draft._RULES`,
+  `report._CUT`, `tables._withheld` (now Adapted) and three definitions of `ledger.py` left out and unnamed. The Base paragraph counts 19 files with a header and 3 test
+  support files, and says about 15 further test files carry none (typed, counted once by the fixer). No test, count or output changed.
+- Test counts: 4,481 (4,429 + F16 11 + F17 41; F18 none). Per file: test_independence +11, test_figures +35, test_verify_claims +4, test_verify_evidence +2.
+- Contract: item 25 has sub-items (q) the independence of the project and the scripts of the design, (r) slice 1's later guards, (s) the origin headers (the script
+  `work/add_item25_chunk5.py`). No section-14 item was added.
+- `final.json`: nothing to change by hand (F16 wrote refinement 22); `modifies_existing` vs the quotes of every section compared by `work/check_modifies.py`: 0 problems.
+- Open owner-question candidates from chunk 5 (to write in R4c): whether the design's sentences about scripts (lines 37, 56, 162) stay or are reworded to say test and
+  plan-only tool (F16, refinement 22 states the plan's default); whether the origin tree of slice 1 should be committed so that the header script can be delivered.
+- Recorded outputs that chunk 5 made false (the final replay re-records them): T00 Step 4 (`27 passed`, its 27-dot line; now 38) and the T00 record `unverified[0]`;
+  T18 Step 4 (61) and T19 Step 4 (692) were computed by the fixer from row counts, not run on the era trees; whole-suite counts quoted from T04 on (4,481); the README
+  line `4,136 tests pass` (F19 removes it).
+- Stale items the F16 fixer saw and did not touch (F23 or the final pass may take them): the not-verified bullet still says `add a test that makes the checker of
+  tests/schemas.py report a problem` although F2 deleted that file; `status/T00.result.json` `unverified[4]` says the nine modules load (`IMPORTED` lists one).

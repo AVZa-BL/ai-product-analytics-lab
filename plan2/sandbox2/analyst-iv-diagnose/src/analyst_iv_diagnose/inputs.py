@@ -1,6 +1,11 @@
-# Origin: slice 1's inputs.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's inputs.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/inputs.py`, lines 17981 to 18217 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _SPLIT, _FORGEABLE, _NOT_TEXT, _File, _cannot_read.
 # Adapted here: Kind, SUFFIX_KINDS, _LIMITS, Inputs, _load, _load_one, read_inputs.
+# Left out here: _MAX_CHARACTERS, _MAX_IMAGES, _SMALLER, _check_amount (slice 1's caps on the facts,
+# the characters and the pictures of one run, and its advice for a picture that is too large).
+# New here: every other definition.
 """The door: every file is checked and read before any model call; all or nothing.
 
 The CSV roles arrive as tables; the typed reading of the header and the tables is the pipeline's.

@@ -1,4 +1,6 @@
-# Origin: slice 1's problems.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's problems.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/problems.py`, lines 6588 to 6646 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: Problem, Question, QuestionKind.
 # Left out here: Registered (no module of slice 2 reads it).
 """The records that say what is wrong with a model answer and what must be asked.

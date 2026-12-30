@@ -1,4 +1,6 @@
-# Origin: slice 1's verify_claims.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's verify_claims.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/src/analyst_iv/verify_claims.py`, lines 21758 to 22557 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _BETWEEN_WORDS, _GAP, _phrase, _alternatives, _pattern, _HYPHENS, _SAME,
 # _CAPITAL_LOOK_ALIKES, _CAPITALS, _SYMBOL_LETTER, _DRAWN_AS, _normal, _lowered, _MARKS, _unmarked,
 # _plain, _quoted.

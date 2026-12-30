@@ -1,9 +1,15 @@
-# Origin: slice 1's draft.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's draft.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/draft.py`, lines 16715 to 17158 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: MAX_PROBLEM_LINES, _enum, DraftReport, Dropped, more_lines, first_lines,
 # _one_of.
 # Adapted here: SECTIONS, _NONE, draft_schema, Sentence, _sentence, parse_report, check_sizes,
-# _SYSTEM, build_request.
-# New here: ACT_MARKERS.
+# _SYSTEM, build_request, _FIELDS, _RULES.
+# Left out here: Section, Label, LABELS, Claim, CLAIMS, MAX_SENTENCES, MAX_SENTENCE_CHARS,
+# MAX_CITES, _fields, DRAFT_SCHEMA, _estimate_lines, _gate_lines (the sections, labels and claims of
+# slice 1's readout; its three caps, which `parameters.py` holds here; the schema of every action;
+# and its prompt blocks on the estimate and on the gates).
+# New here: every other definition.
 """The typed sentence, the closed sets of a run and the draft prompt.
 
 A sentence has fourteen fields, every one required, with `none` where a field is unused (the API

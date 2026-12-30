@@ -11,7 +11,7 @@
   "analyst-iv-diagnose/tests/test_verify_figures.py",
   "analyst-iv-diagnose/tests/data/rules/figures.json"
  ],
- "collected_tests": 674,
+ "collected_tests": 709,
  "examples_passing": 18,
  "red_confirmed": true,
  "green": true,
@@ -617,6 +617,181 @@
    "change": "figures.py: scan_dates reads no date written with dots",
    "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
    "caught": true
+  },
+  {
+   "change": "figures.py: `_decimals_of` counts the exponent of a quotient that Python prints with an exponent as decimals (`abs(exponent)` for `max(-exponent, 0)`)",
+   "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-quotient-that-python-prints-with-an-exponent-has-no-decimals]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: `_within_the_limit` writes a decimal reference of zeros only with no digit (`digits` for `digits or '0'`)",
+   "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the row of 5,000 zeros)",
+   "caught": true
+  },
+  {
+   "change": "figures.py: `_within_the_limit` writes U+FFFD for a decimal reference of 7 digits (`> 6` for `> 7`)",
+   "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the row of 5,000 nines and `&#1114109;`)",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a number with an exponent and a size word (`1.5e3 million`) is read as a figure (the nan guard of the size is dropped)",
+   "caught_by": "tests/test_figures.py::test_digits_that_are_no_number_are_kept_whole_and_match_nothing[1.5e3 million]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: `_as_fraction` writes one decimal more than the percentage (`+ 3` for `+ 2`)",
+   "caught_by": "tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[0.40 pp-a lift of 0.4 pp-None-None-False]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a cell with a hyphen-minus (`-5`) is no negative number (the sign is read only when it is U+2212)",
+   "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[-5-expected4]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a cell of 80 digits is text (`<` for `<=` the longest number)",
+   "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[11111111111111111111111111111111111111111111111111111111111111111111111111111111-expected17]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: a letter between digits (`24X7`) is read as a number format (`A-Z` added to the class of `_NUMBERISH`)",
+   "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[24X7-expected13]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x00AD, 0x00AD)` of `is_blank` is widened to `(0x00AC, 0x00AD)`, which takes in U+00AC",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AC]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x00AD, 0x00AD)` of `is_blank` is widened to `(0x00AD, 0x00AE)`, which takes in U+00AE",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AE]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x034F, 0x034F)` of `is_blank` is widened to `(0x034E, 0x034F)`, which takes in U+034E",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+034E]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x034F, 0x034F)` of `is_blank` is widened to `(0x034F, 0x0350)`, which takes in U+0350",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+0350]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x061C, 0x061C)` of `is_blank` is widened to `(0x061B, 0x061C)`, which takes in U+061B",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061B]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x061C, 0x061C)` of `is_blank` is widened to `(0x061C, 0x061D)`, which takes in U+061D",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061D]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x115F, 0x1160)` of `is_blank` is widened to `(0x115E, 0x1160)`, which takes in U+115E",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+115E]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x115F, 0x1160)` of `is_blank` is widened to `(0x115F, 0x1161)`, which takes in U+1161",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1161]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x17B4, 0x17B5)` of `is_blank` is widened to `(0x17B3, 0x17B5)`, which takes in U+17B3",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B3]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x17B4, 0x17B5)` of `is_blank` is widened to `(0x17B4, 0x17B6)`, which takes in U+17B6",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B6]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x180B, 0x180F)` of `is_blank` is widened to `(0x180A, 0x180F)`, which takes in U+180A",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+180A]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x180B, 0x180F)` of `is_blank` is widened to `(0x180B, 0x1810)`, which takes in U+1810",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1810]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x200B, 0x200F)` of `is_blank` is widened to `(0x200A, 0x200F)`, which takes in U+200A",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+200A]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x200B, 0x200F)` of `is_blank` is widened to `(0x200B, 0x2010)`, which takes in U+2010",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2010]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x202A, 0x202E)` of `is_blank` is widened to `(0x2029, 0x202E)`, which takes in U+2029",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2029]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x202A, 0x202E)` of `is_blank` is widened to `(0x202A, 0x202F)`, which takes in U+202F",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+202F]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x2060, 0x206F)` of `is_blank` is widened to `(0x205F, 0x206F)`, which takes in U+205F",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+205F]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x2060, 0x206F)` of `is_blank` is widened to `(0x2060, 0x2070)`, which takes in U+2070",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2070]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x3164, 0x3164)` of `is_blank` is widened to `(0x3163, 0x3164)`, which takes in U+3163",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3163]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x3164, 0x3164)` of `is_blank` is widened to `(0x3164, 0x3165)`, which takes in U+3165",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3165]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0xFE00, 0xFE0F)` of `is_blank` is widened to `(0xFDFF, 0xFE0F)`, which takes in U+FDFF",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FDFF]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0xFE00, 0xFE0F)` of `is_blank` is widened to `(0xFE00, 0xFE10)`, which takes in U+FE10",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FE10]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0xFFA0, 0xFFA0)` of `is_blank` is widened to `(0xFF9F, 0xFFA0)`, which takes in U+FF9F",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FF9F]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0xFFA0, 0xFFA0)` of `is_blank` is widened to `(0xFFA0, 0xFFA1)`, which takes in U+FFA1",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FFA1]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x1BCA0, 0x1BCA3)` of `is_blank` is widened to `(0x1BC9F, 0x1BCA3)`, which takes in U+1BC9F",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1BC9F]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x1D173, 0x1D17A)` of `is_blank` is widened to `(0x1D172, 0x1D17A)`, which takes in U+1D172",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D172]",
+   "caught": true
+  },
+  {
+   "change": "figures.py: the range `(0x1D173, 0x1D17A)` of `is_blank` is widened to `(0x1D173, 0x1D17B)`, which takes in U+1D17B",
+   "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D17B]",
+   "caught": true
   }
  ],
  "cuts": [
@@ -626,7 +801,8 @@
   "Contract rows not added to figures.json: D2 names, interval, age and counts (8 rows) wait for entries that no task has written yet or for a fixture with a players file; the second Pass of D3 and the D8 Fail wait for the words check.",
   "tests/test_verify_figures.py: 112 of the 126 rows of test_D2_a_character_that_draws_as_nothing_is_read_as_nothing_and_as_a_space (slice 1's grid of 18 blank characters in 7 places), cut after the review of the cut line to 2 characters, a zero-width space and the Braille blank (the one character with a branch of its own in figures.py), 14 rows. Evidence: tests/test_figures.py holds all 18 characters, and each of them made non-blank alone fails 1 to 6 of its rows (work/fixcut-G4/perchar_cut.out), so the 16 characters cut gave the grid 4 or 5 rows each (none for U+3164 and U+FFA0, which NFKC folds into U+1160) that those rows already gave (work/fixcut-G4/perchar_full.out); six hand-made changes of figures.py and verify_figures.py (the last six mutations) are each refused with the 14-row grid, the two that make one of the kept characters non-blank by 4 grid rows each and the two that read a text in one way only by 10 each.",
   "tests/test_figures.py: the row of a hexadecimal reference of 5,000 digits of test_a_character_reference_is_written_out_however_many_digits_it_has: html.unescape has no limit for a hexadecimal reference, so the row never reaches the fallback that the decimal rows reach; with the fallback left out the three decimal rows fail and this row passes, and the line and branch coverage of figures.py is the same with and without it",
-  "figures.json, test_verify_figures.py (review of the figure scan): the row of the rules for 01.01.2025, two sentences with other words in front of `down` (`came out`, a colon) and a footnote marker `[1]` named as one were not added or were taken out again. Evidence: each runs a pattern that a row which stays runs, and each of the 25 changes to the dotted dates, to the words read after a figure and to the advice for a sign (11 in figures.py, 14 in verify_figures.py) is refused by a row that stays; four changes to the branch that named a footnote marker survived, so the branch was cut."
+  "figures.json, test_verify_figures.py (review of the figure scan): the row of the rules for 01.01.2025, two sentences with other words in front of `down` (`came out`, a colon) and a footnote marker `[1]` named as one were not added or were taken out again. Evidence: each runs a pattern that a row which stays runs, and each of the 25 changes to the dotted dates, to the words read after a figure and to the advice for a sign (11 in figures.py, 14 in verify_figures.py) is refused by a row that stays; four changes to the branch that named a footnote marker survived, so the branch was cut.",
+  "tests/test_figures.py: of the 36 rows that slice 1's plan added after the tests of this task were taken from it (commit e2646f1), 35 are carried and one is not: next-to-U+FFF9, a format character next to the range that ends at U+FFF8. It is blank through its category whatever the ranges hold, so the change that widens the range to it changes nothing, and the row of a format character outside the ranges keeps the category rule (removing it is refused by that row). Of the 34 changes that widen a range by one code point, 27 are refused each by the row of the character they add and 7 change nothing (six unassigned code points and U+FFF9)."
  ],
  "contract_changes": [],
  "deviations_from_task": [
@@ -650,14 +826,15 @@
   "Entries with value None (paragraphs) hold figures as written (unsigned, positive); a quotation of the brief in a premise sentence is exempt only when it is verbatim, at least MIN_QUOTE_CHARS (8) characters after strip, and the paragraph is cited.",
   "A rule row is a Fail when startswith(f'{code} {message}') of the row's why: D2 messages start direction:, period token:, figure:, no figure:, spelled quantity:; D3 parsed entry outside the premise:; D4 hedge:.",
   "Chat rename after a fully successful task: `✅ [done] <original title>`; a subagent has no session-title tool, so the parent does it (or tells the user to run /rename).",
-  "verify_claims.py is unchanged by the figure-scan fix: it defers each word of verify_figures._DIRECTION that stands beside an unsigned figure to D2, and D2 now reads `up` and `down` on both sides of the figure, so the deferral holds in both places and a word is told once."
+  "verify_claims.py is unchanged by the figure-scan fix: it defers each word of verify_figures._DIRECTION that stands beside an unsigned figure to D2, and D2 now reads `up` and `down` on both sides of the figure, so the deferral holds in both places and a word is told once.",
+  "test_figures.py holds 512 rows: the 477 of the earlier state and the 35 that slice 1's plan added later; each kills a change of figures.py that the 477 let pass. T19 is the last task to quote figures.py and test_figures.py."
  ],
  "unverified": [
   "No real model call: every sentence is typed by hand; how a model words figures against this check is shown by no test.",
   "Event-name masking has not been run against the change-log entries of a run (they do not exist yet); only against hand-typed events in the contract form.",
   "A positive level entry quoted as 'below 5%' is refused as a direction and as a hedge (literal reading); no test says whether a real report writes that. `up` and `down` after a figure are read the same way: `5.1% down from 7.0%` with no comma is a fall of 5.1.",
   "Of the contract's 165 example sentences 18 run (4 of Check 1 and 14 of D2 to D4) and 1 of the 9 battery rows (S7); 8 rows of D2 and 2 of D3/D8 wait for entries or the words check.",
-  "A Word-authored brief and the case's change log are not used; the 101 mutations are hand-made and not exhaustive.",
+  "A Word-authored brief and the case's change log are not used; the 155 mutations are hand-made and not exhaustive.",
   "The row accounting against slice 1's files was computed by comparing parameter values and test bodies, not by reading each row.",
   "The 14-row grid of blank characters sees a character that is blank only through figures.is_blank; a break that made one character blank only where it stands in a place of a sentence is not tried, and no code path does that. No coverage tool is installed in the sandbox, so the cut is shown by changes and by the per-character breaks of is_blank, not by line coverage."
  ]

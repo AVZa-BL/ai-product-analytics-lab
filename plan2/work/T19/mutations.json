@@ -598,5 +598,180 @@
   "change": "figures.py: scan_dates reads no date written with dots",
   "caught_by": "tests/test_figures.py::test_a_date_written_with_dots_is_a_date_and_any_other_dotted_chain_is_a_version[the week that began on 23.11.2026.-days0]",
   "caught": true
+ },
+ {
+  "change": "figures.py: `_decimals_of` counts the exponent of a quotient that Python prints with an exponent as decimals (`abs(exponent)` for `max(-exponent, 0)`)",
+  "caught_by": "tests/test_figures.py::test_scan_reads_each_number_as_it_is_written[a-quotient-that-python-prints-with-an-exponent-has-no-decimals]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: `_within_the_limit` writes a decimal reference of zeros only with no digit (`digits` for `digits or '0'`)",
+  "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the row of 5,000 zeros)",
+  "caught": true
+ },
+ {
+  "change": "figures.py: `_within_the_limit` writes U+FFFD for a decimal reference of 7 digits (`> 6` for `> 7`)",
+  "caught_by": "tests/test_figures.py::test_a_character_reference_is_written_out_however_many_digits_it_has (the row of 5,000 nines and `&#1114109;`)",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a number with an exponent and a size word (`1.5e3 million`) is read as a figure (the nan guard of the size is dropped)",
+  "caught_by": "tests/test_figures.py::test_digits_that_are_no_number_are_kept_whole_and_match_nothing[1.5e3 million]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: `_as_fraction` writes one decimal more than the percentage (`+ 3` for `+ 2`)",
+  "caught_by": "tests/test_figures.py::test_a_sentence_figure_matches_an_entry_only_at_the_rounding_it_states[0.40 pp-a lift of 0.4 pp-None-None-False]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a cell with a hyphen-minus (`-5`) is no negative number (the sign is read only when it is U+2212)",
+  "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[-5-expected4]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a cell of 80 digits is text (`<` for `<=` the longest number)",
+  "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[11111111111111111111111111111111111111111111111111111111111111111111111111111111-expected17]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: a letter between digits (`24X7`) is read as a number format (`A-Z` added to the class of `_NUMBERISH`)",
+  "caught_by": "tests/test_figures.py::test_a_cell_is_read_as_one_number_or_kept_as_text[24X7-expected13]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x00AD, 0x00AD)` of `is_blank` is widened to `(0x00AC, 0x00AD)`, which takes in U+00AC",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AC]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x00AD, 0x00AD)` of `is_blank` is widened to `(0x00AD, 0x00AE)`, which takes in U+00AE",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+00AE]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x034F, 0x034F)` of `is_blank` is widened to `(0x034E, 0x034F)`, which takes in U+034E",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+034E]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x034F, 0x034F)` of `is_blank` is widened to `(0x034F, 0x0350)`, which takes in U+0350",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+0350]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x061C, 0x061C)` of `is_blank` is widened to `(0x061B, 0x061C)`, which takes in U+061B",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061B]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x061C, 0x061C)` of `is_blank` is widened to `(0x061C, 0x061D)`, which takes in U+061D",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+061D]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x115F, 0x1160)` of `is_blank` is widened to `(0x115E, 0x1160)`, which takes in U+115E",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+115E]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x115F, 0x1160)` of `is_blank` is widened to `(0x115F, 0x1161)`, which takes in U+1161",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1161]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x17B4, 0x17B5)` of `is_blank` is widened to `(0x17B3, 0x17B5)`, which takes in U+17B3",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B3]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x17B4, 0x17B5)` of `is_blank` is widened to `(0x17B4, 0x17B6)`, which takes in U+17B6",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+17B6]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x180B, 0x180F)` of `is_blank` is widened to `(0x180A, 0x180F)`, which takes in U+180A",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+180A]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x180B, 0x180F)` of `is_blank` is widened to `(0x180B, 0x1810)`, which takes in U+1810",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1810]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x200B, 0x200F)` of `is_blank` is widened to `(0x200A, 0x200F)`, which takes in U+200A",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+200A]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x200B, 0x200F)` of `is_blank` is widened to `(0x200B, 0x2010)`, which takes in U+2010",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2010]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x202A, 0x202E)` of `is_blank` is widened to `(0x2029, 0x202E)`, which takes in U+2029",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2029]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x202A, 0x202E)` of `is_blank` is widened to `(0x202A, 0x202F)`, which takes in U+202F",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+202F]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x2060, 0x206F)` of `is_blank` is widened to `(0x205F, 0x206F)`, which takes in U+205F",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+205F]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x2060, 0x206F)` of `is_blank` is widened to `(0x2060, 0x2070)`, which takes in U+2070",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+2070]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x3164, 0x3164)` of `is_blank` is widened to `(0x3163, 0x3164)`, which takes in U+3163",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3163]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x3164, 0x3164)` of `is_blank` is widened to `(0x3164, 0x3165)`, which takes in U+3165",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+3165]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0xFE00, 0xFE0F)` of `is_blank` is widened to `(0xFDFF, 0xFE0F)`, which takes in U+FDFF",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FDFF]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0xFE00, 0xFE0F)` of `is_blank` is widened to `(0xFE00, 0xFE10)`, which takes in U+FE10",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FE10]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0xFFA0, 0xFFA0)` of `is_blank` is widened to `(0xFF9F, 0xFFA0)`, which takes in U+FF9F",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FF9F]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0xFFA0, 0xFFA0)` of `is_blank` is widened to `(0xFFA0, 0xFFA1)`, which takes in U+FFA1",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+FFA1]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x1BCA0, 0x1BCA3)` of `is_blank` is widened to `(0x1BC9F, 0x1BCA3)`, which takes in U+1BC9F",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1BC9F]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x1D173, 0x1D17A)` of `is_blank` is widened to `(0x1D172, 0x1D17A)`, which takes in U+1D172",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D172]",
+  "caught": true
+ },
+ {
+  "change": "figures.py: the range `(0x1D173, 0x1D17A)` of `is_blank` is widened to `(0x1D173, 0x1D17B)`, which takes in U+1D17B",
+  "caught_by": "tests/test_figures.py::test_a_character_is_blank_when_it_draws_as_nothing_or_as_a_blank[next-to-U+1D17B]",
+  "caught": true
  }
 ]

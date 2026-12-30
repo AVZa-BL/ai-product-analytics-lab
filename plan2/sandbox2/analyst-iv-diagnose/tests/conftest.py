@@ -1,4 +1,6 @@
-# Origin: slice 1's tests/conftest.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's tests/conftest.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/tests/conftest.py`, lines 487 to 524 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept whole.
 """Fixtures shared by the Analyst's IV test modules."""
 

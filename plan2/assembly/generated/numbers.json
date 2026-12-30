@@ -562,14 +562,14 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 4429
+    "value": 4481
   },
   "gate_seconds": {
     "how": "pytest line of the newest gate output",
     "parts": [
       "60-evidence"
     ],
-    "value": 136.03
+    "value": 172.51
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -1084,14 +1084,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 65
+    "value": 67
   },
   "mut_t18_tried": {
     "how": "entries of work/T18/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 67
+    "value": 69
   },
   "mut_t19_not": {
     "how": "entries of work/T19/mutations.json with caught false",
@@ -1105,14 +1105,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 120
+    "value": 155
   },
   "mut_t19_tried": {
     "how": "entries of work/T19/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 120
+    "value": 155
   },
   "mut_t20_not": {
     "how": "entries of work/T20/mutations.json with caught false",
@@ -1462,14 +1462,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 179
+    "value": 183
   },
   "mut_t36_tried": {
     "how": "entries of work/T36/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 180
+    "value": 184
   },
   "mut_t37_not": {
     "how": "entries of work/T37/mutations.json with caught false",
@@ -1514,7 +1514,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3783
+    "value": 3824
   },
   "mutations_earlier_base": {
     "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
@@ -1546,12 +1546,13 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3874
+    "value": 3915
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
     "parts": [
-      "20-environment"
+      "20-environment",
+      "24-glossary"
     ],
     "value": "d9a6907"
   },
@@ -1630,7 +1631,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4429 passed in 136.03s (0:02:16)"
+    "value": "4481 passed in 172.51s (0:02:52)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1711,7 +1712,7 @@
     "parts": [
       "22-executor"
     ],
-    "value": 116266
+    "value": 116522
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1726,7 +1727,7 @@
     "parts": [
       "80-not-verified"
     ],
-    "value": "it states other counts than the tree has: test cases (4,136 against 4,429); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
+    "value": "it states other counts than the tree has: test cases (4,136 against 4,481); rows of the rule files (209 against 263); of them that must pass (74 against 91); of them that must be refused (135 against 172); the plan leaves them as its README task quotes them"
   },
   "red_tasks": {
     "how": "result records with red_confirmed true",
@@ -1740,7 +1741,7 @@
     "parts": [
       "72-refinements"
     ],
-    "value": 19
+    "value": 20
   },
   "refinements_superseded": {
     "how": "entries of part 72 that no longer differ",
@@ -2002,7 +2003,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123227
+    "value": 123498
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2051,7 +2052,7 @@
       "60-evidence",
       "72-refinements"
     ],
-    "value": 16307
+    "value": 16367
   },
   "spec_refinements": {
     "how": "entries of 'spec_refinements' in final.json",
@@ -2059,7 +2060,7 @@
       "40-how-to-review",
       "72-refinements"
     ],
-    "value": 21
+    "value": 22
   },
   "steps_total": {
     "how": "distinct 'step' values of the tasks in final.json",
@@ -2076,7 +2077,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 136
+    "value": 173
   },
   "swap_failed": {
     "how": "the re-base rules, decision on the ledger (trial of option B in a copy of the tree)",
@@ -2199,7 +2200,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 29472
+    "value": 29661
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2216,7 +2217,7 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4429
+    "value": 4481
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",
@@ -2237,7 +2238,7 @@
     "parts": [
       "30-index"
     ],
-    "value": 4020
+    "value": 4068
   },
   "uncapped_seconds": {
     "how": "the timings sentence of the amendment on the fix run (one machine)",

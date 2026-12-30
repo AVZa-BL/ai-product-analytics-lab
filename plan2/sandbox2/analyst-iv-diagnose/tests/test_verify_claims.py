@@ -303,7 +303,11 @@ def test_emphasis_on_a_listed_word_does_not_hide_it(text: str) -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["The _new_ page matched the **iOS** fall.", "The page_one view matched the iOS fall."],
+    [
+        "The _new_ page matched the **iOS** fall.",
+        "The page_one view matched the iOS fall.",
+        "The flag ca_used of variant_b was off.",  # its parts joined are a listed word
+    ],
 )
 def test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothing(
     text: str,
@@ -316,6 +320,7 @@ def test_emphasis_on_an_ordinary_word_or_a_name_with_an_underscore_changes_nothi
     [
         ("The largest in the history.", True),
         ("The largest drop in the history.", True),
+        ("The largest a_b test rise in the history.", True),  # a name is one word
         ("The biggest fall on record in the history.", True),
         ("The smallest drop seen this year in the history.", False),  # four words stand between
         ("The largest rise to come in the history.", False),  # a gap holds no `to`
@@ -840,6 +845,32 @@ def test_a_rule_names_at_most_max_problem_lines_words_and_lines_and_counts_the_r
     assert "and 5 more (not listed" in classes[2]
     assert len(one_over) == 3
     assert "and 1 more (not listed" in one_over[2]
+
+
+@pytest.mark.parametrize(
+    ("text", "listed"),
+    [
+        # a word written twice is one word: as many words as are listed leave nothing to count
+        pytest.param(
+            "The page cause, cause and causes it.",
+            "('cause', 'causes')",
+            id="as-many-words-as-are-listed-have-no-rest-counted",
+        ),
+        pytest.param(
+            "The page cause, causes and caused it.",
+            "('cause', 'causes' and 1 more)",
+            id="the-word-after-the-listed-ones-is-counted-too",
+        ),
+    ],
+)
+def test_a_rule_counts_the_words_it_left_out_only_when_it_did_leave_some_out(
+    monkeypatch: pytest.MonkeyPatch, text: str, listed: str
+) -> None:
+    monkeypatch.setattr(verify_claims, "MAX_PROBLEM_LINES", 2)
+
+    (found,) = said(text)
+
+    assert found.startswith(f"D14 causal wording {listed} is refused")
 
 
 def test_problems_come_in_sentence_order_and_each_names_its_sentence() -> None:

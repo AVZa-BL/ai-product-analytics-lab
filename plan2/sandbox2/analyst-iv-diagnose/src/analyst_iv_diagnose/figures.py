@@ -1,4 +1,6 @@
-# Origin: slice 1's figures.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's figures.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/figures.py`, lines 1911 to 2604 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: every other definition.
 # Adapted here: _EXEMPT, _PARTS, _SPELLED, spelled_quantities (its docstring only), scan_dates.
 # New here: _COUNTED, _DOTTED.

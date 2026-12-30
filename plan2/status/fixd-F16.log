@@ -1,0 +1,10 @@
+2026-12-30T07:37:27Z start: read findings and lead notes; sandbox untouched
+2026-12-30T07:40:53Z reproduced: COV-01 (tenth import in src and tests: 27 passed), DER-03 (lab name in tests/data in 4 spellings: 27 passed), DER-04 (check 1 reads src only, shown by script reading)
+2026-12-30T07:42:22Z saved before-copy of tests/test_independence.py in work/fixd-F16; about to edit the sandbox test file
+2026-12-30T07:43:47Z test red: hostile copy fails lab-not-named (tests/data/_hostile.json) and no-tenth-name (errors.py, test_hostile.py); clean sandbox 38 passed expected
+2026-12-30T07:47:43Z fix green: tests/test_independence.py 38 passed on the clean sandbox; 27 hand-made changes (15 to the test file, 12 to a tree copy) all caught (work/fixd-F16/mutate.py, mut_results.json); whole suite still to run after README edit
+2026-12-30T07:50:48Z whole suite green: 4440 passed (4429 + 11), ruff clean; README (sandbox) edited: row of the guards, bullet 'independence tests read import statements and text', origin-lists sentence, Imported names sentence
+2026-12-30T07:52:12Z records and sections: T00 patched by hand (prose + test_independence block), T37.tpl.md edited and T37.md re-expanded (README block, check 1 row, Limits)
+2026-12-30T07:53:47Z plan text edited: parts_front _base_paragraph, parts_close (gate text, refinement entry 22), close-not-verified.md bullet, final.json spec_refinements 21->22 (before-copy in work/patches/fixd-F16), final_report_notes.md h-19 correction; assemble not yet run
+2026-12-30T07:56:18Z records: status/T00.result.json (collected_tests 38, unverified 2 and 3, notes 2 and 3), status/T37.result.json (unverified 5, note 3); the mutation lists of T00 and T37 not touched
+2026-12-30T07:59:21Z records and sections done: whole suite 4440 passed, ruff clean, check_sections 0 problems, stale_terms 0, check_deps 40 (no new hit), check_final 0, check_coverage 0, assemble exit 0

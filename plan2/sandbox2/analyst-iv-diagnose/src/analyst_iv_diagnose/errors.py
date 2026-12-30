@@ -1,4 +1,6 @@
-# Origin: slice 1's errors.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's errors.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/errors.py`, lines 317 to 333 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept whole.
 """The one exception every reader and the inputs door share."""
 

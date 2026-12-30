@@ -1,4 +1,6 @@
-# Origin: slice 1's tests/blanks.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's tests/blanks.py as its plan tree wrote it (commit d9a6907; not on main): the
+# block `analyst-iv/tests/blanks.py`, lines 763 to 791 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept whole.
 """The characters that draw as nothing or as a blank, written by number so that no file holds one.
 

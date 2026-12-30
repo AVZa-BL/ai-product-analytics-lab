@@ -269,6 +269,18 @@ def test_D1_lists_the_repeated_ids_of_a_sentence_like_the_words_of_every_other_r
     assert len(found[0]) < 300
 
 
+@pytest.mark.parametrize(("repeated", "said"), [(20, "E1019"), (21, "E1019 and 1 more")])
+def test_D1_counts_the_repeated_ids_it_left_out_only_when_it_did_leave_some_out(
+    repeated: int, said: str
+) -> None:
+    # A list of cites that repeats this many entries: at most 20 are listed, and then how many more.
+    cites = tuple(f"E{n}" for n in range(1000, 1000 + repeated)) * 2
+
+    found = lines(sentence(cites=cites))
+
+    assert found[0].endswith(f"{said}; list each entry once")
+
+
 def test_every_fault_is_said_and_the_problems_come_in_sentence_order() -> None:
     # S1 has three faults, one of each part: a cite that is not in the ledger, a text that is too
     # long, and a conclusion that restates what nothing cites. S2 cites nothing.

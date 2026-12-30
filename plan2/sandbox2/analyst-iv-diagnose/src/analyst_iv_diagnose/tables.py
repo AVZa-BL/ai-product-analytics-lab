@@ -1,9 +1,13 @@
-# Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main).
+# Origin: slice 1's report.py as its plan tree wrote it (commit d9a6907; not on main): the block
+# `analyst-iv/src/analyst_iv/report.py`, lines 29939 to 31131 of
+# `analyst-iv/docs/plans/2026-11-27-analyst-iv-slice1-plan.md`.
 # Kept as written there: _INVISIBLE, _LEAD, _escape, escape_prose, _protect.
-# Adapted here: _MARKS, _controls, code_span (was _code), not_supported (was _not_supported).
-# New here: events_table, fit_line, support_line, data_needs_line, window_before, gate_line,
-# named_cause_row, free_text_notice, lifecycle_table, retention_tables, installs_table,
-# contrast_table.
+# Adapted here: _MARKS, _controls, _withheld, code_span (was _code), not_supported (was
+# _not_supported).
+# Left out here: 65 other definitions (the rest of slice 1's report.py: those that `report.py` here
+# keeps or adapts, and the readout of an A/B test: Referee's verdict, its effect notes, the ship
+# wording and the counts, which no module here holds).
+# New here: every other definition.
 """What code prints: the tables, lines and fixed texts of the report. Pure.
 
 Every table is built from ledger entries read by location, so a table never shows a figure the
