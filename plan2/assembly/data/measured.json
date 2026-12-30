@@ -1,5 +1,5 @@
 {
-  "fingerprint": "dc63e2725deec2b385c723c66f035918802afbee106a39eb526b70229120fe6f",
+  "fingerprint": "249bc371134199935ac4893160ec85fea7b2906ac56d1f20fe50f7028ec2413c",
   "forms": 487,
   "forms_files": 7,
   "how": "pytest --collect-only -q in the built project (Python 3.12.3, pytest 8.4.2); files and lines counted on src/ and tests/; rows and forms counted in tests/data; the ledger of a draft call (the case, and the six-week input) rendered by the package's own prepare() in a temporary folder, with the premise of the saved clean replay",
@@ -370,7 +370,7 @@
   "source_lines": 16379,
   "test_data_files": 23,
   "test_py_files": 77,
-  "test_py_lines": 29747,
+  "test_py_lines": 29769,
   "tests_by_file": {
     "tests/test_breakdown.py": 38,
     "tests/test_case_files.py": 9,
@@ -393,7 +393,7 @@
     "tests/test_funnel.py": 20,
     "tests/test_gate_actions.py": 17,
     "tests/test_gate_seeds.py": 6,
-    "tests/test_gate_states.py": 82,
+    "tests/test_gate_states.py": 83,
     "tests/test_gate_states_retention.py": 60,
     "tests/test_gates.py": 19,
     "tests/test_harness.py": 17,
@@ -440,5 +440,5 @@
     "tests/test_verify_gates.py": 53,
     "tests/test_verify_reasons.py": 63
   },
-  "tests_collected": 4486
+  "tests_collected": 4487
 }

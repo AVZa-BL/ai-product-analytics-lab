@@ -240,6 +240,16 @@
    "change": "the words of an onset that is `none` in `gates.py` are changed by one character (`lasts` to `last`), so that the line no longer says what the tests pin",
    "caught_by": "test_the_first_condition_that_fails_closes_the_event_with_its_reason[no-onset]",
    "caught": true
+  },
+  {
+   "change": "condition 4 reads the onset entry that a failed check withheld, which has no text, as it reads one that is not located (the clause `or onset.withheld` of `_onset_read` is dropped), so that line 4 of every event of a table with a hole says `the onset is not located`",
+   "caught_by": "test_a_failed_data_check_withholds_the_relations_so_the_scope_and_the_onset_are_not_read",
+   "caught": true
+  },
+  {
+   "change": "condition 4 reads the onset entry that a failed check withheld as an onset that is `none`, so that line 4 of every event of a table with a hole says that no onset was found",
+   "caught_by": "test_a_failed_data_check_withholds_the_relations_so_the_scope_and_the_onset_are_not_read",
+   "caught": true
   }
  ],
  "cuts": [

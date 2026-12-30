@@ -611,14 +611,14 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 4486
+    "value": 4487
   },
   "gate_seconds": {
     "how": "pytest line of the newest gate output",
     "parts": [
       "60-evidence"
     ],
-    "value": 146.04
+    "value": 168.98
   },
   "gate_seeds": {
     "how": "tests/test_gate_seeds.py SEEDS, read with ast from the built tree",
@@ -1526,14 +1526,14 @@
     "parts": [
       "61-mutation-table"
     ],
-    "value": 44
+    "value": 46
   },
   "mut_t35_tried": {
     "how": "entries of work/T35/mutations.json",
     "parts": [
       "61-mutation-table"
     ],
-    "value": 44
+    "value": 46
   },
   "mut_t36_not": {
     "how": "entries of work/T36/mutations.json with caught false",
@@ -1599,7 +1599,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3829
+    "value": 3831
   },
   "mutations_earlier_base": {
     "how": "entries of work/Tnn/mutations.json of the tasks that the build notes say were measured on the earlier base",
@@ -1631,7 +1631,7 @@
       "40-how-to-review",
       "61-mutation-table"
     ],
-    "value": 3919
+    "value": 3921
   },
   "origin_commit": {
     "how": "the commit named by the Origin headers of the adapted files",
@@ -1730,7 +1730,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": "4486 passed in 146.04s (0:02:26)"
+    "value": "4487 passed in 168.98s (0:02:48)"
   },
   "pytest_version": {
     "how": "pytest of the measurement",
@@ -1830,7 +1830,7 @@
       "22-executor",
       "40-how-to-review"
     ],
-    "value": 116597
+    "value": 116619
   },
   "quotes_superseded": {
     "how": "file blocks that a later file block of the same path replaces or a later Delete line removes",
@@ -1852,7 +1852,7 @@
     "parts": [
       "72-refinements"
     ],
-    "value": 26
+    "value": 27
   },
   "refinements_superseded": {
     "how": "entries of part 72 that no longer differ",
@@ -2128,7 +2128,7 @@
     "parts": [
       "40-how-to-review"
     ],
-    "value": 123588
+    "value": 123610
   },
   "sections_count": {
     "how": "rows of the table of contract 7.2",
@@ -2185,7 +2185,7 @@
       "40-how-to-review",
       "72-refinements"
     ],
-    "value": 28
+    "value": 29
   },
   "steps_total": {
     "how": "distinct 'step' values of the tasks in final.json",
@@ -2202,7 +2202,7 @@
       "12-for-the-owner",
       "20-environment"
     ],
-    "value": 146
+    "value": 169
   },
   "superseded_lines": {
     "how": "body lines of the file blocks that a later block of the same path replaces or a later Delete line removes",
@@ -2339,7 +2339,7 @@
       "12-for-the-owner",
       "60-evidence"
     ],
-    "value": 29747
+    "value": 29769
   },
   "tests_changed_tasks": {
     "how": "tasks whose section quotes again, from an earlier section, a file under analyst-iv-diagnose/tests/",
@@ -2356,7 +2356,7 @@
       "30-index",
       "60-evidence"
     ],
-    "value": 4486
+    "value": 4487
   },
   "tests_final_fewer": {
     "how": "tasks whose own test files collect fewer cases in the finished tree than their record says",

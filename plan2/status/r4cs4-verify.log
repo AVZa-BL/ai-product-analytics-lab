@@ -1,0 +1,7 @@
+2026-12-30T20:19:46Z V4 start: verifier; read the journal (S4 done); scratch work/r4cs4-verify
+2026-12-30T20:22:33Z V4: diff read (gates.py 1 line, test_gate_states.py only); reproducers: hole/pw/ps/nocohort_due line 4 now 'not read (...)', base, nocohort_notdue, clean, dip-and-recover(1.1,1.2) byte-identical/unchanged
+2026-12-30T20:23:33Z V4: whole suite 4487 passed (172s), ruff clean; starting mutations on copy work/r4cs4-verify/mut
+2026-12-30T20:26:18Z V4: mutations a,b caught; c,g caught; f (reason of withheld branch, unreachable) not caught; h,i caught; reproducers done; next records/sections
+2026-12-30T20:27:11Z V4: section_state (no non-SUPERSEDED differs; T35 gates.py and test_gate_states.py blocks EQUAL), check_sections 0, stale 0, check_final 0/0, coverage 0/0, modifies 0, deps 40, origin 22/0, headers ok
+2026-12-30T20:28:34Z V4: assemble x2 exit 0 sha 037d88a013dab9b3
+2026-12-30T20:30:42Z V4: records, T35 prose md/tpl, final.json (29, round trip), assemble x2 identical, owner box ~1095 words, installed grep done; verdict pass with nits

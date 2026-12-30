@@ -1,0 +1,12 @@
+ev1 Android 3.1 (release, scope platform=Android): gate.state closed at condition 2: the move is not outside the usual range with the history an actio
+['  4 FAIL; not read (closed at condition 2: the move is not outside the usual range with the history an action needs)']
+ev2 iOS 3.2 (release, scope platform=iOS): gate.state closed at condition 2: the move is not outside the usual range with the history an action needs
+['  4 FAIL; not read (closed at condition 2: the move is not outside the usual range with the history an action needs)']
+ev3 Halloween event (campaign, scope all): gate.state closed at condition 2: the move is not outside the usual range with the history an action needs
+['  4 FAIL; not read (closed at condition 2: the move is not outside the usual range with the history an action needs)']
+ev4 Android 3.5 (release, scope platform=Android): gate.state closed at condition 2: the move is not outside the usual range with the history an actio
+['  4 FAIL; not read (closed at condition 2: the move is not outside the usual range with the history an action needs)']
+ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 2: the move is not outside the usual range with the history an action needs
+['  4 FAIL; not read (closed at condition 2: the move is not outside the usual range with the history an action needs)']
+ev6 US Thanksgiving (holiday, scope all): gate.state closed: the cause kind holiday has no product test (9.1)
+['  4 FAIL; not read (closed: the cause kind holiday has no product test (9.1))']

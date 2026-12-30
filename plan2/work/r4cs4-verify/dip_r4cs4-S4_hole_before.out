@@ -1,0 +1,18 @@
+ev1 platform=Android OnsetResult(onset='none', onset_days=None, days_checked=0)
+ev2 platform=iOS OnsetResult(onset=datetime.date(2026, 11, 23), onset_days=7, days_checked=14)
+ev3 all OnsetResult(onset=datetime.date(2026, 11, 25), onset_days=5, days_checked=14)
+ev4 platform=Android OnsetResult(onset='none', onset_days=None, days_checked=0)
+ev5 platform=iOS OnsetResult(onset=datetime.date(2026, 11, 23), onset_days=7, days_checked=14)
+ev6 all OnsetResult(onset=datetime.date(2026, 11, 25), onset_days=5, days_checked=14)
+ev1 Android 3.1 (release, scope platform=Android): gate.state closed at condition 1: a data check failed
+['  4 FAIL; the onset is not located']
+ev2 iOS 3.2 (release, scope platform=iOS): gate.state closed at condition 1: a data check failed
+['  4 FAIL; the onset is not located']
+ev3 Halloween event (campaign, scope all): gate.state closed at condition 1: a data check failed
+['  4 FAIL; the onset is not located']
+ev4 Android 3.5 (release, scope platform=Android): gate.state closed at condition 1: a data check failed
+['  4 FAIL; the onset is not located']
+ev5 iOS 3.4 (release, scope platform=iOS): gate.state closed at condition 1: a data check failed
+['  4 FAIL; the onset is not located']
+ev6 US Thanksgiving (holiday, scope all): gate.state closed: the cause kind holiday has no product test (9.1)
+['  4 FAIL; the onset is not located']

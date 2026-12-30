@@ -2308,6 +2308,11 @@
    "spec_text": "Design 3: `report.py` keeps the core of slice 1's report: escaping, entry cuts, provenance, attempts, atomic write and the check of the final text.",
    "issue": "Slice 1's cut of a long cited entry keeps the sentences that hold the figures of the citing sentence (`_passages`, `_around`, `_held`); this package's `_entry` takes no figures, so a long entry cannot be cut around them.",
    "plan_wording": "The line under a sentence of `diagnosis.md` is cut plainly at `ENTRY_TEXT_CHARS` (`300` characters) with `...`, as the Limits of T24 say; the D2 check reads the whole entry and `diagnosis.json` keeps it whole."
+  },
+  {
+   "spec_text": "Contract 4.3 and 9.4, condition 4: an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`.",
+   "issue": "The contract gives those words to an onset that was read and is `not_located`, and says nothing of an event whose onset was not read: when a data check fails, the entries of every relation are withheld and have no text, and read as `not_located` they would put `the onset is not located` on line 4 of every event.",
+   "plan_wording": "Line 4 of an event whose onset entry is withheld reads `not read (<gate.state>)`, as line 3 reads for a withheld share; `gate.state` is not changed, and the words of `none` and of `not_located` stay for the onsets that were read."
   }
  ],
  "user_decisions": [

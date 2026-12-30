@@ -776,7 +776,7 @@ def _scope_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
 
 def _onset_read(related: Mapping[str, Entry]) -> tuple[bool, str, str | None]:
     onset = related.get("onset")
-    if onset is None:  # no relation, so no onset was read
+    if onset is None or onset.withheld:  # no relation, or a failed check withheld it: not read
         return False, _NOT_LOCATED, None
     if onset.text == "none":  # no day qualifies or a day is missing; `not_located` is the other
         return False, _NO_ONSET, _NO_ONSET

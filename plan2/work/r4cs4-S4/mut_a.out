@@ -1,0 +1,4 @@
+tests/test_gate_states.py:359: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gate_states.py::test_a_failed_data_check_withholds_the_relations_so_the_scope_and_the_onset_are_not_read
+1 failed, 82 passed in 21.31s

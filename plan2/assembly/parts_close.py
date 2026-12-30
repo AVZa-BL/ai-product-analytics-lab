@@ -1434,6 +1434,18 @@ def refinements(ctx: common.Ctx) -> list[str]:
          "change the test of the cut in T24 and the pages recorded after it; not run) or carry slice 1's cut: the three definitions, the figures "
          "passed to `_entry` and the test rows that slice 1's plan holds for them.",
          ["T24"], None),
+        ("The line 4 of an event whose onset is withheld",
+         [quote("contract", "an onset that is `not_located` reads \"the onset is not located\" in the gate line and `gate.state`")],
+         "The contract gives the words `the onset is not located` to an onset that is `not_located`, an onset that was read, and says nothing of an "
+         "event whose onset was not read. A failed data check (the check of rows, the sums of the parts, a partial last day) withholds every entry of "
+         "every relation, so the onset entry of each event has no text. The plan does not read that empty text as `not_located`, which would print "
+         "`the onset is not located` on line 4 of every event of the run, and so say that an onset was read and the move began on or before the base "
+         "window's first day. Line 4 of such an event reads `not read (<gate.state>)`, as line 3 reads for a share that is withheld and as both lines "
+         "read for an event that has no relation; `gate.state` is not changed by it: the event is closed at condition 1, or earlier by its cause kind (a "
+         "holiday has no product test). The words of `none` and of `not_located` stay for the onsets that were read. The rule is one clause of `_onset_read`, which "
+         "treats a withheld entry as a missing one; the reason that clause returns, `the onset is not located`, is never printed in a run, because a "
+         "withheld onset has a failed check, which closes the event at condition 1 first.",
+         ["T35"], None),
     ]
     n = ctx.n("spec_refinements").value
     if len(R) + len(superseded(ctx)) != n:

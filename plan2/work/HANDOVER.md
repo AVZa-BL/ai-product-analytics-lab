@@ -219,3 +219,8 @@ LAYER 31 (T37): run wf_b3e15941-15b, task wkfgkp5t2 (args {layers:[31]}). Resume
 - wf_34b92635-479 finished, verifier round 2 pass; I re-checked (lead notes, section "R4c-S run"). Gate L41 PASS 4,486; assemble sha 5ed310a859b3c1df (x2).
 - Next: S4 (line 4 of an event gate when the onset entry is withheld): wf-r4c-s4.js; then gate L42, counts (baseline counts_new7.txt), section_state, assemble x2, CONTRACT 25 (l)/(w) wording for S4, backup.
 - Then: tool repair is optional (rule: fresh work folder, --fresh, no --max-per-module on --estimate); final mutation run over the final tree (background; estimate 15 h with 4 workers, consider --per-line); classify survivors; test-gap fixes; R4d; R5.
+
+## R4c-S4 done (2026-12-30 ~20:40Z)
+- Gate L42 PASS 4,487; assemble sha eb5e5d5a2dec64b1 (x2); final.json spec_refinements 29; contract 25 (x).
+- NEXT: final mutation run over this tree: work/mut, work folder run-final (NEW folder; never reuse work/mut/run). Command in 2-hour chunks, each `timeout -s INT 7000 $PY mutate_run.py --work run-final --workers 4 --resume` as a harness background task; on its notice relaunch the same command until summary.json says the run is complete; then `--confirm`. Do NOT edit the sandbox meanwhile; stop only with SIGINT/SIGTERM (never kill -9).
+- Then: classify survivors (workflow), fix real test gaps (tests only), gate, replay (R4d), review.json, assemble x2, backup, R5.

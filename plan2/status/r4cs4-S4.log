@@ -1,0 +1,12 @@
+2026-12-30T20:02:05Z S4 start: read lead notes; scratch folder work/r4cs4-S4 made
+2026-12-30T20:04:12Z reproduced: hole case prints '4 FAIL; the onset is not located' for ev1..ev6 with state closed at condition 1 (ev6: holiday closure); relation entries are withheld with empty text
+2026-12-30T20:09:11Z baseline whole suite before any edit: 4486 passed (work/r4cs4-S4/suite_before.out); no other test or data file pins 'onset is not located' besides tests/test_gate_states.py
+2026-12-30T20:09:58Z test red: tests/test_gate_states.py::test_a_failed_data_check_withholds_the_relations_so_the_scope_and_the_onset_are_not_read fails at line 4 ('the onset is not located' != 'not read (closed at condition 1: a data check failed)'); states and line 3 already right
+2026-12-30T20:10:26Z fix green: gates._onset_read now 'if onset is None or onset.withheld'; test_gate_states 83 passed
+2026-12-30T20:11:29Z mutations a (drop withheld clause) and b (withheld reads as none) both caught by the new test only (82 passed 1 failed); gates.py restored (work/r4cs4-S4/gates.fixed.py)
+2026-12-30T20:13:57Z before-copies made in work/patches/r4cs4-S4; next: T35 fenced bodies, prose, records, Refinement 29
+2026-12-30T20:14:30Z T35 section: fenced bodies gates.py and test_gate_states.py re-quoted from sandbox, prose in .md and .tpl.md, Step 5 count 44->46; work/T35/mutations.json and status/T35.result.json: 2 mutations appended (46), collected_tests stays 63 (writer's count when built, F9 precedent)
+2026-12-30T20:14:55Z whole suite after the fix: 4487 passed (work/r4cs4-S4/suite_after.out), ruff check src tests clean
+2026-12-30T20:17:21Z records and sections done: Refinement 29 (parts_close.py end of R, final.json spec_refinements 29), T35 bodies/prose/records; check_sections 0 problems, stale_terms 0, check_deps 40 (known), check_final/check_coverage 0 errors, assemble exit 0 twice (sha 037d88a013dab9b3)
+2026-12-30T20:18:42Z variants probed: rows_complete, partial_window and parts_sum_to_total all print '4 FAIL; not read (closed at condition 1: a data check failed)'; the clean case lines unchanged
+2026-12-30T20:18:56Z S4 done: suite 4487 passed, ruff clean, assemble exit 0 twice (sha 037d88a013dab9b3), T35 mutations 46, Refinement 29 (29 in parts_close.py and final.json); chat not renamed (group awaits the verifier; the chat is the lead's)

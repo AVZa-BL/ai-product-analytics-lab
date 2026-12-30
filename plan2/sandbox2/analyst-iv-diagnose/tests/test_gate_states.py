@@ -32,7 +32,8 @@ from analyst_iv_diagnose.parameters import PARAMETERS
 from analyst_iv_diagnose.readers.changelog import Scope
 from analyst_iv_diagnose.report import Diagnosis, render_markdown
 from tests import recipes
-from tests.case_data import file_set
+from tests.case_data import edited, file_set
+from tests.test_diagnose import lines_without
 from tests.test_log_pipeline import (
     QUOTES,
     M,
@@ -62,6 +63,7 @@ RELATIONS = "closed: relations are computed for additive headlines"
 HOLIDAY = "closed: the cause kind holiday has no product test (9.1)"
 CAMPAIGN = "closed: the campaign has no product test (9.1)"
 DAY_PAIR = "closed: no onset on a day pair"
+CHECK_FAILED = "closed at condition 1: a data check failed"
 SCOPE_MOVED = "closed at condition 3: the scope did not move with the net change"
 NOT_BEFORE = "closed at condition 4: the event does not precede the onset within 14 days"
 NOT_LOCATED = "the onset is not located"
@@ -166,7 +168,7 @@ def test_the_six_events_of_the_case_have_these_gate_states_and_only_ev5_is_offer
         pytest.param(
             [FAILED_CHECK],
             "ev5",
-            "closed at condition 1: a data check failed",
+            CHECK_FAILED,
             1,
             "FAIL; partial window failed",
             id="a-check-failed",
@@ -335,6 +337,26 @@ def test_a_scope_that_is_no_column_of_the_table_has_no_relation_and_no_share(tmp
     assert numbered(lines, 3) == f"  3 FAIL; not read ({ev7.state})"
     assert numbered(lines, 4) == f"  4 FAIL; not read ({ev7.state})"
     assert ev7.unread.count(SHARE) == 1  # two fits say it, and it is said once
+
+
+def test_a_failed_data_check_withholds_the_relations_so_the_scope_and_the_onset_are_not_read(
+    tmp_path,
+):
+    """A day with no rows fails the check of rows, which withholds every entry of every relation:
+    they have no text, so neither the share nor the onset was read, and line 4 says so as line 3
+    does. `the onset is not located` is a reading of an onset that was read."""
+    files = edited(file_set("A"), "breakdown", lines_without("2026-10-10,"), tmp_path)
+
+    gates = prepare(ask(files), QUOTES).gates
+
+    assert {g.ev: g.state for g in gates.events} == {
+        **{f"ev{n}": CHECK_FAILED for n in range(1, 6)},
+        "ev6": HOLIDAY,
+    }
+    for g in gates.events:
+        lines = tables.gate_line(gates, g.ev, final=False)
+        read = f"FAIL; not read ({g.state})"
+        assert [numbered(lines, 3), numbered(lines, 4)] == [f"  3 {read}", f"  4 {read}"]
 
 
 @pytest.mark.parametrize(

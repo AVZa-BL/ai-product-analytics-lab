@@ -1,0 +1,8 @@
+T00: lists .github/workflows/ci.yml in modifies_existing but does not quote it as an earlier file (note only)
+T01: lists analyst-iv-diagnose/docs/design/case/case_numbers.py in modifies_existing but does not quote it as an earlier file (note only)
+T01: lists analyst-iv-diagnose/docs/design/case/gen_retention.py in modifies_existing but does not quote it as an earlier file (note only)
+T01: lists analyst-iv-diagnose/docs/design/case/make_files.py in modifies_existing but does not quote it as an earlier file (note only)
+T01: lists analyst-iv-diagnose/docs/design/case/sim.py in modifies_existing but does not quote it as an earlier file (note only)
+T36: lists analyst-iv-diagnose/tests/case/case_numbers.py in modifies_existing but does not quote it as an earlier file (note only)
+T37: lists README.md in modifies_existing but does not quote it as an earlier file (note only)
+problems: 0
